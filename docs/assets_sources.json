@@ -1,0 +1,201 @@
+{
+  "evidence": "Locally retained upstream cards, source READMEs, and HF download metadata. Candidates are not complete-payload verification.",
+  "generated_utc": "2026-12-11T15:50:00.895954+00:00",
+  "live_http_verification": false,
+  "models": [
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {
+        "638918f3d1c2e43a39a8a20772bdb8b91835e4b7": 25
+      },
+      "classification": "upstream_checkpoint",
+      "model": "OpenVLA-OFT",
+      "repository": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+      "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "local_pytorch_conversion",
+      "model": "pi0.5",
+      "public_source": "gs://openpi-assets/checkpoints/pi05_libero/",
+      "repository": null,
+      "url": null
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {
+        "0d1979ebd1b7ad00d6a8a02a98213a0835dc82a1": 62
+      },
+      "classification": "upstream_checkpoint",
+      "model": "UniVLA",
+      "repository": "qwbu/univla-7b-224-sft-libero",
+      "url": "https://huggingface.co/qwbu/univla-7b-224-sft-libero"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {
+        "2ea293aa20ba7cf5bbf3ba17a5fbcb1a01cbfe21": 203
+      },
+      "classification": "upstream_checkpoint",
+      "model": "GR00T-N1.7",
+      "repository": "nvidia/GR00T-N1.7-LIBERO",
+      "url": "https://huggingface.co/nvidia/GR00T-N1.7-LIBERO"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "upstream_checkpoint",
+      "model": "AVA-VLA",
+      "repository": "LiAuto-DSR/avavla-libero-4in1",
+      "url": "https://huggingface.co/LiAuto-DSR/avavla-libero-4in1"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "upstream_checkpoint",
+      "model": "TBD-VLA",
+      "repository": "sean1295/tbdvla_libero",
+      "url": "https://huggingface.co/sean1295/tbdvla_libero"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "exact_upstream_repository_unresolved",
+      "model": "CogACT-Libero (DB-CogACT)",
+      "repository": null,
+      "url": null
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "gated_upstream_backbone",
+      "model": "Cosmos-Reason2-2B",
+      "repository": "nvidia/Cosmos-Reason2-2B",
+      "url": "https://huggingface.co/nvidia/Cosmos-Reason2-2B"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {
+        "39d6c88fdbbcf6f841481a7d732f68c612d04609": 8
+      },
+      "classification": "optional_development",
+      "model": "Octo-Base (optional)",
+      "repository": "rail-berkeley/octo-base",
+      "url": "https://huggingface.co/rail-berkeley/octo-base"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "optional_repository_unresolved",
+      "model": "Octo-LIBERO (optional)",
+      "repository": null,
+      "url": null
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {
+        "6550bf0992f162fc5d74f14ffee30771a9433363": 6
+      },
+      "classification": "optional_development",
+      "model": "CogACT-Base (optional)",
+      "repository": "CogACT/CogACT-Base",
+      "url": "https://huggingface.co/CogACT/CogACT-Base"
+    },
+    {
+      "all_local_payload_files_verified_against_upstream": false,
+      "cached_revision_candidates": {},
+      "classification": "not_in_seven_model_results",
+      "model": "pi0 (excluded baseline)",
+      "repository": null,
+      "url": null
+    }
+  ],
+  "schema_version": "libero-mor-asset-sources-v1",
+  "source_code_snapshots": [
+    {
+      "checkout": "openpi",
+      "git_checkout": true,
+      "head": "15a9616a00943ada6c20a0f158e3adb39df2ccac",
+      "local_changes_present": true,
+      "upstream": "https://github.com/Physical-Intelligence/openpi.git"
+    },
+    {
+      "checkout": "openvla-oft",
+      "git_checkout": true,
+      "head": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "local_changes_present": true,
+      "upstream": "https://github.com/moojink/openvla-oft.git"
+    },
+    {
+      "checkout": "UniVLA",
+      "git_checkout": true,
+      "head": "0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352",
+      "local_changes_present": true,
+      "upstream": "https://github.com/OpenDriveLab/UniVLA.git"
+    },
+    {
+      "checkout": "Isaac-GR00T",
+      "git_checkout": true,
+      "head": "51d4c89f72fda44cbf77285c6a8114b52676b8a1",
+      "local_changes_present": false,
+      "upstream": "https://github.com/NVIDIA/Isaac-GR00T.git"
+    },
+    {
+      "checkout": "CogACT",
+      "git_checkout": true,
+      "head": "b174a1b86deedfab4d198d935207e7bb0527994e",
+      "local_changes_present": true,
+      "upstream": "https://github.com/microsoft/CogACT.git"
+    },
+    {
+      "checkout": "octo",
+      "git_checkout": true,
+      "head": "241fb3514b7c40957a86d869fecb7c7fc353f540",
+      "local_changes_present": true,
+      "upstream": "https://github.com/octo-models/octo.git"
+    },
+    {
+      "checkout": "AVA-VLA",
+      "git_checkout": true,
+      "head": "69ae5dfb90f4eb714259693bd2c222e0b3de6456",
+      "local_changes_present": false,
+      "upstream": "https://github.com/LiAuto-DSR/AVA-VLA.git"
+    },
+    {
+      "checkout": "tbd-lerobot",
+      "git_checkout": true,
+      "head": "f2bc99414fcf526b71d95cecb51f16ed803e4413",
+      "local_changes_present": true,
+      "upstream": "https://github.com/TBD-VLA/lerobot.git"
+    },
+    {
+      "checkout": "dexbotic-main",
+      "git_checkout": false,
+      "head": null,
+      "local_changes_present": false,
+      "upstream": null
+    },
+    {
+      "checkout": "transformers-avavla",
+      "git_checkout": true,
+      "head": "a03eee5da1794c45f5a911b60a9a4545e6e0ed1f",
+      "local_changes_present": false,
+      "upstream": "https://github.com/LiAuto-DSR/transformers-avavla.git"
+    },
+    {
+      "checkout": "groot_client",
+      "git_checkout": false,
+      "head": null,
+      "local_changes_present": false,
+      "upstream": null
+    },
+    {
+      "checkout": "transformers-openvla-oft",
+      "git_checkout": true,
+      "head": "bc339d9ad707454c0c115970db43c260067c61ab",
+      "local_changes_present": false,
+      "upstream": "https://github.com/moojink/transformers-openvla-oft.git"
+    }
+  ]
+}

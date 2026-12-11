@@ -1,0 +1,20 @@
+benchmark:
+  name: libero_multimodal_robustness_medium
+  seed: 2026
+  suites:
+    - libero_spatial
+    - libero_object
+    - libero_goal
+    - libero_10
+  perturbations: all
+
+sampling:
+  num_tasks_per_suite: 5
+  task_selection: seeded
+  num_seeds: 3
+  severities:
+    - easy
+    - medium
+    - hard
+  init_states_per_task: 50
+

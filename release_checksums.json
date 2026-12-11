@@ -1,0 +1,1252 @@
+{
+  "files": {
+    ".github/workflows/tests.yml": {
+      "bytes": 918,
+      "provenance": "release_only",
+      "sha256": "245919634e0a00e8e176e6f4eb91e664f931f07d62e08b5a9d6859c027ef4bdd"
+    },
+    ".gitignore": {
+      "bytes": 261,
+      "provenance": "release_only",
+      "sha256": "4b247987d57092c28bac528f18b41ea6e0e9aa75933502363b306e7f723eb5dd"
+    },
+    "README.md": {
+      "bytes": 36446,
+      "provenance": "release_adjusted",
+      "sha256": "0e1e665a5a4c25ad6b99c62fb9e047d34e7591ede5bcf50ed3807de66f07c706",
+      "workspace_sha256": "c907c0fc69582bbb4d800b59008172fa6b17a830f082ea10d4911a248a1ef7c6"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 1210,
+      "provenance": "release_only",
+      "sha256": "a34fb8192a4e5889b879622dbc5c309b597366cdb2f0a3ac3bdd7bc0113d21d6"
+    },
+    "benchmark_config.yaml": {
+      "bytes": 326,
+      "provenance": "byte_identical",
+      "sha256": "88a341e862d8fccb6f43ed34c4b8e33771b020d0a3657506b3e0ced117c2dba8",
+      "workspace_sha256": "88a341e862d8fccb6f43ed34c4b8e33771b020d0a3657506b3e0ced117c2dba8"
+    },
+    "benchmark_manifest.json": {
+      "bytes": 19944010,
+      "provenance": "byte_identical",
+      "sha256": "2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89",
+      "workspace_sha256": "2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89"
+    },
+    "benchmark_plugins/__init__.py": {
+      "bytes": 83,
+      "provenance": "byte_identical",
+      "sha256": "e2df84263d174359210a036fbcc404cbdf1905dfac5a659b3ac7a3f5c6a886cb",
+      "workspace_sha256": "e2df84263d174359210a036fbcc404cbdf1905dfac5a659b3ac7a3f5c6a886cb"
+    },
+    "benchmark_plugins/avavla.py": {
+      "bytes": 5622,
+      "provenance": "byte_identical",
+      "sha256": "23747dab31d62e00a6cac98eeff9fd0a506cacd5d5cdc9ecb547ec4d756b1474",
+      "workspace_sha256": "23747dab31d62e00a6cac98eeff9fd0a506cacd5d5cdc9ecb547ec4d756b1474"
+    },
+    "benchmark_plugins/common.py": {
+      "bytes": 1414,
+      "provenance": "byte_identical",
+      "sha256": "e11972b9fa3caae856cfe6f87a333a4cfd3bbefeea7abc5a4653460855e24909",
+      "workspace_sha256": "e11972b9fa3caae856cfe6f87a333a4cfd3bbefeea7abc5a4653460855e24909"
+    },
+    "benchmark_plugins/factories.py": {
+      "bytes": 3634,
+      "provenance": "release_adjusted",
+      "sha256": "638a588c46082f7396f4709300baea3cc7f51c15068ab09506baf23dfc17a2b7",
+      "workspace_sha256": "a06badad9b4e35625875f6a033e6eaeb08a08e22337e7af83ae7a492114e8295"
+    },
+    "benchmark_plugins/octo.py": {
+      "bytes": 6194,
+      "provenance": "byte_identical",
+      "sha256": "fd02e8932f377a6e6118e5153b4dcba38c139addeb4955180c40b1c918946fc0",
+      "workspace_sha256": "fd02e8932f377a6e6118e5153b4dcba38c139addeb4955180c40b1c918946fc0"
+    },
+    "benchmark_plugins/rpc.py": {
+      "bytes": 6240,
+      "provenance": "byte_identical",
+      "sha256": "a0bea977cfc06e5fd35c21703bba30ab2571e95fe4baa5eef3541198d51158f4",
+      "workspace_sha256": "a0bea977cfc06e5fd35c21703bba30ab2571e95fe4baa5eef3541198d51158f4"
+    },
+    "benchmark_plugins/tbdvla.py": {
+      "bytes": 5392,
+      "provenance": "release_adjusted",
+      "sha256": "2823aa579fd90bc4e02cb5cdce8b5048781d5e6ceb39bf5e56f584b1c3ee2dfe",
+      "workspace_sha256": "7e802f3c1d740d7133f65d4cfe5773c93e9f7d705e1013eecfbfafa31cfe5702"
+    },
+    "configs/assets/pi0_libero/norm_stats.json": {
+      "bytes": 1416,
+      "provenance": "byte_identical",
+      "sha256": "0b0e139a8d2df55fc890f6bf3a5894ebe6e1ac035de8272dd680d14ea81b27aa",
+      "workspace_sha256": "0b0e139a8d2df55fc890f6bf3a5894ebe6e1ac035de8272dd680d14ea81b27aa"
+    },
+    "configs/benchmark/full.yaml": {
+      "bytes": 326,
+      "provenance": "byte_identical",
+      "sha256": "88a341e862d8fccb6f43ed34c4b8e33771b020d0a3657506b3e0ced117c2dba8",
+      "workspace_sha256": "88a341e862d8fccb6f43ed34c4b8e33771b020d0a3657506b3e0ced117c2dba8"
+    },
+    "configs/benchmark/medium.yaml": {
+      "bytes": 327,
+      "provenance": "byte_identical",
+      "sha256": "398b3bccb765ec9f4c2d256ecdde74888b235fdff4314c1c3a8af23d77e15c49",
+      "workspace_sha256": "398b3bccb765ec9f4c2d256ecdde74888b235fdff4314c1c3a8af23d77e15c49"
+    },
+    "configs/benchmark/small.yaml": {
+      "bytes": 511,
+      "provenance": "byte_identical",
+      "sha256": "9faf82b15818217b07c1d1a34a1aa17e0f33041de364e303abb9b32d3d46ea7a",
+      "workspace_sha256": "9faf82b15818217b07c1d1a34a1aa17e0f33041de364e303abb9b32d3d46ea7a"
+    },
+    "configs/full_multimodel_eval.yaml": {
+      "bytes": 454,
+      "provenance": "byte_identical",
+      "sha256": "5071d34adaf1f9157a17a58405a6c17c23c8bad53ee7cf64025d1a95c454a207",
+      "workspace_sha256": "5071d34adaf1f9157a17a58405a6c17c23c8bad53ee7cf64025d1a95c454a207"
+    },
+    "configs/model_registry.yaml": {
+      "bytes": 3666,
+      "provenance": "byte_identical",
+      "sha256": "300bde5006da26a2bf38055f79db9ca64a0c5b1124552cd43410e430a339920b",
+      "workspace_sha256": "300bde5006da26a2bf38055f79db9ca64a0c5b1124552cd43410e430a339920b"
+    },
+    "docs/ASSETS.md": {
+      "bytes": 13399,
+      "provenance": "release_only",
+      "sha256": "fd9ae386df3d61de2a042a9d260c04931ffdf85190bf46a9acc4c9bb58bb12ea"
+    },
+    "docs/assets_sources.json": {
+      "bytes": 6954,
+      "provenance": "release_only",
+      "sha256": "537a565603a67b97d2a1e0a8f6166fb34d0cc2683f17b511379d7f7e8429258c"
+    },
+    "docs/installation.md": {
+      "bytes": 2979,
+      "provenance": "release_only",
+      "sha256": "9f38221c9fba21d24accac9b570a0011411b4a3203ea28cf46ae14c8d2a106a7"
+    },
+    "docs/models.md": {
+      "bytes": 7481,
+      "provenance": "release_only",
+      "sha256": "d3a2d3b5e8c43e8712d5b19c51bbcab4f041ef68d03729e5d49b17ee2cb66af4"
+    },
+    "docs/protocol.md": {
+      "bytes": 4800,
+      "provenance": "release_only",
+      "sha256": "18d6e88a78f92225c8b51ac7aaeb41abc1780d4e98c4c8b3b741d0db7d0e2d4f"
+    },
+    "docs/release_provenance.md": {
+      "bytes": 1747,
+      "provenance": "release_only",
+      "sha256": "1593234bae4c4217ae27a081df8f19a2c90dfe9806bd2573afa0bb8c94495b65"
+    },
+    "docs/validation.md": {
+      "bytes": 2342,
+      "provenance": "release_only",
+      "sha256": "82719bd5272f8be5c1b02b2caac2bee6fdffb51120f0726cc4875df4f27710ab"
+    },
+    "libero/__init__.py": {
+      "bytes": 75,
+      "provenance": "release_only",
+      "sha256": "f1ff9c02a42ad066e5d9bc8e1c656fe70fa498d66dd0f0a01181334e10914451"
+    },
+    "libero/libero/__init__.py": {
+      "bytes": 3723,
+      "provenance": "byte_identical",
+      "sha256": "dbdfb0aa59bda922a1b95e14b0c621db5ae9542810aeb3298b4d5e9fd549bb46",
+      "workspace_sha256": "dbdfb0aa59bda922a1b95e14b0c621db5ae9542810aeb3298b4d5e9fd549bb46"
+    },
+    "libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl": {
+      "bytes": 1485,
+      "provenance": "byte_identical",
+      "sha256": "491835cc2eb6956f7ce3d1ee4e266377116168fe453e6529fe105e3b0333635d",
+      "workspace_sha256": "491835cc2eb6956f7ce3d1ee4e266377116168fe453e6529fe105e3b0333635d"
+    },
+    "libero/libero/bddl_files/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.bddl": {
+      "bytes": 2233,
+      "provenance": "byte_identical",
+      "sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8",
+      "workspace_sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8"
+    },
+    "libero/libero/bddl_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.bddl": {
+      "bytes": 1836,
+      "provenance": "byte_identical",
+      "sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+      "workspace_sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420"
+    },
+    "libero/libero/bddl_files/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.bddl": {
+      "bytes": 1551,
+      "provenance": "byte_identical",
+      "sha256": "ae1299a707d3e810096ad648948c517de40474bcdacca93a15e17d191e34454a",
+      "workspace_sha256": "ae1299a707d3e810096ad648948c517de40474bcdacca93a15e17d191e34454a"
+    },
+    "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl": {
+      "bytes": 2295,
+      "provenance": "byte_identical",
+      "sha256": "e27ab37f512fe42e35771d6130f531e6a9656929e7b4c60b348b81360cf5675d",
+      "workspace_sha256": "e27ab37f512fe42e35771d6130f531e6a9656929e7b4c60b348b81360cf5675d"
+    },
+    "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl": {
+      "bytes": 3284,
+      "provenance": "byte_identical",
+      "sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+      "workspace_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618"
+    },
+    "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.bddl": {
+      "bytes": 3267,
+      "provenance": "byte_identical",
+      "sha256": "3f552805c7ab34c44debcf38a48b8131d6fee3011dd86c039650b84e0f77d058",
+      "workspace_sha256": "3f552805c7ab34c44debcf38a48b8131d6fee3011dd86c039650b84e0f77d058"
+    },
+    "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl": {
+      "bytes": 2241,
+      "provenance": "byte_identical",
+      "sha256": "0c6749b920bff1e1efe47ffb0e0b801a3e6959a650e710f376dd2b812c74e865",
+      "workspace_sha256": "0c6749b920bff1e1efe47ffb0e0b801a3e6959a650e710f376dd2b812c74e865"
+    },
+    "libero/libero/bddl_files/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl": {
+      "bytes": 2458,
+      "provenance": "byte_identical",
+      "sha256": "dbc9464b424cdc9b771b92d0b8a8c185b1b539f6a4133b323dc858bcf8f6a9c2",
+      "workspace_sha256": "dbc9464b424cdc9b771b92d0b8a8c185b1b539f6a4133b323dc858bcf8f6a9c2"
+    },
+    "libero/libero/bddl_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.bddl": {
+      "bytes": 2055,
+      "provenance": "byte_identical",
+      "sha256": "07ca32c940d70c065e870452ef9c63e6dfa1d8506e6a86cf9b3763f652ba2d9f",
+      "workspace_sha256": "07ca32c940d70c065e870452ef9c63e6dfa1d8506e6a86cf9b3763f652ba2d9f"
+    },
+    "libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl": {
+      "bytes": 2943,
+      "provenance": "byte_identical",
+      "sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b",
+      "workspace_sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b"
+    },
+    "libero/libero/bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl": {
+      "bytes": 2998,
+      "provenance": "byte_identical",
+      "sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+      "workspace_sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757"
+    },
+    "libero/libero/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl": {
+      "bytes": 2964,
+      "provenance": "byte_identical",
+      "sha256": "26f22f8ad39a4b2b344b049115c45661a877fa0b4821fb78246725e7e87d8c0b",
+      "workspace_sha256": "26f22f8ad39a4b2b344b049115c45661a877fa0b4821fb78246725e7e87d8c0b"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl": {
+      "bytes": 2927,
+      "provenance": "byte_identical",
+      "sha256": "358b7781437e412c67d6a7648c1c28796b6b1bf117a25e61316cb8dfeb940e5b",
+      "workspace_sha256": "358b7781437e412c67d6a7648c1c28796b6b1bf117a25e61316cb8dfeb940e5b"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl": {
+      "bytes": 2961,
+      "provenance": "byte_identical",
+      "sha256": "c6812d6c988be830412aa6fc4801af04d60f8c4565d2625763b6a0f2b843a87f",
+      "workspace_sha256": "c6812d6c988be830412aa6fc4801af04d60f8c4565d2625763b6a0f2b843a87f"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl": {
+      "bytes": 2975,
+      "provenance": "byte_identical",
+      "sha256": "2ffba859a154f50c3c99ffb3420743fa5aa65c70bf7d4cd26f5bc81d07be5713",
+      "workspace_sha256": "2ffba859a154f50c3c99ffb3420743fa5aa65c70bf7d4cd26f5bc81d07be5713"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_cream_cheese_in_the_bowl.bddl": {
+      "bytes": 2948,
+      "provenance": "byte_identical",
+      "sha256": "81c54eace32b92466598103b3b6e8435ce90f10996ef18cec4a35fe6c4d31a98",
+      "workspace_sha256": "81c54eace32b92466598103b3b6e8435ce90f10996ef18cec4a35fe6c4d31a98"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl": {
+      "bytes": 2953,
+      "provenance": "byte_identical",
+      "sha256": "3d3ee18139056aa3780572cde17b1c50dc20ae0d299403f65e514e8471ba0e8e",
+      "workspace_sha256": "3d3ee18139056aa3780572cde17b1c50dc20ae0d299403f65e514e8471ba0e8e"
+    },
+    "libero/libero/bddl_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.bddl": {
+      "bytes": 2972,
+      "provenance": "byte_identical",
+      "sha256": "2ef6f403a8451e216af44158c1a6c975cf8e5058ad02d78367ac0be443d096fe",
+      "workspace_sha256": "2ef6f403a8451e216af44158c1a6c975cf8e5058ad02d78367ac0be443d096fe"
+    },
+    "libero/libero/bddl_files/libero_goal/turn_on_the_stove.bddl": {
+      "bytes": 2891,
+      "provenance": "byte_identical",
+      "sha256": "cbd2a0514d53226c5d09e17af40b22935d4cb6ff8fdaff0d55f555de1adecc13",
+      "workspace_sha256": "cbd2a0514d53226c5d09e17af40b22935d4cb6ff8fdaff0d55f555de1adecc13"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl": {
+      "bytes": 2123,
+      "provenance": "byte_identical",
+      "sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+      "workspace_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl": {
+      "bytes": 2144,
+      "provenance": "byte_identical",
+      "sha256": "8a7e37b76fce5621e649e260dbcfcec7ce2f9a055ca09a4f1ebaf5ca74a739c2",
+      "workspace_sha256": "8a7e37b76fce5621e649e260dbcfcec7ce2f9a055ca09a4f1ebaf5ca74a739c2"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_butter_and_place_it_in_the_basket.bddl": {
+      "bytes": 2108,
+      "provenance": "byte_identical",
+      "sha256": "5d8053b40ff33246fdbcc38548db84032c6bb647b4b88b6646d9cf6b73a5006c",
+      "workspace_sha256": "5d8053b40ff33246fdbcc38548db84032c6bb647b4b88b6646d9cf6b73a5006c"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl": {
+      "bytes": 2168,
+      "provenance": "byte_identical",
+      "sha256": "674ceabc400b7b16d46e8eaf678709d4a633235c7e0a80233775044fe38b19b0",
+      "workspace_sha256": "674ceabc400b7b16d46e8eaf678709d4a633235c7e0a80233775044fe38b19b0"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl": {
+      "bytes": 2114,
+      "provenance": "byte_identical",
+      "sha256": "7019f37ee158d67a21338a6df0c441dd8f84979b946b5e20bb49463ef0508ea2",
+      "workspace_sha256": "7019f37ee158d67a21338a6df0c441dd8f84979b946b5e20bb49463ef0508ea2"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket.bddl": {
+      "bytes": 2099,
+      "provenance": "byte_identical",
+      "sha256": "4a4e545483a3fe30cf0ef3dc05bfe5e6ad5e37c94b4376dfa73fe1b60e75b319",
+      "workspace_sha256": "4a4e545483a3fe30cf0ef3dc05bfe5e6ad5e37c94b4376dfa73fe1b60e75b319"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl": {
+      "bytes": 2102,
+      "provenance": "byte_identical",
+      "sha256": "9910aabf6717e8ba3e24a3f8500d9bce9ee075346ea6961e8fd766f1257d2996",
+      "workspace_sha256": "9910aabf6717e8ba3e24a3f8500d9bce9ee075346ea6961e8fd766f1257d2996"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl": {
+      "bytes": 2132,
+      "provenance": "byte_identical",
+      "sha256": "6298533e7bcfb83e40779a77fda39216e8cd53f22bf1af6388585dad0abb0b50",
+      "workspace_sha256": "6298533e7bcfb83e40779a77fda39216e8cd53f22bf1af6388585dad0abb0b50"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl": {
+      "bytes": 2129,
+      "provenance": "byte_identical",
+      "sha256": "024978e9e8f43a49b49d0965f4f426d364ce056307f0fcf5733dc4682fac437a",
+      "workspace_sha256": "024978e9e8f43a49b49d0965f4f426d364ce056307f0fcf5733dc4682fac437a"
+    },
+    "libero/libero/bddl_files/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl": {
+      "bytes": 2117,
+      "provenance": "byte_identical",
+      "sha256": "b1f4bb69d256a05f693838de46182bb0d3de0de68eec350df1b5b1e76f6c136d",
+      "workspace_sha256": "b1f4bb69d256a05f693838de46182bb0d3de0de68eec350df1b5b1e76f6c136d"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl": {
+      "bytes": 3035,
+      "provenance": "byte_identical",
+      "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+      "workspace_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl": {
+      "bytes": 3001,
+      "provenance": "byte_identical",
+      "sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5",
+      "workspace_sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl": {
+      "bytes": 3059,
+      "provenance": "byte_identical",
+      "sha256": "4371189e11d9fd29bb548ab9a8adcd741bb0ce41bb66c612672d0e8cb29a52a9",
+      "workspace_sha256": "4371189e11d9fd29bb548ab9a8adcd741bb0ce41bb66c612672d0e8cb29a52a9"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.bddl": {
+      "bytes": 3006,
+      "provenance": "byte_identical",
+      "sha256": "566c65596f3472e752e6522817bff51bbf3ce5159d7bec1d3554e5ead46b1e55",
+      "workspace_sha256": "566c65596f3472e752e6522817bff51bbf3ce5159d7bec1d3554e5ead46b1e55"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl": {
+      "bytes": 3011,
+      "provenance": "byte_identical",
+      "sha256": "c8fbb9effa27b947d04d26862d75273d93cac1806734e53836cd472a08aec1fe",
+      "workspace_sha256": "c8fbb9effa27b947d04d26862d75273d93cac1806734e53836cd472a08aec1fe"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl": {
+      "bytes": 3011,
+      "provenance": "byte_identical",
+      "sha256": "53a7516571412a2f46a27cbf8482d3b76dbad4221858c8f6b565d506c274e61d",
+      "workspace_sha256": "53a7516571412a2f46a27cbf8482d3b76dbad4221858c8f6b565d506c274e61d"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.bddl": {
+      "bytes": 2982,
+      "provenance": "byte_identical",
+      "sha256": "3d4ccf070c3d9883ae0676f2d888588f98c696ddad71b7694f47c379fc99ef36",
+      "workspace_sha256": "3d4ccf070c3d9883ae0676f2d888588f98c696ddad71b7694f47c379fc99ef36"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl": {
+      "bytes": 2983,
+      "provenance": "byte_identical",
+      "sha256": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940",
+      "workspace_sha256": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl": {
+      "bytes": 2991,
+      "provenance": "byte_identical",
+      "sha256": "dd11837141a30d874ebbbfaae20e91ecc67ec85ab3872ceb4cff3abfcbef7cb0",
+      "workspace_sha256": "dd11837141a30d874ebbbfaae20e91ecc67ec85ab3872ceb4cff3abfcbef7cb0"
+    },
+    "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl": {
+      "bytes": 3000,
+      "provenance": "byte_identical",
+      "sha256": "5293e759381b477e126beaf83d738542bbd4d93f522a3eead1066e612bad4a8c",
+      "workspace_sha256": "5293e759381b477e126beaf83d738542bbd4d93f522a3eead1066e612bad4a8c"
+    },
+    "libero/libero/benchmark/__init__.py": {
+      "bytes": 11025,
+      "provenance": "release_adjusted",
+      "sha256": "4f0a3dc6b117cf5f15c998cf190da44d3d446c26758f2cfe82ebc21b09a8a158",
+      "workspace_sha256": "d401142854aab0ca97807c453e044c67a078d4d9bd9c531323a80dbdd2839c5b"
+    },
+    "libero/libero/benchmark/libero_suite_task_map.py": {
+      "bytes": 336,
+      "provenance": "release_adjusted",
+      "sha256": "187ebf97c420177f292b632076dd85458922ea0a3ff1105e769bcc5b99817e1a",
+      "workspace_sha256": "41640d2f542169b400be7e94249e3b1f862e7500745dc318bab49b19576b31ac"
+    },
+    "libero/libero/benchmark/models/__init__.py": {
+      "bytes": 1970,
+      "provenance": "byte_identical",
+      "sha256": "2dd105b313c4e47f33eae75ca671bbc14d495d3a408c17f616d7425f76068f68",
+      "workspace_sha256": "2dd105b313c4e47f33eae75ca671bbc14d495d3a408c17f616d7425f76068f68"
+    },
+    "libero/libero/benchmark/models/base.py": {
+      "bytes": 10297,
+      "provenance": "byte_identical",
+      "sha256": "5efbe05b76ca0a920e05a5eac0ca33fa2a76b768af5c94ff272087a7211dce45",
+      "workspace_sha256": "5efbe05b76ca0a920e05a5eac0ca33fa2a76b768af5c94ff272087a7211dce45"
+    },
+    "libero/libero/benchmark/models/cogact_adapter.py": {
+      "bytes": 10644,
+      "provenance": "release_adjusted",
+      "sha256": "72058e9a7bb2535a84c1530ef59ad45e028427dd6e999a5153b23e15ef86cca1",
+      "workspace_sha256": "776dd95612184cfc62b916cf9b349a9e04285fe2bb04fad8bd4e115a8ed65f4d"
+    },
+    "libero/libero/benchmark/models/dexbotic_cogact_adapter.py": {
+      "bytes": 9562,
+      "provenance": "release_adjusted",
+      "sha256": "94fb8e587d550de11a21975e1a23332d043d89ab5cad09fa16bcde63d30d2c1c",
+      "workspace_sha256": "58b03a6694e0a6a84f9bb150e601ca546604a229bfe8d08b0ac2f97b41cbdf08"
+    },
+    "libero/libero/benchmark/models/groot_adapter.py": {
+      "bytes": 12900,
+      "provenance": "release_adjusted",
+      "sha256": "9d5ac48b01d3dc391546fb77ce456083144715aa0251cfe7049507144e7abc8b",
+      "workspace_sha256": "b83aa66c0c9a9895e373edc0b7218026421fce1c44d222b79eb1ad2b05eab4fa"
+    },
+    "libero/libero/benchmark/models/octo_adapter.py": {
+      "bytes": 5826,
+      "provenance": "release_adjusted",
+      "sha256": "d7412ce83d39830c202299c9dbffbf299e851616975ea5e95fd5a040289ec73a",
+      "workspace_sha256": "a28433fd2ee7065ffdb4a2c18836db6b3ff7a40dae84e12c65394f8d638195fb"
+    },
+    "libero/libero/benchmark/models/openvla_adapter.py": {
+      "bytes": 813,
+      "provenance": "byte_identical",
+      "sha256": "227ea03fa69beceaa0db24e8919a91297a92f7dbec6b09acb3047cf070801e2e",
+      "workspace_sha256": "227ea03fa69beceaa0db24e8919a91297a92f7dbec6b09acb3047cf070801e2e"
+    },
+    "libero/libero/benchmark/models/openvla_oft_adapter.py": {
+      "bytes": 865,
+      "provenance": "byte_identical",
+      "sha256": "7329c8314f4414f412b1b0769c8e5e61d796f1fff5cc9ba91544789bd2d0a862",
+      "workspace_sha256": "7329c8314f4414f412b1b0769c8e5e61d796f1fff5cc9ba91544789bd2d0a862"
+    },
+    "libero/libero/benchmark/models/pi05_adapter.py": {
+      "bytes": 905,
+      "provenance": "byte_identical",
+      "sha256": "fc2fd77fbb25326974e26a1224b9b95e5764767603742569e1b334b0da5faef8",
+      "workspace_sha256": "fc2fd77fbb25326974e26a1224b9b95e5764767603742569e1b334b0da5faef8"
+    },
+    "libero/libero/benchmark/models/pi0_adapter.py": {
+      "bytes": 1973,
+      "provenance": "byte_identical",
+      "sha256": "226694293105860aee1244ffb4c74b7ddbf7f427ee9c6afcf7d5c6ec4e588395",
+      "workspace_sha256": "226694293105860aee1244ffb4c74b7ddbf7f427ee9c6afcf7d5c6ec4e588395"
+    },
+    "libero/libero/benchmark/models/registry.py": {
+      "bytes": 8524,
+      "provenance": "byte_identical",
+      "sha256": "79370a43d540d3cd0cd764f242c40b05ee07d7fa45c411e35b18eb2776660c9b",
+      "workspace_sha256": "79370a43d540d3cd0cd764f242c40b05ee07d7fa45c411e35b18eb2776660c9b"
+    },
+    "libero/libero/benchmark/models/univla_adapter.py": {
+      "bytes": 10021,
+      "provenance": "release_adjusted",
+      "sha256": "0c8b47d47b70352fa9a73af4590b32ddff62abd28fa90ca3b6f26bc3e540713e",
+      "workspace_sha256": "533a2a9042e44566e2b33d56deb504c341f3c8d2e7d87d7698a143ee7689190b"
+    },
+    "libero/libero/benchmark/mu_creation.py": {
+      "bytes": 49217,
+      "provenance": "byte_identical",
+      "sha256": "1aca2195e1b5ffb91ff22becb08763a060697584d887dd65fa1bc40ec99558fa",
+      "workspace_sha256": "1aca2195e1b5ffb91ff22becb08763a060697584d887dd65fa1bc40ec99558fa"
+    },
+    "libero/libero/benchmark/multimodal_manifest.py": {
+      "bytes": 35794,
+      "provenance": "byte_identical",
+      "sha256": "4fa296379362d9327868535f8ebd9b7d9cef74f9a84acd4358f1965c94df015c",
+      "workspace_sha256": "4fa296379362d9327868535f8ebd9b7d9cef74f9a84acd4358f1965c94df015c"
+    },
+    "libero/libero/benchmark/paired_analysis.py": {
+      "bytes": 29756,
+      "provenance": "byte_identical",
+      "sha256": "ad4f09a0a1e1a9699c72cb484e423d027aa36dc3da214eadc6d9ef3c9401f5b5",
+      "workspace_sha256": "ad4f09a0a1e1a9699c72cb484e423d027aa36dc3da214eadc6d9ef3c9401f5b5"
+    },
+    "libero/libero/benchmark/vla_adapters.py": {
+      "bytes": 53022,
+      "provenance": "release_adjusted",
+      "sha256": "00521f017b003959bc7ac29d153021560cd0cf8cfbf17c38330f4fc331c5c146",
+      "workspace_sha256": "080daf9788d81d653c6fca362d3fffbcfeedb7bbbc099f859ca5201d32e9b10b"
+    },
+    "libero/libero/benchmark/vla_policy.py": {
+      "bytes": 7439,
+      "provenance": "byte_identical",
+      "sha256": "7ee44e9a31bae3ddfb00a095f5b2ecfe75283e4dd0a75a99f2af07919e222e46",
+      "workspace_sha256": "7ee44e9a31bae3ddfb00a095f5b2ecfe75283e4dd0a75a99f2af07919e222e46"
+    },
+    "libero/libero/envs/__init__.py": {
+      "bytes": 709,
+      "provenance": "byte_identical",
+      "sha256": "b2b3af8d3a091821c797fa1ee884b0451288493e6cc8345221ff105e13dd99f1",
+      "workspace_sha256": "b2b3af8d3a091821c797fa1ee884b0451288493e6cc8345221ff105e13dd99f1"
+    },
+    "libero/libero/envs/arenas/__init__.py": {
+      "bytes": 259,
+      "provenance": "byte_identical",
+      "sha256": "a148bff0a3b0eb37b1d9d22579fbf3b05c7a26753ea026f5621576aa3f82fcb1",
+      "workspace_sha256": "a148bff0a3b0eb37b1d9d22579fbf3b05c7a26753ea026f5621576aa3f82fcb1"
+    },
+    "libero/libero/envs/arenas/coffee_table_arena.py": {
+      "bytes": 1107,
+      "provenance": "byte_identical",
+      "sha256": "a1321848013495e1194c495eecb6c9da36e2260ce64ec636aea6f404e35abc04",
+      "workspace_sha256": "a1321848013495e1194c495eecb6c9da36e2260ce64ec636aea6f404e35abc04"
+    },
+    "libero/libero/envs/arenas/empty_arena.py": {
+      "bytes": 1087,
+      "provenance": "byte_identical",
+      "sha256": "1032b22ff518a37dd94609a525291082e1ac7151abc2d509e76b588625437260",
+      "workspace_sha256": "1032b22ff518a37dd94609a525291082e1ac7151abc2d509e76b588625437260"
+    },
+    "libero/libero/envs/arenas/kitchen_arena.py": {
+      "bytes": 5109,
+      "provenance": "byte_identical",
+      "sha256": "fab3692ad931ce3e910b318626cd3d1f8c67a0100fbdb9fb28b6118fe42ec8f1",
+      "workspace_sha256": "fab3692ad931ce3e910b318626cd3d1f8c67a0100fbdb9fb28b6118fe42ec8f1"
+    },
+    "libero/libero/envs/arenas/living_room_arena.py": {
+      "bytes": 1638,
+      "provenance": "byte_identical",
+      "sha256": "8267ca85d85a4b83815543f1f5405002da81b0462259c1ca45a146b612277581",
+      "workspace_sha256": "8267ca85d85a4b83815543f1f5405002da81b0462259c1ca45a146b612277581"
+    },
+    "libero/libero/envs/arenas/study_arena.py": {
+      "bytes": 4473,
+      "provenance": "byte_identical",
+      "sha256": "274c663111069f77795151667e962afaa78ab43ea45d206f6b202c8cfba40387",
+      "workspace_sha256": "274c663111069f77795151667e962afaa78ab43ea45d206f6b202c8cfba40387"
+    },
+    "libero/libero/envs/arenas/style.py": {
+      "bytes": 18999,
+      "provenance": "byte_identical",
+      "sha256": "0e3960b691dd2c36b3bc0920d83d37bc9edcb69b29d101459944fa5bad6f01c4",
+      "workspace_sha256": "0e3960b691dd2c36b3bc0920d83d37bc9edcb69b29d101459944fa5bad6f01c4"
+    },
+    "libero/libero/envs/arenas/table_arena.py": {
+      "bytes": 5102,
+      "provenance": "byte_identical",
+      "sha256": "a47a23d3736d35b34b279f90f267f9f3fa2426431a96c8f038d18ed44cc9a834",
+      "workspace_sha256": "a47a23d3736d35b34b279f90f267f9f3fa2426431a96c8f038d18ed44cc9a834"
+    },
+    "libero/libero/envs/base_object.py": {
+      "bytes": 645,
+      "provenance": "byte_identical",
+      "sha256": "88ee0d4b2a39f39437d97fb12ec08831cb5064e23a7456d2f882e3baab246f1a",
+      "workspace_sha256": "88ee0d4b2a39f39437d97fb12ec08831cb5064e23a7456d2f882e3baab246f1a"
+    },
+    "libero/libero/envs/bddl_base_domain.py": {
+      "bytes": 35576,
+      "provenance": "byte_identical",
+      "sha256": "f525690230dc60298fe89c14cfc1cf422acb76a9c1f7292fa53090012ccd182b",
+      "workspace_sha256": "f525690230dc60298fe89c14cfc1cf422acb76a9c1f7292fa53090012ccd182b"
+    },
+    "libero/libero/envs/bddl_utils.py": {
+      "bytes": 6232,
+      "provenance": "byte_identical",
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "workspace_sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c"
+    },
+    "libero/libero/envs/env_wrapper.py": {
+      "bytes": 33397,
+      "provenance": "byte_identical",
+      "sha256": "5963ec1efa544543badc09dd46e5556d8ad5685c38cadc561694a98c557b180f",
+      "workspace_sha256": "5963ec1efa544543badc09dd46e5556d8ad5685c38cadc561694a98c557b180f"
+    },
+    "libero/libero/envs/image_degradation.py": {
+      "bytes": 61772,
+      "provenance": "byte_identical",
+      "sha256": "7ea55e5fd56c6817a35b428b8c11032af669e8d30165bf2e7472b338ec8e3c68",
+      "workspace_sha256": "7ea55e5fd56c6817a35b428b8c11032af669e8d30165bf2e7472b338ec8e3c68"
+    },
+    "libero/libero/envs/image_degradation_origin.py": {
+      "bytes": 46345,
+      "provenance": "byte_identical",
+      "sha256": "19ba33481719ddcc285148a9a9810e26b34615b8a916fad6dc931d7085563f12",
+      "workspace_sha256": "19ba33481719ddcc285148a9a9810e26b34615b8a916fad6dc931d7085563f12"
+    },
+    "libero/libero/envs/multimodal_perturbations.py": {
+      "bytes": 61609,
+      "provenance": "byte_identical",
+      "sha256": "aa9ed2361aae5c36a367d004411c9c6a24ab7ca2ad1fba43a222504f4322cd25",
+      "workspace_sha256": "aa9ed2361aae5c36a367d004411c9c6a24ab7ca2ad1fba43a222504f4322cd25"
+    },
+    "libero/libero/envs/object_states/__init__.py": {
+      "bytes": 34,
+      "provenance": "byte_identical",
+      "sha256": "1fb9ad68a61066a7a4986f3f5f8610ba4d725b290e3d8944ab628d3e9f8a2d9f",
+      "workspace_sha256": "1fb9ad68a61066a7a4986f3f5f8610ba4d725b290e3d8944ab628d3e9f8a2d9f"
+    },
+    "libero/libero/envs/object_states/base_object_states.py": {
+      "bytes": 8215,
+      "provenance": "byte_identical",
+      "sha256": "ca6f53123336b6487bdb4feb02534ddb3a0627a4b847fe89da4460520ef01366",
+      "workspace_sha256": "ca6f53123336b6487bdb4feb02534ddb3a0627a4b847fe89da4460520ef01366"
+    },
+    "libero/libero/envs/objects/__init__.py": {
+      "bytes": 457,
+      "provenance": "byte_identical",
+      "sha256": "79437c02c9fe8077ef2eb246a6f7fe60e166dece8c66be548ea22b881f831956",
+      "workspace_sha256": "79437c02c9fe8077ef2eb246a6f7fe60e166dece8c66be548ea22b881f831956"
+    },
+    "libero/libero/envs/objects/articulated_objects.py": {
+      "bytes": 8126,
+      "provenance": "byte_identical",
+      "sha256": "f5187b0381d69a2a8736c1dcb646e5fa7c138a42950f92e30c21c2efaed52faa",
+      "workspace_sha256": "f5187b0381d69a2a8736c1dcb646e5fa7c138a42950f92e30c21c2efaed52faa"
+    },
+    "libero/libero/envs/objects/custom_objects.py": {
+      "bytes": 558503,
+      "provenance": "byte_identical",
+      "sha256": "30551a907a53ffa2af8fd76c61167e0972dbe3a273a6f0068aa99ada885f648e",
+      "workspace_sha256": "30551a907a53ffa2af8fd76c61167e0972dbe3a273a6f0068aa99ada885f648e"
+    },
+    "libero/libero/envs/objects/google_scanned_objects.py": {
+      "bytes": 2457,
+      "provenance": "byte_identical",
+      "sha256": "626e25dfa8b102f7f7b406ef6a997003f1308b48cf52e7c22762e9eb86a1ec4c",
+      "workspace_sha256": "626e25dfa8b102f7f7b406ef6a997003f1308b48cf52e7c22762e9eb86a1ec4c"
+    },
+    "libero/libero/envs/objects/hope_objects.py": {
+      "bytes": 6814,
+      "provenance": "byte_identical",
+      "sha256": "70ee607faf5dca4f69c5db96fbf79080990b7c39a0f08d99b074c67f0acbd62d",
+      "workspace_sha256": "70ee607faf5dca4f69c5db96fbf79080990b7c39a0f08d99b074c67f0acbd62d"
+    },
+    "libero/libero/envs/objects/site_object.py": {
+      "bytes": 3028,
+      "provenance": "byte_identical",
+      "sha256": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+      "workspace_sha256": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6"
+    },
+    "libero/libero/envs/objects/target_zones.py": {
+      "bytes": 3005,
+      "provenance": "byte_identical",
+      "sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+      "workspace_sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205"
+    },
+    "libero/libero/envs/objects/turbosquid_objects.py": {
+      "bytes": 5346,
+      "provenance": "byte_identical",
+      "sha256": "4de4205eabb588600fd9669f6ee6e2ef12e47e13d9b421257215d34f836f9804",
+      "workspace_sha256": "4de4205eabb588600fd9669f6ee6e2ef12e47e13d9b421257215d34f836f9804"
+    },
+    "libero/libero/envs/predicates/__init__.py": {
+      "bytes": 888,
+      "provenance": "byte_identical",
+      "sha256": "e059a52d635ae4bdfe0e4bd6f0a0ca9b53a04444b39b53664fffb38d0838679e",
+      "workspace_sha256": "e059a52d635ae4bdfe0e4bd6f0a0ca9b53a04444b39b53664fffb38d0838679e"
+    },
+    "libero/libero/envs/predicates/base_predicates.py": {
+      "bytes": 2650,
+      "provenance": "byte_identical",
+      "sha256": "319137e95330dbb22a266a8dceb8110f18413c2bf17461550222228c4bc310a1",
+      "workspace_sha256": "319137e95330dbb22a266a8dceb8110f18413c2bf17461550222228c4bc310a1"
+    },
+    "libero/libero/envs/problems/__init__.py": {
+      "bytes": 489,
+      "provenance": "byte_identical",
+      "sha256": "2d1980568bf81fe7c27f62ed59a2c0376722f726654eb07ced6ea8c6bce017bc",
+      "workspace_sha256": "2d1980568bf81fe7c27f62ed59a2c0376722f726654eb07ced6ea8c6bce017bc"
+    },
+    "libero/libero/envs/problems/libero_coffee_table_manipulation.py": {
+      "bytes": 18234,
+      "provenance": "byte_identical",
+      "sha256": "a05e5f00f706fe12776c42030fc048192e2dc8873504e374ea4ec362a1014713",
+      "workspace_sha256": "a05e5f00f706fe12776c42030fc048192e2dc8873504e374ea4ec362a1014713"
+    },
+    "libero/libero/envs/problems/libero_floor_manipulation.py": {
+      "bytes": 1391544,
+      "provenance": "byte_identical",
+      "sha256": "78dc749046cd3dfcbbb4f714abefd9c6e18bc3d19f84a2be46387e82c04f5c34",
+      "workspace_sha256": "78dc749046cd3dfcbbb4f714abefd9c6e18bc3d19f84a2be46387e82c04f5c34"
+    },
+    "libero/libero/envs/problems/libero_kitchen_tabletop_manipulation.py": {
+      "bytes": 1598591,
+      "provenance": "byte_identical",
+      "sha256": "7b8b2cd98ac778620c497251d99fe63cfecfeaafd31eb8adcf9d9e86eb23860e",
+      "workspace_sha256": "7b8b2cd98ac778620c497251d99fe63cfecfeaafd31eb8adcf9d9e86eb23860e"
+    },
+    "libero/libero/envs/problems/libero_living_room_tabletop_manipulation.py": {
+      "bytes": 1566126,
+      "provenance": "byte_identical",
+      "sha256": "f1feac4c0f2f75f5d29a304d56e0c553824d3c5591d9ee0a65d19cf98cdf175f",
+      "workspace_sha256": "f1feac4c0f2f75f5d29a304d56e0c553824d3c5591d9ee0a65d19cf98cdf175f"
+    },
+    "libero/libero/envs/problems/libero_study_tabletop_manipulation.py": {
+      "bytes": 1525951,
+      "provenance": "byte_identical",
+      "sha256": "b94754ffd74a236c64c049c806d129a8556162c6b5146fc3660f2c2130fc25a4",
+      "workspace_sha256": "b94754ffd74a236c64c049c806d129a8556162c6b5146fc3660f2c2130fc25a4"
+    },
+    "libero/libero/envs/problems/libero_tabletop_manipulation.py": {
+      "bytes": 1517828,
+      "provenance": "byte_identical",
+      "sha256": "6f97cfbaaea1fed9c7ba2711b75558ae97d3559d5199d15edeef0ff38648b0ba",
+      "workspace_sha256": "6f97cfbaaea1fed9c7ba2711b75558ae97d3559d5199d15edeef0ff38648b0ba"
+    },
+    "libero/libero/envs/regions/__init__.py": {
+      "bytes": 871179,
+      "provenance": "byte_identical",
+      "sha256": "c1259231f5f2bf1499b684187c733db30503a6cc864de30df2513665f59c876f",
+      "workspace_sha256": "c1259231f5f2bf1499b684187c733db30503a6cc864de30df2513665f59c876f"
+    },
+    "libero/libero/envs/regions/base_region_sampler.py": {
+      "bytes": 36263,
+      "provenance": "byte_identical",
+      "sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+      "workspace_sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d"
+    },
+    "libero/libero/envs/regions/object_property_sampler.py": {
+      "bytes": 4476,
+      "provenance": "byte_identical",
+      "sha256": "051fbce5a9aadcdf26bd42b447c1b677e610e0e539132807a3ffb578b6feab60",
+      "workspace_sha256": "051fbce5a9aadcdf26bd42b447c1b677e610e0e539132807a3ffb578b6feab60"
+    },
+    "libero/libero/envs/regions/workspace_region_sampler.py": {
+      "bytes": 9770,
+      "provenance": "byte_identical",
+      "sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+      "workspace_sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75"
+    },
+    "libero/libero/envs/robots/__init__.py": {
+      "bytes": 58873,
+      "provenance": "byte_identical",
+      "sha256": "9a73aa9ea03903b1f653c475523eb471ad7cc2a1cccf9b0ed781f1f54e6813e4",
+      "workspace_sha256": "9a73aa9ea03903b1f653c475523eb471ad7cc2a1cccf9b0ed781f1f54e6813e4"
+    },
+    "libero/libero/envs/robots/mounted_panda.py": {
+      "bytes": 127158,
+      "provenance": "byte_identical",
+      "sha256": "4e566d72262a45fca93609092fcfd9b8e4ad3360dc0fc24f59416eaa738144e7",
+      "workspace_sha256": "4e566d72262a45fca93609092fcfd9b8e4ad3360dc0fc24f59416eaa738144e7"
+    },
+    "libero/libero/envs/robots/new_init.py": {
+      "bytes": 6493,
+      "provenance": "byte_identical",
+      "sha256": "e353ad811ae7d1e02bea163c1b216e723f503c5e03714a6d8e014271ec79eec7",
+      "workspace_sha256": "e353ad811ae7d1e02bea163c1b216e723f503c5e03714a6d8e014271ec79eec7"
+    },
+    "libero/libero/envs/robots/new_register.py": {
+      "bytes": 1377,
+      "provenance": "byte_identical",
+      "sha256": "3c0afe7fc1bc3d55f114106e9f0184d8f52b74b9a45236b5293c253b55135e5d",
+      "workspace_sha256": "3c0afe7fc1bc3d55f114106e9f0184d8f52b74b9a45236b5293c253b55135e5d"
+    },
+    "libero/libero/envs/robots/on_the_ground_panda.py": {
+      "bytes": 131172,
+      "provenance": "byte_identical",
+      "sha256": "8e58f81760f11bbeb23cd165fabe37eaef024348cdf547fc9c84ca861a437a5a",
+      "workspace_sha256": "8e58f81760f11bbeb23cd165fabe37eaef024348cdf547fc9c84ca861a437a5a"
+    },
+    "libero/libero/envs/textures.py": {
+      "bytes": 2985,
+      "provenance": "byte_identical",
+      "sha256": "bcc631c6da38a148db316862d847222361ddc0416277dd6c860c70a3c437bf17",
+      "workspace_sha256": "bcc631c6da38a148db316862d847222361ddc0416277dd6c860c70a3c437bf17"
+    },
+    "libero/libero/envs/utils.py": {
+      "bytes": 12174,
+      "provenance": "byte_identical",
+      "sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a",
+      "workspace_sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a"
+    },
+    "libero/libero/envs/venv.py": {
+      "bytes": 35315,
+      "provenance": "byte_identical",
+      "sha256": "a970353a592190152f313424738b05457f8e10cbafc7303c756b85aa9425d1e7",
+      "workspace_sha256": "a970353a592190152f313424738b05457f8e10cbafc7303c756b85aa9425d1e7"
+    },
+    "libero/libero/init_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.pruned_init": {
+      "bytes": 22959,
+      "provenance": "byte_identical",
+      "sha256": "02a8401f8d59f5447fc8c5a16f4c158dd8c426c3eaed6779927a2a53e9abf3c5",
+      "workspace_sha256": "02a8401f8d59f5447fc8c5a16f4c158dd8c426c3eaed6779927a2a53e9abf3c5"
+    },
+    "libero/libero/init_files/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.pruned_init": {
+      "bytes": 24815,
+      "provenance": "byte_identical",
+      "sha256": "e98ded151f64a036c74c872336dd09b968c379f3c9db7bc333aba37e7c235b86",
+      "workspace_sha256": "e98ded151f64a036c74c872336dd09b968c379f3c9db7bc333aba37e7c235b86"
+    },
+    "libero/libero/init_files/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.pruned_init": {
+      "bytes": 23663,
+      "provenance": "byte_identical",
+      "sha256": "6b75c8d4d1e1c40b5d99c78ceea380d99ccffb0a484a4cb2d3153488a0afbbe2",
+      "workspace_sha256": "6b75c8d4d1e1c40b5d99c78ceea380d99ccffb0a484a4cb2d3153488a0afbbe2"
+    },
+    "libero/libero/init_files/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.pruned_init": {
+      "bytes": 22831,
+      "provenance": "byte_identical",
+      "sha256": "44f992e911c84a1340589510ecdaf947a4872966f7678c8364d8bb5d13dc4dac",
+      "workspace_sha256": "44f992e911c84a1340589510ecdaf947a4872966f7678c8364d8bb5d13dc4dac"
+    },
+    "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.pruned_init": {
+      "bytes": 40879,
+      "provenance": "byte_identical",
+      "sha256": "2113ea5923fcbbe1b57b428383934496072f062729d0b72d3021573d55d25abc",
+      "workspace_sha256": "2113ea5923fcbbe1b57b428383934496072f062729d0b72d3021573d55d25abc"
+    },
+    "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.pruned_init": {
+      "bytes": 58927,
+      "provenance": "byte_identical",
+      "sha256": "1899fe54c51e24a41d5f9e32254730d6777f4894ab68e0e873f1fa7ae2062030",
+      "workspace_sha256": "1899fe54c51e24a41d5f9e32254730d6777f4894ab68e0e873f1fa7ae2062030"
+    },
+    "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.pruned_init": {
+      "bytes": 58991,
+      "provenance": "byte_identical",
+      "sha256": "f8ac06ea8f43bb328d40cba1e6a9767da2f8f5386fd7ff3f845c64a96bf6d2ce",
+      "workspace_sha256": "f8ac06ea8f43bb328d40cba1e6a9767da2f8f5386fd7ff3f845c64a96bf6d2ce"
+    },
+    "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.pruned_init": {
+      "bytes": 41775,
+      "provenance": "byte_identical",
+      "sha256": "b6f20784b381c75d715f4fdaadda1fb460cbe24adcbad76f381a009419b8474e",
+      "workspace_sha256": "b6f20784b381c75d715f4fdaadda1fb460cbe24adcbad76f381a009419b8474e"
+    },
+    "libero/libero/init_files/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.pruned_init": {
+      "bytes": 35119,
+      "provenance": "byte_identical",
+      "sha256": "6e811394c4ff9a43ae23515d8512e9b657c04344b94dd5baed121b595490514f",
+      "workspace_sha256": "6e811394c4ff9a43ae23515d8512e9b657c04344b94dd5baed121b595490514f"
+    },
+    "libero/libero/init_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.pruned_init": {
+      "bytes": 22831,
+      "provenance": "byte_identical",
+      "sha256": "6cd3937ba18d64e72223222af36888d26ea201840415adbc4dae590454d0a5a8",
+      "workspace_sha256": "6cd3937ba18d64e72223222af36888d26ea201840415adbc4dae590454d0a5a8"
+    },
+    "libero/libero/init_files/libero_goal/open_the_middle_drawer_of_the_cabinet.pruned_init": {
+      "bytes": 37615,
+      "provenance": "byte_identical",
+      "sha256": "977efe1216bee72bb4e9fa9ec4be1bcfe37fb00ece815eac117feba019b34b9f",
+      "workspace_sha256": "977efe1216bee72bb4e9fa9ec4be1bcfe37fb00ece815eac117feba019b34b9f"
+    },
+    "libero/libero/init_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "1cd5354ade9ab9f323a518515f961df96123b7daeca017df1f62d3e9ff18794f",
+      "workspace_sha256": "1cd5354ade9ab9f323a518515f961df96123b7daeca017df1f62d3e9ff18794f"
+    },
+    "libero/libero/init_files/libero_goal/push_the_plate_to_the_front_of_the_stove.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "794beed679b18bbd7d9fb851c81877a974915ad63addff2d5ac5af0607fafac9",
+      "workspace_sha256": "794beed679b18bbd7d9fb851c81877a974915ad63addff2d5ac5af0607fafac9"
+    },
+    "libero/libero/init_files/libero_goal/put_the_bowl_on_the_plate.pruned_init": {
+      "bytes": 37615,
+      "provenance": "byte_identical",
+      "sha256": "ef3466ffad734754dc40eba1f6f5712e37aa46b9692c595e0da34f16d3a0c668",
+      "workspace_sha256": "ef3466ffad734754dc40eba1f6f5712e37aa46b9692c595e0da34f16d3a0c668"
+    },
+    "libero/libero/init_files/libero_goal/put_the_bowl_on_the_stove.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "7c1819725af8d08988078d6efb98ddb6dbefadb2e6d20df4ed23a2074f4d9ed1",
+      "workspace_sha256": "7c1819725af8d08988078d6efb98ddb6dbefadb2e6d20df4ed23a2074f4d9ed1"
+    },
+    "libero/libero/init_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.pruned_init": {
+      "bytes": 37615,
+      "provenance": "byte_identical",
+      "sha256": "c0b7baf82f36f5304488bac91d788800a1c93d0a9fd19a73f448992d5366e145",
+      "workspace_sha256": "c0b7baf82f36f5304488bac91d788800a1c93d0a9fd19a73f448992d5366e145"
+    },
+    "libero/libero/init_files/libero_goal/put_the_cream_cheese_in_the_bowl.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "524de11d240f33b93d5218b1779a1ded1037950fcf865f07d0c0029cc48cf3f5",
+      "workspace_sha256": "524de11d240f33b93d5218b1779a1ded1037950fcf865f07d0c0029cc48cf3f5"
+    },
+    "libero/libero/init_files/libero_goal/put_the_wine_bottle_on_the_rack.pruned_init": {
+      "bytes": 37487,
+      "provenance": "byte_identical",
+      "sha256": "fa09aa4ade871c1c6be3dd8c93eb3437ea15190fd7dc73b8c986c8d2d3cfb062",
+      "workspace_sha256": "fa09aa4ade871c1c6be3dd8c93eb3437ea15190fd7dc73b8c986c8d2d3cfb062"
+    },
+    "libero/libero/init_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "b8c659d17c722bf848065bec6b4d088ab8e90f48b5ae991b2f118b0f2b5bbe4b",
+      "workspace_sha256": "b8c659d17c722bf848065bec6b4d088ab8e90f48b5ae991b2f118b0f2b5bbe4b"
+    },
+    "libero/libero/init_files/libero_goal/turn_on_the_stove.pruned_init": {
+      "bytes": 37551,
+      "provenance": "byte_identical",
+      "sha256": "ed121db31d749647d70741c4c4ef0bd8e0876663986578795968e962d9b91340",
+      "workspace_sha256": "ed121db31d749647d70741c4c4ef0bd8e0876663986578795968e962d9b91340"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53039,
+      "provenance": "byte_identical",
+      "sha256": "b9023e5546b239cacb2aaa3c76df3b73c3de6f97500fea5e27a0db9827002a19",
+      "workspace_sha256": "b9023e5546b239cacb2aaa3c76df3b73c3de6f97500fea5e27a0db9827002a19"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53039,
+      "provenance": "byte_identical",
+      "sha256": "c524077b0c23006f28fc06760a5b5ab37eee67287b5329e84a34b0a8bd599b4a",
+      "workspace_sha256": "c524077b0c23006f28fc06760a5b5ab37eee67287b5329e84a34b0a8bd599b4a"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_butter_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53551,
+      "provenance": "byte_identical",
+      "sha256": "f0925a8653c5902c5a4d78a2053365382ad7d05be7f059abe19c2004ffc5dc59",
+      "workspace_sha256": "f0925a8653c5902c5a4d78a2053365382ad7d05be7f059abe19c2004ffc5dc59"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53935,
+      "provenance": "byte_identical",
+      "sha256": "1124189363e76609da182dd92217cd02c41be58e88c42e3949d23ba160da75a5",
+      "workspace_sha256": "1124189363e76609da182dd92217cd02c41be58e88c42e3949d23ba160da75a5"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53359,
+      "provenance": "byte_identical",
+      "sha256": "5ea5483bca8abd80a8f1935e2c60570d60eaaf6a985c283d62805b46fb76aa94",
+      "workspace_sha256": "5ea5483bca8abd80a8f1935e2c60570d60eaaf6a985c283d62805b46fb76aa94"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53295,
+      "provenance": "byte_identical",
+      "sha256": "b987f7b11e8f9b47353cd7882e1da38ecdf6ec9715ad8a84346583ea71049fd3",
+      "workspace_sha256": "b987f7b11e8f9b47353cd7882e1da38ecdf6ec9715ad8a84346583ea71049fd3"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_milk_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 52399,
+      "provenance": "byte_identical",
+      "sha256": "4a86269faf4c98baff4c1428997ac828d00c56922a9a131be94e19b6027e1db2",
+      "workspace_sha256": "4a86269faf4c98baff4c1428997ac828d00c56922a9a131be94e19b6027e1db2"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 52975,
+      "provenance": "byte_identical",
+      "sha256": "35b19ffab1fe08c6457ebd732c37d04b9bc0d22b7ce7de015986092ddddea151",
+      "workspace_sha256": "35b19ffab1fe08c6457ebd732c37d04b9bc0d22b7ce7de015986092ddddea151"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53423,
+      "provenance": "byte_identical",
+      "sha256": "6f6793ee550419a4a79dcb6ac83a9ba7bbf5e76e92fef26b82b6a7a10f72b04a",
+      "workspace_sha256": "6f6793ee550419a4a79dcb6ac83a9ba7bbf5e76e92fef26b82b6a7a10f72b04a"
+    },
+    "libero/libero/init_files/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.pruned_init": {
+      "bytes": 53487,
+      "provenance": "byte_identical",
+      "sha256": "2326da7ccacd3ebc75d80847f92d2e310b537b8dbbd8a76840a29b13f00f9a65",
+      "workspace_sha256": "2326da7ccacd3ebc75d80847f92d2e310b537b8dbbd8a76840a29b13f00f9a65"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44271,
+      "provenance": "byte_identical",
+      "sha256": "cbbc73792ce546c9bec181fd328a411d3183074840b282671dee481511381d0a",
+      "workspace_sha256": "cbbc73792ce546c9bec181fd328a411d3183074840b282671dee481511381d0a"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 43951,
+      "provenance": "byte_identical",
+      "sha256": "27d5b81d739f969e40c72b6c88699e57a91ea61209946b21c593aae5990689cb",
+      "workspace_sha256": "27d5b81d739f969e40c72b6c88699e57a91ea61209946b21c593aae5990689cb"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44591,
+      "provenance": "byte_identical",
+      "sha256": "deef3df529e0bb57658b973bbb3baf02b02922db065c025a73ebfcd11eb54d46",
+      "workspace_sha256": "deef3df529e0bb57658b973bbb3baf02b02922db065c025a73ebfcd11eb54d46"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44335,
+      "provenance": "byte_identical",
+      "sha256": "ab86fb7b5942dc0fec762eae57e72bf636106b1c10ad8ce57227723d8eb9a81b",
+      "workspace_sha256": "ab86fb7b5942dc0fec762eae57e72bf636106b1c10ad8ce57227723d8eb9a81b"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44079,
+      "provenance": "byte_identical",
+      "sha256": "f43df2d80042130ac8770590d83f1a1e6fd4df7479aebc392aa2ed6e3bd0b83e",
+      "workspace_sha256": "f43df2d80042130ac8770590d83f1a1e6fd4df7479aebc392aa2ed6e3bd0b83e"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44207,
+      "provenance": "byte_identical",
+      "sha256": "9b6927b6ef03460ab055141e1a1154ad85e5e290058d8ed3a8a314aff911f864",
+      "workspace_sha256": "9b6927b6ef03460ab055141e1a1154ad85e5e290058d8ed3a8a314aff911f864"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44143,
+      "provenance": "byte_identical",
+      "sha256": "0627f5f5ce3ef23be546571012be8ef603d93bcb4032bc80feb34937ba580140",
+      "workspace_sha256": "0627f5f5ce3ef23be546571012be8ef603d93bcb4032bc80feb34937ba580140"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44079,
+      "provenance": "byte_identical",
+      "sha256": "2d2c50b7dcbf861fffa94d576f217ed34153e57487010d7a109a220d4d97189b",
+      "workspace_sha256": "2d2c50b7dcbf861fffa94d576f217ed34153e57487010d7a109a220d4d97189b"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44335,
+      "provenance": "byte_identical",
+      "sha256": "ea9cba2814bc166f3682f3f5a97329467839bcf584069cd419191b6c17adae25",
+      "workspace_sha256": "ea9cba2814bc166f3682f3f5a97329467839bcf584069cd419191b6c17adae25"
+    },
+    "libero/libero/init_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.pruned_init": {
+      "bytes": 44335,
+      "provenance": "byte_identical",
+      "sha256": "08b0ac928dcc524a66d963851a6a4eece9aeb782b38466006e403a70e3287867",
+      "workspace_sha256": "08b0ac928dcc524a66d963851a6a4eece9aeb782b38466006e403a70e3287867"
+    },
+    "libero/libero/utils/__init__.py": {
+      "bytes": 1738,
+      "provenance": "byte_identical",
+      "sha256": "fb382c7a116e6b9da49c6b8c53209f7a2825a12a640f3b007b663435ae19ce46",
+      "workspace_sha256": "fb382c7a116e6b9da49c6b8c53209f7a2825a12a640f3b007b663435ae19ce46"
+    },
+    "libero/libero/utils/bddl_generation_utils.py": {
+      "bytes": 13546,
+      "provenance": "byte_identical",
+      "sha256": "2ff3fe4d5c72358970f6e3a1f38ceabe6098b92949d5fc8b1c209db74085eca8",
+      "workspace_sha256": "2ff3fe4d5c72358970f6e3a1f38ceabe6098b92949d5fc8b1c209db74085eca8"
+    },
+    "libero/libero/utils/dataset_utils.py": {
+      "bytes": 3877,
+      "provenance": "byte_identical",
+      "sha256": "e082f99790ebaabb65b762fb59727b93f3ca7addb3b0d3fea56dfe9cec97c81a",
+      "workspace_sha256": "e082f99790ebaabb65b762fb59727b93f3ca7addb3b0d3fea56dfe9cec97c81a"
+    },
+    "libero/libero/utils/download_utils.py": {
+      "bytes": 8877,
+      "provenance": "byte_identical",
+      "sha256": "614d4233e633bd3ba98377bcad90f38f70b5b8218b1825dda2b943d4ba302dbc",
+      "workspace_sha256": "614d4233e633bd3ba98377bcad90f38f70b5b8218b1825dda2b943d4ba302dbc"
+    },
+    "libero/libero/utils/log_utils.py": {
+      "bytes": 1445,
+      "provenance": "byte_identical",
+      "sha256": "b1e0e938dba6c5d6273b4aee3c7489a486ee53b1e450e3efba8601547402d8e1",
+      "workspace_sha256": "b1e0e938dba6c5d6273b4aee3c7489a486ee53b1e450e3efba8601547402d8e1"
+    },
+    "libero/libero/utils/mu_utils.py": {
+      "bytes": 4520,
+      "provenance": "byte_identical",
+      "sha256": "98fd321045dc5687722c89a79e64a7a3583b47cbed948aebfac98e3243d18bc9",
+      "workspace_sha256": "98fd321045dc5687722c89a79e64a7a3583b47cbed948aebfac98e3243d18bc9"
+    },
+    "libero/libero/utils/object_utils.py": {
+      "bytes": 1876,
+      "provenance": "byte_identical",
+      "sha256": "e001887c73726b4ae87e6f2c4931135cc4e60d707b2dc668bb77360bef9b00b6",
+      "workspace_sha256": "e001887c73726b4ae87e6f2c4931135cc4e60d707b2dc668bb77360bef9b00b6"
+    },
+    "libero/libero/utils/task_generation_utils.py": {
+      "bytes": 3420,
+      "provenance": "byte_identical",
+      "sha256": "262c952f6484bbc2f39ee33e634662ed47b8e564509df737a3dbad01cb23301a",
+      "workspace_sha256": "262c952f6484bbc2f39ee33e634662ed47b8e564509df737a3dbad01cb23301a"
+    },
+    "libero/libero/utils/time_utils.py": {
+      "bytes": 318,
+      "provenance": "byte_identical",
+      "sha256": "b853805998ca83717dbf14e3d7e4e724fc3979b9ca18a3bd6c9bd25d8d7029de",
+      "workspace_sha256": "b853805998ca83717dbf14e3d7e4e724fc3979b9ca18a3bd6c9bd25d8d7029de"
+    },
+    "libero/libero/utils/utils.py": {
+      "bytes": 2257,
+      "provenance": "byte_identical",
+      "sha256": "30e78e4f05a9ef25d6ccf55e3d7ab5739b39f58c098a9ab91b78fb57919ea6ba",
+      "workspace_sha256": "30e78e4f05a9ef25d6ccf55e3d7ab5739b39f58c098a9ab91b78fb57919ea6ba"
+    },
+    "libero/libero/utils/video_utils.py": {
+      "bytes": 2965,
+      "provenance": "byte_identical",
+      "sha256": "bf049b7541a2df044f0338d00c8b005e4bc24cc79d698cc4683c457bac2ffc90",
+      "workspace_sha256": "bf049b7541a2df044f0338d00c8b005e4bc24cc79d698cc4683c457bac2ffc90"
+    },
+    "pyproject.toml": {
+      "bytes": 800,
+      "provenance": "release_only",
+      "sha256": "4117eefbaed0141193c9d923032d542ea3e44d16e5ee2e4ed042e996aa041f8d"
+    },
+    "requirements-sim.txt": {
+      "bytes": 274,
+      "provenance": "release_only",
+      "sha256": "81799503839589eb65093dfdebf8e3f75631b731f8977ecb385ff53292daa2cb"
+    },
+    "scripts/analyze_manifest.py": {
+      "bytes": 2132,
+      "provenance": "byte_identical",
+      "sha256": "b506b0d207cbd7f60d5a0509086c71f14da4e6d41187fb2bd18819604c3a5a46",
+      "workspace_sha256": "b506b0d207cbd7f60d5a0509086c71f14da4e6d41187fb2bd18819604c3a5a46"
+    },
+    "scripts/analyze_paired_results.py": {
+      "bytes": 20086,
+      "provenance": "release_adjusted",
+      "sha256": "ada306b1bca58280841ec6452dbe6724f6c852b9aab77d806b500fe9eb3492f8",
+      "workspace_sha256": "fee8c53892249137af2a6bb4ecab110f0d906607804be8e054ddc8ac90a893e9"
+    },
+    "scripts/configure_libero.py": {
+      "bytes": 2384,
+      "provenance": "release_only",
+      "sha256": "8f31c0c95ce52a79fdb8e9929a47fb744ebbab5c879a5ace2117e1e41e4dacd0"
+    },
+    "scripts/evaluate_multimodel.py": {
+      "bytes": 9854,
+      "provenance": "byte_identical",
+      "sha256": "c81f34c7d5fe3206ee065daa1fc3f56303dbf7715f0184b6a69bc31a499d9090",
+      "workspace_sha256": "c81f34c7d5fe3206ee065daa1fc3f56303dbf7715f0184b6a69bc31a499d9090"
+    },
+    "scripts/evaluate_vla.py": {
+      "bytes": 34374,
+      "provenance": "byte_identical",
+      "sha256": "9e365081cc837e7dd18cabc837e7954176c96809a6768f66c1f6ea88c851abcf",
+      "workspace_sha256": "9e365081cc837e7dd18cabc837e7954176c96809a6768f66c1f6ea88c851abcf"
+    },
+    "scripts/execute_benchmark.py": {
+      "bytes": 22866,
+      "provenance": "byte_identical",
+      "sha256": "90d798b68e6b7c60a172c7ae1f554454a5f429f04e9d29e3f0333595be8c4348",
+      "workspace_sha256": "90d798b68e6b7c60a172c7ae1f554454a5f429f04e9d29e3f0333595be8c4348"
+    },
+    "scripts/generate_benchmark_manifest.py": {
+      "bytes": 2596,
+      "provenance": "byte_identical",
+      "sha256": "2a7d117329c9c264e435a4be865c7c369486f597acd721d3dd10c14379d1dec4",
+      "workspace_sha256": "2a7d117329c9c264e435a4be865c7c369486f597acd721d3dd10c14379d1dec4"
+    },
+    "scripts/generate_calibration_subset.py": {
+      "bytes": 6351,
+      "provenance": "byte_identical",
+      "sha256": "7d011340141de0330f92e4cd0e5aacf422be3fcead7e03212ad3692819184de4",
+      "workspace_sha256": "7d011340141de0330f92e4cd0e5aacf422be3fcead7e03212ad3692819184de4"
+    },
+    "scripts/model_registry.py": {
+      "bytes": 2814,
+      "provenance": "byte_identical",
+      "sha256": "2b66cae7d84c8799cf23c679b3abf7e2560b309026bde045dc5ac597ab030da4",
+      "workspace_sha256": "2b66cae7d84c8799cf23c679b3abf7e2560b309026bde045dc5ac597ab030da4"
+    },
+    "scripts/run_headless.py": {
+      "bytes": 9638,
+      "provenance": "byte_identical",
+      "sha256": "37eda508c6f4c5d1e123d4bc8cfa01bd34af5c8736610779aa982dcb34296670",
+      "workspace_sha256": "37eda508c6f4c5d1e123d4bc8cfa01bd34af5c8736610779aa982dcb34296670"
+    },
+    "scripts/serve_groot_benchmark.py": {
+      "bytes": 1649,
+      "provenance": "byte_identical",
+      "sha256": "2cb6a4ed524d2a18f736406c9504b83e80acbf30fd64e9803f8be134e9794636",
+      "workspace_sha256": "2cb6a4ed524d2a18f736406c9504b83e80acbf30fd64e9803f8be134e9794636"
+    },
+    "scripts/verify_release.py": {
+      "bytes": 1074,
+      "provenance": "release_only",
+      "sha256": "56d19de7680931ac038ed9f03bfa054179cd425462aa6bb09915e363c618a452"
+    },
+    "tests/test_benchmark_manifest.py": {
+      "bytes": 5387,
+      "provenance": "byte_identical",
+      "sha256": "5161f0a7d0ee009e5bd56be532274f1e53344e5e18a4e302b9a6c18eb74b30b6",
+      "workspace_sha256": "5161f0a7d0ee009e5bd56be532274f1e53344e5e18a4e302b9a6c18eb74b30b6"
+    },
+    "tests/test_calibration_subset.py": {
+      "bytes": 1263,
+      "provenance": "byte_identical",
+      "sha256": "16fa905d63629f3ca6f599214bd8b75fe51a4d998863e049142477038eaac9a8",
+      "workspace_sha256": "16fa905d63629f3ca6f599214bd8b75fe51a4d998863e049142477038eaac9a8"
+    },
+    "tests/test_execution_contract.py": {
+      "bytes": 9113,
+      "provenance": "byte_identical",
+      "sha256": "227dc688267b5f725c09a344a0cb27226209f11fbb597767609c2fc9c75e18f8",
+      "workspace_sha256": "227dc688267b5f725c09a344a0cb27226209f11fbb597767609c2fc9c75e18f8"
+    },
+    "tests/test_model_registry.py": {
+      "bytes": 5363,
+      "provenance": "byte_identical",
+      "sha256": "52f0a70dd80e7e3f54259604b9410696f3a5786e6feaf0f0825805c34a4b0815",
+      "workspace_sha256": "52f0a70dd80e7e3f54259604b9410696f3a5786e6feaf0f0825805c34a4b0815"
+    },
+    "tests/test_multimodel_runtime.py": {
+      "bytes": 8974,
+      "provenance": "byte_identical",
+      "sha256": "f149ab7808a95fb0d30532836e80ac70f019f7b025d87128e8a10780eb75f19b",
+      "workspace_sha256": "f149ab7808a95fb0d30532836e80ac70f019f7b025d87128e8a10780eb75f19b"
+    },
+    "tests/test_paired_analysis.py": {
+      "bytes": 10398,
+      "provenance": "byte_identical",
+      "sha256": "e8112ae16786614989bf6b27cecd6bafc490791071ca26e926348aea57e2695f",
+      "workspace_sha256": "e8112ae16786614989bf6b27cecd6bafc490791071ca26e926348aea57e2695f"
+    },
+    "tests/test_vla_evaluation.py": {
+      "bytes": 12008,
+      "provenance": "byte_identical",
+      "sha256": "3b9cf18560d68492abada39d3e934d7095245441b9fa56e184b7d9d1e19d357c",
+      "workspace_sha256": "3b9cf18560d68492abada39d3e934d7095245441b9fa56e184b7d9d1e19d357c"
+    }
+  },
+  "manifest_sha256": "2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89",
+  "schema_version": "libero-mor-release-integrity-v1",
+  "scope": "Public payload only; this inventory excludes itself and generated runtime files.",
+  "summary": {
+    "bddl_tasks": 40,
+    "bytes": 32143464,
+    "files": 206,
+    "paired_initial_state_files": 40,
+    "perturbed_episodes": 13200,
+    "provenance_counts": {
+      "byte_identical": 179,
+      "release_adjusted": 12,
+      "release_only": 15
+    },
+    "unique_clean_episodes": 200
+  },
+  "unchanged_core_files": [
+    "benchmark_manifest.json",
+    "libero/libero/benchmark/multimodal_manifest.py",
+    "libero/libero/envs/multimodal_perturbations.py",
+    "libero/libero/benchmark/paired_analysis.py",
+    "libero/libero/envs/env_wrapper.py",
+    "libero/libero/envs/bddl_base_domain.py",
+    "scripts/execute_benchmark.py",
+    "scripts/evaluate_vla.py"
+  ],
+  "upstream_workspace_base": "4976dc3"
+}

@@ -1,0 +1,23 @@
+schema_version: multimodel-evaluation-config-v1
+
+benchmark:
+  manifest: benchmark_manifest.json
+
+models:
+  - openvla
+  - openvla_oft
+  - pi0
+  - pi05
+  - octo
+  - cogact
+  - groot_n1
+  - univla
+
+evaluation:
+  paired: true
+  save_video: false
+  # A bounded value is required for an execution run.  The first interface
+  # phase only validates this config and does not start rollouts.
+  max_episodes: 1
+  condition: paired
+  output_dir: results/multimodel

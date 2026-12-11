@@ -1,0 +1,26 @@
+benchmark:
+  name: libero_multimodal_robustness_small
+  seed: 2026
+  suites:
+    - libero_spatial
+    - libero_object
+    - libero_goal
+    - libero_10
+  # One representative failure from every modality for pipeline validation.
+  perturbations:
+    - gaussian_noise
+    - paraphrase
+    - joint_state_noise
+    - action_execution_noise
+    - object_dynamics
+
+sampling:
+  num_tasks_per_suite: 2
+  task_selection: seeded
+  num_seeds: 2
+  severities:
+    - easy
+    - medium
+    - hard
+  init_states_per_task: 50
+

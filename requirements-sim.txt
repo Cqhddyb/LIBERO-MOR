@@ -1,0 +1,13 @@
+# Reference simulator stack (Python 3.10). Install PyTorch separately for your GPU.
+numpy==1.24.3
+mujoco==3.4.0
+robosuite==1.4.1
+robomimic==0.2.0
+bddl==1.0.1
+easydict==1.9
+opencv-python==4.6.0.66
+scipy==1.13.1
+scikit-image==0.25.2
+matplotlib>=3.5
+cloudpickle>=2
+gym==0.25.2
