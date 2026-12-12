@@ -337,7 +337,7 @@ def compute_recovery_ratio(
     Returns ``None`` if the original drop ``sr_clean - sr_pert_base < min_gap`` (avoids noisy ratios).
     """
     gap = float(sr_clean) - float(sr_pert_base)
-    if gap < min_gap:
+    if gap + 1e-12 < min_gap:
         return None
     baseline = float(sr_pert_base) if sr_control is None else float(sr_control)
     return float((float(sr_intervened) - baseline) / gap)

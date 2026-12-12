@@ -47,7 +47,11 @@ from vla_diag_layer3.probes_ridge_gauge import (
     evaluate_dual_task_id_probe,
     fit_gauge_control_maps,
 )
-from vla_diag_layer3.run_stage3a import build_libero_policy_kwargs, run_synthetic_stage3a_demo
+from vla_diag_layer3.run_stage3a import (
+    aggregate_jsonl_to_layer3a_report,
+    build_libero_policy_kwargs,
+    run_synthetic_stage3a_demo,
+)
 from vla_diag_layer3.run_stage3d_zero import _make_synthetic_cache, run_synthetic_stage3d_demo
 from vla_diag_layer3.stage3a_controls import (
     ActionDelayScheduleController,
@@ -756,6 +760,49 @@ class TestFourTierUnifiedProbeDriverAndLayer0Addenda(unittest.TestCase):
         self.assertEqual(kw_oft["suite"], "libero_10")
         with self.assertRaises(ValueError):
             build_libero_policy_kwargs("openvla_oft", checkpoint="/ckpts/oft", suites=["libero_spatial", "libero_10"])
+
+    def test_stage3a_cross_operator_and_severity_baseline_resolution(self) -> None:
+        # 3A-3 contrasts proprio_dropout_hold against proprio_dropout_zero:p100_zero, and
+        # 3A-2 S3 (delay5_h1_drop_stale) contrasts against S2 delay3_h8_naive.
+        rows = []
+        for task_id in range(10):
+            for seed_idx in range(2):
+                base = {"model": "TestVLA", "suite": "libero_spatial", "task_id": task_id, "seed_index": seed_idx}
+                rows.append({**base, "condition": "clean", "operator": "clean", "severity": "S0", "control_id": "clean", "variant": "clean", "success": True})
+                rows.append({**base, "condition": "stage3a", "operator": "action_delay", "severity": "S2", "control_id": "3A-2", "variant": "delay3_h8_naive", "success": False})
+                rows.append({**base, "condition": "stage3a", "operator": "action_delay", "severity": "S3", "control_id": "3A-2", "variant": "delay5_h1_drop_stale", "success": True})
+                rows.append({**base, "condition": "stage3a", "operator": "proprio_dropout_zero", "severity": "S3", "control_id": "3A-3", "variant": "p100_zero", "success": False})
+                rows.append({**base, "condition": "stage3a", "operator": "proprio_dropout_hold", "severity": "S3", "control_id": "3A-3", "variant": "p100_clean_hold", "success": task_id < 8})
+                rows.append({**base, "condition": "stage3a", "operator": "distractor_instruction", "severity": "S1", "control_id": "3A-1", "variant": "v1_legacy_distractor", "success": False})
+                rows.append({**base, "condition": "stage3a", "operator": "distractor_instruction", "severity": "S1", "control_id": "3A-1", "variant": "punct_only", "success": True})
+                rows.append({**base, "condition": "stage3a", "operator": "distractor_instruction", "severity": "S1", "control_id": "3A-1", "variant": "distractor_normalized", "success": False})
+        rep = aggregate_jsonl_to_layer3a_report(rows, manifest_sha256="sha-test", n_bootstrap=200)
+        by_var = {r["variant"]: r for r in rep["records"]}
+        self.assertAlmostEqual(by_var["delay5_h1_drop_stale"]["sr_pert_base"], 0.0, places=6)
+        self.assertAlmostEqual(by_var["delay5_h1_drop_stale"]["r_eng"], 1.0, places=6)
+        self.assertEqual(by_var["delay5_h1_drop_stale"]["verdict_3a"], "Type A")
+        self.assertAlmostEqual(by_var["p100_clean_hold"]["sr_pert_base"], 0.0, places=6)
+        self.assertAlmostEqual(by_var["p100_clean_hold"]["r_eng"], 0.8, places=6)
+        self.assertEqual(by_var["p100_clean_hold"]["verdict_3a"], "Type A")
+
+        # Verify float-boundary min_gap=0.10 (0.75 - 0.65 = 0.09999999999999998 in IEEE-754)
+        self.assertAlmostEqual(compute_recovery_ratio(0.75, 0.65, 0.70) or -1.0, 0.5, places=6)
+
+        # Verify Stage 3A + Stage 3D report fusion (punct_only ablation MUST NOT falsely trigger Type A!)
+        from vla_diag_layer3.report_builder import merge_stage3a_and_3d_reports
+
+        fused = merge_stage3a_and_3d_reports(
+            stage3a_report=rep,
+            stage3d_reports=[],
+            manifest_v2_sha256="sha-test",
+            paradigm_by_model={"TestVLA": "flow_matching"},
+        )
+        self.assertEqual(fused["manifest_v2_sha256"], "sha-test")
+        self.assertEqual(fused["model_io_contracts_ref"], "artifacts/model_io_contracts.json")
+        by_op = {a["operator"]: a for a in fused["attributions"]}
+        self.assertEqual(by_op["action_delay"]["final_attribution_tag"], "Type A")
+        self.assertEqual(by_op["proprio_dropout_hold"]["final_attribution_tag"], "Type A")
+        self.assertEqual(by_op["distractor_instruction"]["final_attribution_tag"], "Pending-3B")
 
 
 if __name__ == "__main__":

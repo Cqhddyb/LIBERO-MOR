@@ -185,3 +185,103 @@ def format_stage3a_markdown_table(report: Mapping[str, Any]) -> str:
             f"{100.0 * r['sr_3a_fixed']:.1f}% | {reng_s} | {mp_s} | **{r['verdict_3a']}** |"
         )
     return "\n".join(lines) + "\n"
+
+
+# Only deployable zero-training fixes (not diagnostic ablation controls like `punct_only` or
+# `p100_small_noise` / single-view occlusion) may clear an operator as `[Type A]` in Layer 3 fusion.
+DEPLOYABLE_3A_FIX_VARIANTS: dict[str, frozenset[str]] = {
+    "3A-1": frozenset({"distractor_normalized"}),
+    "3A-2": frozenset({
+        "delay3_h1_naive",
+        "delay3_h4_naive",
+        "delay3_h4_drop_stale",
+        "delay5_h1_drop_stale",
+        "delay5_h4_ensemble",
+    }),
+    "3A-3": frozenset({"p100_clean_hold", "p100_train_mean"}),
+    "3A-4": frozenset(),
+}
+
+
+def merge_stage3a_and_3d_reports(
+    *,
+    stage3a_report: Mapping[str, Any] | None,
+    stage3d_reports: Sequence[Mapping[str, Any]],
+    manifest_v2_sha256: str,
+    model_io_contracts_ref: str = "artifacts/model_io_contracts.json",
+    paradigm_by_model: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Fuse Stage 3A control records and Stage 3D-Zero white-box JSONs into one Layer 3 report."""
+    paradigms = dict(paradigm_by_model or {})
+    # Group Stage 3A records per (model, operator), selecting best R_eng strictly among deployable fixes.
+    stage3a_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    if stage3a_report:
+        grouped_3a: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for rec in stage3a_report.get("records", []):
+            key = (str(rec["model"]), str(rec["operator"]))
+            grouped_3a.setdefault(key, []).append(dict(rec))
+        for key, recs in grouped_3a.items():
+            ctrl_id = str(recs[0].get("control_id", ""))
+            allowed_fixes = DEPLOYABLE_3A_FIX_VARIANTS.get(ctrl_id, frozenset())
+            deployable = [
+                r for r in recs
+                if str(r.get("variant")) in allowed_fixes and r.get("r_eng") is not None
+            ]
+            if deployable:
+                best = max(deployable, key=lambda r: float(r["r_eng"]))
+                best_r_eng = best["r_eng"]
+                best_verdict = best["verdict_3a"]
+                best_pass_to_3b = best["pass_to_3b"]
+            else:
+                best = recs[0]
+                best_r_eng = None
+                best_verdict = "Pending-3B"
+                best_pass_to_3b = True
+            stage3a_by_key[key] = {
+                "best_variant": best["variant"] if deployable else None,
+                "control_id": ctrl_id,
+                "severity": best["severity"],
+                "sr_clean": best["sr_clean"],
+                "sr_pert_base": best["sr_pert_base"],
+                "sr_3a_fixed": best["sr_3a_fixed"] if deployable else best["sr_pert_base"],
+                "r_eng": best_r_eng,
+                "r_eng_ci95": best["r_eng_ci95"] if deployable else None,
+                "mcnemar_p": best["mcnemar_p"] if deployable else None,
+                "verdict_3a": best_verdict,
+                "pass_to_3b": best_pass_to_3b,
+                "n_variants": len(recs),
+                "variants": recs,
+            }
+
+    stage3d_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    for rep in stage3d_reports:
+        for attr in rep.get("attributions", []):
+            key = (str(attr["model"]), str(attr["operator"]))
+            if attr.get("paradigm"):
+                paradigms.setdefault(str(attr["model"]), str(attr["paradigm"]))
+            stage3d_by_key[key] = dict(attr)
+
+    all_keys = sorted(set(stage3a_by_key.keys()) | set(stage3d_by_key.keys()))
+    attributions: list[dict[str, Any]] = []
+    for model, operator in all_keys:
+        s3a = stage3a_by_key.get((model, operator))
+        s3d_entry = stage3d_by_key.get((model, operator))
+        attributions.append(
+            build_attribution_entry(
+                model=model,
+                paradigm=paradigms.get(model, "unknown"),
+                operator=operator,
+                layer2_class=str(s3d_entry.get("layer2_class", "Class I")) if s3d_entry else "Class I",
+                stage3a=s3a,
+                stage3b=s3d_entry.get("stage3b") if s3d_entry else None,
+                stage3c=s3d_entry.get("stage3c") if s3d_entry else None,
+                stage3d_whitebox=s3d_entry.get("stage3d_whitebox") if s3d_entry else None,
+            )
+        )
+
+    return build_layer3_attribution_report(
+        attributions,
+        manifest_v2_sha256=manifest_v2_sha256,
+        model_io_contracts_ref=model_io_contracts_ref,
+    )
+

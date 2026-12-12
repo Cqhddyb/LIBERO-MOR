@@ -467,6 +467,16 @@ class GaugeInjectionHook:
             else:
                 return output
 
+            if hasattr(output, "last_hidden_state"):
+                try:
+                    return type(output)(**{**dict(output), "last_hidden_state": new_t})
+                except Exception:
+                    output.last_hidden_state = new_t
+                    return output
+            if isinstance(output, dict) and "last_hidden_state" in output:
+                cloned = dict(output)
+                cloned["last_hidden_state"] = new_t
+                return cloned
             if isinstance(output, tuple):
                 return (new_t,) + output[1:]
             if isinstance(output, list):
@@ -687,11 +697,27 @@ class UnifiedProbeDriver:
 
         return self
 
-    def predict_step(self, observation: Any) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Run one forward prediction step and return ``(action, canonical_probe_features)``."""
+    def predict_step(
+        self,
+        observation: Any,
+        *,
+        prefer_chunk: bool = False,
+    ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+        """Run one forward prediction step and return ``(action, canonical_probe_features)``.
+
+        When ``prefer_chunk=True`` and the policy exposes stateless ``predict_chunk(obs)``,
+        invokes ``predict_chunk`` so chunked policies execute a fresh forward pass without
+        consuming or corrupting their closed-loop action queue.
+        """
         if self.tier in {"pytorch", "intact_cuda_graph"}:
             assert self._hook_mgr is not None
-            action = np.asarray(self.policy.predict(observation), dtype=np.float32)
+            # Discard any stale activations captured during unprobed rollout steps.
+            self._hook_mgr.pop_step()
+            if prefer_chunk and hasattr(self.policy, "predict_chunk"):
+                chunk = np.asarray(self.policy.predict_chunk(observation), dtype=np.float32)
+                action = chunk[0] if chunk.ndim >= 2 else chunk
+            else:
+                action = np.asarray(self.policy.predict(observation), dtype=np.float32)
             feats = self._hook_mgr.pop_step()
             return action, feats
 

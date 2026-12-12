@@ -22,6 +22,11 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
+from .adapters_extra import (
+    ensure_non_interactive_libero_config,
+    load_layer3_policy,
+    quat2axisangle,
+)
 from .hooks_torch import (
     CANONICAL_CUTPOINTS,
     CutpointHookManager,
@@ -285,11 +290,11 @@ def run_synthetic_stage3d_demo(output_json: Path) -> dict[str, Any]:
 def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, Any]:
     """Run live Stage 3D-Zero feature capture, Shuffle Response, and Gauge Control on 5090-12~15."""
     if args.libero_repo:
+        ensure_non_interactive_libero_config(args.libero_repo, assets_dir=args.assets_dir)
         sys.path.insert(0, str(Path(args.libero_repo).resolve()))
     try:
         from libero.libero import benchmark as libero_benchmark  # type: ignore
         from libero.libero.benchmark.vla_adapters import make_vla_observation  # type: ignore
-        from libero.libero.benchmark.vla_policy import create_policy  # type: ignore
         from libero.libero.envs import OffScreenRenderEnv  # type: ignore
         from libero.libero.envs.multimodal_perturbations import (  # type: ignore
             apply_image_perturbation,
@@ -301,15 +306,15 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
             "on 5090-12~15, or run --mode analyze-cache / --mode synthetic-demo offline."
         ) from exc
 
-    policy_kwargs = build_libero_policy_kwargs(
+    policy = load_layer3_policy(
         args.policy,
         checkpoint=args.checkpoint,
         suites=args.suites,
         policy_kwargs_json=args.policy_kwargs,
         policy_target=args.policy_target,
         seed=args.seed,
+        build_kwargs_fn=build_libero_policy_kwargs,
     )
-    policy = create_policy(args.policy, **policy_kwargs)
     policy_name = args.model_name or getattr(policy, "name", args.policy)
 
     watchdog = VRAMWatchdog()
@@ -463,31 +468,30 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
                             max_steps = min(args.max_steps_per_ep, TASK_MAX_STEPS[suite])
                             for step_idx in range(max_steps):
                                 clean_obs = make_vla_observation(obs, language=task.language)
-                                pert_obs = _apply_obs_perturbation(clean_obs, ep_seed, step_idx)
+                                if step_idx % max(1, args.sample_stride) == 0:
+                                    pert_obs = _apply_obs_perturbation(clean_obs, ep_seed, step_idx)
+                                    a_clean, snap_clean = probe_driver.predict_step(clean_obs, prefer_chunk=True)
+                                    a_clean = a_clean.reshape(-1)
+                                    a_pert, snap_pert = probe_driver.predict_step(pert_obs, prefer_chunk=True)
+                                    a_pert = a_pert.reshape(-1)
+                                    if all(k in snap_clean and k in snap_pert for k in active_cps):
+                                        ep_ids.append(ep_counter)
+                                        t_ids.append(task_id)
+                                        suite_tags.append(suite)
+                                        for k in active_cps:
+                                            cp_clean_buf[k].append(snap_clean[k])
+                                            cp_pert_buf[k].append(snap_pert[k])
+                                        act_clean_buf.append(a_clean)
+                                        act_pert_buf.append(a_pert)
+                                        eef_pos = np.asarray(obs.get("robot0_eef_pos", np.zeros(3)), dtype=np.float32).reshape(-1)[:3]
+                                        eef_aa = quat2axisangle(np.asarray(obs.get("robot0_eef_quat", np.zeros(4)), dtype=np.float32))
+                                        eef_buf.append(np.concatenate([eef_pos, eef_aa], axis=0))
+                                        if len(shuffle_obs_sample) < args.shuffle_samples:
+                                            shuffle_obs_sample.append(pert_obs)
 
-                                a_clean, snap_clean = probe_driver.predict_step(clean_obs)
-                                a_clean = a_clean.reshape(-1)
-                                a_pert, snap_pert = probe_driver.predict_step(pert_obs)
-                                a_pert = a_pert.reshape(-1)
-
-                                if step_idx % max(1, args.sample_stride) == 0 and all(
-                                    k in snap_clean and k in snap_pert for k in active_cps
-                                ):
-                                    ep_ids.append(ep_counter)
-                                    t_ids.append(task_id)
-                                    suite_tags.append(suite)
-                                    for k in active_cps:
-                                        cp_clean_buf[k].append(snap_clean[k])
-                                        cp_pert_buf[k].append(snap_pert[k])
-                                    act_clean_buf.append(a_clean)
-                                    act_pert_buf.append(a_pert)
-                                    eef_pos = np.asarray(obs.get("robot0_eef_pos", np.zeros(3)), dtype=np.float32).reshape(-1)[:3]
-                                    eef_quat = np.asarray(obs.get("robot0_eef_quat", np.zeros(4)), dtype=np.float32).reshape(-1)[:3]
-                                    eef_buf.append(np.concatenate([eef_pos, eef_quat], axis=0))
-                                    if len(shuffle_obs_sample) < args.shuffle_samples:
-                                        shuffle_obs_sample.append(pert_obs)
-
-                                obs, _, done, _ = env.step(a_clean)
+                                # Step clean closed-loop trajectory without corrupting the policy chunk queue.
+                                a_rollout = np.asarray(policy.predict(clean_obs), dtype=np.float32).reshape(-1)
+                                obs, _, done, _ = env.step(a_rollout)
                                 if bool(env.check_success()) or done:
                                     break
                             ep_counter += 1
@@ -512,6 +516,7 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
                 "camera_height": args.camera_height,
                 "camera_width": args.camera_width,
                 "gate01_distractor_pool": 0,
+                "manifest_v2_sha256": str(args.manifest_sha256),
                 "vram": watchdog.check("post_collect"),
             },
         )
@@ -548,8 +553,16 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
                 "r_shuf_null": compute_recovery_ratio(sr_c, sr_p, sr_s),
             }
         if len(shuffle_obs_sample) >= 4:
+            if hasattr(policy, "predict_chunk"):
+                def _stateless_predict(o: Any) -> np.ndarray:
+                    ch = np.asarray(policy.predict_chunk(o), dtype=np.float32)
+                    return ch[0] if ch.ndim >= 2 else ch
+            else:
+                def _stateless_predict(o: Any) -> np.ndarray:
+                    policy.reset()
+                    return np.asarray(policy.predict(o), dtype=np.float32)
             res["condition_shuffle_delta_sep"] = run_condition_shuffle_probe(
-                policy.predict, shuffle_obs_sample, seed=args.seed
+                _stateless_predict, shuffle_obs_sample, seed=args.seed
             )
 
         entry = build_attribution_entry(
@@ -558,7 +571,11 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
             operator=args.operator,
             stage3d_whitebox=res,
         )
-        report = build_layer3_attribution_report([entry], manifest_v2_sha256=args.manifest_sha256)
+        report = build_layer3_attribution_report(
+            [entry],
+            manifest_v2_sha256=args.manifest_sha256,
+            model_io_contracts_ref=args.model_io_contracts_ref,
+        )
         write_json_artifact(report, args.output_json)
         return report
     finally:
@@ -571,6 +588,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--cache-path", type=Path, default=Path("artifacts/probe_cache.npz"))
     p.add_argument("--output-json", type=Path, default=Path("artifacts/layer3_attribution_report.json"))
     p.add_argument("--libero-repo", type=str, default=None)
+    p.add_argument("--assets-dir", type=str, default=None, help="Override LIBERO MuJoCo assets directory")
     p.add_argument("--policy", type=str, default="pi05")
     p.add_argument("--checkpoint", type=str, default=None)
     p.add_argument("--policy-kwargs", type=str, default=None, help="JSON dict forwarded to create_policy")
@@ -589,6 +607,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--camera-width", type=int, default=256)
     p.add_argument("--render-gpu-device-id", type=int, default=0)
     p.add_argument("--manifest-sha256", type=str, default="unpinned")
+    p.add_argument("--model-io-contracts-ref", type=str, default="artifacts/model_io_contracts.json")
     p.add_argument("--gauge-cutpoint", type=str, default="C1_vision_encoder")
     p.add_argument("--n-cal-episodes", type=int, default=64)
     p.add_argument("--gauge-pca-dim", type=int, default=128)
@@ -629,9 +648,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             operator=args.operator,
             stage3d_whitebox=res,
         )
+        eff_sha = (
+            args.manifest_sha256
+            if args.manifest_sha256 and args.manifest_sha256 != "unpinned"
+            else str(cache.metadata.get("manifest_v2_sha256", "unpinned"))
+        )
         report = build_layer3_attribution_report(
             [entry],
-            manifest_v2_sha256=str(cache.metadata.get("manifest_v2_sha256", "unpinned")),
+            manifest_v2_sha256=eff_sha,
+            model_io_contracts_ref=args.model_io_contracts_ref,
         )
         write_json_artifact(report, args.output_json)
         print(f"Wrote Stage 3D-Zero report -> {args.output_json}")

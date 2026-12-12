@@ -21,6 +21,7 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
+from .adapters_extra import ensure_non_interactive_libero_config, load_layer3_policy
 from .report_builder import (
     build_layer3a_report,
     format_stage3a_markdown_table,
@@ -120,13 +121,16 @@ def aggregate_jsonl_to_layer3a_report(
             )
             by_group.setdefault(key, []).append(r)
 
-    # Identify baseline perturbed condition per (model, operator, severity, control_id)
+    # Identify baseline perturbed condition per (model, control_id)
     base_variant_by_control = {
         "3A-1": "v1_legacy_distractor",
         "3A-2": "delay3_h8_naive",
         "3A-3": "p100_zero",
         "3A-4": "s2_dual_view",
     }
+    by_control_variant: dict[tuple[str, str, str], list[Mapping[str, Any]]] = {}
+    for (m, _op, _sev, c_id, var), g_rows in by_group.items():
+        by_control_variant.setdefault((m, c_id, var), []).extend(g_rows)
 
     records: list[dict[str, Any]] = []
     for (model, op, sev, ctrl_id, variant), fixed_rows in sorted(by_group.items()):
@@ -134,7 +138,11 @@ def aggregate_jsonl_to_layer3a_report(
         if not clean_rows:
             continue
         base_var = base_variant_by_control.get(ctrl_id)
-        base_rows = by_group.get((model, op, sev, ctrl_id, base_var or ""), fixed_rows)
+        base_rows = by_group.get((model, op, sev, ctrl_id, base_var or ""))
+        if not base_rows and base_var:
+            base_rows = by_control_variant.get((model, ctrl_id, base_var))
+        if not base_rows:
+            base_rows = fixed_rows
         agg = aggregate_layer3a_condition(
             clean_rows, base_rows, fixed_rows, n_bootstrap=n_bootstrap, seed=0
         )
@@ -319,11 +327,11 @@ def build_libero_policy_kwargs(
 def run_live_libero_stage3a(args: argparse.Namespace) -> None:
     """Execute live Stage 3A controls against a LIBERO-MOR installation on 5090-12~15."""
     if args.libero_repo:
+        ensure_non_interactive_libero_config(args.libero_repo, assets_dir=args.assets_dir)
         sys.path.insert(0, str(Path(args.libero_repo).resolve()))
     try:
         from libero.libero import benchmark as libero_benchmark  # type: ignore
         from libero.libero.benchmark.vla_adapters import make_vla_observation  # type: ignore
-        from libero.libero.benchmark.vla_policy import create_policy  # type: ignore
         from libero.libero.envs import OffScreenRenderEnv  # type: ignore
     except ImportError as exc:
         raise RuntimeError(
@@ -331,15 +339,20 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
             "on 5090-12~15, or run --dry-run-synthetic / --analyze-jsonl offline."
         ) from exc
 
-    policy_kwargs = build_libero_policy_kwargs(
+    policy = load_layer3_policy(
         args.policy,
         checkpoint=args.checkpoint,
         suites=args.suites,
         policy_kwargs_json=args.policy_kwargs,
         policy_target=args.policy_target,
+        build_kwargs_fn=build_libero_policy_kwargs,
     )
-    policy = create_policy(args.policy, **policy_kwargs)
     policy_name = args.policy_name or getattr(policy, "name", args.policy)
+    eff_tok_max = (
+        args.tokenizer_max_length
+        if args.tokenizer_max_length is not None
+        else getattr(policy, "tokenizer_max_length", None)
+    )
 
     control_ids = list(STAGE3A_PRESETS.keys()) if args.control == "all" else [args.control]
     variants_to_run: list[dict[str, Any]] = [{"control_id": "clean", "operator": "clean", "variant": "clean", "severity": 0}]
@@ -348,12 +361,16 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
             item = dict(spec)
             item["control_id"] = cid
             variants_to_run.append(item)
+    if args.variants:
+        allow = set(args.variants)
+        variants_to_run = [v for v in variants_to_run if v["variant"] in allow]
 
     bench_dict = libero_benchmark.get_benchmark_dict()
     work_units: list[tuple[str, int, int, dict[str, Any]]] = []
     for suite in args.suites:
         b = bench_dict[suite]()
-        for task_id in range(b.n_tasks):
+        n_tasks = min(b.n_tasks, args.max_tasks_per_suite) if args.max_tasks_per_suite > 0 else b.n_tasks
+        for task_id in range(n_tasks):
             for seed_idx in range(args.n_seeds):
                 for vspec in variants_to_run:
                     work_units.append((suite, task_id, seed_idx, vspec))
@@ -367,7 +384,11 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
         for row in load_jsonl([out_jsonl]):
             completed.add((str(row["suite"]), int(row["task_id"]), int(row["seed_index"]), str(row["control_id"]), str(row["variant"])))
 
-    manifest_sha = sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned"
+    manifest_sha = (
+        str(args.manifest_sha256)
+        if getattr(args, "manifest_sha256", None)
+        else (sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned")
+    )
 
     with out_jsonl.open("a", encoding="utf-8") as log:
         env_cache: dict[tuple[str, int], tuple[Any, Any, str]] = {}
@@ -411,7 +432,7 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
                         variant=str(vspec["variant"]),
                         severity=int(vspec.get("severity", 1)),
                         seed=ep_seed,
-                        tokenizer_max_length=args.tokenizer_max_length,
+                        tokenizer_max_length=eff_tok_max,
                         delay_steps=int(vspec.get("delay_steps", 0)),
                         replan_horizon=vspec.get("replan_horizon"),
                         queue_mode=str(vspec.get("queue_mode", "naive_fifo")),
@@ -504,14 +525,18 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--output-json", type=Path, default=Path("artifacts/layer3a_controls.json"))
     p.add_argument("--output-jsonl", type=Path, default=Path("artifacts/stage3a_episodes.jsonl"))
     p.add_argument("--libero-repo", type=str, default=None)
+    p.add_argument("--assets-dir", type=str, default=None, help="Override LIBERO MuJoCo assets directory")
     p.add_argument("--manifest", type=str, default=None)
+    p.add_argument("--manifest-sha256", type=str, default=None, help="Explicit frozen Manifest v2 SHA-256 override")
     p.add_argument("--policy", type=str, default="openvla_oft")
     p.add_argument("--policy-name", type=str, default=None)
     p.add_argument("--checkpoint", type=str, default=None)
     p.add_argument("--policy-kwargs", type=str, default=None, help="JSON dict forwarded to create_policy")
     p.add_argument("--policy-target", type=str, default=None, help="module:factory for external policy")
     p.add_argument("--control", choices=["3A-1", "3A-2", "3A-3", "3A-4", "all"], default="3A-1")
+    p.add_argument("--variants", nargs="+", default=None, help="Optional subset of variant names (include 'clean' if desired)")
     p.add_argument("--suites", nargs="+", default=list(DEFAULT_SUITES))
+    p.add_argument("--max-tasks-per-suite", type=int, default=0, help="0 uses all tasks in suite")
     p.add_argument("--n-seeds", type=int, default=5)
     p.add_argument("--max-steps", type=int, default=0, help="0 uses suite-matched TASK_MAX_STEPS")
     p.add_argument("--num-steps-wait", type=int, default=10)
@@ -535,7 +560,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     if args.analyze_jsonl:
         rows = load_jsonl(args.analyze_jsonl)
-        manifest_sha = sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned"
+        manifest_sha = (
+        str(args.manifest_sha256)
+        if getattr(args, "manifest_sha256", None)
+        else (sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned")
+    )
         report = aggregate_jsonl_to_layer3a_report(
             rows, manifest_sha256=manifest_sha, gate01_verified=True, n_bootstrap=args.n_bootstrap
         )
