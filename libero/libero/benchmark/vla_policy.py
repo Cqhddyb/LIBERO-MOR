@@ -127,6 +127,20 @@ class AdapterVLAPolicy(VLAPolicy):
         )
         return self.adapter.predict(prepared)
 
+    def set_episode_context(self, **kwargs: Any) -> None:
+        fn = getattr(self.adapter, "set_episode_context", None)
+        if callable(fn):
+            fn(**kwargs)
+
+    @property
+    def probe_mode(self) -> bool:
+        return bool(getattr(self.adapter, "probe_mode", False))
+
+    def set_probe_mode(self, enabled: bool) -> None:
+        fn = getattr(self.adapter, "set_probe_mode", None)
+        if callable(fn):
+            fn(bool(enabled))
+
     def get_probe_modules(self) -> dict[str, Any] | None:
         getter = getattr(self.adapter, "get_probe_modules", None)
         return getter() if callable(getter) else None
@@ -215,6 +229,11 @@ class ExternalCheckpointPolicy(VLAPolicy):
         if callable(fn):
             fn(cutpoints=cutpoints, gauge_spec=gauge_spec)
 
+    def set_episode_context(self, **kwargs: Any) -> None:
+        fn = getattr(self.policy, "set_episode_context", None)
+        if callable(fn):
+            fn(**kwargs)
+
     def set_probe_mode(self, enabled: bool) -> None:
         fn = getattr(self.policy, "set_probe_mode", None)
         if callable(fn):
@@ -260,6 +279,9 @@ def create_policy(name: str, **kwargs: Any) -> VLAPolicy:
         "pi0_fast",
         "pi0-fast",
         "pi0_fast_libero",
+        "intact_zero",
+        "intact-zero",
+        "intact_zero_junhanpro",
     }:
         return AdapterVLAPolicy(create_adapter(name, **kwargs))
     raise ValueError(

@@ -2,8 +2,8 @@
   "schema_version": "vla-diag-v2-model-io-contracts",
   "protocol_version": "vla-diag-v2",
   "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
-  "git_commit": "413a380dcedfb8117b235d54e86ecc73e0e73aa2",
-  "timestamp": "2026-12-12T06:07:50.997041+00:00",
+  "git_commit": "dd2b289f075678ea5942ea1ea64de5fe7f653ee5",
+  "timestamp": "2026-12-12T15:12:18.384598+00:00",
   "render_resolution_lock": [
     256,
     256
@@ -31,8 +31,10 @@
     "intact_zero"
   ],
   "vision_only_nc_candidates": [
+    "pi05",
     "univla",
-    "cogact"
+    "cogact",
+    "intact_zero"
   ],
   "robotwin_supported_models": [
     "pi05",
@@ -140,7 +142,7 @@
       "group": "orig_7",
       "wave": "W2",
       "upstream_repo": "https://github.com/Physical-Intelligence/openpi",
-      "upstream_commit_or_tag": "main (pi05_libero)",
+      "upstream_commit_or_tag": "215abfb (pi05_libero; discrete_state_input=False)",
       "checkpoint_id": "gs://openpi-assets/checkpoints/pi05_libero",
       "paradigm": "PaliGemma + Continuous Flow Matching expert",
       "rgb_views": [
@@ -155,14 +157,12 @@
         224,
         224
       ],
-      "proprio_fields_consumed": [
-        "robot0_eef_pos",
-        "robot0_eef_quat",
-        "robot0_gripper_qpos"
-      ],
-      "uses_proprio": true,
-      "expected_nc_vision_only": false,
-      "nc_verified": false,
+      "proprio_fields_consumed": [],
+      "uses_proprio": false,
+      "discrete_state_input": false,
+      "expected_nc_vision_only": true,
+      "nc_verified": true,
+      "proprio_audit_note": "Audited in openpi@215abfb (PyTorch pi0_pytorch.py & JAX pi0.py) and pi05_libero_official_torch/model.safetensors (812 keys, 0 state_proj weights): pi05_libero sets pi05=True (no state_proj) and discrete_state_input=False (no state tokenization); live Gate 0.3 NC max_abs_diff=0.0.",
       "native_chunk_size": 10,
       "native_replan_horizon": 5,
       "track2_replan_horizon": 8,
@@ -178,7 +178,7 @@
         "C2": "paligemma_with_expert.paligemma.model.language_model.model.norm",
         "C3": "paligemma_with_expert.gemma_expert.model.norm"
       },
-      "causal_pair_role": "Pair 1A: Flow Matching vs pi0-fast FAST discrete AR on shared openpi family"
+      "causal_pair_role": "Pair 1A: Flow Matching vs pi0-fast FAST discrete AR on shared openpi family; verified Gate 0.3 Vision-Only NC (discrete_state_input=False)"
     },
     "univla": {
       "order": 3,
@@ -412,7 +412,7 @@
       "group": "new_5",
       "wave": "W1",
       "upstream_repo": "https://github.com/Physical-Intelligence/openpi",
-      "upstream_commit_or_tag": "main (pi0_fast_libero)",
+      "upstream_commit_or_tag": "215abfb (pi0_fast_libero; FASTTokenizer state tokens)",
       "checkpoint_id": "gs://openpi-assets/checkpoints/pi0_fast_libero",
       "paradigm": "PaliGemma + FAST discrete autoregressive action tokens",
       "rgb_views": [
@@ -433,8 +433,10 @@
         "robot0_gripper_qpos"
       ],
       "uses_proprio": true,
+      "discrete_state_input": true,
       "expected_nc_vision_only": false,
       "nc_verified": false,
+      "proprio_audit_note": "Audited in openpi@215abfb (config.py, transforms.py, tokenizer.py): Pi0FASTConfig + TokenizeFASTInputs(FASTTokenizer) always discretizes 8-D state into 256-bin prefix tokens (Task: ..., State: ...).",
       "native_chunk_size": 10,
       "native_replan_horizon": 10,
       "track2_replan_horizon": 8,
@@ -450,7 +452,7 @@
         "C2": "jax:paligemma.llm_norm",
         "C3": "jax:fast_logits_in"
       },
-      "causal_pair_role": "Pair 1B: Isolates Flow Matching (pi0.5) vs Discrete AR (pi0-fast) within openpi"
+      "causal_pair_role": "Pair 1B: Isolates Flow Matching (pi0.5) vs Discrete AR (pi0-fast) within openpi; consumes discretized proprio tokens"
     },
     "molmoact2_libero": {
       "order": 9,
@@ -612,31 +614,31 @@
         256
       ],
       "model_input_res": [
-        256,
-        256
+        224,
+        224
       ],
-      "proprio_fields_consumed": [
-        "robot0_eef_pos",
-        "robot0_eef_quat",
-        "robot0_gripper_qpos"
+      "proprio_fields_consumed": [],
+      "action_feedback_consumed": [
+        "last_sent_7d_cmd"
       ],
-      "uses_proprio": true,
-      "expected_nc_vision_only": false,
-      "nc_verified": false,
+      "uses_proprio": false,
+      "uses_language": false,
+      "expected_nc_vision_only": true,
+      "nc_verified": true,
       "native_chunk_size": 16,
-      "native_replan_horizon": 16,
+      "native_replan_horizon": 8,
       "track2_replan_horizon": 8,
       "obs_history_len": 1,
-      "tokenizer_max_length": 256,
-      "action_space_norm": "junhanpro/Libero Policy(strict=True) normalization + SWA checkpoints",
+      "tokenizer_max_length": null,
+      "action_space_norm": "junhanpro/Libero Policy(strict=True) normalization (agentview 180-deg, eye_in_hand unrotated, gripper binarized -1/+1)",
       "control_hz": 20,
       "supports_robotwin": true,
       "probe_tier": "tier3_compiled_eager",
       "supports_torch_hooks": true,
       "probe_cutpoints": {
         "C1": "encoder",
-        "C2": "predictor",
-        "C3": "intent_head_in"
+        "C2": "predictor.norm",
+        "C3": "actor.trunk"
       },
       "causal_pair_role": "Probe 5: JEPA World-Model paradigm + native Layer 2 RoboTwin 2.0 anchor",
       "strict_constraint": "MUST use Roboparty/INTACT-zero branch dual-arm dir junhanpro commit 6bed47a; NEVER junhanplus"

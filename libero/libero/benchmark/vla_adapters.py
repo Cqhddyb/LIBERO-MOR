@@ -1042,6 +1042,62 @@ class LegacyLeRobotPi0Adapter(VLAAdapter):
         self.policy = None
 
 
+def _infer_openpi_proprio_contract(
+    cfg: Any,
+    config_name: str,
+    policy: Any = None,
+) -> dict[str, Any]:
+    """Infer whether an OpenPI config/policy actually consumes proprioceptive state.
+
+    Verified against ``openpi@215abfb``:
+    - ``pi05_libero`` sets ``Pi0Config(pi05=True, discrete_state_input=False)``:
+      neither ``state_proj`` (omitted when ``pi05=True``) nor discrete state
+      prompt tokens (omitted when ``discrete_state_input=False``) are active,
+      so proprioception consumption is 0% (Gate 0.3 Vision-Only NC).
+    - ``pi0_fast_libero`` uses ``Pi0FASTConfig`` + ``TokenizeFASTInputs``
+      (``FASTTokenizer``), which always discretizes 8-D state into 256-bin
+      prefix tokens (``State: ...``), so ``uses_proprio=True``.
+    - Standard ``pi0_libero`` (``pi05=False``) projects state via ``state_proj``,
+      so ``uses_proprio=True``.
+    """
+    model_cfg = getattr(cfg, "model", None)
+    cfg_lower = str(config_name).lower()
+    model_type = str(getattr(model_cfg, "model_type", "")).lower()
+    is_fast = ("fast" in model_type) or ("fast" in cfg_lower)
+    if model_cfg is not None and hasattr(model_cfg, "pi05"):
+        is_pi05 = bool(getattr(model_cfg, "pi05"))
+    else:
+        is_pi05 = ("pi05" in cfg_lower) and not is_fast
+
+    if is_fast:
+        discrete_state_input = True
+    elif model_cfg is not None and hasattr(model_cfg, "discrete_state_input"):
+        discrete_state_input = bool(getattr(model_cfg, "discrete_state_input"))
+    else:
+        discrete_state_input = False
+
+    inner_model = getattr(policy, "_model", None) if policy is not None else None
+    if inner_model is not None:
+        has_state_proj = getattr(inner_model, "state_proj", None) is not None
+    else:
+        has_state_proj = (not is_pi05) and (not is_fast)
+
+    if is_fast:
+        uses_proprio = True
+    elif is_pi05:
+        uses_proprio = bool(discrete_state_input or has_state_proj)
+    else:
+        uses_proprio = bool(has_state_proj or discrete_state_input)
+
+    return {
+        "is_pi05": is_pi05,
+        "is_fast": is_fast,
+        "discrete_state_input": discrete_state_input,
+        "has_state_proj": has_state_proj,
+        "uses_proprio": uses_proprio,
+    }
+
+
 class OpenPIAdapter(VLAAdapter):
     """Adapter for local OpenPI π0/π0.5 LIBERO checkpoints.
 
@@ -1129,13 +1185,21 @@ class OpenPIAdapter(VLAAdapter):
         self._is_pytorch_model = bool(getattr(self.policy, "_is_pytorch_model", False))
         self.supports_torch_hooks = bool(self._is_pytorch_model)
         max_tok = int(getattr(getattr(cfg, "model", None), "max_token_len", 180 if "fast" in self.config_name else 200))
+        proprio_info = _infer_openpi_proprio_contract(cfg, self.config_name, self.policy)
+        self.uses_proprio = bool(proprio_info["uses_proprio"])
+        self.discrete_state_input = bool(proprio_info["discrete_state_input"])
+        self.has_state_proj = bool(proprio_info["has_state_proj"])
         self.last_diagnostics: dict[str, Any] = {
             "config_name": self.config_name,
             "is_pytorch": self._is_pytorch_model,
+            "is_pi05": bool(proprio_info["is_pi05"]),
+            "is_fast": bool(proprio_info["is_fast"]),
             "replan_horizon": self.replan_steps,
             "tokenizer_max_length": max_tok,
             "norm_stats_ref": self.norm_stats_path,
-            "uses_proprio": True,
+            "uses_proprio": self.uses_proprio,
+            "discrete_state_input": self.discrete_state_input,
+            "has_state_proj": self.has_state_proj,
         }
 
     def get_probe_modules(self) -> dict[str, Any] | None:
@@ -1230,6 +1294,13 @@ def create_adapter(name: str, **kwargs: Any) -> VLAAdapter:
         else:
             kwargs.setdefault("config_name", "pi05_libero" if key in {"pi05", "pi05_libero", "openpi"} else "pi0_libero")
         return OpenPIAdapter(path, **kwargs)
+    if key in {"intact_zero", "intact-zero", "intact_zero_junhanpro"}:
+        from .models.intact_zero_adapter import INTACTZeroAdapter
+
+        path = kwargs.pop("checkpoint_path", None) or kwargs.pop("model_path", None) or kwargs.pop("checkpoint", None)
+        if not path:
+            raise ValueError("INTACT-zero adapter needs checkpoint_path=/checkpoint")
+        return INTACTZeroAdapter(path, **kwargs)
     if ":" in name:
         return ModuleVLAAdapter(name, **kwargs)
     raise ValueError(

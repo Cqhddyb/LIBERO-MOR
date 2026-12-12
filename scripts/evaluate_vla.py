@@ -261,6 +261,14 @@ def execute_policy_episode(
             if str(policy_name).lower().startswith("openvla")
             else "paired-key-sha256-v1"
         )
+        set_ctx = getattr(policy, "set_episode_context", None)
+        if callable(set_ctx):
+            set_ctx(
+                suite=entry.get("suite"),
+                task_id=entry.get("task_id"),
+                task_name=entry.get("task_name"),
+                language_instruction=entry.get("language_instruction"),
+            )
         policy.reset()
         obs = env.reset(multimodal_episode_index=int(entry["episode"]))
         checker_available = True
@@ -557,6 +565,31 @@ def _subset_entries(
     return [by_id[str(value)] for value in variant_ids]
 
 
+def _load_gate02_valid_goals(sidecar_path: str) -> dict[str, list[Any]]:
+    """Load optional Gate 0.2 identifiability sidecar mapping variant_id -> valid_goals."""
+    if not sidecar_path:
+        return {}
+    payload = json.loads(Path(sidecar_path).expanduser().resolve().read_text(encoding="utf-8"))
+    mapping: dict[str, list[Any]] = {}
+    if isinstance(payload, Mapping):
+        if isinstance(payload.get("by_variant_id"), Mapping):
+            source = payload["by_variant_id"]
+            for vid, item in source.items():
+                goals = item.get("valid_goals") if isinstance(item, Mapping) else item
+                if isinstance(goals, list) and goals:
+                    mapping[str(vid)] = list(goals)
+        elif isinstance(payload.get("entries"), list):
+            for item in payload["entries"]:
+                if isinstance(item, Mapping) and item.get("variant_id") and isinstance(item.get("valid_goals"), list):
+                    if item["valid_goals"]:
+                        mapping[str(item["variant_id"])] = list(item["valid_goals"])
+        else:
+            for vid, item in payload.items():
+                if isinstance(item, Mapping) and isinstance(item.get("valid_goals"), list) and item["valid_goals"]:
+                    mapping[str(vid)] = list(item["valid_goals"])
+    return mapping
+
+
 def _execution_key(row: Mapping[str, Any]) -> tuple[Any, ...]:
     condition = str(row.get("condition", ""))
     if condition == "clean":
@@ -619,6 +652,7 @@ def _apply_replan_horizon_override(policy_key: str, policy_kwargs: dict[str, Any
     elif policy_key in {
         "openpi", "pi0", "pi05", "pi0_libero", "pi05_libero",
         "pi0_fast", "pi0-fast", "pi0_fast_libero", "cogact",
+        "intact_zero", "intact-zero", "intact_zero_junhanpro",
     }:
         policy_kwargs["replan_steps"] = int(horizon)
     else:
@@ -666,6 +700,12 @@ def run(args: argparse.Namespace) -> int:
     condition_mode = str(args.condition or ("paired" if args.paired_clean else "perturbed"))
     clean_entries = deduplicate_clean_entries(selected) if condition_mode in {"clean", "paired"} else []
     perturbed_entries = [dict(row) for row in selected] if condition_mode in {"perturbed", "paired"} else []
+    gate02_valid_goals = _load_gate02_valid_goals(getattr(args, "gate02_identifiability", ""))
+    if gate02_valid_goals:
+        for row in perturbed_entries:
+            vid = str(row.get("variant_id", ""))
+            if vid in gate02_valid_goals and not row.get("valid_goals"):
+                row["valid_goals"] = list(gate02_valid_goals[vid])
     clean_entries = shard_entries(
         clean_entries,
         num_shards=int(args.num_shards),
@@ -906,6 +946,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default=str(ROOT / "benchmark_manifest.json"))
     parser.add_argument("--subset-spec", default="", help="Audited JSON file containing variant_ids")
+    parser.add_argument(
+        "--gate02-identifiability",
+        default="",
+        help="Optional Gate 0.2 sidecar JSON mapping variant_id -> valid_goals (preserves frozen manifest_sha256)",
+    )
     parser.add_argument("--output", default=str(ROOT / "results" / "vla_evaluation.jsonl"))
     parser.add_argument("--libero-root", default=str(DEFAULT_LIBERO_ROOT))
     parser.add_argument(

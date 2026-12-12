@@ -238,10 +238,53 @@ class Layer0GatesUnitTest(unittest.TestCase):
         contracts = build_model_io_contracts(repo_root=ROOT)
         validate_model_io_contracts(contracts)
         self.assertEqual(contracts["num_models"], 12)
-        self.assertEqual(set(contracts["vision_only_nc_candidates"]), {"univla", "cogact"})
+        self.assertEqual(
+            set(contracts["vision_only_nc_candidates"]),
+            {"pi05", "univla", "cogact", "intact_zero"},
+        )
+        pi05 = contracts["models"]["pi05"]
+        self.assertFalse(pi05["uses_proprio"])
+        self.assertFalse(pi05["discrete_state_input"])
+        self.assertTrue(pi05["expected_nc_vision_only"])
+        self.assertTrue(pi05["nc_verified"])
+        self.assertEqual(pi05["proprio_fields_consumed"], [])
+        pi0_fast = contracts["models"]["pi0_fast"]
+        self.assertTrue(pi0_fast["uses_proprio"])
+        self.assertTrue(pi0_fast["discrete_state_input"])
+        self.assertFalse(pi0_fast["expected_nc_vision_only"])
         intact = contracts["models"]["intact_zero"]
         self.assertEqual(intact["upstream_commit_or_tag"], "dual-arm:junhanpro@6bed47a")
         self.assertNotIn("junhanplus", intact["upstream_commit_or_tag"].lower())
+        self.assertFalse(intact["uses_proprio"])
+        self.assertEqual(intact["native_replan_horizon"], 8)
+
+    def test_gate03_openpi_proprio_contract_inference(self) -> None:
+        from types import SimpleNamespace
+        from libero.libero.benchmark.vla_adapters import _infer_openpi_proprio_contract
+
+        pi05_cfg = SimpleNamespace(model=SimpleNamespace(pi05=True, discrete_state_input=False, model_type="pi05"))
+        pi05_policy = SimpleNamespace(_model=SimpleNamespace())
+        info_pi05 = _infer_openpi_proprio_contract(pi05_cfg, "pi05_libero", pi05_policy)
+        self.assertFalse(info_pi05["uses_proprio"])
+        self.assertFalse(info_pi05["discrete_state_input"])
+        self.assertFalse(info_pi05["has_state_proj"])
+
+        pi05_disc_cfg = SimpleNamespace(model=SimpleNamespace(pi05=True, discrete_state_input=True, model_type="pi05"))
+        info_pi05_disc = _infer_openpi_proprio_contract(pi05_disc_cfg, "pi05_droid", pi05_policy)
+        self.assertTrue(info_pi05_disc["uses_proprio"])
+        self.assertTrue(info_pi05_disc["discrete_state_input"])
+
+        fast_cfg = SimpleNamespace(model=SimpleNamespace(model_type="pi0_fast", max_token_len=180))
+        info_fast = _infer_openpi_proprio_contract(fast_cfg, "pi0_fast_libero", None)
+        self.assertTrue(info_fast["uses_proprio"])
+        self.assertTrue(info_fast["discrete_state_input"])
+        self.assertTrue(info_fast["is_fast"])
+
+        pi0_cfg = SimpleNamespace(model=SimpleNamespace(pi05=False, discrete_state_input=False, model_type="pi0"))
+        pi0_policy = SimpleNamespace(_model=SimpleNamespace(state_proj=object()))
+        info_pi0 = _infer_openpi_proprio_contract(pi0_cfg, "pi0_libero", pi0_policy)
+        self.assertTrue(info_pi0["uses_proprio"])
+        self.assertTrue(info_pi0["has_state_proj"])
 
     def test_gate04_v2_manifests_and_resume_hard_fail(self) -> None:
         libero_root = ROOT / "libero" / "libero"
