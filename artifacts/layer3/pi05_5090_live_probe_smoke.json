@@ -1,0 +1,51 @@
+{
+  "model": "pi0.5",
+  "multi_call_c1": "mean",
+  "conditions": {
+    "motion_blur_s3": {
+      "latency_ms": 154.6,
+      "action_chunk_l2_shift": 2.2024,
+      "cosine_drift": {
+        "C1_vision_encoder": 0.004583,
+        "C2_vlm_fusion": 0.001253,
+        "C3_action_head_in": 0.036314
+      }
+    },
+    "proprio_zero_s3": {
+      "latency_ms": 152.7,
+      "action_chunk_l2_shift": 0.0,
+      "cosine_drift": {
+        "C1_vision_encoder": 0.0,
+        "C2_vlm_fusion": 0.0,
+        "C3_action_head_in": 0.0
+      }
+    },
+    "distractor_v1_s1": {
+      "latency_ms": 152.3,
+      "action_chunk_l2_shift": 0.3473,
+      "cosine_drift": {
+        "C1_vision_encoder": 0.0,
+        "C2_vlm_fusion": 0.000154,
+        "C3_action_head_in": 0.003695
+      }
+    },
+    "distractor_norm_s1": {
+      "latency_ms": 152.1,
+      "action_chunk_l2_shift": 0.3791,
+      "cosine_drift": {
+        "C1_vision_encoder": 0.0,
+        "C2_vlm_fusion": 0.000366,
+        "C3_action_head_in": 0.006863
+      }
+    }
+  },
+  "vram_5090": {
+    "cuda": true,
+    "tag": "pi05_3b_5090_multicam",
+    "allocated_gb": 6.98,
+    "peak_gb": 7.12,
+    "warn_gb": 27.0,
+    "hard_limit_gb": 30.5,
+    "status": "green"
+  }
+}
