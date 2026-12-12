@@ -109,7 +109,11 @@ Joint forensic inspection of v1 Table 9 and `Cqhddyb/LIBERO-MOR` (`commit 413a38
 - **Model I/O & Control-Loop Contract Matrix**: Every evaluated model must register a machine-readable JSON contract (`rgb_views`, `resolution`, `proprio_fields_consumed`, `uses_proprio`, `native_chunk_size`, `native_replan_horizon`, `obs_history_len`, `tokenizer_max_length`, `action_space_norm`).
 
 ### Gate 0.4 — Single-Source-of-Truth Manifest v2 & Provenance Gate
-- Retire all v1 JSONL records (especially the 1,404 legacy hash `9f29e301...` rows). Generate one immutable **Manifest v2** (`manifest_v2_sha256`).
+- Retire all v1 JSONL records (especially the 1,404 legacy hash `9f29e301...` rows). Generate one immutable **Manifest v2** (`manifest_v2_sha256`, **frozen & verified on 2026-12-12 in `f0ed0b2`**):
+  - **Core (`configs/benchmark/v2_core.yaml`, `21,600` variants = `40 × 18 × 3 × 10`)**: `7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7`
+  - **S0 Gate (`configs/benchmark/v2_s0_gate.yaml`, `1,440` variants = `40 × 18 × 1 × 2`)**: `0073f98dfde3976a4ff03534f329d76742b28e8b1a5af13eb1dd08a561658fd7`
+  - **Held-Out Layer 3C OOD (`configs/benchmark/v2_ood_l3c.yaml`, `4,800` variants = `40 × 4 × 3 × 10`)**: `314c33bdf3c51062ca2e4684fd72daf2cc89b106c45161ceced8344d7577238b`
+  - *(Gate 0.2 `valid_goals` binds externally via `artifacts/gate02_identifiability.json` keyed by `variant_id`, keeping `manifest_v2_core_sha256` strictly immutable.)*
 - Enforce **strict manifest SHA match on resume** (`evaluate_vla.py` must hard-fail on hash mismatch — zero silent bypass).
 - Enforce unified suite-matched episode caps AND locked LIBERO render resolution **`256×256`** across Clean, $S_0$, and Perturbed (stamped into Manifest v2 header & every JSONL row; `motion_blur` scales across environments via `odd(round(k_256 * min(H, W) / 256))` with `k_256 ∈ {5, 9, 15}` so LIBERO `256×256` and RoboTwin `240×320` share identical fractional blur extent):
   `TASK_MAX_STEPS = {libero_spatial: 220, libero_object: 280, libero_goal: 300, libero_10: 520}`.
@@ -301,7 +305,7 @@ Applied to stubborn failures ($R_{\text{ID}} < 0.60$ or severe collateral collap
 | **`PGxg` W3/Q3, `yuPs` W2, `1GTp` Q2** | No zero-strength control; cannot exclude pipeline artifacts. | **Gate 0.1 Zero-Strength Equivalence Gate** ($s=0$) mandatory for both LIBERO & RoboTwin 2.0; forensic resolution of `benchmark_distractor_pool=5` ~25–30 pp bug. | `Table 2`, `artifacts/layer0_gate_report.json`, `Fig A.1` |
 | **`PGxg` W2/Q2** | Vulnerability rankings depend on domain weights & uncalibrated severity ranges. | 18 balanced orthogonal ops + equal-weight **5-Domain `Macro-RR`** + `Tail-10%`; **Kendall's $\tau$ Rank-Stability Sensitivity Audit** across 1,000 Dirichlet weights & severity slices. | `artifacts/rank_stability_audit.json` |
 | **`PGxg` W3/Q3 & `1GTp` W1/Q2** | Only 5 seeds, no paired CI; shared budget vs native chunks (`AVA-VLA` 8 vs 10); undocumented proprio inputs. | **10 seeds/task**; **Suite-Stratified Task-Clustered Paired Bootstrap 95% CI** ($B=10{,}000$) + Holm-Bonferroni; **Dual-Track** (Native primary + Unified-Horizon control on 7 ops); explicit **12-Model I/O Contract Matrix** + `NC` badges. | `Table 2 (Contracts)`, `artifacts/paired_bootstrap_ci.json` |
-| **`1GTp` W1/Q1** | 1,404 legacy hash `9f29e301...` rows; 220 vs 220/280/300/520 step-cap contradiction. | Full clean re-run under **single frozen Manifest v2 SHA-256**; hard-fail resume validation; single-source-of-truth CI table/doc generator; unified suite-matched caps. | `artifacts/manifest_v2_audit.json` |
+| **`1GTp` W1/Q1** | 1,404 legacy hash `9f29e301...` rows; 220 vs 220/280/300/520 step-cap contradiction. | Full clean re-run under **single frozen Manifest v2 SHA-256**; hard-fail resume validation; single-source-of-truth CI table/doc generator; unified suite-matched caps. | `artifacts/layer0_gate_report.json (gate_0_4_provenance)` |
 | **`1GTp` W2/Q3** | `missing_proprioception` rule/rate confounding; `distractor_instruction` format/order/length controls & examples; `joint/eef` injection site. | Orthogonal `proprio_dropout_hold` vs `proprio_dropout_zero`; pure obs `proprio_sensor_noise` vs Env `initial_pose_shift`; **Stage 3A 4-way language micro-control** + main-paper example table. | `Table 3 (Lang Examples & 3A Controls)` |
 
 ---
