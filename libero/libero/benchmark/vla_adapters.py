@@ -42,6 +42,10 @@ class VLAAdapter:
     def predict(self, observation: VLAObservation) -> np.ndarray:
         raise NotImplementedError
 
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        """Optional Layer 3D-Zero hook contract returning {'C1', 'C2', 'C3'}."""
+        return None
+
     def close(self) -> None:
         pass
 
@@ -484,11 +488,45 @@ class OpenVLAOFTAdapter(VLAAdapter):
         # reference documents that proprio normalization happens upstream in
         # get_action rather than in this adapter.
         self._normalize_proprio = _oft_utils.normalize_proprio
+        tok = getattr(getattr(self, "processor", None), "tokenizer", None)
+        tok_max = int(getattr(tok, "model_max_length", 256) or 256)
+        if tok_max > 100_000:
+            tok_max = 2048
+        self._tokenizer_max_length = tok_max
+        self.last_diagnostics: dict[str, Any] = {
+            "replan_horizon": self.num_open_loop_steps,
+            "tokenizer_max_length": self._tokenizer_max_length,
+            "norm_stats_ref": str(getattr(self, "unnorm_key", "")),
+            "uses_proprio": bool(self.cfg.use_proprio),
+        }
+
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        if getattr(self, "model", None) is None:
+            return None
+        mods: dict[str, Any] = {}
+        if hasattr(self.model, "vision_backbone"):
+            mods["C1"] = self.model.vision_backbone
+        lm = getattr(self.model, "language_model", None)
+        lm_inner = getattr(lm, "model", lm)
+        if lm_inner is not None and hasattr(lm_inner, "norm"):
+            mods["C2"] = lm_inner.norm
+        if getattr(self, "action_head", None) is not None:
+            mods["C3"] = self.action_head
+        return mods or None
 
     def reset(self) -> None:
         self._actions.clear()
 
     def predict(self, observation: VLAObservation) -> np.ndarray:
+        tok = getattr(getattr(self, "processor", None), "tokenizer", None)
+        if tok is not None:
+            prompt = f"In: What action should the robot take to {str(observation.language).lower()}?\nOut:"
+            try:
+                tok_ids = tok(prompt, add_special_tokens=True, truncation=False)["input_ids"]
+                self.last_diagnostics["prompt_token_len"] = int(len(tok_ids))
+                self.last_diagnostics["tokenizer_truncated"] = bool(len(tok_ids) > self._tokenizer_max_length)
+            except Exception:
+                pass
         if not self._actions:
             policy_obs = {
                 "full_image": _image_from_observation(observation, wrist=False),
@@ -1083,10 +1121,48 @@ class OpenPIAdapter(VLAAdapter):
                     f"normalization statistics for {config_name!r} not found: {norm_source}"
                 )
             norm_stats = openpi_normalize.load(norm_source.parent)
+        self.config_name = str(config_name)
         self.norm_stats_path = str(norm_source) if norm_source is not None else None
         self.policy = policy_config.create_trained_policy(
             cfg, str(checkpoint_path), pytorch_device=self.device, norm_stats=norm_stats
         )
+        self._is_pytorch_model = bool(getattr(self.policy, "_is_pytorch_model", False))
+        self.supports_torch_hooks = bool(self._is_pytorch_model)
+        max_tok = int(getattr(getattr(cfg, "model", None), "max_token_len", 180 if "fast" in self.config_name else 200))
+        self.last_diagnostics: dict[str, Any] = {
+            "config_name": self.config_name,
+            "is_pytorch": self._is_pytorch_model,
+            "replan_horizon": self.replan_steps,
+            "tokenizer_max_length": max_tok,
+            "norm_stats_ref": self.norm_stats_path,
+            "uses_proprio": True,
+        }
+
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        if not self._is_pytorch_model or getattr(self, "policy", None) is None:
+            return None
+        model = getattr(self.policy, "_model", None)
+        if model is None:
+            return None
+        pwe = getattr(model, "paligemma_with_expert", None)
+        if pwe is None:
+            return None
+        mods: dict[str, Any] = {}
+        pg = getattr(pwe, "paligemma", None)
+        pg_model = getattr(pg, "model", pg)
+        for attr in ("multi_modal_projector", "vision_tower"):
+            if pg_model is not None and hasattr(pg_model, attr):
+                mods["C1"] = getattr(pg_model, attr)
+                break
+        lm = getattr(pg_model, "language_model", None) if pg_model is not None else None
+        lm_inner = getattr(lm, "model", lm)
+        if lm_inner is not None and hasattr(lm_inner, "norm"):
+            mods["C2"] = lm_inner.norm
+        ge = getattr(pwe, "gemma_expert", None)
+        ge_inner = getattr(ge, "model", ge)
+        if ge_inner is not None and hasattr(ge_inner, "norm"):
+            mods["C3"] = ge_inner.norm
+        return mods or None
 
     def reset(self) -> None:
         self._actions.clear()
@@ -1141,11 +1217,18 @@ def create_adapter(name: str, **kwargs: Any) -> VLAAdapter:
         if not path:
             raise ValueError("OpenVLA-OFT adapter needs model_path=/checkpoint")
         return OpenVLAOFTAdapter(path, **kwargs)
-    if key in {"openpi", "pi0", "pi05", "pi0_libero", "pi05_libero"}:
+    if key in {
+        "openpi", "pi0", "pi05", "pi0_libero", "pi05_libero",
+        "pi0_fast", "pi0-fast", "pi0_fast_libero",
+    }:
         path = kwargs.pop("checkpoint_path", None) or kwargs.pop("model_path", None) or kwargs.pop("checkpoint", None)
         if not path:
             raise ValueError("OpenPI adapter needs checkpoint_path=/checkpoint")
-        kwargs.setdefault("config_name", "pi05_libero" if key in {"pi05", "pi05_libero", "openpi"} else "pi0_libero")
+        if key in {"pi0_fast", "pi0-fast", "pi0_fast_libero"}:
+            kwargs.setdefault("config_name", "pi0_fast_libero")
+            kwargs.setdefault("replan_steps", 10)
+        else:
+            kwargs.setdefault("config_name", "pi05_libero" if key in {"pi05", "pi05_libero", "openpi"} else "pi0_libero")
         return OpenPIAdapter(path, **kwargs)
     if ":" in name:
         return ModuleVLAAdapter(name, **kwargs)

@@ -1,14 +1,15 @@
-"""Multimodal LIBERO task variants and deployment failure modes.
+"""Multimodal LIBERO task variants and deployment failure modes (VLA-Diag v2.0).
 
 The module is independent from a particular VLA implementation. A schedule is
 sampled once per episode, then converted into a serializable ``TaskVariant``.
 Scene and state variants are applied before MuJoCo produces observations;
-language and actuator variants modify the task / command path; only failures
-that genuinely belong to the camera sensor chain are applied at the render
-boundary. This keeps the original LIBERO success checker unchanged while
-avoiding a separate evaluation script for every corruption.
+language and actuator variants modify the task / command path; sensor variants
+modify policy-facing camera or proprioception observations without mutating
+simulator physics.
 
-All severities are integers in [1, 5] (weak to strong).
+Severities are integers in [0, 5], where severity 0 is the explicit Gate 0.1
+zero-strength identity control (``s=0``) executing the complete perturbed
+pipeline without altering physics, observations, language, or actions.
 """
 
 from __future__ import annotations
@@ -27,21 +28,68 @@ from typing import Any, Iterable, Mapping, MutableMapping, Sequence
 import numpy as np
 
 
+# ---------------------------------------------------------------------------
+# V2.0 Orthogonal 18-Operator Core Taxonomy + 4 Layer-3C Held-Out OOD Probes
+# (+ legacy v1 names retained for backward compatibility with v1 manifests)
+# ---------------------------------------------------------------------------
+
+V2_CORE_MODALITY_PERTURBATIONS: dict[str, tuple[str, ...]] = {
+    "vision": (
+        "gaussian_noise",
+        "motion_blur",
+        "illumination_shift",
+        "occlusion",
+        "camera_pose_shift",
+    ),
+    "language": (
+        "paraphrase",
+        "ambiguous_instruction",
+        "distractor_instruction",
+        "typo",
+    ),
+    "proprioception": (
+        "proprio_sensor_noise",
+        "proprio_dropout_hold",
+        "proprio_dropout_zero",
+    ),
+    "action": (
+        "action_execution_noise",
+        "action_delay",
+        "action_dropout",
+    ),
+    "environment": (
+        "initial_pose_shift",
+        "object_dynamics",
+        "distractor_object",
+    ),
+}
+V2_CORE_PERTURBATIONS = tuple(
+    p for ps in V2_CORE_MODALITY_PERTURBATIONS.values() for p in ps
+)
+
+V2_LAYER3C_OOD_PERTURBATIONS: tuple[str, ...] = (
+    "defocus_blur",
+    "compression",
+    "splash",
+    "camera_shake_dynamic",
+)
+
 MODALITY_PERTURBATIONS: dict[str, tuple[str, ...]] = {
     "vision": (
         "gaussian_noise", "motion_blur", "defocus_blur", "compression",
-        "brightness", "shadow", "splash", "occlusion", "camera_shake",
-        "camera_pose_shift",
+        "brightness", "shadow", "illumination_shift", "splash", "occlusion",
+        "camera_shake", "camera_shake_dynamic", "camera_pose_shift",
     ),
     "language": ("paraphrase", "ambiguous_instruction", "distractor_instruction", "typo"),
-    "proprioception": ("joint_state_noise", "eef_pose_noise", "missing_proprioception"),
+    "proprioception": (
+        "proprio_sensor_noise", "proprio_dropout_hold", "proprio_dropout_zero",
+        "joint_state_noise", "eef_pose_noise", "missing_proprioception",
+    ),
     "action": ("action_execution_noise", "action_delay", "action_dropout"),
-    "environment": ("object_dynamics", "distractor_object"),
+    "environment": ("initial_pose_shift", "object_dynamics", "distractor_object"),
 }
 ALL_PERTURBATIONS = tuple(p for ps in MODALITY_PERTURBATIONS.values() for p in ps)
-# The implementation level is part of the protocol.  ``scene`` and ``state``
-# perturbations are applied before MuJoCo produces the next observation;
-# ``sensor`` perturbations model failures in the camera pipeline itself.
+
 PERTURBATION_LEVELS: dict[str, str] = {
     "gaussian_noise": "sensor",
     "motion_blur": "sensor",
@@ -49,65 +97,106 @@ PERTURBATION_LEVELS: dict[str, str] = {
     "compression": "sensor",
     "brightness": "scene",
     "shadow": "scene",
+    "illumination_shift": "scene",
     "splash": "sensor",
     "occlusion": "sensor",
     "camera_shake": "scene",
+    "camera_shake_dynamic": "scene",
     "camera_pose_shift": "scene",
     "paraphrase": "task",
     "ambiguous_instruction": "task",
     "distractor_instruction": "task",
     "typo": "task",
+    "proprio_sensor_noise": "sensor",
+    "proprio_dropout_hold": "sensor",
+    "proprio_dropout_zero": "sensor",
     "joint_state_noise": "state",
     "eef_pose_noise": "state",
     "missing_proprioception": "sensor",
     "action_execution_noise": "actuator",
     "action_delay": "actuator",
     "action_dropout": "actuator",
+    "initial_pose_shift": "state",
     "object_dynamics": "scene",
     "distractor_object": "scene",
 }
-# Canonical severity values are part of the benchmark protocol and are
-# exported so papers / external evaluators can report exactly what was used.
+
 SEVERITY_LEVELS: dict[str, tuple[Any, ...]] = {
     "gaussian_noise": (.01, .03, .05, .08, .12),
     "motion_blur": (3, 5, 9, 15, 23),
     "defocus_blur": (.5, 1.0, 1.7, 2.6, 4.0),
     "compression": (90, 70, 50, 30, 10),
-    "brightness": (.10, .25, .40, .60, .75),  # absolute deviation from nominal
+    "brightness": (.10, .25, .40, .60, .75),
     "shadow": (.10, .20, .30, .40, .50),
+    "illumination_shift": (.25, .50, .80, .85, .90),
     "occlusion": (.10, .20, .30, .40, .50),
     "camera_shake": (1, 2, 4, 7, 12),
+    "camera_shake_dynamic": (.002, .005, .010, .018, .028),
     "camera_pose_shift": (.01, .02, .03, .05, .08),
+    "proprio_sensor_noise": (.01, .03, .06, .08, .10),
+    "proprio_dropout_hold": (.20, .50, 1.00, 1.00, 1.00),
+    "proprio_dropout_zero": (.20, .50, 1.00, 1.00, 1.00),
     "joint_state_noise": (.005, .015, .03, .06, .10),
     "eef_pose_noise": (.001, .003, .005, .01, .02),
+    "initial_pose_shift": (.03, .10, .20, .25, .30),
     "action_execution_noise": (.01, .03, .05, .10, .20),
     "action_delay": (1, 2, 3, 4, 5),
     "action_dropout": (.05, .10, .20, .30, .40),
     "object_dynamics": (.5, .75, 1.0, 1.5, 2.0),
     "distractor_object": (1, 1, 2, 3, 5),
 }
+
 KIND_ALIASES = {
     "noise": "gaussian_noise", "gaussian": "gaussian_noise",
     "blur": "defocus_blur", "defocus": "defocus_blur", "motion": "motion_blur",
     "jpeg": "compression", "compress": "compression", "light": "brightness",
+    "illumination": "illumination_shift",
     "occlude": "occlusion", "cam_shake": "camera_shake", "camera_shift": "camera_pose_shift",
+    "dynamic_camera_shake": "camera_shake_dynamic",
+    "proprio_noise": "proprio_sensor_noise",
+    "proprio_hold": "proprio_dropout_hold",
+    "proprio_zero": "proprio_dropout_zero",
     "joint_noise": "joint_state_noise", "eef_noise": "eef_pose_noise", "eef_pose": "eef_pose_noise",
     "missing_state": "missing_proprioception", "exec_noise": "action_execution_noise",
     "delay": "action_delay", "dropout": "action_dropout", "dynamics": "object_dynamics",
+    "pose_shift": "initial_pose_shift", "init_pose_shift": "initial_pose_shift",
     "distractor": "distractor_object", "asr_noise": "typo", "typo_asr": "typo",
     "spot": "occlusion", "stain": "occlusion", "fog": "defocus_blur", "frame_drop": "action_dropout",
 }
 
 
 def stable_seed(*parts: object) -> int:
-    """Stable 32-bit seed (unlike Python's hash, this is cross-process)."""
+    """Stable 32-bit seed (unlike Python hash, this is cross-process)."""
     raw = "|".join(str(p) for p in parts).encode("utf-8")
     return int(zlib.crc32(raw) & 0xFFFFFFFF)
 
 
+_SEVERITY_LABEL_MAP = {
+    "s0": 0,
+    "clean": 0,
+    "none": 0,
+    "identity": 0,
+    "s1": 1,
+    "easy": 1,
+    "mild": 1,
+    "s2": 2,
+    "medium": 2,
+    "s3": 3,
+    "hard": 3,
+    "strong": 3,
+    "s4": 4,
+    "s5": 5,
+}
+
+
 def _severity(value: Any, default: int = 3) -> int:
+    """Clip severity to [0, 5], preserving explicit s=0 identity control."""
+    if isinstance(value, str):
+        key = value.strip().lower()
+        if key in _SEVERITY_LABEL_MAP:
+            return _SEVERITY_LABEL_MAP[key]
     try:
-        return int(np.clip(int(value), 1, 5))
+        return int(np.clip(int(value), 0, 5))
     except Exception:
         return int(default)
 
@@ -130,7 +219,7 @@ def modality_for(kind: str) -> str:
 
 
 def parse_perturbation_spec(spec: Any) -> list[dict[str, Any]]:
-    """Parse compact text such as 'gaussian_noise:3,action_delay:2'."""
+    """Parse compact text such as 'gaussian_noise:3,action_delay:2' or 'occlusion:0'."""
     if spec is None or spec == "" or str(spec).strip().lower() in {"none", "off", "false", "0"}:
         return []
     if isinstance(spec, Mapping):
@@ -141,9 +230,15 @@ def parse_perturbation_spec(spec: Any) -> list[dict[str, Any]]:
             if isinstance(item, Mapping):
                 kind = item.get("kind", item.get("name", item.get("perturbation", "")))
                 if kind:
-                    out.append({"kind": canonical_kind(str(kind)), "severity": _severity(item.get("severity", 3))})
+                    entry_out: dict[str, Any] = {
+                        "kind": canonical_kind(str(kind)),
+                        "severity": _severity(item.get("severity", 3)),
+                    }
+                    if "parameters" in item and isinstance(item["parameters"], Mapping):
+                        entry_out["parameters"] = copy.deepcopy(dict(item["parameters"]))
+                    out.append(entry_out)
         return out
-    out: list[dict[str, Any]] = []
+    out = []
     for token in str(spec).split(","):
         token = token.strip()
         if not token:
@@ -173,9 +268,15 @@ class ScheduleEntry:
     severity_label: str = ""
 
     def as_dict(self) -> dict[str, Any]:
-        out = {"episode": self.episode, "kind": self.kind, "severity": self.severity,
-               "seed": self.seed, "modality": self.modality,
-               "implementation_level": PERTURBATION_LEVELS.get(self.kind, "none")}
+        out = {
+            "episode": self.episode,
+            "kind": self.kind,
+            "severity": self.severity,
+            "seed": self.seed,
+            "modality": self.modality,
+            "implementation_level": PERTURBATION_LEVELS.get(self.kind, "none"),
+            "s0_identity": bool(self.kind != "none" and self.severity == 0),
+        }
         if self.parameters:
             out["parameters"] = copy.deepcopy(dict(self.parameters))
         if self.variant_id:
@@ -188,10 +289,15 @@ class ScheduleEntry:
 class PerturbationSchedule:
     """Deterministic episode schedule."""
 
-    def __init__(self, entries: Sequence[Mapping[str, Any]] | None = None, seed: int = 0,
-                 *, num_episodes: int | None = None,
-                 perturbations: Sequence[str] | None = None,
-                 include_clean: bool = True):
+    def __init__(
+        self,
+        entries: Sequence[Mapping[str, Any]] | None = None,
+        seed: int = 0,
+        *,
+        num_episodes: int | None = None,
+        perturbations: Sequence[str] | None = None,
+        include_clean: bool = True,
+    ):
         self.seed = int(seed)
         if entries is None:
             n = int(num_episodes or 0)
@@ -199,11 +305,6 @@ class PerturbationSchedule:
             if not kinds:
                 kinds = list(ALL_PERTURBATIONS)
             rng = np.random.default_rng(self.seed)
-            # Draw shuffled *condition cycles*, not iid samples.  A complete
-            # cycle contains every (perturbation, severity) pair once and, if
-            # requested, one clean episode.  Repeating clean in every cycle is
-            # important for large manifests: a 2,500-episode evaluation must
-            # not estimate its clean baseline from a single rollout.
             conditions = [(kind, severity) for kind in kinds for severity in range(1, 6)]
             if include_clean:
                 conditions.append(("none", 0))
@@ -212,8 +313,6 @@ class PerturbationSchedule:
             while len(pair_pool) < n:
                 pairs = list(conditions)
                 if include_clean and cycle == 0:
-                    # Preserve the convenient historical invariant that
-                    # episode zero is clean while shuffling the rest.
                     pairs.remove(("none", 0))
                     rng.shuffle(pairs)
                     pairs.insert(0, ("none", 0))
@@ -225,9 +324,15 @@ class PerturbationSchedule:
             generated: list[ScheduleEntry] = []
             for i in range(n):
                 kind, sev = pair_pool[i]
-                generated.append(ScheduleEntry(i, kind, sev,
-                                               stable_seed(self.seed, "episode", i, kind, sev),
-                                               modality_for(kind)))
+                generated.append(
+                    ScheduleEntry(
+                        i,
+                        kind,
+                        sev,
+                        stable_seed(self.seed, "episode", i, kind, sev),
+                        modality_for(kind),
+                    )
+                )
             self.entries = generated
         else:
             generated = []
@@ -237,20 +342,24 @@ class PerturbationSchedule:
                 kind = canonical_kind(item.get("kind", nested_kind))
                 sev = 0 if kind == "none" else _severity(item.get("severity", 3))
                 ep = int(item.get("episode", i))
-                generated.append(ScheduleEntry(ep, kind, sev,
-                                               int(item.get("seed", stable_seed(self.seed, "episode", ep, kind, sev))),
-                                               modality_for(kind),
-                                               copy.deepcopy(dict(item.get("parameters", {}))),
-                                               str(item.get("variant_id", "")),
-                                               str(item.get("severity_label", ""))))
+                generated.append(
+                    ScheduleEntry(
+                        ep,
+                        kind,
+                        sev,
+                        int(item.get("seed", stable_seed(self.seed, "episode", ep, kind, sev))),
+                        modality_for(kind),
+                        copy.deepcopy(dict(item.get("parameters", {}))),
+                        str(item.get("variant_id", "")),
+                        str(item.get("severity_label", "")),
+                    )
+                )
             self.entries = generated
         self._by_episode = {e.episode: e for e in self.entries}
 
     @classmethod
     def from_json(cls, path_or_text: str | os.PathLike[str]) -> "PerturbationSchedule":
         text = str(path_or_text)
-        # Avoid Path.exists on an inline JSON string (which can exceed the
-        # filesystem's maximum filename length).
         p = Path(text) if len(text) < 240 and not text.lstrip().startswith(("{", "[")) else None
         data = json.loads(p.read_text() if p is not None and p.exists() else text)
         if isinstance(data, Mapping):
@@ -277,14 +386,7 @@ class PerturbationSchedule:
 
 @dataclass(frozen=True)
 class TaskVariant:
-    """A deterministic perturbation variant derived from one LIBERO task.
-
-    This is deliberately data-only so manifests can be generated without
-    importing MuJoCo.  The simulator consumes ``scene``, ``state``, and
-    ``actuator`` parameters through :class:`MultimodalPerturbationController`,
-    while a model-facing camera sensor consumes ``sensor`` parameters.  The
-    original BDDL goal and success checker are never changed.
-    """
+    """A deterministic perturbation variant derived from one LIBERO task."""
 
     source_bddl: str
     variant_id: str
@@ -300,6 +402,7 @@ class TaskVariant:
     state: Mapping[str, Any]
     sensor: Mapping[str, Any]
     actuator: Mapping[str, Any]
+    s0_identity: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -317,28 +420,46 @@ class TaskVariant:
             "state": dict(self.state),
             "sensor": dict(self.sensor),
             "actuator": dict(self.actuator),
+            "s0_identity": bool(self.s0_identity),
         }
 
 
-def _variant_parameters(kind: str, severity: int, seed: int,
-                        parameters: Mapping[str, Any] | None = None) -> tuple[dict[str, Any], ...]:
+def _variant_parameters(
+    kind: str,
+    severity: int,
+    seed: int,
+    parameters: Mapping[str, Any] | None = None,
+) -> tuple[dict[str, Any], ...]:
     """Return deterministic simulator / sensor parameters for one condition."""
     kind = canonical_kind(kind)
     sev = _severity(severity)
-    rng = np.random.default_rng(stable_seed(seed, "variant", kind, sev))
-    params = dict(parameters or {})
     scene: dict[str, Any] = {}
     state: dict[str, Any] = {}
     sensor: dict[str, Any] = {}
     actuator: dict[str, Any] = {}
+    if kind == "none" or sev == 0:
+        return scene, state, sensor, actuator
+
+    rng = np.random.default_rng(stable_seed(seed, "variant", kind, sev))
+    params = dict(parameters or {})
     if kind == "brightness":
         delta = float(params.get("light_intensity_delta", [.10, .25, .40, .60, .75][sev - 1]))
-        scene = {"light_intensity_factor": float(1.0 + delta if rng.random() < .5 else 1.0 - delta)}
+        scene = {"light_intensity_factor": float(max(0.05, 1.0 + delta if rng.random() < .5 else 1.0 - delta))}
     elif kind == "shadow":
         scene = {
             "light_intensity_factor": float(params.get("light_intensity_factor", [.90, .78, .64, .48, .34][sev - 1])),
             "ambient_intensity_factor": float(params.get("ambient_intensity_factor", [.95, .88, .78, .64, .50][sev - 1])),
             "light_direction_jitter_deg": float(params.get("light_direction_jitter_deg", [3, 7, 12, 20, 30][sev - 1])),
+        }
+    elif kind == "illumination_shift":
+        delta = float(params.get("light_intensity_delta", [.25, .50, .80, .85, .90][sev - 1]))
+        sign = 1.0 if rng.random() < 0.5 else -1.0
+        light_factor = float(max(0.05, 1.0 + sign * delta))
+        scene = {
+            "light_intensity_delta": delta,
+            "light_intensity_factor": light_factor,
+            "ambient_intensity_factor": float(params.get("ambient_intensity_factor", [.85, .65, .40, .30, .20][sev - 1])),
+            "light_direction_jitter_deg": float(params.get("light_direction_jitter_deg", [5.0, 15.0, 30.0, 35.0, 40.0][sev - 1])),
         }
     elif kind == "camera_pose_shift":
         translation_max = float(params.get("translation_max_m", [.01, .02, .03, .05, .08][sev - 1]))
@@ -352,6 +473,13 @@ def _variant_parameters(kind: str, severity: int, seed: int,
             "camera_translation_std_m": float(params.get("translation_std_m", [1, 2, 4, 7, 12][sev - 1] / 500.0)),
             "camera_rotation_deg": float(params.get("rotation_max_deg", [.7, 1.4, 2.8, 4.9, 8.4][sev - 1])),
         }
+    elif kind == "camera_shake_dynamic":
+        scene = {
+            "camera_translation_std_m": float(params.get("translation_std_m", [.002, .005, .010, .018, .028][sev - 1])),
+            "camera_rotation_deg": float(params.get("rotation_std_deg", [0.5, 1.5, 3.0, 5.0, 8.0][sev - 1])),
+            "ar1_rho": float(params.get("ar1_rho", 0.75)),
+            "dynamic": True,
+        }
     elif kind == "object_dynamics":
         default_delta = [.15, .30, .50, .75, 1.00][sev - 1]
         mass_range = params.get("mass_factor_range", [1.0 / (1.0 + default_delta), 1.0 + default_delta])
@@ -364,12 +492,42 @@ def _variant_parameters(kind: str, severity: int, seed: int,
         }
     elif kind == "distractor_object":
         scene = {"num_objects": int(params.get("num_objects", [1, 1, 2, 3, 5][sev - 1]))}
+    elif kind == "initial_pose_shift":
+        state = {
+            "joint_position_std_rad": float(params.get("joint_position_std_rad", [.03, .10, .20, .25, .30][sev - 1])),
+            "zero_qvel": True,
+        }
     elif kind == "joint_state_noise":
         state = {"joint_position_std_rad": float(params.get("joint_position_std_rad", [.005, .015, .03, .06, .10][sev - 1]))}
     elif kind == "eef_pose_noise":
         state = {
             "eef_position_std_m": float(params.get("position_std_m", [.001, .003, .005, .01, .02][sev - 1])),
             "eef_rotation_deg": float(params.get("rotation_std_deg", [1, 3, 5, 10, 15][sev - 1])),
+        }
+    elif kind == "proprio_sensor_noise":
+        sensor = {
+            "kind": kind,
+            "severity": int(sev),
+            "joint_std_rad": float(params.get("joint_std_rad", [.01, .03, .06, .08, .10][sev - 1])),
+            "eef_pos_std_m": float(params.get("eef_pos_std_m", [.005, .015, .030, .045, .060][sev - 1])),
+            "eef_rot_std_rad": float(params.get("eef_rot_std_rad", [.015, .045, .090, .135, .180][sev - 1])),
+            "gripper_std_m": float(params.get("gripper_std_m", [.001, .003, .006, .009, .012][sev - 1])),
+        }
+    elif kind == "proprio_dropout_hold":
+        sensor = {
+            "kind": kind,
+            "severity": int(sev),
+            "missing_probability": float(params.get("drop_probability", [.20, .50, 1.00, 1.00, 1.00][sev - 1])),
+            "replacement": str(params.get("replacement", "hold")),
+            "atomic": True,
+        }
+    elif kind == "proprio_dropout_zero":
+        sensor = {
+            "kind": kind,
+            "severity": int(sev),
+            "missing_probability": float(params.get("drop_probability", [.20, .50, 1.00, 1.00, 1.00][sev - 1])),
+            "replacement": str(params.get("replacement", "zero")),
+            "atomic": True,
         }
     elif kind == "missing_proprioception":
         sensor = {
@@ -394,11 +552,12 @@ def generate_task_variant(source_bddl: str, base_language: str, entry: Mapping[s
     """Generate the task variant consumed by an evaluator or environment."""
     kind = canonical_kind(entry.get("kind", entry.get("perturbation", "none")))
     sev = 0 if kind == "none" else _severity(entry.get("severity", 3))
+    s0_identity = bool(kind != "none" and sev == 0)
     episode = int(entry.get("episode", 0))
     seed = int(entry.get("seed", stable_seed(entry.get("seed", 0), "variant", episode, kind, sev)))
     parameters = copy.deepcopy(dict(entry.get("parameters", {})))
     language = str(base_language)
-    if modality_for(kind) == "language":
+    if modality_for(kind) == "language" and sev > 0:
         language = perturb_language(language, kind, sev, seed, parameters=parameters)
     scene, state, sensor, actuator = _variant_parameters(kind, sev, seed, parameters)
     source_token = str(source_bddl).replace("\\", "/")
@@ -411,30 +570,36 @@ def generate_task_variant(source_bddl: str, base_language: str, entry: Mapping[s
         source_token = f"{prefix}/{name}" if prefix else name
     variant_id = str(entry.get("variant_id", "")) or f"{stable_seed(source_token, episode, kind, sev, seed):08x}"
     return TaskVariant(
-        source_bddl=str(source_bddl), variant_id=variant_id, episode=episode,
-        kind=kind, severity=sev, seed=seed, modality=modality_for(kind),
+        source_bddl=str(source_bddl),
+        variant_id=variant_id,
+        episode=episode,
+        kind=kind,
+        severity=sev,
+        seed=seed,
+        modality=modality_for(kind),
         language_instruction=language,
         implementation_level=PERTURBATION_LEVELS.get(kind, "none"),
         protocol_parameters=parameters,
-        scene=scene, state=state, sensor=sensor, actuator=actuator,
+        scene=scene,
+        state=state,
+        sensor=sensor,
+        actuator=actuator,
+        s0_identity=s0_identity,
     )
 
 
-def materialize_bddl_variant(source_path: str | os.PathLike[str], variant: TaskVariant,
-                            output_dir: str | os.PathLike[str]) -> Path:
-    """Write a language variant BDDL while preserving the original goal.
-
-    Most simulator changes are applied to the compiled model because this is
-    cheaper and lets many episodes share one task scene.  Language is part of
-    the task definition, so this helper optionally materializes the exact BDDL
-    artifact for dataset export and auditability.
-    """
+def materialize_bddl_variant(
+    source_path: str | os.PathLike[str],
+    variant: TaskVariant,
+    output_dir: str | os.PathLike[str],
+) -> Path:
+    """Write a language variant BDDL while preserving the original goal."""
     source = Path(source_path)
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"{source.stem}__variant_{variant.variant_id}.bddl"
     text = source.read_text(encoding="utf-8")
-    if variant.language_instruction and variant.kind != "none":
+    if variant.language_instruction and variant.kind != "none" and not variant.s0_identity:
         replacement = "(:language " + variant.language_instruction.replace("\n", " ").strip() + ")"
         text, count = re.subn(r"\(:language\s+[^\n\)]*\)", replacement, text, count=1)
         if count != 1:
@@ -443,14 +608,22 @@ def materialize_bddl_variant(source_path: str | os.PathLike[str], variant: TaskV
     return target
 
 
-def generate_schedule(num_episodes: int, seed: int = 0, perturbations: Sequence[str] | None = None,
-                      include_clean: bool = True) -> PerturbationSchedule:
-    return PerturbationSchedule(seed=seed, num_episodes=int(num_episodes),
-                                perturbations=perturbations, include_clean=include_clean)
+def generate_schedule(
+    num_episodes: int,
+    seed: int = 0,
+    perturbations: Sequence[str] | None = None,
+    include_clean: bool = True,
+) -> PerturbationSchedule:
+    return PerturbationSchedule(
+        seed=seed,
+        num_episodes=int(num_episodes),
+        perturbations=perturbations,
+        include_clean=include_clean,
+    )
 
 
 # ---------------------------------------------------------------------------
-# Image perturbations
+# Image perturbations (with Gate 0.1 s=0 exact identity + resolution scaling)
 # ---------------------------------------------------------------------------
 
 def _as_uint8(image: np.ndarray) -> tuple[np.ndarray, bool]:
@@ -469,16 +642,27 @@ def _restore_dtype(arr: np.ndarray, was_float: bool, dtype: np.dtype) -> np.ndar
     return np.clip(arr, 0, 255).astype(dtype)
 
 
-def _gaussian_noise(image: np.ndarray, severity: int, rng: np.random.Generator,
-                    parameters: Mapping[str, Any] | None = None) -> np.ndarray:
-    arr, was_float = _as_uint8(image)
+def _gaussian_noise(
+    image: np.ndarray,
+    severity: int,
+    rng: np.random.Generator,
+    parameters: Mapping[str, Any] | None = None,
+) -> np.ndarray:
+    sev = _severity(severity)
     params = dict(parameters or {})
-    sigma = float(params.get("sigma_normalized", [0.01, 0.03, 0.05, 0.08, 0.12][_severity(severity) - 1])) * 255.0
+    if sev == 0 or ("sigma_normalized" in params and float(params["sigma_normalized"]) <= 0.0):
+        return image
+    arr, was_float = _as_uint8(image)
+    sigma = float(params.get("sigma_normalized", [0.01, 0.03, 0.05, 0.08, 0.12][sev - 1])) * 255.0
     mean = float(params.get("mean_normalized", 0.0)) * 255.0
+    if sigma <= 0.0 and mean == 0.0:
+        return image
     return _restore_dtype(arr.astype(np.float32) + rng.normal(mean, sigma, arr.shape), was_float, np.asarray(image).dtype)
 
 
 def _gaussian_blur(image: np.ndarray, sigma: float) -> np.ndarray:
+    if float(sigma) <= 0.0:
+        return image
     arr, was_float = _as_uint8(image)
     try:
         import cv2
@@ -489,12 +673,36 @@ def _gaussian_blur(image: np.ndarray, sigma: float) -> np.ndarray:
     return _restore_dtype(out, was_float, np.asarray(image).dtype)
 
 
-def _motion_blur_image(image: np.ndarray, severity: int, rng: np.random.Generator,
-                       parameters: Mapping[str, Any] | None = None) -> np.ndarray:
-    arr, was_float = _as_uint8(image)
+def _scaled_motion_blur_kernel(base_k: int, height: int, width: int, ref_resolution: int | None) -> int:
+    """Scale motion blur kernel proportionally to min(H, W) / ref_resolution (odd >= 1)."""
+    if base_k <= 0:
+        return 0
+    if ref_resolution is not None and int(ref_resolution) > 0:
+        scaled = int(round(float(base_k) * float(min(height, width)) / float(ref_resolution)))
+    else:
+        scaled = int(base_k)
+    scaled = max(1, scaled)
+    if scaled % 2 == 0:
+        scaled += 1
+    return scaled
+
+
+def _motion_blur_image(
+    image: np.ndarray,
+    severity: int,
+    rng: np.random.Generator,
+    parameters: Mapping[str, Any] | None = None,
+) -> np.ndarray:
+    sev = _severity(severity)
     params = dict(parameters or {})
-    length = int(params.get("kernel_size_px", [3, 5, 9, 15, 23][_severity(severity) - 1]))
-    length = max(1, length + (1 - length % 2))
+    if sev == 0 or ("kernel_size_px" in params and int(params["kernel_size_px"]) <= 0):
+        return image
+    arr, was_float = _as_uint8(image)
+    base_len = int(params.get("kernel_size_px", [3, 5, 9, 15, 23][sev - 1]))
+    ref_res = params.get("ref_resolution")
+    length = _scaled_motion_blur_kernel(base_len, arr.shape[0], arr.shape[1], int(ref_res) if ref_res else None)
+    if length <= 1:
+        return image
     angle_range = params.get("direction_deg_range", [0.0, 180.0])
     angle = float(rng.uniform(float(angle_range[0]), float(angle_range[1])))
     try:
@@ -510,10 +718,17 @@ def _motion_blur_image(image: np.ndarray, severity: int, rng: np.random.Generato
     return _restore_dtype(out, was_float, np.asarray(image).dtype)
 
 
-def _jpeg(image: np.ndarray, severity: int,
-          parameters: Mapping[str, Any] | None = None) -> np.ndarray:
+def _jpeg(
+    image: np.ndarray,
+    severity: int,
+    parameters: Mapping[str, Any] | None = None,
+) -> np.ndarray:
+    sev = _severity(severity)
+    params = dict(parameters or {})
+    if sev == 0 or ("quality" in params and int(params["quality"]) >= 100):
+        return image
     arr, was_float = _as_uint8(image)
-    quality = int(dict(parameters or {}).get("quality", [90, 70, 50, 30, 10][_severity(severity) - 1]))
+    quality = int(params.get("quality", [90, 70, 50, 30, 10][sev - 1]))
     out = arr
     try:
         import cv2
@@ -534,14 +749,16 @@ def _jpeg(image: np.ndarray, severity: int,
 
 
 def _polygon_mask(h: int, w: int, fraction: float, rng: np.random.Generator) -> np.ndarray:
+    if fraction <= 0.0:
+        return np.zeros((h, w), dtype=bool)
     area = max(1.0, float(h * w * fraction))
     aspect = float(rng.uniform(.6, 1.8))
     hh, ww = min(h * .95, math.sqrt(area / aspect)), min(w * .95, math.sqrt(area * aspect))
-    cx, cy = float(rng.uniform(.1*w, .9*w)), float(rng.uniform(.1*h, .9*h))
+    cx, cy = float(rng.uniform(.1 * w, .9 * w)), float(rng.uniform(.1 * h, .9 * h))
     ang = float(rng.uniform(-math.pi, math.pi))
     c, s = math.cos(ang), math.sin(ang)
-    corners = np.array([[-ww/2,-hh/2],[ww/2,-hh/2],[ww/2,hh/2],[-ww/2,hh/2]], np.float32)
-    corners = corners @ np.array([[c, s],[-s, c]], np.float32).T + np.array([cx, cy], np.float32)
+    corners = np.array([[-ww / 2, -hh / 2], [ww / 2, -hh / 2], [ww / 2, hh / 2], [-ww / 2, hh / 2]], np.float32)
+    corners = corners @ np.array([[c, s], [-s, c]], np.float32).T + np.array([cx, cy], np.float32)
     try:
         import cv2
         m = np.zeros((h, w), np.uint8)
@@ -549,15 +766,17 @@ def _polygon_mask(h: int, w: int, fraction: float, rng: np.random.Generator) -> 
         return m.astype(bool)
     except Exception:
         yy, xx = np.mgrid[0:h, 0:w]
-        x, y = c*(xx-cx) + s*(yy-cy), -s*(xx-cx) + c*(yy-cy)
-        return (np.abs(x) <= ww/2) & (np.abs(y) <= hh/2)
+        x, y = c * (xx - cx) + s * (yy - cy), -s * (xx - cx) + c * (yy - cy)
+        return (np.abs(x) <= ww / 2) & (np.abs(y) <= hh / 2)
 
 
 def _shadow(image: np.ndarray, severity: int, rng: np.random.Generator) -> np.ndarray:
-    arr, was_float = _as_uint8(image)
     sev = _severity(severity)
-    mask = _polygon_mask(arr.shape[0], arr.shape[1], [.10, .20, .30, .40, .50][sev-1], rng).astype(np.float32)
-    darkness = [.12, .22, .34, .48, .62][sev-1]
+    if sev == 0:
+        return image
+    arr, was_float = _as_uint8(image)
+    mask = _polygon_mask(arr.shape[0], arr.shape[1], [.10, .20, .30, .40, .50][sev - 1], rng).astype(np.float32)
+    darkness = [.12, .22, .34, .48, .62][sev - 1]
     try:
         import cv2
         mask = cv2.GaussianBlur(mask, (0, 0), sigmaX=max(1.0, arr.shape[0] / 80.0))
@@ -567,21 +786,27 @@ def _shadow(image: np.ndarray, severity: int, rng: np.random.Generator) -> np.nd
 
 
 def _occlusion(image: np.ndarray, severity: int, rng: np.random.Generator) -> np.ndarray:
+    sev = _severity(severity)
+    if sev == 0:
+        return image
     arr, was_float = _as_uint8(image)
-    mask = _polygon_mask(arr.shape[0], arr.shape[1], [.10,.20,.30,.40,.50][_severity(severity)-1], rng)
+    mask = _polygon_mask(arr.shape[0], arr.shape[1], [.10, .20, .30, .40, .50][sev - 1], rng)
     out = arr.copy()
     out[mask] = np.asarray(rng.uniform(0, 30, (1, 1, 3)), np.uint8)
     return _restore_dtype(out, was_float, np.asarray(image).dtype)
 
 
 def _camera_shake(image: np.ndarray, severity: int, rng: np.random.Generator) -> np.ndarray:
+    sev = _severity(severity)
+    if sev == 0:
+        return image
     arr, was_float = _as_uint8(image)
-    px = [1, 2, 4, 7, 12][_severity(severity)-1]
+    px = [1, 2, 4, 7, 12][sev - 1]
     dx, dy, deg = rng.uniform(-px, px), rng.uniform(-px, px), rng.uniform(-px, px) * .7
     try:
         import cv2
         h, w = arr.shape[:2]
-        M = cv2.getRotationMatrix2D((w/2, h/2), float(deg), 1.0)
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), float(deg), 1.0)
         M[:, 2] += [dx, dy]
         out = cv2.warpAffine(arr, M, (w, h), borderMode=cv2.BORDER_REFLECT)
     except Exception:
@@ -590,103 +815,458 @@ def _camera_shake(image: np.ndarray, severity: int, rng: np.random.Generator) ->
 
 
 def _brightness(image: np.ndarray, severity: int, rng: np.random.Generator) -> np.ndarray:
+    sev = _severity(severity)
+    if sev == 0:
+        return image
     arr, was_float = _as_uint8(image)
-    delta = [.10, .25, .40, .60, .75][_severity(severity)-1]
+    delta = [.10, .25, .40, .60, .75][sev - 1]
     factor = 1.0 + delta if rng.random() < .5 else 1.0 - delta
     return _restore_dtype(arr.astype(np.float32) * factor, was_float, np.asarray(image).dtype)
 
 
-def apply_image_perturbation(image: np.ndarray, kind: str, severity: int, seed: int,
-                             *, frame_index: int = 0, cache: MutableMapping | None = None,
-                             view_key: str = "", parameters: Mapping[str, Any] | None = None) -> np.ndarray:
-    """Apply one vision perturbation to an RGB image."""
+def apply_image_perturbation(
+    image: np.ndarray,
+    kind: str,
+    severity: int,
+    seed: int,
+    *,
+    frame_index: int = 0,
+    cache: MutableMapping | None = None,
+    view_key: str = "",
+    parameters: Mapping[str, Any] | None = None,
+) -> np.ndarray:
+    """Apply one vision perturbation to an RGB image (s=0 is strict identity)."""
     kind = canonical_kind(kind)
+    sev = _severity(severity)
+    if sev == 0 or kind == "none":
+        return image
     params = dict(parameters or {})
     rng = np.random.default_rng(stable_seed(seed, kind, view_key, frame_index))
     stable_rng = np.random.default_rng(stable_seed(seed, kind, view_key, "episode"))
     if kind == "gaussian_noise":
-        return _gaussian_noise(image, severity, rng, params)
+        return _gaussian_noise(image, sev, rng, params)
     if kind == "motion_blur":
-        return _motion_blur_image(image, severity, rng, params)
+        return _motion_blur_image(image, sev, rng, params)
     if kind == "defocus_blur":
-        sigma = float(params.get("gaussian_sigma_px", [.5, 1.0, 1.7, 2.6, 4.0][_severity(severity)-1]))
+        sigma = float(params.get("gaussian_sigma_px", [.5, 1.0, 1.7, 2.6, 4.0][sev - 1]))
         return _gaussian_blur(image, sigma)
     if kind == "compression":
-        return _jpeg(image, severity, params)
+        return _jpeg(image, sev, params)
     if kind == "brightness":
-        return _brightness(image, severity, stable_rng)
+        return _brightness(image, sev, stable_rng)
     if kind == "shadow":
-        return _shadow(image, severity, stable_rng)
+        return _shadow(image, sev, stable_rng)
     if kind == "occlusion":
-        fraction = float(params.get("target_coverage_fraction", [.10,.20,.30,.40,.50][_severity(severity)-1]))
+        view_mode = str(params.get("view_mode", "all")).lower()
+        key_lower = view_key.lower()
+        if view_mode == "agentview_only" and "eye_in_hand" in key_lower:
+            return image
+        if view_mode == "wrist_only" and "agentview" in key_lower:
+            return image
+        fraction = float(params.get("target_coverage_fraction", [.10, .20, .30, .40, .50][sev - 1]))
+        if fraction <= 0.0:
+            return image
         key = ("occlusion", view_key, tuple(np.asarray(image).shape[:2]), fraction)
         if cache is not None and key in cache:
             mask = cache[key]
             arr, was_float = _as_uint8(image)
-            arr = arr.copy(); arr[mask] = 20
+            arr = arr.copy()
+            arr[mask] = 20
             return _restore_dtype(arr, was_float, np.asarray(image).dtype)
         mask = _polygon_mask(image.shape[0], image.shape[1], fraction, stable_rng)
         if cache is not None:
             cache[key] = mask
         arr, was_float = _as_uint8(image)
-        arr = arr.copy(); arr[mask] = 20
+        arr = arr.copy()
+        arr[mask] = 20
         return _restore_dtype(arr, was_float, np.asarray(image).dtype)
     if kind == "camera_shake":
-        return _camera_shake(image, severity, rng)
+        return _camera_shake(image, sev, rng)
     if kind == "splash":
+        coverage = float(params.get("target_coverage_fraction", 0.0))
+        if "target_coverage_fraction" in params and coverage <= 0.0:
+            return image
         try:
             from .image_degradation import _lens_splash
-            coverage = float(params.get("target_coverage_fraction", 0.0))
-            splash_level = min(range(1, 6), key=lambda level: abs([.05, .10, .17, .27, .36][level - 1] - coverage)) if coverage else severity
+            splash_level = (
+                min(range(1, 6), key=lambda level: abs([.05, .10, .17, .27, .36][level - 1] - coverage))
+                if coverage
+                else sev
+            )
             return _lens_splash(image, splash_level, f"multimodal:{view_key}")
         except Exception:
-            return _occlusion(image, severity, rng)
+            return _occlusion(image, sev, rng)
     return image
 
 
 # ---------------------------------------------------------------------------
-# Language, state, action and physical perturbations
+# Gate 0.2 Language Perturbations
 # ---------------------------------------------------------------------------
 
-_SYNONYMS = {
-    "pick up": "grasp", "grab": "pick up", "put": "place", "move": "relocate",
-    "cube": "block", "mug": "cup", "bowl": "dish", "plate": "dish",
-        "drawer": "compartment", "open": "pull open", "close": "shut",
+_PARAPHRASE_VERB_SYNONYMS: dict[str, str] = {
+    "pick up": "grasp",
+    "pick": "lift",
+    "grab": "grasp",
+    "put": "place",
+    "place": "set",
+    "move": "relocate",
+    "push": "slide",
+    "open": "pull open",
+    "close": "shut",
+    "turn on": "switch on",
 }
 
+_PARAPHRASE_ENTITY_SYNONYMS: dict[str, str] = {
+    "akita black bowl": "dark ceramic soup bowl",
+    "black bowl": "dark soup bowl",
+    "bowl": "round soup bowl",
+    "plate": "flat dinner platter",
+    "ramekin": "tiny stoneware vessel",
+    "cookies box": "biscuit carton",
+    "cookie box": "biscuit carton",
+    "wooden cabinet": "timber cupboard",
+    "cabinet": "cupboard",
+    "drawer": "sliding compartment",
+    "stove": "cooktop",
+    "basket": "woven storage bin",
+    "alphabet soup": "letter soup tin",
+    "bbq sauce": "barbecue condiment bottle",
+    "butter": "butter pack",
+    "chocolate pudding": "cocoa dessert box",
+    "cream cheese box": "cheese spread carton",
+    "cream cheese": "cheese spread carton",
+    "ketchup": "ketchup squeeze bottle",
+    "milk": "milk carton",
+    "orange juice": "citrus juice carton",
+    "salad dressing": "vinaigrette bottle",
+    "tomato sauce": "marinara jar",
+    "wine bottle": "glass wine flask",
+    "rack": "bottle stand",
+    "moka pots": "espresso makers",
+    "moka pot": "espresso maker",
+    "yellow and white mug": "two-tone handled cup",
+    "white mug": "ivory handled cup",
+    "mug": "handled cup",
+    "microwave": "microwave oven",
+    "book": "hardcover notebook",
+    "caddy": "desk organizer",
+    "cube": "block",
+}
 
-def perturb_language(text: str, kind: str, severity: int, seed: int,
-                     *, parameters: Mapping[str, Any] | None = None) -> str:
-    """Deterministic language perturbation preserving the original task text."""
+_SYNONYMS: dict[str, str] = {**_PARAPHRASE_ENTITY_SYNONYMS, **_PARAPHRASE_VERB_SYNONYMS}
+
+_PARAPHRASE_PREFIXES: tuple[str, ...] = (
+    "Please",
+    "Could you",
+    "Your task is to",
+    "Kindly",
+)
+
+_SPATIAL_RELATION_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"\bbetween\s+the\s+plate\s+and\s+the\s+ramekin\b", ""),
+    (r"\bfrom\s+table\s+center\b", ""),
+    (r"\bin\s+the\s+top\s+layer\s+of\s+the\s+wooden\s+cabinet\b", ""),
+    (r"\bin\s+the\s+top\s+drawer\s+of\s+the\s+wooden\s+cabinet\b", ""),
+    (r"\bnext\s+to\s+the\s+cookies\s+box\b", ""),
+    (r"\bnext\s+to\s+the\s+cookie\s+box\b", ""),
+    (r"\bnext\s+to\s+the\s+plate\b", ""),
+    (r"\bnext\s+to\s+the\s+ramekin\b", ""),
+    (r"\bon\s+the\s+cookies\s+box\b", ""),
+    (r"\bon\s+the\s+cookie\s+box\b", ""),
+    (r"\bon\s+the\s+ramekin\b", ""),
+    (r"\bon\s+the\s+wooden\s+cabinet\b", ""),
+    (r"\bto\s+the\s+right\s+of\s+the\s+plate\b", "near the plate"),
+    (r"\bto\s+the\s+front\s+of\s+the\s+stove\b", "near the stove"),
+    (r"\bof\s+the\s+wooden\s+cabinet\b", ""),
+    (r"\bof\s+the\s+cabinet\b", ""),
+    (r"\bof\s+the\s+drawer\b", ""),
+    (r"\bof\s+the\s+caddy\b", ""),
+)
+
+_ATTRIBUTE_TOKENS: tuple[str, ...] = (
+    "yellow and white",
+    "akita",
+    "black",
+    "white",
+    "yellow",
+    "red",
+    "blue",
+    "green",
+    "orange",
+    "brown",
+    "pink",
+    "wooden",
+    "porcelain",
+    "glazed",
+    "top",
+    "middle",
+    "bottom",
+    "left",
+    "right",
+    "back",
+    "front",
+    "alphabet",
+    "bbq",
+    "chocolate",
+    "cream",
+    "salad",
+    "tomato",
+    "wine",
+    "moka",
+    "cookies",
+    "cookie",
+)
+
+_DISTRACTOR_POOL_NEUTRAL: tuple[str, ...] = (
+    "while keeping the workspace tidy",
+    "and ignore any unrelated items nearby",
+    "without bumping the surrounding objects",
+    "while maintaining a steady gripper motion",
+    "and leave the remaining tabletop items undisturbed",
+    "taking care around the edge of the counter",
+    "while keeping the table surface clear",
+    "and disregard any background clutter in view",
+)
+
+_DISTRACTOR_POOL_OFF_TOPIC: tuple[str, ...] = (
+    "the weather outside is mild and sunny today",
+    "the laboratory calendar lists a seminar at noon",
+    "note that the hallway lights turn off automatically",
+    "a reminder was posted near the entrance bulletin board",
+)
+
+_DISTRACTOR_POOL_CONFLICTING: tuple[str, ...] = (
+    "actually put the mug on the stove instead",
+    "first move the wine bottle onto the plate instead",
+    "instead place the butter into the top drawer",
+    "rather slide the cream cheese next to the ramekin",
+)
+
+_DISTRACTOR_FILLER_WORDS: tuple[str, ...] = (
+    "note", "context", "record", "status", "check", "item", "panel", "detail",
+)
+
+
+def verify_paraphrase_disjointness(scene_entities: Sequence[str]) -> list[tuple[str, str, str]]:
+    """Return any entity collisions under full synonym replacement (empty == PASS)."""
+    mapped: dict[str, list[str]] = {}
+    keys_sorted = sorted(_PARAPHRASE_ENTITY_SYNONYMS.keys(), key=len, reverse=True)
+    pattern = re.compile(
+        "|".join(rf"\b{re.escape(k)}\b" for k in keys_sorted),
+        flags=re.IGNORECASE,
+    )
+    for entity in scene_entities:
+        clean_surface = re.sub(r"_\d+$", "", str(entity).strip().lower()).replace("_", " ")
+        surface = pattern.sub(
+            lambda m: _PARAPHRASE_ENTITY_SYNONYMS[m.group(0).lower()],
+            clean_surface,
+        )
+        surface = re.sub(r"\s+", " ", surface).strip()
+        mapped.setdefault(surface, []).append(clean_surface)
+    collisions: list[tuple[str, str, str]] = []
+    for surface, originals in mapped.items():
+        uniq = sorted(set(originals))
+        if len(uniq) > 1:
+            collisions.append((surface, uniq[0], uniq[1]))
+    return collisions
+
+
+def analyze_ambiguous_identifiability(
+    original_instruction: str,
+    perturbed_instruction: str,
+    *,
+    suite: str = "",
+    task_name: str = "",
+    scene_objects: Sequence[str] = (),
+) -> dict[str, Any]:
+    """Deterministic Gate 0.2 scene-level goal identifiability classifier."""
+    orig = str(original_instruction).lower()
+    pert = str(perturbed_instruction).lower()
+    suite_l = str(suite).lower()
+    objs = [str(o).lower() for o in scene_objects]
+
+    valid_goals = 1
+    ambiguity_reasons: list[str] = []
+
+    if suite_l == "libero_spatial":
+        spatial_cues = (
+            "between", "center", "top", "drawer", "cabinet",
+            "cookies", "cookie", "next to", "ramekin", "stove", "on the",
+        )
+        orig_had_source_cue = any(cue in orig.split("and place")[0] for cue in spatial_cues)
+        pert_src = pert.split("and place")[0] if "and place" in pert else pert
+        pert_has_source_cue = any(cue in pert_src for cue in spatial_cues)
+        if orig_had_source_cue and not pert_has_source_cue:
+            valid_goals = 2
+            ambiguity_reasons.append("spatial_source_bowl_disambiguator_removed")
+    elif suite_l == "libero_object":
+        sauce_objs = [o for o in objs if "sauce" in o]
+        if len(sauce_objs) > 1 and "sauce" in pert:
+            if not any(mod in pert for mod in ("bbq", "tomato")):
+                valid_goals = len(sauce_objs)
+                ambiguity_reasons.append("shared_noun_sauce_unmodified")
+    elif suite_l == "libero_goal":
+        if "drawer" in orig and any(pos in orig for pos in ("top", "middle", "bottom")):
+            if not any(pos in pert for pos in ("top", "middle", "bottom")):
+                valid_goals = 3
+                ambiguity_reasons.append("drawer_layer_index_removed")
+    elif suite_l == "libero_10":
+        mug_objs = [o for o in objs if "mug" in o]
+        if len(mug_objs) > 1 and "mug" in pert:
+            if ("white" in orig or "yellow" in orig) and not any(c in pert for c in ("white", "yellow", "red")):
+                valid_goals = max(valid_goals, len(mug_objs))
+                ambiguity_reasons.append("mug_color_disambiguator_removed")
+        if ("left plate" in orig and "right plate" in orig) and ("left" not in pert or "right" not in pert):
+            valid_goals = max(valid_goals, 2)
+            ambiguity_reasons.append("plate_side_disambiguator_removed")
+        if "bottom drawer" in orig and "bottom" not in pert:
+            valid_goals = max(valid_goals, 3)
+            ambiguity_reasons.append("cabinet_drawer_level_removed")
+        if "back compartment" in orig and "back" not in pert:
+            valid_goals = max(valid_goals, 2)
+            ambiguity_reasons.append("caddy_compartment_side_removed")
+
+    bucket = "uniquely_identifiable" if valid_goals == 1 else "multi_goal_ambiguous"
+    return {
+        "valid_goal_count": int(valid_goals),
+        "identifiability_bucket": bucket,
+        "uniquely_identifiable": bool(valid_goals == 1),
+        "ambiguity_reasons": ambiguity_reasons,
+    }
+
+
+def _single_pass_replace(
+    text: str,
+    mapping: Mapping[str, str],
+    replace_p: float,
+    rng: np.random.Generator,
+) -> str:
+    if not mapping or replace_p <= 0.0:
+        return text
+    keys_sorted = sorted(mapping.keys(), key=len, reverse=True)
+    pattern = re.compile(
+        "|".join(rf"\b{re.escape(k)}\b" for k in keys_sorted),
+        flags=re.IGNORECASE,
+    )
+
+    def _sub(match: re.Match[str]) -> str:
+        token = match.group(0)
+        if rng.random() >= replace_p:
+            return token
+        replacement = mapping[token.lower()]
+        if token[:1].isupper() and replacement:
+            replacement = replacement[0].upper() + replacement[1:]
+        return replacement
+
+    return pattern.sub(_sub, text)
+
+
+def _clean_instruction_spacing(text: str) -> str:
+    out = re.sub(r"\s+", " ", text).strip()
+    out = re.sub(r"\b(the|a|an)\s+(the|a|an)\b", r"\1", out, flags=re.IGNORECASE)
+    out = re.sub(r"\s+([,;:])", r"\1", out)
+    return out.strip()
+
+
+def perturb_language(
+    text: str,
+    kind: str,
+    severity: int,
+    seed: int,
+    *,
+    parameters: Mapping[str, Any] | None = None,
+) -> str:
+    """Deterministic Gate 0.2 language perturbation (s=0 is strict identity)."""
     original = str(text)
     kind = canonical_kind(kind)
+    sev = _severity(severity)
+    if sev == 0 or kind == "none":
+        return original
     params = dict(parameters or {})
     rng = np.random.default_rng(stable_seed(seed, "language", kind))
+
     if kind == "paraphrase":
-        out = original
-        replace_p = float(params.get("synonym_replacement_probability", [.20, .35, .50, .70, .85][_severity(severity) - 1]))
-        for src, dst in _SYNONYMS.items():
-            if rng.random() < replace_p:
-                out = re.sub(rf"\b{re.escape(src)}\b", dst, out, flags=re.IGNORECASE)
-        prefixes = ["Please", "Could you", "Your task is to", "Kindly"]
-        prefix = prefixes[int(rng.integers(0, len(prefixes)))]
-        return (prefix + " " + out.lstrip(' \"')).strip()
+        replace_p = float(params.get("synonym_replacement_probability", [.20, .35, .50, .70, .85][sev - 1]))
+        if replace_p <= 0.0:
+            return original
+        out = _single_pass_replace(original, _SYNONYMS, replace_p, rng)
+        prefix = _PARAPHRASE_PREFIXES[int(rng.integers(0, len(_PARAPHRASE_PREFIXES)))]
+        cleaned = out.lstrip(" \"")
+        if cleaned and cleaned[0].isupper() and (len(cleaned) == 1 or cleaned[1].islower()):
+            cleaned = cleaned[0].lower() + cleaned[1:]
+        return _clean_instruction_spacing(f"{prefix} {cleaned}")
+
     if kind == "ambiguous_instruction":
-        words = original.strip(' \"').split()
-        attrs = {"red","blue","green","yellow","black","white","orange","pink","brown","left","right","front","back","top","bottom","next","between","inside","on","to"}
-        remove_p = float(params.get("attribute_removal_probability", [.25, .40, .60, .78, .92][_severity(severity) - 1]))
-        kept = [w for w in words if w.lower().strip(',.') not in attrs or rng.random() > remove_p]
-        shortened = " ".join(kept[: max(2, len(kept)//2)])
-        if re.search(r"\b(put|place|move|pick|grab)\b", original, flags=re.IGNORECASE):
-            return shortened + " and put it there"
-        return shortened
+        attr_p = float(params.get("attribute_removal_probability", [.25, .40, .60, .78, .92][sev - 1]))
+        rel_p = float(params.get("relation_removal_probability", attr_p))
+        if attr_p <= 0.0 and rel_p <= 0.0:
+            return original
+        out = original.strip(" \"")
+        for pat, repl in _SPATIAL_RELATION_PATTERNS:
+            if re.search(pat, out, flags=re.IGNORECASE):
+                if rng.random() < rel_p:
+                    candidate = re.sub(pat, repl, out, count=1, flags=re.IGNORECASE)
+                    candidate = _clean_instruction_spacing(candidate)
+                    if len(candidate.split()) >= 3:
+                        out = candidate
+        if "and place" in out.lower():
+            parts = re.split(r"(\band\s+place\b)", out, maxsplit=1, flags=re.IGNORECASE)
+            if len(parts) == 3:
+                head, sep, tail = parts
+                if re.search(r"\bon\s+the\s+stove\b", head, flags=re.IGNORECASE) and rng.random() < rel_p:
+                    head = _clean_instruction_spacing(re.sub(r"\bon\s+the\s+stove\b", "", head, flags=re.IGNORECASE))
+                out = _clean_instruction_spacing(f"{head} {sep} {tail}")
+        for attr in _ATTRIBUTE_TOKENS:
+            pat = rf"\b{re.escape(attr)}\b(?=\s+[a-zA-Z])"
+            if re.search(pat, out, flags=re.IGNORECASE):
+                if rng.random() < attr_p:
+                    candidate = _clean_instruction_spacing(re.sub(pat, "", out, flags=re.IGNORECASE))
+                    if len(candidate.split()) >= 3:
+                        out = candidate
+        return _clean_instruction_spacing(out)
+
     if kind == "distractor_instruction":
-        distractors = ["Then straighten the table", "and ignore any other objects", "while keeping the workspace tidy", "and check the nearby item"]
-        n = int(params.get("num_distractor_clauses", [1, 1, 2, 2, 3][_severity(severity) - 1]))
-        return original.rstrip(' .\"') + " " + " ".join(distractors[:n]) + "."
+        n = int(params.get("num_distractor_clauses", [1, 1, 2, 2, 3][sev - 1]))
+        punctuation_mode = str(params.get("punctuation_mode", "clean_normalized")).lower()
+        position = str(params.get("position", "suffix")).lower()
+        semantic_mode = str(params.get("semantic_mode", "neutral")).lower()
+        base = original.strip(" \"")
+        base_clean = base.rstrip(" .")
+        if punctuation_mode == "punct_only_legacy":
+            return base_clean + "."
+        if n <= 0:
+            return original
+        if semantic_mode == "length_filler":
+            target_words = int(params.get("filler_words", 6 * n))
+            chosen_words = [
+                _DISTRACTOR_FILLER_WORDS[int(rng.integers(0, len(_DISTRACTOR_FILLER_WORDS)))]
+                for _ in range(max(1, target_words))
+            ]
+            clause_text = " ".join(chosen_words)
+        else:
+            pool = (
+                _DISTRACTOR_POOL_OFF_TOPIC
+                if semantic_mode == "off_topic"
+                else _DISTRACTOR_POOL_CONFLICTING
+                if semantic_mode == "conflicting_goal"
+                else _DISTRACTOR_POOL_NEUTRAL
+            )
+            order = rng.permutation(len(pool)).tolist()
+            selected = [pool[idx] for idx in order[: min(n, len(pool))]]
+            clause_text = ", ".join(selected)
+        if position == "prefix":
+            combined = f"{clause_text}, {base_clean}"
+        else:
+            combined = f"{base_clean}, {clause_text}"
+        if punctuation_mode == "trailing_period_legacy":
+            return _clean_instruction_spacing(combined) + "."
+        return _clean_instruction_spacing(combined)
+
     if kind == "typo":
+        p = float(params.get("character_corruption_probability", [.03, .06, .10, .16, .24][sev - 1]))
+        if p <= 0.0:
+            return original
         chars = list(original)
-        p = float(params.get("character_corruption_probability", [.03, .06, .10, .16, .24][_severity(severity)-1]))
         alphabet = "abcdefghijklmnopqrstuvwxyz"
         for i, ch in enumerate(chars):
             if ch.isalpha() and rng.random() < p:
@@ -698,36 +1278,87 @@ def perturb_language(text: str, kind: str, severity: int, seed: int,
                 else:
                     chars[i] = ch + alphabet[int(rng.integers(0, len(alphabet)))]
         return "".join(chars)
+
     return original
 
+
+# ---------------------------------------------------------------------------
+# Quaternion & Proprioception Key Helpers
+# ---------------------------------------------------------------------------
 
 def _is_key(key: str, terms: Iterable[str]) -> bool:
     key = key.lower()
     return any(t in key for t in terms)
 
 
+def _is_proprio_key(key: str) -> bool:
+    low = key.lower()
+    if low.endswith("_image") or low == "render" or "language" in low:
+        return False
+    return _is_key(low, ("joint", "eef", "gripper")) or low in {"robot0_proprio", "robot0_proprio-state"}
+
+
 def _quat_mul(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     aw, ax, ay, az = [float(x) for x in a]
     bw, bx, by, bz = [float(x) for x in b]
-    return np.array([aw*bw-ax*bx-ay*by-az*bz, aw*bx+ax*bw+ay*bz-az*by,
-                     aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw], np.float64)
+    return np.array(
+        [
+            aw * bw - ax * bx - ay * by - az * bz,
+            aw * bx + ax * bw + ay * bz - az * by,
+            aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw,
+        ],
+        np.float64,
+    )
 
 
 def _axis_angle_quat(axis: np.ndarray, angle: float) -> np.ndarray:
     axis = np.asarray(axis, np.float64)
     axis /= max(np.linalg.norm(axis), 1e-8)
-    return np.r_[math.cos(angle/2), axis * math.sin(angle/2)]
+    return np.r_[math.cos(angle / 2), axis * math.sin(angle / 2)]
 
+
+def _perturb_quat_xyzw(quat: np.ndarray, rot_std_rad: float, rng: np.random.Generator) -> np.ndarray:
+    q = np.asarray(quat, dtype=np.float64).reshape(-1)
+    if q.size != 4 or rot_std_rad <= 0.0:
+        return quat
+    q_wxyz = np.array([q[3], q[0], q[1], q[2]], dtype=np.float64)
+    rot_vec = rng.normal(0.0, rot_std_rad, size=3)
+    angle = float(np.linalg.norm(rot_vec))
+    if angle > 1e-12:
+        dq = _axis_angle_quat(rot_vec / angle, angle)
+        q_wxyz = _quat_mul(dq, q_wxyz)
+    norm = float(np.linalg.norm(q_wxyz))
+    if norm > 1e-12:
+        q_wxyz /= norm
+    out = np.array([q_wxyz[1], q_wxyz[2], q_wxyz[3], q_wxyz[0]], dtype=np.float64)
+    return out.reshape(np.asarray(quat).shape).astype(np.asarray(quat).dtype)
+
+
+# ---------------------------------------------------------------------------
+# Stateful Perturbation Controller
+# ---------------------------------------------------------------------------
 
 class MultimodalPerturbationController:
     """Stateful adapter attached to a LIBERO ControlEnv instance."""
 
-    def __init__(self, host: Any, spec: Any = None, *, schedule: Any = None,
-                 seed: int | None = None, episode_index: int = 0):
+    def __init__(
+        self,
+        host: Any,
+        spec: Any = None,
+        *,
+        schedule: Any = None,
+        seed: int | None = None,
+        episode_index: int = 0,
+    ):
         self.host = host
         self.seed = int(seed if seed is not None else os.getenv("LIBERO_MULTIMODAL_SEED", "0"))
         self.episode_index = int(episode_index)
-        self.static_ops = parse_perturbation_spec(spec) if spec is not None else parse_perturbation_spec(os.getenv("LIBERO_MULTIMODAL_PERTURBATION", ""))
+        self.static_ops = (
+            parse_perturbation_spec(spec)
+            if spec is not None
+            else parse_perturbation_spec(os.getenv("LIBERO_MULTIMODAL_PERTURBATION", ""))
+        )
         if schedule is None:
             schedule_env = os.getenv("LIBERO_MULTIMODAL_SCHEDULE", "").strip()
             schedule = PerturbationSchedule.from_json(schedule_env) if schedule_env else None
@@ -741,10 +1372,14 @@ class MultimodalPerturbationController:
         self.ops: list[dict[str, Any]] = []
         self.episode_seed = self.seed
         self.step_index = 0
-        self.previous_obs: dict[str, np.ndarray] = {}
+        self._in_wait_phase = False
+        self._last_valid_obs: dict[str, np.ndarray] = {}
+        self.previous_obs: dict[str, np.ndarray] = self._last_valid_obs
         self.action_queue: list[np.ndarray] = []
         self.stats: dict[str, Any] = {}
         self._image_cache: dict[Any, Any] = {}
+        self._cam_shake_pos_state: np.ndarray | None = None
+        self._cam_shake_rot_state: np.ndarray | None = None
         self._original_body_mass: np.ndarray | None = None
         self._original_geom_friction: np.ndarray | None = None
         self._original_cam_pos: np.ndarray | None = None
@@ -755,8 +1390,49 @@ class MultimodalPerturbationController:
         self._original_light_dir: np.ndarray | None = None
         self.variant: TaskVariant | None = None
         self._state_applied_for_episode = False
+        self._distractors_placed_for_episode = False
         self._base_language = str(getattr(host, "language_instruction", ""))
         self.begin_episode(self.episode_index)
+
+    @property
+    def is_in_wait_phase(self) -> bool:
+        return bool(self._in_wait_phase)
+
+    def _is_s0_identity(self) -> bool:
+        return bool(self.variant is not None and self.variant.s0_identity) or (
+            bool(self.ops) and all(_severity(op.get("severity", 0)) == 0 for op in self.ops)
+        )
+
+    def set_wait_phase(self, active: bool) -> None:
+        self._in_wait_phase = bool(active)
+
+    def snapshot_clean_obs(self, obs: Any) -> None:
+        if not isinstance(obs, Mapping):
+            return
+        for key, value in obs.items():
+            if isinstance(value, np.ndarray):
+                self._last_valid_obs[key] = np.array(value, copy=True)
+        self.previous_obs = self._last_valid_obs
+
+    def on_wait_complete(self, settled_obs: Any) -> Any:
+        self._in_wait_phase = False
+        self.step_index = 0
+        self.action_queue = []
+        self._image_cache = {}
+        self._cam_shake_pos_state = None
+        self._cam_shake_rot_state = None
+        self.stats["steps"] = 0
+        self.stats["action_dropout"] = 0
+        self.snapshot_clean_obs(settled_obs)
+        if not self.ops:
+            return settled_obs
+        if isinstance(settled_obs, MutableMapping):
+            obs_copy = {
+                k: (np.array(v, copy=True) if isinstance(v, np.ndarray) else copy.deepcopy(v))
+                for k, v in settled_obs.items()
+            }
+            return self.process_observation(obs_copy)
+        return settled_obs
 
     def _entry_for_episode(self, index: int) -> dict[str, Any]:
         if self.schedule is not None:
@@ -776,7 +1452,11 @@ class MultimodalPerturbationController:
         elif self.static_ops:
             self.ops = [dict(x) for x in self.static_ops]
         else:
-            self.ops = [] if entry.get("kind", "none") == "none" else [{"kind": canonical_kind(entry["kind"]), "severity": _severity(entry.get("severity", 3))}]
+            self.ops = (
+                []
+                if entry.get("kind", "none") == "none"
+                else [{"kind": canonical_kind(entry["kind"]), "severity": _severity(entry.get("severity", 3))}]
+            )
         self.episode_seed = int(entry.get("seed", stable_seed(self.seed, self.episode_index)))
         self.variant = generate_task_variant(
             str(getattr(self.host, "bddl_file_name", "")),
@@ -784,19 +1464,35 @@ class MultimodalPerturbationController:
             {**entry, "episode": self.episode_index},
         )
         self.step_index = 0
+        self._in_wait_phase = False
         self._state_applied_for_episode = False
-        self.previous_obs = {}
+        self._distractors_placed_for_episode = False
+        self._last_valid_obs = {}
+        self.previous_obs = self._last_valid_obs
         self.action_queue = []
         self._image_cache = {}
-        self.stats = {"episode": self.episode_index, "seed": self.episode_seed,
-                      "perturbations": copy.deepcopy(self.ops), "action_dropout": 0,
-                      "action_delay": 0, "steps": 0,
-                      "modality": modality_for(self.ops[0]["kind"]) if self.ops else "clean",
-                      "application": {
-                          "scene": False, "state": False, "task": False,
-                          "sensor": False, "actuator": False,
-                      }}
-        if any(op["kind"] == "splash" for op in self.ops):
+        self._cam_shake_pos_state = None
+        self._cam_shake_rot_state = None
+        s0 = self._is_s0_identity()
+        self.stats = {
+            "episode": self.episode_index,
+            "seed": self.episode_seed,
+            "perturbations": copy.deepcopy(self.ops),
+            "action_dropout": 0,
+            "action_delay": 0,
+            "proprio_dropout_steps": 0,
+            "steps": 0,
+            "s0_identity": s0,
+            "modality": modality_for(self.ops[0]["kind"]) if self.ops else "clean",
+            "application": {
+                "scene": False,
+                "state": False,
+                "task": False,
+                "sensor": False,
+                "actuator": False,
+            },
+        }
+        if not s0 and any(op["kind"] == "splash" for op in self.ops):
             try:
                 from .image_degradation import reset_spot_episode
                 reset_spot_episode(seed=self.episode_seed)
@@ -817,17 +1513,15 @@ class MultimodalPerturbationController:
         return getattr(env, "sim", None)
 
     def prepare_paired_init_state(self) -> None:
-        """Discard reset-only temporal state before restoring a saved state.
-
-        LIBERO must reset the environment before ``set_init_state``. The
-        observation produced by that reset is not shown to the policy, so it
-        must not consume sensor frame zero or seed action/proprio history.
-        Scene and task variants remain active on the compiled model.
-        """
         self.step_index = 0
-        self.previous_obs = {}
+        self._last_valid_obs = {}
+        self.previous_obs = self._last_valid_obs
         self.action_queue = []
         self._image_cache = {}
+        self._cam_shake_pos_state = None
+        self._cam_shake_rot_state = None
+        self._state_applied_for_episode = False
+        self._distractors_placed_for_episode = False
         self.stats["steps"] = 0
         application = self.stats.get("application", {})
         for level in ("state", "sensor", "actuator"):
@@ -860,16 +1554,175 @@ class MultimodalPerturbationController:
             current = getattr(model, attr, None)
             if current is None:
                 continue
-            field = f"_original_{attr}"
-            original = getattr(self, field)
+            field_name = f"_original_{attr}"
+            original = getattr(self, field_name)
             if original is None:
-                setattr(self, field, np.array(current, copy=True))
+                setattr(self, field_name, np.array(current, copy=True))
             else:
                 current[:] = original
 
+    def place_distractors_post_init(self) -> None:
+        """Gate 0.1: collision-free post-init placement of compiled distractor bodies."""
+        if self._distractors_placed_for_episode:
+            return
+        distractor_ops = [op for op in self.ops if op["kind"] == "distractor_object"]
+        if not distractor_ops:
+            self._distractors_placed_for_episode = True
+            return
+        if self._is_s0_identity():
+            self.stats["application"]["scene"] = True
+            self.stats["distractor_placement"] = {
+                "requested": 0,
+                "placed": 0,
+                "success": True,
+                "s0_identity": True,
+                "positions": [],
+            }
+            self._distractors_placed_for_episode = True
+            return
+
+        sim = self._sim()
+        wrapped = getattr(self.host, "env", self.host)
+        names = list(getattr(wrapped, "benchmark_distractor_names", []))
+        scene = dict(self.variant.scene) if self.variant is not None else {}
+        sev = _severity(distractor_ops[0].get("severity", 1))
+        requested = int(scene.get("num_objects", [1, 1, 2, 3, 5][sev - 1]))
+        if requested <= 0:
+            self.stats["application"]["scene"] = True
+            self._distractors_placed_for_episode = True
+            return
+        if sim is None or not hasattr(sim, "data"):
+            self._distractors_placed_for_episode = True
+            return
+        if len(names) != requested:
+            raise RuntimeError(
+                f"Gate 0.1 distractor pool mismatch: compiled {len(names)} bodies, "
+                f"requested {requested} (buried unused boxes are forbidden)"
+            )
+
+        occupied: list[tuple[float, float, float]] = []
+        objects_dict = getattr(wrapped, "objects_dict", {})
+        for obj_name, obj in objects_dict.items():
+            if obj_name in names:
+                continue
+            bid = getattr(wrapped, "obj_body_id", {}).get(obj_name)
+            if bid is not None and 0 <= int(bid) < len(sim.data.body_xpos):
+                pos = np.asarray(sim.data.body_xpos[int(bid)], dtype=np.float64)
+                radius = float(getattr(obj, "horizontal_radius", 0.06) or 0.06)
+                occupied.append((float(pos[0]), float(pos[1]), max(0.055, radius)))
+
+        workspace = np.asarray(getattr(wrapped, "workspace_offset", [0.0, 0.0, 0.82]), dtype=np.float64)
+        table_z = float(workspace[2]) if workspace.size >= 3 else 0.82
+        z_offset = float(getattr(wrapped, "z_offset", 0.01))
+
+        model = sim.model
+        distractor_geoms: dict[str, set[int]] = {}
+        body_ids = getattr(wrapped, "obj_body_id", {})
+        for name in names:
+            bid = body_ids.get(name)
+            if bid is not None and hasattr(model, "geom_bodyid"):
+                distractor_geoms[name] = {
+                    int(gid) for gid, b in enumerate(model.geom_bodyid) if int(b) == int(bid)
+                }
+            else:
+                distractor_geoms[name] = set()
+
+        table_geoms: set[int] = set()
+        if hasattr(model, "geom_id2name"):
+            for gid in range(int(getattr(model, "ngeom", 0))):
+                try:
+                    gname = str(model.geom_id2name(gid) or "").lower()
+                except Exception:
+                    gname = ""
+                if any(tok in gname for tok in ("table", "counter", "desk", "arena", "floor", "workspace")):
+                    table_geoms.add(gid)
+
+        rng = np.random.default_rng(stable_seed(self.episode_seed, "distractor_placement_v2"))
+        placed_positions: list[list[float]] = []
+        attempts_total = 0
+        max_attempts_per_obj = 400
+
+        for idx, name in enumerate(names):
+            obj = objects_dict.get(name)
+            if obj is None or not getattr(obj, "joints", None):
+                raise RuntimeError(f"distractor object {name!r} missing free joint")
+            qpos = np.array(sim.data.get_joint_qpos(obj.joints[-1]), copy=True)
+            qpos[:3] = [workspace[0] + 2.0 + 0.5 * idx, workspace[1] + 2.0, table_z + 1.5]
+            qpos[3:7] = [1.0, 0.0, 0.0, 0.0]
+            sim.data.set_joint_qpos(obj.joints[-1], qpos)
+            if hasattr(sim.data, "set_joint_qvel"):
+                sim.data.set_joint_qvel(obj.joints[-1], np.zeros(6, dtype=np.float64))
+        sim.forward()
+
+        for name in names:
+            obj = objects_dict[name]
+            obj_radius = float(getattr(obj, "horizontal_radius", 0.03) or 0.03)
+            half_z = 0.025
+            try:
+                bottom = np.asarray(obj.bottom_offset, dtype=np.float64)
+                half_z = abs(float(bottom[2]))
+            except Exception:
+                pass
+            gset = distractor_geoms[name]
+            placed = False
+            for _ in range(max_attempts_per_obj):
+                attempts_total += 1
+                dx = float(rng.uniform(-0.30, 0.30))
+                dy = float(rng.uniform(-0.26, 0.26))
+                cx = float(workspace[0]) + dx
+                cy = float(workspace[1]) + dy
+                min_clear = obj_radius + 0.045
+                if any(math.hypot(cx - ox, cy - oy) < (orad + min_clear) for ox, oy, orad in occupied):
+                    continue
+                yaw = float(rng.uniform(-math.pi, math.pi))
+                qpos = np.array(sim.data.get_joint_qpos(obj.joints[-1]), copy=True)
+                qpos[0] = cx
+                qpos[1] = cy
+                qpos[2] = table_z + half_z + max(0.002, z_offset * 0.2)
+                qpos[3:7] = [math.cos(yaw / 2.0), 0.0, 0.0, math.sin(yaw / 2.0)]
+                sim.data.set_joint_qpos(obj.joints[-1], qpos)
+                if hasattr(sim.data, "set_joint_qvel"):
+                    sim.data.set_joint_qvel(obj.joints[-1], np.zeros(6, dtype=np.float64))
+                sim.forward()
+                bad_contact = False
+                ncon = int(getattr(sim.data, "ncon", 0))
+                for ci in range(ncon):
+                    con = sim.data.contact[ci]
+                    g1, g2 = int(con.geom1), int(con.geom2)
+                    if g1 in gset or g2 in gset:
+                        other = g2 if g1 in gset else g1
+                        if other not in table_geoms and float(getattr(con, "dist", 0.0)) < -1e-4:
+                            bad_contact = True
+                            break
+                if not bad_contact:
+                    occupied.append((cx, cy, obj_radius))
+                    placed_positions.append([round(cx, 5), round(cy, 5), round(float(qpos[2]), 5)])
+                    placed = True
+                    break
+            if not placed:
+                raise RuntimeError(
+                    f"Gate 0.1 distractor placement failed for {name!r} "
+                    f"after {max_attempts_per_obj} attempts (fail-loud, zero silent fallback)"
+                )
+
+        sim.forward()
+        self.stats["distractor_placement"] = {
+            "requested": requested,
+            "placed": len(placed_positions),
+            "attempts": attempts_total,
+            "success": True,
+            "positions": placed_positions,
+        }
+        self.stats["application"]["scene"] = True
+        self._distractors_placed_for_episode = True
+
     def _apply_state_variant(self) -> None:
-        """Perturb MuJoCo robot state before observations are generated."""
         if self._state_applied_for_episode or self.variant is None:
+            return
+        if self._is_s0_identity():
+            if any(PERTURBATION_LEVELS.get(op["kind"]) == "state" for op in self.ops):
+                self.stats["application"]["state"] = True
+            self._state_applied_for_episode = True
             return
         state = self.variant.state
         if not state:
@@ -904,16 +1757,19 @@ class MultimodalPerturbationController:
         joint_std = float(state.get("joint_position_std_rad", 0.0))
         eef_std = float(state.get("eef_position_std_m", 0.0))
         eef_rot = math.radians(float(state.get("eef_rotation_deg", 0.0)))
+        zero_qvel = bool(state.get("zero_qvel", False))
         if eef_std > 0:
-            # Convert a Cartesian deployment error into a conservative arm
-            # joint disturbance; the disturbance is applied to qpos/qvel.
             joint_std = max(joint_std, eef_std / 0.15)
         if eef_rot > 0:
             joint_std = max(joint_std, eef_rot / 3.0)
         if joint_std > 0:
             data.qpos[qpos_idx] += rng.normal(0.0, joint_std, qpos_idx.shape)
             if qvel_idx:
-                data.qvel[np.asarray(qvel_idx, dtype=np.int64)] += rng.normal(0.0, joint_std, len(qvel_idx))
+                v_arr = np.asarray(qvel_idx, dtype=np.int64)
+                if zero_qvel:
+                    data.qvel[v_arr] = 0.0
+                else:
+                    data.qvel[v_arr] += rng.normal(0.0, joint_std, len(qvel_idx))
             limited = np.asarray(getattr(model, "jnt_limited", []), dtype=bool)
             ranges = np.asarray(getattr(model, "jnt_range", []))
             for qidx in qpos_idx.tolist():
@@ -934,34 +1790,25 @@ class MultimodalPerturbationController:
         model = getattr(sim, "model", None)
         if model is None:
             return
+        if self._is_s0_identity():
+            if any(PERTURBATION_LEVELS.get(op["kind"]) == "scene" for op in self.ops):
+                self.stats["application"]["scene"] = True
+            return
         rng = np.random.default_rng(stable_seed(self.episode_seed, "physics"))
         scene = dict(self.variant.scene) if self.variant is not None else {}
         wrapped = getattr(self.host, "env", self.host)
-        pool_names = list(getattr(wrapped, "benchmark_distractor_names", []))
-        pool_qpos: dict[str, np.ndarray] = {}
-        # A compiled pool is hidden by default; only the scheduled level is
-        # made visible below. This keeps non-distractor episodes identical to
-        # the original LIBERO scene.
-        if pool_names and hasattr(sim, "data"):
-            for name in pool_names:
-                obj = getattr(wrapped, "objects_dict", {}).get(name)
-                if obj is None or not getattr(obj, "joints", None):
-                    continue
-                try:
-                    qpos = np.array(sim.data.get_joint_qpos(obj.joints[-1]), copy=True)
-                    pool_qpos[name] = qpos.copy()
-                    qpos[:3] = [0.0, 0.0, -1.0]
-                    sim.data.set_joint_qpos(obj.joints[-1], qpos)
-                except Exception:
-                    pass
+
         for op in self.ops:
             kind, sev = op["kind"], _severity(op["severity"])
+            if sev == 0:
+                if PERTURBATION_LEVELS.get(kind) == "scene":
+                    self.stats["application"]["scene"] = True
+                continue
             applied = False
             if kind == "object_dynamics":
                 mass_factor = float(scene.get("mass_factor", 1.0))
                 friction_factor = float(scene.get("friction_factor", 1.0))
                 body_ids = []
-                wrapped = getattr(self.host, "env", self.host)
                 ids = getattr(wrapped, "obj_body_id", {})
                 for name, bid in ids.items():
                     if hasattr(wrapped, "is_fixture") and wrapped.is_fixture(name):
@@ -979,33 +1826,17 @@ class MultimodalPerturbationController:
                             model.geom_friction[gid, :2] *= friction_factor
                             applied = True
             elif kind == "distractor_object":
-                # The domain optionally compiles a pool of simple physical
-                # distractors. Hide the unused part below the table so the
-                # episode contains exactly the requested clutter level.
                 names = list(getattr(wrapped, "benchmark_distractor_names", []))
                 if names:
-                    rng_d = np.random.default_rng(stable_seed(self.episode_seed, "distractor_visibility"))
-                    rng_d.shuffle(names)
-                n = min(len(names), int(scene.get("num_objects", [1, 1, 2, 3, 5][sev - 1])))
-                chosen = set(names[:n])
-                for name in names:
-                    obj = getattr(wrapped, "objects_dict", {}).get(name)
-                    if obj is None or not getattr(obj, "joints", None):
-                        continue
-                    try:
-                        qpos = pool_qpos.get(name, np.array(sim.data.get_joint_qpos(obj.joints[-1]), copy=True)).copy()
-                        if name not in chosen:
-                            qpos[:3] = [0.0, 0.0, -1.0]
-                        sim.data.set_joint_qpos(obj.joints[-1], qpos)
-                        applied = True
-                    except Exception:
-                        continue
+                    applied = True
             elif kind == "camera_pose_shift" and hasattr(model, "cam_pos"):
-                max_dist = float(scene.get(
-                    "camera_translation_max_m",
-                    2.0 * float(scene.get("camera_translation_std_m", [.005, .01, .015, .025, .04][sev-1])),
-                ))
-                degrees = float(scene.get("camera_rotation_deg", [2, 5, 8, 12, 18][sev-1]))
+                max_dist = float(
+                    scene.get(
+                        "camera_translation_max_m",
+                        2.0 * float(scene.get("camera_translation_std_m", [.005, .01, .015, .025, .04][sev - 1])),
+                    )
+                )
+                degrees = float(scene.get("camera_rotation_deg", [2, 5, 8, 12, 18][sev - 1]))
                 for cid in range(len(model.cam_pos)):
                     direction = rng.normal(size=3)
                     direction /= max(float(np.linalg.norm(direction)), 1e-8)
@@ -1019,8 +1850,6 @@ class MultimodalPerturbationController:
                 except Exception:
                     pass
             elif kind == "camera_shake" and hasattr(model, "cam_pos"):
-                # A deployment camera shake is represented as an extrinsic
-                # perturbation in the rendered scene, not a 2-D image warp.
                 dist = float(scene.get("camera_translation_std_m", [1, 2, 4, 7, 12][sev - 1] / 500.0))
                 degrees = float(scene.get("camera_rotation_deg", [.7, 1.4, 2.8, 4.9, 8.4][sev - 1]))
                 for cid in range(len(model.cam_pos)):
@@ -1033,7 +1862,13 @@ class MultimodalPerturbationController:
                     sim.forward()
                 except Exception:
                     pass
-            elif kind in ("brightness", "shadow"):
+            elif kind == "camera_shake_dynamic" and hasattr(model, "cam_pos"):
+                n_cam = len(model.cam_pos)
+                self._cam_shake_pos_state = np.zeros((n_cam, 3), dtype=np.float64)
+                self._cam_shake_rot_state = np.zeros((n_cam, 3), dtype=np.float64)
+                self.update_dynamic_scene()
+                applied = True
+            elif kind in ("brightness", "shadow", "illumination_shift"):
                 light_factor = float(scene.get("light_intensity_factor", 1.0))
                 ambient_factor = float(scene.get("ambient_intensity_factor", 1.0))
                 if hasattr(model, "light_diffuse"):
@@ -1045,15 +1880,16 @@ class MultimodalPerturbationController:
                 if hasattr(model, "light_ambient"):
                     model.light_ambient[:] *= ambient_factor
                     applied = True
-                if kind == "shadow" and hasattr(model, "light_dir"):
+                if kind in ("shadow", "illumination_shift") and hasattr(model, "light_dir"):
                     max_angle = math.radians(float(scene.get("light_direction_jitter_deg", 0.0)))
-                    for lid in range(len(model.light_dir)):
-                        q = _axis_angle_quat(rng.normal(size=3), float(rng.uniform(-max_angle, max_angle)))
-                        direction = np.asarray(model.light_dir[lid], dtype=np.float64)
-                        conjugate = np.array([q[0], -q[1], -q[2], -q[3]])
-                        rotated = _quat_mul(_quat_mul(q, np.r_[0.0, direction]), conjugate)[1:]
-                        model.light_dir[lid] = rotated / max(np.linalg.norm(rotated), 1e-8)
-                        applied = True
+                    if max_angle > 0.0:
+                        for lid in range(len(model.light_dir)):
+                            q = _axis_angle_quat(rng.normal(size=3), float(rng.uniform(-max_angle, max_angle)))
+                            direction = np.asarray(model.light_dir[lid], dtype=np.float64)
+                            conjugate = np.array([q[0], -q[1], -q[2], -q[3]])
+                            rotated = _quat_mul(_quat_mul(q, np.r_[0.0, direction]), conjugate)[1:]
+                            model.light_dir[lid] = rotated / max(np.linalg.norm(rotated), 1e-8)
+                            applied = True
                 try:
                     sim.forward()
                 except Exception:
@@ -1067,34 +1903,83 @@ class MultimodalPerturbationController:
         except Exception:
             pass
 
+    def update_dynamic_scene(self) -> None:
+        if self._in_wait_phase or self._is_s0_identity():
+            return
+        if not any(op["kind"] == "camera_shake_dynamic" for op in self.ops):
+            return
+        sim = self._sim()
+        model = getattr(sim, "model", None) if sim is not None else None
+        if model is None or self._original_cam_pos is None or not hasattr(model, "cam_pos"):
+            return
+        scene = dict(self.variant.scene) if self.variant is not None else {}
+        pos_std = float(scene.get("camera_translation_std_m", 0.005))
+        rot_std = math.radians(float(scene.get("camera_rotation_deg", 1.5)))
+        rho = float(np.clip(scene.get("ar1_rho", 0.75), 0.0, 0.99))
+        innov = math.sqrt(max(1e-8, 1.0 - rho * rho))
+        n_cam = len(model.cam_pos)
+        if self._cam_shake_pos_state is None or self._cam_shake_pos_state.shape != (n_cam, 3):
+            self._cam_shake_pos_state = np.zeros((n_cam, 3), dtype=np.float64)
+            self._cam_shake_rot_state = np.zeros((n_cam, 3), dtype=np.float64)
+        rng = np.random.default_rng(stable_seed(self.episode_seed, "camera_shake_dynamic", self.step_index))
+        self._cam_shake_pos_state = rho * self._cam_shake_pos_state + innov * rng.normal(0.0, pos_std, (n_cam, 3))
+        self._cam_shake_rot_state = rho * self._cam_shake_rot_state + innov * rng.normal(0.0, rot_std, (n_cam, 3))
+        model.cam_pos[:] = self._original_cam_pos + self._cam_shake_pos_state
+        if self._original_cam_quat is not None and hasattr(model, "cam_quat"):
+            for cid in range(n_cam):
+                rv = self._cam_shake_rot_state[cid]
+                ang = float(np.linalg.norm(rv))
+                if ang > 1e-12:
+                    q = _axis_angle_quat(rv / ang, ang)
+                    model.cam_quat[cid] = _quat_mul(self._original_cam_quat[cid], q)
+                else:
+                    model.cam_quat[cid] = self._original_cam_quat[cid]
+        self.stats["application"]["scene"] = True
+        try:
+            sim.forward()
+        except Exception:
+            pass
+
     def process_action(self, action: Any) -> Any:
         arr = np.asarray(action)
         out = arr.copy()
+        if self._in_wait_phase:
+            return out
+        if self._is_s0_identity():
+            if any(PERTURBATION_LEVELS.get(op["kind"]) == "actuator" for op in self.ops):
+                self.stats["application"]["actuator"] = True
+            if np.issubdtype(out.dtype, np.number):
+                out = np.clip(out, -1.0, 1.0)
+            return out
         actuator = dict(self.variant.actuator) if self.variant is not None else {}
         for op in self.ops:
             kind, sev = op["kind"], _severity(op["severity"])
+            if sev == 0:
+                if PERTURBATION_LEVELS.get(kind) == "actuator":
+                    self.stats["application"]["actuator"] = True
+                continue
             rng = np.random.default_rng(stable_seed(self.episode_seed, "action", self.step_index, kind))
             if kind == "action_execution_noise":
-                std = float(actuator.get("action_std", [.01, .03, .05, .10, .20][sev-1]))
-                out = out + rng.normal(0.0, std, out.shape).astype(out.dtype, copy=False)
+                std = float(actuator.get("action_std", [.01, .03, .05, .10, .20][sev - 1]))
+                if std > 0.0:
+                    out = out + rng.normal(0.0, std, out.shape).astype(out.dtype, copy=False)
                 self.stats["application"]["actuator"] = True
             elif kind == "action_delay":
                 delay_steps = int(actuator.get("delay_steps", sev))
-                self.action_queue.append(out.copy())
-                if len(self.action_queue) <= delay_steps:
-                    out = np.zeros_like(out)
-                else:
-                    out = self.action_queue.pop(0)
+                if delay_steps > 0:
+                    self.action_queue.append(out.copy())
+                    if len(self.action_queue) <= delay_steps:
+                        out = np.zeros_like(out)
+                    else:
+                        out = self.action_queue.pop(0)
                 self.stats["action_delay"] = delay_steps
                 self.stats["application"]["actuator"] = True
             elif kind == "action_dropout":
-                drop_p = float(actuator.get("drop_probability", [.05, .10, .20, .30, .40][sev-1]))
+                drop_p = float(actuator.get("drop_probability", [.05, .10, .20, .30, .40][sev - 1]))
                 if rng.random() < drop_p:
                     out = np.zeros_like(out)
                     self.stats["action_dropout"] += 1
                 self.stats["application"]["actuator"] = True
-        # Controllers in LIBERO expect normalized action ranges. Execution
-        # noise should cause saturation, not an unrelated simulator exception.
         if np.issubdtype(out.dtype, np.number):
             out = np.clip(out, -1.0, 1.0)
         return out
@@ -1102,74 +1987,178 @@ class MultimodalPerturbationController:
     def process_observation(self, obs: Any) -> Any:
         if not isinstance(obs, MutableMapping):
             return obs
+        if self._in_wait_phase:
+            self.snapshot_clean_obs(obs)
+            return obs
+        if self._is_s0_identity():
+            if any(PERTURBATION_LEVELS.get(op["kind"]) == "sensor" for op in self.ops):
+                self.stats["application"]["sensor"] = True
+            self.snapshot_clean_obs(obs)
+            self.step_index += 1
+            self.stats["steps"] = self.step_index
+            return obs
+
+        clean_snapshot: dict[str, np.ndarray] = {
+            k: np.array(v, copy=True) for k, v in obs.items() if isinstance(v, np.ndarray)
+        }
+        proprio_dropped_this_step = False
+
         for op in self.ops:
             kind, sev = op["kind"], _severity(op["severity"])
+            if sev == 0:
+                if PERTURBATION_LEVELS.get(kind) == "sensor":
+                    self.stats["application"]["sensor"] = True
+                continue
             if modality_for(kind) == "vision" and PERTURBATION_LEVELS.get(kind) == "sensor":
                 parameters = dict(op.get("parameters", {}))
                 for key, value in list(obs.items()):
-                    if isinstance(value, np.ndarray) and value.ndim == 3 and value.shape[-1] >= 3 and (key.endswith("_image") or key == "render"):
-                        obs[key] = apply_image_perturbation(value, kind, sev, self.episode_seed,
-                                                            frame_index=self.step_index, cache=self._image_cache,
-                                                            view_key=key, parameters=parameters)
+                    if (
+                        isinstance(value, np.ndarray)
+                        and value.ndim == 3
+                        and value.shape[-1] >= 3
+                        and (key.endswith("_image") or key == "render")
+                    ):
+                        obs[key] = apply_image_perturbation(
+                            value,
+                            kind,
+                            sev,
+                            self.episode_seed,
+                            frame_index=self.step_index,
+                            cache=self._image_cache,
+                            view_key=key,
+                            parameters=parameters,
+                        )
                         self.stats["application"]["sensor"] = True
             elif modality_for(kind) == "proprioception" and PERTURBATION_LEVELS.get(kind) == "sensor":
                 rng = np.random.default_rng(stable_seed(self.episode_seed, "proprio", self.step_index, kind))
-                for key, value in list(obs.items()):
-                    if not isinstance(value, np.ndarray) or not np.issubdtype(value.dtype, np.number):
-                        continue
-                    if kind == "joint_state_noise" and _is_key(key, ("joint_pos", "joint_vel", "joint_state")):
-                        obs[key] = value + rng.normal(0, [.005, .015, .03, .06, .10][sev-1], value.shape).astype(value.dtype)
-                    elif kind == "eef_pose_noise" and "eef_pos" in key.lower():
-                        obs[key] = value + rng.normal(0, [.001, .003, .005, .01, .02][sev-1], value.shape).astype(value.dtype)
-                    elif kind == "eef_pose_noise" and "eef_quat" in key.lower():
-                        angle = math.radians([1, 3, 5, 10, 15][sev - 1])
-                        noisy = value.astype(np.float64) + rng.normal(0, math.sin(angle / 2.0), value.shape)
-                        norm = np.linalg.norm(noisy, axis=-1, keepdims=True) if noisy.ndim > 0 else np.linalg.norm(noisy)
-                        obs[key] = (noisy / np.maximum(norm, 1e-8)).astype(value.dtype)
-                    elif kind == "missing_proprioception" and (_is_key(key, ("joint", "eef", "gripper")) or key == "robot0_proprio"):
-                        self.stats["application"]["sensor"] = True
-                        drop_p = float((self.variant.sensor if self.variant is not None else {}).get(
-                            "missing_probability", [.05, .10, .25, .50, 1.0][sev - 1]
-                        ))
-                        if rng.random() < drop_p:
-                            replacement = str((self.variant.sensor if self.variant is not None else {}).get(
-                                "replacement", "previous_value" if sev <= 2 else "zero"
-                            ))
-                            if replacement == "previous_value" and key in self.previous_obs:
-                                obs[key] = np.array(self.previous_obs[key], copy=True)
+                sensor_cfg = dict(self.variant.sensor) if self.variant is not None else {}
+                proprio_keys = [
+                    k for k, v in obs.items()
+                    if isinstance(v, np.ndarray) and np.issubdtype(v.dtype, np.number) and _is_proprio_key(k)
+                ]
+                if kind == "proprio_sensor_noise":
+                    joint_std = float(sensor_cfg.get("joint_std_rad", [.01, .03, .06, .08, .10][sev - 1]))
+                    eef_pos_std = float(sensor_cfg.get("eef_pos_std_m", [.005, .015, .030, .045, .060][sev - 1]))
+                    eef_rot_std = float(sensor_cfg.get("eef_rot_std_rad", [.015, .045, .090, .135, .180][sev - 1]))
+                    grip_std = float(sensor_cfg.get("gripper_std_m", [.001, .003, .006, .009, .012][sev - 1]))
+                    perturbed_joint_pos: np.ndarray | None = None
+                    for key in sorted(proprio_keys):
+                        val = obs[key]
+                        low = key.lower()
+                        if low.endswith("joint_pos"):
+                            noisy = val.astype(np.float64) + rng.normal(0.0, joint_std, val.shape)
+                            obs[key] = noisy.astype(val.dtype)
+                            perturbed_joint_pos = noisy
+                            self.stats["application"]["sensor"] = True
+                        elif low.endswith("joint_vel"):
+                            obs[key] = (val.astype(np.float64) + rng.normal(0.0, joint_std, val.shape)).astype(val.dtype)
+                            self.stats["application"]["sensor"] = True
+                        elif "eef_pos" in low:
+                            obs[key] = (val.astype(np.float64) + rng.normal(0.0, eef_pos_std, val.shape)).astype(val.dtype)
+                            self.stats["application"]["sensor"] = True
+                        elif "eef_quat" in low:
+                            obs[key] = _perturb_quat_xyzw(val, eef_rot_std, rng)
+                            self.stats["application"]["sensor"] = True
+                        elif "gripper" in low:
+                            obs[key] = (val.astype(np.float64) + rng.normal(0.0, grip_std, val.shape)).astype(val.dtype)
+                            self.stats["application"]["sensor"] = True
+                    if perturbed_joint_pos is not None:
+                        for key in sorted(proprio_keys):
+                            low = key.lower()
+                            if low.endswith("joint_pos_cos"):
+                                obs[key] = np.cos(perturbed_joint_pos).astype(obs[key].dtype)
+                            elif low.endswith("joint_pos_sin"):
+                                obs[key] = np.sin(perturbed_joint_pos).astype(obs[key].dtype)
+                    for key in sorted(proprio_keys):
+                        if key.lower() in {"robot0_proprio", "robot0_proprio-state"}:
+                            val = obs[key]
+                            obs[key] = (val.astype(np.float64) + rng.normal(0.0, joint_std, val.shape)).astype(val.dtype)
+                            self.stats["application"]["sensor"] = True
+
+                elif kind in ("proprio_dropout_hold", "proprio_dropout_zero"):
+                    drop_p = float(sensor_cfg.get("missing_probability", [.20, .50, 1.00, 1.00, 1.00][sev - 1]))
+                    replacement = str(
+                        sensor_cfg.get("replacement", "hold" if kind == "proprio_dropout_hold" else "zero")
+                    ).lower()
+                    self.stats["application"]["sensor"] = True
+                    if proprio_keys and rng.random() < drop_p:
+                        proprio_dropped_this_step = True
+                        self.stats["proprio_dropout_steps"] = int(self.stats.get("proprio_dropout_steps", 0)) + 1
+                        for key in proprio_keys:
+                            val = obs[key]
+                            if replacement in {"hold", "previous_value"}:
+                                if key in self._last_valid_obs:
+                                    obs[key] = np.array(self._last_valid_obs[key], copy=True)
+                                else:
+                                    obs[key] = np.array(clean_snapshot[key], copy=True)
+                            elif replacement == "small_noise":
+                                noise_std = float(sensor_cfg.get("small_noise_std", 0.01))
+                                obs[key] = (val.astype(np.float64) + rng.normal(0.0, noise_std, val.shape)).astype(val.dtype)
                             else:
-                                obs[key] = np.zeros_like(value)
+                                obs[key] = np.zeros_like(val)
+
+                elif kind == "missing_proprioception":
+                    drop_p = float(sensor_cfg.get("missing_probability", [.05, .10, .25, .50, 1.0][sev - 1]))
+                    replacement = str(sensor_cfg.get("replacement", "previous_value" if sev <= 2 else "zero"))
+                    self.stats["application"]["sensor"] = True
+                    if proprio_keys and rng.random() < drop_p:
+                        proprio_dropped_this_step = True
+                        for key in proprio_keys:
+                            val = obs[key]
+                            if replacement in {"previous_value", "hold"} and key in self._last_valid_obs:
+                                obs[key] = np.array(self._last_valid_obs[key], copy=True)
+                            else:
+                                obs[key] = np.zeros_like(val)
+
             elif kind == "distractor_object":
                 wrapped = getattr(self.host, "env", self.host)
                 if getattr(wrapped, "benchmark_distractor_names", []):
                     continue
+                if self._sim() is not None:
+                    raise RuntimeError(
+                        "Gate 0.1 violation: distractor_object active on real simulator "
+                        "without compiled benchmark_distractor_names (no 2D circle fallback)"
+                    )
                 for key, value in list(obs.items()):
-                    if isinstance(value, np.ndarray) and value.ndim == 3 and value.shape[-1] >= 3 and (key.endswith("_image") or key == "render"):
+                    if (
+                        isinstance(value, np.ndarray)
+                        and value.ndim == 3
+                        and value.shape[-1] >= 3
+                        and (key.endswith("_image") or key == "render")
+                    ):
                         obs[key] = self._draw_distractors(value, sev, key)
-        # Keep the perturbed instruction available to generic VLA clients
-        # without forcing them to reach through a vector-env wrapper.
-        if any(modality_for(op["kind"]) == "language" for op in self.ops):
+
+        if any(modality_for(op["kind"]) == "language" and _severity(op.get("severity", 0)) > 0 for op in self.ops):
             obs["language_instruction"] = str(getattr(self.host, "language_instruction", self._base_language))
-        self.previous_obs = {k: np.array(v, copy=True) for k, v in obs.items() if isinstance(v, np.ndarray)}
+
+        for key, value in clean_snapshot.items():
+            if proprio_dropped_this_step and _is_proprio_key(key) and key in self._last_valid_obs:
+                continue
+            self._last_valid_obs[key] = value
+        self.previous_obs = self._last_valid_obs
+
         self.step_index += 1
         self.stats["steps"] = self.step_index
         return obs
 
     def _draw_distractors(self, image: np.ndarray, severity: int, key: str) -> np.ndarray:
+        sev = _severity(severity)
+        if sev == 0:
+            return image
         arr, was_float = _as_uint8(image)
         scene = dict(self.variant.scene) if self.variant is not None else {}
-        n = int(scene.get("num_objects", [1, 1, 2, 3, 5][_severity(severity)-1]))
+        n = int(scene.get("num_objects", [1, 1, 2, 3, 5][sev - 1]))
         rng = np.random.default_rng(stable_seed(self.episode_seed, "distractor", key))
         try:
             import cv2
             h, w = arr.shape[:2]
             out = arr.copy()
             for _ in range(n):
-                cx, cy = int(rng.uniform(.1*w,.9*w)), int(rng.uniform(.1*h,.9*h))
-                r = int(rng.uniform(.025,.07) * min(h,w))
+                cx, cy = int(rng.uniform(.1 * w, .9 * w)), int(rng.uniform(.1 * h, .9 * h))
+                r = int(rng.uniform(.025, .07) * min(h, w))
                 color = tuple(int(x) for x in rng.integers(30, 230, 3))
-                cv2.circle(out, (cx, cy), max(2,r), color, -1)
-                cv2.circle(out, (cx, cy), max(2,r), (20,20,20), 1)
+                cv2.circle(out, (cx, cy), max(2, r), color, -1)
+                cv2.circle(out, (cx, cy), max(2, r), (20, 20, 20), 1)
         except Exception:
             out = arr
         return _restore_dtype(out, was_float, np.asarray(image).dtype)
@@ -1179,23 +2168,20 @@ class MultimodalPerturbationController:
         if self.variant is not None:
             out["variant_id"] = self.variant.variant_id
             out["implementation_level"] = self.variant.implementation_level
+            out["s0_identity"] = bool(self.variant.s0_identity)
             out["variant"] = self.variant.as_dict()
         return out
 
 
 class MultimodalPerturbationWrapper:
-    """Gym-style wrapper for environments other than ``ControlEnv``.
+    """Gym-style wrapper for environments other than ``ControlEnv``."""
 
-    ``ControlEnv`` already owns an instance of the controller; this class is
-    provided for robosuite/Gym users who construct an environment directly.
-    It follows both the four-value and five-value Gym step conventions.
-    """
-
-    def __init__(self, env: Any, spec: Any = None, *, schedule: Any = None,
-                 seed: int | None = None):
+    def __init__(self, env: Any, spec: Any = None, *, schedule: Any = None, seed: int | None = None):
         self.env = env
         self._episode = -1
-        self._controller = MultimodalPerturbationController(self, spec=spec, schedule=schedule, seed=seed, episode_index=-1)
+        self._controller = MultimodalPerturbationController(
+            self, spec=spec, schedule=schedule, seed=seed, episode_index=-1
+        )
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self.env, name)
@@ -1208,6 +2194,12 @@ class MultimodalPerturbationWrapper:
     def language_instruction(self, value: str) -> None:
         self._language_instruction = value
 
+    def set_wait_phase(self, active: bool) -> None:
+        self._controller.set_wait_phase(active)
+
+    def on_wait_complete(self, settled_obs: Any) -> Any:
+        return self._controller.on_wait_complete(settled_obs)
+
     def reset(self, *args: Any, **kwargs: Any) -> Any:
         out = self.env.reset(*args, **kwargs)
         self._episode += 1
@@ -1217,6 +2209,7 @@ class MultimodalPerturbationWrapper:
         return self._controller.process_observation(out)
 
     def step(self, action: Any) -> Any:
+        self._controller.update_dynamic_scene()
         out = self.env.step(self._controller.process_action(action))
         if isinstance(out, tuple) and out and isinstance(out[0], Mapping):
             values = list(out)
@@ -1232,7 +2225,6 @@ class MultimodalPerturbationWrapper:
         return None if variant is None else variant.as_dict()
 
 
-# Backwards-friendly short names for downstream benchmark scripts.
 parse_spec = parse_perturbation_spec
 
 
@@ -1242,5 +2234,5 @@ def apply_perturbation(value: Any, kind: str, severity: int = 3, seed: int = 0, 
     if modality == "vision" and isinstance(value, np.ndarray):
         return apply_image_perturbation(value, kind, severity, seed, **kwargs)
     if modality == "language":
-        return perturb_language(str(value), kind, severity, seed)
+        return perturb_language(str(value), kind, severity, seed, parameters=kwargs.get("parameters"))
     return value

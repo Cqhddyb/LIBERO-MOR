@@ -57,6 +57,31 @@ def _csv_values(value: str) -> list[str]:
     return [part.strip() for part in str(value).split(",") if part.strip()]
 
 
+def required_distractor_pool(entry: Mapping[str, Any], *, condition: str = "perturbed") -> int:
+    """Gate 0.1: exact compiled distractor count (0 for clean, s=0, and all non-distractor ops)."""
+    if str(condition).lower() != "perturbed":
+        return 0
+    if bool(entry.get("s0_identity", False)):
+        return 0
+    pert_field = entry.get("perturbation")
+    fallback_kind = pert_field.get("type", "") if isinstance(pert_field, Mapping) else (pert_field or "")
+    kind = str(entry.get("kind", fallback_kind))
+    if kind != "distractor_object":
+        return 0
+    raw_sev = entry.get(
+        "severity_level",
+        entry.get("severity", pert_field.get("severity_level", 0) if isinstance(pert_field, Mapping) else 0),
+    )
+    if isinstance(raw_sev, str):
+        sev_map = {"s0": 0, "clean": 0, "none": 0, "easy": 1, "s1": 1, "medium": 2, "s2": 2, "hard": 3, "s3": 3}
+        severity = sev_map.get(raw_sev.strip().lower(), 0)
+    else:
+        severity = int(raw_sev)
+    if severity <= 0:
+        return 0
+    return max(0, int(entry.get("parameters", {}).get("num_objects", 0)))
+
+
 def select_entries(
     entries: Sequence[Mapping[str, Any]],
     *,
@@ -181,7 +206,7 @@ def _observation_signature(obs: Any, language: str) -> dict[str, Any]:
 def _variant_contract_errors(entry: Mapping[str, Any], variant: Mapping[str, Any] | None) -> list[str]:
     if not isinstance(variant, Mapping):
         return ["environment did not expose an active TaskVariant"]
-    checks = {
+    checks: dict[str, Any] = {
         "variant_id": entry.get("variant_id"),
         "kind": entry.get("kind"),
         "severity": int(entry.get("severity", 0)),
@@ -189,6 +214,8 @@ def _variant_contract_errors(entry: Mapping[str, Any], variant: Mapping[str, Any
         "implementation_level": entry.get("implementation_level"),
         "protocol_parameters": entry.get("parameters", {}),
     }
+    if "s0_identity" in entry and "s0_identity" in variant:
+        checks["s0_identity"] = bool(entry.get("s0_identity", False))
     errors = []
     for field, expected in checks.items():
         if variant.get(field) != expected:
@@ -206,6 +233,7 @@ def _base_result(entry: Mapping[str, Any], policy_name: str) -> dict[str, Any]:
         "init_state_id": int(entry.get("init_state_id", -1)),
         "seed_index": int(entry.get("seed_index", -1)),
         "seed": int(entry.get("seed", 0)),
+        "s0_identity": bool(entry.get("s0_identity", int(entry.get("severity", 0)) == 0)),
         "perturbation": entry.get("perturbation"),
         "parameters": entry.get("parameters"),
         "policy": policy_name,
@@ -246,6 +274,7 @@ def _execute_episode(
     row = _base_result(entry, policy_name)
     started = time.monotonic()
     checker_available = False
+    wait_steps = max(0, int(num_steps_wait))
     try:
         row["stages"]["task_loaded"] = True
         init_state_id = int(entry["init_state_id"])
@@ -262,23 +291,31 @@ def _execute_episode(
         row["stages"]["variant_contract_verified"] = True
         row["active_task_variant"] = variant
 
-        obs = env.set_init_state(init_states[init_state_id])
-        row["stages"]["paired_init_state_loaded"] = True
+        if wait_steps > 0 and hasattr(env, "set_wait_phase"):
+            env.set_wait_phase(True)
+        try:
+            obs = env.set_init_state(init_states[init_state_id])
+            row["stages"]["paired_init_state_loaded"] = True
+            terminated = False
+            for _ in range(wait_steps):
+                action = np.zeros(7, dtype=np.float32)
+                action[-1] = -1.0
+                step_output = env.step(action)
+                obs = step_output[0] if isinstance(step_output, tuple) else step_output
+                if isinstance(step_output, tuple) and len(step_output) >= 3 and bool(step_output[2]):
+                    terminated = True
+                    break
+        finally:
+            if wait_steps > 0 and hasattr(env, "set_wait_phase"):
+                env.set_wait_phase(False)
+        if wait_steps > 0 and hasattr(env, "on_wait_complete"):
+            obs = env.on_wait_complete(obs)
+
         row["initial_observation"] = _observation_signature(
             obs, getattr(env, "language_instruction", "")
         )
         if not row["initial_observation"]["images"]:
             raise RuntimeError("reset observation contains no RGB camera images")
-
-        terminated = False
-        for _ in range(max(0, int(num_steps_wait))):
-            action = np.zeros(7, dtype=np.float32)
-            action[-1] = -1.0
-            step_output = env.step(action)
-            obs = step_output[0] if isinstance(step_output, tuple) else step_output
-            if isinstance(step_output, tuple) and len(step_output) >= 3 and bool(step_output[2]):
-                terminated = True
-                break
 
         steps = 0
         while steps < max_steps and not terminated:
@@ -305,8 +342,7 @@ def _execute_episode(
     finally:
         if checker_available:
             try:
-                # This is the wrapper's direct passthrough to the original
-                # LIBERO env._check_success(); never infer success from Gym done.
+                # Direct passthrough to LIBERO env._check_success(); never infer from Gym done.
                 row["success"] = bool(env.check_success())
                 row["success_checker_called"] = True
             except Exception as exc:
@@ -398,7 +434,7 @@ def run(args: argparse.Namespace) -> int:
     )
     output_path = Path(args.output).resolve()
     run_info = {
-        "engine_version": "benchmark-execution-v1",
+        "engine_version": "benchmark-execution-v2",
         "artifact_type": "episode_execution_results",
         "manifest": str(manifest_path),
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
@@ -408,6 +444,8 @@ def run(args: argparse.Namespace) -> int:
         "selected_episodes": len(selected),
         "max_steps_override": int(args.max_steps),
         "num_steps_wait": int(args.num_steps_wait),
+        "camera_height": int(args.camera_height),
+        "camera_width": int(args.camera_width),
         "headless_backend": os.getenv("MUJOCO_GL", "unset"),
         "dry_run": bool(args.dry_run),
     }
@@ -418,8 +456,6 @@ def run(args: argparse.Namespace) -> int:
         print(f"planned {len(selected)} episodes; output={output_path}")
         return 0
 
-    # Heavy simulator/model imports are delayed until after manifest
-    # validation and selection, keeping dry-run and --help data-only.
     from libero.libero.benchmark.vla_adapters import create_adapter, make_vla_observation
     from libero.libero.envs import OffScreenRenderEnv
     from libero.libero.envs.multimodal_perturbations import PerturbationSchedule
@@ -431,36 +467,32 @@ def run(args: argparse.Namespace) -> int:
     if len(selected_suites) == 1 and str(args.policy).lower() in {
         "openvla", "openvla_generic", "openvla_oft", "oft",
         "openpi", "pi0", "pi05", "pi0_libero", "pi05_libero",
+        "pi0_fast", "pi0-fast", "pi0_fast_libero",
     }:
         policy_kwargs.setdefault("suite", next(iter(selected_suites)))
     adapter = create_adapter(args.policy, **policy_kwargs)
     policy_name = args.policy_name or adapter.name
     schedule = PerturbationSchedule(selected, seed=run_seed)
 
+    # Gate 0.1: group strictly by required_distractor_pool so s=0 and all 17
+    # non-distractor ops compile with benchmark_distractor_pool=0.
     groups: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for entry in selected:
+        pool = required_distractor_pool(entry, condition="perturbed")
         key = (
             entry["suite"], entry["task_id"], entry["task_name"],
-            entry["bddl_file"], entry["init_states_file"],
+            entry["bddl_file"], entry["init_states_file"], pool,
         )
         groups.setdefault(key, []).append(entry)
 
     results: list[dict[str, Any]] = []
     try:
-        for (_suite, _task_id, _task_name, bddl_file, init_file), entries in groups.items():
+        for (_suite, _task_id, _task_name, bddl_file, init_file, distractor_pool), entries in groups.items():
             bddl_path = libero_root / "bddl_files" / str(bddl_file)
             init_path = libero_root / "init_files" / str(init_file)
             env = None
             try:
                 init_states = _load_states(init_path)
-                distractor_pool = max(
-                    (
-                        int(entry.get("parameters", {}).get("num_objects", 0))
-                        for entry in entries
-                        if entry.get("kind") == "distractor_object"
-                    ),
-                    default=0,
-                )
                 env = OffScreenRenderEnv(
                     bddl_file_name=str(bddl_path),
                     camera_heights=int(args.camera_height),
@@ -469,7 +501,7 @@ def run(args: argparse.Namespace) -> int:
                     hard_reset=False,
                     multimodal_schedule=schedule,
                     multimodal_seed=run_seed,
-                    benchmark_distractor_pool=distractor_pool,
+                    benchmark_distractor_pool=int(distractor_pool),
                 )
                 env.seed(run_seed)
                 for entry in entries:
@@ -535,8 +567,8 @@ def main() -> int:
     parser.add_argument("--variant-ids", default="", help="Comma-separated exact variant IDs")
     parser.add_argument("--max-steps", type=int, default=0, help="0 uses the official suite horizon")
     parser.add_argument("--num-steps-wait", type=int, default=10)
-    parser.add_argument("--camera-height", type=int, default=128)
-    parser.add_argument("--camera-width", type=int, default=128)
+    parser.add_argument("--camera-height", type=int, default=256)
+    parser.add_argument("--camera-width", type=int, default=256)
     parser.add_argument("--render-gpu-device-id", type=int, default=-1)
     parser.add_argument("--dry-run", action="store_true", help="Validate and save selection without MuJoCo")
     args = parser.parse_args()

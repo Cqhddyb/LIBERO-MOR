@@ -114,9 +114,30 @@ class DexboticCogACTBackend(VLAAdapter):
         self.last_diagnostics: dict[str, Any] = {}
         print("DEXBOTIC_COGACT_LOAD_PASS: all checkpoint tensors matched", flush=True)
 
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        if getattr(self, "model", None) is None:
+            return None
+        mods: dict[str, Any] = {}
+        getter = getattr(self.model, "get_vision_tower", None)
+        vt = getter() if callable(getter) else getattr(getattr(self.model, "model", None), "vision_tower", None)
+        if vt is not None:
+            mods["C1"] = getattr(vt, "vision_tower", vt)
+        inner = getattr(self.model, "model", self.model)
+        if hasattr(inner, "norm"):
+            mods["C2"] = inner.norm
+        for attr in ("action_model", "action_head", "diffusion_head"):
+            if hasattr(self.model, attr):
+                mods["C3"] = getattr(self.model, attr)
+                break
+        return mods or None
+
     def reset(self) -> None:
         self._actions.clear()
-        self.last_diagnostics = {}
+        self.last_diagnostics = {
+            "uses_proprio": False,
+            "replan_horizon": self.replan_steps,
+            "norm_stats_ref": "norm_stats.json:default",
+        }
 
     def predict(self, observation: VLAObservation) -> np.ndarray:
         if not self._actions:

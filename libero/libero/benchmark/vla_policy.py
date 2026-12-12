@@ -44,6 +44,14 @@ class VLAPolicy(abc.ABC):
     ) -> np.ndarray:
         """Return one 7-D normalized LIBERO action."""
 
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        """Optional Layer 3D-Zero white-box hook contract: {'C1', 'C2', 'C3'}."""
+        return None
+
+    @property
+    def last_diagnostics(self) -> dict[str, Any]:
+        return {}
+
     def close(self) -> None:
         """Release model resources."""
 
@@ -119,6 +127,15 @@ class AdapterVLAPolicy(VLAPolicy):
         )
         return self.adapter.predict(prepared)
 
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        getter = getattr(self.adapter, "get_probe_modules", None)
+        return getter() if callable(getter) else None
+
+    @property
+    def last_diagnostics(self) -> dict[str, Any]:
+        diag = getattr(self.adapter, "last_diagnostics", None)
+        return dict(diag) if isinstance(diag, Mapping) else {}
+
     def close(self) -> None:
         self.adapter.close()
 
@@ -165,7 +182,43 @@ class ExternalCheckpointPolicy(VLAPolicy):
             predict = self.policy
         if predict is None:
             raise TypeError("external policy must implement predict(...) or __call__(...)")
+        import inspect
+
+        try:
+            params = list(inspect.signature(predict).parameters.values())
+            positional = [
+                p for p in params
+                if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+            ]
+            has_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in params)
+            single_arg = (not has_varargs) and len(positional) == 1
+        except (TypeError, ValueError):
+            single_arg = False
+        if single_arg:
+            merged = dict(observation)
+            for key, value in robot_state.items():
+                merged[key] = value
+            return predict(make_vla_observation(merged, language_instruction))
         return predict(observation, language_instruction, robot_state)
+
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        getter = getattr(self.policy, "get_probe_modules", None)
+        return getter() if callable(getter) else None
+
+    @property
+    def last_diagnostics(self) -> dict[str, Any]:
+        diag = getattr(self.policy, "last_diagnostics", None)
+        return dict(diag) if isinstance(diag, Mapping) else {}
+
+    def set_probe_config(self, cutpoints: Any = None, gauge_spec: Any = None) -> None:
+        fn = getattr(self.policy, "set_probe_config", None)
+        if callable(fn):
+            fn(cutpoints=cutpoints, gauge_spec=gauge_spec)
+
+    def set_probe_mode(self, enabled: bool) -> None:
+        fn = getattr(self.policy, "set_probe_mode", None)
+        if callable(fn):
+            fn(bool(enabled))
 
     def close(self) -> None:
         close = getattr(self.policy, "close", None)
@@ -204,6 +257,9 @@ def create_policy(name: str, **kwargs: Any) -> VLAPolicy:
         "openpi",
         "pi0_libero",
         "pi05_libero",
+        "pi0_fast",
+        "pi0-fast",
+        "pi0_fast_libero",
     }:
         return AdapterVLAPolicy(create_adapter(name, **kwargs))
     raise ValueError(

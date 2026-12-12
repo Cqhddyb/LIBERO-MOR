@@ -170,6 +170,19 @@ class ModelPolicy(VLAPolicy):
             )
         return np.clip(array, self.action_range[0], self.action_range[1])
 
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        if self.backend is None:
+            return None
+        getter = getattr(self.backend, "get_probe_modules", None)
+        return getter() if callable(getter) else None
+
+    @property
+    def last_diagnostics(self) -> dict[str, Any]:
+        if self.backend is None:
+            return {}
+        diag = getattr(self.backend, "last_diagnostics", None)
+        return dict(diag) if isinstance(diag, Mapping) else {}
+
     def close(self) -> None:
         if self.backend is not None:
             close = getattr(self.backend, "close", None)

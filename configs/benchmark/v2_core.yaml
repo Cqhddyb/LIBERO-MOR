@@ -1,0 +1,27 @@
+benchmark:
+  name: vla_diag_v2_core
+  protocol_version: vla-diag-v2
+  seed: 2026
+  suites:
+    - libero_spatial
+    - libero_object
+    - libero_goal
+    - libero_10
+  perturbations: core_v2
+  camera_height: 256
+  camera_width: 256
+  task_max_steps:
+    libero_spatial: 220
+    libero_object: 280
+    libero_goal: 300
+    libero_10: 520
+
+sampling:
+  num_tasks_per_suite: all
+  task_selection: first
+  num_seeds: 10
+  severities:
+    - easy
+    - medium
+    - hard
+  init_states_per_task: 50

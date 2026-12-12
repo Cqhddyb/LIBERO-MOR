@@ -244,19 +244,11 @@ class ControlEnv:
         multimodal_seed = kwargs.pop("multimodal_seed", None)
         multimodal_episode_offset = int(kwargs.pop("multimodal_episode_offset", 0))
         multimodal_episode_stride = int(max(1, kwargs.pop("multimodal_episode_stride", 1)))
-        distractor_pool = kwargs.get("benchmark_distractor_pool", None)
-        if distractor_pool is None or int(distractor_pool) <= 0:
-            # Five bodies cover the strongest distractor level. They remain
-            # hidden unless an episode schedule selects that perturbation.
-            spec_text = str(multimodal_spec or os.getenv("LIBERO_MULTIMODAL_PERTURBATION", ""))
-            schedule_value = multimodal_schedule or os.getenv("LIBERO_MULTIMODAL_SCHEDULE", "")
-            if hasattr(schedule_value, "entries"):
-                schedule_text = " ".join(str(getattr(e, "kind", "")) for e in schedule_value.entries)
-            else:
-                schedule_text = str(schedule_value)
-            has_distractor = "distractor" in spec_text.lower() or "distractor" in schedule_text.lower()
-            if has_distractor:
-                kwargs["benchmark_distractor_pool"] = 5
+        # Gate 0.1: NEVER infer distractor pool from substring matching (which
+        # previously matched "distractor_instruction" and injected 5 buried
+        # MuJoCo boxes). Only honor an explicit benchmark_distractor_pool > 0.
+        distractor_pool = kwargs.get("benchmark_distractor_pool", 0)
+        kwargs["benchmark_distractor_pool"] = int(max(0, 0 if distractor_pool is None else int(distractor_pool)))
         if "_view_" in bddl_file_name and "_initstate_" in bddl_file_name:
             bddl_file_name, angle_view_initstate = bddl_file_name.split("_view_")
             bddl_file_name = bddl_file_name + ".bddl"
@@ -362,8 +354,17 @@ class ControlEnv:
     def obj_of_interest(self):
         return self.env.obj_of_interest
 
+    def set_wait_phase(self, active: bool):
+        """Gate 0.1: suspend action/observation perturbations during settling steps."""
+        self._multimodal.set_wait_phase(active)
+
+    def on_wait_complete(self, settled_obs):
+        """Gate 0.1: finalize settling phase and produce step-0 policy observation."""
+        return self._multimodal.on_wait_complete(settled_obs)
+
     def step(self, action):
         # print("=====STEP=====", self.noise)
+        self._multimodal.update_dynamic_scene()
         action = self._multimodal.process_action(action)
         obs = self.env.step(action)
         # The underlying robosuite env returns (obs, reward, done, info).
@@ -490,6 +491,28 @@ class ControlEnv:
     def check_success(self):
         return self.env._check_success()
 
+    def check_success_union(self, valid_goals):
+        """Gate 0.2: evaluate union over valid BDDL goal-state specifications."""
+        if self.check_success():
+            return True
+        if not valid_goals:
+            return False
+        eval_pred = getattr(self.env, "_eval_predicate", None)
+        if not callable(eval_pred):
+            return False
+        for goal in valid_goals:
+            if isinstance(goal, dict):
+                preds = goal.get("goal_state") or goal.get("predicates") or []
+            elif isinstance(goal, (list, tuple)) and goal and isinstance(goal[0], str):
+                preds = [list(goal)]
+            elif isinstance(goal, (list, tuple)):
+                preds = list(goal)
+            else:
+                continue
+            if preds and all(bool(eval_pred(pred)) for pred in preds):
+                return True
+        return False
+
     @property
     def _visualizations(self):
         return self.env._visualizations
@@ -548,18 +571,19 @@ class ControlEnv:
                 except Exception:
                     continue
 
-        # A few old robosuite versions do not expose joint_name2id through the
-        # Python model wrapper. The pool is appended after task objects there,
-        # so an address-free suffix fallback is still safe.
+        # Gate 0.1: fail loudly instead of silently slicing state suffixes.
         if not extra_qpos or not extra_qvel:
-            n = len(names)
-            extra_qpos = set(range(max(0, nq - 7 * n), nq))
-            extra_qvel = set(range(max(0, nv - 6 * n), nv))
+            raise RuntimeError(
+                "Gate 0.1: could not resolve MuJoCo joint addresses for compiled benchmark_distractor_names"
+            )
 
         base_nq, base_nv = nq - len(extra_qpos), nv - len(extra_qvel)
         expected_legacy = 1 + base_nq + base_nv
         if arr.size != expected_legacy:
-            return arr
+            raise RuntimeError(
+                f"Gate 0.1: legacy init_state length {arr.size} != expected {expected_legacy} "
+                f"(nq={nq}, nv={nv}, distractors={len(names)})"
+            )
         old_qpos = arr[1 : 1 + base_nq]
         old_qvel = arr[1 + base_nq :]
         current_qpos = np.asarray(sim.data.qpos)
@@ -614,16 +638,20 @@ class ControlEnv:
 
     def regenerate_obs_from_state(self, mujoco_state):
         self.set_state(mujoco_state)
-        # State-level variants (initial robot/proprioceptive disturbances) are
-        # applied to MuJoCo before the first observation is generated. The
-        # policy therefore sees the consequence of a perturbed simulator state,
-        # while LIBERO's original success checker evaluates the same task.
+        self.env.sim.forward()
+        # Gate 0.1: place physical distractors AFTER pruned_init state is restored
+        # (collision-free w.r.t. restored task objects; fail-loud on failure).
+        self._multimodal.place_distractors_post_init()
+        # State-level variants (initial_pose_shift) mutate initial robot qpos
+        # before the first observation is generated.
         self._multimodal._apply_state_variant()
         self.env.sim.forward()
         self.check_success()
         self._post_process()
         self._update_observables(force=True)
-        obs = self._multimodal.process_observation(self.env._get_observations())
+        raw_obs = self.env._get_observations()
+        self._multimodal.snapshot_clean_obs(raw_obs)
+        obs = self._multimodal.process_observation(raw_obs)
         if getattr(self, "_image_degradation", None):
             try:
                 _img_deg_apply_to_obs(obs, self._image_degradation)

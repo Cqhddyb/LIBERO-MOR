@@ -1,0 +1,33 @@
+benchmark:
+  name: vla_diag_v2_small
+  protocol_version: vla-diag-v2
+  seed: 2026
+  suites:
+    - libero_spatial
+    - libero_object
+    - libero_goal
+    - libero_10
+  perturbations:
+    - motion_blur
+    - distractor_instruction
+    - proprio_dropout_zero
+    - action_delay
+    - distractor_object
+  camera_height: 256
+  camera_width: 256
+  task_max_steps:
+    libero_spatial: 220
+    libero_object: 280
+    libero_goal: 300
+    libero_10: 520
+
+sampling:
+  num_tasks_per_suite: 2
+  task_selection: seeded
+  num_seeds: 2
+  severities:
+    - s0
+    - easy
+    - medium
+    - hard
+  init_states_per_task: 50

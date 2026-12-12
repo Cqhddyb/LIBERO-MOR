@@ -121,6 +121,26 @@ class _UniVLABackend(VLAAdapter):
         except Exception as exc:
             raise ModelDependencyError("UniVLA", f"checkpoint loading failed: {exc}", code="checkpoint_error") from exc
         self._history: list[str] = [""]
+        self.last_diagnostics: dict[str, Any] = {
+            "uses_proprio": False,
+            "replan_horizon": 1,
+            "decoder_window": int(decoder_window),
+            "norm_stats_ref": str(self.unnorm_key),
+        }
+
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        if getattr(self, "model", None) is None:
+            return None
+        mods: dict[str, Any] = {}
+        if hasattr(self.model, "vision_backbone"):
+            mods["C1"] = self.model.vision_backbone
+        lm = getattr(self.model, "language_model", None)
+        lm_inner = getattr(lm, "model", lm)
+        if lm_inner is not None and hasattr(lm_inner, "norm"):
+            mods["C2"] = lm_inner.norm
+        if getattr(self, "decoder", None) is not None:
+            mods["C3"] = self.decoder
+        return mods or None
 
     def reset(self) -> None:
         self.decoder.reset()

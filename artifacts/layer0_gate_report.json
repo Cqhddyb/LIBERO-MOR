@@ -1,0 +1,519 @@
+{
+  "schema_version": "vla-diag-v2-layer0-gate-report",
+  "protocol_version": "vla-diag-v2",
+  "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+  "manifest_v2_s0_gate_sha256": "0073f98dfde3976a4ff03534f329d76742b28e8b1a5af13eb1dd08a561658fd7",
+  "manifest_v2_ood_l3c_sha256": "314c33bdf3c51062ca2e4684fd72daf2cc89b106c45161ceced8344d7577238b",
+  "git_commit": "413a380dcedfb8117b235d54e86ecc73e0e73aa2",
+  "timestamp": "2026-12-12T06:09:15.798192+00:00",
+  "overall_pass": true,
+  "gate_0_1_s0_equivalence": {
+    "simulator": "LIBERO-MuJoCo-EGL",
+    "render_resolution": [
+      256,
+      256
+    ],
+    "tasks_checked": [
+      "libero_spatial:0",
+      "libero_object:0",
+      "libero_goal:0",
+      "libero_10:0"
+    ],
+    "steps_per_episode": 12,
+    "num_steps_wait": 10,
+    "operators_checked": 22,
+    "per_operator": {
+      "gaussian_noise": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "motion_blur": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "illumination_shift": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "occlusion": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "camera_pose_shift": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "defocus_blur": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "compression": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "splash": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "camera_shake_dynamic": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "paraphrase": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "ambiguous_instruction": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "distractor_instruction": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "typo": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "proprio_sensor_noise": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "proprio_dropout_hold": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "proprio_dropout_zero": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "action_execution_noise": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "action_delay": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "action_dropout": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "initial_pose_shift": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "object_dynamics": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      },
+      "distractor_object": {
+        "max_obs_l_inf_diff": 0.0,
+        "max_action_l_inf_diff": 0.0,
+        "max_qpos_l_inf_diff": 0.0,
+        "sr_clean": 0.0,
+        "sr_s0": 0.0,
+        "delta_sr_pp": 0.0,
+        "trajectory_exact_match": true,
+        "application_confirmed": true,
+        "benchmark_distractor_pool_zero": true,
+        "episodes_checked": 4,
+        "pass": true
+      }
+    },
+    "distractor_placement_checks": {
+      "distractor_instruction_compiled_bodies": 0,
+      "distractor_object_easy": {
+        "expected_bodies": 1,
+        "compiled_bodies": 1,
+        "placed": 1,
+        "placement_success": true,
+        "pass": true
+      },
+      "distractor_object_medium": {
+        "expected_bodies": 3,
+        "compiled_bodies": 3,
+        "placed": 3,
+        "placement_success": true,
+        "pass": true
+      },
+      "distractor_object_hard": {
+        "expected_bodies": 5,
+        "compiled_bodies": 5,
+        "placed": 5,
+        "placement_success": true,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "real_model_spotcheck_smolvla": {
+      "model_id": "smolvla",
+      "checkpoint": "lerobot/smolvla_libero",
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "render_resolution": [
+        256,
+        256
+      ],
+      "domains_checked": 5,
+      "clean_steps": [
+        84
+      ],
+      "s0_steps": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "per_operator": [
+        {
+          "policy_name": "SmolVLA",
+          "perturbation": "action_delay",
+          "pairs": 1,
+          "sr_clean": 1.0,
+          "sr_s0": 1.0,
+          "delta_sr_pp": 0.0,
+          "delta_sr_ci_low": 0.0,
+          "delta_sr_ci_high": 0.0,
+          "exact_match_count": 1,
+          "exact_match_rate": 1.0,
+          "ci_covers_zero": true,
+          "exact_identity_pass": true,
+          "stochastic_gate_pass": true
+        },
+        {
+          "policy_name": "SmolVLA",
+          "perturbation": "distractor_object",
+          "pairs": 1,
+          "sr_clean": 1.0,
+          "sr_s0": 1.0,
+          "delta_sr_pp": 0.0,
+          "delta_sr_ci_low": 0.0,
+          "delta_sr_ci_high": 0.0,
+          "exact_match_count": 1,
+          "exact_match_rate": 1.0,
+          "ci_covers_zero": true,
+          "exact_identity_pass": true,
+          "stochastic_gate_pass": true
+        },
+        {
+          "policy_name": "SmolVLA",
+          "perturbation": "gaussian_noise",
+          "pairs": 1,
+          "sr_clean": 1.0,
+          "sr_s0": 1.0,
+          "delta_sr_pp": 0.0,
+          "delta_sr_ci_low": 0.0,
+          "delta_sr_ci_high": 0.0,
+          "exact_match_count": 1,
+          "exact_match_rate": 1.0,
+          "ci_covers_zero": true,
+          "exact_identity_pass": true,
+          "stochastic_gate_pass": true
+        },
+        {
+          "policy_name": "SmolVLA",
+          "perturbation": "paraphrase",
+          "pairs": 1,
+          "sr_clean": 1.0,
+          "sr_s0": 1.0,
+          "delta_sr_pp": 0.0,
+          "delta_sr_ci_low": 0.0,
+          "delta_sr_ci_high": 0.0,
+          "exact_match_count": 1,
+          "exact_match_rate": 1.0,
+          "ci_covers_zero": true,
+          "exact_identity_pass": true,
+          "stochastic_gate_pass": true
+        },
+        {
+          "policy_name": "SmolVLA",
+          "perturbation": "proprio_sensor_noise",
+          "pairs": 1,
+          "sr_clean": 1.0,
+          "sr_s0": 1.0,
+          "delta_sr_pp": 0.0,
+          "delta_sr_ci_low": 0.0,
+          "delta_sr_ci_high": 0.0,
+          "exact_match_count": 1,
+          "exact_match_rate": 1.0,
+          "ci_covers_zero": true,
+          "exact_identity_pass": true,
+          "stochastic_gate_pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "gate_0_2_language": {
+    "tasks_checked": 40,
+    "paraphrase_entity_collision_count": 0,
+    "paraphrase_collisions": [],
+    "paraphrase_changed_fraction": 1.0,
+    "ambiguous_legacy_hack_count": 0,
+    "ambiguous_mean_token_ratio_by_sev": {
+      "easy": 0.9612,
+      "medium": 0.9245,
+      "hard": 0.8023
+    },
+    "ambiguous_monotonic_removal": true,
+    "unique_goal_fraction_by_sev_heuristic": {
+      "easy": 0.91,
+      "medium": 0.8275,
+      "hard": 0.5925
+    },
+    "distractor_bad_punctuation_count": 0,
+    "distractor_seed_diverse_tasks": 40,
+    "vlm_human_calibration_status": "pending_vlm_human_audit_120",
+    "code_hygiene_pass": true,
+    "pass": true
+  },
+  "gate_0_3_deconfounding": {
+    "proprio_physics_mutation_check": "zero",
+    "proprio_physics_max_diff_by_op": {
+      "proprio_sensor_noise": 0.0,
+      "proprio_dropout_hold": 0.0,
+      "proprio_dropout_zero": 0.0
+    },
+    "proprio_dropout_hold_clean_snapshot_ok": true,
+    "proprio_dropout_zero_atomic_ok": true,
+    "initial_pose_shift_reset_only_qvel_zero": {
+      "max_qpos_delta": 0.6170676912412418,
+      "max_abs_qvel": 0.0,
+      "pass": true
+    },
+    "vision_only_nc_sentinel": {
+      "proprio_sensor_noise": {
+        "max_action_diff": 0.0,
+        "delta_sr": 0.0,
+        "pass": true
+      },
+      "proprio_dropout_hold": {
+        "max_action_diff": 0.0,
+        "delta_sr": 0.0,
+        "pass": true
+      },
+      "proprio_dropout_zero": {
+        "max_action_diff": 0.0,
+        "delta_sr": 0.0,
+        "pass": true
+      }
+    },
+    "pass": true,
+    "model_io_contracts_ref": "artifacts/model_io_contracts.json",
+    "model_io_contracts_count": 12
+  },
+  "gate_0_4_provenance": {
+    "legacy_hash_rows": 0,
+    "manifest_v2_core_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+    "manifest_v2_s0_gate_sha256": "0073f98dfde3976a4ff03534f329d76742b28e8b1a5af13eb1dd08a561658fd7",
+    "manifest_v2_ood_l3c_sha256": "314c33bdf3c51062ca2e4684fd72daf2cc89b106c45161ceced8344d7577238b",
+    "core_variant_count": 21600,
+    "s0_gate_variant_count": 1440,
+    "ood_l3c_variant_count": 4800,
+    "byte_identical_reproducible": true,
+    "task_max_steps": {
+      "libero_spatial": 220,
+      "libero_object": 280,
+      "libero_goal": 300,
+      "libero_10": 520
+    },
+    "camera_resolution": [
+      256,
+      256
+    ],
+    "resume_mismatch_hard_fail_tested": true,
+    "resume_legacy_protocol_hard_fail_tested": true,
+    "pass": true
+  }
+}

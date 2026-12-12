@@ -54,6 +54,8 @@ class IsolatedPolicy:
         self.timeout = timeout
         self.process = None
         self.connection = None
+        self._probe_enabled = False
+        self.last_diagnostics: dict = {}
         parent, child = socket.socketpair()
         self.connection = Connection(parent.detach())
         env = dict(os.environ)
@@ -91,9 +93,25 @@ class IsolatedPolicy:
         seed = int(np.random.randint(0, 2**32, dtype=np.uint32))
         self._request({"method": "reset", "seed": seed})
 
+    def set_probe_config(self, cutpoints=None, gauge_spec=None):
+        self._probe_enabled = bool(cutpoints) or (gauge_spec is not None)
+        self._request({
+            "method": "set_probe_config",
+            "cutpoints": list(cutpoints) if cutpoints is not None else None,
+            "gauge_spec": gauge_spec,
+        })
+
     def predict(self, observation, language_instruction, robot_state):
-        return action7(self._request({"method": "predict", "observation": observation,
-                                      "language": language_instruction, "state": robot_state}))
+        reply = self._request({"method": "predict", "observation": observation,
+                               "language": language_instruction, "state": robot_state})
+        if isinstance(reply, dict) and "action" in reply:
+            diag = reply.get("diagnostics")
+            if isinstance(diag, dict):
+                self.last_diagnostics = dict(diag)
+            if "probe_features" in reply:
+                self.last_diagnostics["probe_features"] = reply["probe_features"]
+            return action7(reply["action"])
+        return action7(reply)
 
     def close(self):
         if self.connection is not None:
@@ -124,6 +142,20 @@ def worker(fd, parent_pid):
         module, name = config["target"].split(":", 1)
         policy = getattr(importlib.import_module(module), name)(**config["kwargs"])
         connection.send({"value": pack(getattr(policy, "metadata", {}))})
+        probe_hook_mgr = None
+        gauge_hook = None
+        probe_enabled = False
+
+        def _clear_probes():
+            nonlocal probe_hook_mgr, gauge_hook, probe_enabled
+            if gauge_hook is not None:
+                gauge_hook.detach()
+                gauge_hook = None
+            if probe_hook_mgr is not None:
+                probe_hook_mgr.detach()
+                probe_hook_mgr = None
+            probe_enabled = False
+
         while True:
             message = unpack(connection.recv())
             if message["method"] == "reset":
@@ -138,8 +170,45 @@ def worker(fd, parent_pid):
                     policy.set_seed(seed)
                 policy.reset()
                 result = None
+            elif message["method"] == "set_probe_config":
+                _clear_probes()
+                cutpoints = message.get("cutpoints")
+                gauge_spec = message.get("gauge_spec")
+                if cutpoints or gauge_spec is not None:
+                    from vla_diag_layer3.hooks_torch import (
+                        CutpointHookManager,
+                        GaugeInjectionHook,
+                        deserialize_gauge_spec,
+                        normalize_cutpoint_name,
+                        resolve_probe_modules,
+                    )
+                    all_mods = resolve_probe_modules(policy)
+                    if cutpoints:
+                        req = {normalize_cutpoint_name(str(c)) for c in cutpoints}
+                        selected = {k: v for k, v in all_mods.items() if k in req} or all_mods
+                        if selected:
+                            probe_hook_mgr = CutpointHookManager(selected).attach()
+                    if gauge_spec is not None:
+                        canon_cp, gmap, gmode = deserialize_gauge_spec(gauge_spec)
+                        if canon_cp not in all_mods:
+                            raise RuntimeError(f"Worker missing gauge cutpoint {canon_cp!r}")
+                        gauge_hook = GaugeInjectionHook(all_mods[canon_cp], gmap, mode=gmode).attach()
+                    probe_enabled = True
+                result = {"probe_enabled": probe_enabled}
             elif message["method"] == "predict":
-                result = policy.predict(message["observation"], message["language"], message["state"])
+                if probe_hook_mgr is not None:
+                    probe_hook_mgr.pop_step()
+                action = policy.predict(message["observation"], message["language"], message["state"])
+                if probe_enabled:
+                    feats = probe_hook_mgr.pop_step() if probe_hook_mgr is not None else {}
+                    diag = getattr(policy, "last_diagnostics", None)
+                    result = {
+                        "action": action,
+                        "probe_features": feats,
+                        "diagnostics": dict(diag) if isinstance(diag, dict) else {},
+                    }
+                else:
+                    result = action
             else:
                 raise ValueError("Unknown policy RPC method")
             connection.send({"value": pack(result)})
@@ -154,6 +223,10 @@ def worker(fd, parent_pid):
             pass
         return 1
     finally:
+        try:
+            _clear_probes()
+        except Exception:
+            pass
         if policy is not None and hasattr(policy, "close"):
             policy.close()
         connection.close()
