@@ -3,13 +3,1080 @@
   "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
   "model_io_contracts_ref": "artifacts/model_io_contracts.json",
   "summary_tag_counts": {
-    "Type A": 1,
-    "Pending-3B": 6
+    "Type A": 4,
+    "Pending-3B": 14,
+    "Not-Affected": 1,
+    "NC": 3
   },
   "attributions": [
     {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "action_delay",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": "delay3_h4_drop_stale",
+        "control_id": "3A-2",
+        "severity": "S2",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.705,
+        "sr_3a_fixed": 0.98,
+        "r_eng": 1.0377358490566038,
+        "r_eng_ci95": [
+          0.9538461538461538,
+          1.1363636363636365
+        ],
+        "mcnemar_p": 6.144390551909664e-15,
+        "verdict_3a": "Type A",
+        "pass_to_3b": false,
+        "n_variants": 6,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h1_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.265,
+            "r_eng": -1.6603773584905657,
+            "r_eng_ci95": [
+              -2.5500000000000007,
+              -1.1492537313432838
+            ],
+            "mcnemar_p": 6.4623485355705244e-27,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h4_drop_stale",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.98,
+            "r_eng": 1.0377358490566038,
+            "r_eng_ci95": [
+              0.9538461538461538,
+              1.1363636363636365
+            ],
+            "mcnemar_p": 6.144390551909664e-15,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h4_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.605,
+            "r_eng": -0.37735849056603765,
+            "r_eng_ci95": [
+              -0.7073170731707319,
+              -0.1525423728813561
+            ],
+            "mcnemar_p": 0.003657766827927868,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h8_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.705,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S3",
+            "control_id": "3A-2",
+            "variant": "delay5_h1_drop_stale",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.965,
+            "r_eng": 0.9811320754716981,
+            "r_eng_ci95": [
+              0.8775510204081631,
+              1.0784313725490198
+            ],
+            "mcnemar_p": 2.2598589666244582e-13,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "action_delay",
+            "severity": "S3",
+            "control_id": "3A-2",
+            "variant": "delay5_h4_ensemble",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.705,
+            "sr_3a_fixed": 0.845,
+            "r_eng": 0.5283018867924528,
+            "r_eng_ci95": [
+              0.18419709989258826,
+              0.777777777777778
+            ],
+            "mcnemar_p": 0.0015162236642819438,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Type A",
+      "attribution_rationale": "Stage 3A zero-training recovery R_eng=1.038 >= 0.70.",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "3A R_eng=1.04",
+        "dominant_root_cause": "Type A (Engineering / Interface / Control Schedule)"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "distractor_instruction",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": "distractor_normalized",
+        "control_id": "3A-1",
+        "severity": "S1",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.0,
+        "sr_3a_fixed": 0.98,
+        "r_eng": 1.0103092783505154,
+        "r_eng_ci95": [
+          0.9947916666666666,
+          1.03125
+        ],
+        "mcnemar_p": 1.9913648889155733e-59,
+        "verdict_3a": "Type A",
+        "pass_to_3b": false,
+        "n_variants": 7,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "conflicting_in_scene_goal",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.9,
+            "r_eng": 0.9278350515463918,
+            "r_eng_ci95": [
+              0.8743718592964824,
+              0.9790575916230367
+            ],
+            "mcnemar_p": 1.3050608935997121e-54,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "distractor_normalized",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.98,
+            "r_eng": 1.0103092783505154,
+            "r_eng_ci95": [
+              0.9947916666666666,
+              1.03125
+            ],
+            "mcnemar_p": 1.9913648889155733e-59,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "length_matched_filler",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.975,
+            "r_eng": 1.0051546391752577,
+            "r_eng_ci95": [
+              0.9846938775510204,
+              1.0261780104712042
+            ],
+            "mcnemar_p": 3.982729777831155e-59,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "off_topic_chatter",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.98,
+            "r_eng": 1.0103092783505154,
+            "r_eng_ci95": [
+              0.9846938775510204,
+              1.036842105263158
+            ],
+            "mcnemar_p": 1.9913648889155733e-59,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "prefix_distractor",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.975,
+            "r_eng": 1.0051546391752577,
+            "r_eng_ci95": [
+              0.9846134020618557,
+              1.0263157894736843
+            ],
+            "mcnemar_p": 3.982729777831155e-59,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "punct_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.0,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "v1_legacy_distractor",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.0,
+            "sr_3a_fixed": 0.0,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Type A",
+      "attribution_rationale": "Stage 3A zero-training recovery R_eng=1.010 >= 0.70.",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "3A R_eng=1.01",
+        "dominant_root_cause": "Type A (Engineering / Interface / Control Schedule)"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "motion_blur",
+      "layer2_class": "Class I",
+      "stage3a": null,
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 0.837614187959989,
+            "srs_pert": 0.9239800704463443,
+            "srs_delta": 0.08636588248635535,
+            "r_eff_clean": 36.281375350787656,
+            "r_eff_pert": 43.83155522224636,
+            "radial_cv_clean": 0.12456419630860528,
+            "radial_cv_pert": 0.12404425813143129,
+            "mean_pairwise_cosine_clean": 0.8479128314994123,
+            "mean_pairwise_cosine_pert": 0.8404511951523604,
+            "cka_clean_pert": 0.9236385866647202,
+            "knn15_overlap": 0.7530095475300954,
+            "cosine_drift": 0.053838660651851764,
+            "relative_l2_shift": 0.32272765047504315,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.7077600184333253,
+              "obj_3d": null,
+              "eef_vis": 0.703217832610674,
+              "task_id_acc": 0.6973684210526315
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.7888023430271726,
+              "obj_3d": null,
+              "eef_vis": 0.8928144196396743,
+              "task_id_acc": 0.8223684210526315
+            },
+            "ridge_diagnosis": {
+              "action": "linearly_recoverable_shift",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 1.2582075897447846,
+            "srs_pert": 1.2275474065986098,
+            "srs_delta": -0.030660183146174802,
+            "r_eff_clean": 62.20189457826662,
+            "r_eff_pert": 64.11142096434261,
+            "radial_cv_clean": 0.10842726607846706,
+            "radial_cv_pert": 0.11282178145467779,
+            "mean_pairwise_cosine_clean": 0.8391849171008323,
+            "mean_pairwise_cosine_pert": 0.8505653506723919,
+            "cka_clean_pert": 0.9660164548852967,
+            "knn15_overlap": 0.7704441677044415,
+            "cosine_drift": 0.02782248356744316,
+            "relative_l2_shift": 0.23530969570201984,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.9295904344125593,
+              "obj_3d": null,
+              "eef_vis": 0.8882973270195546,
+              "task_id_acc": 0.9078947368421053
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.9439639877194745,
+              "obj_3d": null,
+              "eef_vis": 0.9241588810485827,
+              "task_id_acc": 0.9473684210526315
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 0.1423816078169523,
+            "srs_pert": 0.12826053413854252,
+            "srs_delta": -0.014121073678409785,
+            "r_eff_clean": 7.953710101759055,
+            "r_eff_pert": 7.451721059106827,
+            "radial_cv_clean": 0.18651983392758648,
+            "radial_cv_pert": 0.18544622801496835,
+            "mean_pairwise_cosine_clean": 0.9609218102212301,
+            "mean_pairwise_cosine_pert": 0.9629934720965507,
+            "cka_clean_pert": 0.9758424548251218,
+            "knn15_overlap": 0.5345786633457866,
+            "cosine_drift": 0.0010141086788909592,
+            "relative_l2_shift": 0.04018208035789633,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.9021140083761495,
+              "obj_3d": null,
+              "eef_vis": 0.5766015120624122,
+              "task_id_acc": 0.6447368421052632
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.9146046116539521,
+              "obj_3d": null,
+              "eef_vis": 0.6560903822440118,
+              "task_id_acc": 0.8486842105263158
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 0.9999999999999939,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.9608028456026158,
+            "action_cka": 0.9653592317461532,
+            "action_knn15": 0.5700290577002906,
+            "action_mse": 0.008874548219525836
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C1_vision_encoder",
+          "n_cal_episodes": 18,
+          "n_cal_frames": 496,
+          "n_val_frames": 307,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.7746419263873304,
+          "offline_r2_shuffled_null": -0.02226310500905626,
+          "best_lambda_matched": 10.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.8268959669968992,
+          "clean_to_pert_r2": 0.7570761250421217,
+          "pert_to_pert_r2": 0.7817946939457934,
+          "shift_drop_r2": 0.06981984195477742,
+          "info_loss_r2": 0.045101273051105784,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 1000.0,
+          "n_train_frames": 531,
+          "n_test_frames": 122,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "OpenVLA-OFT",
+          "adapter_tier": "pytorch",
+          "operator": "motion_blur",
+          "severity": 3,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 14.41,
+            "peak_gb": 14.98,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C1_vision_encoder",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.9666666666666667,
+          "sr_pert_raw": 0.7333333333333333,
+          "sr_pert_plus_w_gauge": 0.8333333333333334,
+          "sr_pert_plus_w_shuf": 0.7666666666666667,
+          "r_gauge": 0.4285714285714288,
+          "r_shuf_null": 0.14285714285714327
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": null,
+          "distractor_clause": null,
+          "proprio": 0.546220320916128,
+          "agentview": 0.6046981762052728,
+          "wrist": 0.8590613547956756
+        }
+      },
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "occlusion",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-4",
+        "severity": "S2",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.465,
+        "sr_3a_fixed": 0.465,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "Pending-3B",
+        "pass_to_3b": true,
+        "n_variants": 3,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_agentview_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.465,
+            "sr_3a_fixed": 0.795,
+            "r_eng": 0.6534653465346536,
+            "r_eng_ci95": [
+              0.54,
+              0.7592592592592592
+            ],
+            "mcnemar_p": 1.0494057384312147e-13,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_dual_view",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.465,
+            "sr_3a_fixed": 0.465,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_wrist_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.465,
+            "sr_3a_fixed": 0.665,
+            "r_eng": 0.39603960396039617,
+            "r_eng_ci95": [
+              0.27102803738317754,
+              0.5168539325842697
+            ],
+            "mcnemar_p": 1.616381456615775e-07,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "proprio_dropout_hold",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": "p100_clean_hold",
+        "control_id": "3A-3",
+        "severity": "S3",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.11,
+        "sr_3a_fixed": 0.33,
+        "r_eng": 0.2558139534883721,
+        "r_eng_ci95": [
+          0.14053826298208322,
+          0.37356479727169384
+        ],
+        "mcnemar_p": 1.0182093779232006e-09,
+        "verdict_3a": "Pending-3B",
+        "pass_to_3b": true,
+        "n_variants": 1,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "proprio_dropout_hold",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_clean_hold",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.11,
+            "sr_3a_fixed": 0.33,
+            "r_eng": 0.2558139534883721,
+            "r_eng_ci95": [
+              0.14053826298208322,
+              0.37356479727169384
+            ],
+            "mcnemar_p": 1.0182093779232006e-09,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "proprio_dropout_zero",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": "p100_train_mean",
+        "control_id": "3A-3",
+        "severity": "S3",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.11,
+        "sr_3a_fixed": 0.11,
+        "r_eng": 0.0,
+        "r_eng_ci95": [
+          0.0,
+          0.0
+        ],
+        "mcnemar_p": 1.0,
+        "verdict_3a": "Pending-3B",
+        "pass_to_3b": true,
+        "n_variants": 2,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "proprio_dropout_zero",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_train_mean",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.11,
+            "sr_3a_fixed": 0.11,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "proprio_dropout_zero",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_zero",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.11,
+            "sr_3a_fixed": 0.11,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 0.837614187959989,
+            "srs_pert": 0.837614187959989,
+            "srs_delta": 0.0,
+            "r_eff_clean": 36.281375350787656,
+            "r_eff_pert": 36.281375350787656,
+            "radial_cv_clean": 0.12456419630860528,
+            "radial_cv_pert": 0.12456419630860528,
+            "mean_pairwise_cosine_clean": 0.8479128314994123,
+            "mean_pairwise_cosine_pert": 0.8479128314994123,
+            "cka_clean_pert": 1.0,
+            "knn15_overlap": 1.0,
+            "cosine_drift": 4.161608099777984e-17,
+            "relative_l2_shift": 0.0,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8616902509443543,
+              "obj_3d": null,
+              "eef_vis": 0.9198536753769917,
+              "task_id_acc": 0.8421052631578947
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.8616902509443543,
+              "obj_3d": null,
+              "eef_vis": 0.9198536753769917,
+              "task_id_acc": 0.8421052631578947
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 1.2582075897447846,
+            "srs_pert": 1.705559751818254,
+            "srs_delta": 0.4473521620734693,
+            "r_eff_clean": 62.20189457826662,
+            "r_eff_pert": 109.80272660781353,
+            "radial_cv_clean": 0.10842726607846706,
+            "radial_cv_pert": 0.10618331018082966,
+            "mean_pairwise_cosine_clean": 0.8391849171008323,
+            "mean_pairwise_cosine_pert": 0.8921019519194607,
+            "cka_clean_pert": 0.8114927532943064,
+            "knn15_overlap": 0.7745122457451226,
+            "cosine_drift": 0.06981291950052713,
+            "relative_l2_shift": 0.37633880431343525,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.29782653970431117,
+              "obj_3d": null,
+              "eef_vis": 0.1607676336193048,
+              "task_id_acc": 0.7105263157894737
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.9101225664535304,
+              "obj_3d": null,
+              "eef_vis": 0.8136763216535187,
+              "task_id_acc": 0.9013157894736842
+            },
+            "ridge_diagnosis": {
+              "action": "linearly_recoverable_shift",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 0.1423816078169523,
+            "srs_pert": 0.13790175380861242,
+            "srs_delta": -0.00447985400833989,
+            "r_eff_clean": 7.953710101759055,
+            "r_eff_pert": 7.36376546500159,
+            "radial_cv_clean": 0.18651983392758648,
+            "radial_cv_pert": 0.20300271999567163,
+            "mean_pairwise_cosine_clean": 0.9609218102212301,
+            "mean_pairwise_cosine_pert": 0.9681192519889488,
+            "cka_clean_pert": 0.8713016378972088,
+            "knn15_overlap": 0.4967206309672063,
+            "cosine_drift": 0.003948177942341218,
+            "relative_l2_shift": 0.07470784305266531,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.5516102234061637,
+              "obj_3d": null,
+              "eef_vis": 0.4181125527738454,
+              "task_id_acc": 0.618421052631579
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.8612430612199896,
+              "obj_3d": null,
+              "eef_vis": 0.5726878126384505,
+              "task_id_acc": 0.7171052631578947
+            },
+            "ridge_diagnosis": {
+              "action": "linearly_recoverable_shift",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 0.9999999999999939,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.4423151664826551,
+            "action_cka": 0.4967866951829006,
+            "action_knn15": 0.4602739726027398,
+            "action_mse": 0.1262642919476366
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C2_vlm_fusion",
+          "n_cal_episodes": 18,
+          "n_cal_frames": 496,
+          "n_val_frames": 307,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.6364174171516548,
+          "offline_r2_shuffled_null": -0.024846433478556085,
+          "best_lambda_matched": 1000.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.8268959669968992,
+          "clean_to_pert_r2": 0.6796190974033398,
+          "pert_to_pert_r2": 0.7346542895805896,
+          "shift_drop_r2": 0.14727686959355935,
+          "info_loss_r2": 0.09224167741630951,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 1000.0,
+          "n_train_frames": 531,
+          "n_test_frames": 122,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "OpenVLA-OFT",
+          "adapter_tier": "pytorch",
+          "operator": "proprio_dropout_zero",
+          "severity": 3,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 14.41,
+            "peak_gb": 14.98,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C2_vlm_fusion",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.9666666666666667,
+          "sr_pert_raw": 0.23333333333333334,
+          "sr_pert_plus_w_gauge": 0.5666666666666667,
+          "sr_pert_plus_w_shuf": 0.23333333333333334,
+          "r_gauge": 0.4545454545454545,
+          "r_shuf_null": 0.0
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": null,
+          "distractor_clause": null,
+          "proprio": 0.0,
+          "agentview": 0.8086841400249424,
+          "wrist": 1.1173433973346496
+        }
+      },
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "OpenVLA-OFT",
+      "paradigm": "prismatic_7b_parallel_l1_chunk",
+      "operator": "proprio_sensor_noise",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-3",
+        "severity": "S1",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.11,
+        "sr_3a_fixed": 0.11,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "Pending-3B",
+        "pass_to_3b": true,
+        "n_variants": 2,
+        "variants": [
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "proprio_sensor_noise",
+            "severity": "S1",
+            "control_id": "3A-3",
+            "variant": "p100_small_noise",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.11,
+            "sr_3a_fixed": 0.9,
+            "r_eng": 0.9186046511627908,
+            "r_eng_ci95": [
+              0.8579881656804734,
+              0.9723794851557281
+            ],
+            "mcnemar_p": 2.2032134058231944e-46,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "OpenVLA-OFT",
+            "operator": "proprio_sensor_noise",
+            "severity": "S1",
+            "control_id": "3A-3",
+            "variant": "s1_sensor_noise_8d",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.11,
+            "sr_3a_fixed": 0.19,
+            "r_eng": 0.09302325581395349,
+            "r_eng_ci95": [
+              0.011764705882352951,
+              0.1774217407902271
+            ],
+            "mcnemar_p": 0.009041185490787033,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 2048,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "action_delay",
       "layer2_class": "Class I",
       "stage3a": {
@@ -188,7 +1255,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "distractor_instruction",
       "layer2_class": "Class I",
       "stage3a": {
@@ -560,7 +1627,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "motion_blur",
       "layer2_class": "Class I",
       "stage3a": null,
@@ -746,7 +1813,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "occlusion",
       "layer2_class": "Class I",
       "stage3a": {
@@ -1019,7 +2086,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "proprio_dropout_hold",
       "layer2_class": "Class I",
       "stage3a": {
@@ -1078,7 +2145,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "proprio_dropout_zero",
       "layer2_class": "Class I",
       "stage3a": {
@@ -1154,30 +2221,30 @@
         "phase": "3D-Zero",
         "cutpoints": {
           "C1_vision_encoder": {
-            "srs_clean": 3.70296999790569,
-            "srs_pert": 3.70296999790569,
+            "srs_clean": 3.517181830024652,
+            "srs_pert": 3.517181830024652,
             "srs_delta": 0.0,
-            "r_eff_clean": 76.74632514296157,
-            "r_eff_pert": 76.74632514296157,
-            "radial_cv_clean": 0.21817448422326752,
-            "radial_cv_pert": 0.21817448422326752,
-            "mean_pairwise_cosine_clean": 0.790783829139523,
-            "mean_pairwise_cosine_pert": 0.790783829139523,
+            "r_eff_clean": 74.47838019864385,
+            "r_eff_pert": 74.47838019864385,
+            "radial_cv_clean": 0.22629076410686363,
+            "radial_cv_pert": 0.22629076410686363,
+            "mean_pairwise_cosine_clean": 0.7886334275013607,
+            "mean_pairwise_cosine_pert": 0.7886334275013607,
             "cka_clean_pert": 1.0,
             "knn15_overlap": 1.0,
-            "cosine_drift": 2.860934549817583e-17,
+            "cosine_drift": 2.898484353333742e-17,
             "relative_l2_shift": 0.0,
             "ridge_clean_to_pert_r2": {
-              "action": 0.6369990368546735,
+              "action": 0.7142527505925975,
               "obj_3d": null,
-              "eef_vis": 0.40447776107589806,
-              "task_id_acc": 0.6111111111111112
+              "eef_vis": 0.49069041550369885,
+              "task_id_acc": 0.9096989966555183
             },
             "ridge_pert_to_pert_r2": {
-              "action": 0.6369990368546735,
+              "action": 0.7142527505925975,
               "obj_3d": null,
-              "eef_vis": 0.40447776107589806,
-              "task_id_acc": 0.6111111111111112
+              "eef_vis": 0.49069041550369885,
+              "task_id_acc": 0.9096989966555183
             },
             "ridge_diagnosis": {
               "action": "robust_preserved",
@@ -1185,30 +2252,30 @@
             }
           },
           "C2_vlm_fusion": {
-            "srs_clean": 3.5334581331828585,
-            "srs_pert": 3.5298856937893066,
-            "srs_delta": -0.003572439393551896,
-            "r_eff_clean": 62.833574988183685,
-            "r_eff_pert": 62.821305333297104,
-            "radial_cv_clean": 0.16556367362777744,
-            "radial_cv_pert": 0.16571511416747084,
-            "mean_pairwise_cosine_clean": 0.9248073324543494,
-            "mean_pairwise_cosine_pert": 0.9249518022573002,
-            "cka_clean_pert": 0.9999354247681671,
-            "knn15_overlap": 0.996440317276069,
-            "cosine_drift": 4.7697822550661e-05,
-            "relative_l2_shift": 0.00982933435482025,
+            "srs_clean": 3.4222441009408966,
+            "srs_pert": 3.4153274981480015,
+            "srs_delta": -0.006916602792895077,
+            "r_eff_clean": 60.517519321883825,
+            "r_eff_pert": 60.490221961084615,
+            "radial_cv_clean": 0.16777648252857494,
+            "radial_cv_pert": 0.1680784910598366,
+            "mean_pairwise_cosine_clean": 0.9231031489510995,
+            "mean_pairwise_cosine_pert": 0.9232357524357049,
+            "cka_clean_pert": 0.9999425452129537,
+            "knn15_overlap": 0.9961926961926962,
+            "cosine_drift": 4.803491308641685e-05,
+            "relative_l2_shift": 0.009867597587359354,
             "ridge_clean_to_pert_r2": {
-              "action": 0.5872802256445475,
+              "action": 0.6919280352526391,
               "obj_3d": null,
-              "eef_vis": 0.3962974060700508,
-              "task_id_acc": 0.7055555555555556
+              "eef_vis": 0.4803337215609934,
+              "task_id_acc": 0.9632107023411371
             },
             "ridge_pert_to_pert_r2": {
-              "action": 0.5892502882754043,
+              "action": 0.6929756533423037,
               "obj_3d": null,
-              "eef_vis": 0.4137202298135453,
-              "task_id_acc": 0.7083333333333334
+              "eef_vis": 0.4970468924103041,
+              "task_id_acc": 0.9832775919732442
             },
             "ridge_diagnosis": {
               "action": "robust_preserved",
@@ -1216,34 +2283,34 @@
             }
           },
           "C3_action_head_in": {
-            "srs_clean": 4.219217735750072,
-            "srs_pert": 4.035555097034654,
-            "srs_delta": -0.18366263871541832,
-            "r_eff_clean": 51.12774170466436,
-            "r_eff_pert": 50.64771104150434,
-            "radial_cv_clean": 0.16683901580435045,
-            "radial_cv_pert": 0.17361518077575963,
-            "mean_pairwise_cosine_clean": 0.48515094883447624,
-            "mean_pairwise_cosine_pert": 0.5931964401272929,
-            "cka_clean_pert": 0.8758501820343131,
-            "knn15_overlap": 0.8238343973689302,
-            "cosine_drift": 0.1429223566998534,
-            "relative_l2_shift": 0.5364871627952162,
+            "srs_clean": 3.886052672953964,
+            "srs_pert": 3.6940734747329476,
+            "srs_delta": -0.1919791982210164,
+            "r_eff_clean": 46.29417798265941,
+            "r_eff_pert": 45.35204839261421,
+            "radial_cv_clean": 0.17241051380281727,
+            "radial_cv_pert": 0.1795253803539507,
+            "mean_pairwise_cosine_clean": 0.47331522703955375,
+            "mean_pairwise_cosine_pert": 0.5803976374289552,
+            "cka_clean_pert": 0.8967024339958316,
+            "knn15_overlap": 0.8176767676767679,
+            "cosine_drift": 0.14073353252109444,
+            "relative_l2_shift": 0.5313398470810091,
             "ridge_clean_to_pert_r2": {
-              "action": 0.20546387125871146,
+              "action": 0.5341055276857318,
               "obj_3d": null,
-              "eef_vis": -2.5204151360670246,
-              "task_id_acc": 0.8083333333333333
+              "eef_vis": -0.8942872762110987,
+              "task_id_acc": 0.9966555183946488
             },
             "ridge_pert_to_pert_r2": {
-              "action": 0.6264990363121339,
+              "action": 0.7064668161143857,
               "obj_3d": null,
-              "eef_vis": 0.08413071752744328,
-              "task_id_acc": 0.9722222222222222
+              "eef_vis": 0.6041589809402684,
+              "task_id_acc": 1.0
             },
             "ridge_diagnosis": {
               "action": "linearly_recoverable_shift",
-              "eef_vis": "irreversible_info_loss"
+              "eef_vis": "robust_preserved"
             }
           }
         },
@@ -1255,32 +2322,32 @@
             "action_mse": 0.0
           },
           "pert_vs_expert": {
-            "action_r2": 0.6826366569086483,
-            "action_cka": 0.7445065175815682,
-            "action_knn15": 0.2969626620236023,
-            "action_mse": 0.06088058190639938
+            "action_r2": 0.6944241448941599,
+            "action_cka": 0.7591350338636724,
+            "action_knn15": 0.31309246309246314,
+            "action_mse": 0.058907211629356505
           }
         },
         "gauge_control_offline": {
-          "cutpoint": "C2_vlm_fusion",
+          "cutpoint": "C3_action_head_in",
           "n_cal_episodes": 36,
-          "n_cal_frames": 942,
-          "n_val_frames": 781,
+          "n_cal_frames": 896,
+          "n_val_frames": 820,
           "pca_dim": 128,
-          "offline_r2_matched": 0.7794405090183187,
-          "offline_r2_shuffled_null": -0.07738132705433176,
-          "best_lambda_matched": 10.0
+          "offline_r2_matched": 0.7142880158912397,
+          "offline_r2_shuffled_null": -0.0738960831513018,
+          "best_lambda_matched": 100.0
         },
         "forward_dynamics_probe": {
-          "clean_to_clean_r2": 0.7150512946168218,
-          "clean_to_pert_r2": 0.5494233153926472,
-          "pert_to_pert_r2": 0.6447650502105671,
-          "shift_drop_r2": 0.1656279792241746,
-          "info_loss_r2": 0.07028624440625475,
-          "best_lambda_clean": 100.0,
+          "clean_to_clean_r2": 0.7917000262139805,
+          "clean_to_pert_r2": 0.6131851029060429,
+          "pert_to_pert_r2": 0.7035256922114801,
+          "shift_drop_r2": 0.1785149233079376,
+          "info_loss_r2": 0.08817433400250041,
+          "best_lambda_clean": 1000.0,
           "best_lambda_pert": 100.0,
-          "n_train_frames": 1123,
-          "n_test_frames": 300,
+          "n_train_frames": 1177,
+          "n_test_frames": 239,
           "diagnosis": "linearly_recoverable_shift",
           "delta_steps": 5
         },
@@ -1292,6 +2359,7 @@
           "camera_height": 256,
           "camera_width": 256,
           "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
           "vram": {
             "cuda": true,
             "tag": "post_collect",
@@ -1303,9 +2371,9 @@
           }
         },
         "gauge_control_live": {
-          "cutpoint": "C2_vlm_fusion",
+          "cutpoint": "C3_action_head_in",
           "adapter_tier": "pytorch",
-          "sr_clean": 0.7333333333333333,
+          "sr_clean": 0.75,
           "sr_pert_raw": 0.0,
           "sr_pert_plus_w_gauge": 0.0,
           "sr_pert_plus_w_shuf": 0.0,
@@ -1315,9 +2383,19 @@
         "condition_shuffle_delta_sep": {
           "true_instr": null,
           "distractor_clause": null,
-          "proprio": 0.2845550636662979,
-          "agentview": 0.9293082542055421,
-          "wrist": 1.0781260186322168
+          "proprio": 0.237419431648492,
+          "agentview": 0.8854053528929888,
+          "wrist": 1.1265553684628435
+        },
+        "gauge_control_live_c2_negative_control": {
+          "cutpoint": "C2_vlm_fusion",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.7333333333333333,
+          "sr_pert_raw": 0.0,
+          "sr_pert_plus_w_gauge": 0.0,
+          "sr_pert_plus_w_shuf": 0.0,
+          "r_gauge": 0.0,
+          "r_shuf_null": 0.0
         }
       },
       "final_attribution_tag": "Pending-3B",
@@ -1330,7 +2408,7 @@
     },
     {
       "model": "SmolVLA",
-      "paradigm": "flow_matching",
+      "paradigm": "flow_matching_compact_450m",
       "operator": "proprio_sensor_noise",
       "layer2_class": "Class I",
       "stage3a": {
@@ -1406,6 +2484,1419 @@
       "card_summary_fields": {
         "l3_repair_str": "pending",
         "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "action_delay",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": "delay3_h4_drop_stale",
+        "control_id": "3A-2",
+        "severity": "S2",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.81,
+        "sr_3a_fixed": 0.965,
+        "r_eng": 0.96875,
+        "r_eng_ci95": [
+          0.791642441860465,
+          1.3043478260869557
+        ],
+        "mcnemar_p": 3.353161446284503e-07,
+        "verdict_3a": "Type A",
+        "pass_to_3b": false,
+        "n_variants": 6,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h1_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.66,
+            "r_eng": -0.9375000000000006,
+            "r_eng_ci95": [
+              -2.125,
+              -0.3414634146341467
+            ],
+            "mcnemar_p": 0.00022688238288329256,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h4_drop_stale",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.965,
+            "r_eng": 0.96875,
+            "r_eng_ci95": [
+              0.791642441860465,
+              1.3043478260869557
+            ],
+            "mcnemar_p": 3.353161446284503e-07,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h4_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.765,
+            "r_eng": -0.2812500000000004,
+            "r_eng_ci95": [
+              -0.8611350574712648,
+              0.11431318681318647
+            ],
+            "mcnemar_p": 0.23269319190831145,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S2",
+            "control_id": "3A-2",
+            "variant": "delay3_h8_naive",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.81,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S3",
+            "control_id": "3A-2",
+            "variant": "delay5_h1_drop_stale",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.955,
+            "r_eng": 0.9062499999999999,
+            "r_eng_ci95": [
+              0.7631578947368424,
+              1.0833333333333335
+            ],
+            "mcnemar_p": 4.873598300036903e-06,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "action_delay",
+            "severity": "S3",
+            "control_id": "3A-2",
+            "variant": "delay5_h4_ensemble",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.81,
+            "sr_3a_fixed": 0.95,
+            "r_eng": 0.8749999999999998,
+            "r_eng_ci95": [
+              0.6071428571428577,
+              1.1785714285714286
+            ],
+            "mcnemar_p": 8.364584573427923e-06,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Type A",
+            "pass_to_3b": false
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "Type A",
+      "attribution_rationale": "Stage 3A zero-training recovery R_eng=0.969 >= 0.70.",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "3A R_eng=0.97",
+        "dominant_root_cause": "Type A (Engineering / Interface / Control Schedule)"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "defocus_blur",
+      "layer2_class": "Class I",
+      "stage3a": null,
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 2.020522177293426,
+            "srs_pert": 1.7339223984178316,
+            "srs_delta": -0.2865997788755943,
+            "r_eff_clean": 43.84582766467968,
+            "r_eff_pert": 38.19364152187677,
+            "radial_cv_clean": 0.11346866584145,
+            "radial_cv_pert": 0.12345789887259602,
+            "mean_pairwise_cosine_clean": 0.996051530332331,
+            "mean_pairwise_cosine_pert": 0.9969012417398199,
+            "cka_clean_pert": 0.8980620264383884,
+            "knn15_overlap": 0.7898265353961555,
+            "cosine_drift": 0.002264975684919853,
+            "relative_l2_shift": 0.0669093589941272,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.540582544446496,
+              "obj_3d": null,
+              "eef_vis": 0.6509975983918526,
+              "task_id_acc": 0.6491935483870968
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.7060950665489857,
+              "obj_3d": null,
+              "eef_vis": 0.7273467919081431,
+              "task_id_acc": 0.9153225806451613
+            },
+            "ridge_diagnosis": {
+              "action": "linearly_recoverable_shift",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 0.27505054587093086,
+            "srs_pert": 0.2511150824313519,
+            "srs_delta": -0.023935463439578974,
+            "r_eff_clean": 7.868583299526007,
+            "r_eff_pert": 7.566210890682212,
+            "radial_cv_clean": 0.3573005074812804,
+            "radial_cv_pert": 0.3839677268176078,
+            "mean_pairwise_cosine_clean": 0.9864929551886094,
+            "mean_pairwise_cosine_pert": 0.9889970760774608,
+            "cka_clean_pert": 0.8965966186696517,
+            "knn15_overlap": 0.6399906235349274,
+            "cosine_drift": 0.001041661002727781,
+            "relative_l2_shift": 0.04595736549487689,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8170495737761216,
+              "obj_3d": null,
+              "eef_vis": 0.367082075883874,
+              "task_id_acc": 1.0
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.8428990598629673,
+              "obj_3d": null,
+              "eef_vis": 0.7076381775498218,
+              "task_id_acc": 0.9959677419354839
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 1.4680066924983375,
+            "srs_pert": 1.448145600782617,
+            "srs_delta": -0.01986109171572048,
+            "r_eff_clean": 23.07643155673114,
+            "r_eff_pert": 21.988049815849642,
+            "radial_cv_clean": 0.22715876808027,
+            "radial_cv_pert": 0.22483516496195993,
+            "mean_pairwise_cosine_clean": 0.045138193209815755,
+            "mean_pairwise_cosine_pert": 0.05107588307613237,
+            "cka_clean_pert": 0.9170627132523289,
+            "knn15_overlap": 0.5914674167838725,
+            "cosine_drift": 0.26609185283378295,
+            "relative_l2_shift": 0.7065485053121628,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8633293964192006,
+              "obj_3d": null,
+              "eef_vis": 0.3814736691827022,
+              "task_id_acc": 0.7540322580645161
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.872539492987253,
+              "obj_3d": null,
+              "eef_vis": 0.53671720699829,
+              "task_id_acc": 0.9314516129032258
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 1.0,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.8532950280378022,
+            "action_cka": 0.8433368622987562,
+            "action_knn15": 0.44200656352555084,
+            "action_mse": 0.02936371441808338
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C1_vision_encoder",
+          "n_cal_episodes": 36,
+          "n_cal_frames": 754,
+          "n_val_frames": 668,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.8003806711749025,
+          "offline_r2_shuffled_null": -0.04273088514593293,
+          "best_lambda_matched": 10.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.6608260283317633,
+          "clean_to_pert_r2": 0.6726566003991019,
+          "pert_to_pert_r2": 0.7125421181404262,
+          "shift_drop_r2": -0.011830572067338618,
+          "info_loss_r2": -0.051716089808662935,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 100.0,
+          "n_train_frames": 934,
+          "n_test_frames": 188,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "pi0.5",
+          "adapter_tier": "pytorch",
+          "operator": "defocus_blur",
+          "severity": 3,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 6.98,
+            "peak_gb": 7.12,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C1_vision_encoder",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.95,
+          "sr_pert_raw": 0.9,
+          "sr_pert_plus_w_gauge": 0.9166666666666666,
+          "sr_pert_plus_w_shuf": 0.95,
+          "r_gauge": null,
+          "r_shuf_null": null
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": null,
+          "distractor_clause": null,
+          "proprio": 0.15834001667807057,
+          "agentview": 0.5790498155965697,
+          "wrist": 1.1260217560498813
+        }
+      },
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "distractor_instruction",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-1",
+        "severity": "S1",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.97,
+        "sr_3a_fixed": 0.97,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "Not-Affected",
+        "pass_to_3b": false,
+        "n_variants": 7,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "conflicting_in_scene_goal",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.91,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.011817932128906292,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "distractor_normalized",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.975,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "length_matched_filler",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.97,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "off_topic_chatter",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.965,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.9999999999999973,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "prefix_distractor",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.975,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "punct_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.97,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "distractor_instruction",
+            "severity": "S1",
+            "control_id": "3A-1",
+            "variant": "v1_legacy_distractor",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.97,
+            "sr_3a_fixed": 0.97,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Not-Affected",
+            "pass_to_3b": false
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 2.0726373149711073,
+            "srs_pert": 2.0726373149711073,
+            "srs_delta": 0.0,
+            "r_eff_clean": 45.252145747334794,
+            "r_eff_pert": 45.252145747334794,
+            "radial_cv_clean": 0.11236584452017766,
+            "radial_cv_pert": 0.11236584452017766,
+            "mean_pairwise_cosine_clean": 0.9960874629952753,
+            "mean_pairwise_cosine_pert": 0.9960874629952753,
+            "cka_clean_pert": 1.0,
+            "knn15_overlap": 1.0,
+            "cosine_drift": 2.293784745184793e-17,
+            "relative_l2_shift": 0.0,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.7702729895855863,
+              "obj_3d": null,
+              "eef_vis": 0.7069188219098981,
+              "task_id_acc": 0.728448275862069
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.7702729895855863,
+              "obj_3d": null,
+              "eef_vis": 0.7069188219098981,
+              "task_id_acc": 0.728448275862069
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 0.2836232929257855,
+            "srs_pert": 0.2775832113414025,
+            "srs_delta": -0.006040081584382961,
+            "r_eff_clean": 7.547831153878197,
+            "r_eff_pert": 7.4149267600313715,
+            "radial_cv_clean": 0.3395564904643724,
+            "radial_cv_pert": 0.3439617691458076,
+            "mean_pairwise_cosine_clean": 0.9859160813300509,
+            "mean_pairwise_cosine_pert": 0.9859935722547606,
+            "cka_clean_pert": 0.9862172705112081,
+            "knn15_overlap": 0.8372921058795972,
+            "cosine_drift": 0.0002846099214988989,
+            "relative_l2_shift": 0.024748517132708127,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8877085987712464,
+              "obj_3d": null,
+              "eef_vis": 0.5662119099372893,
+              "task_id_acc": 0.8448275862068966
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.8931333634973693,
+              "obj_3d": null,
+              "eef_vis": 0.5141065263948745,
+              "task_id_acc": 0.8275862068965517
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 1.4554628787468336,
+            "srs_pert": 1.4138695152337921,
+            "srs_delta": -0.04159336351304144,
+            "r_eff_clean": 23.281203707370686,
+            "r_eff_pert": 22.542378196647874,
+            "radial_cv_clean": 0.23012046083408544,
+            "radial_cv_pert": 0.23313978288268947,
+            "mean_pairwise_cosine_clean": 0.04406830006866773,
+            "mean_pairwise_cosine_pert": 0.04697967204609207,
+            "cka_clean_pert": 0.9706880983503829,
+            "knn15_overlap": 0.7412040290466152,
+            "cosine_drift": 0.23064280840234008,
+            "relative_l2_shift": 0.6581090084651077,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.9431031840829485,
+              "obj_3d": null,
+              "eef_vis": 0.2841994875546928,
+              "task_id_acc": 0.7155172413793104
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.9481230923120849,
+              "obj_3d": null,
+              "eef_vis": 0.21115074945183876,
+              "task_id_acc": 0.7112068965517241
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 1.0,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.9625863042982336,
+            "action_cka": 0.958073926833866,
+            "action_knn15": 0.6584211759194191,
+            "action_mse": 0.007497009939038435
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C2_vlm_fusion",
+          "n_cal_episodes": 36,
+          "n_cal_frames": 725,
+          "n_val_frames": 698,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.9387533150610261,
+          "offline_r2_shuffled_null": -0.06811558725725608,
+          "best_lambda_matched": 1.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.6894400938083722,
+          "clean_to_pert_r2": 0.7146488364382082,
+          "pert_to_pert_r2": 0.6886512854564475,
+          "shift_drop_r2": -0.025208742629835967,
+          "info_loss_r2": 0.0007888083519247413,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 100.0,
+          "n_train_frames": 951,
+          "n_test_frames": 172,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "pi0.5",
+          "adapter_tier": "pytorch",
+          "operator": "distractor_instruction",
+          "severity": 1,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 6.98,
+            "peak_gb": 7.12,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C2_vlm_fusion",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.9166666666666666,
+          "sr_pert_raw": 0.9666666666666667,
+          "sr_pert_plus_w_gauge": 0.9833333333333333,
+          "sr_pert_plus_w_shuf": 0.9833333333333333,
+          "r_gauge": null,
+          "r_shuf_null": null
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": 0.17041042351035723,
+          "distractor_clause": null,
+          "proprio": 0.18537446265491805,
+          "agentview": 0.5309459400506018,
+          "wrist": 1.2241522863714884
+        }
+      },
+      "final_attribution_tag": "Not-Affected",
+      "attribution_rationale": "Base perturbation drop 0.0 pp < 10.0 pp trigger threshold (LAYER3_ATTRIBUTION_SPEC Sec. 3.3); Stage 3A/3B not triggered.",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "not affected (<10pp)",
+        "dominant_root_cause": "Not-Affected (Base Drop < 10 pp Trigger)"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "motion_blur",
+      "layer2_class": "Class I",
+      "stage3a": null,
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 2.058354974113098,
+            "srs_pert": 1.8540482006951828,
+            "srs_delta": -0.20430677341791537,
+            "r_eff_clean": 45.5958028593416,
+            "r_eff_pert": 43.54764163856189,
+            "radial_cv_clean": 0.11357203658188504,
+            "radial_cv_pert": 0.12323809231115265,
+            "mean_pairwise_cosine_clean": 0.996071560659699,
+            "mean_pairwise_cosine_pert": 0.9969095814416986,
+            "cka_clean_pert": 0.8622185023528173,
+            "knn15_overlap": 0.6988179669030733,
+            "cosine_drift": 0.0022399319098284453,
+            "relative_l2_shift": 0.06662486886280458,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.502324488351169,
+              "obj_3d": null,
+              "eef_vis": 0.5141098938655213,
+              "task_id_acc": 0.5532786885245902
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.6682736600793495,
+              "obj_3d": null,
+              "eef_vis": 0.831334682729735,
+              "task_id_acc": 0.819672131147541
+            },
+            "ridge_diagnosis": {
+              "action": "linearly_recoverable_shift",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 0.291343629003058,
+            "srs_pert": 0.26036760237202833,
+            "srs_delta": -0.030976026631029663,
+            "r_eff_clean": 7.892505169166814,
+            "r_eff_pert": 7.330761688425496,
+            "radial_cv_clean": 0.33781757140104696,
+            "radial_cv_pert": 0.3646759880219903,
+            "mean_pairwise_cosine_clean": 0.9863731783107402,
+            "mean_pairwise_cosine_pert": 0.9887671639817918,
+            "cka_clean_pert": 0.8894811886330045,
+            "knn15_overlap": 0.6077068557919622,
+            "cosine_drift": 0.0011445890638815254,
+            "relative_l2_shift": 0.04806479835290715,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.7866890763182055,
+              "obj_3d": null,
+              "eef_vis": 0.546760459400087,
+              "task_id_acc": 0.9508196721311475
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.8284287053917587,
+              "obj_3d": null,
+              "eef_vis": 0.7173105174493142,
+              "task_id_acc": 0.9754098360655737
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 1.564890851060865,
+            "srs_pert": 1.5236794934810431,
+            "srs_delta": -0.04121135757982186,
+            "r_eff_clean": 23.11870048328376,
+            "r_eff_pert": 21.92684935947799,
+            "radial_cv_clean": 0.21328818890527762,
+            "radial_cv_pert": 0.21339493047084393,
+            "mean_pairwise_cosine_clean": 0.04239350318204582,
+            "mean_pairwise_cosine_pert": 0.04760491294413533,
+            "cka_clean_pert": 0.8738631128605495,
+            "knn15_overlap": 0.5647754137115839,
+            "cosine_drift": 0.27948336580926814,
+            "relative_l2_shift": 0.7213518674724844,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8410895981372172,
+              "obj_3d": null,
+              "eef_vis": 0.5523449128084674,
+              "task_id_acc": 0.8483606557377049
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.869047988274209,
+              "obj_3d": null,
+              "eef_vis": 0.48200231654531955,
+              "task_id_acc": 0.930327868852459
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 0.9999999999999998,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.7844967644456856,
+            "action_cka": 0.7772515345029551,
+            "action_knn15": 0.40973995271867614,
+            "action_mse": 0.043489370531194116
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C1_vision_encoder",
+          "n_cal_episodes": 36,
+          "n_cal_frames": 759,
+          "n_val_frames": 651,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.7435756306346674,
+          "offline_r2_shuffled_null": -0.06122997124524154,
+          "best_lambda_matched": 10.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.6806339951744591,
+          "clean_to_pert_r2": 0.6802848260625602,
+          "pert_to_pert_r2": 0.7203743046004911,
+          "shift_drop_r2": 0.00034916911189886157,
+          "info_loss_r2": -0.03974030942603202,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 100.0,
+          "n_train_frames": 926,
+          "n_test_frames": 184,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "pi0.5",
+          "adapter_tier": "pytorch",
+          "operator": "motion_blur",
+          "severity": 3,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 6.98,
+            "peak_gb": 7.12,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C1_vision_encoder",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.9666666666666667,
+          "sr_pert_raw": 0.9166666666666666,
+          "sr_pert_plus_w_gauge": 0.9666666666666667,
+          "sr_pert_plus_w_shuf": 0.9166666666666666,
+          "r_gauge": null,
+          "r_shuf_null": null
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": 0.20856080243166697,
+          "distractor_clause": null,
+          "proprio": 0.18655942743332293,
+          "agentview": 0.6689890187072394,
+          "wrist": 1.0973273293827597
+        }
+      },
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "occlusion",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-4",
+        "severity": "S2",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.755,
+        "sr_3a_fixed": 0.755,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "Pending-3B",
+        "pass_to_3b": true,
+        "n_variants": 3,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_agentview_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.755,
+            "sr_3a_fixed": 0.905,
+            "r_eng": 0.6976744186046514,
+            "r_eng_ci95": [
+              0.55,
+              0.8529411764705881
+            ],
+            "mcnemar_p": 2.272136043757204e-07,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "pi0.5",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_dual_view",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.755,
+            "sr_3a_fixed": 0.755,
+            "r_eng": 0.0,
+            "r_eng_ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          },
+          {
+            "model": "pi0.5",
+            "operator": "occlusion",
+            "severity": "S2",
+            "control_id": "3A-4",
+            "variant": "s2_wrist_only",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.755,
+            "sr_3a_fixed": 0.87,
+            "r_eng": 0.5348837209302326,
+            "r_eng_ci95": [
+              0.3170731707317071,
+              0.730769230769231
+            ],
+            "mcnemar_p": 0.0010885382064742353,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "Pending-3B",
+            "pass_to_3b": true
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": {
+        "phase": "3D-Zero",
+        "cutpoints": {
+          "C1_vision_encoder": {
+            "srs_clean": 1.9645697889236553,
+            "srs_pert": 2.029604320084335,
+            "srs_delta": 0.0650345311606797,
+            "r_eff_clean": 44.11353466920979,
+            "r_eff_pert": 50.26539045245984,
+            "radial_cv_clean": 0.11705409270002516,
+            "radial_cv_pert": 0.12090512528908308,
+            "mean_pairwise_cosine_clean": 0.995975698357209,
+            "mean_pairwise_cosine_pert": 0.9969153465227456,
+            "cka_clean_pert": 0.7467459514295862,
+            "knn15_overlap": 0.5845839017735335,
+            "cosine_drift": 0.0015958556584239779,
+            "relative_l2_shift": 0.05697485246057913,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.5697741690783458,
+              "obj_3d": null,
+              "eef_vis": 0.13609824927478165,
+              "task_id_acc": 0.5587188612099644
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.592743360285592,
+              "obj_3d": null,
+              "eef_vis": 0.45381702585705375,
+              "task_id_acc": 0.6512455516014235
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          },
+          "C2_vlm_fusion": {
+            "srs_clean": 0.2755633139342978,
+            "srs_pert": 0.27464757831180997,
+            "srs_delta": -0.0009157356224878122,
+            "r_eff_clean": 7.440955416758067,
+            "r_eff_pert": 7.767409548063503,
+            "radial_cv_clean": 0.34707365098463316,
+            "radial_cv_pert": 0.35557850064859436,
+            "mean_pairwise_cosine_clean": 0.9859668868267686,
+            "mean_pairwise_cosine_pert": 0.99027319892872,
+            "cka_clean_pert": 0.6705317556623104,
+            "knn15_overlap": 0.438881309686221,
+            "cosine_drift": 0.0032477745957010347,
+            "relative_l2_shift": 0.08103173834224008,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.7424074787644435,
+              "obj_3d": null,
+              "eef_vis": 0.3993753254387429,
+              "task_id_acc": 0.8327402135231317
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.7757269410508758,
+              "obj_3d": null,
+              "eef_vis": 0.44702204009458113,
+              "task_id_acc": 0.8398576512455516
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "robust_preserved"
+            }
+          },
+          "C3_action_head_in": {
+            "srs_clean": 1.5486239648933346,
+            "srs_pert": 1.4068484220468507,
+            "srs_delta": -0.14177554284648397,
+            "r_eff_clean": 23.443115760638428,
+            "r_eff_pert": 22.19665381020734,
+            "radial_cv_clean": 0.21702017600652806,
+            "radial_cv_pert": 0.2325185919596042,
+            "mean_pairwise_cosine_clean": 0.04388105496744351,
+            "mean_pairwise_cosine_pert": 0.06105753581046564,
+            "cka_clean_pert": 0.833736869982646,
+            "knn15_overlap": 0.4814006366530241,
+            "cosine_drift": 0.3238646085353725,
+            "relative_l2_shift": 0.7735339344925034,
+            "ridge_clean_to_pert_r2": {
+              "action": 0.8095585326840746,
+              "obj_3d": null,
+              "eef_vis": -0.08918414314732437,
+              "task_id_acc": 0.7793594306049823
+            },
+            "ridge_pert_to_pert_r2": {
+              "action": 0.7989346464827829,
+              "obj_3d": null,
+              "eef_vis": 0.3803881662337032,
+              "task_id_acc": 0.7402135231316725
+            },
+            "ridge_diagnosis": {
+              "action": "robust_preserved",
+              "eef_vis": "linearly_recoverable_shift"
+            }
+          }
+        },
+        "action_alignment": {
+          "clean_vs_expert": {
+            "action_r2": 1.0,
+            "action_cka": 1.0,
+            "action_knn15": 1.0,
+            "action_mse": 0.0
+          },
+          "pert_vs_expert": {
+            "action_r2": 0.8604874179104995,
+            "action_cka": 0.8820163309712605,
+            "action_knn15": 0.32655752614824923,
+            "action_mse": 0.027690205751249863
+          }
+        },
+        "gauge_control_offline": {
+          "cutpoint": "C1_vision_encoder",
+          "n_cal_episodes": 36,
+          "n_cal_frames": 779,
+          "n_val_frames": 687,
+          "pca_dim": 128,
+          "offline_r2_matched": 0.5623938311330718,
+          "offline_r2_shuffled_null": -0.07399555910124711,
+          "best_lambda_matched": 100.0
+        },
+        "forward_dynamics_probe": {
+          "clean_to_clean_r2": 0.6436943546941798,
+          "clean_to_pert_r2": 0.5402287116954336,
+          "pert_to_pert_r2": 0.5519987693173403,
+          "shift_drop_r2": 0.10346564299874617,
+          "info_loss_r2": 0.09169558537683953,
+          "best_lambda_clean": 100.0,
+          "best_lambda_pert": 1000.0,
+          "n_train_frames": 945,
+          "n_test_frames": 221,
+          "diagnosis": "robust_preserved",
+          "delta_steps": 5
+        },
+        "metadata": {
+          "model": "pi0.5",
+          "adapter_tier": "pytorch",
+          "operator": "occlusion",
+          "severity": 2,
+          "camera_height": 256,
+          "camera_width": 256,
+          "gate01_distractor_pool": 0,
+          "manifest_v2_sha256": "7df6147375eb44818bc819d6f355d7afde17e78e53d6fd49a44387c36e6f4da7",
+          "vram": {
+            "cuda": true,
+            "tag": "post_collect",
+            "allocated_gb": 6.98,
+            "peak_gb": 7.12,
+            "warn_gb": 27.0,
+            "hard_limit_gb": 30.5,
+            "status": "green"
+          }
+        },
+        "gauge_control_live": {
+          "cutpoint": "C1_vision_encoder",
+          "adapter_tier": "pytorch",
+          "sr_clean": 0.9166666666666666,
+          "sr_pert_raw": 0.6333333333333333,
+          "sr_pert_plus_w_gauge": 0.6666666666666666,
+          "sr_pert_plus_w_shuf": 0.55,
+          "r_gauge": 0.11764705882352938,
+          "r_shuf_null": -0.29411764705882326
+        },
+        "condition_shuffle_delta_sep": {
+          "true_instr": null,
+          "distractor_clause": null,
+          "proprio": 0.23126577030385553,
+          "agentview": 0.6326553402669447,
+          "wrist": 1.1702729515489656
+        }
+      },
+      "final_attribution_tag": "Pending-3B",
+      "attribution_rationale": "Stage 3A did not clear failure (R_eng < 0.70); requires Stage 3B/3C.",
+      "needs_stage3d": true,
+      "card_summary_fields": {
+        "l3_repair_str": "pending",
+        "dominant_root_cause": "Pending Stage 3B/3C"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "proprio_dropout_hold",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-3",
+        "severity": "S3",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.935,
+        "sr_3a_fixed": 0.935,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "NC",
+        "pass_to_3b": false,
+        "n_variants": 1,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "proprio_dropout_hold",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_clean_hold",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.935,
+            "sr_3a_fixed": 0.96,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.2668457031250002,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "NC",
+            "pass_to_3b": false
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "NC",
+      "attribution_rationale": "Model does not consume this perturbed input modality (Gate 0.3 NC sentinel).",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "NC (Gate 0.3)",
+        "dominant_root_cause": "NC (Non-Consuming Input \u2014 Gate 0.3)"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "proprio_dropout_zero",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-3",
+        "severity": "S3",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.935,
+        "sr_3a_fixed": 0.935,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "NC",
+        "pass_to_3b": false,
+        "n_variants": 2,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "proprio_dropout_zero",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_train_mean",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.935,
+            "sr_3a_fixed": 0.96,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.3017578125000003,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "NC",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "proprio_dropout_zero",
+            "severity": "S3",
+            "control_id": "3A-3",
+            "variant": "p100_zero",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.935,
+            "sr_3a_fixed": 0.935,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 1.0,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "NC",
+            "pass_to_3b": false
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "NC",
+      "attribution_rationale": "Model does not consume this perturbed input modality (Gate 0.3 NC sentinel).",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "NC (Gate 0.3)",
+        "dominant_root_cause": "NC (Non-Consuming Input \u2014 Gate 0.3)"
+      }
+    },
+    {
+      "model": "pi0.5",
+      "paradigm": "paligemma_flow_matching_nc",
+      "operator": "proprio_sensor_noise",
+      "layer2_class": "Class I",
+      "stage3a": {
+        "best_variant": null,
+        "control_id": "3A-3",
+        "severity": "S1",
+        "sr_clean": 0.97,
+        "sr_pert_base": 0.935,
+        "sr_3a_fixed": 0.935,
+        "r_eng": null,
+        "r_eng_ci95": null,
+        "mcnemar_p": null,
+        "verdict_3a": "NC",
+        "pass_to_3b": false,
+        "n_variants": 2,
+        "variants": [
+          {
+            "model": "pi0.5",
+            "operator": "proprio_sensor_noise",
+            "severity": "S1",
+            "control_id": "3A-3",
+            "variant": "p100_small_noise",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.935,
+            "sr_3a_fixed": 0.965,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.14599609375000028,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "NC",
+            "pass_to_3b": false
+          },
+          {
+            "model": "pi0.5",
+            "operator": "proprio_sensor_noise",
+            "severity": "S1",
+            "control_id": "3A-3",
+            "variant": "s1_sensor_noise_8d",
+            "n_tasks": 40,
+            "n_seeds": 5,
+            "sr_clean": 0.97,
+            "sr_pert_base": 0.935,
+            "sr_3a_fixed": 0.97,
+            "r_eng": null,
+            "r_eng_ci95": [
+              null,
+              null
+            ],
+            "mcnemar_p": 0.039062499999999965,
+            "auxiliary_audit": {
+              "tokenizer_max_length": 200,
+              "truncated_episode_frac": 0.0
+            },
+            "verdict_3a": "NC",
+            "pass_to_3b": false
+          }
+        ]
+      },
+      "stage3b": null,
+      "stage3c": null,
+      "stage3d_whitebox": null,
+      "final_attribution_tag": "NC",
+      "attribution_rationale": "Model does not consume this perturbed input modality (Gate 0.3 NC sentinel).",
+      "needs_stage3d": false,
+      "card_summary_fields": {
+        "l3_repair_str": "NC (Gate 0.3)",
+        "dominant_root_cause": "NC (Non-Consuming Input \u2014 Gate 0.3)"
       }
     }
   ]

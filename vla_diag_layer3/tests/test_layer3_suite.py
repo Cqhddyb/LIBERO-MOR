@@ -804,6 +804,92 @@ class TestFourTierUnifiedProbeDriverAndLayer0Addenda(unittest.TestCase):
         self.assertEqual(by_op["proprio_dropout_hold"]["final_attribution_tag"], "Type A")
         self.assertEqual(by_op["distractor_instruction"]["final_attribution_tag"], "Pending-3B")
 
+    def test_stage3a_not_affected_and_gate03_nc_verdicts_plus_intact_hooks(self) -> None:
+        from vla_diag_layer3.report_builder import merge_stage3a_and_3d_reports
+        from vla_diag_layer3.run_stage3a import is_non_consuming_operator
+
+        rows = []
+        for task_id in range(10):
+            for seed_idx in range(2):
+                base = {"model": "pi0.5", "suite": "libero_spatial", "task_id": task_id, "seed_index": seed_idx}
+                rows.append({**base, "condition": "clean", "operator": "clean", "severity": "S0", "control_id": "clean", "variant": "clean", "success": True})
+                # Robust to distractor_instruction (drop = 5pp < 10pp trigger -> Not-Affected, NOT Pending-3B!)
+                rows.append({**base, "condition": "stage3a", "operator": "distractor_instruction", "severity": "S1", "control_id": "3A-1", "variant": "v1_legacy_distractor", "success": not (task_id == 0 and seed_idx == 0)})
+                rows.append({**base, "condition": "stage3a", "operator": "distractor_instruction", "severity": "S1", "control_id": "3A-1", "variant": "distractor_normalized", "success": True})
+                # Gate 0.3 NC on proprio_dropout_zero -> NC (even if noisy rollouts differed)
+                rows.append({**base, "condition": "stage3a", "operator": "proprio_dropout_zero", "severity": "S3", "control_id": "3A-3", "variant": "p100_zero", "success": task_id > 0})
+                rows.append({**base, "condition": "stage3a", "operator": "proprio_dropout_hold", "severity": "S3", "control_id": "3A-3", "variant": "p100_clean_hold", "success": True})
+
+        contracts = {
+            "pi0.5": {"uses_proprio": False, "uses_language": True},
+            "intact_zero": {"uses_proprio": False, "uses_language": False},
+        }
+        self.assertTrue(is_non_consuming_operator("INTACT-zero-clean", "distractor_instruction", contracts))
+        self.assertTrue(is_non_consuming_operator("INTACT-zero-clean", "proprio_dropout_zero", contracts))
+        self.assertFalse(is_non_consuming_operator("INTACT-zero-clean", "occlusion", contracts))
+
+        rep = aggregate_jsonl_to_layer3a_report(
+            rows,
+            manifest_sha256="sha-nc-test",
+            n_bootstrap=200,
+            model_io_contracts=contracts,
+        )
+        by_var = {r["variant"]: r for r in rep["records"]}
+        self.assertEqual(by_var["distractor_normalized"]["verdict_3a"], "Not-Affected")
+        self.assertFalse(by_var["distractor_normalized"]["pass_to_3b"])
+        self.assertIsNone(by_var["distractor_normalized"]["r_eng"])
+        self.assertEqual(by_var["p100_zero"]["verdict_3a"], "NC")
+        self.assertEqual(by_var["p100_clean_hold"]["verdict_3a"], "NC")
+        self.assertFalse(by_var["p100_clean_hold"]["pass_to_3b"])
+
+        fused = merge_stage3a_and_3d_reports(
+            stage3a_report=rep,
+            stage3d_reports=[],
+            manifest_v2_sha256="sha-nc-test",
+            paradigm_by_model={"pi0.5": "flow_matching"},
+        )
+        by_op = {a["operator"]: a for a in fused["attributions"]}
+        self.assertEqual(by_op["distractor_instruction"]["final_attribution_tag"], "Not-Affected")
+        self.assertFalse(by_op["distractor_instruction"]["needs_stage3d"])
+        self.assertEqual(by_op["proprio_dropout_zero"]["final_attribution_tag"], "NC")
+        self.assertEqual(by_op["proprio_dropout_hold"]["final_attribution_tag"], "NC")
+        self.assertFalse(by_op["proprio_dropout_hold"]["needs_stage3d"])
+
+        # Verify Stage3APolicyWrapper forwards set_episode_context & postprocess_executed_action in 3A-2
+        class _AutoregPolicy:
+            name = "INTACT-zero-mock"
+            def __init__(self) -> None:
+                self.ctx: dict[str, Any] = {}
+                self.observed: list[np.ndarray] = []
+            def set_episode_context(self, **kw: Any) -> None:
+                self.ctx = dict(kw)
+            def reset(self) -> None:
+                self.observed.clear()
+            def predict_chunk(self, obs: Any) -> np.ndarray:
+                return np.full((8, 7), 0.25, dtype=np.float32)
+            def postprocess_executed_action(self, action: np.ndarray) -> np.ndarray:
+                out = np.asarray(action, dtype=np.float32).copy()
+                out[6] = 1.0 if out[6] > 0.0 else -1.0
+                self.observed.append(out)
+                return out
+            def predict(self, obs: Any) -> np.ndarray:
+                return self.postprocess_executed_action(self.predict_chunk(obs)[0])
+            def close(self) -> None:
+                pass
+
+        ap = _AutoregPolicy()
+        wrapper = Stage3APolicyWrapper(
+            ap,
+            Stage3AConfig(control_id="3A-2", variant="delay3_h4_drop_stale", delay_steps=3, replan_horizon=4, queue_mode="drop_stale_head"),
+        )
+        wrapper.set_episode_context(suite="libero_spatial", task_id=0, task_name="task_a")
+        self.assertEqual(ap.ctx["task_name"], "task_a")
+        wrapper.reset(episode_seed=7)
+        obs = _MockObs(images={}, proprioception={}, language="pick bowl")
+        act0 = wrapper.predict(obs)
+        self.assertEqual(len(ap.observed), 1)
+        self.assertIn(float(act0[6]), (-1.0, 1.0))
+
 
 if __name__ == "__main__":
     unittest.main()

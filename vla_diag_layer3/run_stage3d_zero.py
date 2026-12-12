@@ -408,6 +408,13 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
                             env.seed(ep_seed)
                             env.reset()
                             env.set_init_state(init_states[seed_idx % len(init_states)])
+                            if hasattr(policy, "set_episode_context"):
+                                policy.set_episode_context(
+                                    suite=suite,
+                                    task_id=task_id,
+                                    task_name=getattr(task, "name", None),
+                                    language_instruction=task.language,
+                                )
                             policy.reset()
                             obs_w = _run_wait_steps(env)
                             max_steps = min(args.max_steps_per_ep, TASK_MAX_STEPS[suite])
@@ -462,6 +469,13 @@ def collect_and_analyze_libero_stage3d(args: argparse.Namespace) -> dict[str, An
                             env.seed(ep_seed)
                             env.reset()
                             env.set_init_state(init_states[seed_idx % len(init_states)])
+                            if hasattr(policy, "set_episode_context"):
+                                policy.set_episode_context(
+                                    suite=suite,
+                                    task_id=task_id,
+                                    task_name=getattr(task, "name", None),
+                                    language_instruction=task.language,
+                                )
                             policy.reset()
                             obs = _run_wait_steps(env)
 

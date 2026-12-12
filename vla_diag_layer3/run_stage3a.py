@@ -96,12 +96,73 @@ def load_jsonl(paths: Sequence[Path]) -> list[dict[str, Any]]:
     return rows
 
 
+def load_model_io_contracts(contracts_path: str | Path | None) -> dict[str, dict[str, bool]]:
+    """Load per-model modality consumption flags (``uses_proprio``, ``uses_language``) from Gate 0.3 contracts."""
+    if not contracts_path:
+        return {}
+    p = Path(contracts_path)
+    if not p.is_file():
+        return {}
+    payload = json.loads(p.read_text(encoding="utf-8"))
+    models_raw = payload.get("models", {})
+    if not isinstance(models_raw, Mapping):
+        return {}
+    out: dict[str, dict[str, bool]] = {}
+    for mid, spec in models_raw.items():
+        if not isinstance(spec, Mapping):
+            continue
+        flags = {
+            "uses_proprio": bool(spec.get("uses_proprio", True)),
+            "uses_language": bool(spec.get("uses_language", True)),
+        }
+        aliases = {
+            str(mid).strip().lower(),
+            str(spec.get("model_id", "")).strip().lower(),
+            str(spec.get("display_name", "")).strip().lower(),
+        }
+        for a in aliases:
+            if a:
+                out[a] = flags
+                out[a.replace("-", "_")] = flags
+                out[a.replace("_", "-")] = flags
+    return out
+
+
+def is_non_consuming_operator(
+    model_name: str,
+    operator: str,
+    contracts: Mapping[str, Mapping[str, bool]] | None,
+) -> bool:
+    """Return True when ``(model_name, operator)`` is a Gate 0.3 Non-Consuming (``NC``) pair."""
+    if not contracts:
+        return False
+    m_low = str(model_name).strip().lower()
+    flags = contracts.get(m_low) or contracts.get(m_low.replace("-", "_"))
+    if flags is None:
+        # Match checkpoint-suffixed variants such as "INTACT-zero-clean" or "intact_zero_c2a_clean_60k".
+        m_norm = m_low.replace("-", "_")
+        for alias, spec in contracts.items():
+            a_norm = alias.replace("-", "_")
+            if len(a_norm) >= 4 and (m_norm.startswith(a_norm + "_") or m_norm.startswith(a_norm + " ")):
+                flags = spec
+                break
+    if not flags:
+        return False
+    op = str(operator).strip().lower()
+    if op.startswith("proprio_") and not flags.get("uses_proprio", True):
+        return True
+    if op == "distractor_instruction" and not flags.get("uses_language", True):
+        return True
+    return False
+
+
 def aggregate_jsonl_to_layer3a_report(
     rows: Sequence[Mapping[str, Any]],
     *,
     manifest_sha256: str,
     gate01_verified: bool = True,
     n_bootstrap: int = 10_000,
+    model_io_contracts: Mapping[str, Mapping[str, bool]] | None = None,
 ) -> dict[str, Any]:
     """Aggregate raw Stage 3A episode JSONL rows into ``artifacts/layer3a_controls.json``."""
     by_model_clean: dict[str, list[Mapping[str, Any]]] = {}
@@ -143,8 +204,14 @@ def aggregate_jsonl_to_layer3a_report(
             base_rows = by_control_variant.get((model, ctrl_id, base_var))
         if not base_rows:
             base_rows = fixed_rows
+        is_nc = is_non_consuming_operator(model, op, model_io_contracts)
         agg = aggregate_layer3a_condition(
-            clean_rows, base_rows, fixed_rows, n_bootstrap=n_bootstrap, seed=0
+            clean_rows,
+            base_rows,
+            fixed_rows,
+            n_bootstrap=n_bootstrap,
+            seed=0,
+            non_consuming=is_nc,
         )
         n_seeds = len({int(r.get("seed_index", r.get("seed", 0))) for r in fixed_rows})
         trunc_flags = [
@@ -290,6 +357,8 @@ def build_libero_policy_kwargs(
                 "pi05_libero",
                 "pi0_fast",
                 "pi0-fast",
+                "intact_zero",
+                "intact_zero_probe",
             }
             or ":" in str(policy)
             else "model_path"
@@ -391,7 +460,7 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
     )
 
     with out_jsonl.open("a", encoding="utf-8") as log:
-        env_cache: dict[tuple[str, int], tuple[Any, Any, str]] = {}
+        env_cache: dict[tuple[str, int], tuple[Any, Any, str, str | None]] = {}
         try:
             for suite, task_id, seed_idx, vspec in shard_units:
                 ukey = (suite, task_id, seed_idx, str(vspec["control_id"]), str(vspec["variant"]))
@@ -399,7 +468,7 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
                     continue
                 if (suite, task_id) not in env_cache:
                     # Close previous env to keep GPU EGL memory bounded on 5090.
-                    for old_env, _, _ in env_cache.values():
+                    for old_env, _, _, _ in env_cache.values():
                         old_env.close()
                     env_cache.clear()
                     b = bench_dict[suite]()
@@ -415,13 +484,21 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
                         hard_reset=False,
                         benchmark_distractor_pool=0,
                     )
-                    env_cache[(suite, task_id)] = (env, init_states, task.language)
+                    env_cache[(suite, task_id)] = (env, init_states, task.language, getattr(task, "name", None))
 
-                env, init_states, task_lang = env_cache[(suite, task_id)]
+                env, init_states, task_lang, task_name = env_cache[(suite, task_id)]
                 ep_seed = stable_seed(suite, task_id, seed_idx)
                 env.seed(ep_seed)
                 env.reset()
                 obs = env.set_init_state(init_states[seed_idx % len(init_states)])
+
+                if hasattr(policy, "set_episode_context"):
+                    policy.set_episode_context(
+                        suite=suite,
+                        task_id=task_id,
+                        task_name=task_name,
+                        language_instruction=task_lang,
+                    )
 
                 if vspec["variant"] == "clean":
                     runner_policy: Any = policy
@@ -513,7 +590,7 @@ def run_live_libero_stage3a(args: argparse.Namespace) -> None:
                 log.write(json.dumps(row, sort_keys=True) + "\n")
                 log.flush()
         finally:
-            for old_env, _, _ in env_cache.values():
+            for old_env, _, _, _ in env_cache.values():
                 old_env.close()
             policy.close()
 
@@ -528,6 +605,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     p.add_argument("--assets-dir", type=str, default=None, help="Override LIBERO MuJoCo assets directory")
     p.add_argument("--manifest", type=str, default=None)
     p.add_argument("--manifest-sha256", type=str, default=None, help="Explicit frozen Manifest v2 SHA-256 override")
+    p.add_argument("--model-io-contracts", type=str, default=None, help="Path to artifacts/model_io_contracts.json for Gate 0.3 NC verdicts")
     p.add_argument("--policy", type=str, default="openvla_oft")
     p.add_argument("--policy-name", type=str, default=None)
     p.add_argument("--checkpoint", type=str, default=None)
@@ -561,12 +639,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.analyze_jsonl:
         rows = load_jsonl(args.analyze_jsonl)
         manifest_sha = (
-        str(args.manifest_sha256)
-        if getattr(args, "manifest_sha256", None)
-        else (sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned")
-    )
+            str(args.manifest_sha256)
+            if getattr(args, "manifest_sha256", None)
+            else (sha256_file(Path(args.manifest)) if args.manifest and Path(args.manifest).exists() else "unpinned")
+        )
+        contracts_path = args.model_io_contracts or (
+            "artifacts/model_io_contracts.json" if Path("artifacts/model_io_contracts.json").is_file() else None
+        )
+        contracts = load_model_io_contracts(contracts_path)
         report = aggregate_jsonl_to_layer3a_report(
-            rows, manifest_sha256=manifest_sha, gate01_verified=True, n_bootstrap=args.n_bootstrap
+            rows,
+            manifest_sha256=manifest_sha,
+            gate01_verified=True,
+            n_bootstrap=args.n_bootstrap,
+            model_io_contracts=contracts,
         )
         write_json_artifact(report, args.output_json)
         print(format_stage3a_markdown_table(report))

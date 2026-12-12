@@ -616,3 +616,110 @@ def create_pi05_torch_policy(
     **kwargs: Any,
 ) -> Pi05TorchProbePolicy:
     return Pi05TorchProbePolicy(checkpoint_path=checkpoint_path, **kwargs)
+
+
+# ---------------------------------------------------------------------------
+# INTACT-zero (Roboparty/INTACT-zero dual-arm/junhanpro @ 6bed47a) Probe Wrapper
+# ---------------------------------------------------------------------------
+
+
+class INTACTZeroProbePolicy:
+    """Layer 3 Tier 3 wrapper around ``INTACTZeroAdapter`` (strictly ``junhanpro @ 6bed47a``).
+
+    Preserves bit-exact closed-loop command feedback (clip + gripper binarization +
+    ``observe(cmd)``) even when ``Stage3APolicyWrapper`` (3A-2 ``action_delay``) drives
+    chunk scheduling through ``predict_chunk``.
+    """
+
+    def __init__(
+        self,
+        checkpoint_path: str,
+        *,
+        code_dir: str | None = None,
+        device: str = "cuda:0",
+        replan_steps: int | None = None,
+        swap_rb: bool = False,
+        anchor: bool = True,
+        weights: str = "model",
+        task_id_mode: str = "episode_context",
+        policy_name: str | None = None,
+        **extra: Any,
+    ) -> None:
+        from libero.libero.benchmark.models.intact_zero_adapter import INTACTZeroAdapter  # type: ignore
+
+        self._adapter = INTACTZeroAdapter(
+            checkpoint_path=checkpoint_path,
+            code_dir=code_dir,
+            device=device,
+            replan_steps=replan_steps,
+            swap_rb=swap_rb,
+            anchor=anchor,
+            weights=weights,
+            task_id_mode=task_id_mode,
+            policy_name=policy_name,
+            **extra,
+        )
+        self.name = self._adapter.name
+        self.supports_torch_hooks = True
+        self.uses_proprio = False
+        self.uses_language = False
+
+    @property
+    def probe_mode(self) -> bool:
+        return bool(self._adapter.probe_mode)
+
+    @probe_mode.setter
+    def probe_mode(self, enabled: bool) -> None:
+        self._adapter.set_probe_mode(bool(enabled))
+
+    @property
+    def last_diagnostics(self) -> dict[str, Any]:
+        return self._adapter.last_diagnostics
+
+    def set_probe_mode(self, enabled: bool) -> None:
+        self._adapter.set_probe_mode(bool(enabled))
+
+    def get_probe_modules(self) -> dict[str, Any] | None:
+        return self._adapter.get_probe_modules()
+
+    def set_episode_context(
+        self,
+        *,
+        suite: str | None = None,
+        task_id: int | None = None,
+        task_name: str | None = None,
+        language_instruction: str | None = None,
+    ) -> None:
+        self._adapter.set_episode_context(
+            suite=suite,
+            task_id=task_id,
+            task_name=task_name,
+            language_instruction=language_instruction,
+        )
+
+    def reset(self) -> None:
+        self._adapter.reset()
+
+    def predict_chunk(self, observation: Any) -> np.ndarray:
+        return self._adapter.predict_chunk(observation)
+
+    def postprocess_executed_action(self, action: np.ndarray) -> np.ndarray:
+        """Apply official clip + binary gripper + autoregressive ``observe(cmd)`` update."""
+        arr = np.asarray(self._adapter._policy.clip(action), dtype=np.float32).copy()
+        arr[6] = 1.0 if float(arr[6]) > 0.0 else -1.0
+        self._adapter._policy.observe(arr)
+        return arr
+
+    def predict(self, observation: Any) -> np.ndarray:
+        return self._adapter.predict(observation)
+
+    def close(self) -> None:
+        self._adapter.close()
+
+
+def create_intact_zero_probe_policy(
+    checkpoint_path: str,
+    **kwargs: Any,
+) -> INTACTZeroProbePolicy:
+    return INTACTZeroProbePolicy(checkpoint_path=checkpoint_path, **kwargs)
+

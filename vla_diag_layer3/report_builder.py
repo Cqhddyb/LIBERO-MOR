@@ -95,6 +95,11 @@ def build_attribution_entry(
     delta_clean = stage3b.get("delta_clean_pp") if stage3b else None
     delta_cross = stage3b.get("delta_cross_pp") if stage3b else None
     r_ood = stage3c.get("r_ood_macro") if stage3c else None
+    sr_clean = stage3a.get("sr_clean") if stage3a else None
+    sr_pert_base = stage3a.get("sr_pert_base") if stage3a else None
+    non_consuming = bool(
+        stage3a and (stage3a.get("non_consuming") or stage3a.get("verdict_3a") == "NC")
+    )
 
     verdict = classify_root_cause(
         r_eng=r_eng,
@@ -102,9 +107,16 @@ def build_attribution_entry(
         r_ood=r_ood,
         delta_clean_pp=delta_clean,
         delta_cross_pp=delta_cross,
+        sr_clean=sr_clean,
+        sr_pert_base=sr_pert_base,
+        non_consuming=non_consuming,
     )
 
-    if r_id is not None and r_ood is not None:
+    if verdict.tag == "NC":
+        repair_str = "NC (Gate 0.3)"
+    elif verdict.tag == "Not-Affected":
+        repair_str = "not affected (<10pp)"
+    elif r_id is not None and r_ood is not None:
         repair_str = f"{r_id:.2f} -> {r_ood:.2f}"
     elif r_id is not None:
         repair_str = f"{r_id:.2f} -> pending"
@@ -235,8 +247,17 @@ def merge_stage3a_and_3d_reports(
             else:
                 best = recs[0]
                 best_r_eng = None
-                best_verdict = "Pending-3B"
-                best_pass_to_3b = True
+                if all(r.get("verdict_3a") == "NC" for r in recs):
+                    best_verdict = "NC"
+                    best_pass_to_3b = False
+                elif all(r.get("verdict_3a") == "Not-Affected" for r in recs) or (
+                    float(best["sr_clean"]) - float(best["sr_pert_base"]) + 1e-12 < 0.10
+                ):
+                    best_verdict = "Not-Affected"
+                    best_pass_to_3b = False
+                else:
+                    best_verdict = "Pending-3B"
+                    best_pass_to_3b = True
             stage3a_by_key[key] = {
                 "best_variant": best["variant"] if deployable else None,
                 "control_id": ctrl_id,

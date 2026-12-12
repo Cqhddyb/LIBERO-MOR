@@ -745,6 +745,11 @@ class Stage3APolicyWrapper:
             else None
         )
 
+    def set_episode_context(self, **kwargs: Any) -> None:
+        """Forward episode context (suite/task_id/task_name) for closed-set adapters (INTACT-zero)."""
+        if hasattr(self.base_adapter, "set_episode_context"):
+            self.base_adapter.set_episode_context(**kwargs)
+
     def reset(self, episode_seed: int | None = None) -> None:
         if episode_seed is not None:
             self.config.seed = int(episode_seed)
@@ -820,6 +825,10 @@ class Stage3APolicyWrapper:
                 else (lambda: self.base_adapter.predict(mod_obs))
             )
             action = self._delay_ctrl.step_policy(chunk_fn)
+            if hasattr(self.base_adapter, "postprocess_executed_action"):
+                action = np.asarray(
+                    self.base_adapter.postprocess_executed_action(action), dtype=np.float32
+                )
             self.last_metadata = self._delay_ctrl.diagnostics()
             return action
 

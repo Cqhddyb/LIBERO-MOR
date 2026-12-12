@@ -358,8 +358,37 @@ def classify_root_cause(
     r_ood: float | None = None,
     delta_clean_pp: float | None = None,
     delta_cross_pp: float | None = None,
+    sr_clean: float | None = None,
+    sr_pert_base: float | None = None,
+    min_gap: float = 0.10,
+    non_consuming: bool = False,
 ) -> AttributionVerdict:
     """Strict implementation of VLA-Diag v2.0 Section 6.1 falsifiable decision rules."""
+    if non_consuming:
+        return AttributionVerdict(
+            tag="NC",
+            dominant_root_cause="NC (Non-Consuming Input — Gate 0.3)",
+            needs_stage3d=False,
+            rationale="Model does not consume this perturbed input modality (Gate 0.3 NC sentinel).",
+        )
+
+    if (
+        r_id is None
+        and sr_clean is not None
+        and sr_pert_base is not None
+        and (float(sr_clean) - float(sr_pert_base)) + 1e-12 < float(min_gap)
+    ):
+        drop_pp = 100.0 * (float(sr_clean) - float(sr_pert_base))
+        return AttributionVerdict(
+            tag="Not-Affected",
+            dominant_root_cause="Not-Affected (Base Drop < 10 pp Trigger)",
+            needs_stage3d=False,
+            rationale=(
+                f"Base perturbation drop {drop_pp:.1f} pp < {100.0 * float(min_gap):.1f} pp "
+                "trigger threshold (LAYER3_ATTRIBUTION_SPEC Sec. 3.3); Stage 3A/3B not triggered."
+            ),
+        )
+
     if r_eng is not None and r_eng >= 0.70:
         return AttributionVerdict(
             tag="Type A",
@@ -446,6 +475,7 @@ def aggregate_layer3a_condition(
     *,
     n_bootstrap: int = 10_000,
     seed: int = 0,
+    non_consuming: bool = False,
 ) -> dict[str, Any]:
     """Pair episode rows by ``(suite, task_id, seed_index)`` and compute Stage 3A stats."""
     def _index(rows: Sequence[Mapping[str, Any]]) -> dict[tuple[str, int, int], Mapping[str, Any]]:
@@ -471,7 +501,7 @@ def aggregate_layer3a_condition(
     sr_clean = float(np.mean(y_c))
     sr_pert = float(np.mean(y_p))
     sr_fixed = float(np.mean(y_f))
-    r_eng = compute_recovery_ratio(sr_clean, sr_pert, sr_fixed)
+    r_eng = None if non_consuming else compute_recovery_ratio(sr_clean, sr_pert, sr_fixed)
     boot = suite_stratified_paired_bootstrap_ci(
         suites,
         tasks,
@@ -484,7 +514,12 @@ def aggregate_layer3a_condition(
         seed=seed,
     )
     mcnemar = exact_mcnemar_test(y_p, y_f)
-    verdict = classify_root_cause(r_eng=r_eng)
+    verdict = classify_root_cause(
+        r_eng=r_eng,
+        sr_clean=sr_clean,
+        sr_pert_base=sr_pert,
+        non_consuming=non_consuming,
+    )
     return {
         "n_episodes": len(common_keys),
         "n_tasks": len({(k[0], k[1]) for k in common_keys}),
@@ -492,9 +527,9 @@ def aggregate_layer3a_condition(
         "sr_pert_base": sr_pert,
         "sr_3a_fixed": sr_fixed,
         "r_eng": r_eng,
-        "r_eng_ci95": boot["ci95"],
+        "r_eng_ci95": [None, None] if r_eng is None else boot["ci95"],
         "mcnemar_p": mcnemar["p_value"],
         "mcnemar_detail": mcnemar,
         "verdict_3a": verdict.tag,
-        "pass_to_3b": verdict.tag != "Type A",
+        "pass_to_3b": verdict.tag not in {"Type A", "Not-Affected", "NC"},
     }
