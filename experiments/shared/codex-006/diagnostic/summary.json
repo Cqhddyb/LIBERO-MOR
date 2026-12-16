@@ -1,0 +1,888 @@
+{
+  "intact": {
+    "total": {
+      "n": 32,
+      "first_correct": 14,
+      "no_grasp": 4,
+      "other_first": 0,
+      "requested_ever": 12,
+      "alternative_ever": 12,
+      "requested_final": 12,
+      "stable": 12,
+      "native_ever": 16
+    },
+    "exact_handover": 0,
+    "by_cell": {
+      "original_A": {
+        "n": 8,
+        "first_correct": 8,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 8,
+        "alternative_ever": 0,
+        "requested_final": 8,
+        "stable": 8,
+        "native_ever": 8
+      },
+      "original_B": {
+        "n": 8,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 8,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 8
+      },
+      "swapped_A": {
+        "n": 8,
+        "first_correct": 0,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 4,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 8,
+        "first_correct": 6,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 4,
+        "alternative_ever": 0,
+        "requested_final": 4,
+        "stable": 4,
+        "native_ever": 0
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 16,
+        "first_correct": 8,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 8,
+        "alternative_ever": 4,
+        "requested_final": 8,
+        "stable": 8,
+        "native_ever": 8
+      },
+      "B": {
+        "n": 16,
+        "first_correct": 6,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 4,
+        "alternative_ever": 8,
+        "requested_final": 4,
+        "stable": 4,
+        "native_ever": 8
+      }
+    },
+    "matched_layouts": 16,
+    "chunk_changed": 0,
+    "trajectory_changed": 0,
+    "first_changed": 0,
+    "both_first_correct": 0,
+    "patterns": {
+      "always_slot_1": 6,
+      "mixed": 2
+    },
+    "groups": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      }
+    ],
+    "by_source": {
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 3,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 2,
+        "alternative_ever": 2,
+        "requested_final": 2,
+        "stable": 2,
+        "native_ever": 4
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 4,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 3,
+        "alternative_ever": 3,
+        "requested_final": 3,
+        "stable": 3,
+        "native_ever": 4
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 4,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 4,
+        "alternative_ever": 4,
+        "requested_final": 4,
+        "stable": 4,
+        "native_ever": 4
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 3,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 3,
+        "alternative_ever": 3,
+        "requested_final": 3,
+        "stable": 3,
+        "native_ever": 4
+      }
+    },
+    "one_missing": 0,
+    "both_present": 14,
+    "both_present_changed": 0,
+    "both_stable": 0
+  },
+  "smol": {
+    "total": {
+      "n": 32,
+      "first_correct": 11,
+      "no_grasp": 9,
+      "other_first": 0,
+      "requested_ever": 8,
+      "alternative_ever": 9,
+      "requested_final": 8,
+      "stable": 8,
+      "native_ever": 10
+    },
+    "exact_handover": 0,
+    "by_cell": {
+      "original_A": {
+        "n": 8,
+        "first_correct": 8,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 8,
+        "alternative_ever": 0,
+        "requested_final": 8,
+        "stable": 8,
+        "native_ever": 8
+      },
+      "original_B": {
+        "n": 8,
+        "first_correct": 2,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 2,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 2
+      },
+      "swapped_A": {
+        "n": 8,
+        "first_correct": 0,
+        "no_grasp": 1,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 7,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 8,
+        "first_correct": 1,
+        "no_grasp": 6,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 16,
+        "first_correct": 8,
+        "no_grasp": 1,
+        "other_first": 0,
+        "requested_ever": 8,
+        "alternative_ever": 7,
+        "requested_final": 8,
+        "stable": 8,
+        "native_ever": 8
+      },
+      "B": {
+        "n": 16,
+        "first_correct": 3,
+        "no_grasp": 8,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 2,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 2
+      }
+    },
+    "matched_layouts": 16,
+    "chunk_changed": 16,
+    "trajectory_changed": 16,
+    "first_changed": 10,
+    "both_first_correct": 2,
+    "patterns": {
+      "mixed": 7,
+      "original_slot_for_request": 1
+    },
+    "groups": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "pattern": "original_slot_for_request",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.03713960945606232,
+        "chunk": 0.1184951663017273,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03928406536579132,
+        "chunk": 0.12852254509925842,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.021279487758874893,
+        "chunk": 0.12611079216003418,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.01689901202917099,
+        "chunk": 0.13477933406829834,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.06794473528862,
+        "chunk": 0.2846605181694031,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.055463626980781555,
+        "chunk": 0.2704117000102997,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.06920840591192245,
+        "chunk": 0.2771960496902466,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.06589319556951523,
+        "chunk": 0.2774992287158966,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03785775974392891,
+        "chunk": 0.18264415860176086,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03962920233607292,
+        "chunk": 0.18504676222801208,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.05276128649711609,
+        "chunk": 0.18419092893600464,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04335387423634529,
+        "chunk": 0.18313291668891907,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03919009864330292,
+        "chunk": 0.21955829858779907,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.022128283977508545,
+        "chunk": 0.18553173542022705,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.059697315096855164,
+        "chunk": 0.24682500958442688,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 1,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03625502437353134,
+        "chunk": 0.2070741057395935,
+        "all": 2.0
+      }
+    ],
+    "by_source": {
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 2,
+        "no_grasp": 3,
+        "other_first": 0,
+        "requested_ever": 2,
+        "alternative_ever": 3,
+        "requested_final": 2,
+        "stable": 2,
+        "native_ever": 4
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 4,
+        "no_grasp": 1,
+        "other_first": 0,
+        "requested_ever": 2,
+        "alternative_ever": 2,
+        "requested_final": 2,
+        "stable": 2,
+        "native_ever": 2
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 2,
+        "no_grasp": 3,
+        "other_first": 0,
+        "requested_ever": 2,
+        "alternative_ever": 2,
+        "requested_final": 2,
+        "stable": 2,
+        "native_ever": 2
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "n": 8,
+        "first_correct": 3,
+        "no_grasp": 2,
+        "other_first": 0,
+        "requested_ever": 2,
+        "alternative_ever": 2,
+        "requested_final": 2,
+        "stable": 2,
+        "native_ever": 2
+      }
+    },
+    "one_missing": 7,
+    "both_present": 8,
+    "both_present_changed": 3,
+    "both_stable": 0
+  }
+}
