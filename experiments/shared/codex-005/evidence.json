@@ -1,0 +1,274 @@
+{
+  "027527b6e413d73b4eb278f6": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "1111",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "107dd3c12682eb4567c2bf15": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "1898266816262ec877586572": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "1bb008cec03b1962481b62ea": {
+    "carry": "1111",
+    "first": "ABBA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1100"
+  },
+  "25ba6dd14f5891b44aeda354": {
+    "carry": "1111",
+    "first": "ABBA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1100"
+  },
+  "26a1c3a9c593df5b446cf8a3": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "1111",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "2e5022cdb99a93182196a10b": {
+    "carry": "1111",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1111"
+  },
+  "568e2c267151a17b3435b60b": {
+    "carry": "1111",
+    "first": "ABBA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1100"
+  },
+  "5d70e7602967297a9cf84b1d": {
+    "carry": "1111",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1111"
+  },
+  "62319de865d3b5f29ac73891": {
+    "carry": "1111",
+    "first": "AAAA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1010"
+  },
+  "6716398b1efc53bd891934f6": {
+    "carry": "1111",
+    "first": "AABB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1001"
+  },
+  "7133a023f7a89ed7967bef93": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "72b3640c9d472ea6507a97ae": {
+    "carry": "1111",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1111"
+  },
+  "7deff91fc64d652fe4da10fb": {
+    "carry": "1111",
+    "first": "AAAA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1010"
+  },
+  "8ce7199caec8e219cce0212c": {
+    "carry": "1111",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1111"
+  },
+  "91ce00e2275e129ec60a507c": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "1111",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "93b27249a52275817197cf91": {
+    "carry": "1111",
+    "first": "AAAA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1010"
+  },
+  "947fea4012273afeb691f394": {
+    "carry": "1111",
+    "first": "ABBA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1100"
+  },
+  "99e5efec0ec86856d0d03500": {
+    "carry": "0000",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "0000"
+  },
+  "ae692208b46b894d1805bba2": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "1111",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "c10ca14b36b861beee70d2be": {
+    "carry": "0000",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "0000"
+  },
+  "c26b5c96cff1bb246f5e2711": {
+    "carry": "0000",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "0000"
+  },
+  "c6c3c47083c36c5621621194": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "1111",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "c988e195838f26341f76aef7": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "cad4b8157db49229d898c117": {
+    "carry": "1111",
+    "first": "AABB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1001"
+  },
+  "cc1bebf091db313494fbcbc5": {
+    "carry": "1111",
+    "first": "AABB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1001"
+  },
+  "cc813dd69ab996ac01dfb67b": {
+    "carry": "1111",
+    "first": "AABB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1001"
+  },
+  "d93c730faaa617ecbe21e553": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "1111",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "d95bfa1791f8a575cd0ad88d": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "1111",
+      "0000",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "e9ce2398e96226908d050c53": {
+    "carry": "0000",
+    "first": "----",
+    "lift": "0000",
+    "rescue": [
+      "0000",
+      "1111",
+      "1111"
+    ],
+    "success": "0000"
+  },
+  "ed593789b1d014f932ad1f22": {
+    "carry": "1111",
+    "first": "AAAA",
+    "lift": "1111",
+    "rescue": [],
+    "success": "1010"
+  },
+  "ee476db43a4ef89488a83074": {
+    "carry": "0000",
+    "first": "ABAB",
+    "lift": "1111",
+    "rescue": [],
+    "success": "0000"
+  }
+}
