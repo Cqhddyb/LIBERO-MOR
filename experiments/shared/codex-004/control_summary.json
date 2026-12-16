@@ -1,0 +1,54 @@
+{
+  "normal": {
+    "events": {
+      "placed": 12
+    },
+    "mismatch": [],
+    "requested_ever": 12,
+    "other_ever": 0,
+    "source_done": 6,
+    "commanded_peak_range_mm": [
+      152.546,
+      260.992
+    ]
+  },
+  "opposite": {
+    "events": {
+      "other_first": 12
+    },
+    "mismatch": [],
+    "requested_ever": 0,
+    "other_ever": 12,
+    "source_done": 6,
+    "commanded_peak_range_mm": [
+      152.546,
+      260.992
+    ]
+  },
+  "open": {
+    "events": {
+      "no_grasp": 12
+    },
+    "mismatch": [],
+    "requested_ever": 0,
+    "other_ever": 0,
+    "source_done": 0,
+    "commanded_peak_range_mm": [
+      0.0,
+      3.141
+    ]
+  },
+  "early": {
+    "events": {
+      "lift_without_carry": 12
+    },
+    "mismatch": [],
+    "requested_ever": 0,
+    "other_ever": 0,
+    "source_done": 0,
+    "commanded_peak_range_mm": [
+      148.476,
+      260.99
+    ]
+  }
+}

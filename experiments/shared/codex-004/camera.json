@@ -1,0 +1,28 @@
+{
+  "renderer": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "before": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "after": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "replay_matches_pilot": true,
+  "agentview": {
+    "changed_pixels": 4942,
+    "different_from_standard": 0
+  },
+  "robot0_eye_in_hand": {
+    "changed_pixels": 12738,
+    "different_from_standard": 0
+  }
+}
