@@ -1,0 +1,31 @@
+{
+  "source_commit": "7da7269f6cf2f5c94de0407943ecb4a7e84fc13d",
+  "pending_rows": 400,
+  "separate_joint_pairs": 4,
+  "grouping_checks": {
+    "synthetic_quartets": 100,
+    "equal_marginal_batches": [
+      {
+        "always_A": 50,
+        "always_B": 50
+      },
+      {
+        "always_slot_1": 50,
+        "always_slot_2": 50
+      }
+    ],
+    "rejected_bad_batches": 5
+  },
+  "synthetic_windows": {
+    "monotone": {
+      "n": 16,
+      "ever_differs_from_final": 0,
+      "new_first_but_not_at_end": 0
+    },
+    "reversal": {
+      "n": 48,
+      "ever_differs_from_final": 39,
+      "new_first_but_not_at_end": 10
+    }
+  }
+}

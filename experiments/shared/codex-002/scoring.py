@@ -73,3 +73,35 @@ def score_trace(frames: Sequence[tuple[bool, bool]], horizon: int) -> dict:
         "window_final": final if complete else None,
         "window_ever": ever if complete else None,
     }
+
+
+def score_batch(records: Sequence[Mapping]) -> dict:
+    """Pair before pooling. Each observed group must have exactly one run per cell.
+
+    Source hashes refer to the actual initial state, not to the 50-state archive.
+    Layout hashes cover the physical state after placement and exclude language.
+    The caller should also verify expected groups against the run manifest.
+    """
+    groups = {}
+    fields = ("policy", "branch", "repeat", "source_task", "A", "B", "init_index")
+    for row in records:
+        key = tuple(row[field] for field in fields)
+        group = groups.setdefault(key, {})
+        cell = row["cell"]
+        if cell in group:
+            raise ValueError(f"Duplicate cell {cell} in {key}")
+        group[cell] = row
+    if not groups:
+        raise ValueError("No observed groups")
+    results = {}
+    for key, group in groups.items():
+        if set(group) != set(CELLS):
+            raise ValueError(f"Incomplete quartet {key}")
+        sources = {r["source_hash"] for r in group.values()}
+        if len(sources) != 1 or not all(sources):
+            raise ValueError(f"Unmatched source state {key}")
+        a, b, c, d = (group[cell]["layout_hash"] for cell in CELLS)
+        if not a or not c or a != b or c != d or a == c:
+            raise ValueError(f"Unmatched layouts {key}")
+        results[key] = score_quartet({k: r["first_grasp"] for k, r in group.items()})
+    return results

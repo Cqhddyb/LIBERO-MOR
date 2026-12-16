@@ -2,7 +2,7 @@
 
 **研究问题**　机器人在什么条件下会选错目标、定位错误、操作失败或无法纠错？根据这些观察，我们能否事先预测哪一种干预能在新任务上改善表现？
 
-**版本和范围**　2026-12-16，Codex 提议，供共同评审。保留 [v2.0 规范](../../FRAMEWORK_V2_SPEC.md) 和 [v2.1 草案](../../BENCHMARK_V2_1_CAPABILITY_SPEC.md)。目前只完成 [P1 配对静态筛选](2026-12-16-codex-001-p1-pairs.md) 和 [合成计分检查](2026-12-16-codex-002-diagnostic-scoring.md)。真实试验应逐步另行登记。本草案不发布任何新增模型成绩。
+**版本和范围**　2026-12-16，Codex 提议，供共同评审。保留 [v2.0 规范](../../FRAMEWORK_V2_SPEC.md) 和 [v2.1 草案](../../BENCHMARK_V2_1_CAPABILITY_SPEC.md)。现有产物包括 [P1 配对静态筛选](2026-12-16-codex-001-p1-pairs.md)、[合成计分检查](2026-12-16-codex-002-diagnostic-scoring.md)、[400 个待物理验证的条件](codex-002/pending_quartets.csv)和 [4 组联合难度候选](codex-002/joint_pairs.csv)。真实试验应逐步另行登记。本草案不发布任何新增模型成绩。
 
 ## 1　交给使用者的三类结果
 
