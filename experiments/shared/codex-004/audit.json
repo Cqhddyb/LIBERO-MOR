@@ -1,0 +1,27 @@
+{
+  "platform": "Linux",
+  "python": "3.10.12",
+  "gpu": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "cameras": {
+    "agentview": {
+      "sha256": "643fb5da82fa5d6c68f19aa5e7349d8c6b8e1fa92aac054fc260cdd3934dde24",
+      "std": 35.11749971317513
+    },
+    "robot0_eye_in_hand": {
+      "sha256": "54cc583af9ef5d5ed513b84762af4ec831c4f2067b069325c6297767c11374ab",
+      "std": 54.323037212394546
+    }
+  },
+  "packages": {
+    "bddl": "1.0.1",
+    "mujoco": "3.4.0",
+    "numba": "0.60.0",
+    "numpy": "1.24.3",
+    "robosuite": "1.4.1",
+    "scipy": "1.13.1"
+  },
+  "xml": 12,
+  "layouts": 200,
+  "exact": 0,
+  "max_abs": 2.049516225711081e-14
+}
