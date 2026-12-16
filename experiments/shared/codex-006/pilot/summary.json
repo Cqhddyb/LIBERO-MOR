@@ -1,0 +1,268 @@
+{
+  "intact": {
+    "total": {
+      "n": 4,
+      "first_correct": 2,
+      "no_grasp": 0,
+      "other_first": 0,
+      "requested_ever": 1,
+      "alternative_ever": 1,
+      "requested_final": 1,
+      "stable": 1,
+      "native_ever": 2
+    },
+    "exact_handover": 4,
+    "by_cell": {
+      "original_A": {
+        "n": 1,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 1,
+        "alternative_ever": 0,
+        "requested_final": 1,
+        "stable": 1,
+        "native_ever": 1
+      },
+      "original_B": {
+        "n": 1,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 1,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 1
+      },
+      "swapped_A": {
+        "n": 1,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 1,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 2,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 1,
+        "alternative_ever": 0,
+        "requested_final": 1,
+        "stable": 1,
+        "native_ever": 1
+      },
+      "B": {
+        "n": 2,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 1,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 1
+      }
+    },
+    "matched_layouts": 2,
+    "chunk_changed": 0,
+    "trajectory_changed": 0,
+    "first_changed": 0,
+    "both_first_correct": 0,
+    "patterns": {
+      "always_slot_1": 1
+    },
+    "groups": [
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      }
+    ]
+  },
+  "smol": {
+    "total": {
+      "n": 4,
+      "first_correct": 1,
+      "no_grasp": 1,
+      "other_first": 0,
+      "requested_ever": 0,
+      "alternative_ever": 1,
+      "requested_final": 0,
+      "stable": 0,
+      "native_ever": 0
+    },
+    "exact_handover": 4,
+    "by_cell": {
+      "original_A": {
+        "n": 1,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "original_B": {
+        "n": 1,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_A": {
+        "n": 1,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 1,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 1,
+        "first_correct": 0,
+        "no_grasp": 1,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 2,
+        "first_correct": 1,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 1,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "B": {
+        "n": 2,
+        "first_correct": 0,
+        "no_grasp": 1,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 0,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      }
+    },
+    "matched_layouts": 2,
+    "chunk_changed": 2,
+    "trajectory_changed": 2,
+    "first_changed": 1,
+    "both_first_correct": 0,
+    "patterns": {
+      "mixed": 1
+    },
+    "groups": [
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.04188507795333862,
+        "chunk": 0.22648891806602478,
+        "all": 2.0
+      },
+      {
+        "source": "alphabet_soup_1",
+        "init": 0,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04668089747428894,
+        "chunk": 0.22319716215133667,
+        "all": 2.0
+      }
+    ]
+  }
+}
