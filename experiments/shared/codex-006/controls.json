@@ -1,0 +1,120 @@
+{
+  "4090": {
+    "intact": {
+      "original_A": [],
+      "original_B": [],
+      "swapped_A": [],
+      "swapped_B": []
+    },
+    "smol": {
+      "original_A": [],
+      "original_B": [],
+      "swapped_A": [],
+      "swapped_B": []
+    }
+  },
+  "5090": {
+    "intact": {
+      "original_A": [
+        "handover_hash",
+        "max_abs",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "original_B": [
+        "handover_hash",
+        "max_abs",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "swapped_A": [
+        "handover_hash",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "grasp_t",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "swapped_B": [
+        "handover_hash",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "grasp_t",
+        "eef_pos",
+        "eef_quat"
+      ]
+    },
+    "smol": {
+      "original_A": [
+        "handover_hash",
+        "max_abs",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "source_done",
+        "stable",
+        "tail",
+        "first",
+        "t_new",
+        "prefix_final",
+        "prefix_ever",
+        "window_final",
+        "window_ever",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "original_B": [
+        "handover_hash",
+        "max_abs",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "grasp_t",
+        "source_done",
+        "first",
+        "t_old",
+        "prefix_final",
+        "prefix_ever",
+        "window_final",
+        "window_ever",
+        "delta",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "swapped_A": [
+        "handover_hash",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "t_old",
+        "eef_pos",
+        "eef_quat"
+      ],
+      "swapped_B": [
+        "handover_hash",
+        "match_004",
+        "first_action",
+        "chunk_hash",
+        "actions_hash",
+        "delta",
+        "eef_pos",
+        "eef_quat"
+      ]
+    }
+  }
+}

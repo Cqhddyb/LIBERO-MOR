@@ -1,0 +1,2664 @@
+{
+  "intact": {
+    "total": {
+      "n": 128,
+      "first_correct": 55,
+      "no_grasp": 18,
+      "other_first": 0,
+      "requested_ever": 52,
+      "alternative_ever": 52,
+      "requested_final": 52,
+      "stable": 50,
+      "native_ever": 64
+    },
+    "exact_handover": 0,
+    "by_cell": {
+      "original_A": {
+        "n": 32,
+        "first_correct": 32,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 32,
+        "alternative_ever": 0,
+        "requested_final": 32,
+        "stable": 30,
+        "native_ever": 32
+      },
+      "original_B": {
+        "n": 32,
+        "first_correct": 0,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 32,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 32
+      },
+      "swapped_A": {
+        "n": 32,
+        "first_correct": 0,
+        "no_grasp": 9,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 20,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 32,
+        "first_correct": 23,
+        "no_grasp": 9,
+        "other_first": 0,
+        "requested_ever": 20,
+        "alternative_ever": 0,
+        "requested_final": 20,
+        "stable": 20,
+        "native_ever": 0
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 64,
+        "first_correct": 32,
+        "no_grasp": 9,
+        "other_first": 0,
+        "requested_ever": 32,
+        "alternative_ever": 20,
+        "requested_final": 32,
+        "stable": 30,
+        "native_ever": 32
+      },
+      "B": {
+        "n": 64,
+        "first_correct": 23,
+        "no_grasp": 9,
+        "other_first": 0,
+        "requested_ever": 20,
+        "alternative_ever": 32,
+        "requested_final": 20,
+        "stable": 20,
+        "native_ever": 32
+      }
+    },
+    "matched_layouts": 64,
+    "chunk_changed": 0,
+    "trajectory_changed": 0,
+    "first_changed": 0,
+    "both_first_correct": 0,
+    "patterns": {
+      "always_slot_1": 23,
+      "mixed": 9
+    },
+    "groups": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "pattern": "always_slot_1",
+        "stable": [
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.0,
+        "chunk": 0.0,
+        "all": 0.0
+      }
+    ],
+    "by_source": {
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 13,
+        "no_grasp": 6,
+        "other_first": 0,
+        "requested_ever": 12,
+        "alternative_ever": 12,
+        "requested_final": 12,
+        "stable": 12,
+        "native_ever": 16
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 16,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 14,
+        "alternative_ever": 14,
+        "requested_final": 14,
+        "stable": 14,
+        "native_ever": 16
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 16,
+        "no_grasp": 0,
+        "other_first": 0,
+        "requested_ever": 16,
+        "alternative_ever": 16,
+        "requested_final": 16,
+        "stable": 16,
+        "native_ever": 16
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 10,
+        "no_grasp": 12,
+        "other_first": 0,
+        "requested_ever": 10,
+        "alternative_ever": 10,
+        "requested_final": 10,
+        "stable": 8,
+        "native_ever": 16
+      }
+    },
+    "one_missing": 0,
+    "both_present": 55,
+    "both_present_changed": 0,
+    "both_stable": 0
+  },
+  "smol": {
+    "total": {
+      "n": 128,
+      "first_correct": 38,
+      "no_grasp": 49,
+      "other_first": 0,
+      "requested_ever": 30,
+      "alternative_ever": 34,
+      "requested_final": 30,
+      "stable": 27,
+      "native_ever": 41
+    },
+    "exact_handover": 0,
+    "by_cell": {
+      "original_A": {
+        "n": 32,
+        "first_correct": 29,
+        "no_grasp": 3,
+        "other_first": 0,
+        "requested_ever": 29,
+        "alternative_ever": 0,
+        "requested_final": 29,
+        "stable": 26,
+        "native_ever": 29
+      },
+      "original_B": {
+        "n": 32,
+        "first_correct": 4,
+        "no_grasp": 16,
+        "other_first": 0,
+        "requested_ever": 1,
+        "alternative_ever": 8,
+        "requested_final": 1,
+        "stable": 1,
+        "native_ever": 8
+      },
+      "swapped_A": {
+        "n": 32,
+        "first_correct": 0,
+        "no_grasp": 10,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 22,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 0
+      },
+      "swapped_B": {
+        "n": 32,
+        "first_correct": 5,
+        "no_grasp": 20,
+        "other_first": 0,
+        "requested_ever": 0,
+        "alternative_ever": 4,
+        "requested_final": 0,
+        "stable": 0,
+        "native_ever": 4
+      }
+    },
+    "by_request": {
+      "A": {
+        "n": 64,
+        "first_correct": 29,
+        "no_grasp": 13,
+        "other_first": 0,
+        "requested_ever": 29,
+        "alternative_ever": 22,
+        "requested_final": 29,
+        "stable": 26,
+        "native_ever": 29
+      },
+      "B": {
+        "n": 64,
+        "first_correct": 9,
+        "no_grasp": 36,
+        "other_first": 0,
+        "requested_ever": 1,
+        "alternative_ever": 12,
+        "requested_final": 1,
+        "stable": 1,
+        "native_ever": 12
+      }
+    },
+    "matched_layouts": 64,
+    "chunk_changed": 64,
+    "trajectory_changed": 64,
+    "first_changed": 46,
+    "both_first_correct": 4,
+    "patterns": {
+      "mixed": 30,
+      "original_slot_for_request": 2
+    },
+    "groups": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "choices": [
+          "none",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "choices": [
+          "none",
+          "A",
+          "none",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "none",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "A"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "pattern": "original_slot_for_request",
+        "stable": [
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "A"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "A"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "A"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "pattern": "original_slot_for_request",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "none",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "A",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "A"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "choices": [
+          "A",
+          "none",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "choices": [
+          "A",
+          "B",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "choices": [
+          "A",
+          "none",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "choices": [
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "none"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "choices": [
+          "A",
+          "none",
+          "B",
+          "B"
+        ],
+        "pattern": "mixed",
+        "stable": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.02260177582502365,
+        "chunk": 0.12365120649337769,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.025426790118217468,
+        "chunk": 0.1319631040096283,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03470355272293091,
+        "chunk": 0.11537528038024902,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.036420613527297974,
+        "chunk": 0.1311875283718109,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.031175971031188965,
+        "chunk": 0.11819905042648315,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.032059893012046814,
+        "chunk": 0.131659597158432,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.022983334958553314,
+        "chunk": 0.11955597996711731,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.024109400808811188,
+        "chunk": 0.12462469935417175,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.03220941126346588,
+        "chunk": 0.11344075202941895,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03157056123018265,
+        "chunk": 0.12831071019172668,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.02716606855392456,
+        "chunk": 0.13529926538467407,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03228995203971863,
+        "chunk": 0.1453661322593689,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.022782623767852783,
+        "chunk": 0.13479197025299072,
+        "all": 1.985809087753296
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.02967710793018341,
+        "chunk": 0.13889673352241516,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.03212021291255951,
+        "chunk": 0.12055826187133789,
+        "all": 2.0
+      },
+      {
+        "source": "chocolate_pudding_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.032634519040584564,
+        "chunk": 0.1363239884376526,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.05811290070414543,
+        "chunk": 0.27417048811912537,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.05580514296889305,
+        "chunk": 0.27621889114379883,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.05939968675374985,
+        "chunk": 0.28380727767944336,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.06115671992301941,
+        "chunk": 0.269645631313324,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.058449819684028625,
+        "chunk": 0.27609795331954956,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.046885598450899124,
+        "chunk": 0.2666264772415161,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04685356467962265,
+        "chunk": 0.2650113105773926,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03586132079362869,
+        "chunk": 0.2673807144165039,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.060617610812187195,
+        "chunk": 0.28828945755958557,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.0565316304564476,
+        "chunk": 0.26978713274002075,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.05244680494070053,
+        "chunk": 0.2647237479686737,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04648682475090027,
+        "chunk": 0.2544252276420593,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.046559982001781464,
+        "chunk": 0.27105316519737244,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.047207310795784,
+        "chunk": 0.24943852424621582,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.062219567596912384,
+        "chunk": 0.24239006638526917,
+        "all": 2.0
+      },
+      {
+        "source": "cream_cheese_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.050610270351171494,
+        "chunk": 0.2740798890590668,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.06954175233840942,
+        "chunk": 0.20784497261047363,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.058464616537094116,
+        "chunk": 0.20657789707183838,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.04980676621198654,
+        "chunk": 0.21694380044937134,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.046971395611763,
+        "chunk": 0.21684613823890686,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.07367908954620361,
+        "chunk": 0.17413544654846191,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.06182263791561127,
+        "chunk": 0.18366533517837524,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.08066029846668243,
+        "chunk": 0.176720529794693,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.0719304084777832,
+        "chunk": 0.17988312244415283,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.06918245553970337,
+        "chunk": 0.16389313340187073,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.06958374381065369,
+        "chunk": 0.196909099817276,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04854319989681244,
+        "chunk": 0.16304168105125427,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04599462449550629,
+        "chunk": 0.16682007908821106,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.08579358458518982,
+        "chunk": 0.19101393222808838,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.0671938806772232,
+        "chunk": 0.2126336395740509,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.05167108029127121,
+        "chunk": 0.17823225259780884,
+        "all": 2.0
+      },
+      {
+        "source": "ketchup_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.04052344337105751,
+        "chunk": 0.2175464928150177,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.03989480808377266,
+        "chunk": 0.32537904381752014,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 2,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.029611162841320038,
+        "chunk": 0.23510777950286865,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.049725182354450226,
+        "chunk": 0.2046443521976471,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 3,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.0312439426779747,
+        "chunk": 0.19092842936515808,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.06494826078414917,
+        "chunk": 0.20120269060134888,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 4,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.04871690273284912,
+        "chunk": 0.1945476531982422,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": true,
+        "first": 0.033408023416996,
+        "chunk": 0.19318777322769165,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 5,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.020381972193717957,
+        "chunk": 0.18677762150764465,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.07704710960388184,
+        "chunk": 0.17794734239578247,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 6,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.03827740252017975,
+        "chunk": 0.18714499473571777,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "layout": "original",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.051878366619348526,
+        "chunk": 0.24874740839004517,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 7,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.026378609240055084,
+        "chunk": 0.19300949573516846,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.037990592420101166,
+        "chunk": 0.22807103395462036,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 8,
+        "layout": "swapped",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.01983119547367096,
+        "chunk": 0.22407379746437073,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "layout": "original",
+        "first_changed": true,
+        "both_first_correct": false,
+        "first": 0.044696975499391556,
+        "chunk": 0.2318817377090454,
+        "all": 2.0
+      },
+      {
+        "source": "milk_1",
+        "init": 9,
+        "layout": "swapped",
+        "first_changed": false,
+        "both_first_correct": false,
+        "first": 0.024224285036325455,
+        "chunk": 0.22260728478431702,
+        "all": 2.0
+      }
+    ],
+    "by_source": {
+      "pick_up_the_chocolate_pudding_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 10,
+        "no_grasp": 12,
+        "other_first": 0,
+        "requested_ever": 6,
+        "alternative_ever": 10,
+        "requested_final": 6,
+        "stable": 5,
+        "native_ever": 14
+      },
+      "pick_up_the_cream_cheese_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 11,
+        "no_grasp": 7,
+        "other_first": 0,
+        "requested_ever": 9,
+        "alternative_ever": 12,
+        "requested_final": 9,
+        "stable": 8,
+        "native_ever": 12
+      },
+      "pick_up_the_ketchup_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 8,
+        "no_grasp": 13,
+        "other_first": 0,
+        "requested_ever": 8,
+        "alternative_ever": 7,
+        "requested_final": 8,
+        "stable": 7,
+        "native_ever": 8
+      },
+      "pick_up_the_milk_and_place_it_in_the_basket": {
+        "n": 32,
+        "first_correct": 9,
+        "no_grasp": 17,
+        "other_first": 0,
+        "requested_ever": 7,
+        "alternative_ever": 5,
+        "requested_final": 7,
+        "stable": 7,
+        "native_ever": 7
+      }
+    },
+    "one_missing": 35,
+    "both_present": 22,
+    "both_present_changed": 11,
+    "both_stable": 0
+  }
+}
