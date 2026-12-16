@@ -1,0 +1,161 @@
+{
+  "source": "synthetic enumeration only",
+  "quartets": {
+    "n": 256,
+    "selection_rate_histogram": {
+      "0.0": 81,
+      "0.25": 108,
+      "0.5": 54,
+      "0.75": 12,
+      "1.0": 1
+    },
+    "pattern_counts": {
+      "always_A": 1,
+      "mixed": 248,
+      "always_slot_1": 1,
+      "requested_object": 1,
+      "original_slot_for_request": 1,
+      "opposite_original_slot_for_request": 1,
+      "opposite_object": 1,
+      "always_slot_2": 1,
+      "always_B": 1
+    },
+    "reference_behaviors": {
+      "requested_object": {
+        "first_grasps": [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "rate": 1.0
+      },
+      "opposite_object": {
+        "first_grasps": [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        "rate": 0.0
+      },
+      "always_A": {
+        "first_grasps": [
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "rate": 0.5
+      },
+      "always_B": {
+        "first_grasps": [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        "rate": 0.5
+      },
+      "always_slot_1": {
+        "first_grasps": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        "rate": 0.5
+      },
+      "always_slot_2": {
+        "first_grasps": [
+          "B",
+          "B",
+          "A",
+          "A"
+        ],
+        "rate": 0.5
+      },
+      "original_slot_for_request": {
+        "first_grasps": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "rate": 0.5
+      },
+      "opposite_original_slot_for_request": {
+        "first_grasps": [
+          "B",
+          "A",
+          "A",
+          "B"
+        ],
+        "rate": 0.5
+      }
+    }
+  },
+  "traces": {
+    "n": 64,
+    "first_counts": {
+      "none": 1,
+      "old": 21,
+      "new": 21,
+      "simultaneous": 21
+    },
+    "prefix_bias": {
+      "stop_on_new": {
+        "truncated": 48,
+        "ever_changed_if_prefix_used": 14,
+        "final_changed_if_prefix_used": 36,
+        "both_ever_missed": 14
+      },
+      "stop_on_old": {
+        "truncated": 48,
+        "ever_changed_if_prefix_used": 14,
+        "final_changed_if_prefix_used": 36,
+        "both_ever_missed": 14
+      }
+    },
+    "example": {
+      "frames_new_old": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "full": {
+        "observed_steps": 3,
+        "horizon": 3,
+        "complete": true,
+        "first": "new",
+        "t_new": 1,
+        "t_old": 2,
+        "prefix_final": "neither",
+        "prefix_ever": "both",
+        "window_final": "neither",
+        "window_ever": "both"
+      },
+      "stop_on_new": {
+        "observed_steps": 1,
+        "horizon": 3,
+        "complete": false,
+        "first": "new",
+        "t_new": 1,
+        "t_old": null,
+        "prefix_final": "new_only",
+        "prefix_ever": "new_only",
+        "window_final": null,
+        "window_ever": null
+      }
+    }
+  }
+}
