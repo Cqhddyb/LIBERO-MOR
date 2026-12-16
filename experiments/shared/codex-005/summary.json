@@ -1,0 +1,176 @@
+{
+  "by_kind": {
+    "both": {
+      "edits": {
+        "grip_edits": 16,
+        "z_edits": 16
+      },
+      "patterns": {
+        "----": 4
+      },
+      "probes": {
+        "0000/0000/1111": 4
+      },
+      "quartets": 4,
+      "success": 0
+    },
+    "fixed_A": {
+      "edits": {
+        "grip_edits": 0,
+        "z_edits": 0
+      },
+      "patterns": {
+        "AAAA": 4
+      },
+      "probes": {},
+      "quartets": 4,
+      "success": 8
+    },
+    "fixed_slot": {
+      "edits": {
+        "grip_edits": 0,
+        "z_edits": 0
+      },
+      "patterns": {
+        "AABB": 4
+      },
+      "probes": {},
+      "quartets": 4,
+      "success": 8
+    },
+    "height": {
+      "edits": {
+        "grip_edits": 0,
+        "z_edits": 16
+      },
+      "patterns": {
+        "----": 4
+      },
+      "probes": {
+        "0000/1111/1111": 4
+      },
+      "quartets": 4,
+      "success": 0
+    },
+    "loss_after_lift": {
+      "edits": {
+        "grip_edits": 16,
+        "z_edits": 0
+      },
+      "patterns": {
+        "ABAB": 4
+      },
+      "probes": {},
+      "quartets": 4,
+      "success": 0
+    },
+    "normal": {
+      "edits": {
+        "grip_edits": 0,
+        "z_edits": 0
+      },
+      "patterns": {
+        "ABAB": 4
+      },
+      "probes": {},
+      "quartets": 4,
+      "success": 16
+    },
+    "open": {
+      "edits": {
+        "grip_edits": 16,
+        "z_edits": 0
+      },
+      "patterns": {
+        "----": 4
+      },
+      "probes": {
+        "1111/0000/1111": 4
+      },
+      "quartets": 4,
+      "success": 0
+    },
+    "original_slot": {
+      "edits": {
+        "grip_edits": 0,
+        "z_edits": 0
+      },
+      "patterns": {
+        "ABBA": 4
+      },
+      "probes": {},
+      "quartets": 4,
+      "success": 8
+    }
+  },
+  "cases": 32,
+  "events": {
+    "abstain": 12,
+    "accuracy_if_called": 1.0,
+    "confusion": {
+      "both": {
+        "abstain": 4
+      },
+      "fixed_A": {
+        "fixed_A": 4
+      },
+      "fixed_slot": {
+        "fixed_slot": 4
+      },
+      "height": {
+        "abstain": 4
+      },
+      "loss_after_lift": {
+        "loss_after_lift": 4
+      },
+      "normal": {
+        "normal": 4
+      },
+      "open": {
+        "abstain": 4
+      },
+      "original_slot": {
+        "original_slot": 4
+      }
+    },
+    "correct": 20,
+    "coverage": 0.625,
+    "identified": 20,
+    "normal_false_positive": 0
+  },
+  "new_trials": 64,
+  "with_probe": {
+    "abstain": 0,
+    "accuracy_if_called": 1.0,
+    "confusion": {
+      "both": {
+        "both": 4
+      },
+      "fixed_A": {
+        "fixed_A": 4
+      },
+      "fixed_slot": {
+        "fixed_slot": 4
+      },
+      "height": {
+        "height": 4
+      },
+      "loss_after_lift": {
+        "loss_after_lift": 4
+      },
+      "normal": {
+        "normal": 4
+      },
+      "open": {
+        "open": 4
+      },
+      "original_slot": {
+        "original_slot": 4
+      }
+    },
+    "correct": 32,
+    "coverage": 1.0,
+    "identified": 32,
+    "normal_false_positive": 0
+  }
+}

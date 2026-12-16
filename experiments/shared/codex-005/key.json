@@ -1,0 +1,130 @@
+{
+  "027527b6e413d73b4eb278f6": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "open"
+  ],
+  "107dd3c12682eb4567c2bf15": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "both"
+  ],
+  "1898266816262ec877586572": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "both"
+  ],
+  "1bb008cec03b1962481b62ea": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "original_slot"
+  ],
+  "25ba6dd14f5891b44aeda354": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "original_slot"
+  ],
+  "26a1c3a9c593df5b446cf8a3": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "height"
+  ],
+  "2e5022cdb99a93182196a10b": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "normal"
+  ],
+  "568e2c267151a17b3435b60b": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "original_slot"
+  ],
+  "5d70e7602967297a9cf84b1d": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "normal"
+  ],
+  "62319de865d3b5f29ac73891": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "fixed_A"
+  ],
+  "6716398b1efc53bd891934f6": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "fixed_slot"
+  ],
+  "7133a023f7a89ed7967bef93": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "both"
+  ],
+  "72b3640c9d472ea6507a97ae": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "normal"
+  ],
+  "7deff91fc64d652fe4da10fb": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "fixed_A"
+  ],
+  "8ce7199caec8e219cce0212c": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "normal"
+  ],
+  "91ce00e2275e129ec60a507c": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "height"
+  ],
+  "93b27249a52275817197cf91": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "fixed_A"
+  ],
+  "947fea4012273afeb691f394": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "original_slot"
+  ],
+  "99e5efec0ec86856d0d03500": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "loss_after_lift"
+  ],
+  "ae692208b46b894d1805bba2": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "height"
+  ],
+  "c10ca14b36b861beee70d2be": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "loss_after_lift"
+  ],
+  "c26b5c96cff1bb246f5e2711": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "loss_after_lift"
+  ],
+  "c6c3c47083c36c5621621194": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "open"
+  ],
+  "c988e195838f26341f76aef7": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "both"
+  ],
+  "cad4b8157db49229d898c117": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "fixed_slot"
+  ],
+  "cc1bebf091db313494fbcbc5": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "fixed_slot"
+  ],
+  "cc813dd69ab996ac01dfb67b": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "fixed_slot"
+  ],
+  "d93c730faaa617ecbe21e553": [
+    "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "open"
+  ],
+  "d95bfa1791f8a575cd0ad88d": [
+    "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+    "open"
+  ],
+  "e9ce2398e96226908d050c53": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "height"
+  ],
+  "ed593789b1d014f932ad1f22": [
+    "pick_up_the_ketchup_and_place_it_in_the_basket",
+    "fixed_A"
+  ],
+  "ee476db43a4ef89488a83074": [
+    "pick_up_the_milk_and_place_it_in_the_basket",
+    "loss_after_lift"
+  ]
+}
