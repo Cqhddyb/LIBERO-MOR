@@ -1,0 +1,46 @@
+{
+  "layouts": {
+    "original": {
+      "max_drift_mm": 106.222439,
+      "n": 100,
+      "verdicts": {
+        "drift": 100
+      }
+    },
+    "swapped": {
+      "max_drift_mm": 106.222439,
+      "n": 100,
+      "verdicts": {
+        "drift": 100
+      }
+    }
+  },
+  "manifest_sha256_lf": "c6f15ea02dbd614e7b3395c26bc42da1e3527d26f0bc02b8a1561aae47bcefcd",
+  "packages": {
+    "bddl": "1.0.1",
+    "mujoco": "3.4.0",
+    "numba": "0.60.0",
+    "numpy": "1.24.3",
+    "robosuite": "1.4.1",
+    "scipy": "1.13.1"
+  },
+  "pairs": {
+    "both_failed": 100
+  },
+  "python": "3.10.22",
+  "scope": "headless placement and settling, sampled at 20 Hz",
+  "xml_sha256": {
+    "scenes/libero_floor_base_style.xml": "df092a7d8ac7a5c4d1ce48e9a6dacf2f7ebaa362580e20de46d9644f3d5d1039",
+    "stable_hope_objects/alphabet_soup/alphabet_soup.xml": "09a230f3cc5cbb437190adb9d2212ad20edfb5904bda8094a5db7acb2595afc3",
+    "stable_hope_objects/bbq_sauce/bbq_sauce.xml": "2ec3d7d89ce3dbbe600dd5714a568efcd326104a8f786fdf0a6d1def19ae56e0",
+    "stable_hope_objects/butter/butter.xml": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9",
+    "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml": "f2ec3318aeed8feb6b16d234149ce52127050e81c65f7d43aaa6384cdd26ecf2",
+    "stable_hope_objects/cream_cheese/cream_cheese.xml": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+    "stable_hope_objects/ketchup/ketchup.xml": "9007c9658863067a55dcea588d2000c9779e9edb1ba9d816312a840cb190064b",
+    "stable_hope_objects/milk/milk.xml": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160",
+    "stable_hope_objects/orange_juice/orange_juice.xml": "c0c9ac0596d8978fe3aceec05dde0fab3e9f5eda4fedbda6ceb5d5276806618e",
+    "stable_hope_objects/salad_dressing/salad_dressing.xml": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8",
+    "stable_hope_objects/tomato_sauce/tomato_sauce.xml": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b",
+    "stable_scanned_objects/basket/basket.xml": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253"
+  }
+}
