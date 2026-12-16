@@ -1,0 +1,32 @@
+{
+  "by_cell": {
+    "original_A": {
+      "pass": 64,
+      "solver": 36
+    },
+    "original_B": {
+      "pass": 70,
+      "solver": 30
+    },
+    "swapped_A": {
+      "pass": 62,
+      "solver": 38
+    },
+    "swapped_B": {
+      "pass": 67,
+      "solver": 33
+    }
+  },
+  "max_position_mm": 0.52632458,
+  "max_rotation_deg": 1.61958384,
+  "positions": 400,
+  "quartets_by_number_passing": {
+    "2": 44,
+    "3": 49,
+    "4": 7
+  },
+  "verdicts": {
+    "pass": 263,
+    "solver": 137
+  }
+}

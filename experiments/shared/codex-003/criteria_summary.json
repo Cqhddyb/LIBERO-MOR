@@ -1,0 +1,10 @@
+{
+  "complete_groups_pass": 100,
+  "conditions": 400,
+  "criteria_pass": 400,
+  "matched_layouts": 200,
+  "pass_including_solver_termination": 263,
+  "solver_flags_by_evaluations": {
+    "100": 137
+  }
+}
