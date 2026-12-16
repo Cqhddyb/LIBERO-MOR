@@ -123,7 +123,7 @@ def audit(mode, path):
                    layouts=len(rows), exact=sum(r['exact'] for r in rows),
                    max_abs=max(r['max_abs'] for r in rows))
     print(summary)
-    (HERE / 'audit.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    (HERE / 'audit.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

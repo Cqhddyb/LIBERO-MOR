@@ -101,7 +101,7 @@ def main(directory=None):
     index = [dict(guide, split=actual[k]['split'], handover_hash=actual[k]['handover_hash'],
                   physics='witnessed' if k[:2] in complete else 'review_quartet') for k, guide in manifest.items()]
     write(HERE / 'physical_v1.csv', index)
-    (HERE / 'summary.json').write_text(json.dumps(stats, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    (HERE / 'summary.json').write_text(json.dumps(stats, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
     print({k: v for k, v in stats.items() if k != 'by'})
     print(stats['by']['request'])
 

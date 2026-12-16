@@ -52,7 +52,7 @@ def main(snapshot):
         summary[name] = {k: int(np.any(a != corrected[name], axis=2).sum()) for k, a in
                          [('changed_pixels', default[name]), ('different_from_standard', standard[name])]}
     print(summary)
-    (HERE / 'camera.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    (HERE / 'camera.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

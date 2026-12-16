@@ -43,7 +43,7 @@ def main(directory):
     if directory:
         write(HERE / 'controls.csv', rows)
     print(result)
-    (HERE / 'control_summary.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    (HERE / 'control_summary.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

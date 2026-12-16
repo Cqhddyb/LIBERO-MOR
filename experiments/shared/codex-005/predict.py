@@ -31,4 +31,4 @@ if __name__ == '__main__':
         assert set(r) == {'first', 'success', 'lift', 'carry', 'rescue'}
         observed = {a: b for a, b in r.items() if a != 'rescue'}
         result[k] = {'events': predict(observed, False), 'with_probe': predict(r, True)}
-    Path(sys.argv[2]).write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    Path(sys.argv[2]).write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
