@@ -92,7 +92,7 @@ def episode(env, row, initial, ref, vectors, seed, name, policy, cut):
     return out, a
 
 
-def group(name, policy, cut, task_id, idx, vectors, out):
+def group(name, policy, cut, task_id, idx, vectors, out, *, run_episode=episode):
     table = ev.read(ev.BASE / 'physical_v1.csv')
     task = sorted({r['source_task'] for r in table})[task_id]
     cells = [r for r in table if ev.key(r)[:2] == (task, idx)]
@@ -108,7 +108,7 @@ def group(name, policy, cut, task_id, idx, vectors, out):
     try:
         for row in cells:
             ref = refs[task, idx, row['cell'].split('_')[0]]
-            rec, a = episode(env, row, states[idx], ref, vectors, 60100+100*task_id+idx, name, policy, cut)
+            rec, a = run_episode(env, row, states[idx], ref, vectors, 60100+100*task_id+idx, name, policy, cut)
             rows.append(rec)
             archived[row['cell']] = a
             print(name, cut, task_id, idx, row['cell'], rec.get('stable', rec.get('reference')), flush=True)
