@@ -25,7 +25,7 @@ def config(device):
                 source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
 
-def train(folder, device, interrupt):
+def train(folder, device, interrupt, on_step=None):
     stopping = StopRequest()
     cuda = device == 'cuda'
     torch.use_deterministic_algorithms(True)
@@ -70,6 +70,8 @@ def train(folder, device, interrupt):
             step += 1
             cursor['samples'].append(idx)
             cursor['losses'].append(loss.item())
+            if on_step is not None:
+                on_step(step, stopping)
             if step == 10 and interrupt:
                 os.kill(os.getpid(), getattr(signal, interrupt))
             if step % 4 == 0 or stopping.requested or step == STEPS:

@@ -1,0 +1,32 @@
+{
+  "worker_starts": [
+    0,
+    10
+  ],
+  "worker_exits": [
+    75,
+    0
+  ],
+  "consecutive_idle_before_start": [
+    3,
+    3
+  ],
+  "held_memory_mib": [
+    5,
+    5,
+    5
+  ],
+  "no_compute_processes_while_held": true,
+  "final_step": 24,
+  "equal": {
+    "samples": true,
+    "losses": true
+  },
+  "config": {
+    "seed": 60900,
+    "steps": 24,
+    "device": "cuda",
+    "version": "2.11.0+cu130",
+    "source": "09dd6957834e188d9b73e2e06b6c9540aa8b57ac8542cb8430581c284c48cafd"
+  }
+}
