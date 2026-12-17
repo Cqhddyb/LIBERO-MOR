@@ -83,7 +83,7 @@ def digest(array):
     return hashlib.sha256(np.ascontiguousarray(array).tobytes()).hexdigest()
 
 
-def run_episode(model, policy, env, row, ref, states, seed, vectors):
+def run_episode(model, policy, env, row, ref, states, seed, vectors, observer=None):
     from OpenGL import GL
     task, idx, cell = key(row)
     obs, h, diff = restore(env, ref, row, states[idx], vectors)
@@ -92,7 +92,10 @@ def run_episode(model, policy, env, row, ref, states, seed, vectors):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    policy.reset()
+    if model == 'oft':
+        policy.reset(seed)
+    else:
+        policy.reset()
     expected_key = ''
     if model == 'intact':
         policy.set_episode_context(suite='libero_object', task_name=task)
@@ -104,6 +107,8 @@ def run_episode(model, policy, env, row, ref, states, seed, vectors):
     first, grasp_t, done_t, tail = 'none', None, None, 0
     frames, actions = [], []
     hashes = [digest(obs[k]) for k in INPUTS]
+    if observer is not None:
+        observer.start(env, row)
     for t in range(1, HORIZON + 1):
         inputs = {k: obs[k].copy() for k in INPUTS}
         for k in INPUTS[:2]:
@@ -117,7 +122,7 @@ def run_episode(model, policy, env, row, ref, states, seed, vectors):
         action = np.asarray(policy.predict(observation), dtype=np.float32).copy()
         assert action.shape == (7,) and np.isfinite(action).all()
         meta = policy.last_diagnostics
-        if model == 'smol':
+        if model in ('smol', 'oft'):
             assert meta.get('tokenizer_truncated') is False and meta['prompt_token_len'] > 0
         else:
             assert meta['task_key'] == expected_key
@@ -133,6 +138,8 @@ def run_episode(model, policy, env, row, ref, states, seed, vectors):
             grasp_t = t
         now = inside(env, target), inside(env, other)
         frames.append(now)
+        if observer is not None:
+            observer.record(mask, stable, now)
         tail = tail + 1 if now[0] and not mask else 0
     summary = score_trace(frames, HORIZON)
     actions = np.stack(actions)
