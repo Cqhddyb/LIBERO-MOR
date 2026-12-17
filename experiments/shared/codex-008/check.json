@@ -1,0 +1,195 @@
+{
+  "device": 5,
+  "model": null,
+  "replay_source": "007/dev/smol-0-0",
+  "rows": [
+    {
+      "cell": "original_A",
+      "block": 1,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": 127,
+      "stable": true,
+      "calls": 280,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "original_B",
+      "block": 1,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": 279,
+      "stable": false,
+      "calls": 280,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "swapped_A",
+      "block": 1,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": null,
+      "stable": false,
+      "calls": 280,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "swapped_B",
+      "block": 1,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": null,
+      "stable": false,
+      "calls": 280,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "original_A",
+      "block": 10,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": 127,
+      "stable": true,
+      "calls": 28,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "original_B",
+      "block": 10,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": 279,
+      "stable": false,
+      "calls": 28,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "swapped_A",
+      "block": 10,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": null,
+      "stable": false,
+      "calls": 28,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "swapped_B",
+      "block": 10,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "actions": true,
+        "events": true,
+        "done": true,
+        "tail": true,
+        "stable": true,
+        "meter": true
+      },
+      "source_done": null,
+      "stable": false,
+      "calls": 28,
+      "steps": 280,
+      "passed": true
+    },
+    {
+      "cell": "original_A",
+      "block": null,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "position": true,
+        "stopped": true,
+        "meter": true
+      },
+      "error_mm": [
+        1.0788747736140543,
+        0.9730619777554828
+      ],
+      "calls": 3,
+      "steps": 40,
+      "passed": true
+    },
+    {
+      "cell": "swapped_A",
+      "block": null,
+      "matches": {
+        "handover": true,
+        "inputs": true,
+        "position": true,
+        "stopped": true,
+        "meter": true
+      },
+      "error_mm": [
+        1.0788747736140543,
+        0.9730619777554828
+      ],
+      "calls": 3,
+      "steps": 40,
+      "passed": true
+    }
+  ]
+}
