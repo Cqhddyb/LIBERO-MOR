@@ -1,0 +1,13 @@
+model,subset,arm,n,stable_end,stable_lost,relift_no_stable,regrasp_no_relift,touch_no_regrasp,near_no_touch,no_near_or_touch
+smol,all,B,4,0,0,0,0,0,1,3
+smol,all,C,4,0,0,0,0,2,0,2
+smol,confirmed,B,2,0,0,0,0,0,1,1
+smol,confirmed,C,2,0,0,0,0,1,0,1
+smol,unresolved,B,2,0,0,0,0,0,0,2
+smol,unresolved,C,2,0,0,0,0,1,0,1
+oft,all,B,4,0,0,0,0,0,3,1
+oft,all,C,4,0,0,0,0,1,1,2
+oft,confirmed,B,2,0,0,0,0,0,1,1
+oft,confirmed,C,2,0,0,0,0,0,0,2
+oft,unresolved,B,2,0,0,0,0,0,2,0
+oft,unresolved,C,2,0,0,0,0,1,1,0
