@@ -1,0 +1,6 @@
+model,mode,n,ever,followed,inside,strict20,relaxed20,short_followup
+intact,natural,160,64,63,63,63,63,1
+oft,handoff,48,48,48,48,48,48,0
+oft,natural,160,77,75,75,75,75,2
+smol,handoff,48,38,37,37,37,37,1
+smol,natural,160,38,37,37,37,37,1

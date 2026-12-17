@@ -1,0 +1,6 @@
+model,mode,n,ever,followed,inside,strict20,relaxed20,short_followup
+intact,natural,4,1,1,1,1,1,0
+oft,handoff,4,4,4,4,4,4,0
+oft,natural,4,2,2,2,2,2,0
+smol,handoff,4,3,3,3,3,3,0
+smol,natural,4,1,1,1,1,1,0
