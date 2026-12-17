@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent / 'codex-010'))
 from handoff import Observer, ev, oracle
 
 
-def trial(env, row, source, ref, prior, mm):
+def trial(env, row, source, ref, prior, mm, lateral=0):
     ids = oracle.handover(env, ref, row, source)
     assert ev.state_hash(env.get_sim_state()) == prior['initial']
     track = Observer()
@@ -50,6 +50,8 @@ def trial(env, row, source, ref, prior, mm):
 
     def adjusted(m, d, body):
         center, orient, width, yaw = base(m, d, body)
+        if lateral:
+            center += orient.as_matrix()[:, 1] * (lateral / 1000)
         center[2] += mm / 1000
         return center, orient, width, yaw
 
@@ -61,7 +63,7 @@ def trial(env, row, source, ref, prior, mm):
         result = oracle.rollout(env, row, ids, on_step=record)
     assert len(prefix) == 130 and len(suffix) == 235
     digest = ev.digest(np.stack(suffix))
-    if mm == 0:
+    if mm == 0 and not lateral:
         assert prior['runs'] == track.runs and prior['actions'] == digest and result['status'] == prior['reference']
     return dict(mm=mm, states=states, actions=digest, status=result['status'], runs=track.runs)
 

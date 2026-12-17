@@ -29,6 +29,21 @@ def verify():
                 good.append(t['mm'])
         print(case['task'], case['index'], case['cell'], 'passing offsets (mm)', good)
     assert not pending
+    grid = read(HERE / 'grid.json')
+    expected = [(y, z) for y in (-20, -10, 10, 20) for z in (0, -6)] + [(0, -10), (0, -14)]
+    assert [(r['lateral_mm'], r['mm']) for r in grid] == expected
+    source = read(HERE / 'diagnostic/oracle-4-1-drop.json')['rows'][0]
+    assert source['cell'] == 'original_A' and source['reference'] == 'no_grasp'
+    good = []
+    for t in grid:
+        assert t['states'] == {k: source['checkpoints'][k]['state'] for k in ('110', '130')}
+        frames = unpack(t, 365)
+        assert frames[:130] == unpack(source, 365)[:130] and len(bytes.fromhex(t['actions'])) == 32
+        values = target_bits(frames[130:], source['cell'])
+        if t['status'] == 'pass':
+            assert any(v & 4 for v in values) and all(v & 64 for v in values[-10:])
+            good.append((t['lateral_mm'], t['mm']))
+    print('4 1 original_A passing grid (lateral, vertical) in mm', good)
 
 
 if __name__ == '__main__':
