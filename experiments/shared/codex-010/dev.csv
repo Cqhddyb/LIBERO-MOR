@@ -1,0 +1,9 @@
+model,task,init,cell,target,n,e0,e2,e3,e2_115,e3_115,e2_carry,e2_in,e3_in,e2_early_loss,e2_late_gain,e2_late_loss,e2_late_loss_still_in,e2_first_in,e3_first_in
+smol,0,0,original_A,alphabet_soup_1,1,1,0,1,0,1,1,0,1,0,0,0,0,,62
+smol,0,0,original_B,salad_dressing_1,1,0,1,1,1,1,1,1,1,0,0,0,0,50,19
+smol,0,0,swapped_A,alphabet_soup_1,1,0,0,1,0,1,0,0,1,0,0,0,0,,29
+smol,0,0,swapped_B,salad_dressing_1,1,0,1,1,0,1,1,1,1,0,1,0,0,145,20
+oft,0,0,original_A,alphabet_soup_1,1,1,1,1,1,1,1,1,1,0,0,0,0,73,25
+oft,0,0,original_B,salad_dressing_1,1,0,0,1,1,1,1,1,1,0,0,1,1,51,12
+oft,0,0,swapped_A,alphabet_soup_1,1,0,1,1,1,1,1,1,1,0,0,0,0,56,25
+oft,0,0,swapped_B,salad_dressing_1,1,1,1,1,1,1,1,1,1,0,0,0,0,72,12
