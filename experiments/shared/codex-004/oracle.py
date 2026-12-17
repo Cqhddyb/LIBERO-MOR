@@ -64,7 +64,7 @@ class Fingers:
         return mask, [n for n, k in self.streak.items() if k >= 3]
 
 
-def rollout(env, row, ids, snapshot=None, verbose=False):
+def rollout(env, row, ids, snapshot=None, verbose=False, *, on_step=None):
     m, d = env.sim.model._model, env.sim.data._data
     site = env.env.robots[0].eef_site_id
     target = row['target']
@@ -95,7 +95,7 @@ def rollout(env, row, ids, snapshot=None, verbose=False):
             current = Rotation.from_matrix(d.site_xmat[site].reshape(3, 3))
             rot = (orient * current.inv()).as_rotvec() / .5
             action = np.r_[np.clip(delta, -.80, .80), np.clip(rot, -.6, .6), 1. if close else -1.]
-            _, _, done, _ = env.step(action)
+            obs, _, done, _ = env.step(action)
             env.sim.forward()
             healthy(env)
             t = len(traces) + 1
@@ -119,6 +119,8 @@ def rollout(env, row, ids, snapshot=None, verbose=False):
             now = inside(env, target), inside(env, other)
             traces.append(now)
             still = still + 1 if now[0] and not mask and phase in ('release', 'retreat', 'settle') else 0
+            if on_step is not None and on_step(t, obs, action, mask, stable, now, contacts):
+                return None  # Caller takes over this live environment at the requested step.
         if snapshot:
             _, cams = views(env)
             images.append(np.vstack(list(cams.values())))
