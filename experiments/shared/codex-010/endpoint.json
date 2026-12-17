@@ -1,0 +1,110 @@
+{
+  "smol": {
+    "e0": {
+      "n": 48,
+      "never_in": 36,
+      "not_continuous_in": 0,
+      "target_touch": 0,
+      "other_touch_only": 0,
+      "stable": 12,
+      "in_10": 12,
+      "target_free_10": 12,
+      "clear_10": 12,
+      "ever_clear": 12,
+      "lost_clear": 0
+    },
+    "e2": {
+      "n": 48,
+      "never_in": 12,
+      "not_continuous_in": 0,
+      "target_touch": 2,
+      "other_touch_only": 1,
+      "stable": 33,
+      "in_10": 36,
+      "target_free_10": 34,
+      "clear_10": 33,
+      "ever_clear": 36,
+      "lost_clear": 3
+    },
+    "e3": {
+      "n": 48,
+      "never_in": 0,
+      "not_continuous_in": 0,
+      "target_touch": 1,
+      "other_touch_only": 12,
+      "stable": 35,
+      "in_10": 48,
+      "target_free_10": 47,
+      "clear_10": 35,
+      "ever_clear": 48,
+      "lost_clear": 13
+    },
+    "e2_115": {
+      "n": 48,
+      "never_in": 17,
+      "not_continuous_in": 1,
+      "target_touch": 0,
+      "other_touch_only": 3,
+      "stable": 27,
+      "in_10": 30,
+      "target_free_10": 30,
+      "clear_10": 27,
+      "ever_clear": 30,
+      "lost_clear": 3
+    }
+  },
+  "oft": {
+    "e0": {
+      "n": 48,
+      "never_in": 25,
+      "not_continuous_in": 0,
+      "target_touch": 0,
+      "other_touch_only": 2,
+      "stable": 21,
+      "in_10": 23,
+      "target_free_10": 23,
+      "clear_10": 21,
+      "ever_clear": 23,
+      "lost_clear": 2
+    },
+    "e2": {
+      "n": 48,
+      "never_in": 0,
+      "not_continuous_in": 2,
+      "target_touch": 0,
+      "other_touch_only": 7,
+      "stable": 39,
+      "in_10": 46,
+      "target_free_10": 46,
+      "clear_10": 39,
+      "ever_clear": 48,
+      "lost_clear": 9
+    },
+    "e3": {
+      "n": 48,
+      "never_in": 0,
+      "not_continuous_in": 0,
+      "target_touch": 0,
+      "other_touch_only": 5,
+      "stable": 43,
+      "in_10": 48,
+      "target_free_10": 48,
+      "clear_10": 43,
+      "ever_clear": 48,
+      "lost_clear": 5
+    },
+    "e2_115": {
+      "n": 48,
+      "never_in": 2,
+      "not_continuous_in": 1,
+      "target_touch": 0,
+      "other_touch_only": 1,
+      "stable": 44,
+      "in_10": 45,
+      "target_free_10": 45,
+      "clear_10": 44,
+      "ever_clear": 45,
+      "lost_clear": 1
+    }
+  }
+}
