@@ -1,0 +1,13 @@
+file,cell,target,outcome,first_grasp,grasp_t,first_target_in,first_alternative_in,source_done,contact_loss,regrasp
+dev/intact-0-0.json,original_A,alphabet_soup_1,stable,A,57,131,,131,False,False
+dev/intact-0-0.json,original_B,salad_dressing_1,fail_no_touch,A,57,,131,131,False,False
+dev/intact-0-0.json,swapped_A,alphabet_soup_1,fail_no_touch,B,89,,,,False,False
+dev/intact-0-0.json,swapped_B,salad_dressing_1,lift_unstable,B,89,,,,True,False
+dev/smol-0-0.json,original_A,alphabet_soup_1,stable,A,53,127,,127,False,False
+dev/smol-0-0.json,original_B,salad_dressing_1,fail_no_touch,A,131,,279,279,False,False
+dev/smol-0-0.json,swapped_A,alphabet_soup_1,fail_no_touch,B,87,,153,,False,False
+dev/smol-0-0.json,swapped_B,salad_dressing_1,fail_touch_no_hold,none,,,,,False,False
+dev/oft-0-0.json,original_A,alphabet_soup_1,stable,A,55,128,,128,False,False
+dev/oft-0-0.json,original_B,salad_dressing_1,fail_no_touch,A,56,,131,131,False,False
+dev/oft-0-0.json,swapped_A,alphabet_soup_1,fail_no_touch,B,52,,126,,False,False
+dev/oft-0-0.json,swapped_B,salad_dressing_1,stable,B,52,127,,,False,False

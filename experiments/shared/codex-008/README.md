@@ -14,6 +14,8 @@
 
 ## 接入顺序
 
+PEAR 的[环境提示](https://github.com/mit-han-lab/pear/blob/ee0deca897028af5979226733fbb47ee6135cf7b/pear/envs/libero/environment_prompt.md)把继续收到观测当作尚未完成的证据，固定窗口须移除这项承诺。还要记录相机旋转、左右词改写与控制器是否调用额外的物理刷新。官方[部署说明](https://github.com/mit-han-lab/pear/blob/ee0deca897028af5979226733fbb47ee6135cf7b/examples/models/qwen3_8_27b_pear/deploy/README.md)列出了 RTX 5090 的 NVFP4 权重和 FP8 KV 缓存组合。本轮未安装该服务，也未验证量化影响。
+
 1. **直接输出位姿的 RUA**：优先适配 [PEAR 的 LIBERO 环境](https://github.com/mit-han-lab/pear/blob/ee0deca897028af5979226733fbb47ee6135cf7b/pear/envs/libero/env.py)和[控制器](https://github.com/mit-han-lab/pear/blob/ee0deca897028af5979226733fbb47ee6135cf7b/pear/envs/libero/controller.py)。该版本从源任务取语言，控制器在环境 done 时返回。四格改用当前指令，屏蔽原任务奖励、done 及其派生提示和提前退出。逐子步记录 007 事件；先验坐标系、角度单位、夹口、碰撞停滞、耗尽及指令替换。保留其控制器的额外本体需求，披露它与简化位置请求的差异。未做这些检查前不能称为 PEAR 复现。
 2. **代码或工具型 RUA**：第一版只允许生成同一组结构化请求，按受限接口变体报告。若引入深度、标定、视觉定位器、规划器或抓取技能，逐项登记，按独立权限组报告。真值工具仅作诊断上界。不能把受限变体成绩当作原生代码系统成绩。
 3. **能力归因**：完整系统在同一组初态和预算下对比；再固定模型、观测和工具，替换控制器，或固定同一控制器替换决策模型。报告到达各阶段的比例及条件转化。自然轨迹未到抓持的样本不能证明运输差。后续从相同的已抓稳状态接管，分别注入无扰动、滑脱和改令，观察目标选择、恢复及停止。任务恢复看外部结果，不要求模型输出思维过程。
