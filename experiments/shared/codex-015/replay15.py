@@ -25,7 +25,9 @@ def replay(env, ref, source, row, prefix, policy, early, record):
     assert policy.shape == (3,STEPS,7) and policy.dtype == np.float32
     assert np.isfinite(policy).all() and np.abs(policy).max() <= 1.000001
     assert policy[:,:h+40].tobytes() == early.tobytes()
+    terminal = {}
     for arm, a in zip('ABC', policy, strict=True):
+        terminal[arm] = []
         r = record['paths'][arm]
         cmd = a.copy()
         if arm in 'BC':
@@ -59,9 +61,12 @@ def replay(env, ref, source, row, prefix, policy, early, record):
                 if d.xpos[body,2] - start_z >= .05:
                     bits |= 32
                 observed.append(bits)
+                if len(observed) > STEPS - 10:
+                    terminal[arm].append({name: int(v) for name, v in sorted(mask.items())})
             if block is prefix:
                 assert state_hash(env.get_sim_state()) == record['state'] and target in held
         assert observed.hex() == r['events'] and states.hexdigest() == r['trace'], (row['cell'],arm)
+    return terminal
 
 
 def main():
@@ -72,6 +77,7 @@ def main():
     p.add_argument('task', type=int)
     p.add_argument('index', type=int)
     p.add_argument('cell', choices=['original_A','original_B','swapped_A','swapped_B'])
+    p.add_argument('--contacts', type=Path, help='optional separate directory for terminal masks')
     args = p.parse_args()
     i, j, cell = args.task, args.index, args.cell
     assert __debug__ and (i,j) in groups(args.stage)
@@ -93,10 +99,18 @@ def main():
             return data[cell]
     env = make_env(task)
     try:
-        replay(env, ref, source, row, load(11,f'oracle-{i}-{j}-drop')[:110], load(15,stem), load(14,stem), record)
+        masks = replay(env, ref, source, row, load(11,f'oracle-{i}-{j}-drop')[:110], load(15,stem), load(14,stem), record)
     finally:
         env.close()
-    print(stem, cell, hashlib.sha256(raw).hexdigest(), flush=True)
+    sha = hashlib.sha256(raw).hexdigest()
+    if args.contacts is not None:
+        args.contacts.mkdir(parents=True, exist_ok=True)
+        out = args.contacts / f'{stem}-{cell}.json'
+        result = dict(stem=stem, cell=cell, sha=sha, target=record['target'], masks=masks)
+        tmp = out.with_suffix('.tmp')
+        tmp.write_bytes((json.dumps(result, separators=(',', ':')) + '\n').encode())
+        tmp.replace(out)
+    print(stem, cell, sha, flush=True)
 
 
 if __name__ == '__main__':

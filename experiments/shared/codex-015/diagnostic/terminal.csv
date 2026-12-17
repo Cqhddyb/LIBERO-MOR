@@ -1,0 +1,13 @@
+model,arm,subset,n,inside_clear,inside_target,inside_other_only,not_always_inside_clear,not_always_inside_target,not_always_inside_other_only,outside_after_first
+smol,A,all,48,28,2,8,3,7,0,
+smol,A,stable_lost,10,0,2,8,0,0,0,0
+smol,B,all,48,0,0,0,37,4,7,
+smol,B,stable_lost,0,0,0,0,0,0,0,0
+smol,C,all,48,0,0,0,36,4,8,
+smol,C,stable_lost,0,0,0,0,0,0,0,0
+oft,A,all,48,26,0,19,0,0,3,
+oft,A,stable_lost,22,0,0,19,0,0,3,3
+oft,B,all,48,5,1,0,24,9,9,
+oft,B,stable_lost,0,0,0,0,0,0,0,0
+oft,C,all,48,0,0,0,33,3,12,
+oft,C,stable_lost,0,0,0,0,0,0,0,0

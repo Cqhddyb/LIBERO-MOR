@@ -3,6 +3,7 @@ import unittest
 
 from events15 import ANY, IN, NEAR, HIGH, STEPS, encode, timeline
 from score15 import count_pair
+from terminal15 import inspect_window
 
 
 class Events(unittest.TestCase):
@@ -68,6 +69,36 @@ class Events(unittest.TestCase):
         s = count_pair([(1,1),(1,0),(1,0),(0,1),(0,0)])
         self.assertEqual(s['net_pp'],20)
         self.assertEqual((s['B_only'],s['C_only']),(2,1))
+
+
+class Terminal(unittest.TestCase):
+    def test_contact_type_partition(self):
+        trace = [IN]*STEPS
+        trace[-10] |= ANY
+        self.assertEqual(inspect_window(trace, 8), (10, False, True, 'inside_other_only', False))
+        trace[-1] |= ANY | 2
+        self.assertEqual(inspect_window(trace, 8), (10, False, True, 'inside_target', False))
+
+    def test_transient_outside_after_placement(self):
+        trace = [IN]*STEPS
+        trace[20] = 0  # H + 11, immediately after the first qualifying window.
+        trace[-2] |= ANY
+        self.assertEqual(inspect_window(trace, 10), (10, False, True, 'inside_other_only', True))
+
+    def test_outside_before_first_is_excluded(self):
+        trace = [0]*(STEPS-11) + [IN]*10 + [IN | ANY]
+        self.assertEqual(inspect_window(trace, 8), (226, False, True, 'inside_other_only', False))
+
+    def test_partial_terminal_window(self):
+        trace = [IN]*STEPS
+        trace[-10] = 0
+        self.assertEqual(inspect_window(trace, 8), (10, False, True, 'not_always_inside_clear', True))
+        trace[-10] = IN
+        self.assertEqual(inspect_window(trace, 8), (10, True, False, 'inside_clear', False))
+
+    def test_no_placement(self):
+        self.assertEqual(inspect_window([0]*STEPS, 8),
+                         (None, False, False, 'not_always_inside_clear', False))
 
 
 if __name__ == '__main__':
