@@ -1,0 +1,597 @@
+[
+  {
+    "model": "smol",
+    "task": 6,
+    "init": 0,
+    "cell": "swapped_A",
+    "category": "other_touch_only",
+    "target": "milk_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      }
+    ],
+    "counts": {
+      "tomato_sauce_1": 10
+    }
+  },
+  {
+    "model": "smol",
+    "task": 6,
+    "init": 1,
+    "cell": "original_A",
+    "category": "other_touch_only",
+    "target": "milk_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      }
+    ],
+    "counts": {
+      "tomato_sauce_1": 6
+    }
+  },
+  {
+    "model": "smol",
+    "task": 6,
+    "init": 1,
+    "cell": "swapped_A",
+    "category": "other_touch_only",
+    "target": "milk_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "tomato_sauce_1"
+        ]
+      }
+    ],
+    "counts": {
+      "tomato_sauce_1": 10
+    }
+  },
+  {
+    "model": "smol",
+    "task": 6,
+    "init": 2,
+    "cell": "swapped_A",
+    "category": "other_touch_only",
+    "target": "milk_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 10
+    }
+  },
+  {
+    "model": "oft",
+    "task": 6,
+    "init": 0,
+    "cell": "original_B",
+    "category": "other_touch_only",
+    "target": "cream_cheese_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": []
+      }
+    ],
+    "counts": {
+      "basket_1": 5
+    }
+  },
+  {
+    "model": "oft",
+    "task": 6,
+    "init": 0,
+    "cell": "swapped_B",
+    "category": "other_touch_only",
+    "target": "cream_cheese_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 5
+    }
+  },
+  {
+    "model": "oft",
+    "task": 6,
+    "init": 1,
+    "cell": "original_B",
+    "category": "other_touch_only",
+    "target": "cream_cheese_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 3
+    }
+  }
+]

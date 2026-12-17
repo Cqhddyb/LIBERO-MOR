@@ -1,0 +1,340 @@
+[
+  {
+    "model": "smol",
+    "task": 5,
+    "init": 2,
+    "cell": "original_A",
+    "category": "other_touch_only",
+    "target": "ketchup_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 6
+    }
+  },
+  {
+    "model": "smol",
+    "task": 5,
+    "init": 2,
+    "cell": "original_B",
+    "category": "other_touch_only",
+    "target": "bbq_sauce_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 10
+    }
+  },
+  {
+    "model": "smol",
+    "task": 5,
+    "init": 2,
+    "cell": "swapped_A",
+    "category": "other_touch_only",
+    "target": "ketchup_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": []
+      }
+    ],
+    "counts": {
+      "basket_1": 4
+    }
+  },
+  {
+    "model": "smol",
+    "task": 5,
+    "init": 2,
+    "cell": "swapped_B",
+    "category": "other_touch_only",
+    "target": "bbq_sauce_1",
+    "checks": {
+      "prefix": true,
+      "suffix": true,
+      "initial": true,
+      "state": true,
+      "inputs": true,
+      "events": true
+    },
+    "frames": [
+      {
+        "t": 271,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 272,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 273,
+        "inside": true,
+        "contacts": []
+      },
+      {
+        "t": 274,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 275,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 276,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 277,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 278,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 279,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      },
+      {
+        "t": 280,
+        "inside": true,
+        "contacts": [
+          "basket_1"
+        ]
+      }
+    ],
+    "counts": {
+      "basket_1": 7
+    }
+  }
+]
