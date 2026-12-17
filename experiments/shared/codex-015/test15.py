@@ -4,6 +4,7 @@ import unittest
 from events15 import ANY, IN, NEAR, HIGH, STEPS, encode, timeline
 from score15 import count_pair
 from terminal15 import inspect_window
+from contacts15 import classify
 
 
 class Events(unittest.TestCase):
@@ -99,6 +100,20 @@ class Terminal(unittest.TestCase):
     def test_no_placement(self):
         self.assertEqual(inspect_window([0]*STEPS, 8),
                          (None, False, False, 'not_always_inside_clear', False))
+
+
+class ContactIdentities(unittest.TestCase):
+    def test_mixed_contact_window(self):
+        masks = [{}]*7 + [{'food_1': 2}, {'basket_1': 1}, {'milk_1': 3}]
+        trace = [0]*(STEPS-3) + [ANY | 2, ANY, ANY]
+        self.assertEqual(classify('food_1', masks, trace), 'target_basket_other')
+        self.assertEqual(classify('food_1', [{}]*10, [0]*STEPS), 'none')
+
+    def test_contacts_must_match_events(self):
+        trace = [0]*(STEPS-1) + [ANY | 2]
+        for last in ({}, {'food_1': 1}, {'basket_1': 2}):
+            with self.assertRaises(AssertionError):
+                classify('food_1', [{}]*9+[last], trace)
 
 
 if __name__ == '__main__':

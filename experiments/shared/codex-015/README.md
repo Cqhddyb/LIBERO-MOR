@@ -28,6 +28,13 @@
 
 `outcomes.csv` 为附加描述，按表头从左至右只计入首个符合条件的类别。依次为最终稳定放置、曾稳定但未保持到终点、重新抬升但未稳定、重抓未重新抬升、触碰未重抓、接近未触碰、未接近也未触碰。事件可以跳过和重复。接触与高度阈值不能判定策略意图、显式监测或失败的内部原因。
 
+## 终点失分的补充核查
+
+在看到正式结果后另行登记了两项核查。它们使用原始的判据与分母，主表仍为 `primary.csv`。
+
+- [末窗分解](diagnostic/terminal.csv)的 `all` 覆盖全部轨迹。`stable_lost` 是曾连续十步达标但在结束时未保持的子集。`inside` 表示末十步始终在篮内，`not_always_inside` 表示至少一步不满足。`clear` 无接触，`target` 至少一次碰到目标，`other_only` 只碰到其他受监测物体。`outside_after_first` 仅统计 `stable_lost` 中从首次达标后到结束时至少一次未满足入篮谓词的轨迹。
+- [接触对象](diagnostic/contacts.csv)来自[末十步回放](diagnostic/contacts.jsonl)。每行对应一个条件，含三分支每步的物体名和左右指接触掩码，1 为左指、2 为右指、3 为双指。独立核对原事件中的目标掩码和任意接触位。`stable_lost_inside` 和 `stable_lost_outside` 按首次达标后是否始终满足入篮谓词，进一步拆分 `stable_lost`。前者始终满足，后者至少一步未满足。按整个末窗中接触过的对象类别组合对每条轨迹计数一次。`basket` 只含 `basket_1`，`other` 指除目标与篮子外的受监测物体。混合组合可能来自不同时间步。记录不含机械臂其他部件，不能凭接触判定碰撞造成损坏。
+
 ## 公开复算
 
 在仓库根目录用 Python 3.10+ 标准库运行，保留断言。默认只校验已有表格。`score15.py` 同时检查逐格 JSON 与 013、014 和 `audit.txt` 的关联。`crosscheck15.py` 直接对事件字节做滑动切片，独立核对首次和末步事件、各时间窗、分层、配对和首达时间。建议同时运行 [012–014 的复核](../codex-014/README.md#公开复核)。
@@ -39,6 +46,8 @@ for stage in dev diagnostic; do
   python -B "$d/score15.py" "$stage"
   python -B "$d/crosscheck15.py" "$stage"
   python -B "$d/outcomes15.py" "$stage"
+  python -B "$d/terminal15.py" "$stage"
+  python -B "$d/contacts15.py" "$stage"
 done
 ```
 
@@ -64,11 +73,12 @@ done
 for pair in "${pairs[@]}"; do
   for model in smol oft; do
     for cell in original_A original_B swapped_A swapped_B; do
-      CUDA_VISIBLE_DEVICES='' "$PY_INTACT" "$d/replay15.py" "$root" "$stage" "$model" "${pair%:*}" "${pair#*:}" "$cell" | grep -E '^(smol|oft)-'
+      CUDA_VISIBLE_DEVICES='' "$PY_INTACT" "$d/replay15.py" "$root" "$stage" "$model" "${pair%:*}" "${pair#*:}" "$cell" --contacts "$out/masks" | grep -E '^(smol|oft)-'
     done
   done
 done > "$out/audit.tmp"
 LC_ALL=C sort "$out/audit.tmp" > "$out/audit.txt"
+LC_ALL=C sort "$out/masks"/*.json > "$out/contacts.jsonl"
 ```
 
-在专用复算副本中把生成的 JSON 和 `audit.txt` 放入 `codex-015/$stage`，保留同批次 013、014 记录。在 `score15.py` 和 `outcomes15.py` 的阶段名后加 `--write` 生成各 CSV，再执行公开复算。不要把连续动作文件或模型权重提交到共享目录。
+在专用复算副本中把生成的组 JSON、`contacts.jsonl` 和 `audit.txt` 放入 `codex-015/$stage`，保留同批次 013、014 记录。依次在 `score15.py`、`outcomes15.py`、`terminal15.py` 和 `contacts15.py` 的阶段名后加 `--write` 生成各 CSV，再执行公开复算。不要把连续动作文件或模型权重提交到共享目录。
