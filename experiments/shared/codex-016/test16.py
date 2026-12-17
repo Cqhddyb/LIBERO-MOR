@@ -1,6 +1,7 @@
 """Synthetic checks for the container exception and feedback comparisons."""
 import unittest
-from score16 import classify, count_pair, first_run, motion
+from score16 import classify, count_pair, first_run
+from release_scores import release_scores
 
 
 def score(tail):
@@ -52,6 +53,39 @@ class Scores(unittest.TestCase):
 
     def test_reset_on_gap(self):
         self.assertEqual(first_run([True]*9+[False]+[True]*10),20)
+
+
+class NamedObjects(unittest.TestCase):
+    def test_receivers_are_task_specific(self):
+        frames = [{'tray_2': 2}]*10
+        no = release_scores([True]*10, frames, target='milk_1')
+        yes = release_scores([True]*10, frames, target='milk_1', allowed_receivers={'tray_2'})
+        self.assertFalse(no['relaxed'])
+        self.assertTrue(yes['relaxed_only'])
+        self.assertEqual(yes['contact_steps'], {'tray_2': 10})
+
+    def test_mixed_receivers(self):
+        frames = [{'tray_2': 1}]*9 + [{'tray_2': 1, 'spill_1': 2}]
+        r = release_scores([True]*10, frames, target='milk_1', allowed_receivers={'tray_2'})
+        self.assertFalse(r['relaxed'])
+        self.assertEqual(r['disallowed'], ['spill_1'])
+
+    def test_missing_or_malformed_frame(self):
+        for tail in ([], [None], [{'tray_2': 0}], [{'tray_2': True}]):
+            with self.assertRaises(ValueError):
+                release_scores([True]*10, [{}]*9+tail, target='milk_1')
+        with self.assertRaises(ValueError):
+            release_scores([True]*9+[None], [{}]*10, target='milk_1')
+
+    def test_cannot_allow_target(self):
+        with self.assertRaises(ValueError):
+            release_scores([True]*10, [{}]*10, target='milk_1', allowed_receivers={'milk_1'})
+
+    def test_held_object_fails(self):
+        frames = [{}]*9 + [{'milk_1': 3}]
+        r = release_scores([True]*10, frames, target='milk_1', allowed_receivers={'tray_2'})
+        self.assertTrue(r['goal_maintained'])
+        self.assertFalse(r['relaxed'])
 
 
 if __name__ == '__main__':
