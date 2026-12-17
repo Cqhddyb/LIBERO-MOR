@@ -1,0 +1,10 @@
+model,subset,n,entry,inside,strict,relaxed,relaxed_only,strict_first,relaxed_first,outside_later,target_last10,basket_last10,other_last10
+intact,all,4,1,1,1,1,0,1,1,0,0,0,0
+intact,init0_2,4,1,1,1,1,0,1,1,0,0,0,0
+intact,task_0,4,1,1,1,1,0,1,1,0,0,0,0
+smol,all,4,1,1,1,1,0,1,1,0,0,0,1
+smol,init0_2,4,1,1,1,1,0,1,1,0,0,0,1
+smol,task_0,4,1,1,1,1,0,1,1,0,0,0,1
+oft,all,4,2,2,2,2,0,2,2,0,0,0,0
+oft,init0_2,4,2,2,2,2,0,2,2,0,0,0,0
+oft,task_0,4,2,2,2,2,0,2,2,0,0,0,0
