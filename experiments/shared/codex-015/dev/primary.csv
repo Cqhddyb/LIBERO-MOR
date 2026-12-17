@@ -1,0 +1,9 @@
+model,subset,A,B,C,n,both,B_only,C_only,neither,net_pp
+smol,all,3,0,0,4,0,0,0,4,0.0
+smol,task_0,3,0,0,4,0,0,0,4,0.0
+smol,confirmed,2,0,0,2,0,0,0,2,0.0
+smol,unresolved,1,0,0,2,0,0,0,2,0.0
+oft,all,3,0,0,4,0,0,0,4,0.0
+oft,task_0,3,0,0,4,0,0,0,4,0.0
+oft,confirmed,1,0,0,2,0,0,0,2,0.0
+oft,unresolved,2,0,0,2,0,0,0,2,0.0
