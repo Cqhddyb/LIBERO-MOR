@@ -208,7 +208,6 @@ class Bridge:
             self.rejected_calls += 1
             self.last_op = req.get("op") if isinstance(req, dict) else None
             raise
-
     def dispatch(self, req):
         """Return a structured rejection suitable for a tool-facing agent loop."""
         try:
