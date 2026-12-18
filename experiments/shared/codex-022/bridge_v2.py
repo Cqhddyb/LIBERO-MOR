@@ -220,4 +220,3 @@ class Bridge:
                 "remaining": self.budget - self.steps,
                 "observation": self.observation(),
             }
-
