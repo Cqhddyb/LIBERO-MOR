@@ -131,7 +131,8 @@ def main() -> int:
         result["adapter_diagnostics"] = diagnostics
         modules = policy.get_probe_modules()
         result["probe_modules"] = sorted(modules)
-        if set(modules) != {"C1", "C2", "C3"}:
+        expected_modules = {"C1_vision_encoder", "C2_vlm_fusion", "C3_action_head_in"}
+        if set(modules) != expected_modules:
             raise RuntimeError(f"unexpected probe modules: {sorted(modules)}")
 
         base = observation(args.seed)
