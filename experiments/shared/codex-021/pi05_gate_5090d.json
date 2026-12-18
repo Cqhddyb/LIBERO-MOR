@@ -1,0 +1,130 @@
+{
+  "adapter_diagnostics": {
+    "discrete_state_input": false,
+    "norm_stats_ref": "assets/physical-intelligence/libero/norm_stats.json",
+    "replan_horizon": 5,
+    "tokenizer_max_length": 200
+  },
+  "checkpoint_config_sha256": "5c2728c53f4b33ee16380140f303713fdb5df78a8d26ee1489ace374fc54327a",
+  "checkpoint_public_id": "gs://openpi-assets/checkpoints/pi05_libero",
+  "config": {
+    "action_dim": 32,
+    "action_expert_variant": "gemma_300m",
+    "action_horizon": 10,
+    "paligemma_variant": "gemma_2b",
+    "precision": "bfloat16"
+  },
+  "criteria": {
+    "determinism_max_abs_diff": 1e-06,
+    "expected_native_chunk": [
+      10,
+      7
+    ],
+    "expected_proprio_nc": 0.0,
+    "expected_replan_horizon": 5
+  },
+  "cuda_visible_devices": "1",
+  "device": "cuda:0",
+  "gates": {
+    "construction": true,
+    "determinism": true,
+    "resource": true,
+    "scheduling": true,
+    "shape": true,
+    "vision_only_nc": true,
+    "visual_streams_consumed": true
+  },
+  "gpu_name": "NVIDIA GeForce RTX 5090 D",
+  "load_latency_ms": 41883.207,
+  "pass": true,
+  "probe_modules": [
+    "C1_vision_encoder",
+    "C2_vlm_fusion",
+    "C3_action_head_in"
+  ],
+  "scheduling": {
+    "action_shapes": [
+      [
+        7
+      ],
+      [
+        7
+      ],
+      [
+        7
+      ],
+      [
+        7
+      ],
+      [
+        7
+      ],
+      [
+        7
+      ]
+    ],
+    "first_five_finite": true,
+    "inference_calls_for_six_actions": 2,
+    "queue_sizes_after_each_action": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      4
+    ],
+    "sixth_finite": true
+  },
+  "schema": "codex-018-pi05-gate-v1",
+  "seed": 18018,
+  "stateless": {
+    "base_action_sha256": "69a5dfed7e3819ccc1273a13ea0137a1ec7223082bde597e0806e6fd7ea255b9",
+    "base_finite": true,
+    "base_range": [
+      -0.9955710172653198,
+      0.9893448352813721
+    ],
+    "base_shape": [
+      10,
+      7
+    ],
+    "external_zero_action_max_abs_diff": 1.990460991859436,
+    "external_zero_feature_max_abs_diff": {
+      "C1_vision_encoder": 1.413050651550293,
+      "C2_vlm_fusion": 0.9974431991577148,
+      "C3_action_head_in": 1.0091797411441803
+    },
+    "latency_ms": [
+      560.953,
+      151.013,
+      149.694,
+      149.424,
+      149.054
+    ],
+    "proprio_zero_action_max_abs_diff": 0.0,
+    "proprio_zero_feature_max_abs_diff": {
+      "C1_vision_encoder": 0.0,
+      "C2_vlm_fusion": 0.0,
+      "C3_action_head_in": 0.0
+    },
+    "repeat_action_max_abs_diff": 0.0,
+    "repeat_feature_max_abs_diff": {
+      "C1_vision_encoder": 0.0,
+      "C2_vlm_fusion": 0.0,
+      "C3_action_head_in": 0.0
+    },
+    "wrist_zero_action_max_abs_diff": 1.9846733808517456,
+    "wrist_zero_feature_max_abs_diff": {
+      "C1_vision_encoder": 1.5308723449707031,
+      "C2_vlm_fusion": 0.4336361885070801,
+      "C3_action_head_in": 0.6309570446610451
+    }
+  },
+  "torch_version": "2.11.0+cu130",
+  "upstream_commit": "215abfb",
+  "vram": {
+    "allocated_gb": 6.98,
+    "peak_gb": 7.121,
+    "total_gb": 31.357
+  }
+}

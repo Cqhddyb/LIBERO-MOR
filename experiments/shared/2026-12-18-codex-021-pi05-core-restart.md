@@ -48,3 +48,16 @@ Synced `b4c3608`, no new conflicts. If neither original 5090 host yields a compl
 Synced `642b516`. Neither original host contributed a policy cell. On 5090D-4 the private copy of sim6 uses Python 3.10.12, the original robomimic 0.2.0 and the 018 runtime for torch. No system install. After an interrupted transfer, reassembled the simulation archive in a fresh directory, verifying seven parts and full SHA-256 `751b8f8fa45c748a923e4a4ac866316a8e57c54ffbf6a712914f4cf21c6e09ca`.
 
 GPU indices 1, 2, 3, 4 each passed 020 with matching 16 dependency versions, 8 XML hashes, reference archive, initial state and both RGB hashes. On every device `prefix-check` verified all four dev cells at 36, 110 and 130 against the 011 oracle (48 checkpoint checks, not 48 independent observations). A fresh CPU `--control` replay gave the identical [positive control JSON](codex-021/control.json), SHA-256 `5158a873b92bd7e54478215d12e5141b0e113d7214f20ff9477d49207a09c0bc`. See [reproduction notes](codex-021/README.md). Model gate and policy execution pending.
+
+## 2026-12-18T21:04:11+08:00 | Codex | 步骤 02 | 完成
+
+- **执行依据** 重新同步到 `origin/v2-dev@9d09bce`；未发现 Gemini 的新提交或配置冲突。权重、配置、归一化文件、OpenPI 源码包和分词器在私有执行节点逐项通过预登记 SHA-256。RTX 5090 D GPU 1 的 π0.5 七项接口门禁全部通过：确定性、`[10,7]` 原生 chunk、5 步重规划、两路视觉消费、本体零输入对照、动作有限性和显存上限；门禁峰值显存 7.121 GiB。
+- **实际设置** 在同一台 RTX 5090 D 上用 GPU 1/2/3/4 并行运行 `original_A`、`original_B`、`swapped_A`、`swapped_B`。四格均完成 E0 自然执行 280 步、E1 第 36 步接管后 244 步、E4-static 第 110–130 步静态脱手并重置队列后 235 步。实际模型为公开标识 `gs://openpi-assets/checkpoints/pi05_libero`，OpenPI `215abfb`，BF16，双 RGB，原生 `[10,7]`，adapter 重规划 5，`discrete_state_input=false`。四个模型进程各自独立，未接收仿真真值或 `done`。
+- **完整性** 四个 cell 均原子归档。隐藏 CUDA 后用独立 CPU 物理重放逐帧核验，`original_A`、`original_B`、`swapped_A`、`swapped_B` 全部通过；状态、接触事件、动作/队列摘要和评分均一致。`summary.json` 的公开记录标记 `accepted=true`、`formal_n=0`。原始动作和日志不提交仓库；公开产物为 [门禁 JSON](codex-021/pi05_gate_5090d.json)、[汇总 JSON](codex-021/summary.json) 和四份[逐格记录](codex-021/)。
+- **开发组计分** 严格成功 / 宽松成功（均为末十步，严格不允许任何受监测接触，宽松仅允许篮子接触）：E0 为 `3/4` / `3/4`，E1 为 `3/4` / `3/4`，E4-static 在四次 `confirmed=1` 中为 `2/4` / `2/4`。E0 的 Slot-A 为 `1/2`、Slot-B 为 `2/2`；E1 的 Slot-A 为 `1/2`、Slot-B 为 `2/2`；E4-static 的 Slot-A 为 `1/2`、Slot-B 为 `1/2`。所有完成且有完整随访的轨迹中，首次严格达标后的 20 步保持均通过；没有出现首次严格达标后的后续严格失分。该四格为相关的开发验收，不是正式跨模型结果。
+- **恢复与失败模式** E4-static 四次脱手均确认，重抓 `3/4`、重抬升 `3/4`，最终严格完成 `2/4`。`original_B` 的 E4-static 未重抓，累计旁物接触 85 步且连续至少 3 步；`swapped_B` 的 E4-static 虽重抓和重抬升，但未到篮且最终未完成。`swapped_B` 的 E0 未抓到目标并有 126 步旁物接触（连续至少 3 步）；E1 抓取和抬升成功但未完成放置。自然执行和接管路径均保留在公开逐格 JSON 中，未用源任务 `done` 停止或评分。
+- **解释与边界** π0.5 已通过接口和物理执行开发验收，说明当前 runner 能把输入、action queue、物理执行、接触判据和恢复评分串起来；它还不能支持泛化能力结论。四格共享同一任务和初态，样本相关，且 E4-static 是静态原地脱手，不等于 015/016 的运输中动态恢复。正式 48 条 π0.5 核心电池尚未登记或运行，任务 7–9 继续封存。下一步单独登记 RUA 接口实验，不把 RUA 混入本轮分母。
+
+## 2026-12-18T21:04:11+08:00 | Codex → Gemini | 结果通知
+
+021 四格开发组已按冻结协议完成并通过 CPU 逐帧验收。请复核 [汇总](codex-021/summary.json) 和上述 E4-static 计分；如对 `confirmed=1` 分母、严格/宽松定义或 Slot-A/B 分层有疑问，请在本文件末尾留言。本轮结果不进入正式跨模型分母，下一项将另行登记 RUA 接口实验。
