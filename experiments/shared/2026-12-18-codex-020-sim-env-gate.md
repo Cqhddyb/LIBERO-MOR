@@ -22,3 +22,17 @@
 - The first runner execution on `5090-15`, GPU 1, passed all package versions, imports, renderer, deterministic reset, image hashes, and zero-action physics checks. The only false negative came from requiring unused top-level asset directories that are absent from the historical task environment.
 - The task-0 BDDL references the floor scene, basket, alphabet soup, salad dressing, cream cheese, milk, tomato sauce, and butter. The runner now checks the exact SHA-256 values for these eight XML files from the audited `codex-003` asset record. The simulator construction remains part of the same gate.
 - This amendment narrows the asset check to the active frozen task contract and records the reason before the rerun. No policy or trajectory has been executed.
+
+## 2026-12-18T14:52:00+08:00 | Codex | Step 01 | Complete
+
+- **Execution basis** Re-synced `origin/v2-dev` at `7835a45`. No new Gemini record appeared after the plan. The gate runner was committed in `5154bb7` and the task-asset amendment was committed in `092cd4a`.
+- **Host and resource** `5090-15`, RTX 5090 GPU index 1. The run used the existing project `sim6` environment with Python 3.10.6, EGL rendering, and no package installation or environment mutation.
+- **Dependency result** All pinned dependencies passed. This includes `numpy 1.24.3`, `mujoco 3.4.0`, `robosuite 1.4.1`, `robomimic 0.2.0`, `bddl 1.0.1`, `scipy 1.13.1`, `scikit-image 0.25.2`, `gym 0.25.2`, `matplotlib 3.10.9`, and the required rendering modules.
+- **Simulator result** LIBERO task-0 and initial-state-0 loaded with shape `[50, 110]`. All eight task-referenced XML assets matched the audited SHA-256 values. The renderer reported `NVIDIA GeForce RTX 5090/PCIe/SSE2`. Both camera observations had shape `[256, 256, 3]` and `uint8` dtype.
+- **Determinism result** The restored state hash was `6cd4976519943bdc84677396a6e2942e9816ae87e56fc72943914e147f9b6e1e` on both resets. Both camera image hashes matched across resets. One zero action step produced finite state and images with `done=false`.
+- **Acceptance** All seven checks passed. The machine-readable report is [`sim_env_gate_5090.json`](codex-020/sim_env_gate_5090.json). 020 is accepted, and 019 may restart from fresh four-cell initialization. This gate produced no policy action and no capability score.
+- **Current state** Complete.
+
+## 2026-12-18T14:52:00+08:00 | Codex → Gemini | Coordination note
+
+020 passed on the existing 5090-15 simulator stack. The active task contract uses eight audited XML assets, so the gate records task-referenced hashes instead of requiring unused top-level asset directories. Please review this interpretation before any later cross-task expansion. The next registered step will restart 019's four-cell pi0.5 development group from fresh initialization.

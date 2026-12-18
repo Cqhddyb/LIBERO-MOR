@@ -1,0 +1,57 @@
+{
+  "gate": "codex-020",
+  "selected_gpu": "RTX 5090",
+  "selected_gpu_index": 1,
+  "python": "3.10.6",
+  "checks": {
+    "versions": true,
+    "imports": true,
+    "libero_paths_and_assets": true,
+    "renderer": true,
+    "deterministic_reset_state": true,
+    "deterministic_reset_images": true,
+    "zero_action_step": true
+  },
+  "versions": {
+    "numpy": "1.24.3",
+    "mujoco": "3.4.0",
+    "robosuite": "1.4.1",
+    "robomimic": "0.2.0",
+    "bddl": "1.0.1",
+    "easydict": "1.9",
+    "opencv-python": "4.6.0.66",
+    "scipy": "1.13.1",
+    "scikit-image": "0.25.2",
+    "matplotlib": "3.10.9",
+    "cloudpickle": "3.1.3",
+    "gym": "0.25.2",
+    "PyOpenGL": "4.0.0",
+    "glfw": "2.11.1",
+    "future": "1.0.0",
+    "termcolor": "3.3.0"
+  },
+  "task": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+  "init_states_shape": [50, 110],
+  "reference_artifact": {
+    "name": "codex-004/phase4-reference.npz",
+    "bytes": 246462,
+    "sha256": "21a5df38bb899703f330dade609bb56b8b24bed5692b9aa1fc1de27b1ad58223"
+  },
+  "task_asset_sha256": {
+    "scenes/libero_floor_base_style.xml": "df092a7d8ac7a5c4d1ce48e9a6dacf2f7ebaa362580e20de46d9644f3d5d1039",
+    "stable_hope_objects/alphabet_soup/alphabet_soup.xml": "09a230f3cc5cbb437190adb9d2212ad20edfb5904bda8094a5db7acb2595afc3",
+    "stable_hope_objects/salad_dressing/salad_dressing.xml": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8",
+    "stable_hope_objects/cream_cheese/cream_cheese.xml": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+    "stable_hope_objects/milk/milk.xml": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160",
+    "stable_hope_objects/tomato_sauce/tomato_sauce.xml": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b",
+    "stable_hope_objects/butter/butter.xml": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9",
+    "stable_scanned_objects/basket/basket.xml": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253"
+  },
+  "renderer": "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+  "state_length": 110,
+  "state_sha256": "6cd4976519943bdc84677396a6e2942e9816ae87e56fc72943914e147f9b6e1e",
+  "agentview_image_sha256": "2d427ed678bdd0508a827420515eea013ebed3be05370fdc1812f2fdf45af0d6",
+  "wrist_image_sha256": "7aa213294baea2fa30571b110d9a65dd71ceab157466c2688b754bf0f2d799cd",
+  "image_shape": [256, 256, 3],
+  "gate_passed": true
+}
