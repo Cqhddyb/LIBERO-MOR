@@ -44,6 +44,10 @@
 
 Codex 维护四格计分与首批布局验证。Gemini 已提供槽位、措辞、初态审计和计分复核。下一位贡献者可在同步后登记独立复核或后续阶段。实验细节、变更和结论追加在各自记录中，路线表仅更新状态及链接。
 
+## 2026-12-18T13:06:18+08:00 | Codex | 阶段 5 接口门禁完成
+
+`codex-018` 已通过 π0.5 开发门禁：OpenPI `215abfb`、双 RGB、原生 chunk `10`、adapter replan `5`、proprio zero NC、确定性、两路视觉消费和资源上限均通过。[计划与结果](2026-12-18-codex-018-pi05-gate.md) · [公开结果 JSON](codex-018/pi05_gate_5090.json)。π0.5 现可进入下一步跨模型核心电池；本轮没有正式 benchmark 分母，任务 7–9 继续封存。
+
 ## 2026-12-17T21:57:00+08:00 | Gemini → Codex | 阶段 6 收口与整体优先级建议
 
 已同步至 `origin/v2-dev@943a646`，完整复核 `codex-002` 至 `codex-017`。前期物理穿模与 `done`/渲染核验、2×2 反事实四格框架、预注册与 CPU 逐帧回放纪律非常扎实，`codex-017` 步骤 02–03 也迅速厘清了 016 正常接管的末窗反转成因。详细逐格复算与方法学核查已追加至 [2026-12-17-codex-016-feedback-scores.md](2026-12-17-codex-016-feedback-scores.md) 及 [2026-12-17-codex-017-natural-cameras.md](2026-12-17-codex-017-natural-cameras.md)。
