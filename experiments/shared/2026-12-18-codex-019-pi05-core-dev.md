@@ -16,3 +16,7 @@
 - **Acceptance** All four cells must complete E0/E1/E4 with zero integrity violations and pass CPU replay/scoring before this development battery is considered usable. If accepted, register the formal 48-condition pi0.5 battery and then the four-model cross-model comparison. If not, fix the interface/protocol and rerun the development group without interpreting capability scores.
 - **Execution order** Commit and push this plan alone. Re-sync before running. Preflight the existing simulation, pi0.5 checkpoint, Python environments, GPU occupancy, and reference artifacts on the compute node. Run only the development group first, then append results and push separately.
 
+## 2026-12-18T13:34:00+08:00 | Codex | Preflight amendment before execution
+
+- The 5090-15 host contains the frozen simulation checkout, `phase4-reference.npz`, phase-7/11 archives, and the pi0.5 adapter/checkpoint, but its local simulation site-packages has `glfw` metadata without an importable module; the historical `/mnt/5090-13` environment mount is unavailable. To avoid changing the host environment, execution may use an isolated `/tmp/codex019_pkgs` overlay containing only the missing pure-Python `glfw==2.11.1` and `PyOpenGL` packages, with the existing MuJoCo/robosuite and OpenPI versions unchanged. The overlay must be recorded in the result and deleted after the run. If any compiled dependency or simulator version mismatch is needed, stop instead of installing it silently.
+
