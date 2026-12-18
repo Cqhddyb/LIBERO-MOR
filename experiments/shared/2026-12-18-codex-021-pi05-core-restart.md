@@ -42,3 +42,9 @@ Check the original 004 RTX 4090 host (4090-10, idle card) as an alternative, sta
 ## 2026-12-18T19:39:45+08:00 | Codex | Alternate 5090-class deployment plan
 
 Synced `b4c3608`, no new conflicts. If neither original 5090 host yields a completed cell, use the same-CPU RTX 5090 D host 5090D-4 with idle devices (prefer 1-4). A private copy of the existing simulation stack and OpenPI environment is permitted, Python 3.10.12. Keep the 020 package, state, image, reference, asset and 011 checkpoint gates unchanged; accept the explicitly named renderer. Validate 018 on the new device class before scoring. If multiple cards pass 020, use one process pair per cell on separate idle cards in parallel; require one GPU class, identical policy and physics contracts across all four. Stop on a failed check. Do not mix nodes or duplicate completed cells. Raw trajectories remain private. No change to probes or scoring.
+
+## 2026-12-18T19:59:00+08:00 | Codex | Alternate host preflight
+
+Synced `642b516`. Neither original host contributed a policy cell. On 5090D-4 the private copy of sim6 uses Python 3.10.12, the original robomimic 0.2.0 and the 018 runtime for torch. No system install. After an interrupted transfer, reassembled the simulation archive in a fresh directory, verifying seven parts and full SHA-256 `751b8f8fa45c748a923e4a4ac866316a8e57c54ffbf6a712914f4cf21c6e09ca`.
+
+GPU indices 1, 2, 3, 4 each passed 020 with matching 16 dependency versions, 8 XML hashes, reference archive, initial state and both RGB hashes. On every device `prefix-check` verified all four dev cells at 36, 110 and 130 against the 011 oracle (48 checkpoint checks, not 48 independent observations). A fresh CPU `--control` replay gave the identical [positive control JSON](codex-021/control.json), SHA-256 `5158a873b92bd7e54478215d12e5141b0e113d7214f20ff9477d49207a09c0bc`. See [reproduction notes](codex-021/README.md). Model gate and policy execution pending.
