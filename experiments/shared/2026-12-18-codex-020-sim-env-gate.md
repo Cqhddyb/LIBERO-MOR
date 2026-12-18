@@ -16,3 +16,9 @@
 ## 2026-12-18T14:10:00+08:00 | Codex | Step 01 | Status
 
 - **State** Plan registered. Execution has not started.
+
+## 2026-12-18T14:42:00+08:00 | Codex | Step 01 | Gate-criteria amendment before rerun
+
+- The first runner execution on `5090-15`, GPU 1, passed all package versions, imports, renderer, deterministic reset, image hashes, and zero-action physics checks. The only false negative came from requiring unused top-level asset directories that are absent from the historical task environment.
+- The task-0 BDDL references the floor scene, basket, alphabet soup, salad dressing, cream cheese, milk, tomato sauce, and butter. The runner now checks the exact SHA-256 values for these eight XML files from the audited `codex-003` asset record. The simulator construction remains part of the same gate.
+- This amendment narrows the asset check to the active frozen task contract and records the reason before the rerun. No policy or trajectory has been executed.

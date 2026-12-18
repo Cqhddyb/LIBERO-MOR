@@ -38,10 +38,16 @@ MODULES = (
     "cv2", "scipy", "skimage", "matplotlib", "cloudpickle", "gym",
     "OpenGL", "glfw", "future", "termcolor", "libero",
 )
-ASSET_DIRS = (
-    "scenes", "textures", "stable_scanned_objects", "stable_hope_objects",
-    "articulated_objects", "turbosquid_objects", "new_objects",
-)
+TASK_ASSET_SHA256 = {
+    "scenes/libero_floor_base_style.xml": "df092a7d8ac7a5c4d1ce48e9a6dacf2f7ebaa362580e20de46d9644f3d5d1039",
+    "stable_hope_objects/alphabet_soup/alphabet_soup.xml": "09a230f3cc5cbb437190adb9d2212ad20edfb5904bda8094a5db7acb2595afc3",
+    "stable_hope_objects/salad_dressing/salad_dressing.xml": "dfc46d9f59fce1f814a80d1bd476d93216e8b16489e1761e8f5506e5f30980c8",
+    "stable_hope_objects/cream_cheese/cream_cheese.xml": "a1bbeb0321d9d20d723aca62baa54f6012bf74c0af5d4f767a58ca0cdde50d95",
+    "stable_hope_objects/milk/milk.xml": "41febcc4121fae47a42f2e667a6b18f722b3feb863241b4533613672c36ad160",
+    "stable_hope_objects/tomato_sauce/tomato_sauce.xml": "b13d88bc065d04481150832581812bd0cbc9e4c0efcabccda2dc8d58654ee32b",
+    "stable_hope_objects/butter/butter.xml": "2d0d3ffd627243007e8bd8106140f9b5abbf6115a30a59c21405e8c26ffb8aa9",
+    "stable_scanned_objects/basket/basket.xml": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253",
+}
 
 
 def digest(value: np.ndarray) -> str:
@@ -116,15 +122,24 @@ def main() -> int:
         bddl_path = Path(benchmark.get_task_bddl_file_path(0))
         init_path = Path(benchmark.get_task_init_states_file_path(0))
         init_states = np.asarray(benchmark.get_task_init_states(0), dtype=np.float64)
-        asset_dirs = {name: (assets_root / name).is_dir() for name in ASSET_DIRS}
+        asset_files = {}
+        for relative, expected in TASK_ASSET_SHA256.items():
+            path = assets_root / relative
+            actual = digest(np.frombuffer(path.read_bytes(), dtype=np.uint8)) if path.is_file() else None
+            asset_files[relative] = {
+                "exists": path.is_file(),
+                "sha256": actual,
+                "expected_sha256": expected,
+                "matches": actual == expected,
+            }
         result["libero"] = {
             "paths": {"bddl": str(bddl_path), "init_states": str(init_path), "assets": str(assets_root)},
             "task": task._asdict(),
             "init_shape": list(init_states.shape),
-            "required_asset_dirs": asset_dirs,
+            "task_asset_files": asset_files,
         }
         result["checks"]["libero_paths_and_assets"] = bool(
-            bddl_path.is_file() and init_path.is_file() and all(asset_dirs.values())
+            bddl_path.is_file() and init_path.is_file() and all(item["matches"] for item in asset_files.values())
         )
 
         env = OffScreenRenderEnv(
