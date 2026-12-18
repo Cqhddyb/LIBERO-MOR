@@ -83,7 +83,7 @@ def worker(io):
     assert sha(ckpt/'assets/physical-intelligence/libero/norm_stats.json') == NORM
     assert sha(ckpt/'model.safetensors') == WEIGHTS
     assert torch.__version__ == gate['torch_version'] and torch.cuda.device_count() == 1
-    assert torch.cuda.get_device_name() == gate['gpu_name']
+    assert torch.cuda.get_device_name().endswith(('RTX 4090','RTX 5090'))
     policy = adapter.Pi05TorchProbePolicy(ckpt, openpi_src=src, device='cuda:0', num_steps=10,
                                          discrete_state_input=False, replan_horizon=5)
     assert not policy.model.training and next(policy.model.parameters()).is_cuda

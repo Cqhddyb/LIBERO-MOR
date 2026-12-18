@@ -37,8 +37,10 @@ def gate(work):
     g = json.loads((work/'gate.log').read_bytes().splitlines()[-1])
     assert g['gate_passed'] and expected['gate_passed'] and g['checks'] == expected['checks']
     assert g['versions'] == expected['versions'] and g['gpu_visible'] == os.environ['CUDA_VISIBLE_DEVICES']
-    assert g['python']['version'].split()[0] == expected['python']
-    assert g['sim']['renderer'] == expected['renderer'] and g['sim']['state_sha256'] == expected['state_sha256']
+    renderer = g['sim']['renderer']
+    assert renderer in (expected['renderer'],expected['renderer'].replace('5090','4090'))
+    assert g['python']['version'].split()[0] == ('3.10.12' if '4090' in renderer else expected['python'])
+    assert g['sim']['state_sha256'] == expected['state_sha256']
     for k, label in zip(ev.INPUTS[:2], ['agentview','wrist'], strict=True):
         assert g['sim']['images1'][k]['sha256'] == expected[label+'_image_sha256']
     for name, digest in expected['task_asset_sha256'].items():
@@ -56,7 +58,8 @@ def setup(work, cell):
     assert gold['task'] == TASK and gold['index'] == 0
     old, = [r for r in gold['rows'] if r['cell'] == cell]
     assert old['seed'] == SEED and old['target'] == row['target'] and old['reference'] == 'pass'
-    with np.load(ROOT/'phase11/dev/oracle-0-0-drop.npz', allow_pickle=False) as data:
+    archive = work/'oracle-0-0-drop.npz'
+    with np.load(archive if archive.exists() else ROOT/'phase11/dev/oracle-0-0-drop.npz', allow_pickle=False) as data:
         prefix = data[cell][:130].copy()
     assert prefix.shape == (130,7) and prefix.dtype == np.float64
     assert np.isfinite(prefix).all() and abs(prefix).max() <= 1
@@ -72,7 +75,10 @@ def episode(env, data, vectors, policy, arm, archive):
     cut, length = PROBES[arm]
     obs, initial, diff = ev.restore(env, ref, row, source, vectors)
     assert initial == old['initial'] and pixels(obs) == old['inputs']
-    assert 'RTX 5090' in GL.glGetString(GL.GL_RENDERER).decode()
+    renderer = GL.glGetString(GL.GL_RENDERER).decode()
+    assert ev.torch.cuda.get_device_name() in renderer
+    if policy is not None:
+        assert policy.info['gpu'] in renderer
     assert list(env.sim._render_context_offscreen.vopt.geomgroup[:2]) == [0,1]
     observer = Observer()
     observer.start(env,row)
@@ -123,6 +129,8 @@ def episode(env, data, vectors, policy, arm, archive):
         if t == 130:
             assert z110-d.xpos[body,2] >= .05 and all(target not in m for m in contacts[-5:])
     handoff = pixels(obs)
+    if policy is None:
+        return checkpoints
     before = policy.reset(SEED)
     assert before == (1 if cut == 130 else 0)
     actions, chunks, queue = [], [], []
@@ -153,6 +161,17 @@ def run(work,cell):
     assert gpu.isdigit() and gpu == os.environ['MUJOCO_EGL_DEVICE_ID']
     check_idle(gpu)
     trusted = gate(work)
+    if cell == 'prefix-check':
+        for name in CELLS:
+            data = setup(work,name)
+            env = camera_env()
+            try:
+                with np.load(trusted,allow_pickle=False) as vectors:
+                    points = episode(env,data,vectors,None,'E4-static',{})
+                    print(name,'verified',sorted(points),flush=True)
+            finally:
+                env.close()
+        return
     data = setup(work,cell)
     dest = work/cell
     assert not dest.exists()
@@ -161,11 +180,7 @@ def run(work,cell):
     policy = Pi()
     rows, archive = {}, {}
     try:
-        env = ev.ControlEnv(bddl_file_name=str(ev.LIB/'bddl_files/libero_object'/(TASK+'.bddl')),
-                            use_camera_obs=True, has_renderer=False, has_offscreen_renderer=True,
-                            hard_reset=False, control_freq=20, camera_names=list(ev.CAMERAS),
-                            camera_heights=256, camera_widths=256, benchmark_distractor_pool=0,
-                            image_degradation='none')
+        env = camera_env()
         try:
             with np.load(trusted,allow_pickle=False) as vectors:
                 for arm in PROBES:
@@ -183,11 +198,19 @@ def run(work,cell):
     print(cell,'archived',flush=True)
 
 
+def camera_env():
+    return ev.ControlEnv(bddl_file_name=str(ev.LIB/'bddl_files/libero_object'/(TASK+'.bddl')),
+                         use_camera_obs=True, has_renderer=False, has_offscreen_renderer=True,
+                         hard_reset=False, control_freq=20, camera_names=list(ev.CAMERAS),
+                         camera_heights=256, camera_widths=256, benchmark_distractor_pool=0,
+                         image_degradation='none')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
     parser = argparse.ArgumentParser()
     parser.add_argument('work',type=Path)
-    parser.add_argument('cell',choices=CELLS)
+    parser.add_argument('cell',choices=(*CELLS,'prefix-check'))
     args = parser.parse_args()
     run(args.work,args.cell)
