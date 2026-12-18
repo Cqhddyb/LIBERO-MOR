@@ -1,0 +1,17 @@
+{
+  "schema": "codex-019-pi05-core-dev-preflight-v1",
+  "status": "blocked_infrastructure",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "gpu_slot": "5",
+  "checkpoint_public_id": "gs://openpi-assets/checkpoints/pi05_libero",
+  "openpi_commit": "215abfb",
+  "reference_artifact": "codex-004/phase4-reference.npz",
+  "mujoco_version": "3.4.0",
+  "robosuite_version": "1.4.1",
+  "sim_import": "blocked",
+  "sim_import_error": "ModuleNotFoundError: skimage",
+  "trajectory_count": 0,
+  "formal_denominator": 0,
+  "h20_fallback": "unavailable_busy",
+  "cleanup": "temporary overlay removed"
+}
