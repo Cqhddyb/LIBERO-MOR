@@ -125,7 +125,10 @@ def main() -> int:
             replan_horizon=5,
         )
         result["load_latency_ms"] = round((time.perf_counter() - start_load) * 1000.0, 3)
-        result["adapter_diagnostics"] = dict(policy.last_diagnostics)
+        diagnostics = dict(policy.last_diagnostics)
+        if "norm_stats_ref" in diagnostics:
+            diagnostics["norm_stats_ref"] = "assets/physical-intelligence/libero/norm_stats.json"
+        result["adapter_diagnostics"] = diagnostics
         modules = policy.get_probe_modules()
         result["probe_modules"] = sorted(modules)
         if set(modules) != {"C1", "C2", "C3"}:
