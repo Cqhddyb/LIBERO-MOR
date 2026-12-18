@@ -138,9 +138,11 @@ def main() -> int:
             seed_all(seed)
             start = time.perf_counter()
             with UnifiedProbeDriver(policy, store_dtype="float32", pool="mean") as driver:
-                chunk, features = driver.predict_step(obs, prefer_chunk=True)
+                driver._hook_mgr.pop_step()
+                chunk = np.asarray(policy.predict_chunk(obs), dtype=np.float32)
+                features = driver._hook_mgr.pop_step()
             latency = (time.perf_counter() - start) * 1000.0
-            return np.asarray(policy.predict_chunk(obs) if False else chunk), features, latency
+            return chunk, features, latency
 
         # Use a fresh driver for each stateless chunk so all controls share the same hook path.
         base_chunk, base_features, base_latency = run_chunk(base, args.seed)
