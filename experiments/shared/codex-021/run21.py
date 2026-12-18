@@ -34,12 +34,14 @@ def check_idle(index):
 
 def gate(work):
     expected = json.loads((work/'sim_env_gate_5090.json').read_bytes())
-    g = json.loads((work/'gate.log').read_bytes().splitlines()[-1])
+    log = work/('gate-'+os.environ['CUDA_VISIBLE_DEVICES']+'.log')
+    g = json.loads((log if log.exists() else work/'gate.log').read_bytes().splitlines()[-1])
     assert g['gate_passed'] and expected['gate_passed'] and g['checks'] == expected['checks']
     assert g['versions'] == expected['versions'] and g['gpu_visible'] == os.environ['CUDA_VISIBLE_DEVICES']
     renderer = g['sim']['renderer']
-    assert renderer in (expected['renderer'],expected['renderer'].replace('5090','4090'))
-    assert g['python']['version'].split()[0] == ('3.10.12' if '4090' in renderer else expected['python'])
+    assert renderer in [expected['renderer'].replace('5090',name) for name in ('4090','5090','5090 D')]
+    assert g['python']['version'].split()[0] == (expected['python'] if renderer==expected['renderer'] else '3.10.12')
+    assert ev.torch.cuda.device_count() == 1 and ev.torch.cuda.get_device_name() in renderer
     assert g['sim']['state_sha256'] == expected['state_sha256']
     for k, label in zip(ev.INPUTS[:2], ['agentview','wrist'], strict=True):
         assert g['sim']['images1'][k]['sha256'] == expected[label+'_image_sha256']
@@ -203,7 +205,7 @@ def camera_env():
                          use_camera_obs=True, has_renderer=False, has_offscreen_renderer=True,
                          hard_reset=False, control_freq=20, camera_names=list(ev.CAMERAS),
                          camera_heights=256, camera_widths=256, benchmark_distractor_pool=0,
-                         image_degradation='none')
+                         image_degradation='none',render_gpu_device_id=int(os.environ['MUJOCO_EGL_DEVICE_ID']))
 
 
 if __name__ == '__main__':
