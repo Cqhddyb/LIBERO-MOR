@@ -1,6 +1,8 @@
-"""Unit tests for claude-001 scoring parity, first-grasp reconstruction, and holdout seal."""
+"""Unit tests for claude-001 scoring parity, first-grasp reconstruction, holdout seal, and published summary."""
 from __future__ import annotations
 
+import csv
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -42,9 +44,31 @@ class Claude001Tests(unittest.TestCase):
         self.assertEqual(first_grasp_from_codes(expand_runs([[2, 0], [4, 1 << 9]])), ('B', 3))
         self.assertEqual(first_grasp_from_codes(expand_runs([[1, 0], [2, (1 << 2) | (1 << 9)]])), ('other', 2))
 
-    def test_holdout_seal_guard(self):
-        for sealed in (7, 8, 9):
-            self.assertNotIn(sealed, (3, 4, 5, 6))
+    def test_published_pi05_artifacts_and_holdout_seal(self):
+        summary = json.loads((HERE / 'summary.json').read_bytes())
+        self.assertTrue(summary['accepted'])
+        self.assertFalse(summary['sealed_holdout_touched'])
+        self.assertEqual(summary['sealed_holdout_tasks'], [7, 8, 9])
+        self.assertEqual(summary['pi05_formal_trajectories'], {'E0': 160, 'E1': 48, 'E4_static': 48, 'total': 256})
+
+        diag_files = sorted((HERE / 'diagnostic').glob('pi05-*.json'))
+        self.assertEqual(len(diag_files), 40)
+        for p in diag_files:
+            doc = json.loads(p.read_bytes())
+            self.assertIn(doc['task_id'], (3, 4, 5, 6))
+            self.assertNotIn(doc['task_id'], (7, 8, 9))
+            self.assertEqual(len(doc['cells']), 4)
+
+        with (HERE / 'pi05_conditions.csv').open(encoding='utf-8', newline='') as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 160)
+        self.assertEqual(sum(int(r['e0_strict']) for r in rows), 101)
+        self.assertEqual(sum(int(r['e0_relaxed']) for r in rows), 103)
+        core = [r for r in rows if int(r['init']) <= 2]
+        self.assertEqual(len(core), 48)
+        self.assertEqual(sum(int(r['e4_confirmed']) for r in core), 48)
+        self.assertEqual(sum(int(r['e1_strict']) for r in core), 39)
+        self.assertEqual(sum(int(r['e4_strict']) for r in core), 26)
 
 
 if __name__ == '__main__':
