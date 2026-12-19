@@ -81,10 +81,15 @@ def main() -> int:
     parser.add_argument('--openpi-src', required=True)
     parser.add_argument('--openpi-archive', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--dev-frames', default='', help='Optional npz of real dev task 0 frames for dual-RGB confirmation')
     parser.add_argument('--seed', type=int, default=19002)
     args = parser.parse_args()
 
     os.environ.setdefault('XLA_PYTHON_CLIENT_PREALLOCATE', 'false')
+    xla_flags = os.environ.get('XLA_FLAGS', '').strip()
+    if '--xla_gpu_autotune_level=0' not in xla_flags:
+        xla_flags = (xla_flags + ' --xla_gpu_autotune_level=0').strip()
+        os.environ['XLA_FLAGS'] = xla_flags
     ckpt = Path(args.checkpoint).resolve()
     openpi_src = Path(args.openpi_src).resolve()
     openpi_archive = Path(args.openpi_archive).resolve()
@@ -154,6 +159,28 @@ def main() -> int:
     zero_ext_chunk, zero_ext_ms = infer_chunk(clone_inputs(base, zero_view='observation/image'))
     zero_wrist_chunk, zero_wrist_ms = infer_chunk(clone_inputs(base, zero_view='observation/wrist_image'))
 
+    dev_real_rgb_checks: dict[str, dict[str, object]] = {}
+    if args.dev_frames:
+        arc = np.load(Path(args.dev_frames), allow_pickle=False)
+        dev_prompt = 'pick up the alphabet soup and place it in the basket'
+        for tag in ('t0', 't36', 't75', 't110'):
+            if f'{tag}_ext' not in arc:
+                continue
+            el = {
+                'observation/image': arc[f'{tag}_ext'],
+                'observation/wrist_image': arc[f'{tag}_wrist'],
+                'observation/state': arc[f'{tag}_state'],
+                'prompt': dev_prompt,
+            }
+            c_base, _ = infer_chunk(el)
+            c_ext, _ = infer_chunk(clone_inputs(el, zero_view='observation/image'))
+            c_wr, _ = infer_chunk(clone_inputs(el, zero_view='observation/wrist_image'))
+            dev_real_rgb_checks[tag] = {
+                'base_action_sha256': digest_array(c_base),
+                'external_zero_action_max_abs_diff': round(diff_arrays(c_base, c_ext), 6),
+                'wrist_zero_action_max_abs_diff': round(diff_arrays(c_base, c_wr), 6),
+            }
+
     # Isolate discrete token effect after removing the linear AbsoluteActions (+state[:6]) shift.
     base_delta_only = base_chunk.copy()
     base_delta_only[:, :6] -= s_base[:6][None, :]
@@ -220,6 +247,11 @@ def main() -> int:
         'dual_rgb_consumed': bool(
             diff_arrays(base_chunk, zero_ext_chunk) > 0.0
             and diff_arrays(base_chunk, zero_wrist_chunk) > 0.0
+            and all(
+                float(v['external_zero_action_max_abs_diff']) > 0.0
+                and float(v['wrist_zero_action_max_abs_diff']) > 0.0
+                for v in dev_real_rgb_checks.values()
+            )
         ),
         'queue_scheduling': bool(
             infer_calls == 2
@@ -256,8 +288,10 @@ def main() -> int:
             'uses_proprio': True,
             'discrete_state_input': True,
             'extra_delta_transform': True,
+            'xla_flags': '--xla_gpu_autotune_level=0',
             'norm_stats_ref': 'assets/physical-intelligence/libero/norm_stats.json',
         },
+        'dev_real_rgb_checks': dev_real_rgb_checks,
         'load_latency_ms': load_ms,
         'jit_warmup_latency_ms': round(jit_warmup_ms, 3),
         'stateless': {

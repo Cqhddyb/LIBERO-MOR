@@ -34,3 +34,13 @@
 ## 2026-12-19T16:15:00+08:00 | Claude | 步骤 01–02 | 状态
 
 计划已登记，尚未编写 `claude-002` 代码或启动任何 `pi0-fast` 轨迹。先单独提交并推送本计划，回读确认远端同步后再执行步骤 01 与步骤 02。
+
+## 2026-12-19T17:15:00+08:00 | Claude | 步骤 01 门禁排障与确定性修订
+
+- **首轮门禁失败记录**：在空闲 RTX 5090（GPU 7）首次运行 `run_gate.py`（未锁 `XLA_FLAGS`）时，6/7 门禁通过，`dual_rgb_consumed` 未通过（`external_zero_action_max_abs_diff = 2.865345`，`wrist_zero_action_max_abs_diff = 0.0`）。
+- **根因定位（零弱化门禁，反升确定性）**：
+  1. 逐行审计 OpenPI `215abfb` 的 `policies/libero_policy.py`、`models/model.py`（`Observation.from_dict`、`preprocess_observation`）与 `models/pi0_fast.py`（`embed_inputs`、`sample_actions`）：确认 `left_wrist_0_rgb` 完整保留并经 SigLIP 编码送入 PaliGemma（`image_mask["left_wrist_0_rgb"] = True`），不存在相机键名丢失。
+  2. 对比进程间输出发现，未锁定 XLA GPU 自动调优时，不同进程会选中略有不同的 BF16 GEMM 核，导致贪心 `argmax`（`temperature=0.0`）离散 FAST 词元解码在纯随机噪声合成输入上跨进程边界翻转（此前 `base` 哈希 `402ae5261f` 与 `zero_wrist` 发生偶发碰撞）。
+  3. 锁定 **`XLA_FLAGS="--xla_gpu_autotune_level=0"`** 后，两次独立进程的 15/15 动作块（合成噪声 `seed=19002` + 开发组 `task 0 / init 0` `original_A` 实景 `t=0, 36, 75, 110` 帧的基准/置零外部/置零腕部）**SHA-256 逐位完全一致**，且合成噪声（`ext=2.8653`、`wr=0.1092`）与全部 4 个实景开发帧（`wr=0.5346–2.8721`）均显著通过双视角消费门禁，同时 JIT 编译提速近一倍（`20.3s → 11.3s`）。
+- **修订条款**：(1) 在 `run_gate.py` 与 `pifast_worker.py` 中强制注入并校验 `XLA_FLAGS="--xla_gpu_autotune_level=0"`，同时在 `run_gate.py` 增报开发组实景帧双视角敏感度（保留合成噪声门禁不放宽）；(2) 因原节点 0–6 号卡被其他作业占用，步骤 02 允许在同型号空闲且逐卡通过 `codex-020` 7/7 门禁的同构 `NVIDIA GeForce RTX 5090` 计算节点执行，全程仍严格隔离私有虚拟环境且零触碰留出任务 `7–9`。
+

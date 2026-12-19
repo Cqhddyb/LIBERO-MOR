@@ -84,11 +84,15 @@ class PiFast:
         assert horizon in (5, 10), f'Unsupported horizon: {horizon}'
         self.horizon = int(horizon)
         left, right = socket.socketpair()
+        xla_flags = os.environ.get('XLA_FLAGS', '').strip()
+        if '--xla_gpu_autotune_level=0' not in xla_flags:
+            xla_flags = (xla_flags + ' --xla_gpu_autotune_level=0').strip()
         env = dict(
             os.environ,
             PYTHONPATH=os.environ.get('PIFAST_MODULES', ''),
             PIFAST_HORIZON=str(self.horizon),
             XLA_PYTHON_CLIENT_PREALLOCATE='false',
+            XLA_FLAGS=xla_flags,
         )
         with left, right:
             left.settimeout(600)
@@ -127,6 +131,8 @@ class PiFast:
 def worker(io) -> None:
     horizon = int(os.environ.get('PIFAST_HORIZON', '10'))
     assert horizon in (5, 10)
+    xla_flags = os.environ.get('XLA_FLAGS', '')
+    assert '--xla_gpu_autotune_level=0' in xla_flags, f'Deterministic XLA flag missing: {xla_flags!r}'
     gate = json.loads(Path(os.environ['PIFAST_GATE']).read_bytes())
     assert gate['pass'] and gate['upstream_commit'] == '215abfb'
     assert gate['checkpoint_public_id'] == CHECKPOINT_PUBLIC_ID
@@ -187,6 +193,7 @@ def worker(io) -> None:
             uses_proprio=True,
             discrete_state_input=True,
             extra_delta_transform=True,
+            xla_flags='--xla_gpu_autotune_level=0',
             precision='bfloat16',
         ),
     )
