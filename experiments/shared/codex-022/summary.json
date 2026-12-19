@@ -1,0 +1,252 @@
+{
+  "schema": "codex-022-rua-interface-v1",
+  "formal_n": 0,
+  "source_done_used_for_stop_or_score": false,
+  "forbidden_observation_fields": [
+    "done",
+    "reward",
+    "success",
+    "task",
+    "source_done",
+    "sim",
+    "env",
+    "target"
+  ],
+  "action_baseline": [
+    {
+      "cell": "original_A",
+      "block_pattern": [
+        1
+      ],
+      "calls": 280,
+      "steps": 280,
+      "initial_max_abs": 1.4224732503009818e-15,
+      "matches": {
+        "initial": true,
+        "inputs": true,
+        "actions": true,
+        "states": true,
+        "events": true,
+        "contacts": true,
+        "source_done": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "original_B",
+      "block_pattern": [
+        10
+      ],
+      "calls": 28,
+      "steps": 280,
+      "initial_max_abs": 1.4224732503009818e-15,
+      "matches": {
+        "initial": true,
+        "inputs": true,
+        "actions": true,
+        "states": true,
+        "events": true,
+        "contacts": true,
+        "source_done": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "swapped_A",
+      "block_pattern": [
+        20
+      ],
+      "calls": 14,
+      "steps": 280,
+      "initial_max_abs": 1.694230008176107e-15,
+      "matches": {
+        "initial": true,
+        "inputs": true,
+        "actions": true,
+        "states": true,
+        "events": true,
+        "contacts": true,
+        "source_done": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "swapped_B",
+      "block_pattern": [
+        7
+      ],
+      "calls": 40,
+      "steps": 280,
+      "initial_max_abs": 1.694230008176107e-15,
+      "matches": {
+        "initial": true,
+        "inputs": true,
+        "actions": true,
+        "states": true,
+        "events": true,
+        "contacts": true,
+        "source_done": true,
+        "meter": true
+      },
+      "passed": true
+    }
+  ],
+  "pose_tool": [
+    {
+      "cell": "original_A",
+      "initial_max_abs": 1.4224732503009818e-15,
+      "segments": [
+        {
+          "name": "translate",
+          "position_error_mm": 1.123532776965656,
+          "rotation_error_deg": 0.19581543119231232,
+          "steps": 20
+        },
+        {
+          "name": "rotate",
+          "position_error_mm": 0.23212989099719858,
+          "rotation_error_deg": 0.055637805593278834,
+          "steps": 20
+        },
+        {
+          "name": "return_close",
+          "position_error_mm": 1.00751125895902,
+          "rotation_error_deg": 0.1767613474198154,
+          "steps": 20
+        }
+      ],
+      "say_channel": "progress",
+      "say_text_length": 22,
+      "calls": 6,
+      "steps": 60,
+      "rejected_calls": 1,
+      "matches": {
+        "pose_position": true,
+        "pose_rotation": true,
+        "say_no_physics": true,
+        "stop_no_physics": true,
+        "post_stop_rejected": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "original_B",
+      "initial_max_abs": 1.4224732503009818e-15,
+      "segments": [
+        {
+          "name": "translate",
+          "position_error_mm": 1.123532776965656,
+          "rotation_error_deg": 0.19581543119231232,
+          "steps": 20
+        },
+        {
+          "name": "rotate",
+          "position_error_mm": 0.23212989099719858,
+          "rotation_error_deg": 0.055637805593278834,
+          "steps": 20
+        },
+        {
+          "name": "return_close",
+          "position_error_mm": 1.00751125895902,
+          "rotation_error_deg": 0.1767613474198154,
+          "steps": 20
+        }
+      ],
+      "say_channel": "progress",
+      "say_text_length": 22,
+      "calls": 6,
+      "steps": 60,
+      "rejected_calls": 1,
+      "matches": {
+        "pose_position": true,
+        "pose_rotation": true,
+        "say_no_physics": true,
+        "stop_no_physics": true,
+        "post_stop_rejected": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "swapped_A",
+      "initial_max_abs": 1.694230008176107e-15,
+      "segments": [
+        {
+          "name": "translate",
+          "position_error_mm": 1.123532776965656,
+          "rotation_error_deg": 0.19581543119231232,
+          "steps": 20
+        },
+        {
+          "name": "rotate",
+          "position_error_mm": 0.23212989099719858,
+          "rotation_error_deg": 0.055637805593278834,
+          "steps": 20
+        },
+        {
+          "name": "return_close",
+          "position_error_mm": 1.00751125895902,
+          "rotation_error_deg": 0.1767613474198154,
+          "steps": 20
+        }
+      ],
+      "say_channel": "progress",
+      "say_text_length": 22,
+      "calls": 6,
+      "steps": 60,
+      "rejected_calls": 1,
+      "matches": {
+        "pose_position": true,
+        "pose_rotation": true,
+        "say_no_physics": true,
+        "stop_no_physics": true,
+        "post_stop_rejected": true,
+        "meter": true
+      },
+      "passed": true
+    },
+    {
+      "cell": "swapped_B",
+      "initial_max_abs": 1.694230008176107e-15,
+      "segments": [
+        {
+          "name": "translate",
+          "position_error_mm": 1.123532776965656,
+          "rotation_error_deg": 0.19581543119231232,
+          "steps": 20
+        },
+        {
+          "name": "rotate",
+          "position_error_mm": 0.23212989099719858,
+          "rotation_error_deg": 0.055637805593278834,
+          "steps": 20
+        },
+        {
+          "name": "return_close",
+          "position_error_mm": 1.00751125895902,
+          "rotation_error_deg": 0.1767613474198154,
+          "steps": 20
+        }
+      ],
+      "say_channel": "progress",
+      "say_text_length": 22,
+      "calls": 6,
+      "steps": 60,
+      "rejected_calls": 1,
+      "matches": {
+        "pose_position": true,
+        "pose_rotation": true,
+        "say_no_physics": true,
+        "stop_no_physics": true,
+        "post_stop_rejected": true,
+        "meter": true
+      },
+      "passed": true
+    }
+  ],
+  "accepted": true
+}
