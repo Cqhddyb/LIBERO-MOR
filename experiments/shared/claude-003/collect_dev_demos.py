@@ -23,6 +23,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(SHARED / 'codex-003'))
 sys.path.insert(0, str(SHARED / 'codex-004'))
 sys.path.insert(0, str(SHARED / 'codex-006'))
 sys.path.insert(0, str(SHARED / 'codex-002'))

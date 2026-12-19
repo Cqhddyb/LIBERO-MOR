@@ -1,0 +1,129 @@
+{
+  "schema": "claude-002-pifast-gate-v1",
+  "pass": true,
+  "upstream_commit": "215abfb",
+  "checkpoint_public_id": "gs://openpi-assets/checkpoints/pi0_fast_libero",
+  "config_name": "pi0_fast_libero",
+  "sha256": {
+    "openpi_source_archive": "01abd0766486589d133dc2662530346d4e29adbef8e9a26c8bd29f3a2627c9e0",
+    "norm_stats_json": "4ece6c43f425c3769b85819a7a4bb025d214dc263a13a6dbeb02cd36dc2cee5e",
+    "params_metadata": "862056bfecfe1164b1248c102654e12cb2f8404f37923fcda578e8e93864ed5f",
+    "params_manifest": "ad3c9e229aa130f854f99ac07e4277f28f5c9d9cd585ad6b75e9e6aa8e1a7e85",
+    "paligemma_tokenizer": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6"
+  },
+  "fast_tokenizer_revision": "ec4d7aa71691cac0b8bed6942be45684db2110f4",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "cuda_visible_devices": "0",
+  "private_overlay_packages": {
+    "jax": "0.5.3",
+    "jaxlib": "0.5.3",
+    "jax-cuda12-plugin": "0.5.3",
+    "jax-cuda12-pjrt": "0.5.3",
+    "flax": "0.10.2",
+    "orbax-checkpoint": "0.11.13",
+    "transformers": "4.53.2",
+    "sentencepiece": "0.2.3",
+    "numpy": "1.26.4"
+  },
+  "seed": 19002,
+  "contract": {
+    "action_dim": 7,
+    "native_chunk": [
+      10,
+      7
+    ],
+    "replan_horizon": 10,
+    "max_token_len": 180,
+    "prompt_token_len_sample": 48,
+    "uses_proprio": true,
+    "discrete_state_input": true,
+    "extra_delta_transform": true,
+    "use_quantile_norm": false,
+    "xla_flags": "--xla_gpu_autotune_level=0",
+    "norm_stats_ref": "assets/physical-intelligence/libero/norm_stats.json"
+  },
+  "dev_real_rgb_checks": {
+    "t0": {
+      "base_action_sha256": "f752fb0ee25a57715ee7346e5351413664b583a76cf53a7925415fb6166fb3aa",
+      "external_zero_action_max_abs_diff": 0.159887,
+      "wrist_zero_action_max_abs_diff": 0.248817,
+      "external_zero_prefix_logits_max_abs_diff": 2.5,
+      "wrist_zero_prefix_logits_max_abs_diff": 2.5
+    },
+    "t36": {
+      "base_action_sha256": "f1e2a45d52e56cb38958eec928e6ee79d9b96f24b5f5660ec4efd1bc1a447e61",
+      "external_zero_action_max_abs_diff": 0.483879,
+      "wrist_zero_action_max_abs_diff": 0.566356
+    },
+    "t75": {
+      "base_action_sha256": "653cea36f34e751028f6633cf265468c6a8d8eba98c40f58442288253878e7c2",
+      "external_zero_action_max_abs_diff": 0.430061,
+      "wrist_zero_action_max_abs_diff": 1.990162
+    },
+    "t110": {
+      "base_action_sha256": "cd802444621f288deff5d2e69923a0584cbba22951d65d36c33a13b7f778fcdb",
+      "external_zero_action_max_abs_diff": 0.118211,
+      "wrist_zero_action_max_abs_diff": 1.042466
+    }
+  },
+  "load_latency_ms": 10423.792,
+  "jit_warmup_latency_ms": 9106.934,
+  "stateless": {
+    "base_shape": [
+      10,
+      7
+    ],
+    "base_finite": true,
+    "base_range": [
+      -0.072766,
+      0.99684
+    ],
+    "steady_latency_ms": [
+      303.633,
+      288.032,
+      288.419,
+      287.445,
+      288.955
+    ],
+    "warmup_vs_steady_max_abs_diff": 0.0,
+    "repeat_action_max_abs_diff": 0.0,
+    "proprio_token_prefix_changed": true,
+    "proprio_zero_action_max_abs_diff": 2.647521,
+    "proprio_discrete_token_only_max_abs_diff": 0.593239,
+    "external_zero_action_max_abs_diff": 0.028757,
+    "wrist_zero_action_max_abs_diff": 0.028757,
+    "base_action_sha256": "80c23375880c7b8982b16ebce0db060e4195175b98a6bac13afb39e2c077d679"
+  },
+  "scheduling": {
+    "replan_horizon": 10,
+    "inference_calls_for_eleven_actions": 2,
+    "queue_sizes_after_each_action": [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      9
+    ],
+    "all_eleven_clipped_finite": true
+  },
+  "vram": {
+    "allocated_gb": 5.596,
+    "peak_gb": 7.153,
+    "limit_gb": 23.519
+  },
+  "gates": {
+    "load_and_contract": true,
+    "shape_and_finite": true,
+    "determinism": true,
+    "proprio_consumed": true,
+    "dual_rgb_consumed": true,
+    "queue_scheduling": true,
+    "vram_ceiling": true
+  }
+}

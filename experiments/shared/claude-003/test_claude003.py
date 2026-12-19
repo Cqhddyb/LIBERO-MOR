@@ -18,6 +18,7 @@ from eval_stage8_smolvla import (  # noqa: E402
     assert_clean_task_unsealed,
     assert_diagnostic_scope,
 )
+from replay_and_score_stage8 import summarize_arm  # noqa: E402
 from train_stage8_smolvla import (  # noqa: E402
     SEALED_TASK_STRINGS,
     cosine_lr,
@@ -81,6 +82,56 @@ class Claude003Tests(unittest.TestCase):
         self.assertAlmostEqual(cosine_lr(199, 2000, 200, 1.5e-5, 1.5e-6), 1.5e-5)
         self.assertAlmostEqual(cosine_lr(2000, 2000, 200, 1.5e-5, 1.5e-6), 1.5e-6)
         self.assertEqual(float(np.abs(quat2axisangle(np.array([0.0, 0.0, 0.0, 1.0]))).max()), 0.0)
+
+    def test_replay_and_score_stage8_summarizer(self):
+        base_score = {
+            'near_first': 10, 'touch_first': 20, 'grasp_first': 30, 'lift_first': 40,
+            'carry_first': 50, 'inside_first': 60, 'strict_first': 70, 'relaxed_first': 70,
+            'strict': True, 'relaxed': True, 'relaxed_only': False, 'followed': True,
+            'inside20': True, 'strict20': True, 'relaxed20': True,
+            'any_later_strict_loss': False, 'outside_after_strict': False, 'endpoint_strict_loss': False,
+            'other_total3': False, 'other_run3': False, 'basket_only_steps': 0,
+            'first_grasp': 'A', 'first_grasp_t': 30, 'first_grasp_correct': True,
+            'other_candidate_grasp_ever': False, 'regrasp': True, 'relift': True,
+        }
+        cells_def = (
+            ('original_A', 'Slot_A', 'A'),
+            ('original_B', 'Slot_B', 'B'),
+            ('swapped_A', 'Slot_B', 'A'),
+            ('swapped_B', 'Slot_A', 'B'),
+        )
+        groups = []
+        for t_id in (3, 4, 5, 6):
+            for init_idx in range(10):
+                cells = []
+                for cell_name, slot, fg in cells_def:
+                    sc = dict(base_score, first_grasp=fg)
+                    arms = {
+                        'E0': {
+                            'first_grasp': fg,
+                            'first_chunk_sent': f'{cell_name}_chunk',
+                            'oracle_reference': 'pass',
+                            'confirmed': None,
+                            'score': sc,
+                        }
+                    }
+                    if init_idx <= 2:
+                        arms['E1'] = dict(arms['E0'])
+                        arms['E4-static'] = dict(arms['E0'], confirmed=True)
+                    cells.append({'cell': cell_name, 'slot': slot, 'target': fg, 'A': 'A', 'B': 'B', 'arms': arms})
+                groups.append({
+                    'task_id': t_id,
+                    'init': init_idx,
+                    'quartet_e0': {'pattern': 'true_selected_target', 'all_correct': True},
+                    'cells': cells,
+                })
+        s5, c48 = summarize_arm(groups)
+        self.assertEqual(s5['overall']['n'], 160)
+        self.assertEqual(s5['overall']['strict'], 160)
+        self.assertEqual(s5['quartets']['patterns']['true_selected_target'], 40)
+        self.assertEqual(c48['E4-static']['all']['n'], 48)
+        self.assertEqual(c48['E4-static']['all']['regrasp'], 48)
+        self.assertEqual(c48['E4-static']['all_default_witness']['n'], 48)
 
     def test_published_artifacts_when_present(self):
         sp = HERE / 'summary.json'

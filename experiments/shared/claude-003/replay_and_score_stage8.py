@@ -24,12 +24,11 @@ from replay_and_score import (  # noqa: E402
     CORE_PROBES,
     DIAGNOSTIC_TASKS,
     EXT_PROBES,
-    aggregate_metrics,
     cpu_replay_trace,
-    first_grasp_from_codes,
-    quartet_metrics,
+    summarize_core48,
+    summarize_e0_160,
 )
-from score21 import score  # noqa: E402
+from scoring import score_quartet  # noqa: E402
 
 
 def replay_arm_group(args_tuple):
@@ -48,12 +47,12 @@ def replay_arm_group(args_tuple):
     assert doc['source_task'] == task_name and doc['seed'] == seed
 
     probes = CORE_PROBES if init_idx <= 2 else EXT_PROBES
-    env = ev.make_env(task_name)
-    verified = {}
+    env = oracle.make_env(task_name)
+    public_cells = []
     try:
         with np.load(raw_dir / f'{stem}.npz', allow_pickle=False) as arc:
             for cell in CELLS:
-                row = cell_specs[cell][0]
+                _, _, _, o7, o11, _ = cell_specs[cell]
                 c_doc = doc['cells'][cell]
                 arm_res = {}
                 for probe_name, (cut, length) in probes.items():
@@ -62,92 +61,79 @@ def replay_arm_group(args_tuple):
                     assert actions.shape == (length, 7) and actions.dtype == np.float32
                     assert np.isfinite(actions).all() and np.abs(actions).max() <= 1.0
                     assert ev.digest(actions) == r['actions']
+                    assert ev.digest(actions[:doc['horizon']]) == r['first_chunk_sent']
                     assert r['first_action'] == actions[0].tolist()
 
                     rep = cpu_replay_trace(env, cell_specs[cell], cut, actions, ev, Observer, oracle)
                     assert rep['states'] == r['states'], (arm, stem, cell, probe_name, 'states')
-                    assert rep['events'] == r['events'], (arm, stem, cell, probe_name, 'events')
-                    assert rep['contacts'] == r['contacts'], (arm, stem, cell, probe_name, 'contacts')
+                    assert rep['runs'] == r['events'], (arm, stem, cell, probe_name, 'events')
+                    assert rep['masks'] == r['contacts'], (arm, stem, cell, probe_name, 'contacts')
                     assert rep['source_done'] == r['source_done'], (arm, stem, cell, probe_name, 'done')
                     assert rep['checkpoints'] == r['checkpoints'], (arm, stem, cell, probe_name, 'ckpts')
-
-                    target = row['target']
-                    other = row['B'] if target == row['A'] else row['A']
-                    ev_codes = [v for _, v in rep['events']]
-                    sc = score(rep['masks'], rep['target_values'], ev_codes, target, other, cut, length)
-                    fg, fg_t = first_grasp_from_codes(ev_codes[cut:])
-                    assert fg == r['first_grasp'] and fg_t == r['grasp_t'], (arm, stem, cell, probe_name, fg, r['first_grasp'])
-
-                    entry = dict(
-                        slot=row['target_slot'],
-                        target=target,
-                        first_grasp=fg,
-                        first_grasp_correct=int(fg == cell[-1]),
-                        first_grasp_wrong=int(fg in ('A', 'B') and fg != cell[-1]),
-                        first_grasp_none=int(fg == 'none'),
-                        grasp_t=fg_t,
-                        first_chunk_sent=r['first_chunk_sent'],
-                        oracle_reference=r['oracle_reference'],
-                        **sc,
+                    assert rep['first_grasp'] == r['first_grasp'] and rep['grasp_t'] == r['grasp_t'], (
+                        arm, stem, cell, probe_name, rep['first_grasp'], r['first_grasp']
                     )
+                    expected_inputs = (
+                        o11['checkpoints'][str(cut)]['inputs']
+                        if (cut > 0 and o11 is not None)
+                        else o7['input_hashes']
+                    )
+                    assert r['inputs'] == expected_inputs and 0.0 <= r['max_abs'] <= 1e-6
                     if probe_name == 'E4-static':
                         assert rep['confirmed'] is True
-                        entry['confirmed'] = True
-                        entry['regrasp'] = int(sc['grasp_ever'])
-                        entry['relift'] = int(sc['lift_ever'])
-                    arm_res[probe_name] = entry
-                verified[cell] = arm_res
+
+                    arm_res[probe_name] = dict(
+                        cut=cut,
+                        steps=length,
+                        horizon=doc['horizon'],
+                        initial=r['initial'],
+                        max_abs=r['max_abs'],
+                        inputs=r['inputs'],
+                        checkpoints=r['checkpoints'],
+                        oracle_reference=r['oracle_reference'],
+                        confirmed=rep['confirmed'],
+                        first_chunk_sent=r['first_chunk_sent'],
+                        actions=r['actions'],
+                        states=rep['states'],
+                        events_sha256=rep['events_sha256'],
+                        verified_steps=rep['verified_steps'],
+                        source_done=rep['source_done'],
+                        first_grasp=rep['first_grasp'],
+                        grasp_t=rep['grasp_t'],
+                        score=rep['score'],
+                    )
+                public_cells.append(dict(
+                    cell=cell,
+                    slot=c_doc['slot'],
+                    target=c_doc['target'],
+                    A=c_doc['A'],
+                    B=c_doc['B'],
+                    arms=arm_res,
+                ))
     finally:
         env.close()
 
+    for a_cell, b_cell in ((public_cells[0], public_cells[1]), (public_cells[2], public_cells[3])):
+        for key in ('initial', 'inputs'):
+            assert a_cell['arms']['E0'][key] == b_cell['arms']['E0'][key]
+
+    q_e0 = score_quartet({c['cell']: c['arms']['E0']['first_grasp'] for c in public_cells})
     return dict(
         arm=arm,
         task_id=task_id,
         init=init_idx,
+        seed=seed,
         source_task=task_name,
         weights_sha256=doc['weights_sha256'],
         horizon=doc['horizon'],
-        cells=verified,
+        quartet_e0=q_e0,
+        cells=public_cells,
     )
 
 
 def summarize_arm(groups: list[dict]) -> tuple[dict, dict]:
-    e0_rows = []
-    core = {'E0': [], 'E1': [], 'E4-static': []}
-    for g in groups:
-        tid, init_idx = g['task_id'], g['init']
-        for cell in CELLS:
-            e0 = dict(g['cells'][cell]['E0'], task_id=tid, init=init_idx, cell=cell)
-            e0_rows.append(e0)
-            if init_idx <= 2:
-                for p in ('E0', 'E1', 'E4-static'):
-                    core[p].append(dict(g['cells'][cell][p], task_id=tid, init=init_idx, cell=cell))
-
-    stage5 = {
-        'overall': aggregate_metrics(e0_rows),
-        'by_slot': {s: aggregate_metrics([r for r in e0_rows if r['slot'] == s]) for s in ('Slot_A', 'Slot_B')},
-        'by_cell': {c: aggregate_metrics([r for r in e0_rows if r['cell'] == c]) for c in CELLS},
-        'by_task': {str(t): aggregate_metrics([r for r in e0_rows if r['task_id'] == t]) for t in DIAGNOSTIC_TASKS},
-        'leave_one_task_out': {
-            f'drop_{t}': aggregate_metrics([r for r in e0_rows if r['task_id'] != t]) for t in DIAGNOSTIC_TASKS
-        },
-        'quartets': quartet_metrics(e0_rows),
-    }
-
-    core48 = {}
-    for p in ('E0', 'E1', 'E4-static'):
-        rows = core[p]
-        sub = {
-            'all': aggregate_metrics(rows, include_recovery=(p == 'E4-static')),
-            'Slot_A': aggregate_metrics([r for r in rows if r['slot'] == 'Slot_A'], include_recovery=(p == 'E4-static')),
-            'Slot_B': aggregate_metrics([r for r in rows if r['slot'] == 'Slot_B'], include_recovery=(p == 'E4-static')),
-        }
-        if p == 'E4-static':
-            wit = [r for r in rows if r['oracle_reference'] == 'pass']
-            sub['all_default_witness'] = aggregate_metrics(wit, include_recovery=True)
-            sub['Slot_A_default_witness'] = aggregate_metrics([r for r in wit if r['slot'] == 'Slot_A'], include_recovery=True)
-            sub['Slot_B_default_witness'] = aggregate_metrics([r for r in wit if r['slot'] == 'Slot_B'], include_recovery=True)
-        core48[p] = sub
+    stage5 = summarize_e0_160(groups)
+    core48 = summarize_core48([g for g in groups if g['init'] <= 2])
     return stage5, core48
 
 
