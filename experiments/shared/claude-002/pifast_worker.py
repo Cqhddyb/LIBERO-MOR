@@ -74,6 +74,41 @@ def install_openpi_runtime_shims(openpi_src: Path) -> None:
         sys.modules.setdefault(mod_name, types.ModuleType(mod_name))
 
 
+def create_pifast_policy(cfg, ckpt: Path):
+    """Instantiate pi0_fast_libero with z-score normalization (use_quantiles=False).
+
+    openpi@215abfb DataConfigFactory.create_base_config sets
+    use_quantile_norm=(model_type != PI0), which accidentally enabled quantile
+    normalization for PI0_FAST when PI05 was introduced. The official
+    pi0_fast_libero checkpoint was trained with z-score normalization.
+    """
+    import jax.numpy as jnp
+    from openpi import transforms as _transforms
+    from openpi.models import model as _model
+    from openpi.policies import policy as _policy
+    from openpi.training import checkpoints as _checkpoints
+
+    model = cfg.model.load(_model.restore_params(ckpt / 'params', dtype=jnp.bfloat16))
+    data_config = cfg.data.create(cfg.assets_dirs, cfg.model)
+    assert data_config.asset_id is not None
+    norm_stats = _checkpoints.load_norm_stats(ckpt / 'assets', data_config.asset_id)
+    return _policy.Policy(
+        model,
+        transforms=[
+            _transforms.InjectDefaultPrompt(None),
+            *data_config.data_transforms.inputs,
+            _transforms.Normalize(norm_stats, use_quantiles=False),
+            *data_config.model_transforms.inputs,
+        ],
+        output_transforms=[
+            *data_config.model_transforms.outputs,
+            _transforms.Unnormalize(norm_stats, use_quantiles=False),
+            *data_config.data_transforms.outputs,
+        ],
+        metadata=cfg.policy_metadata,
+    )
+
+
 def send(io, data) -> None:
     io.write(json.dumps(data, allow_nan=False).encode() + b'\n')
     io.flush()
@@ -160,13 +195,12 @@ def worker(io) -> None:
     gpu_name = str(devices[0].device_kind)
     assert gpu_name.endswith(('RTX 4090', 'RTX 5090', 'RTX 5090 D')), gpu_name
 
-    from openpi.policies import policy_config
     from openpi.training import config as training_config
 
     cfg = training_config.get_config('pi0_fast_libero')
     assert cfg.model.action_dim == 7 and cfg.model.action_horizon == 10 and cfg.model.max_token_len == 180
     assert bool(getattr(cfg.data, 'extra_delta_transform', False)) is True
-    policy = policy_config.create_trained_policy(cfg, str(ckpt))
+    policy = create_pifast_policy(cfg, ckpt)
 
     jax_ver = importlib_meta.version('jax')
     orbax_ver = importlib_meta.version('orbax-checkpoint')
@@ -193,6 +227,7 @@ def worker(io) -> None:
             uses_proprio=True,
             discrete_state_input=True,
             extra_delta_transform=True,
+            use_quantile_norm=False,
             xla_flags='--xla_gpu_autotune_level=0',
             precision='bfloat16',
         ),

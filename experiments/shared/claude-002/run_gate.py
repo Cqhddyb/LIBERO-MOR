@@ -26,6 +26,7 @@ from pifast_worker import (  # noqa: E402
     SOURCE,
     TOKENIZER,
     build_state8,
+    create_pifast_policy,
     install_openpi_runtime_shims,
     sha,
 )
@@ -111,8 +112,10 @@ def main() -> int:
 
     install_openpi_runtime_shims(openpi_src)
     import jax
+    import jax.numpy as jnp
+    from openpi.models import model as _model
+    from openpi.models.pi0_fast import left_to_right_align, make_attn_mask
     from openpi.models.tokenizer import FASTTokenizer
-    from openpi.policies import policy_config
     from openpi.shared import normalize as openpi_normalize
     from openpi.training import config as training_config
 
@@ -123,24 +126,18 @@ def main() -> int:
 
     t0 = time.perf_counter()
     cfg = training_config.get_config('pi0_fast_libero')
-    policy = policy_config.create_trained_policy(cfg, str(ckpt))
+    policy = create_pifast_policy(cfg, ckpt)
     load_ms = round((time.perf_counter() - t0) * 1000.0, 3)
 
-    # Verify discrete State: token sensitivity directly at the FASTTokenizer level.
+    # Verify discrete State: token sensitivity directly at the FASTTokenizer level (z-score norm).
     stats = openpi_normalize.load(norm_file.parent)
     fast_tok = FASTTokenizer(cfg.model.max_token_len)
     base = synthetic_inputs(args.seed)
     s_base = np.asarray(base['observation/state'], dtype=np.float32)
     s_zero = np.zeros(8, dtype=np.float32)
     st_norm = stats['state']
-    if getattr(st_norm, 'q01', None) is not None and getattr(st_norm, 'q99', None) is not None:
-        q01 = np.asarray(st_norm.q01, dtype=np.float32)
-        q99 = np.asarray(st_norm.q99, dtype=np.float32)
-        n_base = (s_base - q01) / (q99 - q01 + 1e-6) * 2.0 - 1.0
-        n_zero = (s_zero - q01) / (q99 - q01 + 1e-6) * 2.0 - 1.0
-    else:
-        n_base = (s_base - np.asarray(st_norm.mean)) / (np.asarray(st_norm.std) + 1e-6)
-        n_zero = (s_zero - np.asarray(st_norm.mean)) / (np.asarray(st_norm.std) + 1e-6)
+    n_base = (s_base - np.asarray(st_norm.mean, dtype=np.float32)) / (np.asarray(st_norm.std, dtype=np.float32) + 1e-6)
+    n_zero = (s_zero - np.asarray(st_norm.mean, dtype=np.float32)) / (np.asarray(st_norm.std, dtype=np.float32) + 1e-6)
     tok_base, mask_base, _, _ = fast_tok.tokenize(str(base['prompt']), n_base, None)
     tok_zero, mask_zero, _, _ = fast_tok.tokenize(str(base['prompt']), n_zero, None)
     token_prefix_changed = not np.array_equal(tok_base, tok_zero)
@@ -150,6 +147,19 @@ def main() -> int:
         ts = time.perf_counter()
         arr = np.asarray(policy.infer(el)['actions'], dtype=np.float32)
         return arr, (time.perf_counter() - ts) * 1000.0
+
+    def prefix_last_logits(el: dict[str, object]) -> np.ndarray:
+        inputs = policy._input_transform(jax.tree.map(lambda x: x, el))
+        inp_j = jax.tree.map(lambda x: jnp.asarray(x)[np.newaxis, ...], inputs)
+        obs = _model.Observation.from_dict(inp_j)
+        obs = _model.preprocess_observation(None, obs, train=False, image_keys=list(obs.images.keys()))
+        emb, mask, ar_mask = policy._model.embed_inputs(obs)
+        attn = make_attn_mask(mask, ar_mask)
+        emb, mask, attn = left_to_right_align(emb, mask, attn)
+        attn_pad = jnp.pad(attn, ((0, 0), (0, 0), (0, 256)))
+        pos = jnp.cumsum(mask, axis=-1) - 1
+        plog, _, _ = policy._model.PaliGemma.llm(embedded_prefix=emb, mask=attn_pad, positions=pos, decode=True)
+        return np.asarray(plog[0, -1], dtype=np.float32)
 
     # First call triggers XLA JIT compilation; second + third measure steady-state determinism.
     warmup_chunk, jit_warmup_ms = infer_chunk(base)
@@ -172,14 +182,23 @@ def main() -> int:
                 'observation/state': arc[f'{tag}_state'],
                 'prompt': dev_prompt,
             }
+            el_ext = clone_inputs(el, zero_view='observation/image')
+            el_wr = clone_inputs(el, zero_view='observation/wrist_image')
             c_base, _ = infer_chunk(el)
-            c_ext, _ = infer_chunk(clone_inputs(el, zero_view='observation/image'))
-            c_wr, _ = infer_chunk(clone_inputs(el, zero_view='observation/wrist_image'))
-            dev_real_rgb_checks[tag] = {
+            c_ext, _ = infer_chunk(el_ext)
+            c_wr, _ = infer_chunk(el_wr)
+            rec_tag: dict[str, object] = {
                 'base_action_sha256': digest_array(c_base),
                 'external_zero_action_max_abs_diff': round(diff_arrays(c_base, c_ext), 6),
                 'wrist_zero_action_max_abs_diff': round(diff_arrays(c_base, c_wr), 6),
             }
+            if tag == 't0':
+                l_base = prefix_last_logits(el)
+                l_ext = prefix_last_logits(el_ext)
+                l_wr = prefix_last_logits(el_wr)
+                rec_tag['external_zero_prefix_logits_max_abs_diff'] = round(diff_arrays(l_base, l_ext), 6)
+                rec_tag['wrist_zero_prefix_logits_max_abs_diff'] = round(diff_arrays(l_base, l_wr), 6)
+            dev_real_rgb_checks[tag] = rec_tag
 
     # Isolate discrete token effect after removing the linear AbsoluteActions (+state[:6]) shift.
     base_delta_only = base_chunk.copy()
@@ -288,6 +307,7 @@ def main() -> int:
             'uses_proprio': True,
             'discrete_state_input': True,
             'extra_delta_transform': True,
+            'use_quantile_norm': False,
             'xla_flags': '--xla_gpu_autotune_level=0',
             'norm_stats_ref': 'assets/physical-intelligence/libero/norm_stats.json',
         },

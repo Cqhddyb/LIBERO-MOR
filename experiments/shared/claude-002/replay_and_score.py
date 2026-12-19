@@ -205,6 +205,7 @@ def replay_group_worker(work_str: str, gate_str: str, mode: str, stem: str, task
     ]
     assert model['openpi'] == '215abfb' and model['native'] == [10, 7] and model['horizon'] == horizon
     assert model['uses_proprio'] is True and model['discrete_state_input'] is True and model['extra_delta_transform'] is True
+    assert model.get('use_quantile_norm') is False
 
     probes = EXT_PROBES if e0_only else (CORE_PROBES if (mode == 'dev' or init_idx <= 2) else EXT_PROBES)
     cells_by_name = {c['cell']: c for c in doc['cells']}

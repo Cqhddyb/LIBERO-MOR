@@ -44,3 +44,14 @@
   3. 锁定 **`XLA_FLAGS="--xla_gpu_autotune_level=0"`** 后，两次独立进程的 15/15 动作块（合成噪声 `seed=19002` + 开发组 `task 0 / init 0` `original_A` 实景 `t=0, 36, 75, 110` 帧的基准/置零外部/置零腕部）**SHA-256 逐位完全一致**，且合成噪声（`ext=2.8653`、`wr=0.1092`）与全部 4 个实景开发帧（`wr=0.5346–2.8721`）均显著通过双视角消费门禁，同时 JIT 编译提速近一倍（`20.3s → 11.3s`）。
 - **修订条款**：(1) 在 `run_gate.py` 与 `pifast_worker.py` 中强制注入并校验 `XLA_FLAGS="--xla_gpu_autotune_level=0"`，同时在 `run_gate.py` 增报开发组实景帧双视角敏感度（保留合成噪声门禁不放宽）；(2) 因原节点 0–6 号卡被其他作业占用，步骤 02 允许在同型号空闲且逐卡通过 `codex-020` 7/7 门禁的同构 `NVIDIA GeForce RTX 5090` 计算节点执行，全程仍严格隔离私有虚拟环境且零触碰留出任务 `7–9`。
 
+## 2026-12-19T18:10:00+08:00 | Claude | 步骤 01 开发四格拦截上游 OpenPI 归一化缺陷与修订
+
+- **开发四格异常拦截（步骤 01 保护机制生效）**：在按 `openpi@215abfb` 默认 `policy_config.create_trained_policy` 启动步骤 01 开发四格（`task 0 / init 0`）时，观察到大量 FAST 解码失败告警（`Error decoding tokens: cannot reshape array of size 72 into shape (7)`）、动作大幅越界裁剪（`clip=193–724`）及开发组干净基线 `0/2` 失败，立即中止步骤 02 排查（`formal_n = 0`，未采用任何异常正式轨迹）。
+- **根因定位（上游 `openpi@215abfb` `config.py:187` 回归缺陷）**：
+  1. 逐项排查后排除 RTX 5090/JAX 数值误差（GPU `float32` 与 CPU `float32` 逐位一致）、图像 180° 翻转与 FAST 2048 词表往返误差（单 token 往返 `0/2048` 失败）。
+  2. 使用官方 `lerobot/libero` 未封存真实训练帧（`libero_10` 任务 4、`libero_object` 开发任务 0 `alphabet_soup`、`libero_spatial` 任务 0 共 `12` 帧，严格排除留出任务 `7–9`）直接核验 `pi0_fast_libero` 动作输出：在 `openpi@215abfb` `src/openpi/training/config.py:187` 中，引入 `PI05` 时将 `use_quantile_norm` 写为 `model_config.model_type != ModelType.PI0`，意外把本应使用 Z-score 归一化（`use_quantile_norm=False`）的 `PI0_FAST` 也切换成了分位数归一化（`True`）。在分位数反归一化下，模型预测的夹爪输出为 `-0.9487 / +1.0431`——恰好等于 LIBERO 夹爪 `-1.0 / +1.0` 经 `norm_stats.json`（`mean=-0.0456, std=0.9990`）Z-score 归一化后的精确值（`-0.955 / +1.047`）。
+  3. 改为显式 Z-score 归一化（`use_quantiles=False`）后：
+     - `12` 帧真实训练帧的 10 步动作块 MAE 由 `0.273`（默认 `Q/Q`）和 `0.1283`（`Q/Z`）骤降至 **`0.0176`**（`Z/Z`，误差降低 **15.5×**，夹爪精确还原为 `-0.993 / +0.997`）；
+     - 闭环实机仿真 `libero_object` 任务 `0–3`（未触碰留出任务 `7–9`）由 `0/4`（大量解码报错）恢复至 **`replan_horizon=10` 4/4（100%，125–144 步完成）** 与 **`replan_horizon=5` 4/4（100%）**，全程 **0 次** FAST 解码报错。
+- **修订条款**：保持上游 `openpi-215abfb` 源码归档零字节修改（`SOURCE` SHA-256 `01abd076…` 不变），在 `pifast_worker.py`（共享 `create_pifast_policy`）与 `run_gate.py` 中显式以 `Normalize(norm_stats, use_quantiles=False)` / `Unnormalize(norm_stats, use_quantiles=False)` 构造推理管道，并在 `pifast_gate_5090.json`、`pifast_worker.py` 元数据及 `replay_and_score.py` 中显式记录并强断言 `use_quantile_norm=False`（同时在 `run_gate.py` 记录开发实景 `t0` 帧的 pre-argmax `prefix_logits` 双视角置零敏感度）。修订先提交推送并重新通过全部步骤 01（7 项门禁 + 开发四格 + 纯 CPU 回放）后，再启动步骤 02 正式 256 条轨迹。
+
