@@ -141,7 +141,7 @@ class Claude003Tests(unittest.TestCase):
         self.assertTrue(doc['accepted'])
         self.assertFalse(doc['sealed_holdout_touched'])
         self.assertEqual(doc['sealed_holdout_tasks'], [7, 8, 9])
-        for name in ('summary.json', 'stage8_e0_160.csv', 'stage8_core48.csv', 'stage8_clean_retention.csv'):
+        for name in ('summary.json', 'demo_collection_summary.json', 'stage8_e0_160.csv', 'stage8_core48.csv', 'stage8_clean_retention.csv'):
             p = HERE / name
             self.assertTrue(p.is_file(), name)
             self.assertLess(p.stat().st_size, 5 * 1024 * 1024, name)
