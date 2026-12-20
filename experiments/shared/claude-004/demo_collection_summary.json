@@ -1,0 +1,62 @@
+{
+  "schema": "claude-004-demo-collection-summary-v1",
+  "accepted": true,
+  "dev_tasks": [
+    0,
+    1,
+    2
+  ],
+  "dev_task_names": [
+    "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+    "pick_up_the_butter_and_place_it_in_the_basket"
+  ],
+  "diagnostic_tasks_touched": false,
+  "sealed_holdout_tasks": [
+    7,
+    8,
+    9
+  ],
+  "sealed_holdout_touched": false,
+  "sealed_prompt_strings_present": false,
+  "trim_settled_frames": 10,
+  "elapsed_s": 925.09,
+  "pools": {
+    "D_swap_trim": {
+      "num_episodes": 80,
+      "total_frames": 16180,
+      "mean_frames_per_ep": 202.25,
+      "by_cell": {
+        "original_A": 30,
+        "swapped_A": 30,
+        "original_B": 10,
+        "swapped_B": 10
+      },
+      "task_ids": [
+        0,
+        1,
+        2
+      ],
+      "sealed_prompt_strings_present": false,
+      "manifest_sha256": "dc2966196a05f8bbcfcc15160d52dc9dda76258fb27f461fe8d3e680974eba4f"
+    },
+    "D_full_drop_trim": {
+      "num_episodes": 80,
+      "total_frames": 24977,
+      "mean_frames_per_ep": 312.21,
+      "by_cell": {
+        "original_A": 30,
+        "swapped_A": 30,
+        "original_B": 10,
+        "swapped_B": 10
+      },
+      "task_ids": [
+        0,
+        1,
+        2
+      ],
+      "sealed_prompt_strings_present": false,
+      "manifest_sha256": "4a9b2082e7f70d0b8d09d4cd653ace1c5a2569f635541d40a6942d9e8818a20d"
+    }
+  }
+}
