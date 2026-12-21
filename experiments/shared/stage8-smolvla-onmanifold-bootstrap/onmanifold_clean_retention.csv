@@ -1,0 +1,14 @@
+arm,overall_ok,overall_n,overall_sr,delta_vs_base_pp,delta_vs_r0_pp,spatial_sr,object_unsealed_sr,goal_sr,libero_10_sr,dev0_soup,dev1_bbq,dev2_butter,clean_gate_pass,dual_stage9_gate_pass
+Base_smol,155,185,0.8378,0.0,1.08,0.76,0.9429,0.92,0.76,,,,True,False
+R0_ctrl,153,185,0.827,-1.08,0.0,0.76,0.9429,0.88,0.76,,,,True,False
+R1_cf_lang,136,185,0.7351,-10.27,-9.19,0.76,0.5429,0.92,0.66,,,,False,False
+R2_swap_ground,134,185,0.7243,-11.35,-10.27,0.74,0.4571,0.88,0.74,,,,False,False
+R3_drop_recov,129,185,0.6973,-14.05,-12.97,0.74,0.3143,0.84,0.78,,,,False,False
+C1_swap_trim_6p25,139,185,0.7514,-8.64,-7.56,0.72,0.6,0.9,0.74,4/5,0/5,3/5,False,False
+C2_drop_full_6p25,136,185,0.7351,-10.27,-9.19,0.8,0.4571,0.86,0.74,3/5,0/5,2/5,False,False
+C3_joint_full_6p25,133,185,0.7189,-11.89,-10.81,0.74,0.4857,0.86,0.72,1/5,0/5,4/5,False,False
+C4_joint_expert_12p5,147,185,0.7946,-4.32,-3.24,0.78,0.8286,0.92,0.66,4/5,4/5,5/5,True,False
+onmanifold_drop_6p25,119,185,0.6432,-19.46,-18.38,0.76,0.2286,0.84,0.62,0/5,0/5,0/5,False,False
+onmanifold_drop_12p5,126,185,0.6811,-15.67,-14.59,0.74,0.3143,0.92,0.64,0/5,0/5,0/5,False,False
+onmanifold_swap_e1_6p25,134,185,0.7243,-11.35,-10.27,0.74,0.4857,0.88,0.72,0/5,0/5,1/5,False,False
+onmanifold_joint_swap_drop_12p5,131,185,0.7081,-12.97,-11.89,0.74,0.3429,0.92,0.72,0/5,1/5,1/5,False,False

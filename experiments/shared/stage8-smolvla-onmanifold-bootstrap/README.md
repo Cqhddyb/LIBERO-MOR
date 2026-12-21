@@ -19,3 +19,10 @@ Reserved holdout tasks **7–9 (`orange_juice`, `salad_dressing`, `tomato_sauce`
 - `eval_onmanifold_bootstrap.py`: Runs unseen diagnostic (`tasks 3–6`, `256` trajectories/arm) and detailed 4-suite unsealed clean retention (`185` episodes/arm, per-task breakdown).
 - `replay_and_score_onmanifold.py`: 16-worker pure-CPU (`CUDA_VISIBLE_DEVICES=""`) physics replay verifier, 13-arm unified Stage 8 comparator, and preregistered dual pass-gate auditor.
 - `test_onmanifold_bootstrap.py`: Unit tests covering sealed holdout/prompt guards, on-manifold manifest validation, action-manifold metrics, micro-batch spec parsing, pass-gate logic, and zero-private-path hygiene.
+
+## Published Verified Artifacts
+- `bootstrap_collection_summary.json`: Verified on-manifold closed-loop demonstration pools on `dev 0–2` (`P_onmanifold_swap_e1`: `80` eps / `14,105` frames, `box_clip_080_frac=0.0423`; `P_onmanifold_drop_recov`: `80` eps / `15,976` frames, `box_clip_080_frac=0.0386`; `80` unique task-inits each, `sealed_prompt_strings_present=false`).
+- `summary.json`: Unified 13-arm Stage 8 summary (`Base_smol`, `R0_ctrl`, `R1..R3`, `C1..C4`, `onmanifold_drop_6p25`, `onmanifold_drop_12p5`, `onmanifold_swap_e1_6p25`, `onmanifold_joint_swap_drop_12p5`) across `1,024` new pure-CPU-verified unseen diagnostic trajectories (`tasks 3–6`) and `740` per-task 4-suite unsealed clean retention episodes, with preregistered dual Stage 9 gate audit.
+- `onmanifold_clean_retention.csv`: 13-arm 4-suite unsealed clean retention table with `dev 0–2` per-task breakdown and gate flags.
+- `onmanifold_e0_160.csv`: 13-arm Stage 5 `E0` (`160` conditions/arm) breakdown.
+- `onmanifold_core48.csv`: 13-arm Stage 6 `Core-48` (`E0`, `E1`, `E4-static`) breakdown.
