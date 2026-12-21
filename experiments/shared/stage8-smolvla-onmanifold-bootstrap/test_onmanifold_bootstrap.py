@@ -22,6 +22,7 @@ from collect_onmanifold_rollouts import (  # noqa: E402
 )
 from replay_and_score_onmanifold import evaluate_stage8_pass_gates  # noqa: E402
 from train_onmanifold_bootstrap import (  # noqa: E402
+    filter_dev_prefix_anchor_indices,
     parse_repair_specs,
     validate_onmanifold_manifest,
 )
@@ -41,6 +42,20 @@ class Stage8OnManifoldBootstrapTests(unittest.TestCase):
             parse_repair_specs(['no_colon_here'])
         with self.assertRaises(ValueError):
             parse_repair_specs(['/pool:0'])
+
+    def test_dev_prefix_anchor_is_episode_local(self):
+        tasks = [
+            'pick up the alphabet soup and place it in the basket',
+            'pick up the bbq sauce and place it in the basket',
+            'pick up the butter and place it in the basket',
+        ]
+        task_idx = np.array([0, 0, 0, 1, 1, 1, 2, 2], dtype=np.int64)
+        ep_end = np.array([2, 2, 2, 5, 5, 5, 7, 7], dtype=np.int64)
+        indices, dev_ids = filter_dev_prefix_anchor_indices(tasks, task_idx, ep_end, 2)
+        self.assertEqual(dev_ids, [0, 1, 2])
+        np.testing.assert_array_equal(indices, np.array([0, 1, 3, 4, 6, 7], dtype=np.int64))
+        with self.assertRaises(ValueError):
+            filter_dev_prefix_anchor_indices(tasks, task_idx, ep_end, 0)
 
     def test_compute_action_manifold_stats_separates_box_clip_from_smooth(self):
         oracle_like = np.zeros((100, 7), dtype=np.float32)

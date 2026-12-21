@@ -10,6 +10,10 @@ All four arms run full-parameter fine-tuning (402.7M trainable parameters) from 
 lerobot/smolvla_libero under the exact Stage 8 compute budget (2,000 steps, B_global=64,
 peak_lr=1.5e-5 -> min_lr=1.5e-6, warmup=200, seed=60500).
 
+Stage 8B can set --dev-prefix-frames to restrict the dev anchor to the first
+N frames of each official dev episode. The default 0 preserves the Stage 8
+uniform-over-all-dev-frames behavior.
+
 Strict data & holdout isolation:
 - Clean replay excludes sealed libero_object holdout tasks 7-9 (37 unsealed official tasks only).
 - Dev human clean anchor samples exclusively from official dev tasks 0-2.
@@ -105,6 +109,43 @@ def validate_onmanifold_manifest(manifest: dict[str, Any]) -> None:
             raise ValueError(f'Episode action_source mismatch: {ep}')
 
 
+def filter_dev_prefix_anchor_indices(
+    tasks: list[str], task_idx: np.ndarray, ep_end: np.ndarray, prefix_frames: int,
+) -> tuple[np.ndarray, list[int]]:
+    """Return only the first prefix_frames of each dev episode.
+
+    The mmap stores an inclusive episode end index for every frame. Reconstruct
+    episode starts from that boundary instead of assuming a fixed episode
+    length, then apply the dev-task filter. This keeps the prefix anchor local
+    to each trajectory and avoids sampling a middle or terminal frame by
+    accident.
+    """
+    if int(prefix_frames) <= 0:
+        raise ValueError(f'prefix_frames must be positive, got {prefix_frames}')
+    task_idx = np.asarray(task_idx)
+    ep_end = np.asarray(ep_end)
+    if task_idx.ndim != 1 or ep_end.ndim != 1 or task_idx.shape[0] != ep_end.shape[0]:
+        raise ValueError('task_idx and ep_end must be one-dimensional arrays of equal length')
+    _, dev_ids = filter_dev_clean_anchor_indices(tasks, task_idx)
+    n = int(task_idx.shape[0])
+    starts = np.empty(n, dtype=np.int64)
+    start = 0
+    previous_end = None
+    for i, raw_end in enumerate(ep_end.tolist()):
+        end = int(raw_end)
+        if i == 0 or end != previous_end:
+            start = i
+        starts[i] = start
+        previous_end = end
+    relative = np.arange(n, dtype=np.int64) - starts
+    mask = np.isin(task_idx, np.asarray(dev_ids, dtype=task_idx.dtype))
+    mask &= relative < int(prefix_frames)
+    indices = np.flatnonzero(mask).astype(np.int64)
+    if indices.size == 0:
+        raise ValueError('No dev prefix frames found')
+    return indices, dev_ids
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='Stage 8 on-manifold policy-bootstrapped SmolVLA trainer.')
     parser.add_argument('--arm', required=True, choices=ARM_CHOICES)
@@ -116,6 +157,8 @@ def main() -> int:
     parser.add_argument('--global-batch-size', type=int, default=64)
     parser.add_argument('--clean-micro-batch', type=int, default=14)
     parser.add_argument('--dev-anchor-micro-batch', type=int, default=1)
+    parser.add_argument('--dev-prefix-frames', type=int, default=0,
+                        help='If positive, restrict dev anchors to the first N frames of each episode.')
     parser.add_argument('--peak-lr', type=float, default=1.5e-5)
     parser.add_argument('--min-lr', type=float, default=1.5e-6)
     parser.add_argument('--warmup-steps', type=int, default=200)
@@ -312,6 +355,7 @@ def main() -> int:
     mmap_dir = Path(args.mmap_cache_dir).resolve()
     tasks_json = json.loads((mmap_dir / 'tasks.json').read_text(encoding='utf-8'))
     task_idx_np = np.load(mmap_dir / 'task_idx.npy')
+    ep_end_np = np.load(mmap_dir / 'ep_end.npy')
 
     allowed_clean, _, active_clean_tasks = filter_unsealed_task_indices(tasks_json, task_idx_np)
     clean_ds = IndexedMmapDataset(mmap_dir, allowed_clean, active_clean_tasks, chunk_size=chunk_size)
@@ -326,7 +370,12 @@ def main() -> int:
     anchor_ds = None
     anchor_iter = None
     if anchor_mb > 0:
-        anchor_indices, dev_ids = filter_dev_clean_anchor_indices(tasks_json, task_idx_np)
+        if int(args.dev_prefix_frames) > 0:
+            anchor_indices, dev_ids = filter_dev_prefix_anchor_indices(
+                tasks_json, task_idx_np, ep_end_np, int(args.dev_prefix_frames),
+            )
+        else:
+            anchor_indices, dev_ids = filter_dev_clean_anchor_indices(tasks_json, task_idx_np)
         anchor_ds = IndexedMmapDataset(mmap_dir, anchor_indices, [tasks_json[i] for i in dev_ids], chunk_size=chunk_size)
         g_anc = torch.Generator().manual_seed(args.seed + 7)
         anchor_loader = DataLoader(
@@ -482,6 +531,7 @@ def main() -> int:
         clean_replay_tasks=len(clean_ds.active_tasks),
         clean_replay_frames=len(clean_ds),
         dev_anchor_frames=len(anchor_ds) if anchor_ds is not None else 0,
+        dev_prefix_frames=int(args.dev_prefix_frames),
         repair_pools=repair_pool_meta,
         steps=args.steps,
         global_batch_size=args.global_batch_size,
