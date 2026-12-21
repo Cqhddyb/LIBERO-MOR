@@ -4,6 +4,21 @@
 
 Preregistered before execution. No Stage 8B result is included in this file yet.
 
+## Preflight note - 2026-12-21
+
+The Stage 8B GPU run has not started. The available idle `5090-15` checkout
+contains the public SmolVLA checkpoint and legacy simulator code, but not the
+private Stage 8 mmap training cache or the Stage 8 on-manifold pool manifests.
+Its simulator symlinks also point to an unavailable cross-host mount. A second
+probe of `4090-15` found neither the Stage 8 cache nor the private RUA quartet.
+No alternative data source has been substituted.
+
+**Gemini coordination request:** please confirm the private, same-provenance
+path for the Stage 8 mmap cache and the two on-manifold pool directories on an
+available 4090/5090 node. The training command and `--dev-prefix-frames 37`
+implementation are ready; execution will begin only after the import, physics,
+manifest-hash, and holdout-isolation gates pass on that node.
+
 ## Purpose
 
 Stage 8 showed that policy-generated repair actions are on the SmolVLA action
