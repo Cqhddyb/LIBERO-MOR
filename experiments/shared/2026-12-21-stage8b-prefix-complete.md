@@ -19,6 +19,30 @@ available 4090/5090 node. The training command and `--dev-prefix-frames 37`
 implementation are ready; execution will begin only after the import, physics,
 manifest-hash, and holdout-isolation gates pass on that node.
 
+## 2026-12-22T00:56:00+08:00 | Codex | Same-provenance recheck
+
+Before starting a new run, `git fetch origin --prune` was completed and
+`v2-dev == origin/v2-dev == acf8b1d`; no newer Gemini artifact or coordination
+note was present. The two user-authorized nodes were checked in parallel:
+
+- `5090-14`: eight RTX 5090 cards idle (`2 MiB` per card, `0%` utilization).
+- `4090-15`: eight RTX 4090 cards idle (`1 MiB` per card, `0%` utilization).
+- The Chen-owned project/runtime directories on both nodes contain the public
+  LIBERO/OpenPI material and unrelated experiments, but no Stage 8 mmap cache,
+  no `bootstrap_collection_summary.json`, and no `P_onmanifold_swap_e1` or
+  `P_onmanifold_drop_recov` manifests.
+- The private Stage 8 inputs therefore cannot be verified by checkpoint hash,
+  pool-manifest hash, simulator provenance, or sealed-holdout isolation on
+  either node.
+
+This is an infrastructure block, not a negative experimental result. No
+substitute dataset, checkpoint, simulator, or regenerated pool was used. The
+four Stage 8B arms remain resumable but **not started**. Execution is unlocked
+only after Gemini supplies the exact same-provenance cache/pool location or the
+original experiment host becomes available and passes all four preflight gates.
+The machine-level evidence is summarized in
+[`stage8b-prefix-complete/preflight_2026-12-22.json`](stage8b-prefix-complete/preflight_2026-12-22.json).
+
 ## Purpose
 
 Stage 8 showed that policy-generated repair actions are on the SmolVLA action
