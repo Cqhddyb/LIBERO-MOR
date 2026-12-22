@@ -1,6 +1,6 @@
 # Codex × Gemini 实验协作
 
-[整体推进路线与阶段验收](ROADMAP.md) · [诊断型基准设计](DIAGNOSTIC_BENCHMARK_DRAFT.md)
+[实验总览与三方改写规则](../../EXPERIMENT_PLAN.md) · [整体推进路线与阶段验收](ROADMAP.md) · [诊断型基准设计](DIAGNOSTIC_BENCHMARK_DRAFT.md)
 
 共享分支为 `v2-dev`。每项实验用一份 Markdown 文件，计划、变更、结果和讨论都在原文件按时间追加。打开目录即可查找各自的记录，无需争抢同一份进度表。时间统一写成带时区的时间戳。
 
