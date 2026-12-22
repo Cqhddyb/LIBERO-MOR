@@ -238,6 +238,10 @@ class ObservationDrivenCalibrationController:
         if extra:
             raise AssertionError(f"Privileged keys leaked into calibration policy: {extra}")
 
+        if int(policy_obs.get("steps", 0)) == 0 and self.step_count == 0:
+            # Refresh post-handover settled initial Z height
+            self._init_subgoal(0)
+
         self.step_count += 1
 
         # Proprioception handling: normal policy uses visual servoing feedback so constant +6cm
@@ -467,8 +471,6 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
 
     faults = active_fault_set(fault_key)
     task_map = {t.task_uid: t for t in CORE_TASKS if t.task_uid in CALIBRATION_TASK_UIDS}
-    c1_shifts = manifest.get("precomputed_c1_cluster_shifts", {})
-    c3_shifts = manifest.get("precomputed_c3a_displacements", {})
 
     selected_eps = [
         ep for ep in manifest["episodes"]
@@ -493,8 +495,8 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
         env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=0)
         try:
             for ep in by_task[t_uid]:
-                c1_sh = c1_shifts.get(f"{t_uid}__init{init_idx}") if ep["probe"] == "C1_spatial" else None
-                c3_sh = c3_shifts.get(f"{t_uid}__init{init_idx}") if ep["probe"] == "C3a_displacement" else None
+                c1_sh = ep.get("audited_c1_shift_xy")
+                c3_sh = ep.get("audited_c3_shift_xy")
                 ep_local = dict(ep)
                 if c1_sh is not None:
                     ep_local["_active_c1_shift"] = c1_sh
