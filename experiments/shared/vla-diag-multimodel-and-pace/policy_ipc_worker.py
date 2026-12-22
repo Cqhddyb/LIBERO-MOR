@@ -772,7 +772,10 @@ def _worker_main(fd: int, cfg_json: str) -> int:
             req = json.loads(line.decode("utf-8"))
             cmd = req.get("cmd")
             if cmd == "close":
-                _reply({"ok": True})
+                try:
+                    _reply({"ok": True})
+                except BrokenPipeError:
+                    pass
                 break
             if cmd == "reset":
                 action_queue.clear()

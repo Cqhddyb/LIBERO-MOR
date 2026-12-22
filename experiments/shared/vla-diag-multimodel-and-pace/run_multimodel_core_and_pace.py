@@ -47,11 +47,13 @@ from run_feasibility_audit import load_task_assets, run_pure_cpu_subprocess_repl
 def run_gate03_audit(
     client: SubprocessPolicyClient,
     contract: Mapping[str, Any],
+    *,
+    egl_gpu_id: int = -1,
 ) -> dict[str, Any]:
     """Verify Gate 0.3 input modality consumption (`NC` zero-diff proofs) and action bounds."""
     t0 = CORE_TASKS[0]
     bddl_path, init_states = load_task_assets(t0)
-    env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=0)
+    env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=egl_gpu_id)
     try:
         raw_obs, h_state = reset_and_handover(
             env, init_states[0], seed=61000, goal_predicates=t0.goal_predicates
@@ -132,6 +134,7 @@ def run_core560_shard(
     num_shards: int,
     shard_id: int,
     scratch_dir: Path,
+    egl_gpu_id: int = -1,
 ) -> dict[str, Any]:
     """Run shard of applicable `manifest_vla_diag_core_v1` episodes + 100% pure-CPU subprocess replay."""
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -162,7 +165,7 @@ def run_core560_shard(
     for t_uid, ep_list in by_task.items():
         tspec = task_map[t_uid]
         bddl_path, init_states = load_task_assets(tspec)
-        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=0)
+        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=egl_gpu_id)
         try:
             for ep in ep_list:
                 init_i = int(ep["init_index"])
@@ -245,6 +248,7 @@ def run_pace3_shard(
     num_shards: int,
     shard_id: int,
     include_synthetic_delays: bool = True,
+    egl_gpu_id: int = -1,
 ) -> dict[str, Any]:
     """Run paired Lockstep, Synthetic-100ms, Synthetic-250ms, and Pace-Budgeted Real-Time tracks."""
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -284,7 +288,7 @@ def run_pace3_shard(
     for t_uid, ep_list in by_task.items():
         tspec = task_map[t_uid]
         bddl_path, init_states = load_task_assets(tspec)
-        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=0)
+        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=egl_gpu_id)
         try:
             for ep in ep_list:
                 init_i = int(ep["init_index"])
@@ -380,7 +384,7 @@ def main() -> int:
     )
     try:
         if args.mode == "gate03":
-            rep = run_gate03_audit(client, contract)
+            rep = run_gate03_audit(client, contract, egl_gpu_id=args.gpu)
             out_p = args.out_dir / f"gate03_{args.model_id}.json"
             out_p.write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
             print(json.dumps(rep, sort_keys=True))
@@ -396,6 +400,7 @@ def main() -> int:
                 num_shards=args.num_shards,
                 shard_id=args.shard_id,
                 scratch_dir=scratch,
+                egl_gpu_id=args.gpu,
             )
             print(json.dumps(info, sort_keys=True))
         else:
@@ -406,6 +411,7 @@ def main() -> int:
                 out_p,
                 num_shards=args.num_shards,
                 shard_id=args.shard_id,
+                egl_gpu_id=args.gpu,
             )
             print(json.dumps(info, sort_keys=True))
     finally:

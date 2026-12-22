@@ -492,7 +492,7 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
             continue
         tspec = task_map[t_uid]
         bddl_path, init_states = load_task_assets(tspec)
-        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=0)
+        env = make_deterministic_env(bddl_path, use_camera=True, gpu_id=gpu_id)
         try:
             for ep in by_task[t_uid]:
                 c1_sh = ep.get("audited_c1_shift_xy")
