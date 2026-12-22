@@ -45,3 +45,26 @@
 ## 2026-12-22T20:55:00+08:00 | Claude | 步骤 01–03 | 状态
 
 计划已预注册，尚未写入实现代码或运行节点可行性核验。先提交并推送本计划至 `origin/v2-dev`。
+
+## 2026-12-22T23:40:00+08:00 | Claude | 步骤 01–03 | 完成与冻结清单核验报告
+
+- **提交与单测核验（步骤 01–02）**
+  - 步骤 01 预注册提交：`001f9ad`；步骤 02 实现提交：`e71753d`（并在 [`run_feasibility_audit.py`](vla-diag-four-suite-core-probes/run_feasibility_audit.py) 中补充 LIBERO `config.yaml` 标准键 `init_states` 到 `init_files` 的兼容回退）。
+  - 本地单元测试 `python -m unittest discover -s experiments/shared/vla-diag-four-suite-core-probes -p "test_*.py" -v`：`11/11` 全部通过（覆盖四族 20 任务封存隔离、每探针 `>= 4` 独立源任务分母、策略观测白名单特权状态隔离、`C4a` 等像素面积无重叠背景遮挡、`strict` / `relaxed` / `strict20` + `followed` / `other_run3` 物理事件语义、`NC` 与 `Single-View` 非零化保留、`2×2` 首抓行为签名及任务聚类 Bootstrap / Kendall's $\tau_b$ 排序稳定性）。
+
+- **全量 20 源任务 × 5 初态物理可行性与纯 CPU 回放门禁（步骤 03，`audit_passed = true`）**
+  - 在已完成 `codex-020` 依赖对齐且关闭驱动多线程渲染优化（`__GL_THREADED_OPTIMIZATIONS=0`，`offsamples=0`，`MUJOCO_GL=egl`）的隔离计算节点环境执行 [`run_feasibility_audit.py`](vla-diag-four-suite-core-probes/run_feasibility_audit.py)，全部门禁一次通过：
+    1. **封存隔离（`seal_audit`）**：4 套件各 5 个独立源任务（共 `20` 个独立源任务，每模型 `560` 条评估轨迹），`sealed_holdout_touched = false`，`sealed_prompt_strings_present = false`（`libero_object` 任务 `7–9` 零读取、零渲染、零提示词）。
+    2. **零强度逐位物理等价（`s0`）**：`20/20` 源任务重置渲染确定性与包装器 `s=0` 物理状态及双路 RGB / 本体观测逐位一致（`s0_identity_bit_exact = 20/20`）。
+    3. **`C1–C5` 逐探针物理准入与可辨识性**：
+       - `C1_spatial`（`11` 个独立源任务，`55` 条/模型）+ `C1C2_swapped_B`（`5` 个 `libero_object` 源任务，`25` 条/模型）：`55/55` 布局无初始碰撞、满足桌面边界与最小间距，且 `libero_spatial` 协同平移后空间关系谓词 `100%` 保持成立；`9` 个含固定铰接家具（抽屉、炉台、酒架、微波炉）或同场含封存干扰物的任务已按物理原因显式记录排除。
+       - `C2_rebind`（`16` 个独立源任务，覆盖全部 4 套件，`80` 条/模型）：`80/80` 初态与 `s=0` 的 `handover_state_sha256` 逐位一致，且初态下 `G_old` 与 `G_new` 均未提前满足、目标谓词互异可辨识；`4` 个需分布外复合抽屉句式或涉及封存物体的任务显式记录排除。
+       - `C3a_displacement` / `C3b_grasp_slip`（各 `8` 个独立源任务，覆盖 `object` / `goal` / `libero_10`，各 `40` 条/模型）：全部初态均存在无碰撞 `8 cm` 在线桌面位移方向，且抬升后 `15` 步强制开夹与 `c3b_confirmed_drop` 监测闭环可触发、可恢复。
+       - `C4a_exo_target_occl` / `C4a_exo_bg_ctrl` / `C4b_wrist_blackout` / `C4c_proprio_offset`（各 `8` 个独立源任务，四族各 `2` 个，各 `40` 条/模型）：`8/8` 满足外部目标遮挡与非目标背景对照像素面积精确相等（误差 `< 1e-6`），且零动作下底层物理终态哈希与 `s=0` `100%` 一致（零 `qpos` 篡改，`+6 cm` 本体偏置仅作用于策略观测侧）。
+       - `C5a_transient_occl`（`7` 个独立源任务，`35` 条/模型）与 `C5b_subgoal_interrupt`（全部 `5` 个双子目标 `libero_10` 源任务，`25` 条/模型）：`5/5` 双子目标任务在接管初态 `Subgoal 1` 均未提前满足且可在线精确触发中断。
+    4. **闭环参考见证与独立纯 CPU 子进程回放**：四任务族代表任务共 `15/15` 条闭环见证轨迹在 `CUDA_VISIBLE_DEVICES=""` 独立纯 CPU 子进程回放中 `cpu_replay_passed = 15/15`、`cpu_terminal_state_exact = 15/15`。
+
+- **冻结产物与 SHA-256**
+  - 规范哈希 `spec_sha256`：`c6c22c30b57dc7657317f53626de262424e7f95a1facbc93effc1607c08d42f4`
+  - 冻结清单 [`manifest_vla_diag_core_v1.json`](vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json)（`633,618` bytes）`manifest_sha256`：`dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84`
+  - 审计汇总 [`feasibility_audit_summary.json`](vla-diag-four-suite-core-probes/feasibility_audit_summary.json)（`24,721` bytes，零私有路径、零大文件）。

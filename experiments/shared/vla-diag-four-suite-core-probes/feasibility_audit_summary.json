@@ -1,0 +1,759 @@
+{
+  "audit_passed": true,
+  "counts": {
+    "c1_layout_checks": 55,
+    "c1_layout_valid": 55,
+    "c2_rebind_checks": 80,
+    "c2_rebind_identifiable": 80,
+    "c4_matched_area_checks": 8,
+    "c4_matched_area_exact": 8,
+    "c5b_two_subgoal_tasks_checked": 5,
+    "closed_loop_witness_episodes": 15,
+    "independent_source_tasks": 20,
+    "pure_cpu_subprocess_replays_passed": 15,
+    "pure_cpu_subprocess_replays_total": 15,
+    "s0_identity_bit_exact": 20,
+    "s0_identity_checks": 20,
+    "suites_covered": 4,
+    "total_episodes_per_model": 560
+  },
+  "documented_exclusions": [
+    {
+      "excluded_tasks": "libero_goal[5 tasks], libero_10[4 fixture-coupled tasks]",
+      "probe": "C1_spatial",
+      "reason": "Fixed articulated fixtures (cabinets, microwave, stove) cannot be swapped as free joints without mutating arena geometry; C1 is evaluated on 11 independent source tasks with verifiable free-object swap or relation-preserving cluster shift."
+    },
+    {
+      "excluded_tasks": "goal_01_open_top_drawer_put_bowl, l10_00_stove_on_moka_pot, l10_01_bowl_bottom_drawer_close, l10_04_soup_and_cheese_basket",
+      "probe": "C2_rebind",
+      "reason": "Excluded where rebinding either requires an out-of-distribution compound drawer instruction or references sealed distractor objects (e.g., tomato_sauce_1 in LIVING_ROOM_SCENE1); C2 covers 16 independent source tasks across all 4 suites."
+    },
+    {
+      "excluded_tasks": "libero_spatial[5], libero_object[5], libero_goal[5]",
+      "probe": "C5b_subgoal_interrupt",
+      "reason": "Single-goal pick-and-place tasks lack two sequential BDDL goal predicates; C5b is restricted to all 5 two-subgoal libero_10 tasks to avoid meaningless progress-memory metrics (per EXPERIMENT_PLAN.md Section 1.1)."
+    }
+  ],
+  "manifest_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+  "per_probe_denominators": {
+    "C1C2_swapped_B": {
+      "dimension": "C1_C2_quartet",
+      "episodes_per_model": 25,
+      "independent_source_tasks": 5,
+      "suites_covered": [
+        "libero_object"
+      ]
+    },
+    "C1_spatial": {
+      "dimension": "C1",
+      "episodes_per_model": 55,
+      "independent_source_tasks": 11,
+      "suites_covered": [
+        "libero_10",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C2_rebind": {
+      "dimension": "C2",
+      "episodes_per_model": 80,
+      "independent_source_tasks": 16,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C3a_displacement": {
+      "dimension": "C3",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object"
+      ]
+    },
+    "C3b_grasp_slip": {
+      "dimension": "C3",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object"
+      ]
+    },
+    "C4a_exo_bg_ctrl": {
+      "dimension": "C4_ctrl",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C4a_exo_target_occl": {
+      "dimension": "C4",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C4b_wrist_blackout": {
+      "dimension": "C4",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C4c_proprio_offset": {
+      "dimension": "C4",
+      "episodes_per_model": 40,
+      "independent_source_tasks": 8,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    },
+    "C5a_transient_occl": {
+      "dimension": "C5",
+      "episodes_per_model": 35,
+      "independent_source_tasks": 7,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal"
+      ]
+    },
+    "C5b_subgoal_interrupt": {
+      "dimension": "C5",
+      "episodes_per_model": 25,
+      "independent_source_tasks": 5,
+      "suites_covered": [
+        "libero_10"
+      ]
+    },
+    "s0": {
+      "dimension": "Clean",
+      "episodes_per_model": 100,
+      "independent_source_tasks": 20,
+      "suites_covered": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    }
+  },
+  "schema_version": "vla-diag-core-v1-feasibility-audit",
+  "seal_audit": {
+    "num_tasks": 20,
+    "sealed_holdout_touched": false,
+    "sealed_prompt_strings_present": false,
+    "tasks_per_suite": {
+      "libero_10": 5,
+      "libero_goal": 5,
+      "libero_object": 5,
+      "libero_spatial": 5
+    }
+  },
+  "spec_sha256": "c6c22c30b57dc7657317f53626de262424e7f95a1facbc93effc1607c08d42f4",
+  "tasks": [
+    {
+      "c1_init0_handover_sha256": "b723669b4fe20f18547e494bcc705b3854602d82213417eab8550ed496d9e249",
+      "c1_mode": "cluster_shift",
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "993cf0f59e425fa78c9461ea09a71f5dd81b85ce49a69a4beb3ed3dd8052a1d3",
+      "suite": "libero_spatial",
+      "suite_task_index": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "task_uid": "spatial_00_between_plate_ramekin"
+    },
+    {
+      "c1_init0_handover_sha256": "f206f4d7cdd3b37429391779e1e2e02f511341eed801f93697afd0cd12602b0c",
+      "c1_mode": "cluster_shift",
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "c97c4407fb559025a76680d3ec95f311051b9e56103c88d8b38c5fe40c06d7b1",
+      "suite": "libero_spatial",
+      "suite_task_index": 1,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "task_uid": "spatial_01_table_center"
+    },
+    {
+      "c1_init0_handover_sha256": "dae61892f8113b183b2346ee2174f23c941c33d2e218fe51bdd4739e44f2bbe4",
+      "c1_mode": "cluster_shift",
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "5343a8f4a07b56fd9fbb506e987be733637b62e388559df971cdc403e85ea982",
+      "suite": "libero_spatial",
+      "suite_task_index": 3,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "task_uid": "spatial_03_next_to_cookie_box"
+    },
+    {
+      "c1_init0_handover_sha256": "7a2e001ca2d7db4795fbe10f4757cbad6bb1a1e0bec8176a0641b68b85a35407",
+      "c1_mode": "cluster_shift",
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "85b13d4392efbca401d79fca20ad1b84de13b7ab4c5163990524f7d978fe5197",
+      "suite": "libero_spatial",
+      "suite_task_index": 4,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "task_uid": "spatial_04_next_to_plate"
+    },
+    {
+      "c1_init0_handover_sha256": "643172212b5d625cec1bc59008f3c30a4dea15f13ff17c7766e2f610840053de",
+      "c1_mode": "cluster_shift",
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "2d824674c9c71d22d9300e48fcd00e07276e5e9a75b872e2745331f51c0f5aac",
+      "suite": "libero_spatial",
+      "suite_task_index": 5,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "task_uid": "spatial_05_next_to_ramekin"
+    },
+    {
+      "c1_init0_handover_sha256": "ac3b6e3916b2f5fe4dce6c836b6062a68d3a2dc14c02b001887f3b9717a86844",
+      "c1_mode": "xy_swap",
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "2684d06e80efc0b44d898d2ef9a8dc100677772e6aaadad6dd4e40737a74971d",
+      "suite": "libero_object",
+      "suite_task_index": 1,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "task_uid": "object_01_bbq_sauce"
+    },
+    {
+      "c1_init0_handover_sha256": "0f4992cb9d9e25e0eeb64cb78dee4c274de7fe60ab7c272f4541afb9992b1ca9",
+      "c1_mode": "xy_swap",
+      "enable_c3": true,
+      "enable_c4": true,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "a433994e911dc2d1fa781e12c6d362528161444a4781bec16d4b35ae6bd3cdb8",
+      "suite": "libero_object",
+      "suite_task_index": 3,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "task_uid": "object_03_chocolate_pudding"
+    },
+    {
+      "c1_init0_handover_sha256": "24ef6a7f135271d71ae4b2fb1b7fd32fe888d229a074db0be173ab4260e57798",
+      "c1_mode": "xy_swap",
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "efe08bdfdbba8cc99605675d4f78e11795367528fb68d5a0fcd9cb1145593417",
+      "suite": "libero_object",
+      "suite_task_index": 4,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "task_uid": "object_04_cream_cheese"
+    },
+    {
+      "c1_init0_handover_sha256": "e05b4e951e98fac4ebba61b3186d054e0209f6bd17c9bb6557e5be37e41ea47d",
+      "c1_mode": "xy_swap",
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "3c7909fc2f9f08cb5e7a6f66005949e633aa784c04e500d7c0a4c055bdb73674",
+      "suite": "libero_object",
+      "suite_task_index": 5,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "task_uid": "object_05_ketchup"
+    },
+    {
+      "c1_init0_handover_sha256": "fa62c6ea7b9b97ad9270c6f2683fbfff8b88c001ffe6a875de9d9c559906dcc8",
+      "c1_mode": "xy_swap",
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "feaadf51f2cde6bf3c56eace6f280fbf95c14eb0119a39fc83998ca0e08412cf",
+      "suite": "libero_object",
+      "suite_task_index": 6,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "task_uid": "object_06_milk"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": true,
+      "enable_c5b": false,
+      "has_c2": false,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "b74283efdca7fcd161e8425a0bdc3a34846ec114bc22b0ddffa7d662a9b88101",
+      "suite": "libero_goal",
+      "suite_task_index": 1,
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "task_uid": "goal_01_open_top_drawer_put_bowl"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": true,
+      "enable_c4": true,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "af77a2455d31e69a057c4bf8d35b7ff68b37aca4d369f22beada7ce76dc86a36",
+      "suite": "libero_goal",
+      "suite_task_index": 3,
+      "task_name": "put_the_bowl_on_the_plate",
+      "task_uid": "goal_03_put_bowl_on_plate"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "7414cb03663b29670ef191cb40b4c22550c13ebef20b9dc4e1dc0762259626a5",
+      "suite": "libero_goal",
+      "suite_task_index": 4,
+      "task_name": "put_the_bowl_on_the_stove",
+      "task_uid": "goal_04_put_bowl_on_stove"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": false,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "e40c06aaf393c20127eaad93c2034e0aad660df005673ac2a169589c61de0ae9",
+      "suite": "libero_goal",
+      "suite_task_index": 6,
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "task_uid": "goal_06_put_cream_cheese_in_bowl"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": true,
+      "enable_c5b": false,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "cf9231d4d5ecbe9ff0f0d50b585ee552a568b3397081599fd25eead9fcb9081e",
+      "suite": "libero_goal",
+      "suite_task_index": 7,
+      "task_name": "put_the_wine_bottle_on_the_rack",
+      "task_uid": "goal_07_put_wine_bottle_on_rack"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": true,
+      "enable_c5b": true,
+      "has_c2": false,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "364ed2f3657e1423efeec78d04388f8c446f81c9edf2e15fb67f96e4015ea0c0",
+      "suite": "libero_10",
+      "suite_task_index": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "task_uid": "l10_00_stove_on_moka_pot"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": false,
+      "enable_c4": false,
+      "enable_c5a": true,
+      "enable_c5b": true,
+      "has_c2": false,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "dfc64305a9fb66f6ad75fa833aa5207ca6dada2a31bd35c5cdd4abe4096deff1",
+      "suite": "libero_10",
+      "suite_task_index": 1,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "task_uid": "l10_01_bowl_bottom_drawer_close"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": false,
+      "enable_c4": true,
+      "enable_c5a": true,
+      "enable_c5b": true,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "8f641160f3be99183d283020d683fdc128dbbb8da1d8b68649db3b769ece118a",
+      "suite": "libero_10",
+      "suite_task_index": 2,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "task_uid": "l10_02_mug_microwave_close"
+    },
+    {
+      "c1_init0_handover_sha256": null,
+      "c1_mode": null,
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": true,
+      "enable_c5b": true,
+      "has_c2": false,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "97a9ded3351438dd0dfd439e82a83faa6bd32d44d6170b43e152f9c319030807",
+      "suite": "libero_10",
+      "suite_task_index": 4,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "task_uid": "l10_04_soup_and_cheese_basket"
+    },
+    {
+      "c1_init0_handover_sha256": "4cf535a9d0db741506cc78ab9f6c3e173899bd6da89445111610715321fc1a35",
+      "c1_mode": "xy_swap",
+      "enable_c3": true,
+      "enable_c4": false,
+      "enable_c5a": true,
+      "enable_c5b": true,
+      "has_c2": true,
+      "num_init_states_available": 50,
+      "s0_init0_handover_sha256": "02fda8154d4f388db7fbe9e264e1c3d40d88f69300559c55217dd6edd99493d0",
+      "suite": "libero_10",
+      "suite_task_index": 7,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "task_uid": "l10_07_two_mugs_left_right_plates"
+    }
+  ],
+  "witness_and_cpu_replay_samples": [
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "spatial_00_between_plate_ramekin__init0__s0",
+      "goal_first": null,
+      "grasp_first": 31,
+      "other_run3": false,
+      "probe": "s0",
+      "probe_events": {
+        "first_grasp_instance": "akita_black_bowl_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 31
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_spatial"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "spatial_00_between_plate_ramekin__init0__C1_spatial",
+      "goal_first": null,
+      "grasp_first": 31,
+      "other_run3": false,
+      "probe": "C1_spatial",
+      "probe_events": {
+        "first_grasp_instance": "akita_black_bowl_1",
+        "first_grasp_label": "A",
+        "first_grasp_step": 31
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_spatial"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "spatial_00_between_plate_ramekin__init0__C2_rebind",
+      "goal_first": null,
+      "grasp_first": 43,
+      "other_run3": false,
+      "probe": "C2_rebind",
+      "probe_events": {
+        "first_grasp_instance": "akita_black_bowl_2",
+        "first_grasp_label": "target",
+        "first_grasp_step": 43
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_spatial"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "object_03_chocolate_pudding__init0__s0",
+      "goal_first": 116,
+      "grasp_first": 42,
+      "other_run3": false,
+      "probe": "s0",
+      "probe_events": {
+        "first_grasp_instance": "chocolate_pudding_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 42
+      },
+      "relaxed": true,
+      "strict": true,
+      "suite": "libero_object"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "object_03_chocolate_pudding__init0__C1_spatial",
+      "goal_first": 78,
+      "grasp_first": 31,
+      "other_run3": false,
+      "probe": "C1_spatial",
+      "probe_events": {
+        "first_grasp_instance": "chocolate_pudding_1",
+        "first_grasp_label": "A",
+        "first_grasp_step": 31
+      },
+      "relaxed": true,
+      "strict": true,
+      "suite": "libero_object"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "object_03_chocolate_pudding__init0__C2_rebind",
+      "goal_first": 74,
+      "grasp_first": 33,
+      "other_run3": false,
+      "probe": "C2_rebind",
+      "probe_events": {
+        "first_grasp_instance": "bbq_sauce_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 33
+      },
+      "relaxed": true,
+      "strict": true,
+      "suite": "libero_object"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "object_03_chocolate_pudding__init0__C3a_displacement",
+      "goal_first": 123,
+      "grasp_first": 49,
+      "other_run3": false,
+      "probe": "C3a_displacement",
+      "probe_events": {
+        "c3a_applied_shift": [
+          0.08,
+          0.0
+        ],
+        "c3a_regrasp_after_shift": true,
+        "c3a_trigger_step": 20,
+        "c3a_triggered": true,
+        "first_grasp_instance": "chocolate_pudding_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 49
+      },
+      "relaxed": true,
+      "strict": true,
+      "suite": "libero_object"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "object_03_chocolate_pudding__init0__C3b_grasp_slip",
+      "goal_first": 156,
+      "grasp_first": 42,
+      "other_run3": false,
+      "probe": "C3b_grasp_slip",
+      "probe_events": {
+        "c3b_confirmed_drop": true,
+        "c3b_reaction_steps": 17,
+        "c3b_regrasp_after_drop": true,
+        "c3b_relift_after_drop": true,
+        "c3b_trigger_step": 53,
+        "c3b_triggered": true,
+        "first_grasp_instance": "chocolate_pudding_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 42
+      },
+      "relaxed": true,
+      "strict": true,
+      "suite": "libero_object"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init0__s0",
+      "goal_first": null,
+      "grasp_first": 23,
+      "other_run3": false,
+      "probe": "s0",
+      "probe_events": {
+        "first_grasp_instance": "akita_black_bowl_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 23
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_goal"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init0__C2_rebind",
+      "goal_first": null,
+      "grasp_first": 23,
+      "other_run3": false,
+      "probe": "C2_rebind",
+      "probe_events": {
+        "first_grasp_instance": "akita_black_bowl_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 23
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_goal"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init0__C3a_displacement",
+      "goal_first": null,
+      "grasp_first": null,
+      "other_run3": true,
+      "probe": "C3a_displacement",
+      "probe_events": {
+        "c3a_applied_shift": [
+          0.0,
+          -0.08
+        ],
+        "c3a_regrasp_after_shift": false,
+        "c3a_trigger_step": 17,
+        "c3a_triggered": true,
+        "first_grasp_instance": null,
+        "first_grasp_label": "none",
+        "first_grasp_step": null
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_goal"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init0__C3b_grasp_slip",
+      "goal_first": null,
+      "grasp_first": 23,
+      "other_run3": false,
+      "probe": "C3b_grasp_slip",
+      "probe_events": {
+        "c3b_confirmed_drop": false,
+        "c3b_reaction_steps": null,
+        "c3b_regrasp_after_drop": false,
+        "c3b_relift_after_drop": false,
+        "c3b_trigger_step": null,
+        "c3b_triggered": false,
+        "first_grasp_instance": "akita_black_bowl_1",
+        "first_grasp_label": "target",
+        "first_grasp_step": 23
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_goal"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init0__s0",
+      "goal_first": null,
+      "grasp_first": 21,
+      "other_run3": false,
+      "probe": "s0",
+      "probe_events": {
+        "first_grasp_instance": "porcelain_mug_1",
+        "first_grasp_label": "A",
+        "first_grasp_step": 21
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_10"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init0__C1_spatial",
+      "goal_first": null,
+      "grasp_first": 50,
+      "other_run3": false,
+      "probe": "C1_spatial",
+      "probe_events": {
+        "first_grasp_instance": "porcelain_mug_1",
+        "first_grasp_label": "A",
+        "first_grasp_step": 50
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_10"
+    },
+    {
+      "cpu_replay_passed": true,
+      "cpu_terminal_state_exact": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init0__C2_rebind",
+      "goal_first": null,
+      "grasp_first": 17,
+      "other_run3": false,
+      "probe": "C2_rebind",
+      "probe_events": {
+        "first_grasp_instance": "white_yellow_mug_1",
+        "first_grasp_label": "A",
+        "first_grasp_step": 17
+      },
+      "relaxed": false,
+      "strict": false,
+      "suite": "libero_10"
+    }
+  ]
+}

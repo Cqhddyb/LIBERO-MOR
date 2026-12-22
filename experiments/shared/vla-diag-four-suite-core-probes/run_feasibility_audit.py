@@ -245,7 +245,10 @@ def load_task_assets(task: CoreTaskSpec) -> tuple[str, np.ndarray]:
         assert task.suite_task_index not in SEALED_OBJECT_TASK_INDICES
         assert task.task_name not in SEALED_OBJECT_TASK_NAMES
     bddl_root = Path(get_libero_path("bddl_files"))
-    init_root = Path(get_libero_path("init_files"))
+    try:
+        init_root = Path(get_libero_path("init_states"))
+    except Exception:
+        init_root = Path(get_libero_path("init_files"))
     bddl_path = bddl_root / task.suite / f"{task.task_name}.bddl"
     init_path = init_root / task.suite / f"{task.task_name}.pruned_init"
     if not bddl_path.is_file():
