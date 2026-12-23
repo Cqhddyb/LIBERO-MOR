@@ -26,6 +26,12 @@ python -m unittest tests.test_paper_claims_and_repro -v
 python scripts/build_anonymous_repro_package.py --zip artifacts/vla_diag_anonymous_repro_v1.zip
 ```
 
+For ICML 2027, the official abstract deadline is January 14, 2027 (AoE) and the
+full paper deadline is January 22, 2027 (AoE). Treat December 31, 2026 as the
+author-profile readiness checkpoint. This working draft is therefore a provenance
+and scope lock, not permission to add unverified experiments during the final
+submission window.
+
 The current manuscript uses `pace_drop_pp` only as an internal diagnostic field:
 it is defined as `100 * (Lockstep SR - Pace SR)`, so positive values mean a loss.
 Before final submission, the paper-facing `Delta Pace` notation must be made
