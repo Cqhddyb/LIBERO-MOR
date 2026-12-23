@@ -1,0 +1,358 @@
+{
+  "checks": [
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.csv"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.csv",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-stage8-13arm-audit/stage8_13arm_unified_audit.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-stage8-13arm-audit/stage8_13arm_unified_audit.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-known-fault-calibration/commitment.json"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-known-fault-calibration/commitment.json",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-known-fault-calibration/confusion_matrix_9x9.csv"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-known-fault-calibration/confusion_matrix_9x9.csv",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+        "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+      ],
+      "claim_id": "P0-1.manifest_sha256",
+      "expected": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+      "note": "",
+      "observed": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+        "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+      ],
+      "claim_id": "P0-1.four_suites_twenty_tasks",
+      "expected": {
+        "episodes_per_model": 560,
+        "source_tasks": 20,
+        "suites": 4
+      },
+      "note": "",
+      "observed": {
+        "episodes_per_model": 560,
+        "source_tasks": 20,
+        "suites": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+        "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+      ],
+      "claim_id": "P0-3.holdout_sealed.core",
+      "expected": {
+        "audit": false,
+        "manifest": false
+      },
+      "note": "",
+      "observed": {
+        "audit": false,
+        "manifest": false
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+      ],
+      "claim_id": "P0-2.C1_C5_probe_denominators",
+      "expected": {
+        "C1_spatial": 11,
+        "C2_rebind": 16,
+        "C3a_displacement": 8,
+        "C3b_grasp_slip": 8,
+        "C4a_exo_bg_ctrl": 8,
+        "C4a_exo_target_occl": 8,
+        "C4b_wrist_blackout": 8,
+        "C4c_proprio_offset": 8,
+        "C5a_transient_occl": 7,
+        "C5b_subgoal_interrupt": 5
+      },
+      "note": "",
+      "observed": {
+        "C1_spatial": 11,
+        "C2_rebind": 16,
+        "C3a_displacement": 8,
+        "C3b_grasp_slip": 8,
+        "C4a_exo_bg_ctrl": 8,
+        "C4a_exo_target_occl": 8,
+        "C4b_wrist_blackout": 8,
+        "C4c_proprio_offset": 8,
+        "C5a_transient_occl": 7,
+        "C5b_subgoal_interrupt": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json"
+      ],
+      "claim_id": "P0-5.known_fault_blind_calibration",
+      "expected": {
+        "commitment_verified": true,
+        "compound_jaccard": 1.0,
+        "exact_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "normal_fpr": 0.0,
+        "sealed_holdout_touched": false
+      },
+      "note": "",
+      "observed": {
+        "commitment_verified": true,
+        "compound_jaccard": 1.0,
+        "exact_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "normal_fpr": 0.0,
+        "sealed_holdout_touched": false
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.csv",
+        "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json"
+      ],
+      "claim_id": "P0-6.eight_model_core_table",
+      "expected": {
+        "cpu_replays": [
+          4135,
+          4135
+        ],
+        "manifest_models": 8,
+        "sealed_holdout_touched": false,
+        "table_rows": 8,
+        "unique_model_ids": 8
+      },
+      "note": "",
+      "observed": {
+        "cpu_replays": [
+          4135,
+          4135
+        ],
+        "manifest_models": 8,
+        "sealed_holdout_touched": false,
+        "table_rows": 8,
+        "unique_model_ids": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv"
+      ],
+      "claim_id": "P0-7.pace_table_and_formula",
+      "expected": {
+        "all_n": [
+          39
+        ],
+        "pi05": {
+          "lockstep": 0.74359,
+          "pace": 0.717949
+        },
+        "pi0_fast": {
+          "lockstep": 0.74359,
+          "pace": 0.25641
+        },
+        "sign_formula_ok": true,
+        "table_rows": 8
+      },
+      "note": "pace_drop_pp is signed Lockstep minus Pace; Markdown displays its negation as Delta Pace.",
+      "observed": {
+        "all_n": [
+          39
+        ],
+        "pi05": {
+          "lockstep": 0.74359,
+          "pace": 0.717949
+        },
+        "pi0_fast": {
+          "lockstep": 0.74359,
+          "pace": 0.25641
+        },
+        "sign_formula_ok": true,
+        "table_rows": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json"
+      ],
+      "claim_id": "P0-9.rank_stability",
+      "expected": {
+        "has_leave_one_suite_out": true,
+        "n_ranked_models": [
+          7,
+          8
+        ],
+        "ranked_sections": [
+          "C1_Spatial",
+          "C2_Language",
+          "C3_Recovery",
+          "C4_Sensor",
+          "C5_Memory",
+          "Clean"
+        ]
+      },
+      "note": "",
+      "observed": {
+        "has_leave_one_suite_out": true,
+        "n_ranked_models": [
+          7,
+          8
+        ],
+        "ranked_sections": [
+          "C1_Spatial",
+          "C2_Language",
+          "C3_Recovery",
+          "C4_Sensor",
+          "C5_Memory",
+          "Clean"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
+        "experiments/shared/vla-diag-stage8-13arm-audit/stage8_13arm_unified_audit.json"
+      ],
+      "claim_id": "P0-8.stage8_audit",
+      "expected": {
+        "arms": 13,
+        "clean_retention_sha256_matches": true,
+        "core48_sha256_matches": true,
+        "dual_gate_passed": 0,
+        "sealed_holdout_touched": false
+      },
+      "note": "Negative dual-gate result; this does not certify Stage 8B or Stage 9 success.",
+      "observed": {
+        "arms": 13,
+        "clean_retention_sha256_matches": true,
+        "core48_sha256_matches": true,
+        "dual_gate_passed": 0,
+        "sealed_holdout_touched": false
+      },
+      "status": "PASS"
+    }
+  ],
+  "fail_count": 0,
+  "pass_count": 21,
+  "schema_version": "vla-diag-paper-claim-audit-v1",
+  "status": "PASS"
+}

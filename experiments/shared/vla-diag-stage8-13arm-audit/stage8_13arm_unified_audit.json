@@ -591,9 +591,9 @@
   "dual_gate_passed_count": 0,
   "input_provenance": {
     "clean_retention_csv": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_clean_retention.csv",
-    "clean_retention_sha256": "02f0099958d3e60f8405bc2dc9af63c15534096c67f1269fe1884e2455ae1a38",
+    "clean_retention_sha256": "fc111dd926860552083b9cf7f5a0b8ee462726c9bf8f533e8b84012821f35032",
     "core48_csv": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_core48.csv",
-    "core48_sha256": "786b1d8d934f3dc3afda86077e8cccc83a3287ecc0392e98bf67d4b39fdff8a1"
+    "core48_sha256": "46ad057f047d252be7bffaacf8b831df12526aa601f5d0ec5185b7ab9c605620"
   },
   "schema_version": "vla-diag-stage8-13arm-unified-audit-v1",
   "scientific_boundary_statement": "0/13 arms pass the joint unseen-repair + clean-retention dual gate. Targeted interventions selectively improve targeted failure stages on unseen tasks (E1 approach handover up to 32/48 strict vs 17/48 Base; E4-static drop recovery up to 19/48 strict and collateral contact reduced from 17/48 down to 2/48), while exposing a representation-plasticity and prefix-coverage trade-off. On-manifold actions and t=0 prefix coverage are necessary hypotheses for Stage 8B, NOT claimed as proven sufficient conditions.",
