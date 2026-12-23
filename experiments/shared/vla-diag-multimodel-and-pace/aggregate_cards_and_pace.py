@@ -62,7 +62,7 @@ def render_figure5_pace_svg(pace_rows: Sequence[Mapping[str, Any]], out_svg: Pat
         '<text x="20" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">'
         'Figure 5: Stage 7 Physical Cadence (Pace) — Lockstep vs 20 Hz Real-Time Closed-Loop SR &amp; Latency</text>',
         '<text x="20" y="54" font-family="sans-serif" font-size="11" fill="#495057">'
-        'Blue = Lockstep SR | Orange = 20 Hz Pace-Budgeted Closed-Loop SR (50 ms/step, Zero-Delta Hold on Queue Exhaustion)</text>',
+        'Blue = Lockstep SR | Orange = 20 Hz Pace-Budgeted Closed-Loop SR | Delta Pace = Pace - Lockstep (50 ms/step)</text>',
     ]
     bar_x = 210
     bar_max_w = 340
@@ -222,7 +222,7 @@ def aggregate_all_models(
         md = [
             "# Table 2: Stage 7 Physical Cadence (`Pace`) Three-Level Paired Closed-Loop Evaluation (20 Hz, `RTX 4090`)",
             "",
-            "| Model | `n` | Lockstep SR | Synth `100ms` | Synth `250ms` | Pace-Budgeted SR | `Δ` Pace (pp) | RTF | P50 / P95 / Max (ms) | `>100ms` / `>250ms` | Obs Age (ms) | Queue Starv. | Recov. React (ms) |",
+            "| Model | `n` | Lockstep SR | Synth `100ms` | Synth `250ms` | Pace-Budgeted SR | `Delta Pace = Pace - Lockstep` (pp) | RTF | P50 / P95 / Max (ms) | `>100ms` / `>250ms` | Obs Age (ms) | Queue Starv. | Recov. React (ms) |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |",
         ]
         for r in pace_table_rows:

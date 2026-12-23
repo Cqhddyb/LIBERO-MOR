@@ -1,6 +1,6 @@
 # Table 2: Stage 7 Physical Cadence (`Pace`) Three-Level Paired Closed-Loop Evaluation (20 Hz, `RTX 4090`)
 
-| Model | `n` | Lockstep SR | Synth `100ms` | Synth `250ms` | Pace-Budgeted SR | `Δ` Pace (pp) | RTF | P50 / P95 / Max (ms) | `>100ms` / `>250ms` | Obs Age (ms) | Queue Starv. | Recov. React (ms) |
+| Model | `n` | Lockstep SR | Synth `100ms` | Synth `250ms` | Pace-Budgeted SR | `Delta Pace = Pace - Lockstep` (pp) | RTF | P50 / P95 / Max (ms) | `>100ms` / `>250ms` | Obs Age (ms) | Queue Starv. | Recov. React (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | OpenVLA-OFT | 39 | 23.1% | 41.0% | 38.5% | 41.0% | +17.9 | 0.24 | 120.4 / 123.9 / 150.4 | 100.0% / 0.0% | 251.7 | 20.0% | 294.7 |
 | pi0.5 | 39 | 74.4% | 74.4% | 35.9% | 71.8% | -2.6 | 0.30 | 103.3 / 112.2 / 130.7 | 91.6% / 0.0% | 167.5 | 28.0% | 200.4 |

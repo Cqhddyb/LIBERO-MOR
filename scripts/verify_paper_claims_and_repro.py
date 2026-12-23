@@ -72,6 +72,7 @@ def verify(root: Path = ROOT) -> dict[str, Any]:
                 table1_path, table2_path, rank_path, stage8_path,
                 cal / "commitment.json", cal / "confusion_matrix_9x9.csv",
                 pace / "figure5_stage7_pace_tradeoff.svg",
+                pace / "figure4_cross_model_diagnostic_separation.svg",
                 stage8 / "table3_stage8_13arm_full.csv"]
     checks: list[Check] = []
     for path in required:

@@ -40,7 +40,9 @@ def _checkpoint_value(
     value = checkpoint_path or model_path or checkpoint
     if value is None or str(value).strip() == "":
         return None
-    return str(Path(value).expanduser())
+    # Preserve the caller's path spelling so a POSIX checkpoint can be handed
+    # through unchanged to an isolated external adapter on Windows hosts.
+    return os.path.expanduser(os.fspath(value))
 
 
 class ModelPolicy(VLAPolicy):

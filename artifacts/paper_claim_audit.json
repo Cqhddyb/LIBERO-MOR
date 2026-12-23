@@ -112,6 +112,16 @@
     },
     {
       "artifacts": [
+        "experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg"
+      ],
+      "claim_id": "artifact.exists.experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg",
+      "expected": true,
+      "note": "",
+      "observed": true,
+      "status": "PASS"
+    },
+    {
+      "artifacts": [
         "experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv"
       ],
       "claim_id": "artifact.exists.experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv",
@@ -352,7 +362,7 @@
     }
   ],
   "fail_count": 0,
-  "pass_count": 21,
+  "pass_count": 22,
   "schema_version": "vla-diag-paper-claim-audit-v1",
   "status": "PASS"
 }

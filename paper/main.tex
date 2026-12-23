@@ -141,6 +141,7 @@ probe but weak on recovery. These are diagnostic contrasts, not claims that one
 scalar score is universally best.
 
 \artifactfigure{Diagnostic Card overview}{experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg}{fig:cards}
+\artifactfigure{Cross-model diagnostic separation}{experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg}{fig:separation}
 
 \section{Stage 7 Physical Cadence}
 At 20 Hz, the physical system advances while inference is running. The committed
@@ -150,8 +151,8 @@ The internal field `pace\_drop\_pp` is defined as
 100(\mathrm{SR}_{\mathrm{lockstep}}-\mathrm{SR}_{\mathrm{pace}}),
 \]
 so positive values mean performance loss. The paper-facing Delta Pace notation
-will be finalized only after the CSV, Markdown, figure labels, and verifier use
-the same sign convention.
+is `Pace SR - Lockstep SR`, so a negative value denotes a loss under real-time
+pacing. The internal audit field is retained for backward-compatible provenance.
 
 \artifactfigure{Stage 7 physical cadence trade-off}{experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg}{fig:pace}
 

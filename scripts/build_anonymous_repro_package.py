@@ -11,9 +11,14 @@ import argparse
 import hashlib
 import json
 import shutil
+import sys
 import zipfile
 from pathlib import Path
 from typing import Any
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
 from verify_paper_claims_and_repro import ROOT, verify
 
@@ -22,6 +27,7 @@ PUBLIC_FILES = (
     "EXPERIMENT_PLAN.md",
     "scripts/verify_paper_claims_and_repro.py",
     "scripts/build_anonymous_repro_package.py",
+    "scripts/render_cross_model_figure4.py",
     "tests/test_paper_claims_and_repro.py",
     "paper/README.md",
     "paper/main.tex",
@@ -39,6 +45,7 @@ PUBLIC_FILES = (
     "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv",
     "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.md",
     "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg",
+    "experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg",
     "experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg",
     "experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json",
     "experiments/shared/vla-diag-stage8-13arm-audit/README.md",
@@ -89,10 +96,9 @@ PAPER_BINDINGS = (
     },
     {
         "id": "Figure 4",
-        "status": "BLOCKED",
-        "artifacts": [],
+        "status": "BOUND",
+        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg"],
         "claim": "Cross-model diagnostic separation figure in the final architecture.",
-        "note": "The data table is bound, but no independent figure artifact is currently committed.",
     },
     {
         "id": "Figure 5",
