@@ -1,0 +1,9 @@
+{
+  "blind_evidence_sha256": "450ddc231039d1792d13260ced5b8034003cf770b7054f2b603b117505a1d193",
+  "ground_truth_key_sha256": "e118ce358cd92d35620c5bac3119c1332d1faa9195e2706c9c8ba820a3b14e2c",
+  "n_blind_eval_subjects": 52,
+  "n_dev_subjects": 12,
+  "schema_version": "vla-diag-p0-5-commitment-v1",
+  "sealed_holdout_touched": false,
+  "total_episodes_executed": 3380
+}

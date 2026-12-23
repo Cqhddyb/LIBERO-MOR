@@ -107,20 +107,26 @@ def predict_vla_diag_card(evidence: Mapping[str, Any]) -> dict[str, Any]:
     sigs = evidence.get("spatial_language_signatures", {})
     sig_rates = sigs.get("rates", {})
     aabb_rate = float(sig_rates.get("AABB", 0.0))
+    aaaa_rate = float(sig_rates.get("AAAA", 0.0))
 
     c1_delta = float(probes["C1_spatial"].get("paired_delta_vs_s0") or 0.0)
     c1_sr = float(probes["C1_spatial"].get("strict_sr") or 0.0)
     c2_delta = float(probes["C2_rebind"].get("paired_delta_vs_s0") or 0.0)
     c2_shortcut = float(probes["C2_rebind"].get("default_shortcut_rate") or 0.0)
 
-    # 1. Fixed spatial slot preference vs 2. Wrong counterfactual language target mapping
-    is_fixed_slot = (aabb_rate >= 0.50) or (c1_delta <= -0.35 and c2_delta <= -0.30)
+    # 1. Fixed spatial slot preference vs 2. Wrong counterfactual language target mapping (evaluated independently)
+    is_fixed_slot = (aabb_rate >= 0.50) or (c1_delta <= -0.35 and c2_delta <= -0.30 and aaaa_rate < 0.50)
     if is_fixed_slot:
         detected.append("fixed_slot_preference")
         rationale["fixed_slot_preference"] = {"aabb_rate": aabb_rate, "c1_delta": c1_delta}
-    elif (c2_shortcut >= 0.35 or c2_delta <= -0.40) and c1_sr >= 0.55:
+    if (aaaa_rate >= 0.50 or c2_shortcut >= 0.35 or c2_delta <= -0.40) and c1_sr >= 0.50 and aabb_rate < 0.50:
         detected.append("wrong_language_target_map")
-        rationale["wrong_language_target_map"] = {"c2_shortcut_G_old": c2_shortcut, "c2_delta": c2_delta, "c1_sr": c1_sr}
+        rationale["wrong_language_target_map"] = {
+            "aaaa_rate": aaaa_rate,
+            "c2_shortcut_G_old": c2_shortcut,
+            "c2_delta": c2_delta,
+            "c1_sr": c1_sr,
+        }
 
     # 3 & 4. Exogenous vs Wrist camera corruption (decoupled via matched-area background control!)
     c4a_vs_bg = float(probes["C4a_exo_target_occl"].get("paired_delta_vs_matched_bg_ctrl") or 0.0)
@@ -138,17 +144,16 @@ def predict_vla_diag_card(evidence: Mapping[str, Any]) -> dict[str, Any]:
         detected.append("proprio_offset_sensitivity")
         rationale["proprio_offset_sensitivity"] = {"c4c_delta_vs_s0": c4c_delta}
 
-    # 6. Stale action queue / disabled online replanning vs 7. Premature release / missing slip recovery
+    # 6. Stale action queue / disabled online replanning & 7. Premature release / missing slip recovery (independent)
     c3a_delta = float(probes["C3a_displacement"].get("paired_delta_vs_s0") or 0.0)
     c3b_funnel = evidence.get("failure_stage_attribution", {}).get("dynamic_slip_recovery_c3b", {})
     n_conf_drop = int(c3b_funnel.get("confirmed_drop", {}).get("k") or 0)
     regrasp_rate = c3b_funnel.get("regrasp_given_confirmed_drop", {}).get("rate")
 
-    is_stale_queue = c3a_delta <= -0.35
-    if is_stale_queue:
+    if c3a_delta <= -0.35:
         detected.append("stale_queue_no_replan")
         rationale["stale_queue_no_replan"] = {"c3a_delta_vs_s0": c3a_delta}
-    elif n_conf_drop >= 1 and regrasp_rate is not None and float(regrasp_rate) <= 0.25:
+    if n_conf_drop >= 1 and regrasp_rate is not None and float(regrasp_rate) <= 0.25:
         detected.append("premature_open_no_slip_recovery")
         rationale["premature_open_no_slip_recovery"] = {
             "n_confirmed_drop": n_conf_drop,

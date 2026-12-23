@@ -22,7 +22,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 CORE_DIR = HERE.parent / "vla-diag-four-suite-core-probes"
 REPO_ROOT = HERE.parents[2]
-for p in (HERE, CORE_DIR):
+for p in (REPO_ROOT, HERE, CORE_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 

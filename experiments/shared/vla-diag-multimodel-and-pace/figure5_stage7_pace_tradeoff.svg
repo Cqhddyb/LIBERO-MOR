@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="502" viewBox="0 0 860 502">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">Figure 5: Stage 7 Physical Cadence (Pace) — Lockstep vs 20 Hz Real-Time Closed-Loop SR &amp; Latency</text>
+<text x="20" y="54" font-family="sans-serif" font-size="11" fill="#495057">Blue = Lockstep SR | Orange = 20 Hz Pace-Budgeted Closed-Loop SR (50 ms/step, Zero-Delta Hold on Queue Exhaustion)</text>
+<text x="20" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">OpenVLA-OFT</text>
+<rect x="210" y="81" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="81" width="78.5" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="98" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="98" width="139.5" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="93" font-family="sans-serif" font-size="11" fill="#212529">23.1% -&gt; 41.0% (+17.9 pp)</text>
+<text x="564" y="110" font-family="sans-serif" font-size="10" fill="#495057">P50=120.4ms | RTF=0.24 | Starv=20.0%</text>
+<text x="20" y="146" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">pi0.5</text>
+<rect x="210" y="127" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="127" width="252.8" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="144" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="144" width="244.1" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="139" font-family="sans-serif" font-size="11" fill="#212529">74.4% -&gt; 71.8% (-2.6 pp)</text>
+<text x="564" y="156" font-family="sans-serif" font-size="10" fill="#495057">P50=103.3ms | RTF=0.30 | Starv=28.0%</text>
+<text x="20" y="192" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">UniVLA</text>
+<rect x="210" y="173" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="173" width="122.1" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="190" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="190" width="8.7" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="185" font-family="sans-serif" font-size="11" fill="#212529">35.9% -&gt; 2.6% (-33.3 pp)</text>
+<text x="564" y="202" font-family="sans-serif" font-size="10" fill="#495057">P50=129.7ms | RTF=0.87 | Starv=66.7%</text>
+<text x="20" y="238" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">GR00T-N1.7-LIBERO</text>
+<rect x="210" y="219" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="219" width="148.2" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="236" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="236" width="122.1" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="231" font-family="sans-serif" font-size="11" fill="#212529">43.6% -&gt; 35.9% (-7.7 pp)</text>
+<text x="564" y="248" font-family="sans-serif" font-size="10" fill="#495057">P50=104.4ms | RTF=0.23 | Starv=20.7%</text>
+<text x="20" y="284" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">CogACT-Libero</text>
+<rect x="210" y="265" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="265" width="200.5" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="282" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="282" width="183.1" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="277" font-family="sans-serif" font-size="11" fill="#212529">59.0% -&gt; 53.8% (-5.1 pp)</text>
+<text x="564" y="294" font-family="sans-serif" font-size="10" fill="#495057">P50=147.6ms | RTF=0.30 | Starv=20.7%</text>
+<text x="20" y="330" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">pi0-fast</text>
+<rect x="210" y="311" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="311" width="252.8" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="328" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="328" width="87.2" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="323" font-family="sans-serif" font-size="11" fill="#212529">74.4% -&gt; 25.6% (-48.7 pp)</text>
+<text x="564" y="340" font-family="sans-serif" font-size="10" fill="#495057">P50=514.5ms | RTF=0.85 | Starv=59.4%</text>
+<text x="20" y="376" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">SmolVLA</text>
+<rect x="210" y="357" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="357" width="87.2" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="374" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="374" width="122.1" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="369" font-family="sans-serif" font-size="11" fill="#212529">25.6% -&gt; 35.9% (+10.3 pp)</text>
+<text x="564" y="386" font-family="sans-serif" font-size="10" fill="#495057">P50=268.6ms | RTF=0.36 | Starv=33.7%</text>
+<text x="20" y="422" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111111">INTACT-zero</text>
+<rect x="210" y="403" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="403" width="174.4" height="14" rx="2" fill="#1f77b4"/>
+<rect x="210" y="420" width="340" height="14" rx="2" fill="#f1f3f5"/>
+<rect x="210" y="420" width="174.4" height="14" rx="2" fill="#ff7f0e"/>
+<text x="564" y="415" font-family="sans-serif" font-size="11" fill="#212529">51.3% -&gt; 51.3% (+0.0 pp)</text>
+<text x="564" y="432" font-family="sans-serif" font-size="10" fill="#495057">P50=8.9ms | RTF=0.02 | Starv=0.0%</text>
+</svg>

@@ -42,8 +42,10 @@ from typing import Any
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+REPO_ROOT = HERE.parents[2]
+for _p in (REPO_ROOT, HERE):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from auditable_verifier import (  # noqa: E402
     WHITELISTED_META_KEYS,
@@ -303,6 +305,7 @@ def run_pure_cpu_subprocess_replay(
     )
     code = (
         "import json, sys, numpy as np\n"
+        f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
         f"sys.path.insert(0, {str(HERE)!r})\n"
         "from auditable_verifier import verify_cpu_replay\n"
         f"meta = json.loads(open({str(payload_json)!r}, encoding='utf-8').read())\n"

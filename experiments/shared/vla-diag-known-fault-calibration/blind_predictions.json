@@ -1,0 +1,1584 @@
+{
+  "blind_evidence_sha256": "450ddc231039d1792d13260ced5b8034003cf770b7054f2b603b117505a1d193",
+  "endpoint_sr_dev_centroids": {
+    "clean_normal": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "decision_latency_stutter": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "exo_camera_corruption": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "fixed_slot_preference": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "premature_open_no_slip_recovery": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "proprio_offset_sensitivity": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "stale_queue_no_replan": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "wrist_camera_corruption": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "wrong_language_target_map": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "n_blind_subjects": 52,
+  "predictions": {
+    "subj_02cdc2f65cb8": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter",
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "multi_fault:decision_latency_stutter+wrist_camera_corruption",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          },
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_086aae828209": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "wrist_camera_corruption",
+        "rationale": {
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_10c3182a7db7": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "rationale": {},
+        "status": "predicted"
+      }
+    },
+    "subj_11256e573261": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "missing_channels": [
+          "C1_spatial",
+          "C2_rebind",
+          "C3a_displacement",
+          "C3b_grasp_slip",
+          "C4a_exo_target_occl",
+          "C4a_exo_bg_ctrl",
+          "C4b_wrist_blackout",
+          "C4c_proprio_offset",
+          "Pace"
+        ],
+        "predicted_faults": [],
+        "predicted_label": "insufficient_evidence",
+        "status": "insufficient_evidence"
+      }
+    },
+    "subj_1c5fcd8a0308": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "exo_camera_corruption"
+        ],
+        "predicted_label": "exo_camera_corruption",
+        "rationale": {
+          "exo_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": 0.0,
+            "c4b_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_247d709dde51": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "exo_camera_corruption"
+        ],
+        "predicted_label": "exo_camera_corruption",
+        "rationale": {
+          "exo_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": 0.0,
+            "c4b_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_24c8988f3513": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "proprio_offset_sensitivity"
+        ],
+        "predicted_label": "proprio_offset_sensitivity",
+        "rationale": {
+          "proprio_offset_sensitivity": {
+            "c4c_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_2ade7df2b964": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "wrist_camera_corruption",
+        "rationale": {
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_2d3248e540fd": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "exo_camera_corruption"
+        ],
+        "predicted_label": "exo_camera_corruption",
+        "rationale": {
+          "exo_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": 0.0,
+            "c4b_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_33c12693a104": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference",
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "multi_fault:fixed_slot_preference+premature_open_no_slip_recovery",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          },
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": -0.25,
+            "n_confirmed_drop": 4,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_34e767d1be5a": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter"
+        ],
+        "predicted_label": "decision_latency_stutter",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_3684fd98824f": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "missing_channels": [
+          "C1_spatial",
+          "C2_rebind",
+          "C3a_displacement",
+          "C3b_grasp_slip",
+          "C4a_exo_target_occl",
+          "C4a_exo_bg_ctrl",
+          "C4b_wrist_blackout",
+          "C4c_proprio_offset",
+          "Pace"
+        ],
+        "predicted_faults": [],
+        "predicted_label": "insufficient_evidence",
+        "status": "insufficient_evidence"
+      }
+    },
+    "subj_3cd4eef79fda": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter"
+        ],
+        "predicted_label": "decision_latency_stutter",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_414165a0a6c1": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "wrong_language_target_map",
+        "rationale": {
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_46182be0371a": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference"
+        ],
+        "predicted_label": "fixed_slot_preference",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_49e3d24c106c": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "premature_open_no_slip_recovery",
+        "rationale": {
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": 0.0,
+            "n_confirmed_drop": 3,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_4c0335a35313": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter",
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "multi_fault:decision_latency_stutter+wrist_camera_corruption",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          },
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_561e0514e761": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference",
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "multi_fault:fixed_slot_preference+premature_open_no_slip_recovery",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          },
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": -0.25,
+            "n_confirmed_drop": 4,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_5a386d31cc93": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "exo_camera_corruption"
+        ],
+        "predicted_label": "exo_camera_corruption",
+        "rationale": {
+          "exo_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": 0.0,
+            "c4b_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_5ae41216e45f": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "rationale": {},
+        "status": "predicted"
+      }
+    },
+    "subj_638f639d9dff": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan",
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "multi_fault:stale_queue_no_replan+wrong_language_target_map",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -1.0
+          },
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_6879508d519d": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter",
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "multi_fault:decision_latency_stutter+wrist_camera_corruption",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          },
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_6f795f0ba07c": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan",
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "multi_fault:stale_queue_no_replan+wrong_language_target_map",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.75
+          },
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_749b5cd526e3": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan"
+        ],
+        "predicted_label": "stale_queue_no_replan",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.75
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_7764a5eb9d05": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "premature_open_no_slip_recovery",
+        "rationale": {
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": 0.0,
+            "n_confirmed_drop": 3,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_865c3973b0cc": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference"
+        ],
+        "predicted_label": "fixed_slot_preference",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_8e8eb3e66d0f": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan"
+        ],
+        "predicted_label": "stale_queue_no_replan",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.5
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_8ec69ae47e98": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan"
+        ],
+        "predicted_label": "stale_queue_no_replan",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_9da526db373d": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter",
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "multi_fault:decision_latency_stutter+wrist_camera_corruption",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          },
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_a4dd27a22825": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "wrist_camera_corruption",
+        "rationale": {
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_a4ea08d9952c": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference",
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "multi_fault:fixed_slot_preference+premature_open_no_slip_recovery",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 0.5,
+            "c1_delta": -0.75
+          },
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": 0.0,
+            "n_confirmed_drop": 3,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_a5f00c52cd4b": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "wrong_language_target_map",
+        "rationale": {
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_b5d9902751c5": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan",
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "multi_fault:stale_queue_no_replan+wrong_language_target_map",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.75
+          },
+          "wrong_language_target_map": {
+            "aaaa_rate": 0.5,
+            "c1_sr": 1.0,
+            "c2_delta": -0.8,
+            "c2_shortcut_G_old": 0.8
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_bdb7faeefa3e": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "wrong_language_target_map",
+        "rationale": {
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_bdf887210da6": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "proprio_offset_sensitivity"
+        ],
+        "predicted_label": "proprio_offset_sensitivity",
+        "rationale": {
+          "proprio_offset_sensitivity": {
+            "c4c_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_c23ca4b7db31": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan",
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "multi_fault:stale_queue_no_replan+wrong_language_target_map",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.5
+          },
+          "wrong_language_target_map": {
+            "aaaa_rate": 0.5,
+            "c1_sr": 1.0,
+            "c2_delta": -0.8,
+            "c2_shortcut_G_old": 0.8
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_c5a8406b8e18": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "rationale": {},
+        "status": "predicted"
+      }
+    },
+    "subj_cb06b11c2819": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference"
+        ],
+        "predicted_label": "fixed_slot_preference",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_cd21251c4793": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrong_language_target_map"
+        ],
+        "predicted_label": "wrong_language_target_map",
+        "rationale": {
+          "wrong_language_target_map": {
+            "aaaa_rate": 1.0,
+            "c1_sr": 1.0,
+            "c2_delta": -1.0,
+            "c2_shortcut_G_old": 1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_cdc23177770d": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter"
+        ],
+        "predicted_label": "decision_latency_stutter",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_d972d7e81aa8": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "missing_channels": [
+          "C1_spatial",
+          "C2_rebind",
+          "C3a_displacement",
+          "C3b_grasp_slip",
+          "C4a_exo_target_occl",
+          "C4a_exo_bg_ctrl",
+          "C4b_wrist_blackout",
+          "C4c_proprio_offset",
+          "Pace"
+        ],
+        "predicted_faults": [],
+        "predicted_label": "insufficient_evidence",
+        "status": "insufficient_evidence"
+      }
+    },
+    "subj_dc54e47d1893": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "proprio_offset_sensitivity"
+        ],
+        "predicted_label": "proprio_offset_sensitivity",
+        "rationale": {
+          "proprio_offset_sensitivity": {
+            "c4c_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_e2d7b98c2d88": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "missing_channels": [
+          "C1_spatial",
+          "C2_rebind",
+          "C3a_displacement",
+          "C3b_grasp_slip",
+          "C4a_exo_target_occl",
+          "C4a_exo_bg_ctrl",
+          "C4b_wrist_blackout",
+          "C4c_proprio_offset",
+          "Pace"
+        ],
+        "predicted_faults": [],
+        "predicted_label": "insufficient_evidence",
+        "status": "insufficient_evidence"
+      }
+    },
+    "subj_e6ded57c7f1f": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference"
+        ],
+        "predicted_label": "fixed_slot_preference",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 1.0,
+            "c1_delta": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_ecdbdfd4fb5b": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "proprio_offset_sensitivity"
+        ],
+        "predicted_label": "proprio_offset_sensitivity",
+        "rationale": {
+          "proprio_offset_sensitivity": {
+            "c4c_delta_vs_s0": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_ee7d0a130788": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "stale_queue_no_replan"
+        ],
+        "predicted_label": "stale_queue_no_replan",
+        "rationale": {
+          "stale_queue_no_replan": {
+            "c3a_delta_vs_s0": -0.75
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_f23cd2751d81": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "premature_open_no_slip_recovery",
+        "rationale": {
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": -0.25,
+            "n_confirmed_drop": 4,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_f4ee0d192bcc": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "decision_latency_stutter"
+        ],
+        "predicted_label": "decision_latency_stutter",
+        "rationale": {
+          "decision_latency_stutter": {
+            "frac_over_250ms": 1.0,
+            "pace_drop_pp": 88.889,
+            "queue_starvation_rate": 0.751007
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_f71072ad18a1": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "wrist_camera_corruption"
+        ],
+        "predicted_label": "wrist_camera_corruption",
+        "rationale": {
+          "wrist_camera_corruption": {
+            "c4a_delta_vs_bg_ctrl": -1.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_f8a07b99a931": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          0.8,
+          1.0,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.7,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "fixed_slot_preference",
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "multi_fault:fixed_slot_preference+premature_open_no_slip_recovery",
+        "rationale": {
+          "fixed_slot_preference": {
+            "aabb_rate": 0.5,
+            "c1_delta": -0.75
+          },
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": 0.0,
+            "n_confirmed_drop": 3,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    },
+    "subj_f9b165b80d99": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "rationale": {},
+        "status": "predicted"
+      }
+    },
+    "subj_fc981315d82c": {
+      "endpoint_sr_baseline": {
+        "endpoint_sr_vector": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "l1_distance_to_centroid": 0.0,
+        "predicted_faults": [],
+        "predicted_label": "clean_normal",
+        "status": "predicted"
+      },
+      "vla_diag_card": {
+        "predicted_faults": [
+          "premature_open_no_slip_recovery"
+        ],
+        "predicted_label": "premature_open_no_slip_recovery",
+        "rationale": {
+          "premature_open_no_slip_recovery": {
+            "c3a_delta_vs_s0": -0.25,
+            "n_confirmed_drop": 4,
+            "regrasp_rate_given_drop": 0.0
+          }
+        },
+        "status": "predicted"
+      }
+    }
+  },
+  "schema_version": "vla-diag-p0-5-blind-predictions-v1"
+}

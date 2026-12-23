@@ -160,6 +160,8 @@ class TestDiagnosticCardAndStats(unittest.TestCase):
         self.assertEqual(classify_quartet_signature({"orig_A": "A", "orig_B": "B", "swap_A": "A", "swap_B": "B"}), "ABAB")
         self.assertEqual(classify_quartet_signature({"orig_A": "A", "orig_B": "B", "swap_A": "B", "swap_B": "A"}), "ABBA")
         self.assertEqual(classify_quartet_signature({"orig_A": "A", "orig_B": "A", "swap_A": "B", "swap_B": "B"}), "AABB")
+        self.assertEqual(classify_quartet_signature({"orig_A": "A", "orig_B": "A", "swap_A": "A", "swap_B": "A"}), "AAAA")
+        self.assertEqual(classify_quartet_signature({"orig_A": "B", "orig_B": "B", "swap_A": "A", "swap_B": "A"}), "BBAA")
         self.assertEqual(classify_quartet_signature({"orig_A": "none", "orig_B": "none", "swap_A": "none", "swap_B": "none"}), "no_grasp")
 
     def test_nc_and_single_view_preserved_never_zeroed(self) -> None:

@@ -14,6 +14,7 @@ from unseal_and_score import unseal_and_score
 def _mock_blind_card(
     *,
     aabb: float = 0.0,
+    aaaa: float = 0.0,
     c1_sr: float = 1.0,
     c1_delta: float = 0.0,
     c2_delta: float = 0.0,
@@ -69,7 +70,7 @@ def _mock_blind_card(
             s: {"s0_clean": {"strict_sr": s0_sr}}
             for s in ("libero_spatial", "libero_object", "libero_goal", "libero_10")
         },
-        "spatial_language_signatures": {"rates": {"AABB": aabb}},
+        "spatial_language_signatures": {"rates": {"AABB": aabb, "AAAA": aaaa}},
         "failure_stage_attribution": {
             "dynamic_slip_recovery_c3b": {
                 "confirmed_drop": {"k": c3b_conf},
@@ -100,11 +101,11 @@ class TestKnownFaultBlindCalibration(unittest.TestCase):
         configs = {
             "clean_normal": _mock_blind_card(),
             "fixed_slot_preference": _mock_blind_card(aabb=1.0, c1_sr=0.0, c1_delta=-1.0, c2_delta=-0.75),
-            "wrong_language_target_map": _mock_blind_card(c2_delta=-1.0, c2_shortcut=0.80, c1_sr=1.0),
+            "wrong_language_target_map": _mock_blind_card(aaaa=1.0, c2_delta=-1.0, c2_shortcut=0.80, c1_sr=1.0),
             "exo_camera_corruption": _mock_blind_card(c4b_delta=-1.0, c4a_vs_bg=0.0),
             "wrist_camera_corruption": _mock_blind_card(c4a_vs_bg=-1.0),
             "proprio_offset_sensitivity": _mock_blind_card(c4c_delta=-1.0),
-            "stale_queue_no_replan": _mock_blind_card(c3a_delta=-1.0, c3b_regrasp=0.0),
+            "stale_queue_no_replan": _mock_blind_card(c3a_delta=-1.0, c3b_regrasp=1.0),
             "premature_open_no_slip_recovery": _mock_blind_card(c3b_conf=2, c3b_regrasp=0.0),
             "decision_latency_stutter": _mock_blind_card(pace_drop_pp=50.0, frac_250=1.0, starv=0.60),
         }

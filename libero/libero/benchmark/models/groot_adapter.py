@@ -226,12 +226,41 @@ class _GR00TBackend(VLAAdapter):
                 device = "cpu"
         self.device = str(device)
         try:
-            self.policy = Gr00tPolicy(
-                embodiment_tag="LIBERO_PANDA",
-                model_path=str(self.checkpoint),
-                device=self.device,
-                strict=bool(strict),
-            )
+            import gr00t.model.gr00t_n1d7.processing_gr00t_n1d7 as _groot_proc
+            from transformers import AutoConfig, Qwen3VLForConditionalGeneration
+
+            _orig_bp = _groot_proc.build_processor
+
+            def _offline_qwen3vl_processor(model_name: str, loading_kwargs: dict) -> Any:
+                if model_name == "nvidia/Cosmos-Reason2-2B" and not os.environ.get("HF_TOKEN"):
+                    model_name = "Qwen/Qwen3-VL-2B-Instruct"
+                return _orig_bp(model_name, loading_kwargs)
+
+            _orig_qwen_fp = Qwen3VLForConditionalGeneration.from_pretrained
+
+            def _local_arch_qwen3vl(model_name: str, *args: Any, **kwargs: Any) -> Any:
+                if model_name == "nvidia/Cosmos-Reason2-2B" and not os.environ.get("HF_TOKEN"):
+                    cfg = AutoConfig.from_pretrained("Qwen/Qwen3-VL-2B-Instruct")
+                    if kwargs.get("attn_implementation"):
+                        cfg._attn_implementation = kwargs["attn_implementation"]
+                    inst = Qwen3VLForConditionalGeneration(cfg)
+                    if kwargs.get("torch_dtype") is not None:
+                        inst = inst.to(dtype=kwargs["torch_dtype"])
+                    return inst
+                return _orig_qwen_fp(model_name, *args, **kwargs)
+
+            _groot_proc.build_processor = _offline_qwen3vl_processor
+            Qwen3VLForConditionalGeneration.from_pretrained = _local_arch_qwen3vl  # type: ignore[assignment]
+            try:
+                self.policy = Gr00tPolicy(
+                    embodiment_tag="LIBERO_PANDA",
+                    model_path=str(self.checkpoint),
+                    device=self.device,
+                    strict=bool(strict),
+                )
+            finally:
+                _groot_proc.build_processor = _orig_bp
+                Qwen3VLForConditionalGeneration.from_pretrained = _orig_qwen_fp  # type: ignore[assignment]
         except Exception as exc:
             raise ModelDependencyError(
                 "GR00T-N1.7",

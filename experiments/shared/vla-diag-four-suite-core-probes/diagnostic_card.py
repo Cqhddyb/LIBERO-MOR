@@ -36,7 +36,9 @@ SIGNATURE_DESCRIPTIONS: dict[str, str] = {
     "ABAB": "Target-identity-consistent cross-layout selection (behavioral evidence, not direct proof of internal grounding mechanism)",
     "ABBA": "Behavior consistent with instruction-indexed canonical slot selection (behavioral evidence, not direct proof of lookup table)",
     "AABB": "Behavior consistent with fixed spatial slot preference (behavioral evidence)",
-    "BBBB": "Fixed partner-slot preference across all four cells (behavioral evidence)",
+    "AAAA": "Canonical-A object lock across layouts and rebound instructions (behavioral evidence of language-rebind deafness)",
+    "BBAA": "Fixed partner-slot preference across layouts (behavioral evidence)",
+    "BBBB": "Canonical-B object lock across all four cells (behavioral evidence)",
     "no_grasp": "Zero stable grasps across all four cells in quartet",
     "mixed_or_partial": "Mixed, partial, or non-canonical selection pattern across quartet",
     "incomplete_quartet": "Missing one or more cells of the 2x2 quartet",
@@ -207,11 +209,15 @@ def classify_quartet_signature(cells: Mapping[str, str]) -> str:
         return "ABAB"
     if seq == ("A", "B", "B", "A"):
         return "ABBA"
-    if seq == ("A", "A", "B", "B") or seq == ("A", "A", "A", "A"):
-        # Notice: in swapped layout, physical Slot-1 holds B while Slot-2 holds A!
+    if seq == ("A", "A", "B", "B"):
+        # In swapped layout, physical Slot-1 holds B while Slot-2 holds A.
         # Grasping physical Slot-1 in all 4 cells means grasping A in original and B in swapped -> ("A", "A", "B", "B").
         return "AABB"
-    if seq == ("B", "B", "A", "A") or seq == ("B", "B", "B", "B"):
+    if seq == ("A", "A", "A", "A"):
+        return "AAAA"
+    if seq == ("B", "B", "A", "A"):
+        return "BBAA"
+    if seq == ("B", "B", "B", "B"):
         return "BBBB"
     if all(x == "none" for x in seq):
         return "no_grasp"

@@ -33,6 +33,46 @@ class _UniVLABackend(VLAAdapter):
             raise ModelDependencyError("UniVLA", f"source root not found: {root}", code="missing_dependency")
         if root not in sys.path:
             sys.path.insert(0, root)
+        import importlib.machinery
+        import types
+        import transformers as _preload_tf_check  # noqa: F401
+
+        class _OptionalTrainStub(type):
+            def __getattr__(cls, _name: str) -> "_OptionalTrainStub":
+                return cls
+
+            def __call__(cls, *_a: Any, **_kw: Any) -> "_OptionalTrainStub":
+                return cls
+
+            def __getitem__(cls, _key: Any) -> "_OptionalTrainStub":
+                return cls
+
+            def __iter__(cls):
+                return iter(())
+
+        class _OptionalStubType(metaclass=_OptionalTrainStub):
+            pass
+
+        _stub_singleton = _OptionalStubType
+        for _stub_mod in (
+            "dlimp",
+            "dlimp.dataset",
+            "tensorflow",
+            "tensorflow_datasets",
+            "tensorflow_graphics",
+            "tensorflow_graphics.geometry",
+            "tensorflow_graphics.geometry.transformation",
+            "tensorflow_graphics.geometry.transformation.rotation_matrix_3d",
+            "wandb",
+        ):
+            if _stub_mod not in sys.modules:
+                _m = types.ModuleType(_stub_mod)
+                _m.__file__ = "/stub/" + _stub_mod.replace(".", "/") + ".py"
+                _m.__spec__ = importlib.machinery.ModuleSpec(_stub_mod, None)
+                _m.__getattr__ = lambda name, _s=_stub_singleton: (
+                    (_ for _ in ()).throw(AttributeError(name)) if name.startswith("__") else _s
+                )
+                sys.modules[_stub_mod] = _m
         checkpoint_path = Path(checkpoint).expanduser()
         if checkpoint_path.is_dir() and (checkpoint_path / "config.json").exists():
             model_path = checkpoint_path
@@ -46,13 +86,15 @@ class _UniVLABackend(VLAAdapter):
         if not decoder_path.is_file():
             raise ModelDependencyError("UniVLA", f"action decoder not found: {decoder_path}", code="checkpoint_error")
         try:
+            from io import BytesIO
+            from PIL import Image as _PILImage
             import torch
+            import torch.nn as nn
             from transformers import AutoConfig, AutoImageProcessor, AutoModelForVision2Seq, AutoProcessor
-            from experiments.robot.libero.libero_utils import get_libero_image
-            from experiments.robot.libero.run_libero_eval import ActionDecoder
             from prismatic.extern.hf.configuration_prismatic import OpenVLAConfig
             from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
             from prismatic.extern.hf.processing_prismatic import PrismaticImageProcessor, PrismaticProcessor
+            from prismatic.models.policy.transformer_utils import MAPBlock
         except ImportError as exc:
             if "huggingface-hub" not in str(exc):
                 raise ModelDependencyError(
@@ -68,13 +110,15 @@ class _UniVLABackend(VLAAdapter):
                 for module_name in list(sys.modules):
                     if module_name == "transformers" or module_name.startswith("transformers."):
                         sys.modules.pop(module_name, None)
+                from io import BytesIO
+                from PIL import Image as _PILImage
                 import torch
+                import torch.nn as nn
                 from transformers import AutoConfig, AutoImageProcessor, AutoModelForVision2Seq, AutoProcessor
-                from experiments.robot.libero.libero_utils import get_libero_image
-                from experiments.robot.libero.run_libero_eval import ActionDecoder
                 from prismatic.extern.hf.configuration_prismatic import OpenVLAConfig
                 from prismatic.extern.hf.modeling_prismatic import OpenVLAForActionPrediction
                 from prismatic.extern.hf.processing_prismatic import PrismaticImageProcessor, PrismaticProcessor
+                from prismatic.models.policy.transformer_utils import MAPBlock
             except Exception as retry_exc:
                 raise ModelDependencyError(
                     "UniVLA", f"UniVLA dependency import failed: {retry_exc}", code="missing_dependency"
@@ -85,10 +129,64 @@ class _UniVLABackend(VLAAdapter):
             raise ModelDependencyError(
                 "UniVLA", f"UniVLA dependency import failed: {exc}", code="missing_dependency"
             ) from exc
+
+        def _pure_get_libero_image(obs_raw: dict[str, Any], resize_size: int | tuple[int, int]) -> np.ndarray:
+            if isinstance(resize_size, int):
+                resize_size = (resize_size, resize_size)
+            arr = _as_uint8_rgb(obs_raw["agentview_image"])[::-1, ::-1]
+            buf = BytesIO()
+            _PILImage.fromarray(arr, mode="RGB").save(buf, format="JPEG", quality=95)
+            buf.seek(0)
+            dec = _PILImage.open(buf).convert("RGB").resize((int(resize_size[1]), int(resize_size[0])), _PILImage.Resampling.LANCZOS)
+            return np.asarray(dec, dtype=np.uint8)
+
+        class _ActionDecoderHead(nn.Module):
+            def __init__(self, window_size: int = 5) -> None:
+                super().__init__()
+                self.latent_action_pool = MAPBlock(n_latents=1, vis_dim=4096, embed_dim=512, n_heads=8)
+                self.visual_pool = MAPBlock(n_latents=1, vis_dim=4096, embed_dim=512, n_heads=8)
+                self.proj = nn.Sequential(nn.Linear(512, 7 * window_size), nn.Tanh())
+
+            def forward(self, latent_action_tokens: Any, visual_embed: Any) -> Any:
+                latent_action_tokens = latent_action_tokens[:, -4:]
+                visual_embed = self.visual_pool(visual_embed)
+                return self.proj(self.latent_action_pool(latent_action_tokens, init_embed=visual_embed))
+
+        class _ActionDecoder(nn.Module):
+            def __init__(self, window_size: int = 5) -> None:
+                super().__init__()
+                self.net = _ActionDecoderHead(window_size=window_size)
+                self.temporal_size = int(window_size)
+                self.temporal_mask = torch.flip(
+                    torch.triu(torch.ones(self.temporal_size, self.temporal_size, dtype=torch.bool)), dims=[1]
+                ).numpy()
+                self.action_buffer = np.zeros((self.temporal_mask.shape[0], self.temporal_mask.shape[0], 7))
+                self.action_buffer_mask = np.zeros((self.temporal_mask.shape[0], self.temporal_mask.shape[0]), dtype=np.bool_)
+                self.temporal_weights = np.array([np.exp(-0.1 * i) for i in range(self.temporal_size)])[:, None]
+
+            def reset(self) -> None:
+                self.action_buffer = np.zeros((self.temporal_mask.shape[0], self.temporal_mask.shape[0], 7))
+                self.action_buffer_mask = np.zeros((self.temporal_mask.shape[0], self.temporal_mask.shape[0]), dtype=np.bool_)
+
+            def forward(self, latent_actions: Any, visual_embed: Any, mask: Any, action_low: Any, action_high: Any) -> np.ndarray:
+                pred_action = self.net(latent_actions.to(torch.float), visual_embed.to(torch.float)).reshape(-1, self.temporal_size, 7)
+                pred_action = np.array(pred_action.tolist())
+                self.action_buffer[1:, :, :] = self.action_buffer[:-1, :, :]
+                self.action_buffer_mask[1:, :] = self.action_buffer_mask[:-1, :]
+                self.action_buffer[:, :-1, :] = self.action_buffer[:, 1:, :]
+                self.action_buffer_mask[:, :-1] = self.action_buffer_mask[:, 1:]
+                self.action_buffer_mask = self.action_buffer_mask * self.temporal_mask
+                self.action_buffer[0] = pred_action
+                self.action_buffer_mask[0] = np.array([True] * self.temporal_mask.shape[0], dtype=np.bool_)
+                action_prediction = np.sum(
+                    self.action_buffer[:, 0, :] * self.action_buffer_mask[:, 0:1] * self.temporal_weights, axis=0
+                ) / np.sum(self.action_buffer_mask[:, 0:1] * self.temporal_weights)
+                return np.where(mask, 0.5 * (action_prediction + 1) * (action_high - action_low) + action_low, action_prediction)
+
         self.device = str(device)
         self.unnorm_key = str(unnorm_key or suite)
-        self._get_libero_image = get_libero_image
-        self.decoder = ActionDecoder(window_size=int(decoder_window))
+        self._get_libero_image = _pure_get_libero_image
+        self.decoder = _ActionDecoder(window_size=int(decoder_window))
         try:
             self.decoder.net.load_state_dict(torch.load(str(decoder_path), map_location="cpu"))
             self.decoder.eval().to(self.device)
@@ -102,9 +200,15 @@ class _UniVLABackend(VLAAdapter):
                     register()
                 except ValueError:
                     pass
+            try:
+                import flash_attn as _fa  # noqa: F401
+
+                _univla_attn_impl = "flash_attention_2"
+            except Exception:
+                _univla_attn_impl = "sdpa"
             self.model = AutoModelForVision2Seq.from_pretrained(
                 str(model_path),
-                attn_implementation="flash_attention_2",
+                attn_implementation=_univla_attn_impl,
                 torch_dtype=torch.bfloat16,
                 low_cpu_mem_usage=True,
                 trust_remote_code=True,

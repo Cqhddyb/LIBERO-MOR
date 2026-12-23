@@ -1,0 +1,10 @@
+true_fault \ predicted,clean_normal,fixed_slot_preference,wrong_language_target_map,exo_camera_corruption,wrist_camera_corruption,proprio_offset_sensitivity,stale_queue_no_replan,premature_open_no_slip_recovery,decision_latency_stutter
+clean_normal,4,0,0,0,0,0,0,0,0
+fixed_slot_preference,0,4,0,0,0,0,0,0,0
+wrong_language_target_map,0,0,4,0,0,0,0,0,0
+exo_camera_corruption,0,0,0,4,0,0,0,0,0
+wrist_camera_corruption,0,0,0,0,4,0,0,0,0
+proprio_offset_sensitivity,0,0,0,0,0,4,0,0,0
+stale_queue_no_replan,0,0,0,0,0,0,4,0,0
+premature_open_no_slip_recovery,0,0,0,0,0,0,0,4,0
+decision_latency_stutter,0,0,0,0,0,0,0,0,4

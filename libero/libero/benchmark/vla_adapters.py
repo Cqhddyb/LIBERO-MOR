@@ -350,6 +350,46 @@ class OpenVLAOFTAdapter(VLAAdapter):
                 # adding its parent is sufficient and avoids changing cwd.
                 if os.path.isdir(os.path.join(root, "experiments")):
                     break
+        import importlib.machinery
+        import types
+        import transformers as _preload_tf_check  # noqa: F401
+
+        class _OptionalTrainStub(type):
+            def __getattr__(cls, _name: str) -> "_OptionalTrainStub":
+                return cls
+
+            def __call__(cls, *_a: Any, **_kw: Any) -> "_OptionalTrainStub":
+                return cls
+
+            def __getitem__(cls, _key: Any) -> "_OptionalTrainStub":
+                return cls
+
+            def __iter__(cls):
+                return iter(())
+
+        class _OptionalStubType(metaclass=_OptionalTrainStub):
+            pass
+
+        _stub_singleton = _OptionalStubType
+        for _stub_mod in (
+            "dlimp",
+            "dlimp.dataset",
+            "tensorflow",
+            "tensorflow_datasets",
+            "tensorflow_graphics",
+            "tensorflow_graphics.geometry",
+            "tensorflow_graphics.geometry.transformation",
+            "tensorflow_graphics.geometry.transformation.rotation_matrix_3d",
+            "wandb",
+        ):
+            if _stub_mod not in sys.modules:
+                _m = types.ModuleType(_stub_mod)
+                _m.__file__ = "/stub/" + _stub_mod.replace(".", "/") + ".py"
+                _m.__spec__ = importlib.machinery.ModuleSpec(_stub_mod, None)
+                _m.__getattr__ = lambda name, _s=_stub_singleton: (
+                    (_ for _ in ()).throw(AttributeError(name)) if name.startswith("__") else _s
+                )
+                sys.modules[_stub_mod] = _m
         try:
             import experiments.robot.openvla_utils as _oft_utils
             from experiments.robot.robot_utils import get_action as _get_action
@@ -384,6 +424,39 @@ class OpenVLAOFTAdapter(VLAAdapter):
         self._get_action = _get_action
         self._normalize_gripper_action = normalize_gripper_action
         self._invert_gripper_action = invert_gripper_action
+
+        if isinstance(sys.modules.get("tensorflow"), types.ModuleType) and str(
+            getattr(sys.modules.get("tensorflow"), "__file__", "")
+        ).startswith("/stub/"):
+            from io import BytesIO
+            from PIL import Image as _PILImage
+
+            def _pil_resize_image_for_policy(img: np.ndarray, resize_size: int | tuple[int, int]) -> np.ndarray:
+                if isinstance(resize_size, int):
+                    resize_size = (resize_size, resize_size)
+                arr = _as_uint8_rgb(img)
+                buf = BytesIO()
+                _PILImage.fromarray(arr, mode="RGB").save(buf, format="JPEG", quality=95)
+                buf.seek(0)
+                dec = _PILImage.open(buf).convert("RGB").resize(
+                    (int(resize_size[1]), int(resize_size[0])), _PILImage.Resampling.LANCZOS
+                )
+                return np.asarray(dec, dtype=np.uint8)
+
+            def _pil_center_crop_image(image: Any) -> Any:
+                pil_im = image.convert("RGB") if hasattr(image, "convert") else _PILImage.fromarray(_as_uint8_rgb(image), mode="RGB")
+                w, h = pil_im.size
+                scale = float(np.sqrt(0.9))
+                nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
+                left = (w - nw) // 2
+                top = (h - nh) // 2
+                target_sz = int(getattr(_oft_utils, "OPENVLA_IMAGE_SIZE", 224))
+                return pil_im.crop((left, top, left + nw, top + nh)).resize(
+                    (target_sz, target_sz), _PILImage.Resampling.BILINEAR
+                )
+
+            _oft_utils.resize_image_for_policy = _pil_resize_image_for_policy
+            _oft_utils.center_crop_image = _pil_center_crop_image
 
         import torch
 

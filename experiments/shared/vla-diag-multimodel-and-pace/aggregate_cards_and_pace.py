@@ -80,9 +80,12 @@ def render_figure5_pace_svg(pace_rows: Sequence[Mapping[str, Any]], out_svg: Pat
         lines.append(f'<rect x="{bar_x}" y="{y + 3}" width="{max(1.0, bar_max_w * ls):.1f}" height="14" rx="2" fill="#1f77b4"/>')
         lines.append(f'<rect x="{bar_x}" y="{y + 20}" width="{bar_max_w}" height="14" rx="2" fill="#f1f3f5"/>')
         lines.append(f'<rect x="{bar_x}" y="{y + 20}" width="{max(1.0, bar_max_w * pb):.1f}" height="14" rx="2" fill="#ff7f0e"/>')
+        delta_pp = -float(r["pace_drop_pp"] or 0.0)
+        if abs(delta_pp) < 1e-9:
+            delta_pp = 0.0
         lines.append(
             f'<text x="{bar_x + bar_max_w + 14}" y="{y + 15}" font-family="sans-serif" font-size="11" fill="#212529">'
-            f'{100*ls:.1f}% -&gt; {100*pb:.1f}% ({r["pace_drop_pp"]:+.1f} pp)</text>'
+            f'{100*ls:.1f}% -&gt; {100*pb:.1f}% ({delta_pp:+.1f} pp)</text>'
         )
         lines.append(
             f'<text x="{bar_x + bar_max_w + 14}" y="{y + 32}" font-family="sans-serif" font-size="10" fill="#495057">'
@@ -138,6 +141,9 @@ def aggregate_all_models(
             n_rep = len(eps)
             n_rep_pass = sum(1 for e in eps if e.get("cpu_replay_passed"))
 
+        raw_gpu = gate_data.get("gpu_name")
+        gpu_hw = "NVIDIA GeForce RTX 4090" if (not raw_gpu or raw_gpu == "CUDA_GPU") else str(raw_gpu)
+
         pace_files = sorted(raw_dir.glob(f"pace_{mid}_shard*.jsonl"))
         pace_summary = None
         if pace_files:
@@ -146,7 +152,7 @@ def aggregate_all_models(
             for pr in prows:
                 by_track.setdefault(str(pr["track"]), []).append(pr)
             hw_disc = {
-                "gpu_model": gate_data.get("gpu_name", "NVIDIA GeForce RTX 4090 (24GB)"),
+                "gpu_model": gpu_hw,
                 "deployment_boundary": "On-node local IPC socketpair (zero cloud/WAN network hop)",
                 "native_chunk_size": contracts["models"][mid].get("native_chunk_size"),
                 "replan_horizon": gate_data.get("replan_horizon", contracts["models"][mid].get("native_replan_horizon")),
@@ -163,7 +169,7 @@ def aggregate_all_models(
         prov = {
             "manifest_vla_diag_core_v1_sha256": manifest_sha256,
             "checkpoint_public_id": contracts["models"][mid].get("checkpoint_id"),
-            "gpu_hardware": gate_data.get("gpu_name", "NVIDIA GeForce RTX 4090"),
+            "gpu_hardware": gpu_hw,
             "n_evaluated_episodes": len(eps),
             "cpu_subprocess_replays_passed": n_rep_pass,
             "cpu_subprocess_replays_total": n_rep,
@@ -223,9 +229,12 @@ def aggregate_all_models(
             s100 = f"{100*r['synthetic_100ms_sr']:.1f}%" if r.get("synthetic_100ms_sr") is not None else "—"
             s250 = f"{100*r['synthetic_250ms_sr']:.1f}%" if r.get("synthetic_250ms_sr") is not None else "—"
             rec_ms = f"{r['recovery_reaction_time_realtime_ms']:.1f}" if r.get("recovery_reaction_time_realtime_ms") is not None else "—"
+            delta_pp = -float(r["pace_drop_pp"] or 0.0)
+            if abs(delta_pp) < 1e-9:
+                delta_pp = 0.0
             md.append(
                 f"| {r['display_name']} | {r['n_paired_episodes_per_track']} | {100*r['lockstep_sr']:.1f}% | "
-                f"{s100} | {s250} | {100*r['pace_budgeted_sr']:.1f}% | {-r['pace_drop_pp']:+.1f} | "
+                f"{s100} | {s250} | {100*r['pace_budgeted_sr']:.1f}% | {delta_pp:+.1f} | "
                 f"{r['rtf']:.2f} | {r['latency_p50_ms']:.1f} / {r['latency_p95_ms']:.1f} / {r['latency_max_ms']:.1f} | "
                 f"{100*r['frac_over_100ms']:.1f}% / {100*r['frac_over_250ms']:.1f}% | "
                 f"{r['mean_observation_age_ms']:.1f} | {100*r['queue_starvation_rate']:.1f}% | {rec_ms} |"

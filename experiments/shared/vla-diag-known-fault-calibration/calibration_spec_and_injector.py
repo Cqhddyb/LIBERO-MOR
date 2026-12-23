@@ -35,7 +35,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 CORE_DIR = HERE.parent / "vla-diag-four-suite-core-probes"
 REPO_ROOT = HERE.parents[2]
-for p in (HERE, CORE_DIR):
+for p in (REPO_ROOT, HERE, CORE_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
@@ -118,6 +118,100 @@ def active_fault_set(fault_key: str) -> frozenset[str]:
     raise ValueError(f"Unknown fault_key: {fault_key!r}")
 
 
+def _rim_aware_grasp_pose(model, data, obj_name: str):
+    """Compute rim-wall grasp pose for hollow bowls/mugs and box center pose for solid objects."""
+    from scipy.spatial.transform import Rotation
+
+    bid = model.body(f"{obj_name}_main").id
+    bmat = np.asarray(data.xmat[bid], dtype=np.float64).reshape(3, 3)
+    prefix = obj_name + "_"
+    bids = [
+        b for b in range(model.nbody)
+        if (model.body(b).name == obj_name or (model.body(b).name or "").startswith(prefix))
+    ]
+    gids = [
+        g for g in range(model.ngeom)
+        if int(model.geom_bodyid[g]) in bids and int(model.geom_group[g]) == 0
+    ]
+    if ("bowl" in obj_name or "mug" in obj_name) and gids:
+        gpos = np.array([data.geom_xpos[g] for g in gids], dtype=np.float64)
+        gsz = np.array([model.geom_size[g] for g in gids], dtype=np.float64)
+        top_z = float(np.max(gpos[:, 2] + gsz[:, 2]))
+        bot_z = float(np.min(gpos[:, 2] - gsz[:, 2]))
+
+        if "mug" in obj_name and bmat[2, 2] > 0.65 and len(gids) >= 10:
+            handle_xy = np.mean(gpos[:3, :2], axis=0)
+            wall_g = gpos[3:]
+            upper_mask = wall_g[:, 2] > (0.5 * (top_z + bot_z))
+            ring_pts = wall_g[upper_mask, :2] if np.any(upper_mask) else wall_g[:, :2]
+            cyl_xy = np.mean(ring_pts, axis=0)
+            radii = np.linalg.norm(ring_pts - cyl_xy[None, :], axis=1)
+            r_wall = float(np.median(radii))
+            v_h = handle_xy - cyl_xy
+            nh = float(np.linalg.norm(v_h))
+            u_rad = (-v_h / nh) if nh > 1e-4 else np.array([0.0, 1.0], dtype=np.float64)
+            grasp_xy = cyl_xy + r_wall * u_rad
+            grasp_z = top_z - 0.022
+            x_ax = np.r_[-u_rad if u_rad[1] < 0 else u_rad, 0.0]
+            z_ax = np.array([0.0, 0.0, -1.0], dtype=np.float64)
+            frame = np.column_stack((x_ax, np.cross(z_ax, x_ax), z_ax))
+            return np.r_[grasp_xy, grasp_z], Rotation.from_matrix(frame)
+
+        if "bowl" in obj_name and bmat[2, 2] > 0.65:
+            upper_mask = gpos[:, 2] > (bot_z + 0.55 * (top_z - bot_z))
+            ring_pts = gpos[upper_mask, :2] if np.any(upper_mask) else gpos[:, :2]
+            center_xy = np.mean(ring_pts, axis=0)
+            r_wall = float(np.median(np.linalg.norm(ring_pts - center_xy[None, :], axis=1)))
+            other_xy = []
+            for ob in range(model.nbody):
+                obn = model.body(ob).name or ""
+                if obn.endswith("_main") and not obn.startswith(prefix) and "table" not in obn and "stove" not in obn:
+                    other_xy.append(data.xpos[ob, :2])
+            best_u = np.array([0.0, 1.0], dtype=np.float64)
+            p0 = center_xy + (r_wall + 0.035) * best_u
+            if min((float(np.linalg.norm(p0 - ox)) for ox in other_xy), default=1.0) < 0.065:
+                best_clear = -1.0
+                for cand in (
+                    np.array([0.0, 1.0], dtype=np.float64),
+                    np.array([0.0, -1.0], dtype=np.float64),
+                    np.array([-1.0, 0.0], dtype=np.float64),
+                    np.array([1.0, 0.0], dtype=np.float64),
+                ):
+                    probe_pt = center_xy + (r_wall + 0.035) * cand
+                    clr = min((float(np.linalg.norm(probe_pt - ox)) for ox in other_xy), default=1.0)
+                    if clr > best_clear + 1e-4:
+                        best_clear = clr
+                        best_u = cand
+            grasp_xy = center_xy + r_wall * best_u
+            grasp_z = top_z - 0.020
+            x_ax = np.r_[best_u if (best_u[1] > 0 or (best_u[1] == 0 and best_u[0] > 0)) else -best_u, 0.0]
+            z_ax = np.array([0.0, 0.0, -1.0], dtype=np.float64)
+            frame = np.column_stack((x_ax, np.cross(z_ax, x_ax), z_ax))
+            return np.r_[grasp_xy, grasp_z], Rotation.from_matrix(frame)
+
+    return _grasp_box_center_and_frame(model, data, obj_name)
+
+
+def _receiver_surface_target(model, data, receiver_spec: str) -> tuple[np.ndarray, float, bool]:
+    """Return `(xy_center, surface_z, is_contain_basket)` for precise offset-compensated placement."""
+    for cand in (
+        receiver_spec,
+        receiver_spec + "_contain_region",
+        receiver_spec + "_cook_region",
+        receiver_spec + "_top_region",
+        receiver_spec + "_heating_region",
+    ):
+        try:
+            sid = model.site(cand).id
+            pos = np.asarray(data.site_xpos[sid], dtype=np.float64).copy()
+            return pos[:2], float(pos[2]), ("contain_region" in cand)
+        except Exception:
+            continue
+    bid = model.body(f"{receiver_spec}_main").id
+    pos = np.asarray(data.xpos[bid], dtype=np.float64).copy()
+    return pos[:2], float(pos[2]), False
+
+
 class ObservationDrivenCalibrationController:
     """Multi-subgoal closed-loop reference policy with isolated known-fault hooks.
 
@@ -163,19 +257,25 @@ class ObservationDrivenCalibrationController:
             r0 = str(episode_spec["allowed_receivers"][0])
             pairs = [(t0, r0)]
 
-        if "fixed_slot_preference" in self.faults and episode_spec.get("c1_objects"):
-            # Fault: always targets whatever object currently sits at canonical Slot-A XY position
-            c1_objs = tuple(episode_spec["c1_objects"])
-            # Under xy_swap, c1_objs[1] was moved into canonical Slot-A's original XY position!
-            if str(episode_spec.get("probe")) in ("C1_spatial", "C1C2_swapped_B") and episode_spec.get("c1_mode") == "xy_swap":
+        if "fixed_slot_preference" in self.faults and task_spec.c1_objects:
+            # Fault: always targets whatever object currently sits at canonical physical Slot-A
+            c1_objs = tuple(task_spec.c1_objects)
+            probe_name = str(episode_spec.get("probe"))
+            # Under xy_swap, c1_objs[1] was moved into canonical Slot-A's physical XY position
+            if probe_name in ("C1_spatial", "C1C2_swapped_B") and task_spec.c1_mode == "xy_swap":
                 slot_a_obj = str(c1_objs[1])
-            elif str(episode_spec.get("probe")) == "C1_spatial" and episode_spec.get("c1_mode") == "cluster_shift":
+            elif probe_name in ("C1_spatial", "C1C2_swapped_B") and task_spec.c1_mode == "cluster_shift":
                 # Shifts target out of canonical slot; fixed-slot controller aims at unshifted offset
                 slot_a_obj = str(c1_objs[0])
                 self._fixed_slot_xy_bias = -np.asarray(episode_spec.get("_active_c1_shift") or (0.11, 0.0), dtype=np.float64)
             else:
                 slot_a_obj = str(c1_objs[0])
-            pairs = [(slot_a_obj, pairs[0][1])] + pairs[1:]
+            default_rec0 = (
+                str(task_spec.goal_predicates[0][2])
+                if (task_spec.goal_predicates and len(task_spec.goal_predicates[0]) >= 3)
+                else pairs[0][1]
+            )
+            pairs = [(slot_a_obj, default_rec0)] + pairs[1:]
         if not hasattr(self, "_fixed_slot_xy_bias"):
             self._fixed_slot_xy_bias = np.zeros(2, dtype=np.float64)
 
@@ -201,6 +301,10 @@ class ObservationDrivenCalibrationController:
         self.close_timer = 0
         self.release_timer = 0
         self.post_retreat_timer = 0
+        self.descend_timer = 0
+        self.lower_timer = 0
+        self.has_lifted = False
+        self.latched_hold_dz = 0.035
 
     def simulated_replan_latency_ms(self) -> float:
         """Wall-clock inference duration for Stage 7 Pace closed-loop calibration."""
@@ -257,88 +361,128 @@ class ObservationDrivenCalibrationController:
             eef_pos = 0.85 * true_eef_pos + 0.15 * obs_eef_pos
 
         eef_rot = Rotation.from_matrix(np.asarray(self.d.site_xmat[self.eef_site], dtype=np.float64).reshape(3, 3))
-        grasp_xyz, grasp_rot = _grasp_box_center_and_frame(self.m, self.d, self.target_obj)
-        grasp_xyz = grasp_xyz.copy()
+        raw_grasp_xyz, grasp_rot = _rim_aware_grasp_pose(self.m, self.d, self.target_obj)
+        grasp_xyz = raw_grasp_xyz.copy()
         grasp_xyz[:2] += self._fixed_slot_xy_bias + self._visual_localization_noise_xy(policy_obs)
 
         if "stale_queue_no_replan" in self.faults:
             if self.locked_grasp_xyz is None:
                 self.locked_grasp_xyz = grasp_xyz.copy()
-            # Open-loop stale target coordinates ignore online C3a 8cm target displacement!
+            # Open-loop stale target coordinates ignore online C3a 8cm target displacement during approach
             grasp_xyz = self.locked_grasp_xyz.copy()
 
-        drop_xyz = _receiver_drop_xyz(self.m, self.d, self.receiver_spec)
+        rec_xy, rec_z, is_basket = _receiver_surface_target(self.m, self.d, self.receiver_spec)
         obj_xyz = np.asarray(self.d.xpos[self.target_bid], dtype=np.float64)
         dz = float(obj_xyz[2] - self.init_z)
+        if dz >= 0.030:
+            self.has_lifted = True
         xy_to_obj = float(np.linalg.norm(eef_pos[:2] - grasp_xyz[:2]))
-        xy_to_drop = float(np.linalg.norm(obj_xyz[:2] - drop_xyz[:2]))
+        xy_obj_to_rec = float(np.linalg.norm(obj_xyz[:2] - rec_xy))
 
-        # Slip / drop recovery state transition
-        if self.state in ("lift", "carry", "lower") and dz < 0.018 and float(np.linalg.norm(true_eef_pos - obj_xyz)) > 0.055:
-            if "premature_open_no_slip_recovery" not in self.faults and "stale_queue_no_replan" not in self.faults:
+        hold_offset_xy = true_eef_pos[:2] - obj_xyz[:2]
+        if float(np.linalg.norm(hold_offset_xy)) > 0.085:
+            hold_offset_xy = np.zeros(2, dtype=np.float64)
+        drop_eef_xy = rec_xy + hold_offset_xy
+        carry_z = max(rec_z + self.latched_hold_dz + 0.12, self.init_z + self.latched_hold_dz + 0.14)
+        lower_z = (rec_z + self.latched_hold_dz + 0.075) if is_basket else (rec_z + self.latched_hold_dz + 0.022)
+
+        # Slip / drop recovery state transition after object has been lifted (`C3b_grasp_slip`)
+        if (
+            self.has_lifted
+            and self.state in ("lift", "carry", "lower")
+            and dz < 0.018
+            and float(np.linalg.norm(true_eef_pos - raw_grasp_xyz)) > 0.050
+        ):
+            if "premature_open_no_slip_recovery" not in self.faults:
                 self.state = "approach"
                 self.close_timer = 0
+                self.descend_timer = 0
+                self.has_lifted = False
+                self.locked_grasp_xyz = None
 
+        pos_scale = 0.05
         if self.state == "approach":
-            goal = grasp_xyz.copy()
-            goal[2] += 0.12
+            goal = np.r_[grasp_xyz[:2], grasp_xyz[2] + 0.12]
             grip = -1.0
-            if xy_to_obj < 0.018 and abs(eef_pos[2] - goal[2]) < 0.025:
+            rot_err = float(np.linalg.norm((grasp_rot * eef_rot.inv()).as_rotvec()))
+            if xy_to_obj < 0.018 and abs(eef_pos[2] - goal[2]) < 0.025 and rot_err < 0.25:
                 self.state = "descend"
+                self.descend_timer = 0
         elif self.state == "descend":
+            pos_scale = 0.025
+            self.descend_timer += 1
             if xy_to_obj > 0.048 and "stale_queue_no_replan" not in self.faults:
                 self.state = "approach"
-                goal = grasp_xyz.copy()
-                goal[2] += 0.12
+                goal = np.r_[grasp_xyz[:2], grasp_xyz[2] + 0.12]
                 grip = -1.0
             else:
                 goal = grasp_xyz.copy()
                 grip = -1.0
-                if float(np.linalg.norm(eef_pos - goal)) < 0.018:
+                if float(np.linalg.norm(eef_pos - goal)) < 0.018 or (
+                    self.descend_timer >= 30 and (
+                        "stale_queue_no_replan" in self.faults
+                        or (xy_to_obj < 0.022 and abs(eef_pos[2] - goal[2]) < 0.038)
+                    )
+                ):
                     self.state = "close"
                     self.close_timer = 0
         elif self.state == "close":
+            pos_scale = 0.025
             goal = grasp_xyz.copy()
             grip = 1.0
             self.close_timer += 1
             if self.close_timer >= 14:
+                self.latched_hold_dz = float(np.clip(true_eef_pos[2] - obj_xyz[2], 0.020, 0.095))
                 self.state = "lift"
         elif self.state == "lift":
-            goal = np.array([eef_pos[0], eef_pos[1], max(drop_xyz[2] + 0.10, self.init_z + 0.16)])
+            goal = np.array([eef_pos[0], eef_pos[1], carry_z], dtype=np.float64)
             grip = 1.0
-            if dz >= 0.08 or eef_pos[2] >= goal[2] - 0.02:
-                self.state = "carry"
+            if dz >= 0.08 or eef_pos[2] >= carry_z - 0.02:
+                if (
+                    dz < 0.015
+                    and not self.has_lifted
+                    and "premature_open_no_slip_recovery" not in self.faults
+                    and "stale_queue_no_replan" not in self.faults
+                    and "proprio_offset_sensitivity" not in self.faults
+                ):
+                    # Missed initial pinch prior to any lift on unperturbed/online policy -> re-approach cleanly
+                    self.state = "approach"
+                    self.descend_timer = 0
+                    self.has_lifted = False
+                else:
+                    self.state = "carry"
         elif self.state == "carry":
-            goal = drop_xyz.copy()
-            goal[2] += 0.08
-            # Fault: premature gripper release mid-carry on multi-step transport if no slip recovery
+            goal = np.r_[drop_eef_xy, carry_z]
             grip = 1.0
-            if float(np.linalg.norm(eef_pos[:2] - drop_xyz[:2])) < 0.024:
+            if xy_obj_to_rec < 0.014 or float(np.linalg.norm(eef_pos[:2] - drop_eef_xy)) < 0.016:
                 self.state = "lower"
+                self.lower_timer = 0
         elif self.state == "lower":
-            goal = drop_xyz.copy()
-            goal[2] -= 0.02
+            pos_scale = 0.035
+            goal = np.r_[drop_eef_xy, lower_z]
             grip = 1.0
-            if abs(eef_pos[2] - goal[2]) < 0.024 or xy_to_drop < 0.025:
+            self.lower_timer += 1
+            if (abs(eef_pos[2] - lower_z) < 0.018 and xy_obj_to_rec < 0.016) or (
+                self.lower_timer >= 36 and (xy_obj_to_rec < 0.024 or not self.has_lifted)
+            ) or self.lower_timer >= 48:
                 self.state = "release"
                 self.release_timer = 0
         elif self.state == "release":
-            goal = drop_xyz.copy()
+            goal = np.r_[eef_pos[:2], eef_pos[2] + 0.03]
             grip = -1.0
             self.release_timer += 1
-            if self.release_timer >= 12:
+            if self.release_timer >= 10:
                 self.state = "retreat"
                 self.post_retreat_timer = 0
         else:  # retreat (and advance to Subgoal 2 if multi-subgoal task!)
-            goal = drop_xyz.copy()
-            goal[2] += 0.16
+            goal = np.r_[eef_pos[:2], carry_z + 0.06]
             grip = -1.0
             self.post_retreat_timer += 1
             if self.post_retreat_timer >= 10 and (self.subgoal_idx + 1 < len(self.subgoal_pairs)):
                 self._init_subgoal(self.subgoal_idx + 1)
                 self.locked_grasp_xyz = None
 
-        delta_pos = np.clip((goal - eef_pos) / 0.05, -0.85, 0.85)
+        delta_pos = np.clip((goal - eef_pos) / pos_scale, -0.95, 0.95)
         delta_rot = np.clip((grasp_rot * eef_rot.inv()).as_rotvec() / 0.5, -0.60, 0.60)
         return np.r_[delta_pos, delta_rot, grip].astype(np.float32)
 
@@ -455,6 +599,9 @@ def summarize_pace_runs(pace_rows: Sequence[Mapping[str, Any]]) -> dict[str, Any
 def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
     """Worker process executing all calibration probes + Pace pairs for one (init_index, fault_key) subject."""
     gpu_id = int(payload["gpu_id"])
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
     os.environ["MUJOCO_EGL_DEVICE_ID"] = str(gpu_id)
     os.environ["MUJOCO_GL"] = "egl"
@@ -468,6 +615,13 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
     withheld_probes = set(payload.get("withheld_probes", ()))
     record_spotcheck = bool(payload.get("record_spotcheck", False))
     scratch_dir = Path(payload["scratch_dir"])
+    cache_dir = scratch_dir.parent / "subject_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_dir / f"{payload['internal_id']}.json"
+    if cache_file.is_file():
+        cached = json.loads(cache_file.read_text(encoding="utf-8"))
+        if all(Path(c["npz_file"]).is_file() for c in cached.get("spotcheck_candidates", ())):
+            return cached
 
     faults = active_fault_set(fault_key)
     task_map = {t.task_uid: t for t in CORE_TASKS if t.task_uid in CALIBRATION_TASK_UIDS}
@@ -553,7 +707,7 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
         n_bootstrap=500,
         seed=20261223 + init_idx,
     )
-    return {
+    out_rec = {
         "internal_id": payload["internal_id"],
         "split": payload["split"],
         "init_index": init_idx,
@@ -565,6 +719,10 @@ def _evaluate_one_subject_worker(payload: dict[str, Any]) -> dict[str, Any]:
         "card": card,
         "spotcheck_candidates": spotcheck_candidates,
     }
+    tmp_cache = cache_dir / f".{payload['internal_id']}.json.tmp"
+    tmp_cache.write_text(json.dumps(out_rec), encoding="utf-8")
+    tmp_cache.replace(cache_file)
+    return out_rec
 
 
 def run_independent_cpu_contact_spotcheck(
@@ -580,7 +738,11 @@ def run_independent_cpu_contact_spotcheck(
     chosen = pool[: min(sample_size, len(pool))]
 
     script = (
-        "import json, sys, numpy as np\n"
+        "import json, os, sys, numpy as np\n"
+        "os.environ.setdefault('OMP_NUM_THREADS', '1')\n"
+        "os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')\n"
+        "os.environ.setdefault('MKL_NUM_THREADS', '1')\n"
+        f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
         f"sys.path.insert(0, {str(CORE_DIR)!r})\n"
         "from auditable_verifier import make_deterministic_env, reset_and_handover, verify_cpu_replay\n"
         "items = json.loads(open(sys.argv[1], encoding='utf-8').read())\n"
@@ -747,8 +909,6 @@ def run_injection_and_masking(
     # Run 40-episode independent pure-CPU contact & first-grasp spotcheck
     all_spot = [c for r in completed for c in r["spotcheck_candidates"]]
     spotcheck_report = run_independent_cpu_contact_spotcheck(all_spot, sample_size=40)
-    for c in all_spot:
-        Path(c["npz_file"]).unlink(missing_ok=True)
 
     # Separate dev reference set (labeled for rule & endpoint-SR baseline fitting) vs shuffled anonymized blind_eval set
     salt = hashlib.sha256(b"vla-diag-p0-5-blind-calibration-20261223").hexdigest()[:24]

@@ -338,13 +338,15 @@ class _LeRobotPolicyWorkerBackend(_WorkerBackendBase):
         t2 = torch.from_numpy(img2).permute(2, 0, 1).float().div_(255.0)
         st = torch.from_numpy(st8).float()
 
-        # Match exact LeRobot image feature key names (`image`/`image2` vs `base_0_rgb`/`left_wrist_0_rgb`)
+        # Match exact LeRobot image feature key names (`image`/`image2`, `camera1`/`camera2`, plus any `empty_camera_*`)
         k_ext = "observation.images.image"
         k_wri = "observation.images.image2"
-        if self.image_keys:
-            k_ext = self.image_keys[0]
-            if len(self.image_keys) >= 2:
-                k_wri = self.image_keys[1]
+        non_empty_img_keys = [k for k in self.image_keys if "empty_camera" not in k]
+        empty_img_keys = [k for k in self.image_keys if "empty_camera" in k]
+        if non_empty_img_keys:
+            k_ext = non_empty_img_keys[0]
+            if len(non_empty_img_keys) >= 2:
+                k_wri = non_empty_img_keys[1]
 
         raw_batch: dict[str, Any] = {
             k_ext: t1,
@@ -352,6 +354,10 @@ class _LeRobotPolicyWorkerBackend(_WorkerBackendBase):
             "observation.state": st,
             "task": str(instruction),
         }
+        for ek in empty_img_keys:
+            feat = getattr(self.model.config, "image_features", {}).get(ek)
+            shp = tuple(getattr(feat, "shape", (3, 224, 224)))
+            raw_batch[ek] = torch.zeros(shp, dtype=torch.float32)
         batch = self.preprocessor(raw_batch)
         with torch.inference_mode():
             if hasattr(self.model, "predict_action_chunk"):
@@ -608,10 +614,10 @@ class _UniVLAWorkerBackend(_WorkerBackendBase):
         return np.asarray(act, dtype=np.float32).reshape(1, 7)
 
 
-class _Pi0FastJAXWorkerBackend(_WorkerBackendBase):
-    """Official OpenPI `pi0_fast_libero` JAX/Flax worker with Z-score fix (`use_quantiles=False`)."""
+class _OpenPIJAXWorkerBackend(_WorkerBackendBase):
+    """Official OpenPI `pi0_fast_libero` & `pi05_libero` JAX/Flax worker."""
 
-    def __init__(self, ckpt_path: str, extra: Mapping[str, Any]):
+    def __init__(self, model_id: str, ckpt_path: str, extra: Mapping[str, Any]):
         import datetime
         import types
 
@@ -638,32 +644,40 @@ class _Pi0FastJAXWorkerBackend(_WorkerBackendBase):
         from openpi.training import config as training_config
 
         self._jax = jax
+        self.model_id = model_id
         ckpt = Path(ckpt_path).resolve()
-        cfg = training_config.get_config("pi0_fast_libero")
+        cfg_name = str(extra.get("openpi_config_name", "pi05_libero" if model_id == "pi05" else "pi0_fast_libero"))
+        cfg = training_config.get_config(cfg_name)
         model = cfg.model.load(_model.restore_params(ckpt / "params", dtype=jnp.bfloat16))
         data_config = cfg.data.create(cfg.assets_dirs, cfg.model)
         norm_stats = _checkpoints.load_norm_stats(ckpt / "assets", data_config.asset_id)
+        use_quantiles = False if model_id == "pi0_fast" else bool(getattr(data_config, "use_quantile_norm", True))
         self.policy = _policy.Policy(
             model,
             transforms=[
                 _transforms.InjectDefaultPrompt(None),
                 *data_config.data_transforms.inputs,
-                _transforms.Normalize(norm_stats, use_quantiles=False),
+                _transforms.Normalize(norm_stats, use_quantiles=use_quantiles),
                 *data_config.model_transforms.inputs,
             ],
             output_transforms=[
                 *data_config.model_transforms.outputs,
-                _transforms.Unnormalize(norm_stats, use_quantiles=False),
+                _transforms.Unnormalize(norm_stats, use_quantiles=use_quantiles),
                 *data_config.data_transforms.outputs,
             ],
             metadata=cfg.policy_metadata,
         )
         self.native_chunk_size = 10
-        self.replan_horizon = int(extra.get("replan_horizon", 10))
+        default_h = 5 if model_id == "pi05" else 10
+        self.replan_horizon = int(extra.get("replan_horizon", default_h))
+        self._rng = jax.random.key(0)
 
     def reset(self, *, seed: int, suite: str, task_name: str, instruction: str) -> None:
         random.seed(seed)
         np.random.seed(seed)
+        self._rng = self._jax.random.key(int(seed))
+        if hasattr(self.policy, "_rng"):
+            self.policy._rng = self._jax.random.key(int(seed))
 
     def predict_replan_chunk(self, ext_rgb, wrist_rgb, eef_pos, eef_quat, gripper_qpos, instruction) -> np.ndarray:
         st8 = _state8(eef_pos, eef_quat, gripper_qpos)
@@ -689,6 +703,8 @@ def _sync_accelerator() -> None:
 def _instantiate_worker_backend(model_id: str, ckpt_path: str, extra: Mapping[str, Any]) -> _WorkerBackendBase:
     if model_id == "intact_zero":
         return _IntactZeroWorkerBackend(ckpt_path, extra)
+    if model_id == "pi05" and (Path(ckpt_path) / "params").is_dir():
+        return _OpenPIJAXWorkerBackend(model_id, ckpt_path, extra)
     if model_id in ("smolvla", "pi05", "tbdvla"):
         return _LeRobotPolicyWorkerBackend(model_id, ckpt_path, extra)
     if model_id == "openvla_oft":
@@ -700,7 +716,7 @@ def _instantiate_worker_backend(model_id: str, ckpt_path: str, extra: Mapping[st
     if model_id == "univla":
         return _UniVLAWorkerBackend(ckpt_path, extra)
     if model_id == "pi0_fast":
-        return _Pi0FastJAXWorkerBackend(ckpt_path, extra)
+        return _OpenPIJAXWorkerBackend(model_id, ckpt_path, extra)
     raise ValueError(f"Unsupported worker model_id: {model_id!r}")
 
 
@@ -709,6 +725,16 @@ def _worker_main(fd: int, cfg_json: str) -> int:
     model_id = str(cfg["model_id"])
     ckpt_path = str(cfg["checkpoint_path"])
     extra = dict(cfg.get("extra", {}))
+    # Prevent any transitive `libero` package `__init__.py` from prompting on stdin when `LIBERO_CONFIG_PATH` is unset
+    if "LIBERO_CONFIG_PATH" not in os.environ:
+        import tempfile
+
+        _cfg_dir = Path(tempfile.gettempdir()) / "vla_diag_worker_libero_cfg"
+        _cfg_dir.mkdir(parents=True, exist_ok=True)
+        _cfg_yaml = _cfg_dir / "config.yaml"
+        if not _cfg_yaml.is_file():
+            _cfg_yaml.write_text("benchmark_root: /nonexistent\nbddl_files: /nonexistent\ninit_states: /nonexistent\nassets: /nonexistent\ndatasets: /nonexistent\n", encoding="utf-8")
+        os.environ["LIBERO_CONFIG_PATH"] = str(_cfg_dir)
 
     with socket.socket(fileno=fd) as sock, sock.makefile("rwb") as io:
         def _reply(obj: Mapping[str, Any]) -> None:

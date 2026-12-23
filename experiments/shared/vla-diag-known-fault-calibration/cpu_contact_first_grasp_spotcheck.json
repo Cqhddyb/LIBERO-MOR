@@ -1,0 +1,377 @@
+{
+  "cpu_replay_passed_count": 40,
+  "discrepancy_count": 0,
+  "discrepancy_rate": 0.0,
+  "kinematic_first_grasp_agreement_count": 40,
+  "n_spotchecked_episodes": 40,
+  "per_suite_counts": {
+    "libero_10": 9,
+    "libero_goal": 9,
+    "libero_object": 20,
+    "libero_spatial": 2
+  },
+  "samples": [
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init1__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init1__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init2__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init0__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__C1_spatial",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C1_spatial",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init1__C1_spatial",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C1_spatial",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init1__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init1__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init1__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "spatial_00_between_plate_ramekin__init2__C1_spatial",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C1_spatial",
+      "score_match": true,
+      "suite": "libero_spatial",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init2__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__C1_spatial",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C1_spatial",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init1__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init1__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init0__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init2__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "spatial_00_between_plate_ramekin__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_spatial",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init1__C2_rebind",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C2_rebind",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init0__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init2__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init0__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init1__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__C3b_grasp_slip",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3b_grasp_slip",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init2__C1_spatial",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C1_spatial",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "l10_07_two_mugs_left_right_plates__init2__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_10",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "goal_03_put_bowl_on_plate__init2__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_goal",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_03_chocolate_pudding__init1__s0",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "s0",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    },
+    {
+      "cpu_replay_passed": true,
+      "episode_id": "object_04_cream_cheese__init2__C3a_displacement",
+      "kinematic_lift_first_grasp_agree": true,
+      "probe": "C3a_displacement",
+      "score_match": true,
+      "suite": "libero_object",
+      "terminal_state_exact": true
+    }
+  ],
+  "score_match_count": 40,
+  "terminal_state_exact_count": 40
+}
