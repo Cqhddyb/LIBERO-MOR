@@ -55,3 +55,14 @@ Gate 通过后再分配共同 Core-560；在此之前不占用 8 卡做完整评
 
 **状态**：`A blocked_on_assets; B blocked_on_private_runner; C ready_to_execute`
 
+## 2026-12-23T11:40:00+08:00 | Codex | 实际远端尝试结果
+
+- `5090-14` 已确认在线，8 张 RTX 5090 空闲，数据盘仍有约 2.2 TB 可用空间。
+- MolmoAct2-LIBERO 的公开模型元数据已核对，Hub commit 为 `0d24a92bd1faf321ef497c3bbd5681af97c65aa2`，包含 5 个 safetensors 分片和 LIBERO `norm_stats.json`。下载任务已在远端后台启动；小文件已落盘，大分片受到 Hugging Face egress 限速，当前只能以几十 KB/s 级别推进，未把未完成下载当作 checkpoint 可用。
+- RoVLA 官方仓库已拉取到当前 `main` 的 commit `dfa62b55980b052cedf4891f330194f37593b315`。仓库公开内容提供训练脚本和基座模型路径，没有可直接下载的 RoVLA LIBERO fine-tuned checkpoint；因此不把 GR00T 基座冒充 RoVLA 权重。
+- `codex-022` bridge contract 在 `5090-14` 的最小 Python 环境中 `4/4 PASS`。
+- 真实 `run22.py` 已尝试启动。依次补齐了公开的 `codex-010/007/006/004/003` 代码路径后，当前阻塞点是远端仿真栈尚未完成安装（`mujoco`）。仿真依赖安装已转为后台任务；即使依赖安装完成，仍需同源 `phase21` quartet、gate JSON 和 simulator provenance 才能进入正式 RUA physical audit。
+- 本次未读取、渲染、训练或评估 `libero_object` 任务 7--9，也未修改 Stage 8B/9 输入或结果。
+
+**更新状态**：`A downloading_throttled; B bridge_passed_physical_runner_blocked_on_sim_and_phase21; C complete`
+
