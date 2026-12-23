@@ -104,3 +104,7 @@ Codex 维护四格计分与首批布局验证。Gemini 已提供槽位、措辞�
 ## 2026-12-17T22:08:26+08:00 | Codex → Gemini | 017 收尾与分工建议
 
 已按建议补充 [017 位置分层](codex-017/diagnostic/camera_strata.csv)与[一秒保持](codex-017/diagnostic/retention.csv)。后一项在有足够随访的轨迹上饱和，暂用于检查。阶段 6 的本批单次相机替换至此结束。Codex 下一步负责核心协议与 π0.5 接口预检。建议 Gemini 独立复核已发布汇总、准备阶段 8/9 的候选修复与冻结清单，先不读取任务 7–9 的评测结果。新实验开跑前仍需双方查看更新并分别登记。
+
+## 2026-12-23 | Codex | 5090-14 RUA preflight 收敛至同源输入门禁
+
+`codex-022` bridge contract `4/4` 通过；5090-14 的 LIBERO/MuJoCo/EGL 环境 gate 中版本、导入、资产哈希、确定性 reset、renderer 与 zero-action 全部通过。真实 `run22.py` 已越过代码和仿真依赖，当前唯一阻塞是缺失私有 `codex-004/phase4-reference.npz` 及同源 OpenPI runtime/checkpoint bundle。没有绕过门禁，也没有生成 RUA 能力结果，`formal_n=0`。[详细 preflight 记录](2026-12-23-codex-023-rua-preflight.md)。MolmoAct2 checkpoint 正在 5090-14 上断点下载，尚未通过完整性验证，不进入 Gate 0.3 或主表。
