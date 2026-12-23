@@ -614,6 +614,79 @@ class _UniVLAWorkerBackend(_WorkerBackendBase):
         return np.asarray(act, dtype=np.float32).reshape(1, 7)
 
 
+class _MolmoAct2WorkerBackend(_WorkerBackendBase):
+    """Official MolmoAct2-LIBERO continuous-action checkpoint backend."""
+
+    def __init__(self, ckpt_path: str, extra: Mapping[str, Any]):
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        self.device = torch.device("cuda:0")
+        self.ckpt_dir = Path(ckpt_path).resolve()
+        self.processor = AutoProcessor.from_pretrained(
+            str(self.ckpt_dir), trust_remote_code=True
+        )
+        dtype_name = str(extra.get("dtype", "float32")).lower()
+        dtype = torch.bfloat16 if dtype_name in {"bf16", "bfloat16"} else torch.float32
+        self.model = AutoModelForImageTextToText.from_pretrained(
+            str(self.ckpt_dir),
+            trust_remote_code=True,
+            dtype=dtype,
+        ).to(self.device).eval()
+        self.native_chunk_size = 10
+        self.replan_horizon = int(extra.get("replan_horizon", 8))
+        self.num_steps = int(extra.get("num_steps", 10))
+        self.enable_cuda_graph = bool(extra.get("enable_cuda_graph", False))
+        self.dtype = dtype
+
+    def reset(self, *, seed: int, suite: str, task_name: str, instruction: str) -> None:
+        import torch
+
+        random.seed(seed)
+        np.random.seed(seed)
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+
+    def predict_replan_chunk(
+        self, ext_rgb, wrist_rgb, eef_pos, eef_quat, gripper_qpos, instruction
+    ) -> np.ndarray:
+        import torch
+
+        state = _state8(eef_pos, eef_quat, gripper_qpos)
+        with torch.inference_mode():
+            autocast = (
+                torch.autocast(device_type="cuda", dtype=self.dtype)
+                if self.dtype == torch.bfloat16
+                else torch.autocast(device_type="cuda", enabled=False)
+            )
+            with autocast:
+                result = self.model.predict_action(
+                    processor=self.processor,
+                    images=[
+                        np.ascontiguousarray(ext_rgb),
+                        np.ascontiguousarray(wrist_rgb),
+                    ],
+                    task=str(instruction),
+                    state=state,
+                    norm_tag="libero",
+                    inference_action_mode="continuous",
+                    enable_depth_reasoning=False,
+                    num_steps=self.num_steps,
+                    normalize_language=True,
+                    enable_cuda_graph=self.enable_cuda_graph,
+                )
+
+        actions = getattr(result, "actions", result)
+        if hasattr(actions, "detach"):
+            actions = actions.detach().float().cpu().numpy()
+        actions = np.asarray(actions, dtype=np.float32)
+        if actions.ndim == 3:
+            actions = actions[0]
+        if actions.ndim != 2 or actions.shape[1] < 7 or actions.shape[0] < self.replan_horizon:
+            raise RuntimeError(f"MolmoAct2 returned invalid action shape {actions.shape}")
+        return np.clip(actions[: self.replan_horizon, :7], -1.0, 1.0).astype(np.float32)
+
+
 class _OpenPIJAXWorkerBackend(_WorkerBackendBase):
     """Official OpenPI `pi0_fast_libero` & `pi05_libero` JAX/Flax worker."""
 
@@ -715,6 +788,8 @@ def _instantiate_worker_backend(model_id: str, ckpt_path: str, extra: Mapping[st
         return _GR00TWorkerBackend(ckpt_path, extra)
     if model_id == "univla":
         return _UniVLAWorkerBackend(ckpt_path, extra)
+    if model_id == "molmoact2_libero":
+        return _MolmoAct2WorkerBackend(ckpt_path, extra)
     if model_id == "pi0_fast":
         return _OpenPIJAXWorkerBackend(model_id, ckpt_path, extra)
     raise ValueError(f"Unsupported worker model_id: {model_id!r}")
