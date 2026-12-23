@@ -1,0 +1,198 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref,tabularx,url}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\artifact}[1]{\path{#1}}
+\newcommand{\artifactfigure}[3]{%
+  \begin{figure}[t]
+    \centering
+    \fbox{\begin{minipage}{0.92\linewidth}\centering
+      \textbf{Artifact-bound figure placeholder}\par
+      \small #1\par
+      \vspace{2pt}\artifact{#2}
+    \end{minipage}}
+    \caption{#1. The committed source artifact is shown below the placeholder.}
+    \label{#3}
+  \end{figure}}
+
+\title{VLA-Diag: Beyond Success Rates for Diagnosing Vision-Language-Action Policies}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Static success rates do not identify which capability a vision-language-action
+(VLA) policy lacks, when a failure occurs, or whether a repair transfers to new
+tasks. We present VLA-Diag, a four-suite diagnostic benchmark for LIBERO that
+combines C1--C5 capability probes with a physical cadence probe and an auditable
+physics verifier. The benchmark emits a multidimensional Diagnostic Card rather
+than a single composite score. Its current frozen release covers 20 independent
+source tasks, 8 representative models, a known-fault blind calibration, and a
+complete 13-arm Stage 8 intervention audit. The blind calibration reaches exact
+accuracy and Macro-F1 of 1.0 on single-fault/clean cases and mean Jaccard 1.0 on
+compound faults. The multidimensional matrix separates models that are close on
+clean success, while the 20 Hz Pace protocol changes the ordering of pi0.5 and
+pi0-fast from a tied lockstep score (74.4\%) to 71.8\% versus 25.6\%. All 13
+Stage 8 arms fail the joint unseen-repair and clean-retention gate; accordingly,
+we do not claim Stage 8B or Stage 9 success.
+\end{abstract}
+
+\section{Introduction}
+Most VLA evaluations collapse a long physical interaction into one terminal
+success bit. That bit is useful, but it is not a diagnosis. Two policies can have
+similar clean success while differing in spatial grounding, counterfactual
+language binding, recovery after a slip, sensor dependence, memory, or real-time
+control cadence. VLA-Diag asks a narrower question: can controlled, reproducible
+physical interventions produce an actionable capability profile without changing
+the frozen denominator or leaking sealed tasks?
+
+Our contribution is a benchmark and an evidence protocol. The benchmark covers
+the four LIBERO task families and publishes the probe manifest, observation
+contract, physics verifier, Diagnostic Card generator, and provenance hashes. The
+paper's central object is the card, not a new scalar leaderboard. Stage 8 is used
+as a predictive-validity stress test and is reported with its negative result.
+
+\section{Benchmark and Audit Protocol}
+\subsection{Four-suite probe suite}
+The frozen core manifest contains 20 independent source tasks, five per suite,
+with five initial states per condition and 560 episodes per model. C1 probes
+spatial grounding, C2 counterfactual language rebinding, C3 closed-loop physical
+recovery, C4 sensor dependence, and C5 temporal/task-progress memory. The
+independent source-task denominators are 11, 16, 8, 8, and 7 for the principal
+dimensions, with C4 represented by explicitly named sub-probes rather than one
+ambiguous aggregate.
+
+\subsection{Physical verifier}
+The verifier enforces zero-strength equivalence at $s=0$, privileged-state
+isolation, fixed suite step budgets, strict terminal contact checks, strict20
+follow-up checks, collateral-contact auditing, and independent CPU replay. The
+reserved `libero\_object` tasks 7--9 remain sealed. The paper claim audit checks
+the manifest's canonical hash semantics (the hash is computed before insertion of
+the self-referential field) and the current Stage 8 input hashes.
+
+\subsection{Diagnostic Card}
+Each model receives separate dimensions and denominators. Non-consuming
+modalities are marked `NC` and removed from the applicable denominator; they are
+not converted to zero. Behavioral quartet signatures are retained as evidence of
+selection behavior, not as direct proof of an internal mechanism.
+
+\section{Diagnostic Calibration}
+The known-fault benchmark hides the fault labels during prediction and compares
+the Diagnostic Card with an endpoint-success-only baseline. The machine audit
+records exact accuracy 1.0, Macro-F1 1.0, zero normal false-positive rate, and
+mean compound-fault Jaccard similarity 1.0. These values are bound to
+`calibration\_summary.json` and the confusion-matrix SVG; they are not hand-entered
+from a narrative report.
+
+\begin{table}[t]
+\centering
+\caption{Known-fault blind calibration summary.}
+\begin{tabular}{lcc}
+\toprule
+Evaluation & Diagnostic Card & Endpoint SR baseline \\
+\midrule
+Single-fault/clean exact accuracy & 1.000 & 0.111 \\
+Single-fault/clean Macro-F1 & 1.000 & 0.022 \\
+Normal false-positive rate & 0.000 & 0.000 \\
+Compound mean Jaccard & 1.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\artifactfigure{Known-fault blind calibration confusion matrix}{experiments/shared/vla-diag-known-fault-calibration/figure3_blind_calibration_confusion.svg}{fig:calibration}
+
+\section{Cross-model Diagnostic Cards}
+Table~\ref{tab:cards} is a compact transcription of the committed multidimensional
+CSV. It is intentionally not a composite ranking. The confidence intervals,
+NC annotations, and full provenance remain in the artifact package.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Eight-model multidimensional capability matrix. Values are strict success
+rates from the committed CSV; the final column is lockstep to Pace-Budgeted SR.}
+\label{tab:cards}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Clean & C1 & C2 & C3 & C4 & C5 & Pace \\
+\midrule
+OpenVLA-OFT & 33.0 & 7.3 & 6.2 & 33.8 & 14.2 & 16.7 & 23.1 $\rightarrow$ 41.0 \\
+pi0.5 & 76.0 & 34.5 & 48.8 & 66.2 & 40.0 & 60.0 & 74.4 $\rightarrow$ 71.8 \\
+UniVLA & 54.0 & 3.6 & 30.0 & 21.2 & NC & 25.0 & 35.9 $\rightarrow$ 2.6 \\
+GR00T-N1.7 & 63.0 & 14.5 & 30.0 & 27.5 & 28.3 & 36.7 & 43.6 $\rightarrow$ 35.9 \\
+CogACT & 81.0 & 23.6 & 63.7 & 45.0 & NC & 40.0 & 59.0 $\rightarrow$ 53.8 \\
+pi0-fast & 79.0 & 36.4 & 60.0 & 66.2 & 40.8 & 31.7 & 74.4 $\rightarrow$ 25.6 \\
+SmolVLA & 53.0 & 3.6 & 18.8 & 17.5 & 29.2 & 41.7 & 25.6 $\rightarrow$ 35.9 \\
+INTACT-zero & 68.0 & 9.1 & NC & 3.8 & 52.5 & 35.0 & 51.3 $\rightarrow$ 51.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The card exposes three kinds of separation. First, pi0.5 and pi0-fast tie on
+lockstep SR but diverge under physical cadence. Second, CogACT has the highest
+clean SR in this table while its applicable sensor score is marked NC for its
+single-view interface. Third, INTACT-zero is strong on the applicable sensor
+probe but weak on recovery. These are diagnostic contrasts, not claims that one
+scalar score is universally best.
+
+\artifactfigure{Diagnostic Card overview}{experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg}{fig:cards}
+
+\section{Stage 7 Physical Cadence}
+At 20 Hz, the physical system advances while inference is running. The committed
+protocol reports lockstep, synthetic delay tracks, and Pace-Budgeted closed loop.
+The internal field `pace\_drop\_pp` is defined as
+\[
+100(\mathrm{SR}_{\mathrm{lockstep}}-\mathrm{SR}_{\mathrm{pace}}),
+\]
+so positive values mean performance loss. The paper-facing Delta Pace notation
+will be finalized only after the CSV, Markdown, figure labels, and verifier use
+the same sign convention.
+
+\artifactfigure{Stage 7 physical cadence trade-off}{experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg}{fig:pace}
+
+\section{Predictive Validity and Intervention Audit}
+The complete Stage 8 audit covers all 13 arms and reports clean retention,
+unseen Core-48 recovery, strict20/followed retention, and `other\_run3` collateral
+contact. Zero of 13 arms pass the joint unseen-repair plus clean-retention gate.
+Targeted interventions nevertheless improve selected failure stages, including
+E1 approach handover and E4-static drop recovery, while exposing a clean-retention
+and representation-plasticity trade-off. We report this as an intervention audit,
+not as proof that on-manifold actions or prefix coverage are sufficient.
+
+\begin{table}[t]
+\centering
+\caption{Stage 8 boundary result bound to the 13-arm audit.}
+\begin{tabular}{lr}
+\toprule
+Quantity & Result \\
+\midrule
+Arms audited & 13 \\
+Joint dual-gate passes & 0/13 \\
+Best E1 strict result & 32/48 \\
+Base E1 strict result & 17/48 \\
+Lowest E4 `other\_run3` & 2/48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Reproducibility}
+The current release is limited by LIBERO coverage, model interfaces, hardware
+latency, and the absence of a live RUA agent. Tasks 7--9 remain sealed. Stage 8B
+is blocked until its original same-provenance mmap cache and on-manifold pools are
+found and pass the preflight gates. Stage 9 requires a separate three-party
+approval and preregistration. The anonymous reproduction package contains the
+CPU-only audit, public artifacts, hashes, and tests; it does not contain model
+checkpoints or sealed data.
+
+\section{Conclusion}
+VLA-Diag turns a terminal success number into an auditable capability profile.
+The present evidence supports the benchmark, verifier, Diagnostic Card, blind
+calibration, cross-model table, cadence probe, and negative Stage 8 boundary. It
+does not support unverified claims about Stage 8B, Stage 9, or RUA competence.
+
+\end{document}
