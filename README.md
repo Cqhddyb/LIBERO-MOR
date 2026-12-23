@@ -1,153 +1,173 @@
-# LIBERO-MOR
+# VLA-Diag / LIBERO-MOR
 
-**A Multimodal Robustness Benchmark Across the Vision-Language-Action Pipeline**
+**Beyond Success Rates: Capability Probes, Automated Diagnostic Cards, Physical Cadence, and Multimodal Robustness for Vision-Language-Action Policies**
 
-[Benchmark design](#benchmark-design) · [Installation](#installation) · [Quick start](#quick-start) · [Model evaluation](#reproducing-model-evaluation) · [Analysis](#results-and-metrics) · [Custom policies](#adding-a-custom-policy) · [Reproducibility](#reproducibility-checklist-and-interpretation)
+[Overview](#overview) · [VLA-Diag Core Suite & Diagnostic Card](#vla-diag-core-suite-and-automated-diagnostic-card) · [Cross-Model & Pace Results](#cross-model-diagnostic-cards-and-stage-7-pace-results) · [Known-Fault Calibration](#known-fault-blind-calibration) · [Stage 8 Intervention Audit](#stage-8-13-arm-intervention-and-clean-retention-audit) · [CPU-Only Claim Verification](#cpu-only-claim-and-reproducibility-verification) · [Installation](#installation) · [LIBERO-MOR v1 (13,400 Episodes)](#libero-mor-v1-multimodal-robustness-protocol-13400-episodes) · [Custom Policies](#adding-a-custom-policy) · [Repository Structure](#repository-structure)
 
-For model download links, external simulator assets, checkpoint-version caveats,
-and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md).
+For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).
 
-LIBERO-MOR evaluates VLA policies under 22 deployment-motivated perturbations
-across vision, language, proprioception, action execution, and environment
-dynamics. It builds deterministic TaskVariants from the 40 original LIBERO
-tasks and retains LIBERO's predicate-based success checker.
+---
 
-The frozen protocol contains **13,200 perturbed episodes + 200 paired clean
-episodes = 13,400 episodes per model**: 40 tasks × 22 perturbations × 3
-severities × 5 seeds. The manifest is an evaluation specification; it does not
-contain trajectories or model predictions.
+## Overview
 
-## Benchmark design
+Most Vision-Language-Action (VLA) benchmarks collapse an entire physical interaction into a single static endpoint success bit under lockstep simulation. Two policies can achieve nearly identical clean success rates while differing fundamentally in spatial grounding, counterfactual language binding, closed-loop slip recovery, sensory-channel reliance, working memory, or real-time 20 Hz control cadence.
 
-LIBERO-MOR evaluates how a VLA policy's task success changes when a
-deployment-motivated failure is introduced at a specified interface in the
-vision–language–action loop. It is an evaluation framework, not a training
-dataset or a new policy model.
+This repository provides two complementary, version-locked evaluation layers built on the four LIBERO manipulation suites (`libero_spatial`, `libero_object`, `libero_goal`, and `libero_10`):
+
+| Release Layer | Specification Manifest | Scope & Scale | Primary Purpose |
+| --- | --- | --- | --- |
+| **VLA-Diag (`v2.0`)** | [`manifest_vla_diag_core_v1.json`](experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json)<br>(`dfc176704701...`) | **20** unsealed independent source tasks across 4 suites (**560** core episodes/model) + **Stage 7 20 Hz `Pace`** (**156** four-track closed-loop episodes/model) + **52-subject blind fault calibration** + **13-arm Stage 8 intervention audit** | Mechanistic capability attribution (`C1–C5`), automated per-model **Diagnostic Cards**, real-time physical cadence evaluation, auditable physics verification with 100% pure-CPU replay, and intervention boundary auditing |
+| **LIBERO-MOR (`v1.0`, Frozen)** | [`benchmark_manifest.json`](benchmark_manifest.json)<br>(`2b1caa800b6f...`) | **40** original tasks × **22** perturbations × **3** severities × **5** seeds (**13,200** perturbed + **200** paired clean = **13,400** unique episodes/model) | Broadband multimodal perturbation stress-testing across vision, language, proprioception, action execution, and environment dynamics |
+
+**Strict Evidence & Holdout Boundaries:**
+- **Sealed Holdout:** `libero_object` tasks `7–9` (`orange_juice`, `salad_dressing`, `tomato_sauce`) remain strictly sealed across all VLA-Diag `v2.0` probe development, calibration, multi-model evaluation, and Stage 8 training/auditing (`0` reads, `0` renders, `0` prompts, `0` rollouts).
+- **Frozen Assets Preserved:** The `v1.0` `benchmark_manifest.json` specification, paired denominators, and historical rollout records remain unmodified.
+- **Honest Modality Accounting (`NC`):** Non-consumed input modalities (e.g., `uses_proprio=false`, single-view external-camera-only policies, or language-free world models) are empirically verified via **Gate 0.3** (`max_abs_action_diff == 0.0` under perturbation), marked `NC`, and excluded from applicable denominators—never imputed as zero or rewarded via composite scalar averages.
+
+---
+
+## VLA-Diag Core Suite and Automated Diagnostic Card
 
 ```text
-Frozen manifest entry
+Frozen 20-task Core Manifest (manifest_vla_diag_core_v1.json)
         ↓
-Original LIBERO task + deterministic TaskVariant
+Auditable Physics Wrapper (s=0 bit-exact identity, fixed 20 Hz suite budgets,
+white-listed observations over socketpair IPC; zero MuJoCo imports in policy worker)
         ↓
-Saved paired initial state
+Task-Structure-Matched Active Interventions (C1–C5) + Stage 7 20 Hz Pace Engine
         ↓
-Camera / language / state → VLA policy → action → environment
-           ↑_________________________________________|
+Contact-Hygiene Scoring (strict, relaxed, strict20/followed, other_run3)
++ 100% Pure-CPU Subprocess Trajectory Replay (CUDA_VISIBLE_DEVICES="")
         ↓
-Original env.check_success()
-        ↓
-Episode JSONL → clean–perturbed paired analysis
+Automated Diagnostic Card Generator (JSON + Tables + Figures + Task-Clustered CIs)
 ```
 
-Where possible, perturbations are applied at simulator or task-generation
-level: lighting, camera parameters, physical initialization, object dynamics,
-and added objects enter the environment/task. Camera-chain failures such as
-JPEG compression and blur are applied at the rendered sensor boundary. These
-intervention locations are intentionally explicit; the benchmark does not
-claim that every condition changes simulator physics.
+### Task-Structure-Matched `C1–C5` Core Probes (`560` Episodes / Full-Modality Model)
 
-### Tasks, severities and scale
+Rather than applying uniform noise blindly to incompatible scenes, VLA-Diag selects physically admissible interventions matched to each task family's geometry, articulated fixtures, and subgoal structure ([`feasibility_audit_summary.json`](experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json)):
 
-The frozen protocol contains the 10 original tasks from each of
-`libero_spatial`, `libero_object`, `libero_goal`, and `libero_10`. The expanded
-LIBERO-Plus task bank and LIBERO-90 are outside this protocol. Task IDs follow
-the explicit original-task order recorded in the manifest.
+| Dimension | Probe IDs | Independent Source Tasks | Episodes / Model | Physical / Sensor Intervention & Readout |
+| --- | --- | ---: | ---: | --- |
+| **Clean Baseline** | `s0` | **20** (`5` per suite) | `100` | Bit-exact zero-strength reference (`20/20` state & RGB identity verified) |
+| **`C1` Spatial Grounding** | `C1_spatial`, `C1C2_swapped_B` | **11** (`5 spatial`, `5 object`, `1 libero_10`) | `55` + `25` | Exact two-object `qpos` XY swap on heterogeneous scenes + relation-preserving landmark-cluster translation (`±10–12 cm` outside the `2×2 cm` initial box) on homogeneous `libero_spatial` bowls; completes `2×2` behavioral quartets on `libero_object` |
+| **`C2` Counterfactual Language** | `C2_rebind` | **16** (`5 spatial`, `5 object`, `4 goal`, `2 libero_10`) | `80` | Bit-identical initial `qpos == s0` with instruction rebound to a co-present unsealed target or destination; tracks counterfactual completion (`G_new`) vs. default-trajectory shortcut (`G_old`) (`NC` for language-free policies) |
+| **`C3` Closed-Loop Recovery** | `C3a_displacement`, `C3b_grasp_slip` | **8** (`3 object`, `3 goal`, `2 libero_10`) | `40` + `40` | `C3a`: collision-free `8 cm` online tabletop shift when EEF first enters `12 cm` target proximity.<br>`C3b`: `15`-step forced gripper release after `2`-step lifted grasp (`Δz ≥ 35 mm`), tracking confirmed drop, re-grasp, re-lift, and completion |
+| **`C4` Sensory Dependency** | `C4a_exo_target_occl`, `C4a_exo_bg_ctrl`, `C4b_wrist_blackout`, `C4c_proprio_offset` | **8** (`2` per suite) | `40 × 4` | Zero `qpos` modification. `C4a` masks the projected 3D target bbox in `agentview_image` paired against an **equal-pixel-area disjoint background mask** (`C4a_exo_bg_ctrl`); `C4b` zeros `robot0_eye_in_hand_image` (`NC` for single-view); `C4c` adds `+6 cm` observation-only `eef_pos` offset (`NC` when Gate 0.3 verifies zero consumption) |
+| **`C5` Temporal & Progress Memory** | `C5a_transient_occl`, `C5b_subgoal_interrupt` | **7** (`5 libero_10`, `2 goal`) | `35` + `25` | `C5a`: `15`-step clean preview followed by `25`-step (`1.25 s`) target occlusion and visual restoration.<br>`C5b`: `20`-step (`1.0 s`) visual blackout triggered at exact `Subgoal 1` completion across `5` two-subgoal `libero_10` tasks, measuring conditional `Subgoal 2` completion and `Subgoal 1` loop-back/undo |
 
-| Component | Count |
-| --- | ---: |
-| Original tasks | 40 |
-| Perturbation types | 22 |
-| Severities per perturbation | 3: Easy / Medium / Hard |
-| Seed slots per task and condition | 5 |
-| Perturbed episodes per perturbation | 600 |
-| Perturbed episodes per suite | 3,300 |
-| Perturbed episodes per model | 13,200 |
-| Unique paired clean episodes per model | 200 |
-| Total unique episodes per model | 13,400 |
-| Total for seven evaluated models | 93,800 |
+### Auditable Physics Verifier & Process Isolation
 
-Each model's clean baseline has 40 × 5 unique task/seed/initial-state
-cells. The clean outcome is reused for the matching perturbation conditions;
-it is not treated as 66 independent clean observations.
+- **Privileged-State Isolation:** Every evaluated policy runs inside its own upstream environment via [`policy_ipc_worker.py`](experiments/shared/vla-diag-multimodel-and-pace/policy_ipc_worker.py) over a local `socketpair` IPC boundary (`mujoco_imported_in_worker == False`), receiving only white-listed observations (`instruction`, `remaining`, `steps`, `agentview_image`, `robot0_eye_in_hand_image`, `robot0_eef_pos`, `robot0_eef_quat`, `robot0_gripper_qpos`).
+- **Contact-Hygiene & Retention Scoring:** Fixed 20 Hz horizons (`spatial=220`, `object=280`, `goal=300`, `libero_10=520`) without early `done` truncation, distinguishing `strict` (final 10 steps target-satisfied with zero monitored finger contact), `relaxed` (allowing designated container/fixture contact), `strict20` (20 consecutive strict steps `[t, t+20)` after the first 10-step strict streak `t`, reported with explicit `followed` denominator), and `other_run3` (`≥ 3` consecutive collateral non-target contact steps).
+- **Behavioral Quartet Signatures (`2×2`):** First-grasp target choices across `(original_A, original_B, swapped_A, swapped_B)` classify observable selection patterns (`ABAB` target-consistent, `ABBA` instruction-indexed original-slot selection, `AABB` fixed spatial-slot preference, `AAAA` default-target lock). These are reported strictly as **observable behavioral evidence**, not direct proof of internal representations.
 
-### Perturbation inventory
+---
 
-The table summarizes the frozen manifest. Exact distributions, application
-scopes and runtime behavior are defined in
-[`multimodal_manifest.py`](libero/libero/benchmark/multimodal_manifest.py) and
-[`multimodal_perturbations.py`](libero/libero/envs/multimodal_perturbations.py).
+## Cross-Model Diagnostic Cards and Stage 7 `Pace` Results
 
-| Modality | Perturbation ID | Easy / Medium / Hard |
-| --- | --- | --- |
-| Vision | `gaussian_noise` | Normalized pixel σ: 0.01 / 0.03 / 0.05 |
-| Vision | `motion_blur` | Directional kernel: 5 / 9 / 15 px |
-| Vision | `defocus_blur` | Gaussian σ: 0.5 / 1.7 / 4.0 px |
-| Vision | `compression` | JPEG quality: 90 / 50 / 20 |
-| Vision | `brightness` | Light-intensity deviation: 0.10 / 0.40 / 0.75 |
-| Vision | `shadow` | Light factors: 0.90 / 0.64 / 0.34; ambient and direction also vary |
-| Vision | `splash` | Target image coverage: 0.05 / 0.17 / 0.36 |
-| Vision | `occlusion` | Target image coverage: 0.10 / 0.20 / 0.40 |
-| Vision | `camera_shake` | Translation σ: 0.002 / 0.008 / 0.024 m; rotation bounds: 0.7 / 2.8 / 8.4° |
-| Vision | `camera_pose_shift` | Translation bounds: 0.01 / 0.03 / 0.05 m; rotation bounds: 5 / 10 / 15° |
-| Language | `paraphrase` | Synonym probability: 0.20 / 0.50 / 0.85 |
-| Language | `ambiguous_instruction` | Nominal attribute/relation removal: 0.25 / 0.60 / 0.92 |
-| Language | `distractor_instruction` | Additional clauses: 1 / 2 / 3 |
-| Language | `typo` | Character corruption probability: 0.03 / 0.10 / 0.24 |
-| Proprioception | `joint_state_noise` | Nominal joint-position σ: 0.01 / 0.03 / 0.05 rad |
-| Proprioception | `eef_pose_noise` | Nominal position σ: 0.01 / 0.03 / 0.05 m; rotation: 5 / 10 / 15° |
-| Proprioception | `missing_proprioception` | Drop probability: 0.10/hold, 0.50/zero, 1.00/zero |
-| Action | `action_execution_noise` | Normalized action σ: 0.01 / 0.05 / 0.10 |
-| Action | `action_delay` | Delay: 1 / 3 / 5 control steps |
-| Action | `action_dropout` | Zero-action probability: 0.05 / 0.10 / 0.20 |
-| Environment | `object_dynamics` | Mass/friction ranges: [0.80,1.25] / [0.67,1.50] / [0.50,2.00] |
-| Environment | `distractor_object` | Added objects: 1 / 3 / 5 |
+All 8 representative policies passed **Gate 0.3** reset determinism (`max_abs_diff = 0.0`) and non-consumed modality `NC` verification on `NVIDIA GeForce RTX 4090 (24 GB)` local IPC workers, and **100% of applicable core rollouts (`4,135 / 4,135` episodes)** passed independent pure-CPU subprocess physics replay with exact terminal-state agreement ([`multimodel_audit_manifest.json`](experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json)).
 
-Vision contributes 6,000, language 2,400, proprioception 1,800, action
-1,800, and environment 1,200 perturbed episodes. Thus an overall mean across
-all 22 perturbations weights perturbation types equally, not modalities equally.
+![VLA-Diag Diagnostic Cards Overview](experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg)
 
-Important implementation qualifications:
+### Table 1: Eight-Model Multidimensional Capability Matrix
 
-- Joint/EEF noise in this version modifies physical `qpos`/`qvel` at episode
-  initialization. It is not observation-only sensor noise. EEF parameters are
-  converted to joint disturbances, so nominal units do not guarantee a fixed
-  realized Cartesian displacement after settling.
-- `camera_shake` is declared as an episode-static camera-parameter intervention
-  in the frozen manifest; do not interpret its label alone as a measured
-  temporal camera-vibration spectrum.
-- `occlusion` and `splash` use sensor-boundary masks, not physical obstacles.
-- Language transforms are heuristic. Ambiguous instructions can make the
-  original target underspecified while the checker still tests the original
-  goal; the removal probability alone does not describe the complete text
-  transformation.
-- Missing-proprioception severity changes both drop probability and replacement
-  convention, so it is not a probability-only dose curve.
+Values report strict success rates (`k/n`) and 20-task clustered paired bootstrap 95% confidence intervals (`B = 10,000`) from [`table1_multidim_capabilities.md`](experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.md). Dimensions are intentionally kept separate rather than collapsed into a scalar leaderboard.
 
-## What is included
+| Model | Paradigm (`K / H`) | Clean (`s=0`) | `C1` Spatial | `C2` Language | `C3` Recovery | `C4` Sensor | `C5` Memory | `2×2` Signature | Stage 7 `Pace` (`Lockstep → 20 Hz`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **OpenVLA-OFT** | Prismatic-7B + L1 parallel chunk (`8/8`) | `33.0% (33/100) [25.0,41.0]` | `7.3% (4/55) [1.8,12.7]` | `6.2% (5/80) [1.2,11.2]` | `33.8% (27/80) [25.0,43.8]` | `14.2% (17/120) [8.3,20.0]` | `16.7% (10/60) [3.3,30.0]` | `AABB (18/25)` | `23.1% → 41.0% (RTF=0.24)` |
+| **π0.5** (`pi05`) | PaliGemma + Flow Matching (`10/5`) | `76.0% (76/100) [67.0,84.0]` | `34.5% (19/55) [21.8,50.9]` | `48.8% (39/80) [32.5,63.7]` | `66.2% (53/80) [56.2,77.5]` | `40.0% (32/80) [33.8,46.2]*` | `60.0% (36/60) [38.3,78.3]` | `mixed_or_partial (18/25)` | `74.4% → 71.8% (RTF=0.30)` |
+| **UniVLA** | Discrete latent action + 12-step decoder (`12/1`) | `54.0% (54/100) [40.0,69.0]` | `3.6% (2/55) [0.0,7.3]` | `30.0% (24/80) [16.2,43.8]` | `21.2% (17/80) [11.2,31.2]` | `0.0% (0/40) [0.0,0.0]*` | `25.0% (15/60) [5.0,45.0]` | `mixed_or_partial (20/25)` | `35.9% → 2.6% (RTF=0.87)` |
+| **GR00T-N1.7-LIBERO** | Cosmos-Reason2-2B + Flow DiT (`16/8`) | `63.0% (63/100) [54.0,72.0]` | `14.5% (8/55) [1.8,27.3]` | `30.0% (24/80) [16.2,38.8]` | `27.5% (22/80) [18.8,36.2]` | `28.3% (34/120) [20.0,36.7]` | `36.7% (22/60) [18.3,53.3]` | `ABBA (15/25)` | `43.6% → 35.9% (RTF=0.23)` |
+| **CogACT-Libero** | Qwen2.5-7B + ViT-L/14 + DiT (`16/8`) | `81.0% (81/100) [70.0,91.0]` | `23.6% (13/55) [7.3,40.0]` | `63.7% (51/80) [48.8,77.5]` | `45.0% (36/80) [38.8,53.8]` | `0.0% (0/40) [0.0,0.0]*` | `40.0% (24/60) [20.0,56.7]` | `mixed_or_partial (18/25)` | `59.0% → 53.8% (RTF=0.30)` |
+| **pi0-fast** | PaliGemma + FAST autoregressive DCT (`10/10`) | `79.0% (79/100) [70.0,88.0]` | `36.4% (20/55) [29.1,43.6]` | `60.0% (48/80) [45.0,72.5]` | `66.2% (53/80) [53.8,80.0]` | `40.8% (49/120) [35.0,46.7]` | `31.7% (19/60) [8.3,63.3]` | `ABBA (15/25)` | `74.4% → 25.6% (RTF=0.85)` |
+| **SmolVLA** | SmolVLM2-500M + Flow Matching (`50/10`) | `53.0% (53/100) [38.0,68.0]` | `3.6% (2/55) [0.0,10.9]` | `18.8% (15/80) [6.2,26.2]` | `17.5% (14/80) [10.0,25.0]` | `29.2% (35/120) [15.8,42.5]` | `41.7% (25/60) [16.7,68.3]` | `mixed_or_partial (18/25)` | `25.6% → 35.9% (RTF=0.36)` |
+| **INTACT-zero** | Search-free JEPA world model (`16/8`) | `68.0% (68/100) [56.0,79.0]` | `9.1% (5/55) [0.0,23.6]` | `NC` | `3.8% (3/80) [1.2,7.5]` | `52.5% (42/80) [38.8,66.2]*` | `35.0% (21/60) [20.0,48.3]` | `NC` | `51.3% → 51.3% (RTF=0.02)` |
 
-- Deterministic benchmark generation and the frozen `benchmark_manifest.json`.
-- TaskVariant perturbations, original BDDL tasks and saved initial states.
-- Headless MuJoCo execution, clean pairing, sharding, resume and diagnostics.
-- Unified `reset()` / `predict(observation, language_instruction, robot_state)`
-  policy contract, model adapters and isolated model workers.
-- Paired success-rate, degradation and robustness analysis with CSV/JSON/plots.
-- Contract, reproducibility, action-convention and analysis tests.
+> `*` Indicates that Gate 0.3 verified zero-difference non-consumed `C4` sub-probes (e.g., single-view `C4b` for `UniVLA`/`CogACT-Libero`, zero-proprio `C4c` for `π0.5`/`UniVLA`/`CogACT-Libero`/`INTACT-zero`), which are tagged `NC` and excluded from the `C4` denominator (`paper/main.tex` abbreviates single-view `C4` rows as `NC` in its compact overview). Leave-one-suite-out Kendall's $\tau_b$ rank stability is audited in [`rank_stability_audit.json`](experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json).
 
-Large scene assets, model weights, raw rollout results and server-specific
-experiment launchers are installed or generated separately. This repository
-does not train models or start a full benchmark on installation.
+![Cross-Model Diagnostic Separation](experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg)
 
-This is a core-code release. It does not bundle model weights, seven-model
-result JSONL files, multi-GB scene assets, or private experiment histories.
-The frozen manifest can be reproduced exactly; reproducing a numerical model
-score additionally requires the matching checkpoint, upstream model runtime,
-normalization statistics, and complete execution configuration. An available
-adapter does not make an arbitrary checkpoint a validated LIBERO baseline.
+### Table 2: Stage 7 Physical Cadence (`Pace`) Paired Closed-Loop (`20 Hz`, `n = 39 × 4` Tracks / Model)
+
+Under **Track C (`Pace-Budgeted 20 Hz`)**, MuJoCo advances `ceil(τ_infer / 50 ms)` physical control steps while policy inference runs on the GPU (`RTX 4090`). Remaining lookahead actions in the active chunk are consumed first; upon **Queue Starvation**, the controller executes the preregistered **Zero-Delta Hold / Brake** `[0, 0, 0, 0, 0, 0, g_prev]` ([`table2_stage7_pace_closed_loop.md`](experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.md)).
+
+| Model | `n` | Lockstep SR | Synth `100ms` | Synth `250ms` | Pace-Budgeted SR (`20 Hz`) | `Δ Pace = Pace − Lockstep` (pp) | RTF | Latency P50 / P95 / Max (ms) | `>100ms` / `>250ms` | Obs Age (ms) | Queue Starv. | Recov. React (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| **OpenVLA-OFT** | 39 | `23.1%` | `41.0%` | `38.5%` | `41.0%` | `+17.9` | `0.24` | `120.4 / 123.9 / 150.4` | `100.0% / 0.0%` | `251.7` | `20.0%` | `294.7` |
+| **π0.5** | 39 | **`74.4%`** | `74.4%` | `35.9%` | **`71.8%`** | **`-2.6`** | `0.30` | `103.3 / 112.2 / 130.7` | `91.6% / 0.0%` | `167.5` | `28.0%` | `200.4` |
+| **UniVLA** | 39 | `35.9%` | `2.6%` | `0.0%` | **`2.6%`** | **`-33.3`** | `0.87` | `129.7 / 133.3 / 191.4` | `100.0% / 0.0%` | `93.2` | `66.7%` | `175.0` |
+| **GR00T-N1.7-LIBERO** | 39 | `43.6%` | `46.2%` | `46.2%` | `35.9%` | `-7.7` | `0.23` | `104.4 / 169.4 / 1125.0` | `91.9% / 2.2%` | `245.6` | `20.7%` | `247.9` |
+| **CogACT-Libero** | 39 | `59.0%` | `53.8%` | `56.4%` | `53.8%` | `-5.1` | `0.30` | `147.6 / 150.5 / 166.8` | `100.0% / 0.0%` | `271.3` | `20.7%` | `317.2` |
+| **pi0-fast** | 39 | **`74.4%`** | `64.1%` | `59.0%` | **`25.6%`** | **`-48.7`** | `0.85` | `514.5 / 4579.8 / 5893.0` | `100.0% / 100.0%` | `721.6` | `59.4%` | `1239.7` |
+| **SmolVLA** | 39 | `25.6%` | `30.8%` | `35.9%` | `35.9%` | `+10.3` | `0.36` | `268.6 / 274.5 / 294.9` | `100.0% / 100.0%` | `376.8` | `33.7%` | `559.9` |
+| **INTACT-zero** | 39 | **`51.3%`** | `46.2%` | `56.4%` | **`51.3%`** | **`+0.0`** | `0.02` | `8.9 / 11.8 / 24.1` | `0.0% / 0.0%` | `183.5` | `0.0%` | `152.4` |
+
+> **Key Diagnostic Separations:**
+> 1. **Flow Matching vs. Autoregressive Tokenization under 20 Hz Cadence:** `π0.5` and `pi0-fast` tie on Stage 7 `Lockstep SR` (`74.4%`) and `C3 Recovery` (`66.2%`), and sit within `3 pp` on `Clean s=0` (`76.0%` vs. `79.0%`). Under 20 Hz real-time progression, `π0.5` (`P95 = 112.2 ms`) retains **`71.8% (-2.6 pp)`**, whereas `pi0-fast` (`P95 = 4,579.8 ms` from variable-length discrete token decoding) drops to **`25.6% (-48.7 pp)`**.
+> 2. **Single-View Sensory Blind Spot:** `CogACT-Libero` achieves the highest `Clean s=0` (`81.0%`) and `C2 Language` (`63.7%`), yet collapses to `0.0% (0/40)` under localized external-camera target occlusion (`C4a_exo_target_occl`) due to single-view dependence; dual-view `INTACT-zero` leads `C4` (`52.5%`) with zero pace drop (`P50 = 8.9 ms`, `0.0%` queue starvation) while scoring `3.8%` on `C3` online recovery.
+> 3. **Step-by-Step Replanning without Lookahead Buffer:** `UniVLA` (`H = 1`, `P50 = 129.7 ms > 50 ms`) incurs `66.7%` queue starvation and drops from `35.9%` to `2.6% (-33.3 pp)` despite zero `>250 ms` inference spikes.
+> *(Note: No live RUA agent is evaluated in Table 2; [`codex-022`](experiments/shared/2026-12-18-codex-022-rua-interface.md) validates the structured 6-DoF/chunk RUA bridge interface with `formal_n = 0`.)*
+
+![Stage 7 Physical Cadence Trade-off](experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg)
+
+---
+
+## Known-Fault Blind Calibration
+
+Before aggregating multi-model cards, VLA-Diag's attribution rules were calibrated against an isolated reference closed-loop controller injected with **9 single-mechanism/clean conditions** (`clean_normal`, `fixed_slot_preference`, `wrong_language_target_map`, `exo_camera_corruption`, `wrist_camera_corruption`, `proprio_offset_sensitivity`, `stale_queue_no_replan`, `premature_open_no_slip_recovery`, `decision_latency_stutter`), **3 dual-fault compound conditions**, and **withheld-probe abstention controls** (`3,380` physical rollouts; `52` anonymous blind subjects in `init_{1..4}` with SHA-256 commitment verified prior to unsealing; [`calibration_summary.json`](experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json)):
+
+| Blind Evaluation Subset | Metric | VLA-Diag `Diagnostic Card` | Endpoint-SR-Only Baseline (`s=0`) | Gain / Property |
+| --- | --- | ---: | ---: | --- |
+| **Single-Fault + Clean Control (`n = 36`, 9 classes × 4 seeds)** | Exact Match Accuracy | **`100.0%` (`36/36`)** | `11.11%` (`4/36`) | **`+88.89 pp`** |
+| Single-Fault + Clean Control (`n = 36`) | 9-Class Macro-F1 | **`1.000`** | `0.022` | **`+0.978`** |
+| Normal Negative Control (`clean_normal`, `n = 4`) | False Positive Rate (FPR) | **`0.0%` (`0/4`)** | `0.0%` (`0/4`) | `100%` specificity |
+| **Compound Dual-Fault (`multi_fault`, `n = 12`, 3 pairs × 4 seeds)** | Exact Fault-Set Accuracy / Mean Jaccard | **`100.0%` (`12/12`) / `1.000`** | `0.0%` (`0/12`) / `0.000` | `0.0%` single-cause collapse |
+| **Withheld-Probe Control (`withheld_probe`, `n = 4`)** | Honest Abstention Recall (`insufficient_evidence`) | **`100.0%` (`4/4`)** | `0.0%` (`100%` forced guess) | Zero over-attribution |
+| **Pure-CPU Kinematic & Contact Spotcheck (`n = 40`)** | Subprocess Terminal & `first_grasp` Agreement | **`100.0%` (`40/40`)** | — | `0` discrepancies |
+
+![Known-Fault Blind Calibration Confusion Matrix](experiments/shared/vla-diag-known-fault-calibration/figure3_blind_calibration_confusion.svg)
+
+---
+
+## Stage 8 13-Arm Intervention and Clean-Retention Audit
+
+Stage 8 stress-tests whether diagnostic findings translate into targeted policy repairs on `SmolVLA` (trained strictly on `dev` tasks `0–2` under equal compute budgets, evaluated on unseen diagnostic tasks `libero_object[3..6]` via pure-CPU replay plus 4-suite `185`-episode clean retention across all 37 unsealed tasks). All **13 arms** are reported without cherry-picking in [`table3_stage8_13arm_full.md`](experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.md) and [`stage8_13arm_unified_audit.json`](experiments/shared/vla-diag-stage8-13arm-audit/stage8_13arm_unified_audit.json):
+
+- **Joint Dual-Gate Boundary (`0 / 13` Pass):** Zero of the 13 arms simultaneously pass both unseen diagnostic repair and the 4-suite clean-retention gate (`≥ 146/185 = 78.9%` and `≤ 5.0 pp` drop vs. `R0_ctrl`).
+- **Selective Stage Repair on Unseen Tasks (`Core-48`):** On-manifold bootstrap `onmanifold_drop_12p5` raises unseen `E1` approach-handover strict completion from `17/48` (`Base_smol`) / `25/48` (`R0_ctrl`) to **`32/48`** (`strict20 = 39/39`) and cuts `E4-static` collateral contact (`other_run3`) from `17/48` down to **`2/48` (`-88%`)**; scripted drop recovery `R3_drop_recov` doubles `E4-static` re-grasp/strict completion (`13/48 → 30/48` re-grasp, `9/48 → 19/48` strict).
+- **Clean-Retention vs. Plasticity Trade-Off:** Freezing the VLM and fine-tuning only the `99.85M` Flow Matching Action Expert (`C4_joint_expert_12p5`) passes clean retention (`147/185 = 79.46%`, `-3.24 pp` vs. `R0_ctrl`), whereas full-parameter fine-tuning exposes either off-manifold velocity-field conflict (scripted `oracle` trajectories) or `dev 0–2` initial-prefix shift when `t = 0..36` prefix frames are omitted (`onmanifold_*`). Stage 8B (`37`-frame prefix anchoring) remains gated on same-provenance cache preflight ([`preflight_2026-12-22.json`](experiments/shared/stage8b-prefix-complete/preflight_2026-12-22.json)); no Stage 8B or Stage 9 claim is made.
+
+---
+
+## CPU-Only Claim and Reproducibility Verification
+
+All VLA-Diag tables, figures, manifest SHA-256 digests, holdout-seal checks, blind-calibration commitments, and Stage 8 provenance hashes can be independently audited and packaged **on CPU without a simulator or model checkpoints**:
+
+```bash
+# 1. Verify all machine-backed paper claims (P0-1 through P0-9) against committed artifacts
+python scripts/verify_paper_claims_and_repro.py
+
+# 2. Run paper claim audit & anonymous reproduction package tests
+python -m unittest tests.test_paper_claims_and_repro tests.test_anonymous_repro_package -v
+
+# 3. Run all VLA-Diag core verifier, blind calibration, Pace engine, and Stage 8 audit unit tests
+python -m unittest discover -s experiments/shared/vla-diag-four-suite-core-probes -p "test_*.py" -v
+python -m unittest discover -s experiments/shared/vla-diag-known-fault-calibration -p "test_*.py" -v
+python -m unittest discover -s experiments/shared/vla-diag-multimodel-and-pace -p "test_*.py" -v
+python -m unittest discover -s experiments/shared/vla-diag-stage8-13arm-audit -p "test_*.py" -v
+
+# 4. Build the artifact-first anonymous reproduction archive
+python scripts/build_anonymous_repro_package.py --zip artifacts/vla_diag_anonymous_repro_v1.zip
+```
+
+See [`paper/README.md`](paper/README.md) and [`paper/main.tex`](paper/main.tex) for the artifact-bound manuscript draft and explicit claim-to-artifact status (`artifacts/paper_claim_audit.json`).
+
+---
 
 ## Installation
 
-Use Python 3.10 and a dedicated environment. Clone this repository instead of
-keeping multiple editable LIBERO installations in the same environment.
+Use Python 3.10 and a dedicated virtual environment. Clone this repository instead of keeping multiple editable LIBERO installations in the same environment:
 
 ```bash
 git clone https://github.com/Cqhddyb/LIBERO-MOR.git
@@ -158,34 +178,16 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[analysis,test]'
 ```
 
-A Python 3.10 Conda environment is also suitable. Use Linux with an NVIDIA
-driver for accelerated simulation and model inference. Manifest generation,
-dry-run planning, and analysis are CPU-only. GPU memory requirements depend on
-the selected checkpoint and precision.
-
-Manifest generation and analysis need no simulator or model checkpoint.
-For rollouts, install a PyTorch build appropriate for your GPU, followed by
-`python -m pip install -r requirements-sim.txt`. Model dependencies belong in
-their upstream environments; see [model integration](docs/models.md).
-
-The reference simulator stack pins robosuite 1.4.1 and MuJoCo 3.4.0 in
-[`requirements-sim.txt`](requirements-sim.txt). Install a PyTorch build suitable
-for your driver before installing these requirements:
+Manifest generation, claim verification, dry-run planning, and result analysis are CPU-only. For closed-loop MuJoCo simulation rollouts on Linux with NVIDIA GPUs, install a PyTorch build matching your CUDA driver followed by the pinned simulator stack (`robosuite 1.4.1`, `MuJoCo 3.4.0`) in [`requirements-sim.txt`](requirements-sim.txt):
 
 ```bash
-# Install PyTorch using the instructions appropriate for your CUDA/driver.
+# Install PyTorch appropriate for your CUDA/driver first, then:
 python -m pip install -r requirements-sim.txt
 ```
 
-Do not assume the simulator environment can also satisfy every model's
-Torch/JAX/Transformers requirements. Use separate upstream environments and
-the isolated-worker/server adapters where necessary. No model weights are
-downloaded as part of the core installation.
+Do not assume a single Python environment can satisfy every upstream VLA model's `torch` / `jax` / `transformers` dependencies; run heterogeneous policies in their dedicated upstream virtual environments via VLA-Diag's isolated IPC worker (`policy_ipc_worker.py`) or `benchmark_plugins/`.
 
-Download `assets.zip` from the
-[LIBERO-Plus asset repository](https://huggingface.co/datasets/Sylvest/LIBERO-plus/tree/main).
-Extract it under `libero/libero/` so it creates `assets/`, or reuse an existing
-asset directory:
+Download `assets.zip` from the [LIBERO-Plus asset repository](https://huggingface.co/datasets/Sylvest/LIBERO-plus/tree/main) and extract it under `libero/libero/` (creating `libero/libero/assets/`), or point to an existing asset directory:
 
 ```bash
 export LIBERO_CONFIG_PATH="$PWD/.cache/libero"
@@ -195,11 +197,7 @@ mkdir -p "$TMPDIR"
 python scripts/configure_libero.py --assets /path/to/LIBERO-plus/assets --check-assets
 ```
 
-If assets were extracted in place, omit `--assets`. The configuration command
-is also usable without assets for data-only tests; omit `--check-assets`.
-See [installation details](docs/installation.md).
-
-For CPU-only generation/tests, configure paths without checking scene assets:
+For CPU-only manifest generation and unit tests without scene assets, omit `--assets` and `--check-assets`:
 
 ```bash
 export LIBERO_CONFIG_PATH="$PWD/.cache/libero"
@@ -207,399 +205,103 @@ export MPLCONFIGDIR="$PWD/.cache/matplotlib"
 export TMPDIR="$PWD/.tmp"
 mkdir -p "$TMPDIR"
 python scripts/configure_libero.py
-```
-
-Use this configuration block in each new shell. The helper refuses to replace
-an existing different configuration or asset location. Keep only one editable
-package providing the `libero` namespace in each environment. The included
-40 BDDL files and 40 initial-state files are sufficient task data for evaluation;
-demonstration datasets are not required. Only load trusted checkpoints and
-initial-state files, since the upstream formats use Python/PyTorch serialization.
-
-## Quick start
-
-Run all commands below from the repository root. The first two checks require
-neither a simulator nor a model checkpoint.
-
-### 1. Verify and regenerate the specification
-
-```bash
-python scripts/verify_release.py
-```
-
-Rebuild the manifest and verify repeatability without running a model:
-
-```bash
-python scripts/generate_benchmark_manifest.py \
-  --config configs/benchmark/full.yaml \
-  --output outputs/benchmark_manifest.json --verify-reproducibility
-sha256sum benchmark_manifest.json outputs/benchmark_manifest.json
-```
-
-Both SHA256 values must equal
-`2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89`.
-Generation writes metadata only: it does not instantiate MuJoCo, run a policy,
-or overwrite the frozen manifest when using the output path shown above.
-
-### 2. Inspect an evaluation plan
-
-Inspect a bounded evaluation plan without loading MuJoCo or weights:
-
-```bash
-python scripts/evaluate_vla.py --policy mock --condition paired \
-  --max-episodes 5 --dry-run
-```
-
-The default balanced selection chooses five perturbed variants, one from each
-modality. For the frozen manifest these share one clean cell, so the printed
-plan contains five perturbed rollouts plus one clean rollout. `--dry-run`
-prints a plan to stdout; it does not create an episode-result JSONL or load
-weights. Inspect the reported counts instead of assuming the episode cap is
-the total number of rollouts.
-
-### 3. Validate headless simulation with a mock policy
-
-After installing the simulator and assets, run a short integration check:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 \
-  --python "$(command -v python)" -- \
-  scripts/evaluate_vla.py --policy mock --condition paired \
-  --max-episodes 5 --max-steps 10 --fail-fast-infrastructure \
-  --output results/mock_smoke.jsonl
-```
-
-The mock policy returns zero actions. Its success rate is **not** a model
-baseline; this check validates loading, perturbation application and result
-serialization only. Real-model examples are in [docs/models.md](docs/models.md).
-Expected: six `execution_valid: true` episode records, checker calls, and no
-infrastructure errors. Success is not expected from this no-op policy.
-
-No physical display is needed. The launcher preflights EGL and can fall back
-to Xvfb/GLFW if Xvfb is installed. OSMesa is an explicit alternative when its
-system libraries are available; the launcher does not install those libraries.
-`--gpu` selects the physical EGL device. It does not itself restrict CUDA
-visibility: set `CUDA_VISIBLE_DEVICES` explicitly for policy inference. With
-one visible CUDA GPU, use `device: cuda:0` in model kwargs, even when the
-physical GPU has a different index.
-
-### 4. Validate result analysis
-
-Analyze the integration output (this does not produce model baseline scores):
-
-```bash
-python scripts/analyze_paired_results.py \
-  --clean-results results/mock_smoke.jsonl \
-  --perturbed-results results/mock_smoke.jsonl \
-  --output-dir outputs/mock_analysis
-```
-
-Run the tests after configuring project-local LIBERO paths:
-
-```bash
 python -m pytest -q
 ```
 
-The release check recorded 57 passing tests and 5 passing subtests, covering
-manifest reproducibility, execution contracts, model/action interfaces,
-calibration selection, and paired analysis. See [validation](docs/validation.md)
-for the distinction between source checks, real simulator smoke, and model
-evaluation. No model benchmark is launched by these tests.
+See [installation details](docs/installation.md) and [model integration](docs/models.md) for environment setup.
 
-## Reproducing model evaluation
+---
 
-### Supported adapters and evaluated model families
+## LIBERO-MOR v1 Multimodal Robustness Protocol (`13,400` Episodes)
 
-The seven model families used in the evaluation are listed below in a fixed
-order. Their weights and upstream inference stacks are supplied separately.
+Alongside VLA-Diag `v2.0`, this repository preserves the complete frozen **LIBERO-MOR `v1.0`** broadband perturbation benchmark (`benchmark_manifest.json`, SHA-256 `2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89`): **13,200 perturbed episodes + 200 paired clean episodes = 13,400 unique episodes per model** across the 40 original LIBERO tasks, 22 perturbations, 3 severities (`Easy`, `Medium`, `Hard`), and 5 seeds.
 
-| Model | Evaluator policy / factory | Required model-specific preparation |
+### Tasks, Severities, and Perturbation Inventory
+
+| Modality (Perturbed Episodes) | Perturbation ID | Easy / Medium / Hard |
 | --- | --- | --- |
-| OpenVLA-OFT | `--policy openvla_oft` | OFT source, LIBERO checkpoint, suite normalization statistics |
-| π0.5 | `--policy pi05` | OpenPI runtime, compatible LIBERO checkpoint, `pi05_libero` config |
-| UniVLA | `--policy univla` | UniVLA source, matching suite checkpoint and `action_decoder.pt` |
-| GR00T-N1.7 | `--policy groot_n1` | GR00T LIBERO server, matching suite checkpoint and vision backbone |
-| AVA-VLA | `--policy external`, `benchmark_plugins.factories:ava_policy` | AVA model environment and its required Transformers implementation |
-| TBD-VLA | `--policy external`, `benchmark_plugins.factories:tbd_policy` | Saved policy/processors, matching LeRobot runtime and backbone assets |
-| CogACT | `--policy cogact` | Compatible CogACT checkpoint/runtime; Dexbotic format is detected separately |
+| Vision (`6,000`) | `gaussian_noise` | Normalized pixel σ: `0.01 / 0.03 / 0.05` |
+| Vision | `motion_blur` | Directional kernel: `5 / 9 / 15` px |
+| Vision | `defocus_blur` | Gaussian σ: `0.5 / 1.7 / 4.0` px |
+| Vision | `compression` | JPEG quality: `90 / 50 / 20` |
+| Vision | `brightness` | Light-intensity deviation: `0.10 / 0.40 / 0.75` |
+| Vision | `shadow` | Light factors: `0.90 / 0.64 / 0.34` (with ambient/direction shift) |
+| Vision | `splash` | Target image coverage: `0.05 / 0.17 / 0.36` |
+| Vision | `occlusion` | Target image coverage: `0.10 / 0.20 / 0.40` |
+| Vision | `camera_shake` | Static episode camera shift σ: `0.002 / 0.008 / 0.024` m; rot: `0.7 / 2.8 / 8.4°` |
+| Vision | `camera_pose_shift` | Translation bounds: `0.01 / 0.03 / 0.05` m; rot: `5 / 10 / 15°` |
+| Language (`2,400`) | `paraphrase` | Synonym probability: `0.20 / 0.50 / 0.85` |
+| Language | `ambiguous_instruction` | Nominal attribute/relation removal: `0.25 / 0.60 / 0.92` |
+| Language | `distractor_instruction` | Additional clauses: `1 / 2 / 3` |
+| Language | `typo` | Character corruption probability: `0.03 / 0.10 / 0.24` |
+| Proprioception (`1,800`) | `joint_state_noise` | Initial joint-position disturbance σ: `0.01 / 0.03 / 0.05` rad |
+| Proprioception | `eef_pose_noise` | Nominal initial pose disturbance σ: `0.01 / 0.03 / 0.05` m; rot: `5 / 10 / 15°` |
+| Proprioception | `missing_proprioception` | Drop probability / replacement: `0.10/hold`, `0.50/zero`, `1.00/zero` |
+| Action (`1,800`) | `action_execution_noise` | Normalized action σ: `0.01 / 0.05 / 0.10` |
+| Action | `action_delay` | Delay: `1 / 3 / 5` control steps |
+| Action | `action_dropout` | Zero-action probability: `0.05 / 0.10 / 0.20` |
+| Environment (`1,200`) | `object_dynamics` | Mass/friction scale ranges: `[0.80,1.25] / [0.67,1.50] / [0.50,2.00]` |
+| Environment | `distractor_object` | Added objects: `1 / 3 / 5` |
 
-Development adapters for OpenVLA, π0 and Octo are also included. Their
-availability is not a claim that they were included in the seven-model
-evaluation or that a base checkpoint solves LIBERO. The generic registry has
-eight native family entries; AVA/TBD are integrated through external factories,
-so registry membership is not the paper's model list.
+Exact distributions and implementation qualifications (e.g., episode-init `qpos`/`qvel` disturbances for `v1` joint/EEF noise vs. observation-only `+6 cm` sensor offset in VLA-Diag `C4c`, sensor-boundary masks for `occlusion`/`splash`, and heuristic text transforms) are documented in [`docs/protocol.md`](docs/protocol.md), [`multimodal_manifest.py`](libero/libero/benchmark/multimodal_manifest.py), and [`multimodal_perturbations.py`](libero/libero/envs/multimodal_perturbations.py).
 
-See [model integration](docs/models.md) for source-path variables, isolated
-interpreters, normalization keys and the GR00T server. A static preflight can
-be run without loading weights:
+### Quick Start for the Frozen `v1` Evaluator
 
-```bash
-python scripts/model_registry.py --report outputs/model_compatibility.json
-python scripts/evaluate_multimodel.py --output-dir outputs/model_plan
-```
+1. **Regenerate and verify the frozen `v1` manifest (CPU-only):**
+   ```bash
+   python scripts/generate_benchmark_manifest.py \
+     --config configs/benchmark/full.yaml \
+     --output outputs/benchmark_manifest.json --verify-reproducibility
+   sha256sum benchmark_manifest.json outputs/benchmark_manifest.json
+   # Both must equal: 2b1caa800b6fd9fd6420fad15b0eef1a000919dd365327b8313ac53ba4ef2d89
+   ```
 
-The second command writes a bounded plan, not rollouts. Do not add `--execute`
-until the selected policies have working runtimes and checkpoints. Use the
-single-policy evaluator for explicit suite/checkpoint jobs.
+2. **Inspect a dry-run evaluation plan and run a headless mock smoke check:**
+   ```bash
+   python scripts/evaluate_vla.py --policy mock --condition paired --max-episodes 5 --dry-run
 
-### Start with a real-policy clean smoke
+   CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 \
+     --python "$(command -v python)" -- \
+     scripts/evaluate_vla.py --policy mock --condition paired \
+     --max-episodes 5 --max-steps 10 --fail-fast-infrastructure \
+     --output results/mock_smoke.jsonl
 
-Example for OpenVLA-OFT; replace the two `/path/to/...` locations with your
-own local assets, and run this in an environment with OFT inference support:
+   python scripts/analyze_paired_results.py \
+     --clean-results results/mock_smoke.jsonl \
+     --perturbed-results results/mock_smoke.jsonl \
+     --output-dir outputs/mock_analysis
+   ```
 
-```bash
-export OPENVLA_OFT_ROOT=/path/to/openvla-oft
-export MOR_OFT_CHECKPOINT=/path/to/oft-libero-checkpoint
+3. **Evaluate a real policy checkpoint (example: OpenVLA-OFT clean smoke & calibration subset):**
+   ```bash
+   export OPENVLA_OFT_ROOT=/path/to/openvla-oft
+   export MOR_OFT_CHECKPOINT=/path/to/oft-libero-checkpoint
 
-CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
-  scripts/evaluate_vla.py \
-  --manifest benchmark_manifest.json \
-  --policy openvla_oft --policy-name OpenVLA-OFT \
-  --checkpoint "$MOR_OFT_CHECKPOINT" \
-  --policy-kwargs '{"device":"cuda:0","num_open_loop_steps":8}' \
-  --suites libero_spatial --condition clean \
-  --perturbations gaussian_noise --severities easy --seed-indices 0 \
-  --selection prefix --max-episodes 5 --max-steps 0 \
-  --camera-height 128 --camera-width 128 \
-  --fail-fast-infrastructure --diagnostic-dir outputs/oft_clean_diagnostics \
-  --output results/oft_clean_smoke.jsonl
-```
+   CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
+     scripts/evaluate_vla.py \
+     --manifest benchmark_manifest.json \
+     --policy openvla_oft --policy-name OpenVLA-OFT \
+     --checkpoint "$MOR_OFT_CHECKPOINT" \
+     --policy-kwargs '{"device":"cuda:0","num_open_loop_steps":8}' \
+     --suites libero_spatial --condition clean \
+     --perturbations gaussian_noise --severities easy --seed-indices 0 \
+     --selection prefix --max-episodes 5 --max-steps 0 \
+     --camera-height 128 --camera-width 128 \
+     --fail-fast-infrastructure --diagnostic-dir outputs/oft_clean_diagnostics \
+     --output results/oft_clean_smoke.jsonl
+   ```
 
-Here `gaussian_noise/easy` selects representative manifest rows only: because
-the condition is `clean`, no Gaussian perturbation is applied. The fixed
-filters select five distinct task cells rather than five perturbations of the
-same cell. The suite is passed to OFT to resolve its action-normalization key.
-Confirm that the checkpoint contains the corresponding suite statistics.
+   See [`docs/models.md`](docs/models.md) and [`docs/validation.md`](docs/validation.md) for full 4-suite sharded execution (`--num-shards N --shard-index I`), deterministic calibration subsets (`scripts/generate_calibration_subset.py`), and paired robustness metrics (`SR_clean`, `SR_perturbed`, `ΔSR = SR_perturbed − SR_clean`, and `RR = SR_perturbed / SR_clean`).
 
-`--max-steps 0` uses the normal suite-specific policy-step budget:
+---
 
-| Suite | Policy steps | Default settling steps |
-| --- | ---: | ---: |
-| `libero_spatial` | 220 | 10 |
-| `libero_object` | 280 | 10 |
-| `libero_goal` | 300 | 10 |
-| `libero_10` | 520 | 10 |
+## Adding a Custom Policy
 
-The environment control rate is 20 Hz. The horizon above is not the model's
-prediction-chunk length or its replanning interval. For example, OFT's
-`num_open_loop_steps` and OpenPI's `replan_steps` govern how many predicted
-actions are executed before the next model inference. There is no universal
-10-step replanning setting across models.
-
-Repeat the clean check for every suite/checkpoint to be evaluated. Some clean
-failures can be legitimate; persistent zero success, invalid actions,
-unexpected arm motion or wrong gripper behavior require a pipeline diagnosis,
-not immediate promotion to a full run. Do not select tasks based on smoke
-success to improve the eventual reported score.
-
-For a π0.5 paired smoke, use its matching OpenPI environment/checkpoint:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
-  scripts/evaluate_vla.py --policy pi05 --policy-name pi0.5 \
-  --checkpoint /path/to/pi05-libero-checkpoint \
-  --policy-kwargs '{"repo_path":"/path/to/openpi","config_name":"pi05_libero","device":"cuda:0","replan_steps":5}' \
-  --suites libero_spatial --condition paired --max-episodes 5 \
-  --max-steps 0 --fail-fast-infrastructure \
-  --output results/pi05_paired_smoke.jsonl
-```
-
-These examples demonstrate the interface; they do not pin every dependency
-or establish equivalence to all historical paper runs. Record actual input
-resolution, checkpoint identity and execution settings for your experiment.
-
-### Run a deterministic calibration subset
-
-Generate a subset from the frozen manifest without changing that manifest:
-
-```bash
-python scripts/generate_calibration_subset.py \
-  --manifest benchmark_manifest.json \
-  --output outputs/calibration_subset.json
-```
-
-Defaults are 4 suites × 3 tasks (IDs 0,4,9) × 9 perturbations × 3 severities
-× 3 seed slots: 972 perturbed plus 36 unique clean episodes per model. The
-subset records variant IDs and its source manifest hash. Inspect a plan first:
-
-```bash
-python scripts/evaluate_vla.py --policy mock \
-  --subset-spec outputs/calibration_subset.json \
-  --condition paired --allow-large-run --dry-run
-```
-
-For a suite-specific OFT job after successful clean validation:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
-  scripts/evaluate_vla.py --policy openvla_oft --policy-name OpenVLA-OFT \
-  --checkpoint "$MOR_OFT_CHECKPOINT" \
-  --policy-kwargs '{"device":"cuda:0","num_open_loop_steps":8}' \
-  --subset-spec outputs/calibration_subset.json --suites libero_spatial \
-  --condition paired --allow-large-run --max-steps 0 --resume \
-  --fail-fast-infrastructure --output results/oft_calibration_spatial.jsonl
-```
-
-### Full paired benchmark
-
-Only proceed after clean and calibration checks. The command below is an
-explicit large evaluation, not an installation or quick-start step. OFT must
-run one suite per invocation so normalization is unambiguous:
-
-```bash
-for MOR_SUITE in libero_spatial libero_object libero_goal libero_10; do
-  CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
-    scripts/evaluate_vla.py \
-    --manifest benchmark_manifest.json \
-    --policy openvla_oft --policy-name OpenVLA-OFT \
-    --checkpoint "$MOR_OFT_CHECKPOINT" \
-    --policy-kwargs '{"device":"cuda:0","num_open_loop_steps":8}' \
-    --suites "$MOR_SUITE" --condition paired \
-    --max-episodes 3300 --allow-large-run --max-steps 0 \
-    --camera-height 128 --camera-width 128 \
-    --resume --fail-fast-infrastructure \
-    --output "results/oft_full/$MOR_SUITE.jsonl" || break
-done
-```
-
-Each complete suite file has 3,300 perturbed and 50 clean execution units.
-Across four suites this is 13,200 perturbed plus 200 clean. For models with
-suite-specific checkpoints, select the matching checkpoint for each suite
-rather than pointing every job to an arbitrary shared directory.
-
-The evaluator caps small runs at 32 planned rollouts unless
-`--allow-large-run` is supplied. `--max-episodes` bounds selected perturbed
-manifest rows, not the number of unique clean rows or the combined rollout
-count. Without `--resume`, an existing output file is rewritten; use a new
-output location for every distinct model/checkpoint/protocol. Resume validates
-manifest and policy identity but is not a substitute for comparing all
-checkpoint, runtime and CLI settings yourself.
-
-For multiple GPUs, use the same selection arguments and distinct
-`--num-shards N --shard-index I` values, with one output file per shard and
-explicit CUDA visibility/EGL device selection. Clean cells and perturbed IDs
-are partitioned separately, so a shard may not contain every clean partner
-needed for its own perturbed rows: merge the complete shard set before paired
-analysis. Keep `N`, filters and policy name unchanged when resuming. The CLI
-does not reserve GPUs or manage other users' jobs; schedule only on available
-resources.
-
-## Results and metrics
-
-### Episode result format
-
-The evaluator writes one JSON object per executed episode. Core fields are:
-
-| Field | Meaning |
-| --- | --- |
-| `variant_id` | Perturbed variant identifier, or a clean representative ID |
-| `policy_name` | Stable identity used for pairing and reporting |
-| `condition` | `clean` or `perturbed` |
-| `success` | Boolean from the original LIBERO checker |
-| `episode_length` | Executed policy steps, excluding settling |
-| `runtime` | Episode execution time in seconds |
-| `pairing_key` | Suite, task ID, seed slot and saved initial-state ID |
-| `perturbation` | Perturbation/severity metadata; null for clean |
-| `manifest_sha256` | Source specification identity |
-| `execution_valid`, `error` | Infrastructure/execution validity |
-| `success_checker`, `success_checker_called` | Original-checker audit information |
-
-Additional fields include active TaskVariant metadata, policy seed protocol
-and model metadata. Preserve the original JSONL records for auditing. A
-simulator/dependency failure is not a valid unsuccessful rollout. Conversely,
-a recognized policy-prediction failure under a valid execution remains a model
-failure in the denominator; do not remove it to increase success rate.
-
-### Analyze a completed evaluation
-
-For one mixed clean/perturbed file, pass the same path twice:
-
-```bash
-python scripts/analyze_paired_results.py \
-  --clean-results results/model.jsonl \
-  --perturbed-results results/model.jsonl \
-  --output-dir outputs/model_analysis
-```
-
-Separate clean and perturbed files are also supported. To combine the four
-completed OFT suite files from the example above:
-
-```bash
-mkdir -p outputs
-awk 'NF' \
-  results/oft_full/libero_spatial.jsonl \
-  results/oft_full/libero_object.jsonl \
-  results/oft_full/libero_goal.jsonl \
-  results/oft_full/libero_10.jsonl > outputs/oft_full.jsonl
-
-python scripts/analyze_paired_results.py \
-  --clean-results outputs/oft_full.jsonl \
-  --perturbed-results outputs/oft_full.jsonl \
-  --output-dir outputs/oft_full_analysis
-```
-
-Concatenation only combines files; it does not certify completeness or remove
-duplicates. Before reporting a full score, verify 13,200 unique perturbed
-variant IDs, 200 unique clean keys, matching manifest/checkpoint/protocol,
-and no invalid rows. For legacy or independently launched files, reconcile
-duplicate clean keys and reject conflicting outcomes. The analyzer rejects
-duplicate perturbed records and missing/unmatched clean pairs.
-
-Outputs include:
-
-| Output | Contents |
-| --- | --- |
-| `overall.csv` | Clean/perturbed SR, paired degradation and relative robustness |
-| `by_modality.csv` | Five-domain breakdown |
-| `by_severity.csv` | Easy/Medium/Hard aggregation |
-| `by_suite.csv` | Four-suite breakdown |
-| `by_perturbation.csv` | All individual perturbation results |
-| `severity_curves.csv` | Per-model, per-perturbation, per-severity results |
-| `severity_monotonicity.csv` | Point-estimate ordering and trend diagnostics |
-| `perturbation_effectiveness.csv` | Observed success-drop diagnostics |
-| `paired_episodes.csv` | Episode-level paired outcomes |
-| `summary.json` | Metrics, definitions, coverage and diagnostics |
-| `*.pdf`, `*.png` | Overall, breakdown, severity, radar and ranking plots |
-
-Use `--no-plots` to produce tables and JSON only. The core analysis CLI exports
-PDF and PNG; custom paper-figure compositions are not part of this release.
-
-### Metric definitions
-
-- **SR_clean**: success rate of the matched clean population.
-- **SR_perturbed**: success rate of the evaluated perturbed episodes.
-- **ΔSR = SR_perturbed − SR_clean**: negative values indicate degradation.
-- **Absolute drop = SR_clean − SR_perturbed**: positive values indicate degradation.
-- **RR = SR_perturbed / SR_clean**: undefined when clean SR is zero.
-
-CSV/JSON success rates and RR are fractions; plots show SR as percentages.
-When `SR_clean = 0`, RR remains `null`, not zero. RR can exceed one; do not
-clip it. Grouped clean rates reuse the corresponding clean outcome for each
-paired condition. On a complete balanced evaluation, the overall matched
-clean rate equals the 200-cell clean baseline; on a subset its weighting can
-differ from an unweighted average of all available clean rows.
-
-The main robustness score concerns 13,200 perturbed episodes. If reporting a
-combined 13,400-episode SR, count each of the 200 clean executions once:
-
-```text
-SR_combined = (unique clean successes + perturbed successes) / 13,400
-```
-
-Do not average SR_clean and SR_perturbed with equal weights to obtain that
-combined rate. Do not inflate the clean sample size by reusing its paired
-outcome. The core analyzer provides Wilson SR intervals and a paired
-episode-level bootstrap for ΔSR; these are not task-clustered confidence
-intervals. Publication-level inference across dependent conditions requires
-an explicitly chosen task-clustered procedure and multiplicity treatment.
-
-## Adding a custom policy
-
-Implement the interface in
-[`vla_policy.py`](libero/libero/benchmark/vla_policy.py):
+Implement [`VLAPolicy`](libero/libero/benchmark/vla_policy.py) for `scripts/evaluate_vla.py` or register an isolated worker backend in [`policy_ipc_worker.py`](experiments/shared/vla-diag-multimodel-and-pace/policy_ipc_worker.py) for VLA-Diag `Core-560` and Stage 7 `Pace` evaluation:
 
 ```python
 from libero.libero.benchmark.vla_policy import VLAPolicy
+
 
 class MyPolicy(VLAPolicy):
     name = "my-policy"
@@ -609,141 +311,47 @@ class MyPolicy(VLAPolicy):
         raise NotImplementedError
 
     def predict(self, observation, language_instruction, robot_state):
-        # Preprocess the supplied inputs and return a finite (7,) float32 action.
+        # Consume only white-listed policy-visible inputs and return a finite (7,) float32 action:
+        # normalized delta position (3), normalized delta axis-angle (3), gripper (-1 open, +1 close).
         raise NotImplementedError
 ```
 
-This is an implementation template, not an executable baseline. Expose a
-factory, for example `my_package:make_policy`, that accepts `checkpoint_path`
-plus your configured keyword arguments and returns the implemented policy:
+Expose a factory `my_package:make_policy` and evaluate via `--policy external --policy-target my_package:make_policy`. Always verify Gate 0.3 reset determinism and disclose non-consumed modalities (`NC`) in [`artifacts/model_io_contracts.json`](artifacts/model_io_contracts.json) before running cross-model comparisons.
 
-```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/run_headless.py --backend auto --gpu 0 -- \
-  scripts/evaluate_vla.py \
-  --policy external --policy-name my-policy \
-  --policy-target my_package:make_policy \
-  --checkpoint /path/to/my-checkpoint \
-  --policy-kwargs '{"device":"cuda:0"}' \
-  --suites libero_spatial --condition paired --max-episodes 5 \
-  --output results/my_policy_smoke.jsonl
-```
+---
 
-No manifest, environment or success-checker changes are needed. The action is
-a 7-D LIBERO command: normalized delta position, normalized delta orientation,
-and gripper (`-1` open, `+1` close). Shape validation alone does not convert an
-upstream action space. Apply the checkpoint's normalization, coordinate and
-gripper conversions in the adapter, not by editing the benchmark.
-
-Policies must use the supplied policy-visible images, instruction and state.
-Do not retrieve pristine inputs or hidden simulator state to bypass a
-perturbation. If a model does not consume proprioception, disclose that fact;
-little change under missing state is not evidence of superior state robustness.
-For conflicting dependencies, use the provided isolated-worker pattern. Keep
-GR00T servers on localhost unless you deliberately configure network security.
-
-## Reproducibility checklist and interpretation
-
-Three different reproduction goals should not be conflated:
-
-1. **Specification reproduction:** regenerate the manifest and verify the
-   published SHA256. This is CPU-only and byte-exact.
-2. **Execution reproduction:** validate task loading, paired states, actual
-   perturbation application, action interface and original checker. Mock
-   simulation can test this, but cannot establish VLA performance.
-3. **Model-score reproduction:** use the exact checkpoint and inference stack,
-   successful clean checks, normal horizons, and a complete audited result set.
-   Merely selecting the same model-family name is insufficient.
-
-For every reported run, save:
-
-- Repository commit, frozen manifest hash, command line and selected variants.
-- Checkpoint source/revision and file hashes; normalization and processor files.
-- Upstream model commits, dependency versions, CUDA/driver and numerical precision.
-- Raw render resolution, model resize/crop, cameras and image orientation.
-- Actual state fields, prompt template, tokenizer, truncation and context limits.
-- Environment control frequency, settling, episode horizon, predicted chunk and
-  actual executed steps before replanning.
-- Policy/environment RNG handling, worker reset behavior, shard layout and resume history.
-- Original JSONL records, infrastructure failures and any replacement-run mapping.
-
-The evaluator records pairing/seed metadata and seeds supported runtimes. This
-does not guarantee bitwise reproducibility across all GPU kernels or upstream
-frameworks. For a new stochastic adapter, verify that model initialization and
-first-call lazy loading do not consume a different random stream in the first
-clean episode. Confirm clean-vs-clean repeatability before attributing a small
-paired difference to a perturbation. Do not treat success at nominal zero
-strength as proof of an identity transform without testing that path.
-
-The existing implementation and frozen parameters are preserved for
-reproducibility, not silently retuned to make severity curves monotonic.
-Nominal severity, realized intervention magnitude and policy success are
-different quantities. Pixel-defined blur also depends on raw render resolution;
-identical kernel sizes at 128 and 256 pixels are not equal field-of-view damage.
-Language underspecification, state-input availability and the mixed missing-state
-replacement rules must be considered when interpreting domain-level scores.
-Use separately versioned specifications/results for revised operators or
-controlled ablations instead of relabeling historical outcomes.
-
-## Repository structure
+## Repository Structure
 
 ```text
 LIBERO-MOR/
-├── benchmark_manifest.json          # Frozen 13,200-variant specification
-├── benchmark_config.yaml            # Deterministic generation configuration
-├── configs/                         # Benchmark sizes and model registry
-├── libero/libero/
-│   ├── benchmark/                   # Generator, policy contract, adapters, metrics
-│   ├── envs/                        # Simulator/task/sensor/actuator interventions
-│   ├── bddl_files/                  # 40 original task definitions
-│   ├── init_files/                  # 40 saved initial-state files
-│   └── assets/                      # External scene assets, not tracked
-├── benchmark_plugins/               # Isolated AVA/TBD/Octo workers
-├── scripts/                         # Generation, evaluation, analysis and setup
-├── tests/                           # CPU contracts and reproducibility tests
-├── docs/                            # Installation, models, protocol and validation
-└── release_checksums.json            # Public source snapshot integrity inventory
+├── EXPERIMENT_PLAN.md               # VLA-Diag v1.0 benchmark architecture, P0/P1 scope & governance
+├── FRAMEWORK_V2_SPEC.md             # Formal v2.0 framework & verifier specification
+├── BENCHMARK_V2_1_CAPABILITY_SPEC.md# C1–C5 capability taxonomy & probe definitions
+├── LAYER3_ATTRIBUTION_SPEC.md       # White-box / representation attribution specification
+├── benchmark_manifest.json          # Frozen LIBERO-MOR v1 13,200-variant specification
+├── artifacts/
+│   ├── model_io_contracts.json      # Per-model modality, chunking, and checkpoint contracts
+│   ├── layer0_gate_report.json      # Layer-0 simulator & determinism gate report
+│   └── paper_claim_audit.json       # Machine-verified P0-1..P0-9 claim-to-artifact audit output
+├── experiments/shared/
+│   ├── ROADMAP.md                   # Stage-by-stage research progression & verification log
+│   ├── vla-diag-four-suite-core-probes/   # Core-560 manifest, C1–C5 probes, verifier & Diagnostic Card engine
+│   ├── vla-diag-known-fault-calibration/  # Commitment-before-unseal 9-class + multi-fault blind calibration
+│   ├── vla-diag-multimodel-and-pace/      # Isolated IPC worker, 8-model cards, Table 1/2 & 20 Hz Pace engine
+│   ├── vla-diag-stage8-13arm-audit/       # Complete 13-arm Stage 8 intervention & clean-retention audit
+│   └── codex-* / claude-* / gemini-*      # Preregistered stage logs and public summary artifacts
+├── paper/                           # Artifact-bound VLA-Diag LaTeX working draft (main.tex)
+├── libero/libero/                   # Simulator wrappers, BDDL tasks, saved initial states & adapters
+├── benchmark_plugins/               # Isolated external policy workers (AVA-VLA, TBD-VLA, Octo)
+├── scripts/                         # Claim audit, anonymous repro packager, manifest & eval CLIs
+├── tests/                           # CPU contract, reproducibility, and paper-claim audit tests
+└── docs/                            # Installation, model integration, protocol, assets & provenance
 ```
 
-Generated `results/`, `outputs/`, checkpoints and local caches are excluded
-from version control. Keep new results separate from frozen inputs.
+Generated `results/`, `outputs/`, model checkpoints, raw videos, and simulator caches are excluded from version control.
 
-## Troubleshooting
+---
 
-| Symptom | Check |
-| --- | --- |
-| LIBERO prompts for paths or imports the wrong task bank | Export a project-local `LIBERO_CONFIG_PATH`, run the setup helper, and check for competing editable LIBERO installs. |
-| XML, mesh or texture file not found | Verify the complete LIBERO-Plus scene assets and the package-relative asset link with `--check-assets`. |
-| EGL initialization fails on a remote server | Expose NVIDIA graphics/EGL devices, check the physical device index, or use Xvfb/OSMesa with the required host libraries. A monitor is not needed. |
-| CUDA model loads on an unintended GPU | Set `CUDA_VISIBLE_DEVICES`; `--gpu` selects EGL, not the CUDA-visible set. |
-| Model import, backbone or tokenizer failure | Prepare the matching upstream environment and all checkpoint assets; isolated factories default to offline loading. |
-| Clean SR is unexpectedly zero | Check the exact LIBERO checkpoint, action statistics, action/gripper conventions, cameras, image orientation and normal episode horizon before increasing scale. |
-| OFT rejects suite selection or normalization key | Evaluate one suite per invocation and use that checkpoint's matching suite statistics. |
-| Paired analysis reports missing partners | Merge every shard of the same selection, verify clean keys and policy names, and reject mixed checkpoint/protocol files. |
-| RR is null | The matched clean SR is zero; investigate the baseline rather than replacing the ratio. |
-| Source-integrity verification fails after an edit | Preserve the original snapshot; intentional source/documentation changes need a new checksum inventory. |
+## Acknowledgements and Provenance
 
-## Protocol and code map
-
-See [protocol](docs/protocol.md) for severity semantics, paired denominators,
-episode horizons and sharding. Perturbation parameters are defined in
-`libero/libero/benchmark/multimodal_manifest.py`; execution is implemented in
-`libero/libero/envs/multimodal_perturbations.py` and
-`scripts/execute_benchmark.py`. The policy evaluator is
-`scripts/evaluate_vla.py`; metrics live in
-`libero/libero/benchmark/paired_analysis.py`.
-
-## Acknowledgements and provenance
-
-This implementation builds on
-[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) and
-[LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus). Scene/task perturbations
-are applied at simulator or task level where applicable. Camera-chain failure
-modes such as compression, blur and lens occlusion operate at the render
-boundary; they are part of the evaluated sensor interface.
-
-See [third-party notices](THIRD_PARTY_NOTICES.md) and
-[release provenance](docs/release_provenance.md). The snapshot's test and
-simulation checks are recorded in [release validation](docs/validation.md).
-Upstream code and assets
-retain their respective terms; this release does not assign a new blanket
-license to third-party material.
+This project builds on [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) and [LIBERO-Plus](https://github.com/sylvestf/LIBERO-plus). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), [`docs/release_provenance.md`](docs/release_provenance.md), and [`docs/validation.md`](docs/validation.md) for upstream attributions and license terms.
