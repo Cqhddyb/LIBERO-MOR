@@ -214,7 +214,9 @@ The optional [motion supplement](../../../docs/vla_diag_quickstart.md#6-opt-in-t
 D=experiments/shared/codex-030-benchmark-execution
 python scripts/vla_diag.py verify --out "$D/motion_smoke"
 python scripts/vla_diag.py motion --out "$D/motion_smoke"
+python scripts/vla_diag.py attempts --out "$D/motion_smoke" --markdown
 python -m unittest discover -s "$D" -p test_motion.py
+python -m unittest discover -s "$D" -p test_attempts.py
 ```
 
 This is one paired SmolVLA smoke rerun. Both action hashes, handovers, exact terminal states and scores are identical to the original pair. The difference is what an evaluator can now say:
@@ -225,6 +227,10 @@ This is one paired SmolVLA smoke rerun. Both action hashes, handovers, exact ter
 | Rebound | 53 / 55 / 63 | 89 | 94, same attempt | No |
 
 The original succeeded despite a contact break. The rebound completed an uninterrupted measured path to disengagement, achieved ten strict frames by step 101 and held another 20, but touched the bowl in four of the last ten frames. A single uninterrupted path is **neither required nor sufficient** for these observed outcomes. Neither row identifies intent, general skill, or a mechanism. Legacy runs still return `not_observed` for motion.
+
+[The attempts view](../../../docs/vla_diag_quickstart.md#what-happened-after-each-carry) separates **carried grasps**, **transported target occurrences** and **episodes**. The first row has one carry, interrupted by a new stable grasp (`later_different_attempt` at the target level), and a strict endpoint. The second has one carry with `clear3` and a lost endpoint. These are two example episodes, not rates for a policy. Omit `--markdown` for all six endings by forced-open overlap and the complete endpoint matrix including empty cells. A subsequent grasp need not imply failure or recovery.
+
+After the corresponding full projections pass their original checks, `python "$D/motion_projection.py" repeat --report attempts` and `python "$D/motion_projection.py" changes --report attempts` return the same view keyed by run. `--report attempts-markdown` renders the per-run tables. These views do not change the existing motion report, control policy or score.
 
 ## Training coverage versus a visual-language connection: matched inputs
 

@@ -14,6 +14,7 @@ import factor_statistics as factor
 import motion_projection as motion
 import rule_controls as rules
 import vla_diag_route as route
+from vla_diag_attempts import attempt_report
 from vla_diag_compare import compare_panels, verified
 from vla_diag_report import report
 from vla_diag_stages import need
@@ -65,6 +66,12 @@ def paired_smoke():
     diff = compare_panels(before,after)
     outcome = diff['by_probe']['C2_rebind']['retained_given_both_strict20']
     need(diff['common']==2 and outcome['neither']==1,'Unexpected smoke retention')
+    attempts = attempt_report(*after)['by_probe']
+    need(attempt_report(*before)['status']=='not_observed' and
+         attempts['s0']['targets']['outcomes']['later_different_attempt']==1 and
+         attempts['s0']['episodes']['path_by_endpoint']['transport_no_path']['terminal']==1 and
+         attempts['C2_rebind']['episodes']['path_by_endpoint']['all_targets']['lost']==1,
+         'Smoke attempt boundaries changed')
     return dict(matched_starts=diff['common'],rebound_lost_after_both_strict20=outcome['neither'],
                 report_sha256=route.sha(report(current,prior).encode()))
 
@@ -125,6 +132,7 @@ def supplemental(tag,doc,external_doc):
         need(external_doc is not None,'Motion repeat requires the original')
         result = motion.repeat_report(external_doc,doc)
         repeated = result['repeat']
+        attempt_report(repeated['card'],motion.unpack(doc,'repeat')[1])
         return dict(independent_count_sha256=core_recount.check(doc['base'],repeated['card'],repeated['stages']),
                     matched=result['changes']['common'],additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
@@ -142,6 +150,7 @@ def supplemental(tag,doc,external_doc):
     changes = reports['changes']
     for arm,record in doc['policies'].items():
         core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
+        attempt_report(reports[arm]['card'],motion.unpack(record,arm)[1])
     return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict']) for k,v in changes.items()}
 
 

@@ -159,7 +159,8 @@ if __name__=='__main__':
     parser.add_argument('--prior',type=Path,default=HERE/'external_core.json')
     parser.add_argument('--projection',type=Path)
     parser.add_argument('--private',type=Path,help='Export only after verification; never overwrite')
-    parser.add_argument('--report',choices=['card','motion','stages','changes','all','markdown','sensors','sensors-markdown'])
+    parser.add_argument('--report',choices=['card','motion','stages','changes','all','markdown',
+                                           'sensors','sensors-markdown','attempts','attempts-markdown'])
     parser.add_argument('--pair',choices=[a+'-to-'+b for a,b in panel.PAIRS],help='Required for changes Markdown')
     args = parser.parse_args()
     if bool(args.pair)!=(args.mode=='changes' and args.report=='markdown'):
@@ -179,15 +180,18 @@ if __name__=='__main__':
             f.write(raw+'\n')
     document = json.loads(path.read_bytes())
     reports = rebuild(document)
-    if args.report in ('sensors','sensors-markdown'):
-        from vla_diag_sensors import render as render_sensors, sensor_report
-        policies = document['policies'] if paired else {'repeat':document}
-        sensors = {arm:sensor_report(reports[arm]['card'],unpack(policies[arm],arm)[1]) for arm in sorted(policies)}
-        if args.report=='sensors-markdown':
-            for arm,summary in sensors.items():
-                print('# '+arm+'\n\n'+render_sensors(summary))
+    if args.report in ('sensors','sensors-markdown','attempts','attempts-markdown'):
+        if args.report.startswith('attempts'):
+            from vla_diag_attempts import attempt_report as build, render as show
         else:
-            print(json.dumps(sensors,sort_keys=True,indent=2,allow_nan=False))
+            from vla_diag_sensors import sensor_report as build, render as show
+        policies = document['policies'] if paired else {'repeat':document}
+        views = {arm:build(reports[arm]['card'],unpack(policies[arm],arm)[1]) for arm in sorted(policies)}
+        if args.report.endswith('-markdown'):
+            for arm,summary in views.items():
+                print('# '+arm+'\n\n'+show(summary))
+        else:
+            print(json.dumps(views,sort_keys=True,indent=2,allow_nan=False))
     elif args.report=='markdown':
         from vla_diag_report import render
         if paired:

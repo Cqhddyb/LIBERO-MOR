@@ -104,6 +104,20 @@ For a new full run use `--split core` and a fresh directory. Without `--motion`,
 - The ledger's `motion.targets` follows `primary_targets` order, with 1-based attempt times. `forced_overlap` means that the attempt through disengagement or censoring overlapped the C3b forced-open window, not that this caused the loss. `broken` includes normal releases. `regrasp` counts subsequent stable attempts, not necessarily confirmed drops. Flags can overlap across attempts. A path requires transport and disengagement **in the same attempt**. Null rates have zero opportunities.
 - Read `episodes` separately. The first-choice table crosses **the furthest stage on any requested object** with the strict endpoint. `paths_all_targets` requires a path on each target, not simultaneous grasps. A policy can succeed outside that path, for example by sliding an object. These measurements never gate the Core score. Use `stages` for independently defined recovery, follow-up and failure to retain success.
 
+### What happened after each carry?
+
+```sh
+D=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag.py attempts --out "$D/motion_smoke" --markdown
+python scripts/vla_diag.py attempts --out outputs/my-motion-smoke > my-attempts.json
+```
+
+Use a complete four-file self-check directory. The command verifies it before counting. Older runs without motion return `not_observed`. An incomplete motion log fails verification. NC and untested probes have no counts; an observed probe with no carries has a null clear rate. Read the three tables separately:
+
+1. **Carried attempts.** Each stable grasp that transported the object counts once. The six mutually exclusive endings, in priority order, are three clear frames, evaluator relocation, another stable grasp before three clear frames, bilateral contact through the horizon, fewer than three frames from contact break through the horizon, or otherwise no clear interval. JSON splits these counts by overlap with the forced-open window. Overlap does not establish cause.
+2. **Target occurrences.** Count each transported target once per episode. Any same-attempt path takes precedence. Without one, `later_different_attempt` means at least one clear on a different grasp after a carry, even if another clear came earlier. Otherwise all clears came before the first carry, or none occurred. `path_only_on_later_carry` is a subset of same-attempt paths: the first carried attempt did not clear, a later carried attempt did. It is not a confirmed recovery.
+3. **Episodes.** Each episode contributes once to the path-by-endpoint table, even with multiple targets or repeated grasps. `some_targets` means at least one but not every requested target has a path. The bundled original request succeeds without a same-attempt path; the rebound request has a path but loses strict success. Do not use path completion to replace the strict score or infer intentional release.
+
 ## 7. Separate development track: did choosing a different tool help?
 
 ```sh

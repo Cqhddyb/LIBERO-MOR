@@ -449,9 +449,11 @@ def main():
             a.add_argument('--motion', action='store_true', help='Record and CPU-verify same-object motion events')
         if name != 'check':
             a.add_argument('--out', type=Path, required=True)
-    sensors = sub.add_parser('sensors', help='Matched sensor controls, first completion and retention')
-    sensors.add_argument('--out', required=True, type=Path)
-    sensors.add_argument('--markdown', action='store_true', help='Show compact tables instead of full per-task JSON')
+    for name, description in [('sensors', 'Matched sensor controls, first completion and retention'),
+                              ('attempts', 'Separate carried grasps, target paths and strict endpoints')]:
+        view = sub.add_parser(name, help=description)
+        view.add_argument('--out', required=True, type=Path)
+        view.add_argument('--markdown', action='store_true', help='Show compact tables instead of JSON')
     compare = sub.add_parser('compare', help='Paired outcomes and regressions on common self-check IDs')
     compare.add_argument('--before', required=True, type=Path)
     compare.add_argument('--after', required=True, type=Path)
@@ -459,9 +461,13 @@ def main():
     markdown.add_argument('--out', required=True, type=Path)
     markdown.add_argument('--before', type=Path)
     args = p.parse_args()
-    if args.cmd == 'sensors':
-        from vla_diag_sensors import render, sensors as sensor_report
-        data = sensor_report(args.out)
+    if args.cmd in ('sensors', 'attempts'):
+        from vla_diag_compare import verified
+        if args.cmd == 'attempts':
+            from vla_diag_attempts import attempt_report as build, render
+        else:
+            from vla_diag_sensors import sensor_report as build, render
+        data = build(*verified(args.out))
         if args.markdown:
             print(render(data), end='')
         else:
