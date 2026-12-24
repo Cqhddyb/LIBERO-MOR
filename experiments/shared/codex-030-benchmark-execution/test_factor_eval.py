@@ -26,3 +26,37 @@ class RolloutPlan(unittest.TestCase):
                 s.instruction(bad)
         self.assertEqual(len(s.clean_sentinel()), 20)
         self.assertEqual(s.asset_id(LIB), s.CLEAN_ASSET_ID)
+
+    def test_receipts_abstentions_and_no_grasp(self):
+        from factor_rollout_audit import metrics
+        from dev_visibility import baseline
+        refs = baseline()
+        key = 0, 40, 'original', 'B'
+        row = dict(key=list(key), handover=refs[0,40][0][1][0], cpu=True, first='none', first_t=None,
+                   partner_terminal=False, actions='b'*64, terminal='c'*64, physics='d'*64,
+                   state8='a'*64, horizon=235, motion=dict(targets=[dict(touch=None, attempts=[])]),
+                   score=dict(strict=False, strict_first=None, goal_maintained=False, contact_steps={},
+                              other_run3=False, followed=False, strict20=None, grasp_first=None))
+        same = {}
+        data = metrics(row, key, refs, same)
+        self.assertEqual(data[:5], ['none', False, False, False, None])
+        for patch in (dict(cpu=False), dict(state8='e'*64), dict(handover='f'*64), dict(first='B', first_t=23),
+                      dict(score=dict(row['score'], strict20=False))):
+            with self.assertRaises(ValueError):
+                metrics(dict(row, **patch), key, refs, same)
+
+    def test_evaluator_not_imported_into_policy(self):
+        import subprocess, os
+        p = Path(__file__).resolve().parent
+        command = ('import factor_policy,sys; assert not set(sys.modules).intersection('
+                   "{'dev_home','dev_collect','oracle','audit','factor_eval','auditable_verifier','libero'})")
+        subprocess.run([sys.executable, '-c', command], cwd=p, check=True,
+                       env=dict(os.environ, DIAG_ROUTE='A0', DIAG_SHA256='1'*64))
+
+    def test_queue_is_paired_and_disjoint(self):
+        from factor_dispatch import lanes
+        schedules = lanes()
+        self.assertEqual([len(k) for k in schedules], [9,9,8])
+        self.assertEqual(sorted(sum(schedules, [])), sorted(s.run_keys()))
+        for j, lane in enumerate(schedules):
+            self.assertEqual({seed for a, seed, n in lane if n}, {s.SEEDS[j]})
