@@ -252,6 +252,22 @@ The second command rejects missing, duplicate or reordered blocks, unmatched noi
 
 In `effects`, differences are fractions, not percentages. Each interval uses the same 10,000 crossed seed and within-stratum source draws for both doses and all conditions, keeping A/B together. `strata` and `leave_one_out` follow the pair or suite order in `paired_bootstrap`. Each `change_vs_own_zero` uses the corresponding untrained mask. A positive response to coverage is not evidence that pretraining lacked the skill. A negative response to masking does not establish a general architectural ceiling. Check fit, costs and the zero-step gap even if a contrast clears its descriptive gate. Opposite signs in individual pairs still matter.
 
+### Independent arithmetic check (07e)
+
+With only the code and published training receipts, run the in-memory **synthetic** regression:
+
+```sh
+python -m unittest discover -s "$d" -p 'test_factor_witness.py'
+```
+
+Only after a **complete** 26-block projection has passed the private checks, cross-check the full statistics with the [independent implementation](factor_witness.py):
+
+```sh
+python "$d/factor_statistics.py" --projection "$PHYSICS" --full | python "$d/factor_witness.py" --projection "$PHYSICS"
+```
+
+The witness reads JSON from stdin (or `--report <file>`). It reconstructs the 3,120 development requests, 324 fitting checks and 520 clean sentinels separately, including the overlapping D0/D1 controls at zero updates. It checks first choice jointly with strict completion, each training run's fit gate, seven conditional response labels and 238 estimates with their intervals. Instead of multiplying resampling weights, it indexes repeated cell positions directly, keeping both requests together. It uses the registered random stream, not a second independent sample. Gate signs are checked before rounding, including when an interval touches zero. The integrated acceptance check pins the published inputs separately. Agreement verifies arithmetic, not training provenance, physical correctness or a model's root cause.
+
 ### Offline fit receipts (07b)
 
 `python experiments/shared/codex-030-benchmark-execution/factor_statistics.py --training-only` checks the [public training receipts](factor_training.json), pairing, exposure schedules and 24 distinct snapshot IDs. The private audit rehashed checkpoint files, checked all 14,400 updates and matched each saved history to the final run. For the 12 runs, the median of each run's mean loss on its 12 training control frames was 1.48974 at initialization, 0.08495 at step 450 and 0.05059 at step 1,200. Every run had lower loss at both budgets than at initialization. The controls follow each arm's training layout; these absolute levels are **not** a between-arm efficacy test. This does not establish successful grasps, recovery or retention, and the closed-loop fit gate cannot be passed with these numbers alone.

@@ -117,10 +117,12 @@ def supplemental(tag,doc,external_doc):
                     matched=result['changes']['common'],additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
+        from factor_witness import verify as verify_factor_arithmetic
         path = HERE/'factor_training.json'
         result = factor.report(doc,factor.read(path),factor.digest_file(path))
         primary = result['effects']['swapped_requested']['contrasts']
-        return dict(denominators=result['n'],complete_blocks=len(result['runs']),fit_failures=result['fit_failures'],
+        return dict(independent_recount=verify_factor_arithmetic(doc,result),
+                    denominators=result['n'],complete_blocks=len(result['runs']),fit_failures=result['fit_failures'],
                     conditional_responses={k:v['gate']['response'] for k,v in primary.items()},
                     causal_attribution=result['attribution'])
     need(tag=='09b','Unknown panel')
