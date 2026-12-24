@@ -250,3 +250,26 @@ The [2B](route_2b.json) and [8B](route_8b.json) runs each used a dedicated upper
 | Fixed rule, grip criterion actually changed | 0/6 | 0/6 | 0/6 | 0/6 |
 
 There are only **three** clean/slip pairs with changed three-frame bilateral contact; each is asked under two rules. A fourth pair did not change state at the fork. The 132 shadow calls per upper include these controls and overlap with the primary grid. They are not independent episodes. In the 16 real-image grip requests (including the primaries), 2B always chose PLATE; 8B always picked the destination named in the positive clause, even with gray images. Both answered NO on all eight standalone grip questions. When literally told which skill to call, both selected it 24/24 times, but only 17/24 corresponding branch lookups finished strictly. Thus parsing a tool name, following a rule, reacting to the state, and executing the skill must be reported separately. A one-time RGB query need not reveal three consecutive frames of contact. This development result does not establish absence of feedback ability in general.
+
+### Can the router apply the rule when the state is explicitly stipulated? (08c)
+
+This **post-hoc language control** followed the feedback result above. An earlier single-frame choice did not reveal whether the router could use a known premise. Here the premise is hypothetical, never the actual contact label. For every background we stipulated **both** states and asked **both** rules, including both clause orders and both positions of the premise. The model was told to disregard the images. No call controlled a robot or contributed to a success rate.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/rule_controls.py" verify
+python -m unittest discover -s "$d" -p 'test_rule*.py'
+# Portable, no simulator or stored views required:
+python scripts/vla_diag_rulecheck.py questions
+```
+
+| Upper and background | Correct replies | All four cells correct | Rule reversed: changed / both right¹ | Premise reversed: changed / both right¹ | Positive / negative clause first | Premise first / last |
+|---|---:|---:|---:|---:|---:|---:|
+| [2B](rules_2b.json), gray (primary) | 15/16 | 3/4 | 7/8 ; 7/8 | 7/8 ; 7/8 | 7/8 ; 8/8 | 8/8 ; 7/8 |
+| [8B](rules_8b.json), gray (primary) | 16/16 | 4/4 | 8/8 ; 8/8 | 8/8 ; 8/8 | 8/8 ; 8/8 | 8/8 ; 8/8 |
+| 2B, seven distinct stored image pairs | 85/112 | 1/28 | 29/56 ; 29/56 | 29/56 ; 29/56 | 42/56 ; 43/56 | 43/56 ; 42/56 |
+| 8B, seven distinct stored image pairs | 112/112 | 28/28 | 56/56 ; 56/56 | 56/56 ; 56/56 | 56/56 ; 56/56 | 56/56 ; 56/56 |
+
+¹ Two separate fractions over the same pairs, not conditional on a change. The last two columns are item counts. No invalid outputs. Both models reproduced all 24 original control inputs and replies on their respective versions. The eight prior grip sites have only seven distinct image pairs. The 112 items repeat 16 prompts over seven backgrounds; they are not 112 independent scenes. The private audit checked image hashes and the shared packets. Only gray packets can be regenerated without those images.
+
+**What the control separates.** 8B was perfect at applying the stated hypothetical condition but did not change its choice in any of the six earlier real-state comparisons. Treating that as evidence of an inability to follow *any* conditional instruction would be misleading. It does not follow that vision was the only problem: the premise, instructions and information available differ, and a single frame need not identify the three-frame event. For 2B, a post-hoc inspection localized all 27 errors on stored images and its one gray error to the same cell: *assume not gripping; if gripping choose PLATE, otherwise STOVE*. It chose PLATE instead. This motivates reporting complete four-cell blocks, not just average item accuracy. These controls do not revisit the decision to keep the physical study on the development track.

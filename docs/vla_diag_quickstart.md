@@ -124,6 +124,18 @@ python scripts/vla_diag_route.py "$d/route_2b.json" --compare "$d/route_8b.json"
 
 Compare `paired_queries.reverse_grip_rule` with `paired_queries.grip_truth_changed`. The [matched 2B/8B example](../experiments/shared/codex-030-benchmark-execution/README.md) shows why these can't be combined: 8B changed its choice in 8/8 rule reversals, yet changed it in 0/6 eligible state comparisons. Check `right_vs_left` for both strict gains and losses. The two-skill paired reruns are not 48 new tasks, an official ranking or an estimate of deployment pace.
 
+### Optional control: can my router apply a rule to a stated assumption?
+
+```sh
+python scripts/vla_diag_rulecheck.py questions > questions.json
+# Supply your own model's 16 answers as described below, then:
+python scripts/vla_diag_rulecheck.py score answers.json
+```
+
+This is a **hypothetical language control** with two blank images. It is not a physical trial. For each exported request use a fresh conversation: two `uint8[256,256,3]` images filled with 128, then `prompt`, a newline and the request's `state` serialized with `json.dumps(state, sort_keys=True)`. Do not send the ID, previous answers or any evaluator labels. Keep the model, seed, decoding and interface fixed. Write `answers.json` as a JSON array of 16 objects such as `{"id":"<copied request id>","answer":"PLATE"}`. Submit the actual decoded string; after stripping surrounding whitespace, anything other than PLATE or STOVE is an invalid answer, not a dropped observation. Missing or duplicate requests invalidate the panel.
+
+The four balanced blocks each cross two assumptions with two rules. They vary clause order and whether the assumption goes before or after the rule. Read `full_quartets` alongside `correct` and both `pairs` entries: an always-PLATE router and a router responding only to the rule each get 8/16 correct, but their responses differ. An inverted controller can change on every pair and still be wrong every time. These prompts provide no evidence of visual feedback or physical execution.
+
 ## 8. Compare two self-checks without hiding regressions
 
 ```sh
