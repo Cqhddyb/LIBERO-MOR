@@ -150,3 +150,11 @@ All 180 layouts again moved more than 10 mm during initial settling. The largest
 | 2 → 1 | 20/20 | 10/10 | 120/120 | 120 of 120 |
 
 This gives 60 potential training and 30 validation **source groups**, not 360 independent scenes. No cells were replaced. There are no rendered demonstrations or trained models in this result. It establishes that both requests are feasible in both layouts, not that a camera can distinguish them, a learned policy can execute them, or a particular model lacks training or representational capacity.
+
+## Are the paired policy inputs controlled, and can each camera see both objects?
+
+Run `python experiments/shared/codex-030-benchmark-execution/dev_views.py` and `python experiments/shared/codex-030-benchmark-execution/dev_visibility.py` to check the two numeric projections. No images, masks or policy weights are needed. The first projection contains two independent resets per layout. Each row gives step-10 state, external RGB, wrist RGB and state8 digests, then the two visibility checks. The second contains just the two pixel counts per camera at each reset in the same order. A missing mask is **not** an invisible object.
+
+- All 360 starts matched the independent physics witnesses. A/B had identical two-view and proprioceptive tensors in 180/180 layouts. Swapping XY changed both RGB arrays but not state8 in all 90 pairs. The selector changes outside the simulator; this does not exercise a tokenizer.
+- Rerendering after `forward()` did not verify a single mask. We kept the abstentions. In a separate run the sensor's original render, a same-call geometry mask and an immediate RGB repeat were paired before any further physics update. Each original tensor and start was checked against the first run. The projected counts agree across both resets for all 180 layouts per view.
+- Both targets have nonzero external pixels in **180/180** layouts (minimum 86 pixels per object) vs **168/180** at the wrist. Exposure is not recognition. Report missing evidence separately from a wrong choice; never drop the other 12 layouts to inflate success. No masks or simulator state reach the policy.
