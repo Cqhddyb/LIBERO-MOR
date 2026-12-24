@@ -91,8 +91,13 @@ def event(row):
 
 
 def compare_runs(before, after):
-    card1, left = verified(before)
-    card2, right = verified(after)
+    return compare_panels(verified(before),verified(after))
+
+
+def compare_panels(before, after):
+    """Shared arithmetic for verified bundles or their validated public event projections."""
+    card1,left = before
+    card2,right = after
     p,q = card1['provenance'],card2['provenance']
     need(p['split']==q['split'] and p['manifest_sha256']==q['manifest_sha256'], 'Unmatched panels')
     ids = [{r['episode_id']:r for r in rows} for rows in (left,right)]
