@@ -1,0 +1,3165 @@
+{
+  "conclusion": "training_coverage_vs_architecture_not_identified",
+  "ledger": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+  "matched": {
+    "all": {
+      "by_task": {
+        "object_01_bbq_sauce": 5,
+        "object_03_chocolate_pudding": 5,
+        "object_04_cream_cheese": 5,
+        "object_05_ketchup": 5,
+        "object_06_milk": 5
+      },
+      "counts": {
+        "cogact": {
+          "first_grasp": {
+            "none": {
+              "not_strict": 10,
+              "strict": 0
+            },
+            "other": {
+              "not_strict": 4,
+              "strict": 0
+            },
+            "partner": {
+              "not_strict": 22,
+              "strict": 0
+            },
+            "target": {
+              "not_strict": 7,
+              "strict": 7
+            }
+          },
+          "quartets": 25,
+          "signatures": {
+            "ABAB": 2,
+            "ABBA": 5,
+            "mixed_or_partial": 18
+          },
+          "swapped_trials": 50
+        },
+        "pi0_fast": {
+          "first_grasp": {
+            "none": {
+              "not_strict": 1,
+              "strict": 0
+            },
+            "other": {
+              "not_strict": 7,
+              "strict": 0
+            },
+            "partner": {
+              "not_strict": 40,
+              "strict": 0
+            },
+            "target": {
+              "not_strict": 0,
+              "strict": 2
+            }
+          },
+          "quartets": 25,
+          "signatures": {
+            "ABBA": 15,
+            "mixed_or_partial": 10
+          },
+          "swapped_trials": 50
+        }
+      },
+      "groups": 25,
+      "paired_swaps_pi0_fast_then_cogact": {
+        "none+failed | none+failed": 1,
+        "other+failed | none+failed": 1,
+        "other+failed | other+failed": 4,
+        "other+failed | target+strict": 2,
+        "partner+failed | none+failed": 8,
+        "partner+failed | partner+failed": 22,
+        "partner+failed | target+failed": 7,
+        "partner+failed | target+strict": 3,
+        "target+strict | target+strict": 2
+      }
+    },
+    "both_models_original_both_strict": {
+      "by_task": {
+        "object_01_bbq_sauce": 5,
+        "object_04_cream_cheese": 5,
+        "object_05_ketchup": 5,
+        "object_06_milk": 5
+      },
+      "counts": {
+        "cogact": {
+          "first_grasp": {
+            "none": {
+              "not_strict": 8,
+              "strict": 0
+            },
+            "other": {
+              "not_strict": 0,
+              "strict": 0
+            },
+            "partner": {
+              "not_strict": 18,
+              "strict": 0
+            },
+            "target": {
+              "not_strict": 7,
+              "strict": 7
+            }
+          },
+          "quartets": 20,
+          "signatures": {
+            "ABAB": 2,
+            "ABBA": 5,
+            "mixed_or_partial": 13
+          },
+          "swapped_trials": 40
+        },
+        "pi0_fast": {
+          "first_grasp": {
+            "none": {
+              "not_strict": 1,
+              "strict": 0
+            },
+            "other": {
+              "not_strict": 2,
+              "strict": 0
+            },
+            "partner": {
+              "not_strict": 35,
+              "strict": 0
+            },
+            "target": {
+              "not_strict": 0,
+              "strict": 2
+            }
+          },
+          "quartets": 20,
+          "signatures": {
+            "ABBA": 15,
+            "mixed_or_partial": 5
+          },
+          "swapped_trials": 40
+        }
+      },
+      "groups": 20,
+      "paired_swaps_pi0_fast_then_cogact": {
+        "none+failed | none+failed": 1,
+        "other+failed | target+strict": 2,
+        "partner+failed | none+failed": 7,
+        "partner+failed | partner+failed": 18,
+        "partner+failed | target+failed": 7,
+        "partner+failed | target+strict": 3,
+        "target+strict | target+strict": 2
+      }
+    },
+    "matched_ids": [
+      [
+        "object_01_bbq_sauce",
+        0
+      ],
+      [
+        "object_01_bbq_sauce",
+        1
+      ],
+      [
+        "object_01_bbq_sauce",
+        2
+      ],
+      [
+        "object_01_bbq_sauce",
+        3
+      ],
+      [
+        "object_01_bbq_sauce",
+        4
+      ],
+      [
+        "object_04_cream_cheese",
+        0
+      ],
+      [
+        "object_04_cream_cheese",
+        1
+      ],
+      [
+        "object_04_cream_cheese",
+        2
+      ],
+      [
+        "object_04_cream_cheese",
+        3
+      ],
+      [
+        "object_04_cream_cheese",
+        4
+      ],
+      [
+        "object_05_ketchup",
+        0
+      ],
+      [
+        "object_05_ketchup",
+        1
+      ],
+      [
+        "object_05_ketchup",
+        2
+      ],
+      [
+        "object_05_ketchup",
+        3
+      ],
+      [
+        "object_05_ketchup",
+        4
+      ],
+      [
+        "object_06_milk",
+        0
+      ],
+      [
+        "object_06_milk",
+        1
+      ],
+      [
+        "object_06_milk",
+        2
+      ],
+      [
+        "object_06_milk",
+        3
+      ],
+      [
+        "object_06_milk",
+        4
+      ]
+    ]
+  },
+  "models": {
+    "cogact": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 10,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 4,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 22,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 7,
+            "strict": 7
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABAB": 2,
+          "ABBA": 5,
+          "mixed_or_partial": 18
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 8,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 18,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 7,
+            "strict": 7
+          }
+        },
+        "quartets": 20,
+        "signatures": {
+          "ABAB": 2,
+          "ABBA": 5,
+          "mixed_or_partial": 13
+        },
+        "swapped_trials": 40
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 1
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 1
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 5,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 5,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "groot_n1": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 7,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 5,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 38,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 0
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 10
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 7,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 31,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 0
+          }
+        },
+        "quartets": 19,
+        "signatures": {
+          "ABBA": 14,
+          "mixed_or_partial": 5
+        },
+        "swapped_trials": 38
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 4,
+            "signatures": {
+              "ABBA": 3,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 8
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "intact_zero": {
+      "status": "NC"
+    },
+    "molmoact2_libero": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 7,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 6,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 8,
+            "strict": 29
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABAB": 11,
+          "ABBA": 1,
+          "mixed_or_partial": 13
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 4,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 6,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 4,
+            "strict": 22
+          }
+        },
+        "quartets": 18,
+        "signatures": {
+          "ABAB": 9,
+          "ABBA": 1,
+          "mixed_or_partial": 8
+        },
+        "swapped_trials": 36
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 6
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 6
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 4,
+                "strict": 3
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 10
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 10
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 6,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 2,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 6,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 2,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 2,
+                "strict": 8
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 2,
+                "strict": 4
+              }
+            },
+            "quartets": 3,
+            "signatures": {
+              "ABAB": 3
+            },
+            "swapped_trials": 6
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "openvla_oft": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 9,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 20,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 5,
+            "strict": 15
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "AAAA": 1,
+          "AABB": 18,
+          "mixed_or_partial": 6
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 0
+          }
+        },
+        "quartets": 0,
+        "signatures": {},
+        "swapped_trials": 0
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 5
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 8,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AAAA": 1,
+              "AABB": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 3,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "pi05": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 2,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 5,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 30,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 13
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABAB": 1,
+          "ABBA": 6,
+          "mixed_or_partial": 18
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 2,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 23,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 11
+          }
+        },
+        "quartets": 18,
+        "signatures": {
+          "ABAB": 1,
+          "ABBA": 6,
+          "mixed_or_partial": 11
+        },
+        "swapped_trials": 36
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 6
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABAB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 5
+              }
+            },
+            "quartets": 4,
+            "signatures": {
+              "ABAB": 1,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 8
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 5
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 4
+              }
+            },
+            "quartets": 4,
+            "signatures": {
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 8
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "pi0_fast": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 7,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 40,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 2
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 10
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 2,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 35,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 2
+          }
+        },
+        "quartets": 20,
+        "signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 5
+        },
+        "swapped_trials": 40
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 9,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 4,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "smolvla": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 15,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 2,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 23,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 7,
+            "strict": 3
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "AABB": 6,
+          "ABBA": 1,
+          "mixed_or_partial": 18
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 0
+          }
+        },
+        "quartets": 1,
+        "signatures": {
+          "mixed_or_partial": 1
+        },
+        "swapped_trials": 2
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 2,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 6,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 1,
+            "signatures": {
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 2
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 3,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 3,
+              "mixed_or_partial": 2
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 1,
+                "strict": 1
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 1,
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "tbdvla": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 6,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 35,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 8
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "ABBA": 10,
+          "mixed_or_partial": 15
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 1,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 25,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 5
+          }
+        },
+        "quartets": 16,
+        "signatures": {
+          "ABBA": 9,
+          "mixed_or_partial": 7
+        },
+        "swapped_trials": 32
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 10,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 8,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 4,
+            "signatures": {
+              "ABBA": 4
+            },
+            "swapped_trials": 8
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 1
+              }
+            },
+            "quartets": 2,
+            "signatures": {
+              "mixed_or_partial": 2
+            },
+            "swapped_trials": 4
+          }
+        }
+      },
+      "status": "evaluated"
+    },
+    "univla": {
+      "all": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 17,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 5,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 20,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 8
+          }
+        },
+        "quartets": 25,
+        "signatures": {
+          "AABB": 2,
+          "ABBA": 3,
+          "mixed_or_partial": 20
+        },
+        "swapped_trials": 50
+      },
+      "both_original_strict": {
+        "first_grasp": {
+          "none": {
+            "not_strict": 7,
+            "strict": 0
+          },
+          "other": {
+            "not_strict": 0,
+            "strict": 0
+          },
+          "partner": {
+            "not_strict": 10,
+            "strict": 0
+          },
+          "target": {
+            "not_strict": 0,
+            "strict": 3
+          }
+        },
+        "quartets": 10,
+        "signatures": {
+          "ABBA": 2,
+          "mixed_or_partial": 8
+        },
+        "swapped_trials": 20
+      },
+      "by_task": {
+        "object_01_bbq_sauce": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 8,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 6,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 4,
+            "signatures": {
+              "mixed_or_partial": 4
+            },
+            "swapped_trials": 8
+          }
+        },
+        "object_03_chocolate_pudding": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 5,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 0
+              }
+            },
+            "quartets": 0,
+            "signatures": {},
+            "swapped_trials": 0
+          }
+        },
+        "object_04_cream_cheese": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 4,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "mixed_or_partial": 5
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 2,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 1
+              }
+            },
+            "quartets": 2,
+            "signatures": {
+              "mixed_or_partial": 2
+            },
+            "swapped_trials": 4
+          }
+        },
+        "object_05_ketchup": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 1,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 7,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 2
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "ABBA": 2,
+              "mixed_or_partial": 3
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 1
+              }
+            },
+            "quartets": 2,
+            "signatures": {
+              "ABBA": 1,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 4
+          }
+        },
+        "object_06_milk": {
+          "all": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 6,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 4
+              }
+            },
+            "quartets": 5,
+            "signatures": {
+              "AABB": 2,
+              "ABBA": 1,
+              "mixed_or_partial": 2
+            },
+            "swapped_trials": 10
+          },
+          "both_original_strict": {
+            "first_grasp": {
+              "none": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "other": {
+                "not_strict": 0,
+                "strict": 0
+              },
+              "partner": {
+                "not_strict": 3,
+                "strict": 0
+              },
+              "target": {
+                "not_strict": 0,
+                "strict": 1
+              }
+            },
+            "quartets": 2,
+            "signatures": {
+              "ABBA": 1,
+              "mixed_or_partial": 1
+            },
+            "swapped_trials": 4
+          }
+        }
+      },
+      "status": "evaluated"
+    }
+  },
+  "new_episodes": 0,
+  "toy_only": {
+    "additive": {
+      "balanced": {
+        "correct_range_out_of_four": [
+          3,
+          3
+        ],
+        "minimizing_weights_by_signature": {
+          "AAAB": 5,
+          "ABAA": 5,
+          "ABBB": 5,
+          "BBAB": 4
+        },
+        "n_train": 4,
+        "train_errors": 1
+      },
+      "n_parameter_vectors": 125,
+      "original_only": {
+        "correct_range_out_of_four": [
+          2,
+          3
+        ],
+        "minimizing_weights_by_signature": {
+          "ABAA": 5,
+          "ABBA": 5,
+          "ABBB": 5
+        },
+        "n_train": 4,
+        "train_errors": 0
+      }
+    },
+    "interaction": {
+      "balanced": {
+        "correct_range_out_of_four": [
+          4,
+          4
+        ],
+        "minimizing_weights_by_signature": {
+          "ABAB": 1
+        },
+        "n_train": 4,
+        "train_errors": 0
+      },
+      "n_parameter_vectors": 625,
+      "original_only": {
+        "correct_range_out_of_four": [
+          2,
+          4
+        ],
+        "minimizing_weights_by_signature": {
+          "ABAA": 24,
+          "ABAB": 1,
+          "ABBA": 25,
+          "ABBB": 25
+        },
+        "n_train": 4,
+        "train_errors": 0
+      }
+    }
+  }
+}
