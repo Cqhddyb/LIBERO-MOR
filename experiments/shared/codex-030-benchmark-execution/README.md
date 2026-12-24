@@ -191,3 +191,18 @@ See the [preregistered comparison](factor_protocol.md) and run `python experimen
 The two conditions intentionally share 60 original episodes. All **180** distinct trajectories passed private action-only CPU replay, including every physics state, object finger mask and predicate digest. These are privileged teacher demonstrations, **not policy results**. `dev_corpus.json` contains only indices, counts and fingerprints. The private training inputs contain two RGB views and eight sensor values plus the supervised actions. The prompt is generated from one of three target indices. No evaluator features are policy inputs.
 
 **Precision matters.** The external worker casts the individual pose arrays to float32 before converting the quaternion to axis-angle. On 68/180 handovers this is not bitwise equivalent to computing `state8` directly from the simulator arrays. Both conventions passed the within-group equality check; training and evaluation must both use the worker convention. The raw and transported digests are not interchangeable.
+
+## Matched validation: how to read a complete result
+
+[Design and gates](factor_protocol.md) · [Public readout](factor_statistics.py) · [Private physical audit](factor_rollout_audit.py)
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python -m unittest discover -s "$d" -p 'test_factor_statistics.py'
+# Only with a completed 12-fit report and the corresponding 26-block projection:
+python "$d/factor_statistics.py" --training "$FITS" --projection "$PHYSICS" --full
+```
+
+The second command rejects missing, duplicate or reordered blocks, unmatched noise streams, changed training bindings and impossible event sequences. It cannot reauthenticate raw observations, actions or weights from public fingerprints. Read `runs` for per-seed, per-pair counts and training-pool controls. `strict_by_first` partitions the strict successes by the first stable object, including no grasp. `strict20` counts only followed cases; the denominator is `followed`, not all requests. Original and swapped each have 60 requests per checkpoint. Only the 1,200-step **swapped requested-object first choice** is primary. The 20 fixed clean sentinels are not the 100-episode Core clean score.
+
+In `effects`, differences are fractions, not percentages. Each interval uses the same 10,000 crossed seed and within-stratum source draws for both doses and all conditions, keeping A/B together. `strata` and `leave_one_out` follow the pair or suite order in `paired_bootstrap`. Each `change_vs_own_zero` uses the corresponding untrained mask. A positive response to coverage is not evidence that pretraining lacked the skill. A negative response to masking does not establish a general architectural ceiling. Check fit, costs and the zero-step gap even if a contrast clears its descriptive gate. Opposite signs in individual pairs still matter.
