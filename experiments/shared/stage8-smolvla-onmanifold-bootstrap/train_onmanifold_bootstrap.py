@@ -114,7 +114,7 @@ def filter_dev_prefix_anchor_indices(
 ) -> tuple[np.ndarray, list[int]]:
     """Return only the first prefix_frames of each dev episode.
 
-    The mmap stores an inclusive episode end index for every frame. Reconstruct
+    The Stage 8 mmap stores an exclusive episode end index per frame. Reconstruct
     episode starts from that boundary instead of assuming a fixed episode
     length, then apply the dev-task filter. This keeps the prefix anchor local
     to each trajectory and avoids sampling a middle or terminal frame by
@@ -216,11 +216,11 @@ def main() -> int:
         def __init__(self, cache_dir: Path, allowed_indices: np.ndarray, active_tasks: list[str], chunk_size: int = 50):
             self.cache_dir = Path(cache_dir)
             self.chunk_size = int(chunk_size)
-            self.states = np.load(self.cache_dir / 'states.npy')
-            self.actions = np.load(self.cache_dir / 'actions.npy')
-            self.task_idx = np.load(self.cache_dir / 'task_idx.npy')
-            self.ep_end = np.load(self.cache_dir / 'ep_end.npy')
-            self.tasks: list[str] = json.loads((self.cache_dir / 'tasks.json').read_text(encoding='utf-8'))
+            self.states = np.load(self.cache_dir / 'states.npy', mmap_mode='r')
+            self.actions = np.load(self.cache_dir / 'actions.npy', mmap_mode='r')
+            self.task_idx = task_idx_np
+            self.ep_end = ep_end_np
+            self.tasks = tasks_json
             self.n_total = int(self.states.shape[0])
             self.allowed_indices = allowed_indices
             self.active_tasks = active_tasks
@@ -353,11 +353,18 @@ def main() -> int:
 
     chunk_size = int(getattr(policy.config, 'chunk_size', 50))
     mmap_dir = Path(args.mmap_cache_dir).resolve()
-    tasks_json = json.loads((mmap_dir / 'tasks.json').read_text(encoding='utf-8'))
-    task_idx_np = np.load(mmap_dir / 'task_idx.npy')
-    ep_end_np = np.load(mmap_dir / 'ep_end.npy')
-
-    allowed_clean, _, active_clean_tasks = filter_unsealed_task_indices(tasks_json, task_idx_np)
+    if args.dev_prefix_frames > 0:
+        # The original cache interleaves unsealed and reserved episodes. Resolve
+        # only allowed labels, and prove chunks cannot cross task boundaries.
+        sys.path.insert(0, str(SHARED / 'stage8b-prefix-complete'))
+        from prefix_inputs import checked_index
+        tasks_json, task_idx_np, ep_end_np, allowed_clean = checked_index(mmap_dir)
+        active_clean_tasks = [t for t in tasks_json if t]
+    else:
+        tasks_json = json.loads((mmap_dir / 'tasks.json').read_text(encoding='utf-8'))
+        task_idx_np = np.load(mmap_dir / 'task_idx.npy')
+        ep_end_np = np.load(mmap_dir / 'ep_end.npy')
+        allowed_clean, _, active_clean_tasks = filter_unsealed_task_indices(tasks_json, task_idx_np)
     clean_ds = IndexedMmapDataset(mmap_dir, allowed_clean, active_clean_tasks, chunk_size=chunk_size)
     g_clean = torch.Generator().manual_seed(args.seed)
     clean_loader = DataLoader(

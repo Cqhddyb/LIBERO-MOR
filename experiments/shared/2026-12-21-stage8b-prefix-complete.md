@@ -127,3 +127,7 @@ unseen-repair gates already registered in the Stage 8 protocol.
 - A negative result is retained and reported; no gate or scoring rule will be
   changed after seeing the outcomes.
 
+
+## 2026-12-24T23:08:40+08:00 | Codex | Same-source block cleared; launch registered
+
+The original host is back. See the [recovery log and training plan](2026-12-24-codex-030-benchmark-execution.md) and [allowlisted input snapshot](stage8b-prefix-complete/inputs_2026-12-24.json). The prior block is historical. Both original pool manifests, collection summary, teacher and base weights match; all eight fresh simulator gates passed. No recollection, altered doses, new holdout authorization or completed training result is implied.
