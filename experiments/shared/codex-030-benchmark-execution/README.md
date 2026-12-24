@@ -110,3 +110,43 @@ Each projection has 560 entries in manifest order. A null row means NC. Otherwis
 The [historical merger](../stage8-smolvla-onmanifold-bootstrap/merge_onmanifold_pools.py) sums unique initial states **within** task/cell shards. Its total of 80 per pool is not 80 different source initializations per pool. There are 31 common source-initialization keys and 39 in the union, not 160 independent scenes. The source key is not a claim that two post-intervention simulator states are identical. The different teachers and handoffs (36 vs 130) must not be pooled as controls. Neither begins at home.
 
 For a future causal contrast, split on source and initialization before constructing cells; reserve disjoint validation groups; use only allowed targets in both layouts, an identical start and demonstrator, and match observation, motion and training budgets. This needs a separate registration and fresh eligibility checks. The current evidence says nothing about what was in a policy's pretraining corpus.
+
+## Can one teacher reach both targets from the same home state?
+
+A developer needs aligned examples before comparing training coverage with a change in architecture. The [two-stage screen](../2026-12-24-codex-030-benchmark-execution.md) asks about **physical feasibility**, not model performance. It does not modify the Core, Stage 8B, or any diagnostic denominator.
+
+The three development sources use targets `0→2`, `1→0`, `2→1` (source target → another development target already in the scene). Only the two targets' XY coordinates are exchanged. Within a layout, the two target choices must start from **exactly the same simulator state**. All 150 archived source states have different digests. Before constructing cells we assigned indices 20–39 per source to a potential demonstration pool and 40–49 to a separate development validation pool. These 90 source keys are disjoint from Core and the two recorded intervention pools. This does **not** establish absence from pretraining or other data. The three pairs share objects.
+
+1. [Initial-load screen](dev_home.json): all 180 layouts exceeded the 10 mm 3D motion bound in the first ten steps. No teacher execution took place. This is an exclusion count, not 360 failed actions or evidence that a target is unreachable.
+2. The separate post-wait screen follows [003's two-window check](../codex-003/check_wait.py). It reproduces the first-window flag, checks horizontal drift and checks 3D stability, contact and goal status over ten **additional idle diagnostic steps**. The teacher does not receive those extra steps. For each target, reset and repeat the ten standard wait steps, then match the step-10 hash from the stability check before starting the 235-step [004 controller](../codex-004/oracle.py). The teacher uses privileged state and is **not** an evaluated policy.
+
+Each attempted cell is stored in `summary.fields` order. `held`, `lifted` and `carried` are first event steps (null if absent); `settled` is the final contact-free in-basket streak during release/retreat/settle. Eligibility requires the correct first stable choice, lift, transport, strict release, the partner outside throughout the last ten steps, and no three-step collateral contact streak. `strict20` is reported only with a full follow-up opportunity. `flags` may overlap. All four cells must qualify; no substitution or screening on a tested policy. This teacher filter is not a new success definition for a VLA.
+
+```bash
+# Repository root. Offline: Python 3.10+, no renderer or model required.
+D=experiments/shared/codex-030-benchmark-execution
+python "$D/dev_home.py" --inputs-only
+python "$D/dev_home.py"        # original exclusions
+python "$D/dev_home_wait.py"   # secondary screen, pinned to those exclusions
+python -m unittest discover -s "$D" -p 'test_dev_home.py'
+
+# Optional new simulation: use the matching 003/004 assets and simulation environment.
+# This specific entry point selects only the three development tasks; do not run a suite-wide script.
+CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_DISABLE_JIT=1 \
+  python "$D/dev_home_witness.py" --post-wait --workers 12 --out new-wait.json
+python "$D/dev_home_wait.py" new-wait.json
+```
+
+### Results after the standard wait (teacher only)
+
+[Recorded events and window checks](dev_home_wait.json) · [Rebuild](dev_home_wait.py) · [Headless execution](dev_home_witness.py)
+
+All 180 layouts again moved more than 10 mm during initial settling. The largest 3D displacement was 43.373 mm, but the largest horizontal displacement was only 0.9971 mm. All had a negative initial floor contact distance. **After the standard wait**, all 180 passed the unchanged 10 mm stability check (maximum residual displacement below 0.000001 mm). Each target started from the corresponding step-10 state, not the end of the extra check. A check beginning at load time would have excluded every usable development example here.
+
+| Development source and other target | Potential training groups | Separate validation groups | Qualified teacher runs | `strict20` of `followed` |
+|---|---:|---:|---:|---:|
+| 0 → 2 | 20/20 | 10/10 | 120/120 | 120 of 120 |
+| 1 → 0 | 20/20 | 10/10 | 120/120 | 120 of 120 |
+| 2 → 1 | 20/20 | 10/10 | 120/120 | 120 of 120 |
+
+This gives 60 potential training and 30 validation **source groups**, not 360 independent scenes. No cells were replaced. There are no rendered demonstrations or trained models in this result. It establishes that both requests are feasible in both layouts, not that a camera can distinguish them, a learned policy can execute them, or a particular model lacks training or representational capacity.

@@ -99,3 +99,19 @@ class WaitTest(unittest.TestCase):
                     dict(post_drift_mm=float('nan')), dict(post_xy_mm=1.0)]:
             with self.assertRaises(ValueError):
                 timing_verdict(dict(info, **bad))
+
+    def test_published_dual_window_grid(self):
+        import json
+        from dev_home_wait import check_wait
+        raw = h.pinned(h.HERE / 'dev_home_wait.json',
+                       '7d547de1291b680330d8a2e95eb27f8ff9ebb52fc0fb72efac0a7e2c500d139e')
+        report = check_wait(json.loads(raw))
+        self.assertEqual(report['windows']['post_pass'], 180)
+        self.assertEqual(report['windows']['negative_floor_distance'], 180)
+        self.assertTrue(report['minimum_pair_count_met'])
+        self.assertFalse(report['policy_evaluated'] or report['training_authorized'])
+        for t in range(3):
+            for split, keys in h.SPLITS.items():
+                r = report['counts'][f'{t}:{split}']
+                self.assertEqual(r['eligible'], list(keys))
+                self.assertEqual((r['attempted'], r['followed'], r['strict20']), (4 * len(keys),) * 3)
