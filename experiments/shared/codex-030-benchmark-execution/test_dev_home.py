@@ -65,3 +65,37 @@ class HomeTest(unittest.TestCase):
             broken[index] = bad
             with self.assertRaises(ValueError):
                 h.reasons(broken, 'B')
+
+
+class WaitTest(unittest.TestCase):
+    @staticmethod
+    def timed():
+        data = fixture()
+        for g in data:
+            for item in g['layouts'].values():
+                item['timing'] = dict(wait_status='drift', wait_drift_mm=80.0, wait_xy_mm=0.2,
+                                      post_status='pass', post_drift_mm=0.05, post_xy_mm=0.01,
+                                      initial_min_floor_contact_mm=-12, handover_hash=item['starts'][0])
+        return data
+
+    def test_post_wait_not_post_diagnostic_state(self):
+        from dev_home_wait import summarize_wait
+        data = self.timed()
+        report = summarize_wait(data)
+        self.assertEqual(report['windows']['post_pass'], 180)
+        self.assertEqual(report['schema'], 'dev-home-wait-v2')
+        data[0]['layouts']['original']['timing']['handover_hash'] = '9' * 64
+        with self.assertRaises(ValueError):
+            summarize_wait(data)
+
+    def test_drift_stays_drift(self):
+        from dev_home_wait import timing_verdict
+        info = self.timed()[0]['layouts']['original']['timing']
+        self.assertEqual(timing_verdict(dict(info, post_drift_mm=10.0)), 'pass')
+        self.assertEqual(timing_verdict(dict(info, wait_xy_mm=10.1)), 'drift')
+        self.assertEqual(timing_verdict(dict(info, post_drift_mm=10.1, post_status='drift')), 'drift')
+        self.assertEqual(timing_verdict(dict(info, post_status='contact')), 'contact')
+        for bad in [dict(wait_status='pass'), dict(post_drift_mm=10.1), dict(wait_status='drift|goal'),
+                    dict(post_drift_mm=float('nan')), dict(post_xy_mm=1.0)]:
+            with self.assertRaises(ValueError):
+                timing_verdict(dict(info, **bad))

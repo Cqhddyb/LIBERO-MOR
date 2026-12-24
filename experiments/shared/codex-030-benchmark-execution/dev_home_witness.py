@@ -46,7 +46,7 @@ def witness(env, row, ids, oracle, score21, np):
 
 
 def shard(job):
-    t, indices = job
+    t, indices, post_wait = job
     require(type(t) is int and 0 <= t < 3 and all(type(i) is int and 20 <= i < 50 for i in indices), 'scope')
     require(__debug__ and os.environ.get('CUDA_VISIBLE_DEVICES') == '', 'headless CPU only')
     name, boxes, states = source(t)
@@ -65,9 +65,14 @@ def shard(job):
             row = dict(A=DEV[t] + '_1', B=DEV[PAIRS[t]] + '_1', init_index=i, source_task=name)
             layouts = {}
             for layout in LAYOUTS:
-                ref = check_layouts.check_layout(env, row, state, np.asarray(boxes), layout == 'swapped')
-                record = layouts[layout] = {'verdict': ref['verdict']}
-                if ref['verdict'] != 'pass':
+                if post_wait:
+                    from dev_home_wait import observe
+                    ref, record = observe(env, row, state, np.asarray(boxes), layout == 'swapped')
+                else:
+                    ref = check_layouts.check_layout(env, row, state, np.asarray(boxes), layout == 'swapped')
+                    record = {'verdict': ref['verdict']}
+                layouts[layout] = record
+                if record['verdict'] != 'pass':
                     continue  # Neither target is eligible. Keep the exclusion in the denominator.
                 record.update(starts=[], cells={})
                 for letter in 'AB':
@@ -75,6 +80,8 @@ def shard(job):
                     ids = audit.handover(env, ref, request, state)
                     record['starts'].append(audit.state_hash(env.get_sim_state()))
                     require(record['starts'][0] == record['starts'][-1], 'mismatched initial states')
+                    if post_wait:
+                        require(record['starts'][-1] == ref['handover_hash'], 'wrong handover')
                     record['cells'][letter] = witness(env, request, ids, oracle, score21, np)
             groups.append(dict(task=t, init=i, source=audit.state_hash(state), layouts=layouts))
             print(f'dev group {t}:{i}', flush=True)
@@ -87,16 +94,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--workers', type=int, choices=range(1, 13), default=12)
+    ap.add_argument('--post-wait', action='store_true', help='v2 only: require the verified step-10 start')
     args = ap.parse_args()
     require(__debug__ and os.environ.get('CUDA_VISIBLE_DEVICES') == '', 'disable CUDA; enable assertions')
     require(not args.out.exists(), 'use a fresh output')
     keys = grid()
-    jobs = [(t, list(range(20 + j, 50, 4))) for t in range(3) for j in range(4)]
-    require(sorted(keys) == sorted((t, i) for t, indices in jobs for i in indices), 'partition')
+    jobs = [(t, list(range(20 + j, 50, 4)), args.post_wait) for t in range(3) for j in range(4)]
+    require(sorted(keys) == sorted((t, i) for t, indices, _ in jobs for i in indices), 'partition')
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         groups = [g for part in pool.map(shard, jobs) for g in part]
     groups.sort(key=lambda r: (r['task'], r['init']))
-    report = dict(groups=groups, summary=summarize(groups))
+    if args.post_wait:
+        from dev_home_wait import summarize_wait
+        summary = summarize_wait(groups)
+    else:
+        summary = summarize(groups)
+    report = dict(groups=groups, summary=summary)
     with args.out.open('x', encoding='utf-8', newline='\n') as f:
         json.dump(report, f, sort_keys=True, separators=(',', ':'), allow_nan=False)
         f.write('\n')
