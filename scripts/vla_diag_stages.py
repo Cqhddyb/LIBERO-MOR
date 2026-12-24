@@ -41,25 +41,36 @@ def observe(row):
     choice = 'none' if first is None else 'other_or_multiple'
     if first is not None and label != 'other' and obj in row['primary_targets']:
         choice = 'requested_set'
-    if grasp is not None:
-        need(touch is not None and touch + 2 <= grasp, 'Bilateral streak without touch')
-    if len(row['primary_targets']) == 1:
-        need(grasp is None or (first is not None and first <= grasp), 'Missing monitored first grasp')
-        need(choice != 'requested_set' or first == grasp, 'Inconsistent target grasp')
-
-    strict, maintained = flag(s, 'strict'), flag(s, 'goal_maintained')
     contacts = s['terminal_contact_steps']
     need(isinstance(contacts, dict) and all(type(n) is int and 1 <= n <= 10 for n in contacts.values()),
          'Terminal contact counts')
-    need(strict == (maintained and not contacts), 'Strict terminal window')
+    result = ordered(h, len(row['primary_targets']), touch, grasp, goal, streak, first, choice,
+                     flag(s, 'strict'), flag(s, 'goal_maintained'), bool(contacts), s['strict20'])
+    need(flag(s, 'followed') == result['followed'], 'Follow-up availability')
+    need(s['endpoint_strict_loss'] is (result['lost'] if streak is not None else None), 'Endpoint loss')
+    return result
+
+
+def ordered(h, n_targets, touch, grasp, goal, streak, first, choice, strict, maintained, contact, strict20):
+    """Shared sufficient statistics for self-checks and the public archived event projection."""
+    for t in (touch, grasp, goal, streak, first):
+        need(t is None or (type(t) is int and 1 <= t <= h), 'Out-of-range step')
+    need(choice in ('none', 'requested_set', 'other_or_multiple') and (choice == 'none') == (first is None),
+         'Missing first-grasp identity')
+    need(first is None or first >= 3, 'First grasp onset')
+    if grasp is not None:
+        need(touch is not None and touch + 2 <= grasp, 'Bilateral streak without touch')
+    if n_targets == 1:
+        need(grasp is None or (first is not None and first <= grasp), 'Missing monitored first grasp')
+        need(choice != 'requested_set' or first == grasp, 'Inconsistent target grasp')
+    need(all(type(b) is bool for b in (strict, maintained, contact)), 'Terminal fields')
+    need(strict == (maintained and not contact), 'Strict terminal window')
     need(not maintained or (goal is not None and goal <= h-9), 'Goal window without first goal')
     need(streak is None or (goal is not None and goal+9 <= streak), 'Impossible first strict window')
     need(not strict or streak is not None, 'Missing strict window')
-    followed = flag(s, 'followed')
-    need(followed == (streak is not None and streak+20 <= h), 'Follow-up availability')
-    need(type(s['strict20']) is bool if followed else s['strict20'] is None, 'Follow-up outcome')
+    followed = streak is not None and streak+20 <= h
+    need(type(strict20) is bool if followed else strict20 is None, 'Follow-up outcome')
     lost = streak is not None and not strict
-    need(s['endpoint_strict_loss'] is (lost if streak is not None else None), 'Endpoint loss')
     after = goal is not None and grasp is not None and goal > grasp
     phase = ('strict' if strict else 'strict_then_lost' if lost else
              'goal_no_strict_streak' if goal is not None else 'grasp_no_goal' if grasp is not None else
@@ -70,9 +81,9 @@ def observe(row):
                 goal_before=goal is not None and grasp is not None and goal < grasp,
                 goal_tie=goal is not None and goal == grasp,
                 strict_ordered=after and strict, strict_outside=strict and not after,
-                endpoint_contact=maintained and bool(contacts), lost=lost,
-                strict20=s['strict20'] is True, followed=followed,
-                strict20_then_lost=s['strict20'] is True and lost)
+                endpoint_contact=maintained and contact, lost=lost,
+                strict20=strict20 is True, followed=followed,
+                strict20_then_lost=strict20 is True and lost)
 
 
 def stages(events):

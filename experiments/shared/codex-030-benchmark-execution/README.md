@@ -64,3 +64,36 @@ python scripts/vla_diag.py stages --out experiments/shared/codex-030-benchmark-e
 [How to read the sidecar](../../../docs/vla_diag_quickstart.md#5-inspect-when-a-goal-was-reached-and-whether-it-held) · [Implementation](../../../scripts/vla_diag_stages.py) · [Tests](test_stages.py)
 
 Unlike the basket-only RLE check above, this works with the standard v1 self-check ledger. It does not reconstruct unlogged events or alter the original card. In the real-weight rebind smoke episode the first goal occurs at step 85, the first ten-clear streak ends at 101, and `strict20` holds. The terminal window still contains four target contact steps. A zero strict outcome here is not evidence that the policy never reached the requested destination.
+
+## Archived validation: did the policy ever succeed, and did it keep the result?
+
+[Registration 05b](../2026-12-24-codex-030-benchmark-execution.md) · [Projection](core_firsts.json) · [Summary](core_firsts_summary.json) · [Reconstruction](archive_firsts.py)
+
+```bash
+python experiments/shared/codex-030-benchmark-execution/archive_firsts.py
+```
+
+This tests the same event logic on **5,255 previously evaluated Core episodes** (4,135 from eight policies and 1,120 from two extensions). It adds no rollouts and changes no score. These are counts over matched evaluation conditions, not independent trials or a new ranking. In particular, the policies' own failures and recovery opportunities are **different subsets**.
+
+- Of 337 terminal failures across 1,000 clean requests, **157** had completed a strict ten-step streak. **113** of those also cleared the next 20 steps, yet failed by the end. **145** failures had the goal predicate throughout the terminal window but some finger contact. These sets overlap. They must not be added.
+- On 720 applicable language rebind requests, the corresponding counts were **52 of 426** failures after a strict streak, **29** after a successful follow-up, and **27** with the final goal maintained but contact present. This set is not matched to all 1,000 clean requests. A failed rebind is not in itself a diagnosis of language non-use.
+- On the same 100 clean cases, π0.5 reached a strict streak in 96 vs. π0-FAST in 90. At the end the counts were 76 vs. 79. **Which endpoint is reported changes the observed ordering.** The registered endpoint remains terminal strict; a first-hit stop would hide failures to preserve the result. These are descriptive counts, not a statistical superiority test.
+
+| Native policy | Ever strict /100 | Terminal /100 | Lost / failures | Lost after strict20 | Goal held with contact | C2 lost / failures | C3b /40 | C5b /25 |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| CogACT | 88 | 81 | 7/19 | 7 | 11 | 0/29 | 40 → 34 → 31 → 28 | 25 → 25 → 4 → 1 |
+| GR00T | 86 | 63 | 23/37 | 10 | 24 | 12/56 | 40 → 31 → 29 → 17 | 25 → 25 → 6 → 4 |
+| INTACT-zero | 83 | 68 | 15/32 | 11 | 10 | NC | 38 → 2 → 1 → 1 | 24 → 24 → 16 → 4 |
+| MolmoAct2 | 98 | 85 | 13/15 | 11 | 12 | 0/37 | 40 → 37 → 37 → 31 | 25 → 25 → 11 → 4 |
+| OpenVLA-OFT | 51 | 33 | 18/67 | 17 | 22 | 12/75 | 35 → 33 → 31 → 24 | 21 → 21 → 6 → 0 |
+| π0.5 | 96 | 76 | 20/24 | 17 | 13 | 6/41 | 40 → 39 → 39 → 34 | 25 → 25 → 6 → 3 |
+| π0-FAST | 90 | 79 | 11/21 | 9 | 1 | 3/32 | 40 → 37 → 36 → 32 | 22 → 22 → 7 → 0 |
+| SmolVLA | 56 | 53 | 3/47 | 3 | 10 | 1/65 | 32 → 22 → 22 → 14 | 20 → 20 → 10 → 2 |
+| TBD-VLA | 95 | 71 | 24/29 | 17 | 19 | 11/35 | 40 → 37 → 37 → 23 | 25 → 25 → 9 → 2 |
+| UniVLA | 77 | 54 | 23/46 | 11 | 23 | 7/56 | 39 → 29 → 28 → 16 | 24 → 24 → 9 → 2 |
+
+Columns 2–6 are clean only. `Lost` means at least one strict window **and** a non-strict endpoint. C3b is confirmed drop → regrasp → relift → strict **with** relift. CogACT, OFT and π0-FAST each also have one confirmed-drop strict endpoint without the relift flag. C5b is first subgoal → observable after interruption → undo or return → strict **despite** that event. Do not make relift a requirement for success or label every return as a memory failure. Neither the original training coverage nor an architectural ceiling is identified here.
+
+**Audit trail.** The private extractor uses the 024 gates, source identities, CPU verdicts and exact row-level strict bits, then checks the existing cards' event counts. `--private BASE STEP08 --projection NEW_FILE` requires the original private archives. The default public command needs no private files. It checks the projection SHA-256, the [frozen ternary ledger](../codex-024-b3/ten_policy/ledger.json), modality exclusions, cards and event counts, and rebuilds the summary. It does not independently attest to the simulator or the private files. The digest over each model's shard names and LF-normalized file hashes is newly recorded, not a historical commitment.
+
+Each projection has 560 entries in manifest order. A null row means NC. Otherwise fields are first touch, bilateral streak, goal and strict times; first monitored stable grasp time; first-grasp class (0 none, 1 requested set, 2 other/multiple); terminal goal maintained; any monitored terminal contact; `strict20` (null without follow-up). C3b appends trigger time, confirmed drop, regrasp, relift. C5b appends trigger time, undo, recontact. Missing event times are null. Terminal strict comes from the frozen ledger and must agree with goal/contact. No images, instructions, weights or action arrays are exported.

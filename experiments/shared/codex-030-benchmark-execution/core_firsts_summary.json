@@ -1,0 +1,1780 @@
+{
+  "models": {
+    "cogact": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1
+          },
+          "other_or_multiple": {
+            "grasp_no_goal": 1,
+            "no_target_touch": 19,
+            "strict": 1,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "grasp_no_goal": 7,
+            "strict": 50
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 51,
+        "goal_maintained_with_terminal_contact": 0,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 59,
+            "n": 60,
+            "rate": 0.983333
+          },
+          "first_goal_after_bilateral3": {
+            "k": 51,
+            "n": 59,
+            "rate": 0.864407
+          },
+          "terminal_strict_given_order": {
+            "k": 51,
+            "n": 51,
+            "rate": 1.0
+          },
+          "touched": {
+            "k": 60,
+            "n": 80,
+            "rate": 0.75
+          }
+        },
+        "strict": {
+          "k": 51,
+          "n": 80,
+          "rate": 0.6375
+        },
+        "strict20_given_followed": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0
+        },
+        "strict20_then_terminal_loss": 0,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 0
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 4,
+          "n": 25,
+          "rate": 0.16
+        },
+        "loopback": 4,
+        "n": 25,
+        "not_reached": 0,
+        "observed_after_interrupt": 25,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 12,
+          "n": 25,
+          "rate": 0.48
+        },
+        "strict_given_either": {
+          "k": 1,
+          "n": 4,
+          "rate": 0.25
+        },
+        "strict_given_visible": {
+          "k": 12,
+          "n": 25,
+          "rate": 0.48
+        },
+        "undo": 0
+      },
+      "observed": 480,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 1,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85
+        },
+        "relift_given_regrasp": {
+          "k": 31,
+          "n": 34,
+          "rate": 0.911765
+        },
+        "strict_all": {
+          "k": 29,
+          "n": 40,
+          "rate": 0.725
+        },
+        "strict_given_confirmed": {
+          "k": 29,
+          "n": 40,
+          "rate": 0.725
+        },
+        "strict_given_relift": {
+          "k": 28,
+          "n": 31,
+          "rate": 0.903226
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1,
+            "touch_no_grasp": 1
+          },
+          "other_or_multiple": {
+            "strict": 2,
+            "strict_then_lost": 3
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 5,
+            "grasp_no_goal": 5,
+            "strict": 79,
+            "strict_then_lost": 4
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 93,
+        "goal_maintained_with_terminal_contact": 11,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 98,
+            "n": 99,
+            "rate": 0.989899
+          },
+          "first_goal_after_bilateral3": {
+            "k": 93,
+            "n": 98,
+            "rate": 0.94898
+          },
+          "terminal_strict_given_order": {
+            "k": 81,
+            "n": 93,
+            "rate": 0.870968
+          },
+          "touched": {
+            "k": 99,
+            "n": 100,
+            "rate": 0.99
+          }
+        },
+        "strict": {
+          "k": 81,
+          "n": 100,
+          "rate": 0.81
+        },
+        "strict20_given_followed": {
+          "k": 88,
+          "n": 88,
+          "rate": 1.0
+        },
+        "strict20_then_terminal_loss": 7,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 7
+      }
+    },
+    "groot_n1": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 3,
+            "touch_no_grasp": 1
+          },
+          "other_or_multiple": {
+            "no_target_touch": 13,
+            "touch_no_grasp": 6
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 10,
+            "grasp_no_goal": 11,
+            "strict": 24,
+            "strict_then_lost": 12
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 46,
+        "goal_maintained_with_terminal_contact": 9,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 57,
+            "n": 64,
+            "rate": 0.890625
+          },
+          "first_goal_after_bilateral3": {
+            "k": 46,
+            "n": 57,
+            "rate": 0.807018
+          },
+          "terminal_strict_given_order": {
+            "k": 24,
+            "n": 46,
+            "rate": 0.521739
+          },
+          "touched": {
+            "k": 64,
+            "n": 80,
+            "rate": 0.8
+          }
+        },
+        "strict": {
+          "k": 24,
+          "n": 80,
+          "rate": 0.3
+        },
+        "strict20_given_followed": {
+          "k": 25,
+          "n": 36,
+          "rate": 0.694444
+        },
+        "strict20_then_terminal_loss": 1,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 12
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 6,
+          "n": 25,
+          "rate": 0.24
+        },
+        "loopback": 4,
+        "n": 25,
+        "not_reached": 0,
+        "observed_after_interrupt": 25,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 13,
+          "n": 25,
+          "rate": 0.52
+        },
+        "strict_given_either": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.666667
+        },
+        "strict_given_visible": {
+          "k": 13,
+          "n": 25,
+          "rate": 0.52
+        },
+        "undo": 2
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 31,
+          "n": 40,
+          "rate": 0.775
+        },
+        "relift_given_regrasp": {
+          "k": 29,
+          "n": 31,
+          "rate": 0.935484
+        },
+        "strict_all": {
+          "k": 17,
+          "n": 40,
+          "rate": 0.425
+        },
+        "strict_given_confirmed": {
+          "k": 17,
+          "n": 40,
+          "rate": 0.425
+        },
+        "strict_given_relift": {
+          "k": 17,
+          "n": 29,
+          "rate": 0.586207
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1
+          },
+          "other_or_multiple": {
+            "strict": 4,
+            "strict_then_lost": 1,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 10,
+            "grasp_no_goal": 2,
+            "strict": 59,
+            "strict_then_lost": 22
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 96,
+        "goal_maintained_with_terminal_contact": 24,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 98,
+            "n": 99,
+            "rate": 0.989899
+          },
+          "first_goal_after_bilateral3": {
+            "k": 96,
+            "n": 98,
+            "rate": 0.979592
+          },
+          "terminal_strict_given_order": {
+            "k": 63,
+            "n": 96,
+            "rate": 0.65625
+          },
+          "touched": {
+            "k": 99,
+            "n": 100,
+            "rate": 0.99
+          }
+        },
+        "strict": {
+          "k": 63,
+          "n": 100,
+          "rate": 0.63
+        },
+        "strict20_given_followed": {
+          "k": 65,
+          "n": 85,
+          "rate": 0.764706
+        },
+        "strict20_then_terminal_loss": 10,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 23
+      }
+    },
+    "intact_zero": {
+      "C2_rebind": {
+        "status": "NC"
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 16,
+          "n": 24,
+          "rate": 0.666667
+        },
+        "loopback": 14,
+        "n": 25,
+        "not_reached": 1,
+        "observed_after_interrupt": 24,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 9,
+          "n": 25,
+          "rate": 0.36
+        },
+        "strict_given_either": {
+          "k": 4,
+          "n": 16,
+          "rate": 0.25
+        },
+        "strict_given_visible": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375
+        },
+        "undo": 2
+      },
+      "observed": 415,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 38,
+          "n": 38,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 2,
+        "regrasp_given_confirmed": {
+          "k": 2,
+          "n": 38,
+          "rate": 0.052632
+        },
+        "relift_given_regrasp": {
+          "k": 1,
+          "n": 2,
+          "rate": 0.5
+        },
+        "strict_all": {
+          "k": 1,
+          "n": 40,
+          "rate": 0.025
+        },
+        "strict_given_confirmed": {
+          "k": 1,
+          "n": 38,
+          "rate": 0.026316
+        },
+        "strict_given_relift": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {},
+          "other_or_multiple": {
+            "goal_no_strict_streak": 1,
+            "strict": 2,
+            "strict_then_lost": 2,
+            "touch_no_grasp": 2
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 7,
+            "grasp_no_goal": 7,
+            "strict": 66,
+            "strict_then_lost": 13
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 91,
+        "goal_maintained_with_terminal_contact": 10,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 98,
+            "n": 100,
+            "rate": 0.98
+          },
+          "first_goal_after_bilateral3": {
+            "k": 91,
+            "n": 98,
+            "rate": 0.928571
+          },
+          "terminal_strict_given_order": {
+            "k": 68,
+            "n": 91,
+            "rate": 0.747253
+          },
+          "touched": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          }
+        },
+        "strict": {
+          "k": 68,
+          "n": 100,
+          "rate": 0.68
+        },
+        "strict20_given_followed": {
+          "k": 77,
+          "n": 83,
+          "rate": 0.927711
+        },
+        "strict20_then_terminal_loss": 11,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 15
+      }
+    },
+    "molmoact2_libero": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {},
+          "other_or_multiple": {
+            "grasp_no_goal": 1,
+            "no_target_touch": 24,
+            "touch_no_grasp": 2
+          },
+          "requested_set": {
+            "grasp_no_goal": 10,
+            "strict": 43
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 43,
+        "goal_maintained_with_terminal_contact": 0,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 54,
+            "n": 56,
+            "rate": 0.964286
+          },
+          "first_goal_after_bilateral3": {
+            "k": 43,
+            "n": 54,
+            "rate": 0.796296
+          },
+          "terminal_strict_given_order": {
+            "k": 43,
+            "n": 43,
+            "rate": 1.0
+          },
+          "touched": {
+            "k": 56,
+            "n": 80,
+            "rate": 0.7
+          }
+        },
+        "strict": {
+          "k": 43,
+          "n": 80,
+          "rate": 0.5375
+        },
+        "strict20_given_followed": {
+          "k": 43,
+          "n": 43,
+          "rate": 1.0
+        },
+        "strict20_then_terminal_loss": 0,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 0
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 11,
+          "n": 25,
+          "rate": 0.44
+        },
+        "loopback": 10,
+        "n": 25,
+        "not_reached": 0,
+        "observed_after_interrupt": 25,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 16,
+          "n": 25,
+          "rate": 0.64
+        },
+        "strict_given_either": {
+          "k": 4,
+          "n": 11,
+          "rate": 0.363636
+        },
+        "strict_given_visible": {
+          "k": 16,
+          "n": 25,
+          "rate": 0.64
+        },
+        "undo": 1
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925
+        },
+        "relift_given_regrasp": {
+          "k": 37,
+          "n": 37,
+          "rate": 1.0
+        },
+        "strict_all": {
+          "k": 31,
+          "n": 40,
+          "rate": 0.775
+        },
+        "strict_given_confirmed": {
+          "k": 31,
+          "n": 40,
+          "rate": 0.775
+        },
+        "strict_given_relift": {
+          "k": 31,
+          "n": 37,
+          "rate": 0.837838
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {},
+          "other_or_multiple": {
+            "strict": 5
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 2,
+            "strict": 80,
+            "strict_then_lost": 13
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 100,
+        "goal_maintained_with_terminal_contact": 12,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          },
+          "first_goal_after_bilateral3": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          },
+          "terminal_strict_given_order": {
+            "k": 85,
+            "n": 100,
+            "rate": 0.85
+          },
+          "touched": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          }
+        },
+        "strict": {
+          "k": 85,
+          "n": 100,
+          "rate": 0.85
+        },
+        "strict20_given_followed": {
+          "k": 94,
+          "n": 98,
+          "rate": 0.959184
+        },
+        "strict20_then_terminal_loss": 11,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 13
+      }
+    },
+    "openvla_oft": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 5,
+            "touch_no_grasp": 1
+          },
+          "other_or_multiple": {
+            "no_target_touch": 53
+          },
+          "requested_set": {
+            "grasp_no_goal": 4,
+            "strict": 5,
+            "strict_then_lost": 12
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 17,
+        "goal_maintained_with_terminal_contact": 7,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 21,
+            "n": 22,
+            "rate": 0.954545
+          },
+          "first_goal_after_bilateral3": {
+            "k": 17,
+            "n": 21,
+            "rate": 0.809524
+          },
+          "terminal_strict_given_order": {
+            "k": 5,
+            "n": 17,
+            "rate": 0.294118
+          },
+          "touched": {
+            "k": 22,
+            "n": 80,
+            "rate": 0.275
+          }
+        },
+        "strict": {
+          "k": 5,
+          "n": 80,
+          "rate": 0.0625
+        },
+        "strict20_given_followed": {
+          "k": 14,
+          "n": 17,
+          "rate": 0.823529
+        },
+        "strict20_then_terminal_loss": 9,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 12
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 6,
+          "n": 21,
+          "rate": 0.285714
+        },
+        "loopback": 6,
+        "n": 25,
+        "not_reached": 4,
+        "observed_after_interrupt": 21,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 5,
+          "n": 25,
+          "rate": 0.2
+        },
+        "strict_given_either": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0
+        },
+        "strict_given_visible": {
+          "k": 5,
+          "n": 21,
+          "rate": 0.238095
+        },
+        "undo": 0
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 35,
+          "n": 35,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 1,
+        "n": 40,
+        "not_triggered": 5,
+        "regrasp_given_confirmed": {
+          "k": 33,
+          "n": 35,
+          "rate": 0.942857
+        },
+        "relift_given_regrasp": {
+          "k": 31,
+          "n": 33,
+          "rate": 0.939394
+        },
+        "strict_all": {
+          "k": 25,
+          "n": 40,
+          "rate": 0.625
+        },
+        "strict_given_confirmed": {
+          "k": 25,
+          "n": 35,
+          "rate": 0.714286
+        },
+        "strict_given_relift": {
+          "k": 24,
+          "n": 31,
+          "rate": 0.774194
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 9,
+            "touch_no_grasp": 2
+          },
+          "other_or_multiple": {
+            "no_target_touch": 6,
+            "strict": 1,
+            "strict_then_lost": 2,
+            "touch_no_grasp": 3
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 7,
+            "grasp_no_goal": 22,
+            "strict": 32,
+            "strict_then_lost": 16
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 58,
+        "goal_maintained_with_terminal_contact": 22,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 80,
+            "n": 85,
+            "rate": 0.941176
+          },
+          "first_goal_after_bilateral3": {
+            "k": 58,
+            "n": 80,
+            "rate": 0.725
+          },
+          "terminal_strict_given_order": {
+            "k": 33,
+            "n": 58,
+            "rate": 0.568966
+          },
+          "touched": {
+            "k": 85,
+            "n": 100,
+            "rate": 0.85
+          }
+        },
+        "strict": {
+          "k": 33,
+          "n": 100,
+          "rate": 0.33
+        },
+        "strict20_given_followed": {
+          "k": 48,
+          "n": 51,
+          "rate": 0.941176
+        },
+        "strict20_then_terminal_loss": 17,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 18
+      }
+    },
+    "pi05": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1
+          },
+          "other_or_multiple": {
+            "grasp_no_goal": 1,
+            "no_target_touch": 24,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "grasp_no_goal": 8,
+            "strict": 39,
+            "strict_then_lost": 6
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 45,
+        "goal_maintained_with_terminal_contact": 3,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 54,
+            "n": 55,
+            "rate": 0.981818
+          },
+          "first_goal_after_bilateral3": {
+            "k": 45,
+            "n": 54,
+            "rate": 0.833333
+          },
+          "terminal_strict_given_order": {
+            "k": 39,
+            "n": 45,
+            "rate": 0.866667
+          },
+          "touched": {
+            "k": 55,
+            "n": 80,
+            "rate": 0.6875
+          }
+        },
+        "strict": {
+          "k": 39,
+          "n": 80,
+          "rate": 0.4875
+        },
+        "strict20_given_followed": {
+          "k": 45,
+          "n": 45,
+          "rate": 1.0
+        },
+        "strict20_then_terminal_loss": 6,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 6
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 6,
+          "n": 25,
+          "rate": 0.24
+        },
+        "loopback": 4,
+        "n": 25,
+        "not_reached": 0,
+        "observed_after_interrupt": 25,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 15,
+          "n": 25,
+          "rate": 0.6
+        },
+        "strict_given_either": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5
+        },
+        "strict_given_visible": {
+          "k": 15,
+          "n": 25,
+          "rate": 0.6
+        },
+        "undo": 3
+      },
+      "observed": 520,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975
+        },
+        "relift_given_regrasp": {
+          "k": 39,
+          "n": 39,
+          "rate": 1.0
+        },
+        "strict_all": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85
+        },
+        "strict_given_confirmed": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85
+        },
+        "strict_given_relift": {
+          "k": 34,
+          "n": 39,
+          "rate": 0.871795
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1
+          },
+          "other_or_multiple": {
+            "no_target_touch": 1,
+            "strict": 2,
+            "strict_then_lost": 3
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 1,
+            "grasp_no_goal": 1,
+            "strict": 74,
+            "strict_then_lost": 17
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 97,
+        "goal_maintained_with_terminal_contact": 13,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 98,
+            "n": 98,
+            "rate": 1.0
+          },
+          "first_goal_after_bilateral3": {
+            "k": 97,
+            "n": 98,
+            "rate": 0.989796
+          },
+          "terminal_strict_given_order": {
+            "k": 76,
+            "n": 97,
+            "rate": 0.783505
+          },
+          "touched": {
+            "k": 98,
+            "n": 100,
+            "rate": 0.98
+          }
+        },
+        "strict": {
+          "k": 76,
+          "n": 100,
+          "rate": 0.76
+        },
+        "strict20_given_followed": {
+          "k": 91,
+          "n": 96,
+          "rate": 0.947917
+        },
+        "strict20_then_terminal_loss": 17,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 20
+      }
+    },
+    "pi0_fast": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1
+          },
+          "other_or_multiple": {
+            "no_target_touch": 21,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "grasp_no_goal": 6,
+            "strict": 48,
+            "strict_then_lost": 3
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 51,
+        "goal_maintained_with_terminal_contact": 0,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 57,
+            "n": 58,
+            "rate": 0.982759
+          },
+          "first_goal_after_bilateral3": {
+            "k": 51,
+            "n": 57,
+            "rate": 0.894737
+          },
+          "terminal_strict_given_order": {
+            "k": 48,
+            "n": 51,
+            "rate": 0.941176
+          },
+          "touched": {
+            "k": 58,
+            "n": 80,
+            "rate": 0.725
+          }
+        },
+        "strict": {
+          "k": 48,
+          "n": 80,
+          "rate": 0.6
+        },
+        "strict20_given_followed": {
+          "k": 50,
+          "n": 51,
+          "rate": 0.980392
+        },
+        "strict20_then_terminal_loss": 2,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 3
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 7,
+          "n": 22,
+          "rate": 0.318182
+        },
+        "loopback": 6,
+        "n": 25,
+        "not_reached": 3,
+        "observed_after_interrupt": 22,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 5,
+          "n": 25,
+          "rate": 0.2
+        },
+        "strict_given_either": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0
+        },
+        "strict_given_visible": {
+          "k": 5,
+          "n": 22,
+          "rate": 0.227273
+        },
+        "undo": 5
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 1,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925
+        },
+        "relift_given_regrasp": {
+          "k": 36,
+          "n": 37,
+          "rate": 0.972973
+        },
+        "strict_all": {
+          "k": 33,
+          "n": 40,
+          "rate": 0.825
+        },
+        "strict_given_confirmed": {
+          "k": 33,
+          "n": 40,
+          "rate": 0.825
+        },
+        "strict_given_relift": {
+          "k": 32,
+          "n": 36,
+          "rate": 0.888889
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 4
+          },
+          "other_or_multiple": {
+            "goal_no_strict_streak": 2,
+            "strict": 1,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "grasp_no_goal": 3,
+            "strict": 78,
+            "strict_then_lost": 11
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 92,
+        "goal_maintained_with_terminal_contact": 1,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 95,
+            "n": 96,
+            "rate": 0.989583
+          },
+          "first_goal_after_bilateral3": {
+            "k": 92,
+            "n": 95,
+            "rate": 0.968421
+          },
+          "terminal_strict_given_order": {
+            "k": 79,
+            "n": 92,
+            "rate": 0.858696
+          },
+          "touched": {
+            "k": 96,
+            "n": 100,
+            "rate": 0.96
+          }
+        },
+        "strict": {
+          "k": 79,
+          "n": 100,
+          "rate": 0.79
+        },
+        "strict20_given_followed": {
+          "k": 88,
+          "n": 90,
+          "rate": 0.977778
+        },
+        "strict20_then_terminal_loss": 9,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 11
+      }
+    },
+    "smolvla": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 19,
+            "touch_no_grasp": 6
+          },
+          "other_or_multiple": {
+            "no_target_touch": 31,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "grasp_no_goal": 7,
+            "strict": 15,
+            "strict_then_lost": 1
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 16,
+        "goal_maintained_with_terminal_contact": 1,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 23,
+            "n": 30,
+            "rate": 0.766667
+          },
+          "first_goal_after_bilateral3": {
+            "k": 16,
+            "n": 23,
+            "rate": 0.695652
+          },
+          "terminal_strict_given_order": {
+            "k": 15,
+            "n": 16,
+            "rate": 0.9375
+          },
+          "touched": {
+            "k": 30,
+            "n": 80,
+            "rate": 0.375
+          }
+        },
+        "strict": {
+          "k": 15,
+          "n": 80,
+          "rate": 0.1875
+        },
+        "strict20_given_followed": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "strict20_then_terminal_loss": 1,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 1
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5
+        },
+        "loopback": 10,
+        "n": 25,
+        "not_reached": 5,
+        "observed_after_interrupt": 20,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 9,
+          "n": 25,
+          "rate": 0.36
+        },
+        "strict_given_either": {
+          "k": 2,
+          "n": 10,
+          "rate": 0.2
+        },
+        "strict_given_visible": {
+          "k": 9,
+          "n": 20,
+          "rate": 0.45
+        },
+        "undo": 3
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 32,
+          "n": 32,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 8,
+        "regrasp_given_confirmed": {
+          "k": 22,
+          "n": 32,
+          "rate": 0.6875
+        },
+        "relift_given_regrasp": {
+          "k": 22,
+          "n": 22,
+          "rate": 1.0
+        },
+        "strict_all": {
+          "k": 14,
+          "n": 40,
+          "rate": 0.35
+        },
+        "strict_given_confirmed": {
+          "k": 14,
+          "n": 32,
+          "rate": 0.4375
+        },
+        "strict_given_relift": {
+          "k": 14,
+          "n": 22,
+          "rate": 0.636364
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 1,
+            "touch_no_grasp": 10
+          },
+          "other_or_multiple": {
+            "strict": 5,
+            "touch_no_grasp": 1
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 12,
+            "grasp_no_goal": 20,
+            "strict": 48,
+            "strict_then_lost": 3
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 68,
+        "goal_maintained_with_terminal_contact": 10,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 88,
+            "n": 99,
+            "rate": 0.888889
+          },
+          "first_goal_after_bilateral3": {
+            "k": 68,
+            "n": 88,
+            "rate": 0.772727
+          },
+          "terminal_strict_given_order": {
+            "k": 53,
+            "n": 68,
+            "rate": 0.779412
+          },
+          "touched": {
+            "k": 99,
+            "n": 100,
+            "rate": 0.99
+          }
+        },
+        "strict": {
+          "k": 53,
+          "n": 100,
+          "rate": 0.53
+        },
+        "strict20_given_followed": {
+          "k": 54,
+          "n": 56,
+          "rate": 0.964286
+        },
+        "strict20_then_terminal_loss": 3,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 3
+      }
+    },
+    "tbdvla": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {},
+          "other_or_multiple": {
+            "no_target_touch": 16,
+            "touch_no_grasp": 3
+          },
+          "requested_set": {
+            "grasp_no_goal": 5,
+            "strict": 45,
+            "strict_then_lost": 11
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 56,
+        "goal_maintained_with_terminal_contact": 5,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 61,
+            "n": 64,
+            "rate": 0.953125
+          },
+          "first_goal_after_bilateral3": {
+            "k": 56,
+            "n": 61,
+            "rate": 0.918033
+          },
+          "terminal_strict_given_order": {
+            "k": 45,
+            "n": 56,
+            "rate": 0.803571
+          },
+          "touched": {
+            "k": 64,
+            "n": 80,
+            "rate": 0.8
+          }
+        },
+        "strict": {
+          "k": 45,
+          "n": 80,
+          "rate": 0.5625
+        },
+        "strict20_given_followed": {
+          "k": 54,
+          "n": 56,
+          "rate": 0.964286
+        },
+        "strict20_then_terminal_loss": 9,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 11
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 9,
+          "n": 25,
+          "rate": 0.36
+        },
+        "loopback": 9,
+        "n": 25,
+        "not_reached": 0,
+        "observed_after_interrupt": 25,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 13,
+          "n": 25,
+          "rate": 0.52
+        },
+        "strict_given_either": {
+          "k": 2,
+          "n": 9,
+          "rate": 0.222222
+        },
+        "strict_given_visible": {
+          "k": 13,
+          "n": 25,
+          "rate": 0.52
+        },
+        "undo": 6
+      },
+      "observed": 560,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 37,
+          "n": 40,
+          "rate": 0.925
+        },
+        "relift_given_regrasp": {
+          "k": 37,
+          "n": 37,
+          "rate": 1.0
+        },
+        "strict_all": {
+          "k": 23,
+          "n": 40,
+          "rate": 0.575
+        },
+        "strict_given_confirmed": {
+          "k": 23,
+          "n": 40,
+          "rate": 0.575
+        },
+        "strict_given_relift": {
+          "k": 23,
+          "n": 37,
+          "rate": 0.621622
+        },
+        "triggered_unconfirmed": 0
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {},
+          "other_or_multiple": {
+            "strict": 2,
+            "strict_then_lost": 3
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 2,
+            "grasp_no_goal": 3,
+            "strict": 69,
+            "strict_then_lost": 21
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 97,
+        "goal_maintained_with_terminal_contact": 19,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          },
+          "first_goal_after_bilateral3": {
+            "k": 97,
+            "n": 100,
+            "rate": 0.97
+          },
+          "terminal_strict_given_order": {
+            "k": 71,
+            "n": 97,
+            "rate": 0.731959
+          },
+          "touched": {
+            "k": 100,
+            "n": 100,
+            "rate": 1.0
+          }
+        },
+        "strict": {
+          "k": 71,
+          "n": 100,
+          "rate": 0.71
+        },
+        "strict20_given_followed": {
+          "k": 88,
+          "n": 95,
+          "rate": 0.926316
+        },
+        "strict20_then_terminal_loss": 17,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 24
+      }
+    },
+    "univla": {
+      "C2_rebind": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 14,
+            "touch_no_grasp": 1
+          },
+          "other_or_multiple": {
+            "no_target_touch": 20,
+            "touch_no_grasp": 2
+          },
+          "requested_set": {
+            "grasp_no_goal": 12,
+            "strict": 24,
+            "strict_then_lost": 7
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 31,
+        "goal_maintained_with_terminal_contact": 2,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 80,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 43,
+            "n": 46,
+            "rate": 0.934783
+          },
+          "first_goal_after_bilateral3": {
+            "k": 31,
+            "n": 43,
+            "rate": 0.72093
+          },
+          "terminal_strict_given_order": {
+            "k": 24,
+            "n": 31,
+            "rate": 0.774194
+          },
+          "touched": {
+            "k": 46,
+            "n": 80,
+            "rate": 0.575
+          }
+        },
+        "strict": {
+          "k": 24,
+          "n": 80,
+          "rate": 0.3
+        },
+        "strict20_given_followed": {
+          "k": 21,
+          "n": 31,
+          "rate": 0.677419
+        },
+        "strict20_then_terminal_loss": 1,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 7
+      },
+      "interruption": {
+        "either_given_visible": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375
+        },
+        "loopback": 6,
+        "n": 25,
+        "not_reached": 1,
+        "observed_after_interrupt": 24,
+        "reached_too_late": 0,
+        "strict_all": {
+          "k": 9,
+          "n": 25,
+          "rate": 0.36
+        },
+        "strict_given_either": {
+          "k": 2,
+          "n": 9,
+          "rate": 0.222222
+        },
+        "strict_given_visible": {
+          "k": 9,
+          "n": 24,
+          "rate": 0.375
+        },
+        "undo": 4
+      },
+      "observed": 480,
+      "recovery": {
+        "confirmed_given_trigger": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975
+        },
+        "confirmed_strict_without_relift": 0,
+        "n": 40,
+        "not_triggered": 0,
+        "regrasp_given_confirmed": {
+          "k": 29,
+          "n": 39,
+          "rate": 0.74359
+        },
+        "relift_given_regrasp": {
+          "k": 28,
+          "n": 29,
+          "rate": 0.965517
+        },
+        "strict_all": {
+          "k": 16,
+          "n": 40,
+          "rate": 0.4
+        },
+        "strict_given_confirmed": {
+          "k": 16,
+          "n": 39,
+          "rate": 0.410256
+        },
+        "strict_given_relift": {
+          "k": 16,
+          "n": 28,
+          "rate": 0.571429
+        },
+        "triggered_unconfirmed": 1
+      },
+      "s0": {
+        "first_by_outcome": {
+          "none": {
+            "no_target_touch": 2,
+            "touch_no_grasp": 1
+          },
+          "other_or_multiple": {
+            "goal_no_strict_streak": 1,
+            "strict_then_lost": 4,
+            "touch_no_grasp": 2
+          },
+          "requested_set": {
+            "goal_no_strict_streak": 9,
+            "grasp_no_goal": 8,
+            "strict": 54,
+            "strict_then_lost": 19
+          }
+        },
+        "goal_before_bilateral3": 0,
+        "goal_ever": 87,
+        "goal_maintained_with_terminal_contact": 23,
+        "goal_same_step_as_bilateral3": 0,
+        "goal_without_bilateral3": 0,
+        "n": 100,
+        "ordered_firsts": {
+          "bilateral3_given_touch": {
+            "k": 95,
+            "n": 98,
+            "rate": 0.969388
+          },
+          "first_goal_after_bilateral3": {
+            "k": 87,
+            "n": 95,
+            "rate": 0.915789
+          },
+          "terminal_strict_given_order": {
+            "k": 54,
+            "n": 87,
+            "rate": 0.62069
+          },
+          "touched": {
+            "k": 98,
+            "n": 100,
+            "rate": 0.98
+          }
+        },
+        "strict": {
+          "k": 54,
+          "n": 100,
+          "rate": 0.54
+        },
+        "strict20_given_followed": {
+          "k": 57,
+          "n": 76,
+          "rate": 0.75
+        },
+        "strict20_then_terminal_loss": 11,
+        "strict_outside_order": 0,
+        "strict_streak_then_terminal_loss": 23
+      }
+    }
+  },
+  "new_rollouts": 0,
+  "observed": 5255,
+  "official": false,
+  "projection_sha256": "e2832804034803da1831233b472fae555a03bd3c8e6a254a5435ddd9483334c0",
+  "schema": "core-ordered-event-audit-v1"
+}
