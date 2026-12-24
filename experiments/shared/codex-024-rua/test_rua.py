@@ -66,3 +66,32 @@ class TestRUA(unittest.TestCase):
         m['episodes'][0]['seed'] += 1
         with self.assertRaises(ValueError):
             select(m, False)
+
+    def test_public_audit_rejects_duplicate_or_inexact_pair(self):
+        import copy
+        from audit_rua import summarize, TRACKS, HERE, MANIFEST_HASH
+        proof = json.loads((HERE/'smoke.json').read_bytes())
+        rows = []
+        for r in proof['rows']:
+            tel = r['pace_telemetry']
+            rows.append(dict(episode_id=proof['episode_id'], track=r['track'], counts=r['counts'],
+                             strict=r['score']['strict'], grasped=False, handover=r['handover'], cpu=r['cpu'],
+                             latency_ms=tel['replan_latencies_ms'], wall_ms=tel['total_infer_wall_ms']))
+        doc = dict(plan='unit-test', agent=proof['agent'], manifest_sha256=MANIFEST_HASH, rows=rows)
+        ep = [dict(episode_id=proof['episode_id'], max_steps=220)]
+        result = summarize(doc, ep, proof['agent'])
+        self.assertEqual(result['tracks'][TRACKS[1]]['delay_ticks'], 64)
+        for key in ('duplicate', 'inexact', 'missing', 'handover', 'physics'):
+            bad = copy.deepcopy(doc)
+            if key == 'duplicate':
+                bad['rows'].append(bad['rows'][0])
+            elif key == 'inexact':
+                bad['rows'][1]['cpu']['terminal_state_exact'] = False
+            elif key == 'missing':
+                bad['rows'].pop()
+            elif key == 'handover':
+                bad['rows'][1]['handover'] = 'different'
+            else:
+                bad['rows'][1]['counts']['delay_ticks'] += 1
+            with self.assertRaises(ValueError):
+                summarize(bad, ep, proof['agent'])

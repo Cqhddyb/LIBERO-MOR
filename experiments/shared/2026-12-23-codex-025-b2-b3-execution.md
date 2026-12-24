@@ -40,3 +40,7 @@ denominators, sealed tasks 7--9, or any historical Stage 8 result.
 
 No B2 or B3 output has been added to the historical eight-model tables. No RUA
 claim, Stage 9 run, or sealed-task access is authorized by this record.
+
+## 2026-12-24T17:32:08+08:00 | Codex | Follow-up
+
+See [024, step 06](2026-12-23-codex-024-b2-b3-parallel-preflight.md) for the completed bridge, 39 live agent pairs (both tracks at floor), the newly verified TBD-VLA checkpoint and both first-pass Gates. No historical table has been edited.
