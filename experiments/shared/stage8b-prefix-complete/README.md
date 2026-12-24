@@ -68,3 +68,30 @@ Read each row as the previous on-manifold recipe **versus the same dose with pre
 **None meets the necessary clean threshold.** The highest count, 134/185, is 19 below R0 (153/185). In the two drop arms, gains are mostly outside the anchored dev tasks; those tasks score 0/15 and 2/15 respectively. Restricting the anchor sampler to early frames was not sufficient in this setting. This does not isolate a structural limitation, rule out all training remedies, or identify unobserved pretraining exposure. Even favorable missing diagnostic outcomes could not make these arms eligible. The incomplete formal gate remains null.
 
 `clean_only.py --private-work WORK` checks the four completed jobs on the private host and emits a redacted receipt. The public checker reconstructs the counts and same-dose contrasts. It does not run physics. With a completed scoped audit, additionally pass `--replay PARTIAL_REPLAY_JSON` to check all four arrays and final checkpoint bindings against that report.
+
+## Scoped diagnostic replay and sensitivity analysis
+
+All **896 permitted** trajectories were replayed on CPU (160 arm × task × initialization groups). This covers 896 of the 1,024 registered requests. The 128 task-3 B requests were never sent, replaced or scored. Each arm contributes 140/160 E0, 42/48 E1 and 42/48 E4-static. E0 `original_A` is complete (40 per arm). The separate 740 clean episodes were checked against the clean receipts, not added to the replay count.
+
+The table gives **observed counts**. Slashes in the E1 and E4-static columns separate measures, not rates; `other_run3` counts collateral contact, so lower is better.
+
+| Recipe | E0 `original_A` /40 | E0 strict | E1 strict / relaxed | E4-static strict / regrasp / other_run3 | `strict20` of `followed`: E0, E1, E4-static |
+|---|---:|---:|---:|---:|---|
+| Drop 6.25% | 21 | 22 | 27 / 31 | 12 / 23 / 5 | 26 of 26, 31 of 31, 11 of 11 |
+| Drop 12.5% | 26 | 26 | 29 / 30 | 14 / 26 / 3 | 26 of 26, 31 of 31, 14 of 14 |
+| Swap E1 6.25% | 28 | 28 | 19 / 28 | 10 / 14 / 21 | 33 of 33, 29 of 29, 11 of 11 |
+| Joint 12.5% | 27 | 27 | 30 / 31 | 19 / 26 / 5 | 28 of 29, 32 of 32, 19 of 19 |
+
+Under the registered missing-count analysis, `k` observed hits and `m` withheld requests allow `[k, k+m]` hits on the original denominator. These are logical bounds, not confidence intervals, imputations or a joint test. In the joint arm, the lower bounds on E1 strict (30–36), E4-static strict (19–25) and regrasp (26–32) each exceed the corresponding same-dose historical count (28, 17 and 25 out of 48). The E4-static collateral range (5–11) includes the previous 6. Clean fell from 131 to 129, including 2 to 0 on the 15 dev conditions. Conversely, the swap-only arm cannot reach the previous E1 strict count (19–25 vs 27). Report repair, collateral contact and retention separately.
+
+**Disposition:** no arm meets the necessary clean condition. Drop 6.25% also falls short of 25/40 on `original_A`. The full battery remains incomplete (`formal_complete=false`, `formal_gate=null`); do not combine these arms with the original 13-arm gate count. No Stage 9 candidate or unsealing. A single training seed cannot establish a data or architecture cause.
+
+[Scoped replay counts](partial_replay.json) · [Same-dose bounds](sensitivity.json) · [Run log](../2026-12-24-codex-030-benchmark-execution.md)
+
+```bash
+# Repository root. Rebuild the published counts, not the private simulations.
+D=experiments/shared/stage8b-prefix-complete
+python "$D/clean_only.py" --replay "$D/partial_replay.json"
+python "$D/audit_receipts.py" "$D/training_2026-12-24.json" "$D/partial_replay.json"
+python -m unittest discover -s "$D" -p 'test_published_receipts.py'
+```

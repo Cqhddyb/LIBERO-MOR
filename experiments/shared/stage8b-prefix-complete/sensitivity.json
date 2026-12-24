@@ -1,0 +1,543 @@
+{
+  "arms": {
+    "prefix_drop_12p5": {
+      "clean": {
+        "by_source": {
+          "non_object": {
+            "current": 120,
+            "delta_hits": 5,
+            "n": 150,
+            "previous": 115
+          },
+          "object_dev": {
+            "current": 2,
+            "delta_hits": 2,
+            "n": 15,
+            "previous": 0
+          },
+          "object_diagnostic": {
+            "current": 12,
+            "delta_hits": 1,
+            "n": 20,
+            "previous": 11
+          }
+        },
+        "clean_shortfall": 12,
+        "delta_hits": 8,
+        "delta_pp": {
+          "Base_smol": -11.351,
+          "R0_ctrl": -10.27,
+          "onmanifold_drop_12p5": 4.324
+        },
+        "n": 185,
+        "original_a_n": 40,
+        "original_a_shortfall": 0,
+        "original_a_strict": 26,
+        "prior": 126,
+        "success": 134
+      },
+      "formal_gate": null,
+      "probes": {
+        "E0": {
+          "followed": 26,
+          "frozen": 160,
+          "observed": 140,
+          "strict": {
+            "count_bounds": [
+              26,
+              46
+            ],
+            "observed_count": 26,
+            "reference_counts": {
+              "Base_smol": 35,
+              "R0_ctrl": 37,
+              "onmanifold_drop_12p5": 17
+            }
+          },
+          "strict20": 26,
+          "withheld": 20
+        },
+        "E1": {
+          "followed": 31,
+          "frozen": 48,
+          "observed": 42,
+          "relaxed": {
+            "count_bounds": [
+              30,
+              36
+            ],
+            "observed_count": 30,
+            "reference_counts": {
+              "Base_smol": 26,
+              "R0_ctrl": 29,
+              "onmanifold_drop_12p5": 39
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              29,
+              35
+            ],
+            "observed_count": 29,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 25,
+              "onmanifold_drop_12p5": 32
+            }
+          },
+          "strict20": 31,
+          "withheld": 6
+        },
+        "E4-static": {
+          "followed": 14,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": {
+            "count_bounds": [
+              3,
+              9
+            ],
+            "observed_count": 3,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 17,
+              "onmanifold_drop_12p5": 2
+            }
+          },
+          "regrasp": {
+            "count_bounds": [
+              26,
+              32
+            ],
+            "observed_count": 26,
+            "reference_counts": {
+              "Base_smol": 13,
+              "R0_ctrl": 16,
+              "onmanifold_drop_12p5": 28
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              14,
+              20
+            ],
+            "observed_count": 14,
+            "reference_counts": {
+              "Base_smol": 9,
+              "R0_ctrl": 9,
+              "onmanifold_drop_12p5": 17
+            }
+          },
+          "strict20": 14,
+          "withheld": 6
+        }
+      },
+      "reference": "onmanifold_drop_12p5"
+    },
+    "prefix_drop_6p25": {
+      "clean": {
+        "by_source": {
+          "non_object": {
+            "current": 117,
+            "delta_hits": 6,
+            "n": 150,
+            "previous": 111
+          },
+          "object_dev": {
+            "current": 0,
+            "delta_hits": 0,
+            "n": 15,
+            "previous": 0
+          },
+          "object_diagnostic": {
+            "current": 12,
+            "delta_hits": 4,
+            "n": 20,
+            "previous": 8
+          }
+        },
+        "clean_shortfall": 17,
+        "delta_hits": 10,
+        "delta_pp": {
+          "Base_smol": -14.054,
+          "R0_ctrl": -12.973,
+          "onmanifold_drop_6p25": 5.405
+        },
+        "n": 185,
+        "original_a_n": 40,
+        "original_a_shortfall": 4,
+        "original_a_strict": 21,
+        "prior": 119,
+        "success": 129
+      },
+      "formal_gate": null,
+      "probes": {
+        "E0": {
+          "followed": 26,
+          "frozen": 160,
+          "observed": 140,
+          "strict": {
+            "count_bounds": [
+              22,
+              42
+            ],
+            "observed_count": 22,
+            "reference_counts": {
+              "Base_smol": 35,
+              "R0_ctrl": 37,
+              "onmanifold_drop_6p25": 21
+            }
+          },
+          "strict20": 26,
+          "withheld": 20
+        },
+        "E1": {
+          "followed": 31,
+          "frozen": 48,
+          "observed": 42,
+          "relaxed": {
+            "count_bounds": [
+              31,
+              37
+            ],
+            "observed_count": 31,
+            "reference_counts": {
+              "Base_smol": 26,
+              "R0_ctrl": 29,
+              "onmanifold_drop_6p25": 36
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              27,
+              33
+            ],
+            "observed_count": 27,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 25,
+              "onmanifold_drop_6p25": 30
+            }
+          },
+          "strict20": 31,
+          "withheld": 6
+        },
+        "E4-static": {
+          "followed": 11,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": {
+            "count_bounds": [
+              5,
+              11
+            ],
+            "observed_count": 5,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 17,
+              "onmanifold_drop_6p25": 7
+            }
+          },
+          "regrasp": {
+            "count_bounds": [
+              23,
+              29
+            ],
+            "observed_count": 23,
+            "reference_counts": {
+              "Base_smol": 13,
+              "R0_ctrl": 16,
+              "onmanifold_drop_6p25": 26
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              12,
+              18
+            ],
+            "observed_count": 12,
+            "reference_counts": {
+              "Base_smol": 9,
+              "R0_ctrl": 9,
+              "onmanifold_drop_6p25": 13
+            }
+          },
+          "strict20": 11,
+          "withheld": 6
+        }
+      },
+      "reference": "onmanifold_drop_6p25"
+    },
+    "prefix_joint_swap_drop_12p5": {
+      "clean": {
+        "by_source": {
+          "non_object": {
+            "current": 115,
+            "delta_hits": -4,
+            "n": 150,
+            "previous": 119
+          },
+          "object_dev": {
+            "current": 0,
+            "delta_hits": -2,
+            "n": 15,
+            "previous": 2
+          },
+          "object_diagnostic": {
+            "current": 14,
+            "delta_hits": 4,
+            "n": 20,
+            "previous": 10
+          }
+        },
+        "clean_shortfall": 17,
+        "delta_hits": -2,
+        "delta_pp": {
+          "Base_smol": -14.054,
+          "R0_ctrl": -12.973,
+          "onmanifold_joint_swap_drop_12p5": -1.081
+        },
+        "n": 185,
+        "original_a_n": 40,
+        "original_a_shortfall": 0,
+        "original_a_strict": 27,
+        "prior": 131,
+        "success": 129
+      },
+      "formal_gate": null,
+      "probes": {
+        "E0": {
+          "followed": 29,
+          "frozen": 160,
+          "observed": 140,
+          "strict": {
+            "count_bounds": [
+              27,
+              47
+            ],
+            "observed_count": 27,
+            "reference_counts": {
+              "Base_smol": 35,
+              "R0_ctrl": 37,
+              "onmanifold_joint_swap_drop_12p5": 17
+            }
+          },
+          "strict20": 28,
+          "withheld": 20
+        },
+        "E1": {
+          "followed": 32,
+          "frozen": 48,
+          "observed": 42,
+          "relaxed": {
+            "count_bounds": [
+              31,
+              37
+            ],
+            "observed_count": 31,
+            "reference_counts": {
+              "Base_smol": 26,
+              "R0_ctrl": 29,
+              "onmanifold_joint_swap_drop_12p5": 35
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              30,
+              36
+            ],
+            "observed_count": 30,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 25,
+              "onmanifold_joint_swap_drop_12p5": 28
+            }
+          },
+          "strict20": 32,
+          "withheld": 6
+        },
+        "E4-static": {
+          "followed": 19,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": {
+            "count_bounds": [
+              5,
+              11
+            ],
+            "observed_count": 5,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 17,
+              "onmanifold_joint_swap_drop_12p5": 6
+            }
+          },
+          "regrasp": {
+            "count_bounds": [
+              26,
+              32
+            ],
+            "observed_count": 26,
+            "reference_counts": {
+              "Base_smol": 13,
+              "R0_ctrl": 16,
+              "onmanifold_joint_swap_drop_12p5": 25
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              19,
+              25
+            ],
+            "observed_count": 19,
+            "reference_counts": {
+              "Base_smol": 9,
+              "R0_ctrl": 9,
+              "onmanifold_joint_swap_drop_12p5": 17
+            }
+          },
+          "strict20": 19,
+          "withheld": 6
+        }
+      },
+      "reference": "onmanifold_joint_swap_drop_12p5"
+    },
+    "prefix_swap_e1_6p25": {
+      "clean": {
+        "by_source": {
+          "non_object": {
+            "current": 117,
+            "delta_hits": 0,
+            "n": 150,
+            "previous": 117
+          },
+          "object_dev": {
+            "current": 1,
+            "delta_hits": 0,
+            "n": 15,
+            "previous": 1
+          },
+          "object_diagnostic": {
+            "current": 14,
+            "delta_hits": -2,
+            "n": 20,
+            "previous": 16
+          }
+        },
+        "clean_shortfall": 14,
+        "delta_hits": -2,
+        "delta_pp": {
+          "Base_smol": -12.432,
+          "R0_ctrl": -11.351,
+          "onmanifold_swap_e1_6p25": -1.081
+        },
+        "n": 185,
+        "original_a_n": 40,
+        "original_a_shortfall": 0,
+        "original_a_strict": 28,
+        "prior": 134,
+        "success": 132
+      },
+      "formal_gate": null,
+      "probes": {
+        "E0": {
+          "followed": 33,
+          "frozen": 160,
+          "observed": 140,
+          "strict": {
+            "count_bounds": [
+              28,
+              48
+            ],
+            "observed_count": 28,
+            "reference_counts": {
+              "Base_smol": 35,
+              "R0_ctrl": 37,
+              "onmanifold_swap_e1_6p25": 28
+            }
+          },
+          "strict20": 33,
+          "withheld": 20
+        },
+        "E1": {
+          "followed": 29,
+          "frozen": 48,
+          "observed": 42,
+          "relaxed": {
+            "count_bounds": [
+              28,
+              34
+            ],
+            "observed_count": 28,
+            "reference_counts": {
+              "Base_smol": 26,
+              "R0_ctrl": 29,
+              "onmanifold_swap_e1_6p25": 31
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              19,
+              25
+            ],
+            "observed_count": 19,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 25,
+              "onmanifold_swap_e1_6p25": 27
+            }
+          },
+          "strict20": 29,
+          "withheld": 6
+        },
+        "E4-static": {
+          "followed": 11,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": {
+            "count_bounds": [
+              21,
+              27
+            ],
+            "observed_count": 21,
+            "reference_counts": {
+              "Base_smol": 17,
+              "R0_ctrl": 17,
+              "onmanifold_swap_e1_6p25": 22
+            }
+          },
+          "regrasp": {
+            "count_bounds": [
+              14,
+              20
+            ],
+            "observed_count": 14,
+            "reference_counts": {
+              "Base_smol": 13,
+              "R0_ctrl": 16,
+              "onmanifold_swap_e1_6p25": 16
+            }
+          },
+          "strict": {
+            "count_bounds": [
+              10,
+              16
+            ],
+            "observed_count": 10,
+            "reference_counts": {
+              "Base_smol": 9,
+              "R0_ctrl": 9,
+              "onmanifold_swap_e1_6p25": 10
+            }
+          },
+          "strict20": 11,
+          "withheld": 6
+        }
+      },
+      "reference": "onmanifold_swap_e1_6p25"
+    }
+  },
+  "formal_complete": false,
+  "formal_gate": null,
+  "schema": "stage8b-sensitivity-v1"
+}

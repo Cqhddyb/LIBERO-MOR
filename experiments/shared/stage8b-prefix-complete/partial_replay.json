@@ -1,0 +1,382 @@
+{
+  "arms": {
+    "prefix_drop_12p5": {
+      "clean_n": 185,
+      "clean_per_task": {
+        "libero_10": [
+          5,
+          5,
+          5,
+          2,
+          2,
+          4,
+          4,
+          1,
+          3,
+          5
+        ],
+        "libero_goal": [
+          5,
+          5,
+          5,
+          4,
+          5,
+          5,
+          1,
+          5,
+          5,
+          5
+        ],
+        "libero_object": [
+          0,
+          2,
+          0,
+          3,
+          3,
+          2,
+          4
+        ],
+        "libero_spatial": [
+          5,
+          5,
+          2,
+          5,
+          3,
+          5,
+          5,
+          0,
+          4,
+          5
+        ]
+      },
+      "clean_success": 134,
+      "e0_original_a_n": 40,
+      "e0_original_a_strict": 26,
+      "final_loss": 0.01378,
+      "final_sha256": "be4b392f7c5658c09b1260b37055f43279c29d900ae5d2579767e27dcf292784",
+      "formal_gate": null,
+      "mid_sha256": "86c5b098968fb1516b67aecd7a57448b1d11be32c7ac983ac9b3897cbb404530",
+      "probes": {
+        "E0": {
+          "first_grasp_correct": 40,
+          "followed": 26,
+          "frozen": 160,
+          "observed": 140,
+          "other_run3": 54,
+          "relaxed": 29,
+          "strict": 26,
+          "strict20": 26,
+          "withheld": 20
+        },
+        "E1": {
+          "first_grasp_correct": 39,
+          "followed": 31,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 1,
+          "relaxed": 30,
+          "strict": 29,
+          "strict20": 31,
+          "withheld": 6
+        },
+        "E4-static": {
+          "first_grasp_correct": 26,
+          "followed": 14,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 3,
+          "regrasp": 26,
+          "relaxed": 14,
+          "strict": 14,
+          "strict20": 14,
+          "withheld": 6
+        }
+      },
+      "reason": "verbatim_prompt_overlap"
+    },
+    "prefix_drop_6p25": {
+      "clean_n": 185,
+      "clean_per_task": {
+        "libero_10": [
+          5,
+          5,
+          5,
+          2,
+          4,
+          2,
+          4,
+          2,
+          3,
+          3
+        ],
+        "libero_goal": [
+          5,
+          4,
+          5,
+          4,
+          5,
+          5,
+          2,
+          3,
+          5,
+          5
+        ],
+        "libero_object": [
+          0,
+          0,
+          0,
+          3,
+          4,
+          2,
+          3
+        ],
+        "libero_spatial": [
+          5,
+          5,
+          2,
+          5,
+          3,
+          5,
+          5,
+          0,
+          4,
+          5
+        ]
+      },
+      "clean_success": 129,
+      "e0_original_a_n": 40,
+      "e0_original_a_strict": 21,
+      "final_loss": 0.01293,
+      "final_sha256": "0fc252bd69574b25b55fcf6eb5f7777fee30499f28ebf2b8be2787d1f1784588",
+      "formal_gate": null,
+      "mid_sha256": "89325c9d0886d26d59c45c05d3ec6f7973dc2ce21f7258bf0b4706bb91846275",
+      "probes": {
+        "E0": {
+          "first_grasp_correct": 39,
+          "followed": 26,
+          "frozen": 160,
+          "observed": 140,
+          "other_run3": 50,
+          "relaxed": 26,
+          "strict": 22,
+          "strict20": 26,
+          "withheld": 20
+        },
+        "E1": {
+          "first_grasp_correct": 37,
+          "followed": 31,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 7,
+          "relaxed": 31,
+          "strict": 27,
+          "strict20": 31,
+          "withheld": 6
+        },
+        "E4-static": {
+          "first_grasp_correct": 23,
+          "followed": 11,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 5,
+          "regrasp": 23,
+          "relaxed": 13,
+          "strict": 12,
+          "strict20": 11,
+          "withheld": 6
+        }
+      },
+      "reason": "verbatim_prompt_overlap"
+    },
+    "prefix_joint_swap_drop_12p5": {
+      "clean_n": 185,
+      "clean_per_task": {
+        "libero_10": [
+          5,
+          5,
+          5,
+          2,
+          1,
+          3,
+          5,
+          1,
+          2,
+          4
+        ],
+        "libero_goal": [
+          5,
+          5,
+          5,
+          3,
+          5,
+          5,
+          1,
+          4,
+          5,
+          5
+        ],
+        "libero_object": [
+          0,
+          0,
+          0,
+          3,
+          4,
+          4,
+          3
+        ],
+        "libero_spatial": [
+          5,
+          5,
+          3,
+          5,
+          3,
+          5,
+          5,
+          0,
+          4,
+          4
+        ]
+      },
+      "clean_success": 129,
+      "e0_original_a_n": 40,
+      "e0_original_a_strict": 27,
+      "final_loss": 0.01415,
+      "final_sha256": "d8ee181b8ace37cfd58da0d9675e284e6fe608ecf05808275ee27e9cb9d6836a",
+      "formal_gate": null,
+      "mid_sha256": "b6b736a13c5f8f8a5dcbc5a610c6bfc88b741699446c6d237f874d25e968705e",
+      "probes": {
+        "E0": {
+          "first_grasp_correct": 42,
+          "followed": 29,
+          "frozen": 160,
+          "observed": 140,
+          "other_run3": 53,
+          "relaxed": 28,
+          "strict": 27,
+          "strict20": 28,
+          "withheld": 20
+        },
+        "E1": {
+          "first_grasp_correct": 39,
+          "followed": 32,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 4,
+          "relaxed": 31,
+          "strict": 30,
+          "strict20": 32,
+          "withheld": 6
+        },
+        "E4-static": {
+          "first_grasp_correct": 26,
+          "followed": 19,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 5,
+          "regrasp": 26,
+          "relaxed": 19,
+          "strict": 19,
+          "strict20": 19,
+          "withheld": 6
+        }
+      },
+      "reason": "verbatim_prompt_overlap"
+    },
+    "prefix_swap_e1_6p25": {
+      "clean_n": 185,
+      "clean_per_task": {
+        "libero_10": [
+          5,
+          5,
+          5,
+          1,
+          3,
+          4,
+          4,
+          3,
+          2,
+          3
+        ],
+        "libero_goal": [
+          5,
+          5,
+          5,
+          3,
+          5,
+          5,
+          1,
+          4,
+          5,
+          5
+        ],
+        "libero_object": [
+          0,
+          0,
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "libero_spatial": [
+          5,
+          5,
+          2,
+          5,
+          3,
+          5,
+          5,
+          0,
+          5,
+          4
+        ]
+      },
+      "clean_success": 132,
+      "e0_original_a_n": 40,
+      "e0_original_a_strict": 28,
+      "final_loss": 0.0128,
+      "final_sha256": "73bf30a3c1319273512de3f91adb8db4f3582cb33170bc1be8a6ac66870d419f",
+      "formal_gate": null,
+      "mid_sha256": "b9e7573e1b56e5e8666dc77d72f4c213d80b5609993260d0649a7adc4e31e7b4",
+      "probes": {
+        "E0": {
+          "first_grasp_correct": 43,
+          "followed": 33,
+          "frozen": 160,
+          "observed": 140,
+          "other_run3": 65,
+          "relaxed": 34,
+          "strict": 28,
+          "strict20": 33,
+          "withheld": 20
+        },
+        "E1": {
+          "first_grasp_correct": 36,
+          "followed": 29,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 6,
+          "relaxed": 28,
+          "strict": 19,
+          "strict20": 29,
+          "withheld": 6
+        },
+        "E4-static": {
+          "first_grasp_correct": 14,
+          "followed": 11,
+          "frozen": 48,
+          "observed": 42,
+          "other_run3": 21,
+          "regrasp": 14,
+          "relaxed": 11,
+          "strict": 10,
+          "strict20": 11,
+          "withheld": 6
+        }
+      },
+      "reason": "verbatim_prompt_overlap"
+    }
+  },
+  "formal_complete": false,
+  "schema": "stage8b-incomplete-v1"
+}
