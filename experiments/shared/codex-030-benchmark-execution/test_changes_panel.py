@@ -33,3 +33,21 @@ class Panel(unittest.TestCase):
                 panel.preflight(HERE,devices)
         with self.assertRaisesRegex(ValueError,'Wrong bundle'):
             panel.verify_bundle(HERE/'motion_smoke','zero','smoke')
+
+    def test_only_exact_pre_core_failure_can_resume(self):
+        import changes_resume as resume
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            old,new = Path(tmp)/'old',Path(tmp)/'new'
+            for arm in resume.CARDS:
+                (old/'smoke'/arm).mkdir(parents=True)
+            (old/'core').mkdir()
+            with self.assertRaisesRegex(ValueError,'Unexpected prior work'):
+                resume.restore(old,new)
+            self.assertFalse(new.exists())
+            fresh = Path(tmp)/'fresh'
+            for arm in resume.CARDS:
+                (fresh/'smoke'/arm).mkdir(parents=True)
+            (fresh/'check-zero.log').write_bytes(b'{}')
+            with self.assertRaisesRegex(ValueError,'Unrecognized check'):
+                resume.restore(fresh,new)
