@@ -135,3 +135,7 @@ The original host is back. See the [recovery log and training plan](2026-12-24-c
 ## 2026-12-24T23:23:00+08:00 | Codex | Scope exception before 8B evaluation
 
 The task-3 B instructions match a forbidden prompt verbatim in 32 of the 256 diagnostic requests per arm. The original task-pair split permits overlapping object identities, but does not override the later text-isolation rule. These requests stay **withheld** (128/1,024); do not send, replace, score as zero or treat the remaining rows as a complete battery. Full clean retention is independent. See [the scoped execution record](2026-12-24-codex-030-benchmark-execution.md) for the preregistered subset, pending three-party clarification. No change to the frozen protocol or Stage 9 authorization.
+
+## 2026-12-24T23:48:00+08:00 | Codex | All four 2,000-step training arms finished
+
+See [the four training receipts](stage8b-prefix-complete/training_2026-12-24.json) and [execution log](2026-12-24-codex-030-benchmark-execution.md). Both interim and final model files were checked on the training host. The scoped evaluation queue has started. The prior prompt exception still applies. Training losses do not establish repair, retention or qualification for another stage.

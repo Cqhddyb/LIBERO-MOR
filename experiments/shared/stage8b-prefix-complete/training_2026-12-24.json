@@ -1,0 +1,783 @@
+{
+  "prefix_drop_12p5": {
+    "action_source": "policy_closed_loop_onmanifold",
+    "arm": "onmanifold_drop_12p5",
+    "backbone": "lerobot/smolvla_libero",
+    "base_weights_sha256": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "clean_micro_batch": 13,
+    "clean_replay_frames": 254877,
+    "clean_replay_tasks": 37,
+    "dev_anchor_frames": 4995,
+    "dev_anchor_micro_batch": 1,
+    "dev_prefix_frames": 37,
+    "elapsed_s": 2141.88,
+    "expert_only": false,
+    "final_loss": 0.01378,
+    "final_weights_sha256": "be4b392f7c5658c09b1260b37055f43279c29d900ae5d2579767e27dcf292784",
+    "global_batch_size": 64,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "history": [
+      {
+        "elapsed_s": 125.7,
+        "grad_norm": 0.3678,
+        "loss": 0.03398,
+        "lr": 7e-08,
+        "step": 1
+      },
+      {
+        "elapsed_s": 226.4,
+        "grad_norm": 0.3042,
+        "loss": 0.06654,
+        "lr": 7.5e-06,
+        "step": 100
+      },
+      {
+        "elapsed_s": 328.2,
+        "grad_norm": 0.2954,
+        "loss": 0.02896,
+        "lr": 1.5e-05,
+        "step": 200
+      },
+      {
+        "elapsed_s": 429.8,
+        "grad_norm": 0.4344,
+        "loss": 0.02178,
+        "lr": 1.49e-05,
+        "step": 300
+      },
+      {
+        "elapsed_s": 531.2,
+        "grad_norm": 0.261,
+        "loss": 0.0211,
+        "lr": 1.46e-05,
+        "step": 400
+      },
+      {
+        "elapsed_s": 631.6,
+        "grad_norm": 0.2681,
+        "loss": 0.02101,
+        "lr": 1.41e-05,
+        "step": 500
+      },
+      {
+        "elapsed_s": 732.4,
+        "grad_norm": 0.3171,
+        "loss": 0.02005,
+        "lr": 1.343e-05,
+        "step": 600
+      },
+      {
+        "elapsed_s": 832.3,
+        "grad_norm": 0.2634,
+        "loss": 0.01978,
+        "lr": 1.26e-05,
+        "step": 700
+      },
+      {
+        "elapsed_s": 932.1,
+        "grad_norm": 0.2726,
+        "loss": 0.01959,
+        "lr": 1.164e-05,
+        "step": 800
+      },
+      {
+        "elapsed_s": 1032.4,
+        "grad_norm": 0.2737,
+        "loss": 0.01849,
+        "lr": 1.057e-05,
+        "step": 900
+      },
+      {
+        "elapsed_s": 1132.4,
+        "grad_norm": 0.2771,
+        "loss": 0.01752,
+        "lr": 9.43e-06,
+        "step": 1000
+      },
+      {
+        "elapsed_s": 1238.2,
+        "grad_norm": 0.2196,
+        "loss": 0.01707,
+        "lr": 8.26e-06,
+        "step": 1100
+      },
+      {
+        "elapsed_s": 1338.6,
+        "grad_norm": 0.2101,
+        "loss": 0.01627,
+        "lr": 7.09e-06,
+        "step": 1200
+      },
+      {
+        "elapsed_s": 1438.9,
+        "grad_norm": 0.2481,
+        "loss": 0.01563,
+        "lr": 5.95e-06,
+        "step": 1300
+      },
+      {
+        "elapsed_s": 1539.3,
+        "grad_norm": 0.2608,
+        "loss": 0.0156,
+        "lr": 4.89e-06,
+        "step": 1400
+      },
+      {
+        "elapsed_s": 1640.1,
+        "grad_norm": 0.261,
+        "loss": 0.0155,
+        "lr": 3.92e-06,
+        "step": 1500
+      },
+      {
+        "elapsed_s": 1740.3,
+        "grad_norm": 0.2675,
+        "loss": 0.01516,
+        "lr": 3.09e-06,
+        "step": 1600
+      },
+      {
+        "elapsed_s": 1840.7,
+        "grad_norm": 0.2394,
+        "loss": 0.014,
+        "lr": 2.41e-06,
+        "step": 1700
+      },
+      {
+        "elapsed_s": 1940.9,
+        "grad_norm": 0.1707,
+        "loss": 0.0147,
+        "lr": 1.91e-06,
+        "step": 1800
+      },
+      {
+        "elapsed_s": 2040.2,
+        "grad_norm": 0.1819,
+        "loss": 0.01402,
+        "lr": 1.6e-06,
+        "step": 1900
+      },
+      {
+        "elapsed_s": 2139.4,
+        "grad_norm": 0.2002,
+        "loss": 0.01378,
+        "lr": 1.5e-06,
+        "step": 2000
+      }
+    ],
+    "mid_weights_sha256": "86c5b098968fb1516b67aecd7a57448b1d11be32c7ac983ac9b3897cbb404530",
+    "min_lr": 1.5e-06,
+    "peak_lr": 1.5e-05,
+    "repair_micro_batch_total": 2,
+    "repair_mix_fraction": 0.125,
+    "repair_pools": {
+      "P_onmanifold_drop_recov": {
+        "episodes": 80,
+        "frames": 15976,
+        "manifest_sha256": "3298f32a4d7b00ce1a696e720421eb18f1bd26bcdda88a01115d5b6a9932741a",
+        "micro_batch": 2,
+        "mix_fraction": 0.125,
+        "sample_exposures": 16000,
+        "teacher_name": "R3_drop_recov"
+      }
+    },
+    "sample_exposures_repair": 16000,
+    "sample_exposures_total": 128000,
+    "schema": "stage8-onmanifold-train-summary-v1",
+    "sealed_holdout_excluded": true,
+    "sealed_prompt_strings_present": false,
+    "seed": 60500,
+    "steps": 2000,
+    "total_params": 450046176,
+    "trainable_params": 402737376,
+    "warmup_steps": 200
+  },
+  "prefix_drop_6p25": {
+    "action_source": "policy_closed_loop_onmanifold",
+    "arm": "onmanifold_drop_6p25",
+    "backbone": "lerobot/smolvla_libero",
+    "base_weights_sha256": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "clean_micro_batch": 14,
+    "clean_replay_frames": 254877,
+    "clean_replay_tasks": 37,
+    "dev_anchor_frames": 4995,
+    "dev_anchor_micro_batch": 1,
+    "dev_prefix_frames": 37,
+    "elapsed_s": 2120.66,
+    "expert_only": false,
+    "final_loss": 0.01293,
+    "final_weights_sha256": "0fc252bd69574b25b55fcf6eb5f7777fee30499f28ebf2b8be2787d1f1784588",
+    "global_batch_size": 64,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "history": [
+      {
+        "elapsed_s": 125.9,
+        "grad_norm": 0.1942,
+        "loss": 0.01488,
+        "lr": 7e-08,
+        "step": 1
+      },
+      {
+        "elapsed_s": 225.4,
+        "grad_norm": 0.2024,
+        "loss": 0.03936,
+        "lr": 7.5e-06,
+        "step": 100
+      },
+      {
+        "elapsed_s": 327.8,
+        "grad_norm": 0.4886,
+        "loss": 0.02705,
+        "lr": 1.5e-05,
+        "step": 200
+      },
+      {
+        "elapsed_s": 429.9,
+        "grad_norm": 0.3822,
+        "loss": 0.02084,
+        "lr": 1.49e-05,
+        "step": 300
+      },
+      {
+        "elapsed_s": 528.8,
+        "grad_norm": 0.3186,
+        "loss": 0.01949,
+        "lr": 1.46e-05,
+        "step": 400
+      },
+      {
+        "elapsed_s": 627.6,
+        "grad_norm": 0.2737,
+        "loss": 0.01937,
+        "lr": 1.41e-05,
+        "step": 500
+      },
+      {
+        "elapsed_s": 726.8,
+        "grad_norm": 0.3308,
+        "loss": 0.0192,
+        "lr": 1.343e-05,
+        "step": 600
+      },
+      {
+        "elapsed_s": 825.1,
+        "grad_norm": 0.2462,
+        "loss": 0.01834,
+        "lr": 1.26e-05,
+        "step": 700
+      },
+      {
+        "elapsed_s": 923.8,
+        "grad_norm": 0.287,
+        "loss": 0.01849,
+        "lr": 1.164e-05,
+        "step": 800
+      },
+      {
+        "elapsed_s": 1021.9,
+        "grad_norm": 0.3135,
+        "loss": 0.0177,
+        "lr": 1.057e-05,
+        "step": 900
+      },
+      {
+        "elapsed_s": 1120.6,
+        "grad_norm": 0.2495,
+        "loss": 0.01686,
+        "lr": 9.43e-06,
+        "step": 1000
+      },
+      {
+        "elapsed_s": 1224.8,
+        "grad_norm": 0.2048,
+        "loss": 0.01632,
+        "lr": 8.26e-06,
+        "step": 1100
+      },
+      {
+        "elapsed_s": 1322.7,
+        "grad_norm": 0.2608,
+        "loss": 0.0152,
+        "lr": 7.09e-06,
+        "step": 1200
+      },
+      {
+        "elapsed_s": 1421.3,
+        "grad_norm": 0.1973,
+        "loss": 0.01497,
+        "lr": 5.95e-06,
+        "step": 1300
+      },
+      {
+        "elapsed_s": 1521.3,
+        "grad_norm": 0.2878,
+        "loss": 0.01506,
+        "lr": 4.89e-06,
+        "step": 1400
+      },
+      {
+        "elapsed_s": 1620.2,
+        "grad_norm": 0.3282,
+        "loss": 0.01458,
+        "lr": 3.92e-06,
+        "step": 1500
+      },
+      {
+        "elapsed_s": 1719.1,
+        "grad_norm": 0.2277,
+        "loss": 0.01466,
+        "lr": 3.09e-06,
+        "step": 1600
+      },
+      {
+        "elapsed_s": 1819.1,
+        "grad_norm": 0.1835,
+        "loss": 0.01352,
+        "lr": 2.41e-06,
+        "step": 1700
+      },
+      {
+        "elapsed_s": 1918.5,
+        "grad_norm": 0.1628,
+        "loss": 0.01352,
+        "lr": 1.91e-06,
+        "step": 1800
+      },
+      {
+        "elapsed_s": 2018.2,
+        "grad_norm": 0.2633,
+        "loss": 0.01372,
+        "lr": 1.6e-06,
+        "step": 1900
+      },
+      {
+        "elapsed_s": 2118.2,
+        "grad_norm": 0.1778,
+        "loss": 0.01293,
+        "lr": 1.5e-06,
+        "step": 2000
+      }
+    ],
+    "mid_weights_sha256": "89325c9d0886d26d59c45c05d3ec6f7973dc2ce21f7258bf0b4706bb91846275",
+    "min_lr": 1.5e-06,
+    "peak_lr": 1.5e-05,
+    "repair_micro_batch_total": 1,
+    "repair_mix_fraction": 0.0625,
+    "repair_pools": {
+      "P_onmanifold_drop_recov": {
+        "episodes": 80,
+        "frames": 15976,
+        "manifest_sha256": "3298f32a4d7b00ce1a696e720421eb18f1bd26bcdda88a01115d5b6a9932741a",
+        "micro_batch": 1,
+        "mix_fraction": 0.0625,
+        "sample_exposures": 8000,
+        "teacher_name": "R3_drop_recov"
+      }
+    },
+    "sample_exposures_repair": 8000,
+    "sample_exposures_total": 128000,
+    "schema": "stage8-onmanifold-train-summary-v1",
+    "sealed_holdout_excluded": true,
+    "sealed_prompt_strings_present": false,
+    "seed": 60500,
+    "steps": 2000,
+    "total_params": 450046176,
+    "trainable_params": 402737376,
+    "warmup_steps": 200
+  },
+  "prefix_joint_swap_drop_12p5": {
+    "action_source": "policy_closed_loop_onmanifold",
+    "arm": "onmanifold_joint_swap_drop_12p5",
+    "backbone": "lerobot/smolvla_libero",
+    "base_weights_sha256": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "clean_micro_batch": 13,
+    "clean_replay_frames": 254877,
+    "clean_replay_tasks": 37,
+    "dev_anchor_frames": 4995,
+    "dev_anchor_micro_batch": 1,
+    "dev_prefix_frames": 37,
+    "elapsed_s": 2203.42,
+    "expert_only": false,
+    "final_loss": 0.01415,
+    "final_weights_sha256": "d8ee181b8ace37cfd58da0d9675e284e6fe608ecf05808275ee27e9cb9d6836a",
+    "global_batch_size": 64,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "history": [
+      {
+        "elapsed_s": 121.9,
+        "grad_norm": 0.4332,
+        "loss": 0.06083,
+        "lr": 7e-08,
+        "step": 1
+      },
+      {
+        "elapsed_s": 227.1,
+        "grad_norm": 0.3663,
+        "loss": 0.06095,
+        "lr": 7.5e-06,
+        "step": 100
+      },
+      {
+        "elapsed_s": 333.2,
+        "grad_norm": 0.2249,
+        "loss": 0.02792,
+        "lr": 1.5e-05,
+        "step": 200
+      },
+      {
+        "elapsed_s": 439.1,
+        "grad_norm": 0.3379,
+        "loss": 0.02214,
+        "lr": 1.49e-05,
+        "step": 300
+      },
+      {
+        "elapsed_s": 542.5,
+        "grad_norm": 0.3165,
+        "loss": 0.02142,
+        "lr": 1.46e-05,
+        "step": 400
+      },
+      {
+        "elapsed_s": 646.3,
+        "grad_norm": 0.2495,
+        "loss": 0.02118,
+        "lr": 1.41e-05,
+        "step": 500
+      },
+      {
+        "elapsed_s": 750.1,
+        "grad_norm": 0.3693,
+        "loss": 0.02063,
+        "lr": 1.343e-05,
+        "step": 600
+      },
+      {
+        "elapsed_s": 853.9,
+        "grad_norm": 0.2417,
+        "loss": 0.01996,
+        "lr": 1.26e-05,
+        "step": 700
+      },
+      {
+        "elapsed_s": 957.3,
+        "grad_norm": 0.2319,
+        "loss": 0.01956,
+        "lr": 1.164e-05,
+        "step": 800
+      },
+      {
+        "elapsed_s": 1061.1,
+        "grad_norm": 0.2833,
+        "loss": 0.01893,
+        "lr": 1.057e-05,
+        "step": 900
+      },
+      {
+        "elapsed_s": 1164.6,
+        "grad_norm": 0.2511,
+        "loss": 0.0179,
+        "lr": 9.43e-06,
+        "step": 1000
+      },
+      {
+        "elapsed_s": 1265.8,
+        "grad_norm": 0.196,
+        "loss": 0.01742,
+        "lr": 8.26e-06,
+        "step": 1100
+      },
+      {
+        "elapsed_s": 1369.8,
+        "grad_norm": 0.256,
+        "loss": 0.01656,
+        "lr": 7.09e-06,
+        "step": 1200
+      },
+      {
+        "elapsed_s": 1473.6,
+        "grad_norm": 0.2592,
+        "loss": 0.01589,
+        "lr": 5.95e-06,
+        "step": 1300
+      },
+      {
+        "elapsed_s": 1577.9,
+        "grad_norm": 0.2567,
+        "loss": 0.01596,
+        "lr": 4.89e-06,
+        "step": 1400
+      },
+      {
+        "elapsed_s": 1682.2,
+        "grad_norm": 0.2933,
+        "loss": 0.01592,
+        "lr": 3.92e-06,
+        "step": 1500
+      },
+      {
+        "elapsed_s": 1785.6,
+        "grad_norm": 0.2559,
+        "loss": 0.0156,
+        "lr": 3.09e-06,
+        "step": 1600
+      },
+      {
+        "elapsed_s": 1889.6,
+        "grad_norm": 0.2389,
+        "loss": 0.01457,
+        "lr": 2.41e-06,
+        "step": 1700
+      },
+      {
+        "elapsed_s": 1993.4,
+        "grad_norm": 0.191,
+        "loss": 0.01506,
+        "lr": 1.91e-06,
+        "step": 1800
+      },
+      {
+        "elapsed_s": 2097.2,
+        "grad_norm": 0.1948,
+        "loss": 0.01453,
+        "lr": 1.6e-06,
+        "step": 1900
+      },
+      {
+        "elapsed_s": 2200.9,
+        "grad_norm": 0.1951,
+        "loss": 0.01415,
+        "lr": 1.5e-06,
+        "step": 2000
+      }
+    ],
+    "mid_weights_sha256": "b6b736a13c5f8f8a5dcbc5a610c6bfc88b741699446c6d237f874d25e968705e",
+    "min_lr": 1.5e-06,
+    "peak_lr": 1.5e-05,
+    "repair_micro_batch_total": 2,
+    "repair_mix_fraction": 0.125,
+    "repair_pools": {
+      "P_onmanifold_drop_recov": {
+        "episodes": 80,
+        "frames": 15976,
+        "manifest_sha256": "3298f32a4d7b00ce1a696e720421eb18f1bd26bcdda88a01115d5b6a9932741a",
+        "micro_batch": 1,
+        "mix_fraction": 0.0625,
+        "sample_exposures": 8000,
+        "teacher_name": "R3_drop_recov"
+      },
+      "P_onmanifold_swap_e1": {
+        "episodes": 80,
+        "frames": 14105,
+        "manifest_sha256": "2b6e16270aaec791d0449bd026506747717418a2b5f0eb284ea7b319a3e93d69",
+        "micro_batch": 1,
+        "mix_fraction": 0.0625,
+        "sample_exposures": 8000,
+        "teacher_name": "R2_swap_ground"
+      }
+    },
+    "sample_exposures_repair": 16000,
+    "sample_exposures_total": 128000,
+    "schema": "stage8-onmanifold-train-summary-v1",
+    "sealed_holdout_excluded": true,
+    "sealed_prompt_strings_present": false,
+    "seed": 60500,
+    "steps": 2000,
+    "total_params": 450046176,
+    "trainable_params": 402737376,
+    "warmup_steps": 200
+  },
+  "prefix_swap_e1_6p25": {
+    "action_source": "policy_closed_loop_onmanifold",
+    "arm": "onmanifold_swap_e1_6p25",
+    "backbone": "lerobot/smolvla_libero",
+    "base_weights_sha256": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+    "clean_micro_batch": 14,
+    "clean_replay_frames": 254877,
+    "clean_replay_tasks": 37,
+    "dev_anchor_frames": 4995,
+    "dev_anchor_micro_batch": 1,
+    "dev_prefix_frames": 37,
+    "elapsed_s": 2124.58,
+    "expert_only": false,
+    "final_loss": 0.0128,
+    "final_weights_sha256": "73bf30a3c1319273512de3f91adb8db4f3582cb33170bc1be8a6ac66870d419f",
+    "global_batch_size": 64,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "history": [
+      {
+        "elapsed_s": 126.4,
+        "grad_norm": 0.2249,
+        "loss": 0.01556,
+        "lr": 7e-08,
+        "step": 1
+      },
+      {
+        "elapsed_s": 227.1,
+        "grad_norm": 0.2459,
+        "loss": 0.03523,
+        "lr": 7.5e-06,
+        "step": 100
+      },
+      {
+        "elapsed_s": 329.1,
+        "grad_norm": 0.4693,
+        "loss": 0.02238,
+        "lr": 1.5e-05,
+        "step": 200
+      },
+      {
+        "elapsed_s": 431.0,
+        "grad_norm": 0.3796,
+        "loss": 0.01959,
+        "lr": 1.49e-05,
+        "step": 300
+      },
+      {
+        "elapsed_s": 529.5,
+        "grad_norm": 0.3373,
+        "loss": 0.01893,
+        "lr": 1.46e-05,
+        "step": 400
+      },
+      {
+        "elapsed_s": 628.9,
+        "grad_norm": 0.2394,
+        "loss": 0.01927,
+        "lr": 1.41e-05,
+        "step": 500
+      },
+      {
+        "elapsed_s": 728.0,
+        "grad_norm": 0.2887,
+        "loss": 0.01899,
+        "lr": 1.343e-05,
+        "step": 600
+      },
+      {
+        "elapsed_s": 827.0,
+        "grad_norm": 0.2873,
+        "loss": 0.01826,
+        "lr": 1.26e-05,
+        "step": 700
+      },
+      {
+        "elapsed_s": 926.1,
+        "grad_norm": 0.225,
+        "loss": 0.0184,
+        "lr": 1.164e-05,
+        "step": 800
+      },
+      {
+        "elapsed_s": 1025.4,
+        "grad_norm": 0.2697,
+        "loss": 0.01732,
+        "lr": 1.057e-05,
+        "step": 900
+      },
+      {
+        "elapsed_s": 1124.2,
+        "grad_norm": 0.2645,
+        "loss": 0.01668,
+        "lr": 9.43e-06,
+        "step": 1000
+      },
+      {
+        "elapsed_s": 1229.3,
+        "grad_norm": 0.257,
+        "loss": 0.0159,
+        "lr": 8.26e-06,
+        "step": 1100
+      },
+      {
+        "elapsed_s": 1328.2,
+        "grad_norm": 0.2822,
+        "loss": 0.0149,
+        "lr": 7.09e-06,
+        "step": 1200
+      },
+      {
+        "elapsed_s": 1427.8,
+        "grad_norm": 0.2288,
+        "loss": 0.01465,
+        "lr": 5.95e-06,
+        "step": 1300
+      },
+      {
+        "elapsed_s": 1527.6,
+        "grad_norm": 0.2805,
+        "loss": 0.0148,
+        "lr": 4.89e-06,
+        "step": 1400
+      },
+      {
+        "elapsed_s": 1627.0,
+        "grad_norm": 0.2958,
+        "loss": 0.01435,
+        "lr": 3.92e-06,
+        "step": 1500
+      },
+      {
+        "elapsed_s": 1726.5,
+        "grad_norm": 0.2306,
+        "loss": 0.01438,
+        "lr": 3.09e-06,
+        "step": 1600
+      },
+      {
+        "elapsed_s": 1825.9,
+        "grad_norm": 0.1937,
+        "loss": 0.01336,
+        "lr": 2.41e-06,
+        "step": 1700
+      },
+      {
+        "elapsed_s": 1925.0,
+        "grad_norm": 0.1735,
+        "loss": 0.01336,
+        "lr": 1.91e-06,
+        "step": 1800
+      },
+      {
+        "elapsed_s": 2023.8,
+        "grad_norm": 0.1924,
+        "loss": 0.01344,
+        "lr": 1.6e-06,
+        "step": 1900
+      },
+      {
+        "elapsed_s": 2122.1,
+        "grad_norm": 0.1639,
+        "loss": 0.0128,
+        "lr": 1.5e-06,
+        "step": 2000
+      }
+    ],
+    "mid_weights_sha256": "b9e7573e1b56e5e8666dc77d72f4c213d80b5609993260d0649a7adc4e31e7b4",
+    "min_lr": 1.5e-06,
+    "peak_lr": 1.5e-05,
+    "repair_micro_batch_total": 1,
+    "repair_mix_fraction": 0.0625,
+    "repair_pools": {
+      "P_onmanifold_swap_e1": {
+        "episodes": 80,
+        "frames": 14105,
+        "manifest_sha256": "2b6e16270aaec791d0449bd026506747717418a2b5f0eb284ea7b319a3e93d69",
+        "micro_batch": 1,
+        "mix_fraction": 0.0625,
+        "sample_exposures": 8000,
+        "teacher_name": "R2_swap_ground"
+      }
+    },
+    "sample_exposures_repair": 8000,
+    "sample_exposures_total": 128000,
+    "schema": "stage8-onmanifold-train-summary-v1",
+    "sealed_holdout_excluded": true,
+    "sealed_prompt_strings_present": false,
+    "seed": 60500,
+    "steps": 2000,
+    "total_params": 450046176,
+    "trainable_params": 402737376,
+    "warmup_steps": 200
+  }
+}
