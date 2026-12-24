@@ -83,3 +83,28 @@ class ForkTest(unittest.TestCase):
         row['executed'] = r.sha(actions.tobytes())
         with self.assertRaises(ValueError):
             check_actions(site, row, raw, actions)
+
+
+class AuditTest(unittest.TestCase):
+    def test_projection_and_contact(self):
+        from audit_fork import truth
+        s = dict(columns=[130, 73], contact=[3, 3, 3])
+        self.assertEqual([truth(s, 'left', b) for b in [False, True]], ['STOVE', 'PLATE'])
+        self.assertEqual(truth(s, 'hold_plate', False), 'PLATE')
+        self.assertEqual(truth(dict(contact=[3, 0, 3]), 'hold_plate', False), 'STOVE')
+        self.assertIsNone(truth(dict(columns=[50, 55]), 'left', True))
+
+    def test_ability_not_same_as_choice(self):
+        from audit_fork import bind, evaluate
+        self.assertEqual(bind('NO', 'hold_plate'), 'STOVE')
+        self.assertEqual(bind('NO', 'hold_stove'), 'PLATE')
+        self.assertEqual(bind('PLATE', 'right'), 'STOVE')
+        self.assertEqual(bind('REJECT', 'right'), 'REJECT')
+        # In both branches the robot ends up at PLATE, even when told STOVE.
+        scores = {'PLATE': {'strict': True}, 'STOVE': {'strict': False}}
+        pair = dict(online=dict(spot={}, scores=scores, skill='STOVE'), opposite=dict(scores=scores, skill='PLATE'))
+        table = {('plate', False, b): 'STOVE' for b in (False, True)}
+        result = evaluate(dict(base='PLATE'), pair, table, 'plate', False)
+        self.assertTrue(result['scores']['direct']['strict'])
+        self.assertNotEqual(result['choices']['direct'], result['gold'])
+        self.assertFalse(result['discriminates'])
