@@ -114,6 +114,16 @@ This standalone command verifies the [recorded two-skill ledger](../experiments/
 - `paired_queries` separates changing the requested side, mirroring the external image, reversing a conditional rule and reacting to an actual change in the three-frame grip criterion. `changed` requires two legal and different skills; `both_correct` asks whether the change was appropriate. An unchanged grip state is not a missed response. A zero opportunity count yields a null rate.
 - Four spatial and eight grip decisions directly controlled the expert. The other 12 physical branches forced the opposite choice. The 132 shadow calls are **not** executions. `full_grid_lookup_including_primary` reuses the same 24 outcomes; its grids overlap the online calls. Do not add those denominators. The card checks joint consistency and recorded receipts, not raw trajectories or the identity of the operator.
 
+
+To compare two independently run upper policies on the **same** dual-device development protocol:
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag_route.py "$d/route_2b.json" --compare "$d/route_8b.json"
+```
+
+Compare `paired_queries.reverse_grip_rule` with `paired_queries.grip_truth_changed`. The [matched 2B/8B example](../experiments/shared/codex-030-benchmark-execution/README.md) shows why these can't be combined: 8B changed its choice in 8/8 rule reversals, yet changed it in 0/6 eligible state comparisons. Check `right_vs_left` for both strict gains and losses. The two-skill paired reruns are not 48 new tasks, an official ranking or an estimate of deployment pace.
+
 ## 8. Compare two self-checks without hiding regressions
 
 ```sh

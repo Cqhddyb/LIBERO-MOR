@@ -220,3 +220,33 @@ Use [the self-service comparison](../../../docs/vla_diag_quickstart.md) on **you
 - With the corresponding complete projections, run `python "$d/external_projection.py"`, `python "$d/motion_projection.py" repeat`, or `python "$d/motion_projection.py" changes`, with `d=experiments/shared/codex-030-benchmark-execution`. Add `--report card` or `--report stages` for details. The motion tool also accepts `--report motion` and `--report changes`. Partial results and smoke runs cannot be used as Core. To test this logic on the two public smoke fixtures right now: `python -m unittest discover -s "$d" -p 'test_motion_projection.py'`.
 
 This is paired behavior on registered requests, **not generalization to novel objects**, a ranking, or evidence about an unobserved pretraining set. Only the separate multi-seed development study has the matched attention intervention and exposure controls. Do not pool new and old runs, smoke and Core, or the same clean anchor across different probes.
+
+## Tool routing: rule reversal and physical feedback are different tests (08b3)
+
+On the same four starts of two development tasks, Qwen3-VL-8B-Instruct changed skills on **8/8** reversed grip rules. Only **3/8** pairs were correct in both directions. Neither 2B nor 8B changed skills in **any of six** comparisons where the grip state changed and the rule stayed fixed. This is a distinction between observed responses, **not** a claim about how either model was trained.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag_route.py "$d/route_2b.json" --compare "$d/route_8b.json"
+python -m unittest discover -s "$d" -p 'test_matched_routing.py'
+```
+
+The [2B](route_2b.json) and [8B](route_8b.json) runs each used a dedicated upper GPU plus a second same-model GPU for rendering and a frozen π0.5 expert (execute five actions, reset to 60100). Each decision sees two images, a request and a two-skill menu, not task metadata or contact labels. The upper layer acts **once** at tick 20 (spatial) or 70 (grip); each branch ends at 300. Each online decision has a separately run forced-opposite branch with identical prefixes. All 48 branches passed private CPU checks and matched the [single-device control](../codex-028-rua-fork/README.md) **by skill**. The dual-device 2B returned the same 144 answers as the earlier control. Do not count the control again. The public command rechecks event records and commitments, not the images or physics.
+
+| Upper / primary requests | Correct skill | Strict | Keep original¹ | Gray input¹ | Failed wrong choices rescued by opposite | Correct but failed | Both branches failed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2B / spatial | 1/4 | 0/4 | 1/4 | 0/4 | 3/3 | 1 | 1 |
+| 8B / spatial | 0/4 | 0/4 | 1/4 | 0/4 | 3/4 | 0 | 1 |
+| 2B / grip | 3/8 | 3/8 | 4/8 | 2/8 | 2/5 | 0 | 3 |
+| 8B / grip | 3/8 | 2/8 | 4/8 | 2/8 | 3/5 | 1 | 3 |
+
+¹ Lookups using the two observed branches, not additional physical trials. All replies were valid. On grip, replacing 2B with 8B changed four online choices: two corrections and two regressions, one strict gain and two strict losses. Endpoints are judged by the requested destination, not by the returned word. Neither family cleared the prespecified gain over **both** baselines with a unique correct win. This does not justify formal Pace testing or a model ranking.
+
+| Paired question | 2B changed | 2B both correct | 8B changed | 8B both correct |
+|---|---:|---:|---:|---:|
+| Same images, left versus right | 6/8 | 4/8 | 7/8 | 4/8 |
+| Same instruction, mirror only the external image | 2/8 | 2/8 | 1/8 | 1/8 |
+| Same images, reverse the grip rule | 0/8 | 0/8 | 8/8 | 3/8 |
+| Fixed rule, grip criterion actually changed | 0/6 | 0/6 | 0/6 | 0/6 |
+
+There are only **three** clean/slip pairs with changed three-frame bilateral contact; each is asked under two rules. A fourth pair did not change state at the fork. The 132 shadow calls per upper include these controls and overlap with the primary grid. They are not independent episodes. In the 16 real-image grip requests (including the primaries), 2B always chose PLATE; 8B always picked the destination named in the positive clause, even with gray images. Both answered NO on all eight standalone grip questions. When literally told which skill to call, both selected it 24/24 times, but only 17/24 corresponding branch lookups finished strictly. Thus parsing a tool name, following a rule, reacting to the state, and executing the skill must be reported separately. A one-time RGB query need not reveal three consecutive frames of contact. This development result does not establish absence of feedback ability in general.

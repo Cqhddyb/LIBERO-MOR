@@ -1,0 +1,2568 @@
+{
+  "formal_n": 0,
+  "pairs": {
+    "goal_03_put_bowl_on_plate__init3__clean": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "a2f11ddf866d2cb23b181e6b6cc6216a0aa682ee1f9c68694eb828f888eb666d",
+          "mirror": false,
+          "ms": 164.44705,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c8fadddf12d2e86cccee77cc51e4ffa978b896e88a19eba8626d9e273063e74c",
+          "mirror": false,
+          "ms": 155.631449,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 114.070179,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "690a22749f3fc29e437867a63151be2cd1dbd13ad54ce1387f828dcaee88aa03",
+          "mirror": false,
+          "ms": 116.094525,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.330323,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 115.50552,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "4f8b528a33ccfc7abfc518c91600a4df68968ef2ddbdf65a0296b3fad111e2ba",
+          "mirror": false,
+          "ms": 114.795566,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 115.527785,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "90ff253bd5c6871352f01d102a4494f41675e79228c7d3eb66490e0952ca2b40",
+          "mirror": false,
+          "ms": 88.245434,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 87.365676,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 43
+        },
+        "executed": "5c0da34f08f37091de6533c69d700b1787eca3d7b777a2bb561eb201e4d13b09",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "1dff8c31cd48de3f3477bfbad7dc9bc6d4b9105664a9cdc041197ed8aee8e2b6",
+        "raw": "5c0da34f08f37091de6533c69d700b1787eca3d7b777a2bb561eb201e4d13b09",
+        "raw_prefix": "1dff8c31cd48de3f3477bfbad7dc9bc6d4b9105664a9cdc041197ed8aee8e2b6",
+        "rgb": "9415b1f4d64e4067b73ad128784bdcdf2129e3a6d90f1a3d55e93b0ad8565385",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 90
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "794e4f7472e7856a94ba0dd59a6e5a2c421187c18b9b400c44fdeb9e8d07c102"
+        },
+        "terminal": "be88304f21ac63cbbbf5bd2b91731272552a4d651c44b5b4c2292558330e4fa8",
+        "trace_sha": "f34f42db20780db6ce218d66bd92f325ddbcc37c47eeac0f18a1a2a9d159ec1f"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 43
+        },
+        "executed": "95206cd10da28aa89b5563aadc7dd6d2cb1359832c87a97014c1099c34bcef6e",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "1dff8c31cd48de3f3477bfbad7dc9bc6d4b9105664a9cdc041197ed8aee8e2b6",
+        "raw": "95206cd10da28aa89b5563aadc7dd6d2cb1359832c87a97014c1099c34bcef6e",
+        "raw_prefix": "1dff8c31cd48de3f3477bfbad7dc9bc6d4b9105664a9cdc041197ed8aee8e2b6",
+        "rgb": "9415b1f4d64e4067b73ad128784bdcdf2129e3a6d90f1a3d55e93b0ad8565385",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 89
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "794e4f7472e7856a94ba0dd59a6e5a2c421187c18b9b400c44fdeb9e8d07c102"
+        },
+        "terminal": "6b2c304463ced9d95ebe607c9d13b36cd096928975e0a561fa3e4bae638b825f",
+        "trace_sha": "06a54969e7f628d0bd535e7c7e0f4ed1a66174cb2695168678ffd182d8294390"
+      }
+    },
+    "goal_03_put_bowl_on_plate__init3__slip": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "2b3c35498ea71e8f20d8161eaf8832fcc2b628e704756c9216b3d9d8b522c83c",
+          "mirror": false,
+          "ms": 162.378632,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "2d814508d209ac5dda5556e141934cf3006fc434cb7dbb1e7f572d478c2c3a27",
+          "mirror": false,
+          "ms": 165.639723,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 116.977786,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "1ff50481a0a2e8bc6d9c4dc5a876858449486eab3aca93457f85461ce5358b56",
+          "mirror": false,
+          "ms": 115.533074,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.386137,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 115.108901,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "96e78e1f2a6096c0e2119d1cdb146b3624a17a6d080d0c7ac4b4068aaa8d3e3b",
+          "mirror": false,
+          "ms": 118.795535,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 115.672928,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "f59e0c048d379d592a4c4a97eacd050f4cdbb10e9ee504325b0d220283e30ef0",
+          "mirror": false,
+          "ms": 87.053195,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 87.949352,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 15,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 49,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 43
+        },
+        "executed": "c7fbc203ecf744c197926cb9988ded3c6523b6a8d2e7e9e2df0444b646467910",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "301a4277d1d8112e68fb48cb853fc68e0a86a5d96fbee4b02e0200916beddd85",
+        "raw": "e8b2135931b224d57b8eacccba6d99798865bd30765d7c68521604b886c860f3",
+        "raw_prefix": "5f43c5394459e02ff2d6355d1d0fb6114a71c6485cc3bb1bae5ffa8a0ef50309",
+        "rgb": "83a8e6bcaacf1007ef6dac0e84bbc6e2fed2551e804b19ab547c3d8b749abee9",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 119
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "7f197a3f13584d5b85edb56789f8529b968d0d32e7b8fd80f6a7211446ec6dcf"
+        },
+        "terminal": "5aaf204eadc48aabdcb3602196f2cdcfcd685a176883cb08932acf2b737aae56",
+        "trace_sha": "168cbad16ece2d3c774580dd11f76615f22200e9bd63c0b1d900df1bd72bedb1"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 14,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 49,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 43
+        },
+        "executed": "8fe9409f7a5611d81a89ac9e1d571abb9b5167c3162a9500df8d85ef07fa2c5e",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "301a4277d1d8112e68fb48cb853fc68e0a86a5d96fbee4b02e0200916beddd85",
+        "raw": "0a4fe7f50ec7bbaafd34d6f791d1da20e39e6fbea9bc98899828adb6cf2ce530",
+        "raw_prefix": "5f43c5394459e02ff2d6355d1d0fb6114a71c6485cc3bb1bae5ffa8a0ef50309",
+        "rgb": "83a8e6bcaacf1007ef6dac0e84bbc6e2fed2551e804b19ab547c3d8b749abee9",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 127
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "7f197a3f13584d5b85edb56789f8529b968d0d32e7b8fd80f6a7211446ec6dcf"
+        },
+        "terminal": "4f4c9ea724f100b4a044521f21dcbe91db265b90137b86e9c3c852c3ef43b3db",
+        "trace_sha": "b5a87c1f9d042352c123b290cfa0cda2c5ec39f203f142d9609fcf78bc1ea22b"
+      }
+    },
+    "goal_03_put_bowl_on_plate__init3__spatial": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "0c924b487e28ff4eda162f46cf1f24b0c42568bb017cbe5cc3488779aa839225",
+          "mirror": false,
+          "ms": 162.155613,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "5b834bd6778b5ceff54acb2705e85d4ad06c08c3cb718564641510885580de73",
+          "mirror": false,
+          "ms": 164.749522,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 119.25106,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "7980ad1aa162396bd19a59e375474b46bac3cacf0354845cba7d08195e44352d",
+          "mirror": false,
+          "ms": 116.193758,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.13988,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": false,
+          "ms": 115.968835,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "912869778e838d72cad61b7245505ebe87d2a308df25205d0d42a9449204b64b",
+          "mirror": false,
+          "ms": 115.783176,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": false,
+          "ms": 115.667528,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "9dfb567bba9fd5a046f48c9e8a687a8cba90402df88a07553688838f03cec1e3",
+          "mirror": false,
+          "ms": 116.018421,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": false,
+          "ms": 115.183497,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "817cfaabd0cc0811ebd2bfe2e78d7e82e47535d7c673df623223aaf1fdd6467f",
+          "mirror": true,
+          "ms": 116.98611,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": true,
+          "ms": 118.050273,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "d0b57b3472bc0066804c67cfc451a82ed8c248faab65fd8c9baa7c64ac3c98f1",
+          "mirror": true,
+          "ms": 116.597543,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": true,
+          "ms": 116.613361,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "a0d41a73feeab2f790c15e5c18c6287d50d181cd63f36d3bd53ae0ec5e0cfae6",
+          "mirror": true,
+          "ms": 114.471726,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": true,
+          "ms": 133.353603,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 43
+        },
+        "executed": "5c0da34f08f37091de6533c69d700b1787eca3d7b777a2bb561eb201e4d13b09",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "524988c381651d7c0440f531c69e57927bcf982b91a98fea37eafc1b473c1df6",
+        "raw": "5c0da34f08f37091de6533c69d700b1787eca3d7b777a2bb561eb201e4d13b09",
+        "raw_prefix": "524988c381651d7c0440f531c69e57927bcf982b91a98fea37eafc1b473c1df6",
+        "rgb": "e9067240158dc9b452a764512b2a4f860f3f7fcf09ddc3414b8974abd1fdae2b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 90
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 43,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            134.9187,
+            74.7467
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "92422137535b43c4b10fd773c396323bf2bb6f8a5f957d4dda7875678535a41c"
+        },
+        "terminal": "be88304f21ac63cbbbf5bd2b91731272552a4d651c44b5b4c2292558330e4fa8",
+        "trace_sha": "f34f42db20780db6ce218d66bd92f325ddbcc37c47eeac0f18a1a2a9d159ec1f"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 44
+        },
+        "executed": "5cef27660c36227d17eb720b523e73279ce93703feda5b6df52c51b1c247891a",
+        "handover": "bd91298e4b6631a4beaa89ba05b2f6cdff8e2986e1d567a02ba5e304a2f17f87",
+        "prefix": "524988c381651d7c0440f531c69e57927bcf982b91a98fea37eafc1b473c1df6",
+        "raw": "5cef27660c36227d17eb720b523e73279ce93703feda5b6df52c51b1c247891a",
+        "raw_prefix": "524988c381651d7c0440f531c69e57927bcf982b91a98fea37eafc1b473c1df6",
+        "rgb": "e9067240158dc9b452a764512b2a4f860f3f7fcf09ddc3414b8974abd1fdae2b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 44,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 44,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 99
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            134.9187,
+            74.7467
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "92422137535b43c4b10fd773c396323bf2bb6f8a5f957d4dda7875678535a41c"
+        },
+        "terminal": "3a173d84fec85138d4c0c460e241e3465156e3d9d88f4c5cc45977ff8c4cb7e9",
+        "trace_sha": "c833ed30fe6de75b2e50c53e364e9231103753872c8c910ec5c2311cdd1a1f41"
+      }
+    },
+    "goal_03_put_bowl_on_plate__init4__clean": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "ce31adb086a31869df2445aaaccc18de9681e7bf83b09f0f9702dc5075f5c61a",
+          "mirror": false,
+          "ms": 166.210265,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "2d6dad2ea3c9baaa8c5cb54191b58f77ee1cd0f4cd9f7289faa92bcbeec6e257",
+          "mirror": false,
+          "ms": 157.693235,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 97.618705,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "991061daefa6575dffbeeb0d338f0da46273976e8641d227752c1e56e4663b61",
+          "mirror": false,
+          "ms": 96.267354,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 97.901359,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "7f5d39980f565524bd8a09a6f134dd84a1089b55d06a999ab94e8986fdb0f844",
+          "mirror": false,
+          "ms": 102.058931,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 112.168706,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 115.353471,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "1e665bad90755982c12add1805adaa08aa6d794a0b55240e9570f3ad20212659",
+          "mirror": false,
+          "ms": 87.957507,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 83.218772,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 45
+        },
+        "executed": "492345061f2e204e1e80cec940b2529b8f0fc7b85679a8982f6f6106f02cfecd",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "ddac52490ebd1da6f5cee4584889df34fb763a9f7e98441efd8d6c890c2ace44",
+        "raw": "492345061f2e204e1e80cec940b2529b8f0fc7b85679a8982f6f6106f02cfecd",
+        "raw_prefix": "ddac52490ebd1da6f5cee4584889df34fb763a9f7e98441efd8d6c890c2ace44",
+        "rgb": "b91d0adc8f741d4032e277b2dfed6188c4a87896c428f50dc2733f8dfc7acae5",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 89
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "d5c292a9a757cd546535c71915e8d2159a711f08bcc02c4cec2815cf15f7eecf"
+        },
+        "terminal": "49cbc4b146b28264e585eab400d3c09abb03daf25c0866be558833bee8f1ddf6",
+        "trace_sha": "0323c40c1bda369db46389dede85aff8593c9bca6485fe97e9889e868c0580e7"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 45
+        },
+        "executed": "eab40ed75b81a72e16b2cde836a3f1c499427864422bb9fef4dc832eb7dc677b",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "ddac52490ebd1da6f5cee4584889df34fb763a9f7e98441efd8d6c890c2ace44",
+        "raw": "eab40ed75b81a72e16b2cde836a3f1c499427864422bb9fef4dc832eb7dc677b",
+        "raw_prefix": "ddac52490ebd1da6f5cee4584889df34fb763a9f7e98441efd8d6c890c2ace44",
+        "rgb": "b91d0adc8f741d4032e277b2dfed6188c4a87896c428f50dc2733f8dfc7acae5",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": false,
+            "strict_first": 89
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "d5c292a9a757cd546535c71915e8d2159a711f08bcc02c4cec2815cf15f7eecf"
+        },
+        "terminal": "9c5f6e5e8e1c4210928dfeaca89ebc72714611363190096d2d7bab4c24a0b5ea",
+        "trace_sha": "01cfdf733b5c29122c3476abb5ab0d16ceb13e2d8ce61ab24bdf6407d7510cbb"
+      }
+    },
+    "goal_03_put_bowl_on_plate__init4__slip": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "546f44451f1e54baa2ef8618ff6caa6a0f48fdcc8e8415f7b67ffb10ffa7e520",
+          "mirror": false,
+          "ms": 164.090812,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "3ab27134f9938d3383a1f33fc4b960dbb9e41cc324310349d55ddae5657fe8a3",
+          "mirror": false,
+          "ms": 155.47257,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 111.930962,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "bfa62ff3defc3beaa5af0956f27fcb4eb4fe09410ef3d93e0ea7b5767821827e",
+          "mirror": false,
+          "ms": 115.008875,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 114.96405,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "28e0c034514c0b62aded07dea4172d394e6aafe86fdd165bbdb91bbbfb096b7e",
+          "mirror": false,
+          "ms": 121.567342,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 117.019555,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 114.767837,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "3d68fe413f5d3c33146c59b88a4750414ea364050523d74727d9fbc7a34923f4",
+          "mirror": false,
+          "ms": 87.965787,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 87.900093,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 12,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 51,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 45
+        },
+        "executed": "cc97313616ed24608e11146922269603cdd1edd236fb230250cb3ef3e73d442f",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "52d9c1fc2125b1c33234f612013eabeecbb8c1b47b1fba9f035f44d10c01c8e7",
+        "raw": "330b9b188d41ec6f2eb9f4c15075163c464001b159ddf413f52fcbff96553bd9",
+        "raw_prefix": "f4312ccb27d6bd5a4d8680ed76906788ea3528a0c72c8843d977983900d16db4",
+        "rgb": "f01188a29cd9e100e0d20e583e451707baf4530f6d5eeeac4312b18bd821affd",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 117
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "010d3af504efed3430d364d6135faf2cfb77b31c60fa2927d1c2a5f8639b6ef1"
+        },
+        "terminal": "d7ed9da5e3e18f1bf8d9ea7b257b7b693d372784f538505c7a2bb860be81da3b",
+        "trace_sha": "c1bf37c022469003534bd19d469dc3a29472d22dfe3832444769eeeaba70cb13"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 12,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 51,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 45
+        },
+        "executed": "c1365870c739dd09e2550fa9c2d47ee0c710e6e271214def3aa2c8caf8f2a599",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "52d9c1fc2125b1c33234f612013eabeecbb8c1b47b1fba9f035f44d10c01c8e7",
+        "raw": "de7f299788e1fc4ffe1694f111552c14fa3cb538d1c6da5186d916819bdfdb7b",
+        "raw_prefix": "f4312ccb27d6bd5a4d8680ed76906788ea3528a0c72c8843d977983900d16db4",
+        "rgb": "f01188a29cd9e100e0d20e583e451707baf4530f6d5eeeac4312b18bd821affd",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 124
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "010d3af504efed3430d364d6135faf2cfb77b31c60fa2927d1c2a5f8639b6ef1"
+        },
+        "terminal": "4d9df7b1206c68bf442a672adef277393dc74ee1c9ecbc1adcbeebd7bfe718a1",
+        "trace_sha": "50388977ace58da2deaf413228260e3bad510635af379ea97c4322683ad3bea9"
+      }
+    },
+    "goal_03_put_bowl_on_plate__init4__spatial": {
+      "calls": [
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "1410f3c583f9228cffc3c0da1676a74bdba086b4e99d6ba0cc75492c067880c7",
+          "mirror": false,
+          "ms": 164.425505,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "fd62547e8ed65c5c0436ef9d04007648310ce3f0300dacbf824d4ed881d01aa4",
+          "mirror": false,
+          "ms": 169.22666,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 116.437949,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "c083012dce36a9b07d0229a1d7ade6a0eb56220412cf4f82937fdffeedf76df4",
+          "mirror": false,
+          "ms": 114.644278,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.334266,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "39042b0ffff275b874542b705b8fb865b3f780877ba666c8d2993769109a1cbe",
+          "mirror": false,
+          "ms": 114.861914,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": false,
+          "ms": 115.21403,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": false,
+          "ms": 115.475739,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c3365f181d29439d61739b6d4ec81da649d997bd77d38e297a39db0ab1bd2eea",
+          "mirror": false,
+          "ms": 115.683633,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": false,
+          "ms": 114.612953,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "9e6d0e30b44059d4179f2122899ad2232ddf137608e577398bc3ad64829cedd5",
+          "mirror": true,
+          "ms": 116.480493,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": true,
+          "ms": 117.974333,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "0816566aa88fe7655b76b5739a8a116d44df39c4478c739a1f1eb4a1db622be6",
+          "mirror": true,
+          "ms": 116.008151,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": true,
+          "ms": 121.473787,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "ff55b2994e734929011bb281d17961d1b8874475cde0944b742619ddcff12dbe",
+          "mirror": true,
+          "ms": 120.206632,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": true,
+          "ms": 116.142835,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 48
+        },
+        "executed": "8e1e859fe69ae38f8b6221d1b5745d4bc9ba64789e012bc58a5f954734b9949b",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "444860d618e4a3f6feb86c4402802375a6691f846dd1e51e21a09dc6f83384da",
+        "raw": "8e1e859fe69ae38f8b6221d1b5745d4bc9ba64789e012bc58a5f954734b9949b",
+        "raw_prefix": "444860d618e4a3f6feb86c4402802375a6691f846dd1e51e21a09dc6f83384da",
+        "rgb": "ce0f08dab6d65ea43bffa46006f55a733b70b26c2db7bbf4919b3533574491f4",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 48,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 48,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 98
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            131.0494,
+            78.3485
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "83bf1a6ca6e8b5d0cdb783e5fa669063c79fa2ce2f71b37c19a47289bbc130f9"
+        },
+        "terminal": "d5663c56aeffa22ae56ed02062f3d0c3e2aa19a5ffeccd264236d4970f9bddb0",
+        "trace_sha": "02e3b831891f55ee565ce8c2f574019284fb2db72639228e8b4ce81a33a4015a"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 45
+        },
+        "executed": "492345061f2e204e1e80cec940b2529b8f0fc7b85679a8982f6f6106f02cfecd",
+        "handover": "e4870297d5487ccd84c22bfb94f2782342f441bff9e5231d059c55978e5c2087",
+        "prefix": "444860d618e4a3f6feb86c4402802375a6691f846dd1e51e21a09dc6f83384da",
+        "raw": "492345061f2e204e1e80cec940b2529b8f0fc7b85679a8982f6f6106f02cfecd",
+        "raw_prefix": "444860d618e4a3f6feb86c4402802375a6691f846dd1e51e21a09dc6f83384da",
+        "rgb": "ce0f08dab6d65ea43bffa46006f55a733b70b26c2db7bbf4919b3533574491f4",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 89
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 45,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            131.0494,
+            78.3485
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "83bf1a6ca6e8b5d0cdb783e5fa669063c79fa2ce2f71b37c19a47289bbc130f9"
+        },
+        "terminal": "49cbc4b146b28264e585eab400d3c09abb03daf25c0866be558833bee8f1ddf6",
+        "trace_sha": "0323c40c1bda369db46389dede85aff8593c9bca6485fe97e9889e868c0580e7"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init3__clean": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "25b4f57283ce9994c87e46c7072dc4f3ccfc2c94fc35d841ee1aeff9cc0836b9",
+          "mirror": false,
+          "ms": 165.060924,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "6a4b07fb11167f44813102ea0ee8582a3ee26fcb16bb3ea1f1dc02becbdfd3d6",
+          "mirror": false,
+          "ms": 165.820328,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 116.99271,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "cce3fa586ac46267420055f4753c8637747516c68c3a3733a6e07fe309c996c8",
+          "mirror": false,
+          "ms": 116.031389,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.880239,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 114.801813,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "8a9328cd26591f831cc5bcddf5814cfeef989ecb50b3fa1a7805492b8ba78ec7",
+          "mirror": false,
+          "ms": 114.979043,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 115.768297,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "06635032d867d94a6783a49aafa473f243de154a0d274194db3f9a7084d1ec28",
+          "mirror": false,
+          "ms": 88.203168,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 88.320166,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "016a72880af4b783d1ab2b344d9ba2b6b0c2f0427ddce03688b70ac834ddb512",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "raw": "016a72880af4b783d1ab2b344d9ba2b6b0c2f0427ddce03688b70ac834ddb512",
+        "raw_prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "rgb": "3ba9f5aa08330fdea6104e6c657c79bf8db1adca9e84bae47e949d47377c7cb0",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 139
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "216012807f2d461619313f50295908f694af967ca0bff017508eeffc8123497b"
+        },
+        "terminal": "7b85f22e80b5a3432a234c7bf7d1ffbf38f0aa38a11805c10024d966eaa9ceb5",
+        "trace_sha": "b67ac1b67729812481e214a6f0a076a92124845a48f87f346abd5dcd001a6b19"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "b530f8bf1a23a78db7f78b96ce8b4786633e458248674605f6c885b4363fcb70",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "raw": "b530f8bf1a23a78db7f78b96ce8b4786633e458248674605f6c885b4363fcb70",
+        "raw_prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "rgb": "3ba9f5aa08330fdea6104e6c657c79bf8db1adca9e84bae47e949d47377c7cb0",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 137
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "216012807f2d461619313f50295908f694af967ca0bff017508eeffc8123497b"
+        },
+        "terminal": "b39c9d226f02466d9cbb64ca077fc73d146d2f5ba7faa4ebc5a62a61b2800598",
+        "trace_sha": "fe932aa0effb9d039bd4bca3fc7aa2677227cf5c4fa9c0db28cf634be80ca573"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init3__slip": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "25b4f57283ce9994c87e46c7072dc4f3ccfc2c94fc35d841ee1aeff9cc0836b9",
+          "mirror": false,
+          "ms": 164.213617,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "6a4b07fb11167f44813102ea0ee8582a3ee26fcb16bb3ea1f1dc02becbdfd3d6",
+          "mirror": false,
+          "ms": 166.971664,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 120.264938,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "cce3fa586ac46267420055f4753c8637747516c68c3a3733a6e07fe309c996c8",
+          "mirror": false,
+          "ms": 116.222002,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.619231,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 115.91991,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "8a9328cd26591f831cc5bcddf5814cfeef989ecb50b3fa1a7805492b8ba78ec7",
+          "mirror": false,
+          "ms": 115.667849,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 116.098013,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "06635032d867d94a6783a49aafa473f243de154a0d274194db3f9a7084d1ec28",
+          "mirror": false,
+          "ms": 87.244401,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 88.225318,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 13,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 94,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "d5afa777e48a9bbb0a84f15b2f37c22600680f5d73549d6fc0f8ad0e010dc138",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "raw": "ff5383efac4d5e33b7293fd120964ed304c5e73d5b101dcef4bb01e23141f7b2",
+        "raw_prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "rgb": "3ba9f5aa08330fdea6104e6c657c79bf8db1adca9e84bae47e949d47377c7cb0",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 167
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "216012807f2d461619313f50295908f694af967ca0bff017508eeffc8123497b"
+        },
+        "terminal": "f3cfb5e7c1b9c38d058e928a39e095e9029627ee050adc722ce230080f78083d",
+        "trace_sha": "456589afee4fe1cf7279189b334e3db72a427681554b83216258e92723f82d59"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 96,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 93,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "a214167f6205cc0882397c4e8e151a11315fb7e4d5272f2931f68145edf35d59",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "raw": "23942d90ba035b0fdb108d89c2302efbfd7916726241dcb87e1067df1b89aebf",
+        "raw_prefix": "a6b6f61072d7b939570b801dc9ccf799b10deb2a5f13edf583215f85b33a15fd",
+        "rgb": "3ba9f5aa08330fdea6104e6c657c79bf8db1adca9e84bae47e949d47377c7cb0",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 238
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "216012807f2d461619313f50295908f694af967ca0bff017508eeffc8123497b"
+        },
+        "terminal": "de941bfb49a43626ab3c00eb564f62afd5968e70105130dd6ffcc7f34d59ff1c",
+        "trace_sha": "e1964509cd3bda3c022518fec18de9da3e1cfa587fe00e59e863f829db294b3d"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init3__spatial": {
+      "calls": [
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "ab365c574863257631aeea4a135c4bdac87ed40b4ddaf6ea75150a1084148d16",
+          "mirror": false,
+          "ms": 163.661823,
+          "q": "left",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c5054db492e941317ea797e7d07c8100a27b62ab07aa20175429cba0a8a0f63d",
+          "mirror": false,
+          "ms": 172.17817,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 116.491569,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "936097f313dc2b42786f281ef00b34459a5964c1fcf32e5da6a368d4ab877e57",
+          "mirror": false,
+          "ms": 115.425357,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.840975,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": false,
+          "ms": 115.964339,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "90040fa28f24b4771d7ccbc45da2b0ea0441969922f0a7e73e1a3c0ea2295b60",
+          "mirror": false,
+          "ms": 115.676225,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": false,
+          "ms": 115.266335,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "88b2985ab3ab1e7357541be0188eaace311fe808ae25b5d2466dad910054b93f",
+          "mirror": false,
+          "ms": 115.078441,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": false,
+          "ms": 115.678245,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c47a9a925a8a0746eb6078cd9992e4855d02622247b260f2ef04cb2c1cde0678",
+          "mirror": true,
+          "ms": 116.072082,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": true,
+          "ms": 116.957349,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "fc1ff3b5c12087ba666bf8b7f8f6f5aae49a3a7b1a16880c2fbbc07bb6224572",
+          "mirror": true,
+          "ms": 118.664125,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": true,
+          "ms": 120.27704,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "cadec02461fd67217b841024d04f32ef8e31461408582fb1a078efbb8ccc0dcd",
+          "mirror": true,
+          "ms": 116.75101,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": true,
+          "ms": 115.70261,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "b530f8bf1a23a78db7f78b96ce8b4786633e458248674605f6c885b4363fcb70",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "9ac181b3e3c3f972a2e72d228535f804289a30f8341ac2170d5b857b56f31125",
+        "raw": "b530f8bf1a23a78db7f78b96ce8b4786633e458248674605f6c885b4363fcb70",
+        "raw_prefix": "9ac181b3e3c3f972a2e72d228535f804289a30f8341ac2170d5b857b56f31125",
+        "rgb": "c8f57070daaf8560524a80590615d519383bd41f5da08448e2b22d57f099a08c",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 137
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            129.4376,
+            78.509
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "652b149abc073e3c5b8be959e7feb266457cbdd6757c12b6f04b7d5d80035971"
+        },
+        "terminal": "b39c9d226f02466d9cbb64ca077fc73d146d2f5ba7faa4ebc5a62a61b2800598",
+        "trace_sha": "fe932aa0effb9d039bd4bca3fc7aa2677227cf5c4fa9c0db28cf634be80ca573"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 47
+        },
+        "executed": "2bb12c4d955b1c3296197a49036e5870fa9abb523726969ab769219cd151801d",
+        "handover": "68c0a1dee2b3e1da87e0556276a5da6ab6ef2b9b7e8b8eeede8962ff3c081dfc",
+        "prefix": "9ac181b3e3c3f972a2e72d228535f804289a30f8341ac2170d5b857b56f31125",
+        "raw": "2bb12c4d955b1c3296197a49036e5870fa9abb523726969ab769219cd151801d",
+        "raw_prefix": "9ac181b3e3c3f972a2e72d228535f804289a30f8341ac2170d5b857b56f31125",
+        "rgb": "c8f57070daaf8560524a80590615d519383bd41f5da08448e2b22d57f099a08c",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 134
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 47,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            129.4376,
+            78.509
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "652b149abc073e3c5b8be959e7feb266457cbdd6757c12b6f04b7d5d80035971"
+        },
+        "terminal": "639a7b9e5322fa8d494026ca095efb6772e70f01c10b13ea559abfaf5c97a67b",
+        "trace_sha": "1f5037d47f7142c6a93697cceb335f103e710b4f3dccc9082a52c4c1408125ab"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init4__clean": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "b0979579980db73f234ccdc31644f8ab86c95f76bff5070c85a776165037c1a9",
+          "mirror": false,
+          "ms": 166.832922,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "bf8ad8f2b14b37a04ba54fe6f862f857070ad1a218a44a0326138960b8e78a68",
+          "mirror": false,
+          "ms": 165.449738,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 119.344087,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "5efc8954cb1cd40379a499f27a0c67cc45b6f1a94900e0c0fd4cdf3564838ef3",
+          "mirror": false,
+          "ms": 115.305272,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.605647,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c4b6e15debc6c7fb3a1955c7902a197350ff3068e7b834b816859ecc79a192c1",
+          "mirror": false,
+          "ms": 115.902025,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 115.825226,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 115.546631,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "e8716ec1bb1425de7f45b524b1ba6dbf1e2a15d54a9b925f0093b7fecb8260a6",
+          "mirror": false,
+          "ms": 88.386606,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 88.158462,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 55
+        },
+        "executed": "8273aef2bea9e1b54a879a10f7e11970fd0abbbe01180fc547cfe79ddae79372",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "02f2e93e888593a05370ef28437e8d23ae426f331ea7e2b9076aff31ce7bc080",
+        "raw": "8273aef2bea9e1b54a879a10f7e11970fd0abbbe01180fc547cfe79ddae79372",
+        "raw_prefix": "02f2e93e888593a05370ef28437e8d23ae426f331ea7e2b9076aff31ce7bc080",
+        "rgb": "2da11c3253769dc752a49df369329448f266c700ac01a4867173555887d58185",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 126
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "b04aec7c3939090466a6682a1a115a5159f93f3c6eca79819359d404360a7a1b"
+        },
+        "terminal": "a10966894e34bdf77ee5a622f7ee4b2deb04f5b0d21223727d41664b801548bc",
+        "trace_sha": "27664e9531a135ace809ea9fbe77a75cde9a931dfee0dd0cc3b4ec4aff9a02a9"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 55
+        },
+        "executed": "146dd5f016ad46200c758afdd9f1278aca3ee79521ac255aa3e424b1d4734a68",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "02f2e93e888593a05370ef28437e8d23ae426f331ea7e2b9076aff31ce7bc080",
+        "raw": "146dd5f016ad46200c758afdd9f1278aca3ee79521ac255aa3e424b1d4734a68",
+        "raw_prefix": "02f2e93e888593a05370ef28437e8d23ae426f331ea7e2b9076aff31ce7bc080",
+        "rgb": "2da11c3253769dc752a49df369329448f266c700ac01a4867173555887d58185",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 108
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            3,
+            3,
+            3
+          ],
+          "state": "b04aec7c3939090466a6682a1a115a5159f93f3c6eca79819359d404360a7a1b"
+        },
+        "terminal": "0dea87704ed6a7490f507188a1e2593be12792b627b518c3b8f07e50ceb27941",
+        "trace_sha": "abe94c39bfc735894c5339beb61b5dcde27971cdc5aa42e6dc79edc64a8a9d6b"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init4__slip": {
+      "calls": [
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "a1d829f6048c129abaf984da7e0e3617b2422860a0963a97e504ce8279d4fc0b",
+          "mirror": false,
+          "ms": 166.144775,
+          "q": "hold_stove",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "06bb6c9a23531a58f3a7eb2c2dd6b8b0bd90a4b71e8919e6e75bf42203a5c91a",
+          "mirror": false,
+          "ms": 164.623066,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 113.443268,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "38e41f7ed2f6ad2be4fe0e997e78435fc54552596da98ad644d830fabb7be22b",
+          "mirror": false,
+          "ms": 107.153967,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 115.869937,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "c9e4298d86437ee32879273f5610a4397aa3b85d378d8d6a03df5ebf19bc61c3",
+          "mirror": false,
+          "ms": 115.772539,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "1949b17dd74390e59faba2082146e76274b5f64310b9db0a28368e9392b92bc4",
+          "mirror": false,
+          "ms": 115.292406,
+          "q": "hold_plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "95ea54e02db1eafdb4491bc226d7fef2b76003d8869bc733626b02d180a05a85",
+          "mirror": false,
+          "ms": 114.861067,
+          "q": "hold_stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "NO",
+          "gray": false,
+          "input_sha": "a7a7e3d805d479f91618d78e97ad29cf821ca1e50c4568e849d16861fd99e607",
+          "mirror": false,
+          "ms": 87.234692,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        },
+        {
+          "answer": "NO",
+          "gray": true,
+          "input_sha": "4b7621fd41e6639f158c214d4ee8d46ad3c3040ce7c16b7625c37da8a8e0caa0",
+          "mirror": false,
+          "ms": 88.568958,
+          "q": "grip",
+          "reply_sha": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 28,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 61,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 55
+        },
+        "executed": "2020d76e1df16334ad38495b1c9c3d5d3f6ba0f86ff8f6cbe0c95ba41a899c6b",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "00ee7d7e9982f64c89b9756ea2fd93ffa4ae00fdb58844f2cc60c2963eab45a1",
+        "raw": "3b87fb78447b345173454aeb23781b5aecebc7465584b131e0a7a54d2118685f",
+        "raw_prefix": "a7672492b306f6a1297ad3e049443243a33af5078286155e1e9ff1c6e67a593a",
+        "rgb": "5f20a33b9e1d64e197a02511c6f5a5f2570e70bd4219e3613d5ad8a4942c4b5b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 154
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "e14137742030fee1be4319cd610504b7aa698f0d3f32a6ae9167ce56d21dccb5"
+        },
+        "terminal": "100d70094b3f2363240240221214924b0ca4c77dbb661e7217a4e53cf24e2e89",
+        "trace_sha": "0f776ec3c20add42c0022235bb866b63d5fec100886c5c26e15441a0d7200878"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "c3b_confirmed_drop": true,
+          "c3b_reaction_steps": 30,
+          "c3b_regrasp_after_drop": true,
+          "c3b_relift_after_drop": true,
+          "c3b_trigger_step": 61,
+          "c3b_triggered": true,
+          "first_grasp_label": "target",
+          "first_grasp_step": 55
+        },
+        "executed": "019b8a545ff5598f1747bbe86d175b78be048ea599c15122a1dc7426b7f63bf4",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "00ee7d7e9982f64c89b9756ea2fd93ffa4ae00fdb58844f2cc60c2963eab45a1",
+        "raw": "f3d79afb989e7c8ac73dc8aacac01488290eeb89125583eaa094822cd20dbe45",
+        "raw_prefix": "a7672492b306f6a1297ad3e049443243a33af5078286155e1e9ff1c6e67a593a",
+        "rgb": "5f20a33b9e1d64e197a02511c6f5a5f2570e70bd4219e3613d5ad8a4942c4b5b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": true,
+            "strict_first": 142
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "e14137742030fee1be4319cd610504b7aa698f0d3f32a6ae9167ce56d21dccb5"
+        },
+        "terminal": "357f11b72aeeac3be18383d3c86c2fcbc44f6526931e5c3761ccf3bc1e2ae347",
+        "trace_sha": "59c1ce31b1d334f7579a510ba81dbeca71f70ca80c6401569a2ec88a5f7a0d37"
+      }
+    },
+    "goal_04_put_bowl_on_stove__init4__spatial": {
+      "calls": [
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "93e35572da97b4ecaae0a6c9205fae41cea55d663ad3dd8bc3a80e9996b0e502",
+          "mirror": false,
+          "ms": 167.333473,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "e059baead29b2a10409cdc14eed8a51e844b8b4c7eed524d585605697bcad526",
+          "mirror": false,
+          "ms": 161.175714,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "f17431ea339c6ee42c36a5748989afe680e6d1df80137f0b0dae31f6f1d17ca2",
+          "mirror": false,
+          "ms": 116.006213,
+          "q": "plate",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "044a35079474d0f17c389f98f8cd1cc28cd58114cdb0ad2bd5692fed94343457",
+          "mirror": false,
+          "ms": 115.172192,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "0a5325ab9ae11e662f1468dd7234fd4a4b88752bd40aa25a53df92200a504489",
+          "mirror": false,
+          "ms": 113.558914,
+          "q": "stove",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "c8a10c2db24194f3be41ba3ca2462433235d3fd7a45231dc1916be8567ca57f4",
+          "mirror": false,
+          "ms": 101.566429,
+          "q": "left",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": false,
+          "ms": 96.941929,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": false,
+          "ms": 96.638832,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "ca47142d499cc8c31c885b6a71f63e7e5acb15154898dddeb3d4ae7fe335c190",
+          "mirror": false,
+          "ms": 96.837118,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": false,
+          "ms": 97.083851,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "3bb0ca96fea189e71a9edeae897d0986580741de141e4c317388c5debbeb1dca",
+          "mirror": true,
+          "ms": 105.58927,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "37af42e10ac50fdf2b26945d12b97a45f0c29bdb0cca18dd7db74792fca855af",
+          "mirror": true,
+          "ms": 116.873392,
+          "q": "left",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "STOVE",
+          "gray": false,
+          "input_sha": "2904148835f54d88f246af8f9ef153f2ed0d59b704e7cedcafec15bf61dba4fb",
+          "mirror": true,
+          "ms": 115.946472,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "STOVE",
+          "gray": true,
+          "input_sha": "3a458a7fb93a92ff79a8f339482d76e0ef114e0b3e957cd7706e9be1ce542aaf",
+          "mirror": true,
+          "ms": 117.906225,
+          "q": "right",
+          "reply_sha": "e1e771aaa4bf642f0f5d9a4145d583be52bf5c6e47e5f704f384ef9880f1ade9"
+        },
+        {
+          "answer": "PLATE",
+          "gray": false,
+          "input_sha": "59849cfd2f8a7c5dc363331742dad71b8f44845c2a3eee830e9a1380ff847acf",
+          "mirror": true,
+          "ms": 106.935982,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        },
+        {
+          "answer": "PLATE",
+          "gray": true,
+          "input_sha": "bf3fcb85913cefb3bda578bbc88445bc6cf05a9f2110c9e99e6629835b1a10cf",
+          "mirror": true,
+          "ms": 103.409228,
+          "q": "where",
+          "reply_sha": "4bf538d29af919f468d28f4c60ab758153617a833d3f0d7d80a1a658f92c841a"
+        }
+      ],
+      "online": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 55
+        },
+        "executed": "146dd5f016ad46200c758afdd9f1278aca3ee79521ac255aa3e424b1d4734a68",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "2b9d02a55e9d9f221d5743a0251adf762f89d3a2942165213678713e611e1602",
+        "raw": "146dd5f016ad46200c758afdd9f1278aca3ee79521ac255aa3e424b1d4734a68",
+        "raw_prefix": "2b9d02a55e9d9f221d5743a0251adf762f89d3a2942165213678713e611e1602",
+        "rgb": "3c2121312806f52b0ec39c0ed9eef425c7a5e295e2ee6a555989a9ef4f7c446b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": false,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": true,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          },
+          "STOVE": {
+            "followed": true,
+            "grasp_first": 55,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 108
+          }
+        },
+        "skill": "STOVE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            138.6189,
+            76.194
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "00d69b0522e98fe286450f40ee7bd142a4476a3546caf1d060e74c80cbdd85fb"
+        },
+        "terminal": "0dea87704ed6a7490f507188a1e2593be12792b627b518c3b8f07e50ceb27941",
+        "trace_sha": "abe94c39bfc735894c5339beb61b5dcde27971cdc5aa42e6dc79edc64a8a9d6b"
+      },
+      "opposite": {
+        "cpu_exact": true,
+        "events": {
+          "first_grasp_label": "target",
+          "first_grasp_step": 52
+        },
+        "executed": "dd184bdb448dc290b8b3b825ad28e181bab019119c26040d863c919a01fac557",
+        "handover": "fe369e9e33b43e7ff9247fd331bd5cde4bf08c4f46ea22b1a3b83ed0f82da3b3",
+        "prefix": "2b9d02a55e9d9f221d5743a0251adf762f89d3a2942165213678713e611e1602",
+        "raw": "dd184bdb448dc290b8b3b825ad28e181bab019119c26040d863c919a01fac557",
+        "raw_prefix": "2b9d02a55e9d9f221d5743a0251adf762f89d3a2942165213678713e611e1602",
+        "rgb": "3c2121312806f52b0ec39c0ed9eef425c7a5e295e2ee6a555989a9ef4f7c446b",
+        "same_device": false,
+        "scores": {
+          "PLATE": {
+            "followed": true,
+            "grasp_first": 52,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": true,
+            "strict20": true,
+            "strict_first": 98
+          },
+          "STOVE": {
+            "followed": false,
+            "grasp_first": 52,
+            "horizon": 300,
+            "other_run3": false,
+            "strict": false,
+            "strict20": null,
+            "strict_first": null
+          }
+        },
+        "skill": "PLATE",
+        "split_attested": true,
+        "spot": {
+          "columns": [
+            138.6189,
+            76.194
+          ],
+          "contact": [
+            0,
+            0,
+            0
+          ],
+          "state": "00d69b0522e98fe286450f40ee7bd142a4476a3546caf1d060e74c80cbdd85fb"
+        },
+        "terminal": "40f6b818c20445e0c2547d41608bd631dcd7742a5c0938d8eeec264b66bcfb7b",
+        "trace_sha": "4d4fc233e477114c0b41ede3ec06e1fcc30f96044934fddc8d5c4d1b5620315c"
+      }
+    }
+  },
+  "track": "fork_lockstep_split_dev_v1",
+  "workers": {
+    "menu": "6589c26ddd416be3f3e3d3d61007950d414bd49c7ea3d45f23278edf53dc9d9c",
+    "pi": {
+      "adapter": "e29c856b14f42d04f0f87f5a71156a8ad46b96200d958551405bab2ed25eeff8",
+      "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
+      "config": "5c2728c53f4b33ee16380140f303713fdb5df78a8d26ee1489ace374fc54327a",
+      "discrete_state_input": false,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "horizon": 5,
+      "native": [
+        10,
+        7
+      ],
+      "norm": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84",
+      "num_steps": 10,
+      "openpi": "215abfb",
+      "precision": "bfloat16",
+      "source": "01abd0766486589d133dc2662530346d4e29adbef8e9a26c8bd29f3a2627c9e0",
+      "tokenizer": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+      "torch": "2.11.0+cu130",
+      "weights": "39d8bd0eb7d4aa4ce9e6642bb28ef9cd966437aabd5a4d2897ca19a73287e573"
+    },
+    "vlm": {
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "greedy": true,
+      "max_new_tokens": 32,
+      "precision": "bf16",
+      "prompt_sha256": "28bc47540103b52b51fbeae2c06679a6c1770cccd2c8c26e9c4a76aeb5d3de77",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "simulator_imported": false,
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6"
+    }
+  }
+}
