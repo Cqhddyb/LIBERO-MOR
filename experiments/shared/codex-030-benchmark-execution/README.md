@@ -178,3 +178,16 @@ This is one paired SmolVLA smoke rerun. Both action hashes, handovers, exact ter
 | Rebound | 53 / 55 / 63 | 89 | 94, same attempt | No |
 
 The original succeeded despite a contact break. The rebound completed an uninterrupted measured path to disengagement, achieved ten strict frames by step 101 and held another 20, but touched the bowl in four of the last ten frames. A single uninterrupted path is **neither required nor sufficient** for these observed outcomes. Neither row identifies intent, general skill, or a mechanism. Legacy runs still return `not_observed` for motion.
+
+## Training coverage versus a visual-language connection: matched inputs
+
+See the [preregistered comparison](factor_protocol.md) and run `python experiments/shared/codex-030-benchmark-execution/dev_corpus.py` to verify the **assignment and receipt summary**, not to regenerate images. We use only the 60 training-pool source keys. Paired demonstrations have both target requests, start at home and last 235 ticks. A fixed hash assigns ten groups per source to layout replacement. We collected the union, not duplicate videos:
+
+| Condition | Original / swapped episodes | Total frames | Per target | Distinct action sequences within condition |
+|---|---:|---:|---:|---:|
+| D0 | 120 / 0 | 28,200 | 40 each | 120 |
+| D1 | 60 / 60 | 28,200 | 40 each | 120 |
+
+The two conditions intentionally share 60 original episodes. All **180** distinct trajectories passed private action-only CPU replay, including every physics state, object finger mask and predicate digest. These are privileged teacher demonstrations, **not policy results**. `dev_corpus.json` contains only indices, counts and fingerprints. The private training inputs contain two RGB views and eight sensor values plus the supervised actions. The prompt is generated from one of three target indices. No evaluator features are policy inputs.
+
+**Precision matters.** The external worker casts the individual pose arrays to float32 before converting the quaternion to axis-angle. On 68/180 handovers this is not bitwise equivalent to computing `state8` directly from the simulator arrays. Both conventions passed the within-group equality check; training and evaluation must both use the worker convention. The raw and transported digests are not interchangeable.
