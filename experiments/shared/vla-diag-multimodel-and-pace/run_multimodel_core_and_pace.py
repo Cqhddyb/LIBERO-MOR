@@ -40,7 +40,7 @@ from pace_engine import (  # noqa: E402
     PaceClosedLoopControllerAdapter,
     aggregate_pace_tracks,
 )
-from expansion_contract import NATIVE, MANIFEST_HASH, check_gate, check_manifest  # noqa: E402
+from expansion_contract import NATIVE, MANIFEST_HASH, check_gate, check_manifest, resolve_egl_device  # noqa: E402
 from policy_ipc_worker import SubprocessPolicyClient  # noqa: E402
 from run_feasibility_audit import load_task_assets, run_pure_cpu_subprocess_replay  # noqa: E402
 
@@ -395,7 +395,9 @@ def main() -> int:
 
     # Set simulator EGL GPU binding before MuJoCo creates its offscreen context
     os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
-    os.environ["MUJOCO_EGL_DEVICE_ID"] = str(args.gpu)
+    egl_id = resolve_egl_device(args.gpu) if args.model_id in NATIVE else args.gpu
+    os.environ["MUJOCO_EGL_DEVICE_ID"] = str(egl_id)
+    route = {"method": "EGL_CUDA_DEVICE_NV", "cuda_physical_index": args.gpu, "egl_index": egl_id}
     os.environ["MUJOCO_GL"] = "egl"
     os.environ["PYOPENGL_PLATFORM"] = "egl"
     os.environ["__GL_THREADED_OPTIMIZATIONS"] = "0"
@@ -434,12 +436,17 @@ def main() -> int:
                     gate["reset_determinism_max_abs_diff"] != 0 or gate["mujoco_imported_in_worker"] or
                     any(gate[k] != client.worker_info[k] for k in keys)):
                 raise RuntimeError("Gate 0.3 is missing or does not match the current worker")
+            if gate.get("device_route", {}).get("method") != route["method"]:
+                raise RuntimeError("Expected an aligned-device gate")
             client.run_binding = {
+                "device_route": route,
                 "gate_sha256": hashlib.sha256(gate_bytes).hexdigest(), "gpu_name": client.worker_info["gpu_name"],
                 "shard_id": args.shard_id, "num_shards": args.num_shards, "mode": args.mode,
             }
         if args.mode == "gate03":
-            rep = run_gate03_audit(client, contract, egl_gpu_id=args.gpu)
+            rep = run_gate03_audit(client, contract, egl_gpu_id=egl_id)
+            if args.model_id in NATIVE:
+                rep["device_route"] = route
             out_p = args.out_dir / f"gate03_{args.model_id}.json"
             # Publish the gate only after a clean worker shutdown (below).
         elif args.mode == "core560":
@@ -454,7 +461,7 @@ def main() -> int:
                 num_shards=args.num_shards,
                 shard_id=args.shard_id,
                 scratch_dir=scratch,
-                egl_gpu_id=args.gpu,
+                egl_gpu_id=egl_id,
             )
             print(json.dumps(info, sort_keys=True))
         else:
@@ -465,7 +472,7 @@ def main() -> int:
                 out_p,
                 num_shards=args.num_shards,
                 shard_id=args.shard_id,
-                egl_gpu_id=args.gpu,
+                egl_gpu_id=egl_id,
             )
             print(json.dumps(info, sort_keys=True))
     except BaseException:

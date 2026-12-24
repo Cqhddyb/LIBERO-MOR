@@ -1,7 +1,9 @@
 """Fail-closed checks for the two extension policies and the tool agent only."""
 from __future__ import annotations
 
+import ctypes as ct
 import hashlib
+import os
 import json
 from pathlib import Path
 
@@ -89,3 +91,38 @@ def check_gate(model, info, chunks):
     for name, value in [('proprio', state), ('wrist', wrist), ('language', language), ('agentview', external)]:
         if np.array_equal(a, value):
             raise ValueError(f'No measured response to {name} perturbation')
+
+
+def _egl_cuda_ordinals():
+    """Enumerate EGL ordinals under the *same* visibility mask as the worker."""
+    egl = ct.CDLL('libEGL.so.1')
+    egl.eglGetProcAddress.restype = ct.c_void_p
+    egl.eglGetProcAddress.argtypes = [ct.c_char_p]
+
+    def proc(name, *args):
+        addr = egl.eglGetProcAddress(name)
+        if not addr:
+            raise RuntimeError(f'Missing EGL function {name!r}')
+        return ct.CFUNCTYPE(ct.c_uint, *args)(addr)
+
+    query = proc(b'eglQueryDevicesEXT', ct.c_int, ct.POINTER(ct.c_void_p), ct.POINTER(ct.c_int))
+    attrib = proc(b'eglQueryDeviceAttribEXT', ct.c_void_p, ct.c_int, ct.POINTER(ct.c_ssize_t))
+    count = ct.c_int()
+    if not query(0, None, ct.byref(count)) or count.value < 1:
+        raise RuntimeError('No EGL devices')
+    devices = (ct.c_void_p * count.value)()
+    if not query(len(devices), devices, ct.byref(count)) or count.value != len(devices):
+        raise RuntimeError('Incomplete EGL enumeration')
+    cuda = ct.c_ssize_t()
+    # EGL_CUDA_DEVICE_NV (0x323A). Skip software and non-CUDA devices.
+    return {i: cuda.value for i, dev in enumerate(devices) if attrib(dev, 0x323A, ct.byref(cuda))}
+
+
+def resolve_egl_device(gpu):
+    """Called before the first simulator import; never infer EGL order from PCI order."""
+    if gpu < 0 or os.environ.get('CUDA_VISIBLE_DEVICES') != str(gpu):
+        raise ValueError('Expected exactly the selected CUDA device')
+    mapping = _egl_cuda_ordinals()
+    if len(mapping) != 1 or list(mapping.values()) != [0]:
+        raise RuntimeError(f'Cannot uniquely bind EGL to visible cuda:0: {mapping}')
+    return next(iter(mapping))

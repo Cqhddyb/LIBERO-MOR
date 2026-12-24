@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import os
 import socket
 import subprocess
 import tempfile
@@ -9,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from expansion_contract import PINS, check_gate, checked_chunk, camera_pair, verify_snapshot
+from expansion_contract import PINS, check_gate, checked_chunk, camera_pair, verify_snapshot, resolve_egl_device
 from policy_ipc_worker import SubprocessPolicyClient
 
 
@@ -96,3 +97,15 @@ class TestExpansion(unittest.TestCase):
                 self.assertEqual(client._sock.fileno(), -1)
                 self.assertEqual(client.proc.kill.called, rc is None)
                 self.assertEqual(client.proc.wait.call_count, 2 if rc is None else 1)
+
+    @patch.dict(os.environ, CUDA_VISIBLE_DEVICES='5')
+    @patch('expansion_contract._egl_cuda_ordinals')
+    def test_cuda_index_is_not_the_egl_index(self, query):
+        query.return_value = {6: 0}
+        self.assertEqual(resolve_egl_device(5), 6)
+        with self.assertRaises(ValueError):
+            resolve_egl_device(6)
+        for missing_or_ambiguous in ({}, {5: 1}, {1: 0, 2: 0}, {5: 0, 6: 1}):
+            query.return_value = missing_or_ambiguous
+            with self.assertRaises(RuntimeError):
+                resolve_egl_device(5)
