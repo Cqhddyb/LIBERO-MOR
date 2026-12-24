@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import core_recount
 import external_projection as external
 import factor_statistics as factor
 import motion_projection as motion
@@ -94,12 +95,15 @@ def supplemental(tag,doc,external_doc):
     if tag=='03':
         card,stage = external.rebuild(doc)
         motion.require_core(card)
-        return dict(card=card['card_sha256'],episodes=stage['n'],clean=stage['by_probe']['s0']['strict'],
+        return dict(independent_count_sha256=core_recount.check(doc,card,stage),
+                    card=card['card_sha256'],episodes=stage['n'],clean=stage['by_probe']['s0']['strict'],
                     task_coverage=card['diagnostics']['tasks_at_least_1_to_5'])
     if tag=='05d':
         need(external_doc is not None,'Motion repeat requires the original')
         result = motion.repeat_report(external_doc,doc)
-        return dict(matched=result['changes']['common'],additional_independent_trials=0,
+        repeated = result['repeat']
+        return dict(independent_count_sha256=core_recount.check(doc['base'],repeated['card'],repeated['stages']),
+                    matched=result['changes']['common'],additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
         path = HERE/'factor_training.json'
@@ -109,7 +113,10 @@ def supplemental(tag,doc,external_doc):
                     conditional_responses={k:v['gate']['response'] for k,v in primary.items()},
                     causal_attribution=result['attribution'])
     need(tag=='09b','Unknown panel')
-    changes = motion.changes_report(doc)['changes']
+    reports = motion.changes_report(doc)
+    changes = reports['changes']
+    for arm,record in doc['policies'].items():
+        core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
     return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict']) for k,v in changes.items()}
 
 
