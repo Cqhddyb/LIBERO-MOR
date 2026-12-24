@@ -1,210 +1,102 @@
-#!/usr/bin/env python3
-"""Build the CPU-only anonymous reproduction package for the VLA-Diag paper.
-
-The package is deliberately artifact-first: it contains committed tables, figures,
-audit scripts, and tests, but no checkpoints, private paths, simulator caches, or
-sealed-task payloads. The build refuses to proceed when the paper claim audit fails.
-"""
+"""Assemble the pinned anonymous score-reconstruction package (no repo traversal)."""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import shutil
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
 import sys
+import tempfile
 import zipfile
-from pathlib import Path
-from typing import Any
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verify_paper_claims_and_repro import ROOT, check_release
+from paper_release import assemble, read
+from paper_replay import digest, encoded, require
 
-from verify_paper_claims_and_repro import ROOT, verify
-
-
-PUBLIC_FILES = (
-    "EXPERIMENT_PLAN.md",
-    "scripts/verify_paper_claims_and_repro.py",
-    "scripts/build_anonymous_repro_package.py",
-    "scripts/render_cross_model_figure4.py",
-    "tests/test_paper_claims_and_repro.py",
-    "paper/README.md",
-    "paper/main.tex",
-    "experiments/shared/vla-diag-four-suite-core-probes/README.md",
-    "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
-    "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json",
-    "experiments/shared/vla-diag-known-fault-calibration/README.md",
-    "experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json",
-    "experiments/shared/vla-diag-known-fault-calibration/confusion_matrix_9x9.csv",
-    "experiments/shared/vla-diag-known-fault-calibration/figure3_blind_calibration_confusion.svg",
-    "experiments/shared/vla-diag-multimodel-and-pace/README.md",
-    "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
-    "experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.csv",
-    "experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.md",
-    "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv",
-    "experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.md",
-    "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg",
-    "experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg",
-    "experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg",
-    "experiments/shared/vla-diag-multimodel-and-pace/rank_stability_audit.json",
-    "experiments/shared/vla-diag-stage8-13arm-audit/README.md",
-    "experiments/shared/vla-diag-stage8-13arm-audit/build_stage8_13arm_audit.py",
-    "experiments/shared/vla-diag-stage8-13arm-audit/stage8_13arm_unified_audit.json",
-    "experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv",
-    "experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.md",
-)
+PRIVATE = re.compile(r'(?i)(?:[a-z]:[\\/]|/(?:home|Users|data|mnt|scratch|tmp)/|\b(?:4090|5090|6000D|H20)-\d+'
+                     r'|libero-mor|roboparty|junhanpro|codex[-_ ]?\d*|claude-\d+|gemini|github\.com|\.git/'
+                     r'|\b(?:hf_|gh[pousr]_)[a-zA-Z0-9]{15,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\b\S+@\S+\.\w+|\bssh\s)')
 
 
-PAPER_BINDINGS = (
-    {
-        "id": "Table 1",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/table1_multidim_capabilities.csv"],
-        "claim": "Eight-model multidimensional diagnostic card matrix.",
-    },
-    {
-        "id": "Table 2",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/table2_stage7_pace_closed_loop.csv"],
-        "claim": "Stage 7 lockstep versus Pace-Budgeted paired closed-loop results.",
-    },
-    {
-        "id": "Table 3",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-stage8-13arm-audit/table3_stage8_13arm_full.csv"],
-        "claim": "All 13 Stage 8 arms, clean retention, recovery, contact hygiene, and dual gate.",
-    },
-    {
-        "id": "Figure 1",
-        "status": "BLOCKED",
-        "artifacts": [],
-        "claim": "The plan calls for the pi0-fast original-layout versus swapped-layout contrast.",
-        "note": "No current committed figure artifact is bound to this exact claim; do not reuse the old outline's number without a source artifact.",
-    },
-    {
-        "id": "Figure 2",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg"],
-        "claim": "Diagnostic Card overview and multidimensional capability view.",
-    },
-    {
-        "id": "Figure 3",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-known-fault-calibration/figure3_blind_calibration_confusion.svg"],
-        "claim": "Known-fault blind calibration confusion matrix.",
-    },
-    {
-        "id": "Figure 4",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg"],
-        "claim": "Cross-model diagnostic separation figure in the final architecture.",
-    },
-    {
-        "id": "Figure 5",
-        "status": "BOUND",
-        "artifacts": ["experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg"],
-        "claim": "Stage 7 physical cadence trade-off.",
-    },
-)
+def screen(name, payload):
+    path = PurePosixPath(name)
+    require(path.as_posix() == name and not path.is_absolute() and '..' not in path.parts and '\\' not in name
+            and path.suffix in ('.md','.txt','.json','.csv','.py','.tex','.bib'), 'not an allowed file: '+name)
+    match = PRIVATE.search(name+'\n'+payload.decode('utf-8'))
+    require(not match, 'possible identity, path or secret in '+name)
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+def bundle():
+    check_release()
+    _, data, scores, tex, claims = assemble()
+    payload = {'data/'+k: v for k, v in data.items()}
+    payload.update(tex)
+    for k in ('paper/main.tex', 'paper/references.bib', 'paper/build_paper.py', 'scripts/paper_tables.py'):
+        payload[k] = read(ROOT, k)
+    payload.update({'README.md': read(ROOT, 'paper/REPRODUCE.md'),
+                    'scripts/verify_paper_claims_and_repro.py': read(ROOT, 'scripts/paper_replay.py'),
+                    'claim_to_artifact.json': encoded(claims), 'recomputed.json': encoded(scores)})
+    manifest = dict(schema_version='vla-diag-score-package-v2', audit_status='PASS',
+                    files=[dict(path=k, sha256=digest(v), bytes=len(v)) for k, v in sorted(payload.items())],
+                    paper_bindings=claims, simulation_replay_included=False, human_review_certified=False)
+    payload['MANIFEST.json'] = encoded(manifest)
+    for name, b in payload.items():
+        screen(name, b)
+    return manifest, payload
 
 
-def build(output_dir: Path, zip_path: Path | None = None) -> dict[str, Any]:
-    audit = verify(ROOT)
-    if audit["status"] != "PASS":
-        raise RuntimeError(f"Paper claim audit failed with {audit['fail_count']} failures")
-
+def build(output_dir: Path, zip_path: Path | None = None):
+    # Do not merge a previous release, or any files from the caller's working tree.
+    if output_dir.is_symlink() or (output_dir.exists() and any(output_dir.iterdir())):
+        raise ValueError('Use a fresh, empty output directory')
+    if zip_path is not None:
+        require(zip_path.suffix == '.zip' and not zip_path.is_symlink() and
+                not zip_path.resolve().is_relative_to(output_dir.resolve()), 'choose a separate zip path')
+    manifest, files = bundle()
     output_dir.mkdir(parents=True, exist_ok=True)
-    files: list[dict[str, Any]] = []
-    for relative in PUBLIC_FILES:
-        source = ROOT / relative
-        if not source.is_file():
-            raise FileNotFoundError(source)
-        destination = output_dir / relative
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
-        files.append({
-            "path": relative,
-            "sha256": sha256(source),
-            "bytes": source.stat().st_size,
-        })
-
-    claim_to_artifact = {
-        "schema_version": "vla-diag-claim-to-artifact-v1",
-        "audit_status": audit["status"],
-        "audit_pass_count": audit["pass_count"],
-        "audit_fail_count": audit["fail_count"],
-        "machine_claims": audit["checks"],
-        "paper_bindings": list(PAPER_BINDINGS),
-    }
-    (output_dir / "claim_to_artifact.json").write_text(
-        json.dumps(claim_to_artifact, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    (output_dir / "paper_claim_audit.json").write_text(
-        json.dumps(audit, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-
-    readme = """# VLA-Diag Anonymous Reproduction Package
-
-This package contains public, machine-checkable artifacts for the VLA-Diag paper.
-It contains no checkpoints, private paths, simulator caches, or sealed-task payloads.
-
-## CPU-only checks
-
-```bash
-python scripts/verify_paper_claims_and_repro.py
-python -m unittest tests.test_paper_claims_and_repro -v
-python experiments/shared/vla-diag-stage8-13arm-audit/build_stage8_13arm_audit.py
-```
-
-`claim_to_artifact.json` is the source of truth for which planned tables and figures
-are bound to committed artifacts. `BLOCKED` bindings are intentionally not filled by
-legacy numbers or unverified claims.
-"""
-    (output_dir / "README.md").write_text(readme, encoding="utf-8", newline="\n")
-
-    manifest = {
-        "schema_version": "vla-diag-anonymous-repro-package-v1",
-        "audit_status": audit["status"],
-        "sealed_holdout_policy": "libero_object tasks 7-9 remain sealed",
-        "files": files,
-        "generated_files": ["README.md", "claim_to_artifact.json", "paper_claim_audit.json"],
-        "paper_bindings": list(PAPER_BINDINGS),
-    }
-    manifest_path = output_dir / "MANIFEST.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-
+    for name, data in files.items():
+        dest = output_dir/name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open('xb') as f:
+            f.write(data)
     if zip_path is not None:
         zip_path.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-            for path in sorted(output_dir.rglob("*")):
-                if path.is_file():
-                    archive.write(path, path.relative_to(output_dir).as_posix())
-
+        with tempfile.TemporaryDirectory(dir=zip_path.parent) as tmp:
+            path = Path(tmp)/'candidate.zip'
+            with zipfile.ZipFile(path, 'w') as archive:
+                for name, data in sorted(files.items()):
+                    info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    info.create_system = 3
+                    info.external_attr = 0o100644 << 16
+                    archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            with zipfile.ZipFile(path) as archive:
+                unpacked = Path(tmp)/'isolated'
+                archive.extractall(unpacked)
+            verify_extraction(unpacked)
+            os.replace(path, zip_path)
+    else:
+        verify_extraction(output_dir)
     return manifest
 
 
-def main() -> int:
+def verify_extraction(root):
+    subprocess.run([sys.executable, '-I', '-B', 'scripts/verify_paper_claims_and_repro.py'],
+                   cwd=root, check=True, timeout=120)
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts/anonymous_repro_package")
-    parser.add_argument("--zip", dest="zip_path", type=Path, help="Also write a zip archive at this path.")
+    parser.add_argument('--output-dir', type=Path, help='Optional fresh directory for an expanded copy.')
+    parser.add_argument('--zip', type=Path, default=ROOT/'artifacts/vla_diag_anonymous_repro_v2.zip')
     args = parser.parse_args()
-    result = build(args.output_dir, args.zip_path)
-    print(json.dumps({"status": result["audit_status"], "files": len(result["files"]), "output_dir": str(args.output_dir)}, sort_keys=True))
-    return 0
+    with tempfile.TemporaryDirectory() as tmp:
+        result = build(args.output_dir or Path(tmp), args.zip)
+    print(json.dumps(dict(status=result['audit_status'], files=len(result['files'])+1,
+                          zip_sha256=digest(args.zip.read_bytes()))))
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__ == '__main__':
+    main()

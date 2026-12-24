@@ -1,214 +1,396 @@
-\documentclass[10pt]{article}
-\usepackage[margin=0.72in]{geometry}
-\usepackage{amsmath,booktabs,graphicx,hyperref,tabularx,url}
+\documentclass{article}
+\usepackage{amsmath,booktabs,graphicx,microtype,tabularx,tikz}
 \usepackage[T1]{fontenc}
-\usepackage{microtype}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\newcommand{\artifact}[1]{\path{#1}}
-\newcommand{\artifactfigure}[3]{%
-  \begin{figure}[t]
-    \centering
-    \fbox{\begin{minipage}{0.92\linewidth}\centering
-      \textbf{Artifact-bound figure placeholder}\par
-      \small #1\par
-      \vspace{2pt}\artifact{#2}
-    \end{minipage}}
-    \caption{#1. The committed source artifact is shown below the placeholder.}
-    \label{#3}
-  \end{figure}}
-
-\title{VLA-Diag: Beyond Success Rates for Diagnosing Vision-Language-Action Policies}
-\author{Anonymous Authors}
-\date{}
-
+\usepackage{hyperref}
+\usepackage{icml2027}
+\definecolor{pine}{HTML}{086962}
+\definecolor{rust}{HTML}{B14621}
+\definecolor{pale}{HTML}{E9F0F1}
+\definecolor{ink}{HTML}{173650}
+\input{generated/scalars}
+\newcommand{\res}[1]{\csname result#1\endcsname}
+\newcommand{\fast}{$\pi_0$-FAST}
+\newcommand{\halfpi}{$\pi_{0.5}$}
+\newcommand{\strict}{\texttt{strict}}
+\newcommand{\follow}{\texttt{strict20}}
+\newcommand{\heat}[2]{\tikz[baseline=(c.base)]{\node[minimum width=7mm,minimum height=3.5mm,inner sep=0pt,fill=pine!#1!white] (c) {\ifnum#1>54\color{white}\fi #2};}}
+\newcommand{\tile}[4]{\fill[#3] (#1-.45,#2-.45) rectangle (#1+.45,#2+.45);\node[white] at (#1,#2) {#4};}
+\newcommand{\effect}[8]{%
+\node[anchor=east] at (-82,#2) {#1};
+\draw[ink,line width=1.05pt] (#3,#2)--(#4,#2);
+\draw[ink] (#3,#2-.13)--(#3,#2+.13) (#4,#2-.13)--(#4,#2+.13);
+\fill[pine] (#5,#2) circle (2.3pt);
+\node[anchor=east] at (59,#2) {$#6$};\node at (73,#2) {#7 / #8};}
+\icmltitlerunning{VLA-Diag: Beyond Success Rates for Diagnosing Vision-Language-Action Policies}
+\makeatletter
+\newcommand*{\tabrows}[1]{\@@input generated/#1.tex }
+\makeatother
 \begin{document}
-\maketitle
+\twocolumn[
+\icmltitle{VLA-Diag: Beyond Success Rates for Diagnosing \\Vision-Language-Action Policies}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{}
+\icmlkeywords{Robot learning, evaluation, vision-language-action policies, diagnostic benchmarks}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
-Static success rates do not identify which capability a vision-language-action
-(VLA) policy lacks, when a failure occurs, or whether a repair transfers to new
-tasks. We present VLA-Diag, a four-suite diagnostic benchmark for LIBERO that
-combines C1--C5 capability probes with a physical cadence probe and an auditable
-physics verifier. The benchmark emits a multidimensional Diagnostic Card rather
-than a single composite score. Its current frozen release covers 20 independent
-source tasks, 8 representative models, a known-fault blind calibration, and a
-complete 13-arm Stage 8 intervention audit. The blind calibration reaches exact
-accuracy and Macro-F1 of 1.0 on single-fault/clean cases and mean Jaccard 1.0 on
-compound faults. The multidimensional matrix separates models that are close on
-clean success, while the 20 Hz Pace protocol changes the ordering of pi0.5 and
-pi0-fast from a tied lockstep score (74.4\%) to 71.8\% versus 25.6\%. All 13
-Stage 8 arms fail the joint unseen-repair and clean-retention gate; accordingly,
-we do not claim Stage 8B or Stage 9 success.
+A robot that places the wrong object in a basket and one that drops the right object both score zero. What should the evaluator report instead? VLA-Diag pairs interventions on 20 LIBERO tasks with an event-based diagnostic card. We evaluate ten policies on \res{core} applicable episodes and \res{pace} additional closed-loop timing trials. On identical conditions, MolmoAct2 succeeds in \res{mollockstep}/39 trials when simulation waits for inference, versus \res{tbdlockstep}/39 for TBD-VLA. Charging measured latency against the control budget reverses their order: \res{molrealtime}/39 versus \res{tbdrealtime}/39. A controlled fault-injection study tests whether the card separates known behavioral changes. A separate intervention study tests what this separation buys: \res{gain} of eleven repair variants meet a local improvement criterion, but none also preserves clean performance. The evidence supports distinguishing failures, not yet predicting successful repairs on new tasks.
 \end{abstract}
 
 \section{Introduction}
-Most VLA evaluations collapse a long physical interaction into one terminal
-success bit. That bit is useful, but it is not a diagnosis. Two policies can have
-similar clean success while differing in spatial grounding, counterfactual
-language binding, recovery after a slip, sensor dependence, memory, or real-time
-control cadence. VLA-Diag asks a narrower question: can controlled, reproducible
-physical interventions produce an actionable capability profile without changing
-the frozen denominator or leaking sealed tasks?
+A high success rate can hide a policy that repeatedly visits the same locations. In a controlled basket task, \fast{} succeeds in \res{old} of 80 trials (\res{originalRate}\%) when objects occupy their original positions. Exchange the two objects without changing the instruction and the policy succeeds in \res{swap} of 80. A terminal score alone cannot tell whether the change broke object selection, grasping, or release. The first stable grasp provides a clue: in \res{abba} of \res{cases} matched quartets, the policy picks the object in the location previously associated with the request (Figure~\ref{fig:opening}). This pattern is consistent with a location shortcut. It does not prove one.
 
-Our contribution is a benchmark and an evidence protocol. The benchmark covers
-the four LIBERO task families and publishes the probe manifest, observation
-contract, physics verifier, Diagnostic Card generator, and provenance hashes. The
-paper's central object is the card, not a new scalar leaderboard. Stage 8 is used
-as a predictive-validity stress test and is reported with its negative result.
-
-\section{Benchmark and Audit Protocol}
-\subsection{Four-suite probe suite}
-The frozen core manifest contains 20 independent source tasks, five per suite,
-with five initial states per condition and 560 episodes per model. C1 probes
-spatial grounding, C2 counterfactual language rebinding, C3 closed-loop physical
-recovery, C4 sensor dependence, and C5 temporal/task-progress memory. The
-independent source-task denominators are 11, 16, 8, 8, and 7 for the principal
-dimensions, with C4 represented by explicitly named sub-probes rather than one
-ambiguous aggregate.
-
-\subsection{Physical verifier}
-The verifier enforces zero-strength equivalence at $s=0$, privileged-state
-isolation, fixed suite step budgets, strict terminal contact checks, strict20
-follow-up checks, collateral-contact auditing, and independent CPU replay. The
-reserved `libero\_object` tasks 7--9 remain sealed. The paper claim audit checks
-the manifest's canonical hash semantics (the hash is computed before insertion of
-the self-referential field) and the current Stage 8 input hashes.
-
-\subsection{Diagnostic Card}
-Each model receives separate dimensions and denominators. Non-consuming
-modalities are marked `NC` and removed from the applicable denominator; they are
-not converted to zero. Behavioral quartet signatures are retained as evidence of
-selection behavior, not as direct proof of an internal mechanism.
-
-\section{Diagnostic Calibration}
-The known-fault benchmark hides the fault labels during prediction and compares
-the Diagnostic Card with an endpoint-success-only baseline. The machine audit
-records exact accuracy 1.0, Macro-F1 1.0, zero normal false-positive rate, and
-mean compound-fault Jaccard similarity 1.0. These values are bound to
-`calibration\_summary.json` and the confusion-matrix SVG; they are not hand-entered
-from a narrative report.
-
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\caption{Known-fault blind calibration summary.}
-\begin{tabular}{lcc}
-\toprule
-Evaluation & Diagnostic Card & Endpoint SR baseline \\
-\midrule
-Single-fault/clean exact accuracy & 1.000 & 0.111 \\
-Single-fault/clean Macro-F1 & 1.000 & 0.022 \\
-Normal false-positive rate & 0.000 & 0.000 \\
-Compound mean Jaccard & 1.000 & 0.000 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\lab/\a/\b in {0/Original/A/B,4/Exchanged/B/A}{
+\draw[rounded corners,ink!50,fill=pale!50] (\x,0) rectangle (\x+3.46,1.21);
+\node[ink,font=\small\bfseries] at (\x+1.73,1.52){\lab};
+\node[fill=pine,text=white,circle,minimum size=7mm] at (\x+.85,.6){\a};
+\node[fill=rust,text=white,rounded corners,minimum size=7mm] at (\x+2.61,.6){\b};}
+\node[ink] at (3.73,-.32){Same request, two possible first grasps};
+\end{tikzpicture}
+\par\smallskip
+\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Layout & Slots & Ask A & Ask B & Strict \\ \midrule
+\tabrows{layout}
+\bottomrule\end{tabular}
+\caption{\textbf{What changes after an exchange?} Letters denote identities; colors denote slots. Each request column counts successes out of 40. This standalone \fast{} case study uses four source tasks and ten initial states each, not the four-suite sample in Table~\ref{tab:main}.}
+\label{fig:opening}
+\end{figure}
 
-\artifactfigure{Known-fault blind calibration confusion matrix}{experiments/shared/vla-diag-known-fault-calibration/figure3_blind_calibration_confusion.svg}{fig:calibration}
+A second ambiguity arises when a simulator pauses while the policy thinks. Two controllers can finish the same number of trials if both receive every requested action immediately. In a deployment with a fixed control rate, their decisions can arrive at different points in the interaction. A recovery action that is appropriate when requested may be useless by the time it executes. This is a property of the evaluated system, including its runtime and scheduling policy.
 
-\section{Cross-model Diagnostic Cards}
-Table~\ref{tab:cards} is a compact transcription of the committed multidimensional
-CSV. It is intentionally not a composite ranking. The confidence intervals,
-NC annotations, and full provenance remain in the artifact package.
+We ask three questions. Which interventions distinguish policies with similar clean scores? Do the distinctions survive a change in control timing? Does improving a diagnosed weakness also preserve ordinary task performance? We address them with three linked contributions:
+\begin{itemize}
+\item A four-suite probe set pairs each eligible intervention with a common task and initial state. The evaluator records contacts and progress in addition to terminal success.
+\item A diagnostic card separates target selection, recovery, sensor use and timing. We check its interpretation on deliberately injected faults, including simultaneous faults and missing evidence.
+\item A ten-policy comparison reports counts, paired transitions and sensitivity to task composition. A separate study of 13 training arms tests the limits of acting on the diagnosis.
+\end{itemize}
 
+\section{Related Work}
+\paragraph{Task transfer and robustness.}
+LIBERO organizes manipulation problems around changes in spatial relations, objects, goals and task composition \citep{libero}. LIBERO-PRO changes task elements to test reliance on memorized solutions \citep{pro}, and LIBERO-Plus studies perturbations across several axes \citep{plus}. Fine-grained placement sweeps also reveal where grasps transfer \citep{sketch}. We use fewer source tasks than a comprehensive robustness survey. Instead, we link a change in the outcome to the identities and stages reached on matched trials. Table~\ref{tab:related} contrasts the questions these designs address.
+
+\paragraph{Latency and chunked action.}
+Action chunking can amortize inference but leaves the controller executing actions based on older observations. Real-time chunking overlaps execution and inference \citep{rtc}. VLALagBench studies sensitivity to delayed actions \citep{lag}; LIBERO-Belt studies control in moving scenes under continuous physics \citep{belt}. We do not propose an asynchronous controller or claim priority for charging latency. We hold the scheduler fixed, compare measured delay with two fixed delays, and link the outcomes to the same diagnostic card.
+
+\section{VLA-Diag Benchmark}
+\subsection{Unit of comparison}
+We select five tasks each from LIBERO-Spatial, Object, Goal and Long (\texttt{libero\_10}). Within each source task we reuse five initial states. The paired unit is a task, an initial state and a probe; a task remains one statistical cluster even if it contributes many such units. An intervention changes the scene, request, observation, or control stream. Its reference is the corresponding zero-strength trial unless a more specific control is defined. All outcomes are measured in simulation.
+
+The manifest contains 100 clean conditions and 460 intervention or control conditions. We do not apply every probe to every task. For example, exchanging two free objects is well defined, but exchanging a drawer with a movable object changes the task geometry. We exclude such cases before scoring. The manifest specifies task indices, initial states, goals, allowed receivers, candidate shifts and the reason for each family of exclusions. An episode stays in its assigned denominator even if a policy never reaches the trigger.
+
+\paragraph{Feasibility is separate from policy success.}
+The preflight compared zero-strength handovers for all 20 source tasks and found bitwise identity in each check. It also recorded valid layout checks on 55 spatial trials and distinguishable goals on 80 instruction changes. For the eight sensor tasks the matched-area check agreed in all eight sampled cases. Fifteen witness trajectories passed CPU replay. These checks answer different questions: a valid layout and a reachable example do not establish that every perturbed task admits a successful solution for every interface. We retain the conditions and their preflight status so that failures of the evaluator can be distinguished from failures of the policy.
+
+\subsection{Five probe families}
+\paragraph{C1: spatial changes.}
+On 11 tasks we either exchange horizontal positions of free objects or translate a group of objects together while preserving the relevant relation. We preserve each object's height and orientation in an exchange. Together these interventions ask whether successful selection survives a change of location. A group translation need not induce the same failure as an exchange; the two are distinguished in the manifest.
+
+\paragraph{C2: instruction changes.}
+On 16 tasks the initial physical state is fixed and the instruction changes the target or destination. We evaluate the requested predicate $G_{\rm new}$ and record completion of the original predicate $G_{\rm old}$ separately. Achieving the old goal need not preclude the new one. We therefore do not equate every new-goal failure with ignoring language. Five object tasks additionally support the full crossing of layout and request.
+
+\paragraph{C3: online correction.}
+Eight tasks support two tests. During approach, if the end effector comes within 12\,cm of the target, we move the target horizontally by 8\,cm. In the slip test, a stable grasp with at least 35\,mm of lift on two consecutive steps triggers 15 steps of forced opening. We require three consecutive steps without finger contact and a descent of at least 15\,mm relative to the height at the trigger to confirm a drop. The card distinguishes triggering, dropping, regrasping, lifting again and finishing. Recovering from this dynamic slip differs from starting at a fixed dropped-object state.
+
+\paragraph{C4: sensory evidence.}
+For eight tasks we replace a projected target region in the external camera with gray. The control masks a background region of the same pixel area. This controls area, not the semantic importance of every occluded pixel. Separate probes black out the wrist image or add 6\,cm to the observed end-effector $x$ coordinate without moving the robot. We report the results by channel. A policy that never receives a wrist image cannot score a success or failure on its blackout.
+
+\paragraph{C5: progress under interruption.}
+On seven tasks we present a 15-step preview, obscure the target for 25 steps and restore the view. On five long tasks, after a first subgoal holds for three steps we blank both views for 20 steps. We record whether the policy completes the remaining goal and whether it undoes prior progress. These interventions test continued execution in the absence of observations. They do not isolate a memory module from open-loop motion or perception.
+
+\subsection{What counts as success?}
+The evaluator restores a common state and executes ten settling steps before policy handover. Task budgets are 220, 280, 300 and 520 control steps, respectively. A native policy receives allowed observations through a separate process. The evaluator uses simulator state for interventions, predicate checks and contact labeling. The scripted calibration controller in Section~\ref{sec:cal} is a separate privileged instrument, not an evaluated native policy.
+
+Let $g_t$ indicate goal satisfaction and $F_t$ the set of monitored bodies touching either finger at step $t$. For budget $T$ our primary outcome is
+\begin{equation}
+ Y=\prod_{t=T-9}^{T}\mathbf{1}\{g_t=1,\ F_t=\emptyset\}.
+\end{equation}
+This terminal \strict{} measure requires release. It does not excuse a final contact because the goal was reached earlier. For a separate persistence measure, let $u$ be the end of the first ten-step strict streak. We score \follow{} on steps $u+1$ through $u+20$ only if $u$ exists and $u+20\leq T$. This conditional denominator is called \emph{followed}. We also flag three consecutive steps of contact outside the target and permitted receiver sets (\texttt{other\_run3}). This rule audits collateral contact, not force or physical safety.
+
+\subsection{Pace: charging for decisions}
+We use eight source tasks, two per suite. Three initial states per task give 24 clean conditions. Five of those tasks also admit approach displacement, adding 15 conditions. All four schedules below use the same 39 identifiers. Each request is issued when the previous action queue is empty; no background policy computes a replacement chunk.
+
+\textbf{Lockstep} pauses physics for inference. \textbf{Fixed delay} inserts either two or five waits at each query (100 or 250\,ms at 20\,Hz). \textbf{Pace} uses the measured synchronized inference time $\ell$ in milliseconds to insert
+\begin{equation}
+ w(\ell)=\max\{0,\lceil\min(\ell,2500)/50\rceil-1\}
+\end{equation}
+before the new chunk executes. The first tick is available for inference. A wait commands zero translation and rotation and retains the prior gripper sign. Waits consume the same physical budget as actions. A query taking 250\,ms thus costs four extra ticks in Pace; the five-tick synthetic delay is a distinct stress test. The cap limits the charge, not the observed latency. We call the fraction of steps spent waiting \emph{starvation}.
+
+The simulator applies waits after measuring the call and the policy observes the resulting state at its next query. This is a closed-loop, discrete-time simulation of delayed execution, not replay of a previously chosen action sequence, an asynchronously running robot, or a test of network jitter.
+
+\section{Diagnostic Card}
+\begin{figure}[t]
+\centering\small
+\begin{tikzpicture}[font=\small]
+\node[draw=ink!45,fill=pale,rounded corners,text width=7.45cm,align=center,inner sep=4pt] (a) at (0,0) {\textbf{Match} task, initial state and physical budget};
+\node[draw=pine,rounded corners,text width=3.25cm,align=center] (b) at (-2,-.97) {Reference rollout};
+\node[draw=rust,rounded corners,text width=3.25cm,align=center] (c) at (2,-.97) {Intervention rollout};
+\node[fill=ink,rounded corners,text=white,text width=7.45cm,align=center,inner sep=4pt] (d) at (0,-1.94) {First grasp $\cdot$ progress $\cdot$ contacts $\cdot$ decision time};
+\draw[->,ink] (a.south -| b.north)--(b.north);\draw[->,ink] (a.south -| c.north)--(c.north);
+\draw[->,ink] (b.south)--(d.north -| b.south);\draw[->,ink] (c.south)--(d.north -| c.south);
+\end{tikzpicture}
+\par\smallskip
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+MolmoAct2 event & Count & At risk \\ \midrule
+\tabrows{flow}
+\bottomrule\end{tabular*}
+\caption{\textbf{From trials to a card.} The first two rows are clean; the last three are slip trials. The 40 confirmed drops set the denominator for regrasp, which need not be the denominator for every policy.}
+\label{fig:card}
+\end{figure}
+\subsection{Selection and stage evidence}
+The card retains the numerator, eligibility and source-task count for each probe. A non-consuming interface is marked NC; a missing measurement is not NC. The full design has 560 rows per policy, but the ten interfaces yield \res{core} scored rows rather than 5,600. For example, INTACT-zero does not consume language, so it contributes neither C2 nor the extra swapped-request cells. We do not average the five dimensions into a leaderboard score.
+
+For an eligible pair of objects we order the four first-grasp identities as original request A, original B, exchanged A and exchanged B. A grasp requires bilateral finger contact with the same body for at least three consecutive control steps. ABAB is consistent with following identity across layouts. ABBA follows the original slot associated with each request. AABB is consistent with visiting one physical slot regardless of request. Other, partial and absent grasps remain in the record. A signature describes selection, not the final outcome: a policy can correct its choice or fail after a correct grasp.
+
+We also record a sequence of milestones, from contact through grasp and goal achievement to release. Figure~\ref{fig:card} shows why a single recovery statistic can be ambiguous. A policy that never lifts an object cannot experience the induced slip. We report both the population outcome and conditional events among trajectories reaching each stage. Conditional rates are descriptions of different selected populations, not causal comparisons.
+
+\subsection{Calibration with known faults}\label{sec:cal}
+We use a scripted controller with access to simulator geometry for grasp poses and feedback. Its fault switches change how it responds to a sensor intervention, target change, stale queue, forced release or delay. For example, when the wrist pathway is disabled, masking the external target removes the remaining visual cue and the controller introduces a localization error. This construction gives known labels and a controlled execution path; it also makes the injected classes unusually separable.
+
+Five source tasks span the four suites. We use initial state 0 for twelve development subjects. States 1--4 provide 36 single-class subjects (eight faults plus normal), twelve double faults and four clean-only controls. A subject is a controller configuration tested across a set of probes, not an independent policy or task. The \res{calN} physical episodes include development. The predictor consumes anonymous cards without fault labels. The scorer joins predictions with the separately stored labels and checks the committed file digests.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.36cm,y=.36cm,font=\scriptsize]
+\node[font=\small\bfseries,ink] at (4,2) {Card};\node[font=\small\bfseries,ink] at (15,2) {Clean endpoints};
+\foreach \k/\l in {0/N,1/S,2/M,3/E,4/W,5/P,6/Q,7/O,8/D}{
+\node at (-1,-\k) {\l};\node at (10,-\k) {\l};\node at (\k,1) {\l};\node at (\k+11,1) {\l};}
+\input{generated/confusion}
+\end{tikzpicture}
+\caption{\textbf{Injected faults.} Rows: truth; columns: prediction; blank cells: zero. N normal, S fixed slot, M target mapping, E external view, W wrist, P proprioception, Q stale queue, O opening without recovery, D delay. All nine clean centroids coincide. Off-diagonal counts are orange.}
+\label{fig:cal}
+\end{figure}
+
+The rule set combines signature frequencies, probe contrasts, regrasp after confirmed drops, and queue statistics. Multiple rules can fire. Missing required evidence produces abstention. The comparator assigns the nearest development centroid in the five clean success rates (overall and by suite). All nine centroids equal the all-ones vector: every distance ties and the comparator returns the first class, normal. Its \res{baseline}/36 correct predictions and macro-F1 of \res{baselineF} describe this degenerate comparison, not a bound on alternative endpoint baselines.
+
+The card recovers \res{correct}/36 single labels (macro-F1 1.0; no false alarms in four normal controls), both labels in \res{compound}/12 pairs, and abstains on \res{abstain}/4 incomplete controls. Figure~\ref{fig:cal} displays the single-class counts. The earliest archived rule and the released revision produce the same metrics on these cards. This sensitivity check does not establish the chronology of threshold selection, nor does it validate classification of naturally occurring errors in the ten learned policies.
+\section{Cross-Model Findings}
 \begin{table*}[t]
-\centering
-\scriptsize
-\caption{Eight-model multidimensional capability matrix. Values are strict success
-rates from the committed CSV; the final column is lockstep to Pace-Budgeted SR.}
-\label{tab:cards}
-\begin{tabular}{lrrrrrrr}
-\toprule
-Model & Clean & C1 & C2 & C3 & C4 & C5 & Pace \\
-\midrule
-OpenVLA-OFT & 33.0 & 7.3 & 6.2 & 33.8 & 14.2 & 16.7 & 23.1 $\rightarrow$ 41.0 \\
-pi0.5 & 76.0 & 34.5 & 48.8 & 66.2 & 40.0 & 60.0 & 74.4 $\rightarrow$ 71.8 \\
-UniVLA & 54.0 & 3.6 & 30.0 & 21.2 & NC & 25.0 & 35.9 $\rightarrow$ 2.6 \\
-GR00T-N1.7 & 63.0 & 14.5 & 30.0 & 27.5 & 28.3 & 36.7 & 43.6 $\rightarrow$ 35.9 \\
-CogACT & 81.0 & 23.6 & 63.7 & 45.0 & NC & 40.0 & 59.0 $\rightarrow$ 53.8 \\
-pi0-fast & 79.0 & 36.4 & 60.0 & 66.2 & 40.8 & 31.7 & 74.4 $\rightarrow$ 25.6 \\
-SmolVLA & 53.0 & 3.6 & 18.8 & 17.5 & 29.2 & 41.7 & 25.6 $\rightarrow$ 35.9 \\
-INTACT-zero & 68.0 & 9.1 & NC & 3.8 & 52.5 & 35.0 & 51.3 $\rightarrow$ 51.3 \\
-\bottomrule
-\end{tabular}
+\caption{\textbf{Strict successes, with denominators.} C3 combines approach and slip trials; C4 includes only consumed sensor channels and excludes the background control. C5 combines temporary occlusion and progress interruption. Lock and Pace are paired on a separate subset. NC means the interface does not consume the required input. Rows are not ranked.}
+\label{tab:main}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Policy & Clean & C1 space & C2 request & C3 recovery & C4 sensor & C5 progress & Lock & Pace \\ \midrule
+\tabrows{main}
+\bottomrule\end{tabular*}
 \end{table*}
 
-The card exposes three kinds of separation. First, pi0.5 and pi0-fast tie on
-lockstep SR but diverge under physical cadence. Second, CogACT has the highest
-clean SR in this table while its applicable sensor score is marked NC for its
-single-view interface. Third, INTACT-zero is strong on the applicable sensor
-probe but weak on recovery. These are diagnostic contrasts, not claims that one
-scalar score is universally best.
+\subsection{Design and uncertainty}
+Table~\ref{tab:main} compares ten checkpoint--runtime pairs. They include parallel action regression \citep{oft}, chunked flow policies \citep{pi,smol}, tokenized actions \citep{fast}, and other visual and action representations \citep{cog,uni}. We retain native chunk sizes and replanning horizons rather than imposing one frequency on every decoder. Model names refer to the tested LIBERO configurations, not to every release in the corresponding family. Appendix~\ref{app:timing} gives the execution settings.
 
-\artifactfigure{Diagnostic Card overview}{experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg}{fig:cards}
-\artifactfigure{Cross-model diagnostic separation}{experiments/shared/vla-diag-multimodel-and-pace/figure4_cross_model_diagnostic_separation.svg}{fig:separation}
-
-\section{Stage 7 Physical Cadence}
-At 20 Hz, the physical system advances while inference is running. The committed
-protocol reports lockstep, synthetic delay tracks, and Pace-Budgeted closed loop.
-The internal field `pace\_drop\_pp` is defined as
-\[
-100(\mathrm{SR}_{\mathrm{lockstep}}-\mathrm{SR}_{\mathrm{pace}}),
-\]
-so positive values mean performance loss. The paper-facing Delta Pace notation
-is `Pace SR - Lockstep SR`, so a negative value denotes a loss under real-time
-pacing. The internal audit field is retained for backward-compatible provenance.
-
-\artifactfigure{Stage 7 physical cadence trade-off}{experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg}{fig:pace}
-
-\section{Predictive Validity and Intervention Audit}
-The complete Stage 8 audit covers all 13 arms and reports clean retention,
-unseen Core-48 recovery, strict20/followed retention, and `other\_run3` collateral
-contact. Zero of 13 arms pass the joint unseen-repair plus clean-retention gate.
-Targeted interventions nevertheless improve selected failure stages, including
-E1 approach handover and E4-static drop recovery, while exposing a clean-retention
-and representation-plasticity trade-off. We report this as an intervention audit,
-not as proof that on-manifold actions or prefix coverage are sufficient.
+For a probe family we report the fraction of successes among its eligible rows. For timing we compute the mean of paired differences $Y_{\rm Pace}-Y_{\rm Lock}$, not the difference between all clean trials and a selected timing subset. We form percentile intervals from 10,000 draws of source tasks with replacement within each suite. All initial states and conditions for a sampled task move together. The intervals summarize variability over these tasks, conditional on the checkpoints and recorded timings. They are not between-policy significance tests. In particular, the timing study has only eight task clusters.
 
 \begin{table}[t]
-\centering
-\caption{Stage 8 boundary result bound to the 13-arm audit.}
-\begin{tabular}{lr}
-\toprule
-Quantity & Result \\
-\midrule
-Arms audited & 13 \\
-Joint dual-gate passes & 0/13 \\
-Best E1 strict result & 32/48 \\
-Base E1 strict result & 17/48 \\
-Lowest E4 `other\_run3` & 2/48 \\
-\bottomrule
-\end{tabular}
+\caption{\textbf{Complementary evaluation questions.} Selected examples, not a checklist of absent capabilities.}
+\label{tab:related}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Design & Contrast emphasized \\ \midrule
+LIBERO \citep{libero} & Transfer across related tasks \\
+PRO \citep{pro} & Changed requests and layouts \\
+Plus \citep{plus} & Robustness across perturbations \\
+VLALagBench \citep{lag} & Lag across interaction phases \\
+Belt \citep{belt} & Interception under continuous motion \\
+VLA-Diag & Matched selection, stage, sensing and timing evidence; joint repair audit \\
+\bottomrule\end{tabularx}
 \end{table}
 
-\section{Limitations and Reproducibility}
-The current release is limited by LIBERO coverage, model interfaces, hardware
-latency, and the absence of a live RUA agent. Tasks 7--9 remain sealed. Stage 8B
-is blocked until its original same-provenance mmap cache and on-manifold pools are
-found and pass the preflight gates. Stage 9 requires a separate three-party
-approval and preregistration. The anonymous reproduction package contains the
-CPU-only audit, public artifacts, hashes, and tests; it does not contain model
-checkpoints or sealed data.
+\subsection{Similar endpoints, different behavior}
+\paragraph{Selecting an object.}
+\fast{} and CogACT have similar clean performance (\res{fastclean} and \res{cogclean} successes out of 100). Under spatial changes they complete \res{fastspace} and \res{cogspace} of 55 trials, respectively. In the 25 object quartets in the core, \fast{} produces ABBA \res{fastabba} times. CogACT produces it \res{cogabba} times; \res{cogmixed} of its signatures are mixed or partial. It would be misleading to read the absence of a slot signature as successful grounding. Mixed trials include failures to achieve a stable grasp at all. The quartet count here differs from that in Figure~\ref{fig:opening} because the source and initial-state sets differ.
 
-\section{Conclusion}
-VLA-Diag turns a terminal success number into an auditable capability profile.
-The present evidence supports the benchmark, verifier, Diagnostic Card, blind
-calibration, cross-model table, cadence probe, and negative Stage 8 boundary. It
-does not support unverified claims about Stage 8B, Stage 9, or RUA competence.
+\begin{figure*}[t]
+\centering\small
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lccccrrrr@{}}\toprule
+& \multicolumn{4}{c}{First-grasp patterns (out of 25)} & \multicolumn{4}{c}{Strict successes (out of 40 per channel)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Policy & ABAB & ABBA & AABB & Other & Background & Target & Wrist & Position \\ \midrule
+\tabrows{signature}
+\bottomrule\end{tabular*}
+\caption{\textbf{What is selected, and which inputs matter?} Shading shows the fraction of all eligible quartets with each pattern, not a quality score. Other includes noncanonical and partial sequences. Background and Target are matched-area external masks. Wrist and Position intervene on different channels. Comparing C4 aggregates across different interface types can reverse the interpretation of a high score.}
+\label{fig:signature}
+\end{figure*}
 
-\section{Broader Impact}
-VLA-Diag is intended to make embodied-policy evaluation more diagnostic and more
-reproducible. The main benefit is better visibility into failure modes before a
-policy is deployed. The main risks are over-interpreting behavioral signatures as
-internal mechanisms, treating interface-inapplicable probes as failures, or using
-physical stress tests without appropriate safety controls. We therefore publish
-the NC convention, physical contact rules, sealed-task policy, and negative
-intervention results together with the benchmark artifacts.
+\paragraph{Which view matters?}
+For CogACT, masking background regions leaves \res{cogbg} successes in 40 cases. Masking target regions of equal area leaves none (Figure~\ref{fig:signature}). The relevant baseline here is \res{cogbg}/40, not \res{cogclean}/100. The result measures sensitivity to \emph{where} the external image is masked. It does not localize the computation responsible. The wrist test is inapplicable for this interface, not an extra failure. Conversely, on the matched wrist subset MolmoAct2 falls from \res{molwristbefore} to \res{molwristafter} successes and TBD-VLA from \res{tbdwristbefore} to \res{tbdwristafter}, each out of 40. These latter comparisons are descriptive slices selected after the evaluation.
 
-\section{AI Disclosure}
-Generative AI tools were used for code review, implementation assistance, and
-draft editing. All reported numerical values in this draft are bound to committed
-artifacts and checked by the repository audit scripts; no model-generated text is
-treated as experimental evidence without a machine-verifiable source.
+\paragraph{Where does recovery stop?}
+MolmoAct2 and TBD-VLA both regrasp in \res{molregrasp} of \res{moldrop} confirmed slips. Yet they finish strictly in \res{molfinish} and \res{tbdfinish} trials, respectively. A regrasp-only metric hides this separation. INTACT-zero, by contrast, regrasped only \res{zeroregrasp} times in \res{zerodrop} confirmed drops. The high-level C3 score therefore combines distinct behaviors: whether the policy gets back to the object and whether the task ends in a stable release. Appendix~\ref{app:events} gives the counts for all ten policies.
 
+\paragraph{A correct first action is not a completed task.}
+The clean card for MolmoAct2 records a stable grasp on all 100 trials. Only \res{molclean} satisfy the terminal criterion. The failure therefore cannot be described simply as a failure to establish bilateral contact. In the slip test, even a correct regrasp can precede unsuccessful transport or release. The card narrows the set of events to inspect without claiming to identify a unique internal cause.
+
+\paragraph{How sensitive is the order to the tasks?}
+For each dimension we recompute the ordering after omitting each suite, using Kendall's $\tau_b$ to account for tied scores. Removing Spatial yields $\tau_b=\res{tau}$ for C1, whereas removing Goal leaves the order unchanged. The latter is structural: Goal contributes no C1 interventions. Nine rather than ten systems enter the language comparison. We therefore avoid interpreting a ranking as a property of the model independent of which tasks supply evidence.
+
+\paragraph{Different routes to the same clean score.}
+SmolVLA and UniVLA solve \res{smolclean} and \res{uniclean} clean trials, respectively. They also tie on C1 with two successes each. The difference emerges when language changes: SmolVLA completes \res{smollanguage} of 80 new requests and UniVLA completes \res{unilanguage}. Both still satisfy the original goal in six cases. Thus the gap in new-request completion does not reduce to a higher count of original-goal completions for SmolVLA. After the first subgoal in the interruption test, SmolVLA finishes \res{smolnext} of \res{smolfirst} and UniVLA \res{uninext} of \res{unifirst}. The identical finish counts conceal different exposure to the interruption. No single ordering of these policies answers all three questions.
+
+\subsection{Charging latency changes the ordering}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.034cm,y=.40cm,font=\scriptsize]
+\foreach \x in {-75,-50,-25,0,25}{\draw[ink!18] (\x,.5)--(\x,-9.5);\node at (\x,-10.05) {\x};}
+\draw[ink!60,dashed] (0,.5)--(0,-9.5);
+\node[ink] at (-25,1) {Pace $-$ Lock (pp)};
+\node[ink] at (45,1) {$\Delta$};\node[ink] at (73,1) {L / G};
+\input{generated/forest}
+\end{tikzpicture}
+\caption{\textbf{Paired changes in strict success.} Points are changes in percentage points; segments are 95\% task-cluster intervals. L / G counts losses and gains among 39 matched trials. A positive change is possible: inserting holds also changes the physical trajectory.}
+\label{fig:pace}
+\end{figure}
+
+\paragraph{A reversal.}
+MolmoAct2 achieves the highest observed clean count (\res{molclean}/100) and the highest Lockstep count (\res{mollockstep}/39). Under Pace it loses \res{mollost} successes with no compensating gains. Its paired change is $\res{moldelta}$ percentage points (95\% interval $\res{molci}$). TBD-VLA loses \res{tbdlost} successes and gains \res{tbdgained}, for $\res{tbddelta}$ points ($\res{tbdci}$). Its \res{tbdrealtime}/39 exceeds MolmoAct2's \res{molrealtime}/39 under the measured scheduler. Even on the 24 conditions without displacement, MolmoAct2 goes from \res{staticstart} to \res{staticend} successes. The remaining 15 account for a change from \res{shiftstart} to \res{shiftend}. This post hoc split rules out an explanation confined to the displacement trigger.
+
+\paragraph{A tie hides different transitions.}
+\halfpi{} and \fast{} both solve \res{halflockstep}/39 in Lockstep. Under Pace, \halfpi{} loses \res{halflost} and gains \res{halfgained}, finishing \res{halfrealtime}/39. The small net change therefore hides \res{halfchanged} different outcomes. \fast{} loses \res{fastlost} and gains \res{fastgained}, finishing \res{fastrealtime}/39. A single difference in success rates would not reveal whether a policy preserved the same solutions. Figure~\ref{fig:pace} reports both transition counts.
+
+\paragraph{Not a monotone penalty.}
+OpenVLA-OFT gains seven successes and loses none. This does not show that extra latency helps in general. A wait can change when the gripper closes or how an object settles. The measured schedules differ in their calls, not just in total elapsed time. The fixed-delay controls in Appendix~\ref{app:timing} make this nonmonotonicity visible without attributing it to a specific mechanism. We compare implementations on this scheduler, not hardware-independent limits of architectures.
+
+\paragraph{What does elapsed time explain?}
+The synthetic schedules separate the cost of waiting from the particular latency trace. MolmoAct2 completes \res{mollockstep}, \res{molshort} and \res{mollong} of 39 under Lockstep, two waits and five waits, respectively. Under measured timing it completes six. The median measured decision is about \res{molmedian}\,ms, far beyond either fixed-delay setting. In contrast, UniVLA's median is about \res{unimedian}\,ms but it replenishes the queue after each action. It spends roughly two thirds of its Pace steps waiting. Median latency alone misses the interaction between execution horizon and the number of decisions needed to finish.
+
+The tail also matters for interpreting the budget. The 95th percentile for \fast{} exceeds four seconds, while the charge is capped at 2.5 seconds per decision. The cap therefore suppresses part of the measured tail. We cannot infer the success rate of an uncapped controller by subtracting the omitted time: changing a wait changes future inputs, requests and timing. Such a controller would require a new closed-loop comparison.
+
+\begin{table*}[t]
+\caption{\textbf{All intervention arms, including failures.} Clean is out of 185. Diagnostic columns are out of 48 each: full start (E0), approach handover (E1), static post-drop handover (E4), E4 regrasp (RG), and E4 collateral contact (Other, lower is better). The last three columns apply only to repair candidates. The last block uses policy-generated data; numbers in those names give the repair percentage.}
+\label{tab:arms}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrccc@{}}\toprule
+Arm & Clean & E0 & E1 & E4 & RG & Other & Retain & Improve & Both \\ \midrule
+\tabrows{arms}
+\bottomrule\end{tabular*}
+\end{table*}
+
+\paragraph{What comparison is reproducible?}
+A measured run contains a particular sequence of latencies. The binary outcomes and task identifiers let another evaluator recompute which trials change, even if it cannot reproduce those latencies on a different device. They do not remove run-to-run variation. For example, the narrow interval around a zero change for INTACT-zero means that all matched binary outcomes agree in this sample. It does not predict that the model is insensitive to slower hardware. The 250\,ms condition has a different success count for that policy. We report measured and synthetic schedules separately precisely because they answer different questions.
+
+\paragraph{A counterexample at the floor.}
+We separately evaluated a restricted vision-language tool caller on both clocks. It issued syntactically valid commands but never achieved a grasp (Appendix~\ref{app:agent}). Both endpoints are zero. Reporting a zero timing penalty without the event record would incorrectly suggest robustness. This case illustrates why the tool caller remains separate from the native comparison.
+
+\section{Intervention Effects and Limits}\label{sec:repair}
+A diagnostic benchmark is more useful if its findings guide improvement. We test a narrower prerequisite: can a local improvement coexist with retention of ordinary task performance? We revisit all 13 arms of a separate SmolVLA study. It uses different starting states and a different evaluation population from the core. It is not a prospective test of prescriptions chosen from Table~\ref{tab:main}.
+
+\paragraph{Design.}
+The reference is the starting checkpoint. R0 is a clean replay control. The remaining arms vary the repair examples, their fraction, or the trainable components. Training uses three development object tasks. Evaluation uses four other object tasks for diagnosis, with 48 matched conditions per diagnostic start. E0 starts from the ordinary layout or its exchange. E1 hands control to the policy partway through approach. E4 begins from a fixed dropped-object state; it is not the dynamic C3 slip test. The separate clean evaluation reports the original task success measure on 185 trials. The two measures cannot be subtracted from one another.
+
+\paragraph{What is controlled?}
+The trained arms use a 2,000-step budget. The scripted variants inject requests, exchanges or recovery examples. The next group changes the fraction of examples, trims prefixes or restricts which parameters are updated. The last group uses successful closed-loop policy actions collected on development tasks, with repair fractions of 6.25\% or 12.5\%. These recipes differ in more than a single factor. Their common budget does not make them randomized replicates of a representation-level hypothesis. We use them to inspect the joint requirement, not to estimate a universal treatment effect.
+
+\paragraph{Joint criterion.}
+An arm retains clean performance if it succeeds at least 146 times out of 185 and is no more than five percentage points below R0. To improve, it must exceed the base and gain at least five strict successes over R0 on the same E1 or E4 test. Only a repair candidate can pass both. These are decision criteria, not hypothesis tests. Neither the base nor R0 is a failed intervention.
+
+\paragraph{What improved, and at what cost?}
+Table~\ref{tab:arms} shows the conflict. R3 raises E4 success from \res{replayrecovery}/48 under replay to \res{scriptedrecovery}/48 while regrasp rises from \res{replayregrasp} to \res{scriptedregrasp}. Its clean count falls from \res{replayclean} to \res{scriptedclean}. The policy-generated drop arm at 12.5\% has \res{dropdataapproach} E1 and \res{dropdatarecovery} E4 successes, with only two E4 collateral-contact flags; it retains just \res{dropdataclean} clean successes. The expert-only arm retains \res{expertclean}, but reaches \res{expertapproach} E1 and \res{expertrecovery} E4 successes, below replay on both. These comparisons matter because an attractive result on any one axis could justify the opposite recommendation.
+
+Across the eleven candidates, \res{gain} meet the improvement criterion and only one retains clean performance. Their intersection is empty: \res{valid}/11 candidates, or \res{valid} qualifying entries in the complete 13-row audit. This rules out recommending any tested arm under the stated criteria. It does not show that all possible repairs fail. In particular, differences in prefix coverage and action distributions are hypotheses, not demonstrated causes. No independent prediction of a successful repair on reserved tasks has been tested.
+
+\paragraph{Why not select the strongest local repair?}
+If we optimized E1 alone, the 12.5\% drop arm would appear attractive. Optimizing clean performance among candidates instead selects the expert-only arm. Neither choice satisfies the joint criterion. This is a decision failure under two measured requirements, not evidence that diagnosis had no value. A future predictive test would need to specify the prescription, competing controls and acceptance rule before observing an independent task set. The present analysis cannot substitute for that test.
+
+\section{Limitations and Conclusion}
+\paragraph{Limits of attribution.}
+The same string of first grasps can be produced by a spatial prior, a visual error or a failure to interpret the request. Conversely, a model can use a slot prior on some objects and not others. The signatures are therefore grouped by task and initial state rather than assigned as immutable labels to an entire model. An input marked NC provides no evidence about the utility of adding that channel. Even for an available channel, a blackout can shift the observation distribution in a way the policy has never encountered. A large effect warrants a targeted follow-up, not a conclusion that the camera is indispensable.
+
+\paragraph{What the benchmark tests.}
+Our fault exercise covers a deliberately constructed controller and four evaluation initial states, not an independently sampled population of failed deployments. The development and evaluation subjects share task templates. New fault combinations, noise levels or controllers could change which rules fire. Similarly, the intervention study uses one backbone and a limited set of training recipes. Repeated use of the diagnostic tasks makes them unsuitable as a final blind test. We keep the separate reserve out of these analyses.
+
+\paragraph{Conclusion.}
+A diagnostic card is most useful when it changes which comparison is made. A region mask should be compared with an equal-area control; recovery must separate exposure from regrasp; a clock change must retain matched identifiers. In these experiments those choices expose different weaknesses behind similar success counts. The evidence is limited to simulated tasks, specific implementations, and a small number of source clusters. A privileged controller with known fault switches cannot establish natural-fault classification accuracy. Timing trials do not establish physical safety. The negative repair result marks a boundary between measuring a behavior and predicting how to fix it.
+\label{endmain}
+\clearpage
+\section*{Impact Statement}
+A failure-oriented benchmark can help identify systems that appear reliable in aggregate yet miss targets, mishandle a dropped object, or respond too late. Publishing these distinctions can also encourage overfitting to the diagnostic rules. A simulator contact threshold cannot certify a physical robot for use near people. Real deployments require application-specific hazard analysis, independent safeguards and trials under relevant sensing, force and timing constraints. We report the negative intervention and agent results to discourage selecting only favorable conditions.
+
+\section*{AI Disclosure Statement}
+Generative AI tools assisted with research planning, experimental design, software implementation and debugging, analysis of experimental outputs, identification of related literature, and substantial drafting and revision of the manuscript. The evaluated tool-calling model is separately described in Appendix~\ref{app:agent}. Numerical evidence comes from the recorded experiments, not generated estimates.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\section{Trial accounting and uncertainty}
+The common design is 100 zero-strength controls, 55 spatial trials, 80 instruction changes, 25 joint layout--request cells, 80 recovery trials, 120 channel interventions, 40 matched background controls, and 60 progress trials. The 25 additional joint cells complete the quartets and are not added to the C1 or C2 success denominators. The background control is not added to C4. Both are part of the full 560-row count. A missing language input removes 105 rows. A missing wrist or proprioceptive channel removes 40 rows each. The interface-specific removals total 345 rows across the ten systems.
+
+Each resample includes as many source tasks per suite as the observed subset in that suite. We sum successes and trial counts separately over the resampled clusters before dividing. This weights an eligible episode equally, not a suite equally. Table~\ref{tab:cis} gives the intervals rounded to whole percentages for display. The machine-readable cards retain more precision. We omit non-consuming entries from each comparison. For aggregate C4 the mix of eligible channels can differ even when both entries are nonempty, so we advise comparing the channel-specific columns in Figure~\ref{fig:signature} instead.
+
+\begin{table}[h]
+\caption{Task-cluster 95\% intervals for the main success proportions (percent). Degenerate intervals on the observed tasks are not population guarantees.}\label{tab:cis}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Policy & Clean & C1 & C2 & C3 & C4 & C5 \\ \midrule
+\tabrows{intervals}
+\bottomrule\end{tabular*}
+\end{table}
+
+\begin{table}[h]
+\caption{Kendall's $\tau_b$ between full and leave-one-suite-out orders. A column names the suite removed. A suite with no eligible intervention cannot change an order.}
+\centering\small
+\begin{tabular*}{.86\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Dimension & Policies & Spatial & Object & Goal & Long \\ \midrule
+\tabrows{stability}
+\bottomrule\end{tabular*}
+\end{table}
+
+\section{Event populations}\label{app:events}
+\begin{table}[h]
+\caption{Old-goal completions under C2 (out of 80); C3b triggers, confirmed drops, subsequent regrasps, strict finishes among confirmed drops, strict finishes among all 40 slip trials; and first-subgoal attainment and conditional completion after interruption on 25 long trials. Event fields are archived aggregates, not re-annotations of video.}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Policy & Old & Trigger & Drop & Regrasp & Finish/drop & Finish/all & First & Finish/first \\ \midrule
+\tabrows{events}
+\bottomrule\end{tabular*}
+\end{table}
+The last two columns condition on reaching a first subgoal. A repeated or undone subgoal may still be corrected within the horizon. The recorded order of events does not establish a semantic representation of task history. Likewise an old-goal success is not direct evidence that the request was ignored.
+
+\section{Timing and implementation}\label{app:timing}
+\begin{table}[h]
+\caption{Execution configuration and four schedules. $K/H$ is the native chunk / execution horizon. The four outcome columns count strict successes out of 39. Latencies in milliseconds pool synchronized Lockstep and Pace decisions. RTF is total inference time divided by simulated physical duration on Pace. Wait is the percentage of control steps charged as waits.}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+Policy & $K/H$ & Lock & 100 ms & 250 ms & Pace & P50 & P95 & RTF & Wait \\ \midrule
+\tabrows{clock}
+\bottomrule\end{tabular*}
+\end{table}
+The reported platform was local RTX 4090 inference. For the first eight systems we lack an independent check that rendering and inference used the same physical device. The two historical JAX workers recorded a generic CUDA device at initialization. The last two systems have matched-device records. TBD-VLA used a 12-step horizon instead of the nominal 16. We do not infer speed differences caused by the architectures alone. The additional two systems have independent CPU terminal-state checks on the timing trials; the first eight timing runs do not have that same verification record. Across all ten systems the archived Core logs report exact CPU replay of \res{core} applicable trajectories. The supplement reconstructs scores rather than rerunning the simulator.
+
+\section{Injected-fault evaluation and checks}
+The nine classes in Figure~\ref{fig:cal} use four evaluation initial states per configuration. The paired faults combine fixed slot with no slip recovery, target mapping with stale queue, and wrist corruption with decision delay. Missing-evidence controls expose clean outcomes only. The detector checks, among other signals, whether the slot pattern occupies at least half the eligible quartets, whether the target-mask deficit relative to background reaches 35 points, and whether regrasp among confirmed drops is at most one quarter. The exact conjunctions, missing-channel checks and thresholds for both versions are supplied as executable rules. Latency is injected in this calibration, not measured on a learned controller.
+
+The archived automated spot check contains \res{cpu} replay records. At most \res{lift} enter its separate lift-versus-grasp branch, which does not establish agreement when either event is absent. We therefore do not report the full replay count as an independent human assessment of contact identity. In a separate stratified audit we fixed ten rows per suite from the calibration archive before inspecting their events. Two CPU passes checked state and score parity, then extracted left and right finger contact traces. The recorded first stable contact matched in \res{contact}/40 cases, including one case without a grasp. Among the \res{comparable} cases with both a stable grasp and a candidate object rising at least 20\,mm, the first identities matched in \res{agree}. These automated checks do not replace blinded human review. File commitments verify consistency with the stored evidence, not the independence of the experimenters or the timing of every design choice.
+
+\section{A restricted tool caller}\label{app:agent}
+We separately tested Qwen3-VL-2B-Instruct in BF16 with greedy decoding, up to 32 generated tokens per decision. Inputs were external and wrist images, the request, end-effector and finger state, remaining budget, and previous-call feedback. The model could request a bounded relative translation and yaw with a gripper command or stop. A pose controller executed at most 20 ticks per request. No generated code ran, and the model received neither ground-truth object poses nor a success flag. We paired the same 39 identifiers under Lockstep and Pace, not the full native four-track battery.
+
+There were no grasps and no strict successes on either track. A post hoc audit found \res{calls} requests, all commanding closure. Within each rollout the command repeated. Pace spent \res{waits} of \res{ticks} control ticks waiting. This floor result cannot estimate a cadence penalty and does not establish that larger agents, other prompts, or other tools would fail. This agent is not an eleventh native policy.
+
+\paragraph{Action interface.}
+A request specifies a world-frame displacement of at most 15\,cm per axis, a relative yaw of at most 45 degrees, and an open or close command. A stop request pads the remaining budget; it does not set a success flag. The precise prompt is supplied in \texttt{data/tool.txt}. The model received no prior answer beyond the neutral previous-call summary. The audit verifies call and wait counts from paired records. The distribution of command types is an archived summary of private logs, not a reconstruction of image-conditioned generations.
+
+\section{Interpreting the system telemetry}
+\begin{table}[h]
+\caption{Archived decision telemetry. Max, Age and response columns are milliseconds. Threshold columns are percentages of measured decisions. Response refers to the first replan following approach displacement, not to a successful regrasp.}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Policy & Max & $>100$ ms & $>250$ ms & Age & Lock response & Pace response \\ \midrule
+\tabrows{timings}
+\bottomrule\end{tabular*}
+\end{table}
+The reported age averages per-episode means over the Pace track. For a chunk action at offset $j$ the recorded age is the capped latency plus $50j$ milliseconds; on an inserted hold it is the time since the query in whole ticks. Response averages only cases with a displacement trigger and a subsequent query. It includes the time to the next query and, on Pace, its measured inference time. It is not an estimate of time to corrective success. We retain these as aggregate telemetry: the public score vectors alone cannot certify individual decision timestamps.
+
+\section{Reproduction boundary}
+The supplement reconstructs the figures and tables from a manifest, eligibility masks, binary score vectors, first-grasp cells, paired timing outcomes, anonymized calibration cards and labels, and intervention counts. It also supplies the event and latency summaries used above. It cannot remeasure timing, reproduce weights or independently certify physical rollouts from the binary outcomes. The reserve was not used for selecting an intervention or validating a prospective repair prediction.
+
+The historical exchange case uses a separate set of source-condition identities. The four cells for a given task and initial state share a seed. We reconstruct its score from the stored terminal bits and the first-grasp identity in each cell. The main experiment uses the frozen manifest in order. Each policy contributes a vector with one entry per condition, and a dash for a non-consuming interface. The reconstruction checks each dash against the interface record and verifies the results against the archived table. Each four-schedule timing vector follows the manifest restricted to the eight named tasks, the two eligible probes and the first three initial states. The separate tool-agent results are joined by these same identifiers rather than by request count.
 \end{document}

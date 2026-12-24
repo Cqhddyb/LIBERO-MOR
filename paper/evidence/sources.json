@@ -1,0 +1,167 @@
+{
+  "aggregate.json": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+    "source": "experiments/shared/codex-024-b3/ten_policy/audit.json"
+  },
+  "blind_evidence.json": {
+    "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+    "sha256": "450ddc231039d1792d13260ced5b8034003cf770b7054f2b603b117505a1d193",
+    "source": "paper/evidence/blind_evidence.json"
+  },
+  "blind_predict.py": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "4113469c67e894996b716e2d089b91403d100d7ae6e9900b012cbdaa73048bec",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/blind_predict.py"
+  },
+  "blind_predictions.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "ad4ac93f39215b3b84b1c8070a73b8aef7cd7663fa51a47108e5978820aaa1bd",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/blind_predictions.json"
+  },
+  "calibration_summary.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "b8a6f61908189abb5b6389ffa3d5e1ce327a62b9911f4ebb1ef339a2a679b14e",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json"
+  },
+  "clean.csv": {
+    "commit": "6df418907eacb13c4fef7702940ab4f6c59d705c",
+    "sha256": "fc111dd926860552083b9cf7f5a0b8ee462726c9bf8f533e8b84012821f35032",
+    "source": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_clean_retention.csv"
+  },
+  "commands.json": {
+    "commit": "653cb10a839026431b2cb0f27e5112b31b6209f6",
+    "sha256": "4aae8258c1a784cbf5807a56297f8a2297bc1d9bd13ad6d605b617b607dd4344",
+    "source": "experiments/shared/codex-024-rua/description.json"
+  },
+  "commitment.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "23c6991b43f6611b2c71109cb3781df5a01fb3cb901343b936d690eacd1952dd",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/commitment.json"
+  },
+  "confusion_matrix_9x9.csv": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "7e642b38287ce882f18cdb165d2b12016f9ab7ad5affcf12b69415821da7281e",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/confusion_matrix_9x9.csv"
+  },
+  "contact.json": {
+    "commit": "03a2c4cff7c6711d7a7cd1b1be6eb788be2f88b1",
+    "sha256": "c047a047978ba99ef603070cbc1006c3219ca72c12baa8ed2e67b7f23bacbc9e",
+    "source": "paper/evidence/contact_audit.json"
+  },
+  "core.csv": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+    "source": "experiments/shared/codex-024-b3/ten_policy/table1_multidim_capabilities.csv"
+  },
+  "cpu_contact_first_grasp_spotcheck.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "b75b4986cd08d7b1bd44c64459329d56ae49761c787a33ded860498ed57432ff",
+    "source": "experiments/shared/vla-diag-known-fault-calibration/cpu_contact_first_grasp_spotcheck.json"
+  },
+  "diagnostic_card_cogact.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "b3b0f7450a2967a94bfca2aa8fb5e57d70e6a44100b853d520004b4d208dad3e",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_cogact.json"
+  },
+  "diagnostic_card_groot_n1.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "865ff6b90ce1915031ffa7a29a8c21952647d207bb286e91386c150c05ed03f6",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_groot_n1.json"
+  },
+  "diagnostic_card_intact_zero.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "6e170c8202d098f93cde2d294b1a8cd02810bd0b69c214536470bc22c88171d3",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_intact_zero.json"
+  },
+  "diagnostic_card_molmoact2_libero.json": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "03b7252bc6f67277aae0a3068b4c870e163029ab14e6bd04b276e520166ac0e1",
+    "source": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_molmoact2_libero.json"
+  },
+  "diagnostic_card_openvla_oft.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "657122295875a6d9a150edb70b616e915d66876cb86c2e381bff1150308944ea",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_openvla_oft.json"
+  },
+  "diagnostic_card_pi05.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "492a8757590fd9a998fb9e2df69accd8c25165f4a2a4f9e30d78f7b4908113d1",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi05.json"
+  },
+  "diagnostic_card_pi0_fast.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "3dc74db84d9931104e9d30403c43cfe62da4d73c92e24591fbab58273ce73d5e",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi0_fast.json"
+  },
+  "diagnostic_card_smolvla.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "f998ccb08df1d7fcfac33dc4239bf8ca176364945147ae3a76647ac3dbe7a3a7",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_smolvla.json"
+  },
+  "diagnostic_card_tbdvla.json": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "6d2a8608ba71b414979ba0887cbb482be09c098dde4a1540557eae23bc4daaad",
+    "source": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_tbdvla.json"
+  },
+  "diagnostic_card_univla.json": {
+    "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+    "sha256": "c3b4c39a6413d843b9214312818907c207a9dedd4b4b230259d24423149c7595",
+    "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_univla.json"
+  },
+  "example.csv": {
+    "commit": "be6c4b3a40c35215e078efee417f8185a81e62a8",
+    "sha256": "bfe42dab5782141588d9316d14ba801f69daec2784bf5813533f7f7cda190b24",
+    "source": "experiments/shared/claude-002/pifast_conditions.csv"
+  },
+  "feasibility.json": {
+    "commit": "5c505ae4ae99dc8198c906fb0b7d79cb073746f3",
+    "sha256": "12dfc45699ebba92aa8688536a9688c70d799805bcb2eeaf10e8846b5b162259",
+    "source": "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+  },
+  "ledger.json": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+    "source": "experiments/shared/codex-024-b3/ten_policy/ledger.json"
+  },
+  "manifest.json": {
+    "commit": "5c505ae4ae99dc8198c906fb0b7d79cb073746f3",
+    "sha256": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+    "source": "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json"
+  },
+  "pace.md": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "eccf3a5e9b9cfcce060f1f13dc5de3cf6269d2da86ac181cecca0e9a3f26ac9a",
+    "source": "experiments/shared/codex-024-b3/ten_policy/table2_stage7_pace_closed_loop.md"
+  },
+  "pairs.json": {
+    "commit": "96582a1459c06aa9f092b04af74f641c3507b0f0",
+    "sha256": "567473b7f1adaf3c9b1b73c03443cd2f4c6bbf447eee1a93ac1064fc72f2b816",
+    "source": "experiments/shared/codex-024-rua/pairs.json"
+  },
+  "prior_rule.py": {
+    "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+    "sha256": "11b0348bf006ad1d40792f126d8b971bd991263e6577426586ba3b047b5992e6",
+    "source": "paper/evidence/prior_rule.py"
+  },
+  "repair.csv": {
+    "commit": "6df418907eacb13c4fef7702940ab4f6c59d705c",
+    "sha256": "46ad057f047d252be7bffaacf8b831df12526aa601f5d0ec5185b7ab9c605620",
+    "source": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_core48.csv"
+  },
+  "slices.json": {
+    "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+    "sha256": "a72eb8ca1e47e72ceb87c083bbe1ecf1ed48ba88c58d5f8d63f753db06044417",
+    "source": "experiments/shared/codex-024-b3/ten_policy/matched_context.json"
+  },
+  "tool.txt": {
+    "commit": "6d1115289988aeaefa8dea982205cea0772adb1c",
+    "sha256": "3cebbdeac217b35453874e0b22fa78c8cf058071f3cc6b2043a1eceaf37be3ee",
+    "source": "experiments/shared/codex-024-rua/qwen_tool.py"
+  },
+  "unsealed_ground_truth_key.json": {
+    "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+    "sha256": "e118ce358cd92d35620c5bac3119c1332d1faa9195e2706c9c8ba820a3b14e2c",
+    "source": "paper/evidence/unsealed_ground_truth_key.json"
+  }
+}

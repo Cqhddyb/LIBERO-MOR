@@ -1,4 +1,29 @@
 {
+  "artifacts_sha256_lf": {
+    "paper/REPRODUCE.md": "0cdb2ed312e56ee9e2dbbdc31e22e5e5882bf320b8d710c2d1428a9cd2db01a0",
+    "paper/build_paper.py": "b95aeed044c8fb612c3c847f10ec7ff7ef440dc5b28c66439907e8847b99cce5",
+    "paper/evidence/sources.json": "6efcfb2d83ba27018bad223d12e4335dbd71bc5f0ed63594121119b374fd30a3",
+    "paper/generated/arms.tex": "bcf6bf53500a16ae5d74a317c5c70ab568b52decbfd9d0ae83355a886acc6acd",
+    "paper/generated/clock.tex": "155cf823bc038c19df3736f52f5c262dbb249f8210397ed511a4946059572eb3",
+    "paper/generated/confusion.tex": "526d9549fee158862537867e8854f6a111ee9d42e8d80895b27de4d44d439a0f",
+    "paper/generated/events.tex": "06d7f4962f13340beeb7e0e9057f3828e7fac17cfc01d37b3f06af9b93707f89",
+    "paper/generated/flow.tex": "083d4bdc6a6f28351a4d0df963fd9284e9d14ba00e249800c0c1b9f948093f9a",
+    "paper/generated/forest.tex": "9b9d2b0fe184f3995b9069d420c47a3eae7f1ec1119eeee512b8eac27433c952",
+    "paper/generated/intervals.tex": "4d041b8deb572588a02df174d0e28ef8430d9c9c6cabeb0355a0bc78ae5f3327",
+    "paper/generated/layout.tex": "322b1255820e1f9d2afa30fd42bc9b0af9d9087fa410d32cb9eeb14905eec681",
+    "paper/generated/main.tex": "5235e4b7cbcdff9594a1bc9507b87e9d5cb7a76018fffdf5c0b9290e582e7c6e",
+    "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5",
+    "paper/generated/signature.tex": "3f0e3baa3c41675312834cb54301f773df9ced5b3538acea6642869af04b204e",
+    "paper/generated/stability.tex": "77a0b6338d1e3c3c9ebd25457b1e30fc6e3d7f48007e85ea31a20d4dd6c3bed7",
+    "paper/generated/timings.tex": "b40e0aa49273397a5995b4f7905bc077227022d0f1c9ad40cd36343fd968202a",
+    "paper/main.tex": "3c6533438c50428d15ea99b24be07947d0cb8e7ca5dd0c1427cb9ba10e702b70",
+    "paper/references.bib": "f5b8fedeb6e3ef945e4bb0e72e5876fccd9345e4809a936b4d26ad5121fd44e6",
+    "scripts/build_anonymous_repro_package.py": "13586c2b6929e2856062e131aaa8dc2b8fcaefd86d862d60f3fa3ad100083e52",
+    "scripts/paper_release.py": "34cf619c309a6ff0eb671d0f2417aed647b56cd8d34bf4bf9203a8010d733b6d",
+    "scripts/paper_replay.py": "da2ed8b24237ce4578d4b03b0b4d797e479d699a7e1f239a368989e7f95a98e6",
+    "scripts/paper_tables.py": "93d1e38ca48b80db6f20dc4e2b5769d0abf90ccef099b53496d298e1521ed2b0",
+    "scripts/verify_paper_claims_and_repro.py": "39ef0b61fdf289dbe4b196e20310a062335a3fa1b032884621040d8e79c4de6f"
+  },
   "checks": [
     {
       "artifacts": [
@@ -361,8 +386,481 @@
       "status": "PASS"
     }
   ],
+  "checks_scope": "Historical 8-policy regression checks, not the current main table",
   "fail_count": 0,
-  "pass_count": 22,
-  "schema_version": "vla-diag-paper-claim-audit-v1",
+  "manuscript": {
+    "core": 5255,
+    "heldout_prediction": "not evaluated",
+    "human_contact_review": "pending",
+    "independent_author_review": "pending",
+    "pace": 1560,
+    "paired_delta": "100 * (Pace - Lockstep) in pp",
+    "policies": [
+      "openvla_oft",
+      "pi05",
+      "univla",
+      "groot_n1",
+      "cogact",
+      "pi0_fast",
+      "smolvla",
+      "intact_zero",
+      "tbdvla",
+      "molmoact2_libero"
+    ],
+    "submission_ready": false
+  },
+  "paper_bindings": [
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Figure 1",
+      "inputs": {
+        "data/example.csv": "2315c621f59c39ad4db4197ccbf0cd1af58a3d06b368cf8c0b47b8135e92f21a"
+      },
+      "outputs": {
+        "paper/generated/layout.tex": "322b1255820e1f9d2afa30fd42bc9b0af9d9087fa410d32cb9eeb14905eec681",
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "4 tasks x 10 starts x 4 cells",
+      "status": "BOUND",
+      "verification": "E0 outcomes and first-grasp identities"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Figure 2",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/feasibility.json": "12dfc45699ebba92aa8688536a9688c70d799805bcb2eeaf10e8846b5b162259",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+      },
+      "outputs": {
+        "paper/generated/flow.tex": "083d4bdc6a6f28351a4d0df963fd9284e9d14ba00e249800c0c1b9f948093f9a"
+      },
+      "scope": "100 clean and 40 slip trials",
+      "status": "BOUND",
+      "verification": "Strict scores recomputed; event counts from archived card"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Figure 3",
+      "inputs": {
+        "data/blind_evidence.json": "450ddc231039d1792d13260ced5b8034003cf770b7054f2b603b117505a1d193",
+        "data/blind_predict.py": "4113469c67e894996b716e2d089b91403d100d7ae6e9900b012cbdaa73048bec",
+        "data/blind_predictions.json": "ad4ac93f39215b3b84b1c8070a73b8aef7cd7663fa51a47108e5978820aaa1bd",
+        "data/calibration_summary.json": "b8a6f61908189abb5b6389ffa3d5e1ce327a62b9911f4ebb1ef339a2a679b14e",
+        "data/commitment.json": "23c6991b43f6611b2c71109cb3781df5a01fb3cb901343b936d690eacd1952dd",
+        "data/confusion_matrix_9x9.csv": "7e642b38287ce882f18cdb165d2b12016f9ab7ad5affcf12b69415821da7281e",
+        "data/cpu_contact_first_grasp_spotcheck.json": "b75b4986cd08d7b1bd44c64459329d56ae49761c787a33ded860498ed57432ff",
+        "data/prior_rule.py": "11b0348bf006ad1d40792f126d8b971bd991263e6577426586ba3b047b5992e6",
+        "data/unsealed_ground_truth_key.json": "e118ce358cd92d35620c5bac3119c1332d1faa9195e2706c9c8ba820a3b14e2c"
+      },
+      "outputs": {
+        "paper/generated/confusion.tex": "526d9549fee158862537867e8854f6a111ee9d42e8d80895b27de4d44d439a0f",
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "36 single/normal + 12 double + 4 partial; 12 development",
+      "status": "BOUND",
+      "verification": "Both rules rerun, commitments and label sets checked; no new independent blind test"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Figure 4",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+      },
+      "outputs": {
+        "paper/generated/signature.tex": "3f0e3baa3c41675312834cb54301f773df9ced5b3538acea6642869af04b204e"
+      },
+      "scope": "25 eligible quartets; 40 rows per applicable channel",
+      "status": "BOUND",
+      "verification": "First-grasp cells and strict bits, NC excluded"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Figure 5",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+        "data/slices.json": "a72eb8ca1e47e72ceb87c083bbe1ecf1ed48ba88c58d5f8d63f753db06044417"
+      },
+      "outputs": {
+        "paper/generated/forest.tex": "9b9d2b0fe184f3995b9069d420c47a3eae7f1ec1119eeee512b8eac27433c952",
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "39 IDs per track, 8 task clusters x 10 policies",
+      "status": "BOUND",
+      "verification": "Paired transitions and stratified intervals recomputed"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Table 1",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+      },
+      "outputs": {
+        "paper/generated/main.tex": "5235e4b7cbcdff9594a1bc9507b87e9d5cb7a76018fffdf5c0b9290e582e7c6e",
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "5255 eligible Core; 1560 timing outcomes",
+      "status": "BOUND",
+      "verification": "Episode bits, NC and fractions recomputed"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Table 2",
+      "inputs": {},
+      "outputs": {
+        "paper/main.tex": "3c6533438c50428d15ea99b24be07947d0cb8e7ca5dd0c1427cb9ba10e702b70",
+        "paper/references.bib": "f5b8fedeb6e3ef945e4bb0e72e5876fccd9345e4809a936b4d26ad5121fd44e6"
+      },
+      "scope": "Qualitative comparison, no outcome denominator",
+      "status": "BOUND",
+      "verification": "Bibliography linkage only; external papers require author review"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Table 3",
+      "inputs": {
+        "data/clean.csv": "fc111dd926860552083b9cf7f5a0b8ee462726c9bf8f533e8b84012821f35032",
+        "data/repair.csv": "46ad057f047d252be7bffaacf8b831df12526aa601f5d0ec5185b7ab9c605620"
+      },
+      "outputs": {
+        "paper/generated/arms.tex": "bcf6bf53500a16ae5d74a317c5c70ab568b52decbfd9d0ae83355a886acc6acd",
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "2 controls + 11 candidates; 185 clean and 48 per diagnostic start per arm",
+      "status": "BOUND",
+      "verification": "Joint gates recomputed from aggregate counts; not trajectory replay"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Tables 4-5",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+      },
+      "outputs": {
+        "paper/generated/intervals.tex": "4d041b8deb572588a02df174d0e28ef8430d9c9c6cabeb0355a0bc78ae5f3327",
+        "paper/generated/stability.tex": "77a0b6338d1e3c3c9ebd25457b1e30fc6e3d7f48007e85ea31a20d4dd6c3bed7"
+      },
+      "scope": "6 dimensions; 4 suite omissions; 10000 draws",
+      "status": "BOUND",
+      "verification": "Stratified cluster intervals and tie-corrected ranks recomputed"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Table 6",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+      },
+      "outputs": {
+        "paper/generated/events.tex": "06d7f4962f13340beeb7e0e9057f3828e7fac17cfc01d37b3f06af9b93707f89"
+      },
+      "scope": "80 language, 40 slip and 25 progress trials when applicable",
+      "status": "BOUND",
+      "verification": "Archived stage counts with denominator checks"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Tables 7-8",
+      "inputs": {
+        "data/aggregate.json": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+        "data/core.csv": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+        "data/diagnostic_card_cogact.json": "72ed71407c3abd54d8086d229f67d70b0d42eaeafb7edbee9f5fbb9e05709ba5",
+        "data/diagnostic_card_groot_n1.json": "5fd22e2570a2b37fec02e76ff1db2afe28d1e72a1c7864087b6d69f1add64a68",
+        "data/diagnostic_card_intact_zero.json": "5f347729648bb5ed094786a5475022e76180e90b0fe82bab80d386fc742ed9fd",
+        "data/diagnostic_card_molmoact2_libero.json": "57e3280a471b205ff3ac9bd471c1a1445c7c6619b309c90a661ddec58ad5308c",
+        "data/diagnostic_card_openvla_oft.json": "214addc3b218f635b971f532acb9399ddb51ff549e626007d12e10155a5cef50",
+        "data/diagnostic_card_pi05.json": "a704340cb644acff65d17df14095a7c8f92bc57f34ded97571df3e9ba7856a49",
+        "data/diagnostic_card_pi0_fast.json": "5467eb12bfb4016639c3a3670812d2644eb26e646e27057471400a656357a7fe",
+        "data/diagnostic_card_smolvla.json": "7e45427830ce6fd853e1b3ce205e442139761d612b3eb5576f9d6949304f2959",
+        "data/diagnostic_card_tbdvla.json": "a1780413b85b1e4d65baa554c09bb05dc7bc9b1c9c68feb7b67749e5b81a26f2",
+        "data/diagnostic_card_univla.json": "4ec671be413830b32eec3639be36656164a136657ce6c3eb4b2f0dcf863743ba",
+        "data/ledger.json": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+        "data/pace.md": "eccf3a5e9b9cfcce060f1f13dc5de3cf6269d2da86ac181cecca0e9a3f26ac9a"
+      },
+      "outputs": {
+        "paper/generated/clock.tex": "155cf823bc038c19df3736f52f5c262dbb249f8210397ed511a4946059572eb3",
+        "paper/generated/timings.tex": "b40e0aa49273397a5995b4f7905bc077227022d0f1c9ad40cd36343fd968202a"
+      },
+      "scope": "10 x 39 x 4",
+      "status": "BOUND",
+      "verification": "Successes from paired bits; latency, RTF and starvation are card summaries"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Contact audit",
+      "inputs": {
+        "data/contact.json": "c047a047978ba99ef603070cbc1006c3219ca72c12baa8ed2e67b7f23bacbc9e",
+        "data/cpu_contact_first_grasp_spotcheck.json": "b75b4986cd08d7b1bd44c64459329d56ae49761c787a33ded860498ed57432ff"
+      },
+      "outputs": {
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "40 original replay records; separate 4 x 10 sample; 39 with both events",
+      "status": "BOUND",
+      "verification": "Recorded checks only; no human certification"
+    },
+    {
+      "generator": "scripts/verify_paper_claims_and_repro.py + scripts/paper_tables.py",
+      "id": "Tool caller",
+      "inputs": {
+        "data/commands.json": "cf2497e2cc3af7a9ef270074e8c07567abc3dd41bac64f19121469278a701cf4",
+        "data/manifest.json": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+        "data/pairs.json": "d7b0630b761b80e5d2826b72b6ad5ff265b3191a7cbba8bcf05d07d06368ecff",
+        "data/tool.txt": "7b7e3a08bf753b2520842f93399cb19d9c2d766a760478792111b39703a27f15"
+      },
+      "outputs": {
+        "paper/generated/scalars.tex": "e650c6310ec2d2f595fe6970ae88e098cfa5fd2c46c06f328ece11719dcf47c5"
+      },
+      "scope": "39 pairs, separate from native policies",
+      "status": "BOUND",
+      "verification": "Paired statuses, tick and call counts recomputed; command distribution from private-log summary"
+    }
+  ],
+  "pass_count": 35,
+  "schema_version": "vla-diag-paper-claim-audit-v2",
+  "sources": {
+    "aggregate.json": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6",
+      "source": "experiments/shared/codex-024-b3/ten_policy/audit.json"
+    },
+    "blind_evidence.json": {
+      "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+      "sha256": "450ddc231039d1792d13260ced5b8034003cf770b7054f2b603b117505a1d193",
+      "source": "paper/evidence/blind_evidence.json"
+    },
+    "blind_predict.py": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "4113469c67e894996b716e2d089b91403d100d7ae6e9900b012cbdaa73048bec",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/blind_predict.py"
+    },
+    "blind_predictions.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "ad4ac93f39215b3b84b1c8070a73b8aef7cd7663fa51a47108e5978820aaa1bd",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/blind_predictions.json"
+    },
+    "calibration_summary.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "b8a6f61908189abb5b6389ffa3d5e1ce327a62b9911f4ebb1ef339a2a679b14e",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/calibration_summary.json"
+    },
+    "clean.csv": {
+      "commit": "6df418907eacb13c4fef7702940ab4f6c59d705c",
+      "sha256": "fc111dd926860552083b9cf7f5a0b8ee462726c9bf8f533e8b84012821f35032",
+      "source": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_clean_retention.csv"
+    },
+    "commands.json": {
+      "commit": "653cb10a839026431b2cb0f27e5112b31b6209f6",
+      "sha256": "4aae8258c1a784cbf5807a56297f8a2297bc1d9bd13ad6d605b617b607dd4344",
+      "source": "experiments/shared/codex-024-rua/description.json"
+    },
+    "commitment.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "23c6991b43f6611b2c71109cb3781df5a01fb3cb901343b936d690eacd1952dd",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/commitment.json"
+    },
+    "confusion_matrix_9x9.csv": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "7e642b38287ce882f18cdb165d2b12016f9ab7ad5affcf12b69415821da7281e",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/confusion_matrix_9x9.csv"
+    },
+    "contact.json": {
+      "commit": "03a2c4cff7c6711d7a7cd1b1be6eb788be2f88b1",
+      "sha256": "c047a047978ba99ef603070cbc1006c3219ca72c12baa8ed2e67b7f23bacbc9e",
+      "source": "paper/evidence/contact_audit.json"
+    },
+    "core.csv": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4",
+      "source": "experiments/shared/codex-024-b3/ten_policy/table1_multidim_capabilities.csv"
+    },
+    "cpu_contact_first_grasp_spotcheck.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "b75b4986cd08d7b1bd44c64459329d56ae49761c787a33ded860498ed57432ff",
+      "source": "experiments/shared/vla-diag-known-fault-calibration/cpu_contact_first_grasp_spotcheck.json"
+    },
+    "diagnostic_card_cogact.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "b3b0f7450a2967a94bfca2aa8fb5e57d70e6a44100b853d520004b4d208dad3e",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_cogact.json"
+    },
+    "diagnostic_card_groot_n1.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "865ff6b90ce1915031ffa7a29a8c21952647d207bb286e91386c150c05ed03f6",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_groot_n1.json"
+    },
+    "diagnostic_card_intact_zero.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "6e170c8202d098f93cde2d294b1a8cd02810bd0b69c214536470bc22c88171d3",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_intact_zero.json"
+    },
+    "diagnostic_card_molmoact2_libero.json": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "03b7252bc6f67277aae0a3068b4c870e163029ab14e6bd04b276e520166ac0e1",
+      "source": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_molmoact2_libero.json"
+    },
+    "diagnostic_card_openvla_oft.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "657122295875a6d9a150edb70b616e915d66876cb86c2e381bff1150308944ea",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_openvla_oft.json"
+    },
+    "diagnostic_card_pi05.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "492a8757590fd9a998fb9e2df69accd8c25165f4a2a4f9e30d78f7b4908113d1",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi05.json"
+    },
+    "diagnostic_card_pi0_fast.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "3dc74db84d9931104e9d30403c43cfe62da4d73c92e24591fbab58273ce73d5e",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi0_fast.json"
+    },
+    "diagnostic_card_smolvla.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "f998ccb08df1d7fcfac33dc4239bf8ca176364945147ae3a76647ac3dbe7a3a7",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_smolvla.json"
+    },
+    "diagnostic_card_tbdvla.json": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "6d2a8608ba71b414979ba0887cbb482be09c098dde4a1540557eae23bc4daaad",
+      "source": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_tbdvla.json"
+    },
+    "diagnostic_card_univla.json": {
+      "commit": "e185f8a3f97326d4d2df1a3919caefa5076b0520",
+      "sha256": "c3b4c39a6413d843b9214312818907c207a9dedd4b4b230259d24423149c7595",
+      "source": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_univla.json"
+    },
+    "example.csv": {
+      "commit": "be6c4b3a40c35215e078efee417f8185a81e62a8",
+      "sha256": "bfe42dab5782141588d9316d14ba801f69daec2784bf5813533f7f7cda190b24",
+      "source": "experiments/shared/claude-002/pifast_conditions.csv"
+    },
+    "feasibility.json": {
+      "commit": "5c505ae4ae99dc8198c906fb0b7d79cb073746f3",
+      "sha256": "12dfc45699ebba92aa8688536a9688c70d799805bcb2eeaf10e8846b5b162259",
+      "source": "experiments/shared/vla-diag-four-suite-core-probes/feasibility_audit_summary.json"
+    },
+    "ledger.json": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+      "source": "experiments/shared/codex-024-b3/ten_policy/ledger.json"
+    },
+    "manifest.json": {
+      "commit": "5c505ae4ae99dc8198c906fb0b7d79cb073746f3",
+      "sha256": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+      "source": "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json"
+    },
+    "pace.md": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "eccf3a5e9b9cfcce060f1f13dc5de3cf6269d2da86ac181cecca0e9a3f26ac9a",
+      "source": "experiments/shared/codex-024-b3/ten_policy/table2_stage7_pace_closed_loop.md"
+    },
+    "pairs.json": {
+      "commit": "96582a1459c06aa9f092b04af74f641c3507b0f0",
+      "sha256": "567473b7f1adaf3c9b1b73c03443cd2f4c6bbf447eee1a93ac1064fc72f2b816",
+      "source": "experiments/shared/codex-024-rua/pairs.json"
+    },
+    "prior_rule.py": {
+      "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+      "sha256": "11b0348bf006ad1d40792f126d8b971bd991263e6577426586ba3b047b5992e6",
+      "source": "paper/evidence/prior_rule.py"
+    },
+    "repair.csv": {
+      "commit": "6df418907eacb13c4fef7702940ab4f6c59d705c",
+      "sha256": "46ad057f047d252be7bffaacf8b831df12526aa601f5d0ec5185b7ab9c605620",
+      "source": "experiments/shared/stage8-smolvla-onmanifold-bootstrap/onmanifold_core48.csv"
+    },
+    "slices.json": {
+      "commit": "8e8e3abe072c710092504cafad7d2c471b49cf29",
+      "sha256": "a72eb8ca1e47e72ceb87c083bbe1ecf1ed48ba88c58d5f8d63f753db06044417",
+      "source": "experiments/shared/codex-024-b3/ten_policy/matched_context.json"
+    },
+    "tool.txt": {
+      "commit": "6d1115289988aeaefa8dea982205cea0772adb1c",
+      "sha256": "3cebbdeac217b35453874e0b22fa78c8cf058071f3cc6b2043a1eceaf37be3ee",
+      "source": "experiments/shared/codex-024-rua/qwen_tool.py"
+    },
+    "unsealed_ground_truth_key.json": {
+      "commit": "49c215f0ad8066bb921547b799114b8a9e1c84d3",
+      "sha256": "e118ce358cd92d35620c5bac3119c1332d1faa9195e2706c9c8ba820a3b14e2c",
+      "source": "paper/evidence/unsealed_ground_truth_key.json"
+    }
+  },
   "status": "PASS"
 }

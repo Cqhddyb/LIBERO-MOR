@@ -6,11 +6,16 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
+from paper_release import assemble, read
+from paper_replay import digest
+
 
 @dataclass
 class Check:
@@ -55,7 +60,7 @@ def report(checks: list[Check]) -> dict[str, Any]:
             "fail_count": len(failures),
             "checks": [asdict(item) for item in checks]}
 
-def verify(root: Path = ROOT) -> dict[str, Any]:
+def verify_historical(root: Path = ROOT) -> dict[str, Any]:
     core = root / "experiments/shared/vla-diag-four-suite-core-probes"
     cal = root / "experiments/shared/vla-diag-known-fault-calibration"
     pace = root / "experiments/shared/vla-diag-multimodel-and-pace"
@@ -189,18 +194,49 @@ def verify(root: Path = ROOT) -> dict[str, Any]:
     return report(checks)
 
 
-def main() -> int:
+def verify(root: Path = ROOT, *, write_tex=False) -> dict[str, Any]:
+    """Retain the archived eight-policy checks separately from the current manuscript."""
+    old = verify_historical(root)
+    if old['status'] != 'PASS':
+        return old
+    try:
+        pins, files, result, tex, claims = assemble(root, write_tex=write_tex)
+    except (ValueError, KeyError, OSError) as exc:
+        return {'status': 'FAIL', 'pass_count': 0, 'fail_count': 1, 'error': str(exc), 'checks': []}
+    artifacts = ['paper/main.tex', 'paper/references.bib', 'paper/build_paper.py', 'paper/REPRODUCE.md', 'paper/evidence/sources.json',
+                 'scripts/paper_replay.py', 'scripts/paper_tables.py', 'scripts/paper_release.py',
+                 'scripts/verify_paper_claims_and_repro.py', 'scripts/build_anonymous_repro_package.py', *tex]
+    return dict(schema_version='vla-diag-paper-claim-audit-v2', status='PASS',
+                pass_count=old['pass_count']+len(claims), fail_count=0,
+                checks=old['checks'], checks_scope='Historical 8-policy regression checks, not the current main table',
+                manuscript=dict(policies=list(result['models']), core=sum(x['n'] for x in result['models'].values()),
+                                pace=sum(x['paired']['n']*4 for x in result['models'].values()),
+                                paired_delta='100 * (Pace - Lockstep) in pp',
+                                human_contact_review='pending', independent_author_review='pending',
+                                heldout_prediction='not evaluated', submission_ready=False),
+                sources=pins, paper_bindings=claims,
+                artifacts_sha256_lf={path: digest(read(root, path)) for path in artifacts})
+
+
+def check_release(root=ROOT):
+    report = verify(root)
+    if report['status'] != 'PASS' or report != load_json(root/'artifacts/paper_claim_audit.json'):
+        raise ValueError('Audit or pinned manuscript changed. Review the diff before issuing a new release.')
+    return report
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, help="Write the JSON audit report to this path.")
+    parser.add_argument('--output', type=Path, help='Emit a candidate release report for explicit diff review.')
+    parser.add_argument('--write-tex', action='store_true', help='Regenerate derived fragments only, never input pins.')
     args = parser.parse_args()
-    result = verify()
-    encoded = json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
-    if args.output:
+    result = verify(write_tex=args.write_tex) if (args.output or args.write_tex) else check_release()
+    if args.output and result['status'] == 'PASS':
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(encoded, encoding="utf-8", newline="\n")
-    print(encoded, end="")
-    return 0 if result["status"] == "PASS" else 1
+        args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True)+'\n', encoding='utf-8', newline='\n')
+    print(json.dumps({k: v for k, v in result.items() if k in ('status', 'pass_count', 'fail_count', 'error', 'manuscript')}, indent=2))
+    return int(result['status'] != 'PASS')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
