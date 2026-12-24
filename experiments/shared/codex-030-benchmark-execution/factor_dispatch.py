@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from itertools import zip_longest
 import json
 from pathlib import Path
 import subprocess
@@ -44,43 +45,75 @@ PREFIX = {
 }
 
 
-def recheck(report, root, key):
-    require(key in PREFIX and digest_file(root/folder_name(key)/'run.json') == PREFIX[key], 'Prior run ID')
-    require(perform(report, root, key)['rows'][0]['run'] == PREFIX[key], 'Prior audit drift')
+MIGRATED = {
+    **PREFIX,
+    ('A0D1',60701,1200): 'ed6bcf62d109561c75642c6379057c1d3c42f30e71b1599f87adb139fc34c6b4',
+    ('A1D0',60702,1200): 'c19df63aecd1774d114b4d50f69b897474b35d2b66916c88b56fd1c8007124fe',
+    ('A0D0',60703,1200): 'f1e9adf4f5791bd59534ced09cbdfc518a40f8a6aea7bb666d7a754df1ae4ed5',
+}
 
 
-def prepare_prefix(report, prior, logs, out):
+def migration_lanes():
+    schedules = lanes()
+    require({k for s in schedules for k in s[:3]} == MIGRATED.keys(), 'Migration prefix')
+    pending = [key for turn in zip_longest(*(s[3:] for s in schedules)) for key in turn if key is not None]
+    require(len(pending) == 17 and sorted([*MIGRATED, *pending]) == sorted(run_keys()), 'Migration coverage')
+    return [pending[::2], pending[1::2]]
+
+
+def recheck(report, root, key, pins=PREFIX):
+    require(key in pins and digest_file(root/folder_name(key)/'run.json') == pins[key], 'Prior run ID')
+    require(perform(report, root, key)['rows'][0]['run'] == pins[key], 'Prior audit drift')
+
+
+def prepare_prefix(report, prior, logs, out, *, migrate=False):
+    depth, pins = (3, MIGRATED) if migrate else (2, PREFIX)
     require(digest_file(report) == '2a1cc2646d5e444c4817e21c397abb7464f3964da19ca91cbff1065c654fb6cb',
             'Training ID')
     require(not any(out.iterdir()) and __debug__, 'Require a new empty output root')
-    require({key for lane in lanes() for key in lane[:2]} == PREFIX.keys(), 'Prefix schedule')
+    require({key for lane in lanes() for key in lane[:depth]} == pins.keys(), 'Prefix schedule')
     for i, schedule in enumerate(lanes()):
         # A power loss can leave a binary tail. Only complete, exact ASCII audit lines count.
         lines = (logs/f'part{i}.log').read_bytes().split(b'\n')[:-1]
         saved = [line.split() for line in lines if line.startswith(b'AUDITED ')]
-        expected = [[str(v).encode() for v in ('AUDITED', *k, PREFIX[k])] for k in schedule[:2]]
+        expected = [[str(v).encode() for v in ('AUDITED', *k, pins[k])] for k in schedule[:depth]]
         require(saved == expected, 'Prior log receipts')
+        if migrate:
+            events = [line.split() for line in lines if line.startswith((b'RECHECK ', b'START ', b'AUDITED '))]
+            expected_events = []
+            for j, audit in enumerate(expected):
+                expected_events.extend([[b'RECHECK' if j < 2 else b'START', *audit[1:-1]], audit])
+            expected_events.append([b'START', *(str(v).encode() for v in schedule[depth])])
+            require(events == expected_events, 'Prior execution order')
     files = {'dev.jsonl', 'clean.jsonl', 'replay.json', 'run.json'}
-    for key in PREFIX:
+    for key in pins:
         folder = prior/folder_name(key)
         require(not folder.is_symlink() and {p.name for p in folder.iterdir()} == files and
                 all((folder/f).is_file() and not (folder/f).is_symlink() for f in files), 'Prior block members')
-        recheck(report, prior, key)
-    for key in PREFIX:
+        recheck(report, prior, key, pins)
+    for key in pins:
         dst = out/folder_name(key)
         dst.mkdir(mode=0o700)
         for name in files:
             with (dst/name).open('xb') as f:
                 f.write((prior/dst.name/name).read_bytes())
-        recheck(report, out, key)
-    print('RECHECKED_PREFIX', len(PREFIX), flush=True)
+        recheck(report, out, key, pins)
+    print('RECHECKED_PREFIX', len(pins), flush=True)
 
 
 def lane(args):
     require(args.gpu >= 0 and args.out.is_dir() and __debug__, 'GPU and fresh root required')
     bindings(json.loads(args.report.read_bytes()))
-    schedule = lanes()[args.lane]
-    if args.resume_verified:
+    if args.migrate:
+        require(args.resume_verified and args.lane in (0,1) and args.gpu == args.lane, 'Migration lane')
+        schedule = migration_lanes()[args.lane]
+        for key in list(MIGRATED)[args.lane::2]:
+            recheck(args.report, args.out, key, MIGRATED)
+            print('RECHECK', *key, flush=True)
+            print('AUDITED', *key, MIGRATED[key], flush=True)
+    else:
+        schedule = lanes()[args.lane]
+    if args.resume_verified and not args.migrate:
         require(args.gpu == 4 + args.lane, 'Lane device changed')
         for key in schedule[:2]:
             recheck(args.report, args.out, key)
@@ -112,12 +145,14 @@ if __name__ == '__main__':
     p.add_argument('--out', type=Path)
     p.add_argument('--prepare-prefix', type=Path, nargs=2, metavar=('PRIOR', 'LOGS'))
     p.add_argument('--resume-verified', action='store_true')
+    p.add_argument('--migrate', action='store_true', help='07c3 only: nine pinned results, two remaining lanes')
     a = p.parse_args()
     if a.lane is None:
         require(not a.resume_verified, 'Resume only on a lane')
+        require(not a.migrate or a.prepare_prefix is not None, 'Migration requires all nine prior blocks')
         preflight(a.training, a.report)
         if a.prepare_prefix:
-            prepare_prefix(a.report, *a.prepare_prefix, a.out)
+            prepare_prefix(a.report, *a.prepare_prefix, a.out, migrate=a.migrate)
     else:
         require(a.prepare_prefix is None, 'Prepare all lanes before dispatch')
         lane(a)

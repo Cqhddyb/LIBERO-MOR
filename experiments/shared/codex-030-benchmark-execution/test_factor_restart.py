@@ -1,4 +1,5 @@
-"""Only six specific completed blocks may be copied; broken tails never enter a new run."""
+"""Only preregistered blocks may be copied; broken tails never enter a new run."""
+from argparse import Namespace
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -49,3 +50,47 @@ class Prefix(unittest.TestCase):
             (self.logs/'part2.log').write_bytes(b'AUDITED broken\n')
             self.prepare()
         self.assertFalse(any(self.out.iterdir()))
+
+    def migration_source(self):
+        for i, schedule in enumerate(dispatch.lanes()):
+            parts = []
+            for j, key in enumerate(schedule[:4]):
+                label = ' '.join(map(str, key))
+                parts.append(('RECHECK ' if j < 2 else 'START ') + label)
+                if j == 3:
+                    break
+                parts.append('AUDITED ' + label + ' ' + dispatch.MIGRATED[key])
+            for name in ('dev.jsonl', 'clean.jsonl', 'replay.json', 'run.json'):
+                (self.prior/dispatch.folder_name(schedule[2])/name).write_bytes(b'fixture')
+            (self.logs/f'part{i}.log').write_bytes(('\n'.join(parts)+'\n').encode()+b'\x00\xff')
+
+    def test_migration_requires_exact_logs_and_rechecks_nine(self):
+        self.migration_source()
+        args = HERE/'factor_training.json', self.prior, self.logs, self.out
+        log = self.logs/'part2.log'
+        raw = log.read_bytes()
+        for bad, reason in ((raw.replace(b'RECHECK ', b'START ', 1), 'execution'),
+                            (raw.replace(b'AUDITED ', b'X ', 1), 'receipts')):
+            log.write_bytes(bad)
+            with self.assertRaisesRegex(ValueError, reason):
+                dispatch.prepare_prefix(*args, migrate=True)
+            self.assertFalse(any(self.out.iterdir()))
+        log.write_bytes(raw)
+        with patch.object(dispatch, 'recheck') as check:
+            dispatch.prepare_prefix(*args, migrate=True)
+            self.assertEqual(check.call_count, 18)
+        self.assertEqual({p.name for p in self.out.iterdir()}, {dispatch.folder_name(k) for k in dispatch.MIGRATED})
+
+    def test_two_queues_cover_only_the_remaining_blocks_in_order(self):
+        lanes = dispatch.lanes()
+        left, right = dispatch.migration_lanes()
+        self.assertEqual((len(left), len(right)), (9, 8))
+        self.assertEqual([*sum(zip(left, right), ()), left[-1]],
+                         [s[i] for i in range(3, 9) for s in lanes if i < len(s)])
+        self.assertTrue(dispatch.MIGRATED.keys().isdisjoint(left + right))
+        self.assertEqual(len(set(left + right)), 17)
+        with patch.object(dispatch, 'bindings'):
+            for lane, gpu, resume in ((2, 2, True), (0, 1, True), (1, 1, False)):
+                with self.assertRaisesRegex(ValueError, 'Migration lane'):
+                    dispatch.lane(Namespace(lane=lane, gpu=gpu, migrate=True, resume_verified=resume,
+                                            out=self.out, report=HERE/'factor_training.json'))
