@@ -21,6 +21,25 @@ python "$d/external_projection.py" --report markdown
 python "$d/core_recount.py" 03
 ```
 
+### Does changing the first grasp mean both requests were followed? (12a, post hoc on 03)
+
+```sh
+python "$d/external_projection.py" --report binding-markdown
+```
+
+On the same 25 starts, the external policy chose the requested object first on 22/50 original and 9/50 swapped requests. It switched between A and B on **3/25 pairs in each layout**. All three original switches were correct (`AB`); all three swapped switches were reversed (`BA`). The two sets share just two starts, both `ABBA`. Every switch came from one of five sources, `object_04_cream_cheese` (3/5 starts per layout). The 16 original and 14 swapped unresolved pairs each include at least one missing grasp. No start had four correct first choices or four strict endpoints. This describes one adapter and the same 100 requests already counted in 03. It does not identify language understanding, training history or an architectural limit.
+
+[Run on another policy](../../../docs/vla_diag_quickstart.md#does-the-first-grasp-follow-both-requests). After each corresponding full projection passes verification, use the following to inspect matched changes or validation-only counts:
+
+```sh
+python "$d/motion_projection.py" repeat --report binding-markdown
+python "$d/motion_projection.py" changes --report binding --pair zero-to-A0D0
+# The other registered pairs are zero-to-A0D1 and A0D0-to-A0D1.
+python "$d/factor_binding.py" --projection "$PHYSICS"
+```
+
+07c keeps 30 validation starts per condition separate from fitting controls and clean sentinels. It codes simultaneous first grasps as `other`, while Core uses the first recorded instance. The environments and task sets also differ. Do not pool these records or replace the registered primary contrast with the quartet summaries.
+
 ### Matched sensor transitions (11a, post hoc)
 
 [Compact tables](external_sensors.md) · [How to read the JSON and run on a new policy](../../../docs/vla_diag_quickstart.md#9-match-sensor-changes-to-when-strict-success-was-lost)

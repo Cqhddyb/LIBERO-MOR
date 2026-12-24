@@ -112,6 +112,64 @@ def quartets(groups, keys):
     return dict(quartets=len(keys), swapped_trials=2*len(keys), signatures=dict(patterns), first_grasp=first)
 
 
+def binding_sets(doc):
+    """Reconstruct each layout by set intersections, without reading card signatures."""
+    groups = index(doc)
+    keys = set(groups[CELLS[-1]])
+    require(len(keys) == 25 and all(keys <= groups[p].keys() for p in CELLS), 'binding grid')
+    categories, flags, margins = {}, {}, {}
+    for layout, (p, q) in [('original', CELLS[:2]), ('swapped', CELLS[2:])]:
+        first = {(r, i): groups[r][i]['first_grasp_instance'] for r in (p, q) for i in keys}
+        a = {j for j, obj in first.items() if obj == groups[p][j[1]]['target']}
+        b = {j for j, obj in first.items() if obj == groups[q][j[1]]['target']}
+        missing = {j for j, obj in first.items() if obj is None}
+        require(not (a & b or (a | b) & missing), 'ambiguous targets')
+        other = first.keys() - a - b - missing
+        classes = {word: {i for i in keys if (p, i) in left and (q, i) in right}
+                   for word, left, right in [('AA', a, a), ('AB', a, b), ('BA', b, a), ('BB', b, b)]}
+        classes['unresolved'] = {i for r, i in missing | other}
+        categories[layout] = classes
+        margins[layout] = (a, b, p, q, missing, other)
+        flags[layout+'_first'] = classes['AB']
+        flags[layout+'_strict'] = {i for i in keys if groups[p][i]['strict'] and groups[q][i]['strict']}
+        flags[layout+'_joint'] = classes['AB'] & flags[layout+'_strict']
+    for suffix in ('_first', '_strict', '_joint'):
+        flags['four'+suffix] = flags['original'+suffix] & flags['swapped'+suffix]
+    return keys, categories, flags, margins
+
+
+def check_binding(doc, report, before=None):
+    keys, classes, flags, margins = binding_sets(doc)
+    if before is not None:
+        prior, _, earlier, _ = binding_sets(before)
+        require(prior == keys, 'unmatched binding keys')
+    strata = {task: {i for i in keys if i[0] == task} for task, _ in keys}
+    require(sorted(map(len, strata.values())) == [5]*5 and strata.keys() == report['by_source'].keys(),
+            'binding strata')
+    for task, ids in [(None, keys), *strata.items()]:
+        layouts = {}
+        for layout, cells in classes.items():
+            a, b, p, q, missing, other = margins[layout]
+            trials = {(r, i) for r in (p, q) for i in ids}
+            correct = {j for j in trials if j in (a if j[0] == p else b)}
+            layouts[layout] = dict(classes={k: len(v & ids) for k, v in cells.items()},
+                changed_ab=fraction(cells['AB'] | cells['BA'], ids), requested=fraction(correct, trials),
+                contains_none=len({i for r, i in missing} & ids), contains_other=len({i for r, i in other} & ids))
+        matrix = {x: {y: len(ids & left & right) for y, right in classes['swapped'].items()}
+                  for x, left in classes['original'].items()}
+        expected = dict(quartets=len(ids), layouts=layouts, original_by_swapped=matrix,
+                        outcomes={name: fraction(hits, ids) for name, hits in flags.items()})
+        if before is not None:
+            expected['paired'] = {}
+            for name, current in flags.items():
+                prev, now = earlier[name] & ids, current & ids
+                expected['paired'][name] = dict(n=len(ids), both=len(prev & now), neither=len(ids-prev-now),
+                    before_only=len(prev-now), after_only=len(now-prev), delta=(len(now)-len(prev))/len(ids),
+                    before=fraction(prev, ids), after=fraction(now, ids))
+        actual = report['all'] if task is None else report['by_source'][task]
+        require(canonical(expected) == canonical(actual), 'binding cells: ' + str(task))
+
+
 def count(doc):
     groups = index(doc)
     success = {p: {i for i, r in rows.items() if r['strict']} for p, rows in groups.items()}

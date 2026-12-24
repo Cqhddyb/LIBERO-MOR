@@ -15,6 +15,7 @@ import motion_projection as motion
 import rule_controls as rules
 import vla_diag_route as route
 from vla_diag_attempts import attempt_report
+from vla_diag_binding import binding_report
 from vla_diag_compare import compare_panels, verified
 from vla_diag_report import report
 from vla_diag_stages import need
@@ -124,7 +125,13 @@ def supplemental(tag,doc,external_doc):
         sensor_pin = hashlib.sha256(core_recount.canonical(sensors)).hexdigest()
         need(sensor_pin=='f7e77b5186fc49ebb10ed2410df50046bfa829832ea6797a06314ff1f398e9cc',
              'Matched sensor events differ')
+        binding = binding_report(card,rows)
+        core_recount.check_binding(doc,binding)
+        binding_pin = hashlib.sha256(core_recount.canonical(binding)).hexdigest()
+        need(binding_pin=='33bc572474200ef4e9a342bc0ed3ffb136c6f48f1688d3341749382a4493e902',
+             'Joint binding counts differ')
         return dict(independent_count_sha256=core_recount.check(doc,card,stage),sensors_sha256=sensor_pin,
+                    binding_sha256=binding_pin,
                     retention_recount_sha256=check_retention(doc,sensors),
                     card=card['card_sha256'],episodes=stage['n'],clean=stage['by_probe']['s0']['strict'],
                     task_coverage=card['diagnostics']['tasks_at_least_1_to_5'])
@@ -132,25 +139,41 @@ def supplemental(tag,doc,external_doc):
         need(external_doc is not None,'Motion repeat requires the original')
         result = motion.repeat_report(external_doc,doc)
         repeated = result['repeat']
-        attempt_report(repeated['card'],motion.unpack(doc,'repeat')[1])
+        rows = motion.unpack(doc,'repeat')[1]
+        attempt_report(repeated['card'],rows)
+        old,_,before = external.unpack(external_doc)
+        binding = binding_report(repeated['card'],rows,(old,before))
+        core_recount.check_binding(doc['base'],binding,external_doc)
+        matched = binding['all']['paired']
+        need(all(r['before_only']==r['after_only']==0 for r in matched.values()), 'Repeat quartet drift')
         return dict(independent_count_sha256=core_recount.check(doc['base'],repeated['card'],repeated['stages']),
                     matched=result['changes']['common'],additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
         from factor_witness import verify as verify_factor_arithmetic
+        from factor_binding import report as factor_quartets
         path = HERE/'factor_training.json'
         result = factor.report(doc,factor.read(path),factor.digest_file(path))
         primary = result['effects']['swapped_requested']['contrasts']
+        validation = factor_quartets(doc)
+        need(len(validation['runs'])==26 and all(x['all']['quartets']==30 for x in validation['runs']),
+             'Validation quartet grid')
         return dict(independent_recount=verify_factor_arithmetic(doc,result),
+                    binding_sha256=hashlib.sha256(core_recount.canonical(validation)).hexdigest(),
                     denominators=result['n'],complete_blocks=len(result['runs']),fit_failures=result['fit_failures'],
                     conditional_responses={k:v['gate']['response'] for k,v in primary.items()},
                     causal_attribution=result['attribution'])
     need(tag=='09b','Unknown panel')
     reports = motion.changes_report(doc)
     changes = reports['changes']
+    bundles = {}
     for arm,record in doc['policies'].items():
         core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
-        attempt_report(reports[arm]['card'],motion.unpack(record,arm)[1])
+        bundles[arm] = reports[arm]['card'],motion.unpack(record,arm)[1]
+        attempt_report(*bundles[arm])
+    for left,right in motion.panel.PAIRS:
+        binding = binding_report(*bundles[right],before=bundles[left])
+        core_recount.check_binding(doc['policies'][right]['base'],binding,doc['policies'][left]['base'])
     return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict']) for k,v in changes.items()}
 
 

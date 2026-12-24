@@ -160,11 +160,13 @@ if __name__=='__main__':
     parser.add_argument('--projection',type=Path)
     parser.add_argument('--private',type=Path,help='Export only after verification; never overwrite')
     parser.add_argument('--report',choices=['card','motion','stages','changes','all','markdown',
-                                           'sensors','sensors-markdown','attempts','attempts-markdown'])
-    parser.add_argument('--pair',choices=[a+'-to-'+b for a,b in panel.PAIRS],help='Required for changes Markdown')
+                                           'sensors','sensors-markdown','attempts','attempts-markdown',
+                                           'binding','binding-markdown'])
+    parser.add_argument('--pair',choices=[a+'-to-'+b for a,b in panel.PAIRS],
+                        help='Required for changes with markdown, binding or binding-markdown')
     args = parser.parse_args()
-    if bool(args.pair)!=(args.mode=='changes' and args.report=='markdown'):
-        parser.error('Pass --pair only and always for changes --report markdown')
+    if bool(args.pair)!=(args.mode=='changes' and args.report in ('markdown','binding','binding-markdown')):
+        parser.error('Pass --pair for changes with markdown, binding or binding-markdown only')
     paired = args.mode=='changes'
     path = args.projection or HERE/('policy_changes.json' if paired else 'motion_core.json')
     if paired:
@@ -180,7 +182,20 @@ if __name__=='__main__':
             f.write(raw+'\n')
     document = json.loads(path.read_bytes())
     reports = rebuild(document)
-    if args.report in ('sensors','sensors-markdown','attempts','attempts-markdown'):
+    if args.report in ('binding','binding-markdown'):
+        from vla_diag_binding import binding_report, render
+        if paired:
+            left,right = args.pair.split('-to-')
+            old = reports[left]['card'],unpack(document['policies'][left],left)[1]
+            data = binding_report(reports[right]['card'],unpack(document['policies'][right],right)[1],old)
+        else:
+            old,_,rows = base.unpack(prior)
+            data = binding_report(reports['repeat']['card'],unpack(document,'repeat')[1],(old,rows))
+        if args.report=='binding-markdown':
+            print(render(data),end='')
+        else:
+            print(json.dumps(data,sort_keys=True,indent=2,allow_nan=False))
+    elif args.report in ('sensors','sensors-markdown','attempts','attempts-markdown'):
         if args.report.startswith('attempts'):
             from vla_diag_attempts import attempt_report as build, render as show
         else:

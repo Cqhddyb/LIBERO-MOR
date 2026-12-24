@@ -74,6 +74,19 @@ The two-episode example's rebound request passed 20 further strict steps and sti
 - `diagnostics.binding` separates first grasp (target, paired object, other, none) from strict completion, with **all** quartets and a conditional subset where both original instructions succeeded. Use common IDs for cross-policy comparisons. `NC`, untested and zero are different. `training_exposure` and `architecture_limitation` remain unverified: [why the same signature can have two causes](../experiments/shared/codex-029-user-benchmark/README.md).
 - [Full external SmolVLA example](../experiments/shared/codex-030-benchmark-execution/external_card.md): all 560 requests passed the CPU replay check. This does **not** mean 560 task successes. Clean strict was 53/100: 16/20 tasks passed at least one of five starts; only 3/20 passed all five. On the same 40 starts, clean and offset proprioception both scored 21/40, yet seven successes were lost and seven gained. The [recount](../experiments/shared/codex-030-benchmark-execution/README.md) verifies the joint counts from compact columns; it does not repeat physics. This is a self-service test of a real checkpoint, not an independent team replication, a new leaderboard entry, Gate 0.3, a blind test or a Pace run.
 
+### Does the first grasp follow both requests?
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/external_projection.py" --report binding-markdown
+python scripts/vla_diag.py binding --out outputs/my-core --markdown
+python scripts/vla_diag.py binding --out outputs/my-core --before outputs/previous-core > paired-binding.json
+```
+
+Read one row per layout. For each of 25 starts, the evaluator requests A and then B in separate episodes with the same handover state **within** that layout. It repeats both requests with the objects swapped. Letters denote object identity, not location. `AB` means both first grasps were correct, `BA` means both were reversed, and `AA` or `BB` means the recorded object did not change. Both `AB` and `BA` count as a change. If either first grasp is missing or outside the pair, the start remains in the denominator as unresolved. Its `contains_none` and `contains_other` flags may overlap. Core uses the recorded first instance, which need not be unique in a simultaneous grasp.
+
+The matrix matches original and swapped pairs by start. Its `AB` to `AB` cell is the number of starts with four correct first grasps. Read terminal strict and the intersection separately. Without `--markdown`, JSON includes the full matrix for each source. An untested or NC language panel has no quartet counts. Use `--before` only with two verified full language panels: both layouts, object identities, group IDs and handover digests must match across runs. Kept, lost and gained count matched starts, not individual requests. These are behavioral checks, not a test of the model's internal reasoning.
+
 ## 5. Inspect when a goal was reached and whether it held
 
 `stages` checks the same complete four-file bundle as `verify`. It then prints a separate JSON report; it changes no scores or files. It needs Python and NumPy, not the simulator or weights. Try the [real SmolVLA adapter and its two-episode fixture](../experiments/shared/codex-030-benchmark-execution/README.md):

@@ -135,7 +135,8 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--private',type=Path,help='Generate projection from a fully verified private bundle')
     p.add_argument('--projection',type=Path,default=HERE/'external_core.json')
-    p.add_argument('--report',choices=('card','stages','markdown','sensors','sensors-markdown'))
+    p.add_argument('--report',choices=('card','stages','markdown','sensors','sensors-markdown',
+                                       'binding','binding-markdown'))
     args = p.parse_args()
     if args.private:
         data = project(args.private)
@@ -145,10 +146,13 @@ if __name__=='__main__':
             f.write('\n')
     card,stages,rows = unpack(json.loads(args.projection.read_bytes()))
     need(stages['split']=='core' and stages['n']==560, 'Only the complete Core self-check')
-    if args.report in ('sensors','sensors-markdown'):
-        from vla_diag_sensors import render, sensor_report
-        data = sensor_report(card,rows)
-        if args.report=='sensors-markdown':
+    if args.report in ('sensors','sensors-markdown','binding','binding-markdown'):
+        if args.report.startswith('binding'):
+            from vla_diag_binding import render, binding_report as build
+        else:
+            from vla_diag_sensors import render, sensor_report as build
+        data = build(card,rows)
+        if args.report.endswith('-markdown'):
             print(render(data),end='')
         else:
             print(json.dumps(data,sort_keys=True,indent=2,allow_nan=False))

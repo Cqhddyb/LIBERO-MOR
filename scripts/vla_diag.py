@@ -450,10 +450,13 @@ def main():
         if name != 'check':
             a.add_argument('--out', type=Path, required=True)
     for name, description in [('sensors', 'Matched sensor controls, first completion and retention'),
+                              ('binding', 'Joint first choices and strict completion across both layouts'),
                               ('attempts', 'Separate carried grasps, target paths and strict endpoints')]:
         view = sub.add_parser(name, help=description)
         view.add_argument('--out', required=True, type=Path)
         view.add_argument('--markdown', action='store_true', help='Show compact tables instead of JSON')
+        if name == 'binding':
+            view.add_argument('--before', type=Path, help='Compare against a matched Core run')
     compare = sub.add_parser('compare', help='Paired outcomes and regressions on common self-check IDs')
     compare.add_argument('--before', required=True, type=Path)
     compare.add_argument('--after', required=True, type=Path)
@@ -461,13 +464,18 @@ def main():
     markdown.add_argument('--out', required=True, type=Path)
     markdown.add_argument('--before', type=Path)
     args = p.parse_args()
-    if args.cmd in ('sensors', 'attempts'):
+    if args.cmd in ('sensors', 'attempts', 'binding'):
         from vla_diag_compare import verified
+        options = {}
         if args.cmd == 'attempts':
             from vla_diag_attempts import attempt_report as build, render
+        elif args.cmd == 'binding':
+            from vla_diag_binding import binding_report as build, render
+            if args.before:
+                options['before'] = verified(args.before)
         else:
             from vla_diag_sensors import sensor_report as build, render
-        data = build(*verified(args.out))
+        data = build(*verified(args.out), **options)
         if args.markdown:
             print(render(data), end='')
         else:
