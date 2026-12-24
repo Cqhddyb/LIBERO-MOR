@@ -1,0 +1,1376 @@
+{
+  "E0": {
+    "all": {
+      "models": {
+        "intact": {
+          "chain": {
+            "carry": {
+              "k": 50,
+              "n": 52,
+              "rate": 0.961538
+            },
+            "chain_strict": {
+              "k": 48,
+              "n": 50,
+              "rate": 0.96
+            },
+            "clear_after_carry": {
+              "k": 50,
+              "n": 50,
+              "rate": 1.0
+            },
+            "held": {
+              "k": 53,
+              "n": 53,
+              "rate": 1.0
+            },
+            "lift": {
+              "k": 52,
+              "n": 53,
+              "rate": 0.981132
+            },
+            "touch": {
+              "k": 53,
+              "n": 120,
+              "rate": 0.441667
+            }
+          },
+          "first_by_phase": {
+            "none": {
+              "no_touch": 14
+            },
+            "other": {},
+            "partner": {
+              "no_touch": 53
+            },
+            "target": {
+              "clear_not_maintained": 2,
+              "no_carry": 2,
+              "no_lift": 1,
+              "strict": 48
+            }
+          },
+          "inside_last10_with_contact": 2,
+          "lost_strict": 2,
+          "missing": 0,
+          "n": 120,
+          "observed": 120,
+          "partner_first_then_strict": 0,
+          "status": "observed",
+          "strict": 48,
+          "strict_outside_chain": 0
+        },
+        "oft": {
+          "chain": {
+            "carry": {
+              "k": 58,
+              "n": 58,
+              "rate": 1.0
+            },
+            "chain_strict": {
+              "k": 55,
+              "n": 58,
+              "rate": 0.948276
+            },
+            "clear_after_carry": {
+              "k": 58,
+              "n": 58,
+              "rate": 1.0
+            },
+            "held": {
+              "k": 58,
+              "n": 61,
+              "rate": 0.95082
+            },
+            "lift": {
+              "k": 58,
+              "n": 58,
+              "rate": 1.0
+            },
+            "touch": {
+              "k": 61,
+              "n": 120,
+              "rate": 0.508333
+            }
+          },
+          "first_by_phase": {
+            "none": {
+              "no_held": 1,
+              "no_touch": 2
+            },
+            "other": {
+              "no_held": 1
+            },
+            "partner": {
+              "no_held": 1,
+              "no_touch": 57
+            },
+            "target": {
+              "clear_not_maintained": 3,
+              "strict": 55
+            }
+          },
+          "inside_last10_with_contact": 3,
+          "lost_strict": 3,
+          "missing": 0,
+          "n": 120,
+          "observed": 120,
+          "partner_first_then_strict": 0,
+          "status": "observed",
+          "strict": 55,
+          "strict_outside_chain": 0
+        },
+        "smol": {
+          "chain": {
+            "carry": {
+              "k": 30,
+              "n": 36,
+              "rate": 0.833333
+            },
+            "chain_strict": {
+              "k": 28,
+              "n": 30,
+              "rate": 0.933333
+            },
+            "clear_after_carry": {
+              "k": 30,
+              "n": 30,
+              "rate": 1.0
+            },
+            "held": {
+              "k": 37,
+              "n": 48,
+              "rate": 0.770833
+            },
+            "lift": {
+              "k": 36,
+              "n": 37,
+              "rate": 0.972973
+            },
+            "touch": {
+              "k": 48,
+              "n": 120,
+              "rate": 0.4
+            }
+          },
+          "first_by_phase": {
+            "none": {
+              "no_held": 11,
+              "no_touch": 32
+            },
+            "other": {},
+            "partner": {
+              "no_touch": 40
+            },
+            "target": {
+              "clear_not_maintained": 2,
+              "no_carry": 6,
+              "no_lift": 1,
+              "strict": 28
+            }
+          },
+          "inside_last10_with_contact": 2,
+          "lost_strict": 2,
+          "missing": 0,
+          "n": 120,
+          "observed": 120,
+          "partner_first_then_strict": 0,
+          "status": "observed",
+          "strict": 28,
+          "strict_outside_chain": 0
+        }
+      },
+      "same_requests": {
+        "intact_vs_oft": {
+          "both_failed": 60,
+          "different_first": 10,
+          "different_first_or_phase": 11,
+          "different_phase": 2,
+          "paired": 120
+        },
+        "intact_vs_smol": {
+          "both_failed": 69,
+          "different_first": 33,
+          "different_first_or_phase": 34,
+          "different_phase": 17,
+          "paired": 120
+        },
+        "smol_vs_oft": {
+          "both_failed": 64,
+          "different_first": 35,
+          "different_first_or_phase": 36,
+          "different_phase": 19,
+          "paired": 120
+        }
+      }
+    },
+    "by_source": {
+      "4": {
+        "models": {
+          "intact": {
+            "chain": {
+              "carry": {
+                "k": 17,
+                "n": 19,
+                "rate": 0.894737
+              },
+              "chain_strict": {
+                "k": 17,
+                "n": 17,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 17,
+                "n": 17,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 19,
+                "n": 20,
+                "rate": 0.95
+              },
+              "touch": {
+                "k": 20,
+                "n": 40,
+                "rate": 0.5
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {
+                "no_touch": 20
+              },
+              "target": {
+                "no_carry": 2,
+                "no_lift": 1,
+                "strict": 17
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 17,
+            "strict_outside_chain": 0
+          },
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 18,
+                "n": 18,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 15,
+                "n": 18,
+                "rate": 0.833333
+              },
+              "clear_after_carry": {
+                "k": 18,
+                "n": 18,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 18,
+                "n": 21,
+                "rate": 0.857143
+              },
+              "lift": {
+                "k": 18,
+                "n": 18,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 21,
+                "n": 40,
+                "rate": 0.525
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 1,
+                "no_touch": 2
+              },
+              "other": {
+                "no_held": 1
+              },
+              "partner": {
+                "no_held": 1,
+                "no_touch": 17
+              },
+              "target": {
+                "clear_not_maintained": 3,
+                "strict": 15
+              }
+            },
+            "inside_last10_with_contact": 3,
+            "lost_strict": 3,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 15,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 11,
+                "n": 14,
+                "rate": 0.785714
+              },
+              "chain_strict": {
+                "k": 10,
+                "n": 11,
+                "rate": 0.909091
+              },
+              "clear_after_carry": {
+                "k": 11,
+                "n": 11,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 15,
+                "n": 20,
+                "rate": 0.75
+              },
+              "lift": {
+                "k": 14,
+                "n": 15,
+                "rate": 0.933333
+              },
+              "touch": {
+                "k": 20,
+                "n": 40,
+                "rate": 0.5
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 5,
+                "no_touch": 3
+              },
+              "other": {},
+              "partner": {
+                "no_touch": 17
+              },
+              "target": {
+                "clear_not_maintained": 1,
+                "no_carry": 3,
+                "no_lift": 1,
+                "strict": 10
+              }
+            },
+            "inside_last10_with_contact": 1,
+            "lost_strict": 1,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 10,
+            "strict_outside_chain": 0
+          }
+        },
+        "same_requests": {
+          "intact_vs_oft": {
+            "both_failed": 20,
+            "different_first": 3,
+            "different_first_or_phase": 4,
+            "different_phase": 2,
+            "paired": 40
+          },
+          "intact_vs_smol": {
+            "both_failed": 22,
+            "different_first": 12,
+            "different_first_or_phase": 12,
+            "different_phase": 11,
+            "paired": 40
+          },
+          "smol_vs_oft": {
+            "both_failed": 24,
+            "different_first": 17,
+            "different_first_or_phase": 18,
+            "different_phase": 15,
+            "paired": 40
+          }
+        }
+      },
+      "5": {
+        "models": {
+          "intact": {
+            "chain": {
+              "carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 20,
+                "n": 40,
+                "rate": 0.5
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {
+                "no_touch": 20
+              },
+              "target": {
+                "strict": 20
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 20,
+            "strict_outside_chain": 0
+          },
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 20,
+                "n": 40,
+                "rate": 0.5
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {
+                "no_touch": 20
+              },
+              "target": {
+                "strict": 20
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 20,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 10,
+                "n": 10,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 9,
+                "n": 10,
+                "rate": 0.9
+              },
+              "clear_after_carry": {
+                "k": 10,
+                "n": 10,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 10,
+                "n": 12,
+                "rate": 0.833333
+              },
+              "lift": {
+                "k": 10,
+                "n": 10,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 12,
+                "n": 40,
+                "rate": 0.3
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 2,
+                "no_touch": 14
+              },
+              "other": {},
+              "partner": {
+                "no_touch": 14
+              },
+              "target": {
+                "clear_not_maintained": 1,
+                "strict": 9
+              }
+            },
+            "inside_last10_with_contact": 1,
+            "lost_strict": 1,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 9,
+            "strict_outside_chain": 0
+          }
+        },
+        "same_requests": {
+          "intact_vs_oft": {
+            "both_failed": 20,
+            "different_first": 0,
+            "different_first_or_phase": 0,
+            "different_phase": 0,
+            "paired": 40
+          },
+          "intact_vs_smol": {
+            "both_failed": 20,
+            "different_first": 6,
+            "different_first_or_phase": 6,
+            "different_phase": 1,
+            "paired": 40
+          },
+          "smol_vs_oft": {
+            "both_failed": 20,
+            "different_first": 6,
+            "different_first_or_phase": 6,
+            "different_phase": 1,
+            "paired": 40
+          }
+        }
+      },
+      "6": {
+        "models": {
+          "intact": {
+            "chain": {
+              "carry": {
+                "k": 13,
+                "n": 13,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 11,
+                "n": 13,
+                "rate": 0.846154
+              },
+              "clear_after_carry": {
+                "k": 13,
+                "n": 13,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 13,
+                "n": 13,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 13,
+                "n": 13,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 13,
+                "n": 40,
+                "rate": 0.325
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_touch": 14
+              },
+              "other": {},
+              "partner": {
+                "no_touch": 13
+              },
+              "target": {
+                "clear_not_maintained": 2,
+                "strict": 11
+              }
+            },
+            "inside_last10_with_contact": 2,
+            "lost_strict": 2,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 11,
+            "strict_outside_chain": 0
+          },
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 20,
+                "n": 20,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 20,
+                "n": 40,
+                "rate": 0.5
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {
+                "no_touch": 20
+              },
+              "target": {
+                "strict": 20
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 20,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 9,
+                "n": 12,
+                "rate": 0.75
+              },
+              "chain_strict": {
+                "k": 9,
+                "n": 9,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 9,
+                "n": 9,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 12,
+                "n": 16,
+                "rate": 0.75
+              },
+              "lift": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 16,
+                "n": 40,
+                "rate": 0.4
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 4,
+                "no_touch": 15
+              },
+              "other": {},
+              "partner": {
+                "no_touch": 9
+              },
+              "target": {
+                "no_carry": 3,
+                "strict": 9
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 40,
+            "observed": 40,
+            "partner_first_then_strict": 0,
+            "status": "observed",
+            "strict": 9,
+            "strict_outside_chain": 0
+          }
+        },
+        "same_requests": {
+          "intact_vs_oft": {
+            "both_failed": 20,
+            "different_first": 7,
+            "different_first_or_phase": 7,
+            "different_phase": 0,
+            "paired": 40
+          },
+          "intact_vs_smol": {
+            "both_failed": 27,
+            "different_first": 15,
+            "different_first_or_phase": 16,
+            "different_phase": 5,
+            "paired": 40
+          },
+          "smol_vs_oft": {
+            "both_failed": 20,
+            "different_first": 12,
+            "different_first_or_phase": 12,
+            "different_phase": 3,
+            "paired": 40
+          }
+        }
+      }
+    }
+  },
+  "confirmed_drop": {
+    "all": {
+      "models": {
+        "oft": {
+          "chain": {
+            "carry": {
+              "k": 21,
+              "n": 23,
+              "rate": 0.913043
+            },
+            "chain_strict": {
+              "k": 15,
+              "n": 20,
+              "rate": 0.75
+            },
+            "clear_after_carry": {
+              "k": 20,
+              "n": 21,
+              "rate": 0.952381
+            },
+            "held": {
+              "k": 26,
+              "n": 33,
+              "rate": 0.787879
+            },
+            "lift": {
+              "k": 23,
+              "n": 26,
+              "rate": 0.884615
+            },
+            "touch": {
+              "k": 33,
+              "n": 36,
+              "rate": 0.916667
+            }
+          },
+          "first_by_phase": {
+            "none": {
+              "no_held": 7,
+              "no_touch": 3
+            },
+            "other": {},
+            "partner": {},
+            "target": {
+              "clear_not_maintained": 5,
+              "no_carry": 2,
+              "no_clear_after_carry": 1,
+              "no_lift": 3,
+              "strict": 15
+            }
+          },
+          "inside_last10_with_contact": 4,
+          "lost_strict": 5,
+          "missing": 0,
+          "n": 36,
+          "observed": 36,
+          "partner_first_then_strict": 0,
+          "recovery": {
+            "confirmed": 36,
+            "regrasp": 26,
+            "regrasp_relift": 23,
+            "regrasp_relift_strict": 15
+          },
+          "status": "observed",
+          "strict": 15,
+          "strict_outside_chain": 0
+        },
+        "smol": {
+          "chain": {
+            "carry": {
+              "k": 8,
+              "n": 12,
+              "rate": 0.666667
+            },
+            "chain_strict": {
+              "k": 7,
+              "n": 7,
+              "rate": 1.0
+            },
+            "clear_after_carry": {
+              "k": 7,
+              "n": 8,
+              "rate": 0.875
+            },
+            "held": {
+              "k": 12,
+              "n": 20,
+              "rate": 0.6
+            },
+            "lift": {
+              "k": 12,
+              "n": 12,
+              "rate": 1.0
+            },
+            "touch": {
+              "k": 20,
+              "n": 36,
+              "rate": 0.555556
+            }
+          },
+          "first_by_phase": {
+            "none": {
+              "no_held": 8,
+              "no_touch": 13
+            },
+            "other": {
+              "no_touch": 2
+            },
+            "partner": {
+              "no_touch": 1
+            },
+            "target": {
+              "no_carry": 3,
+              "no_clear_after_carry": 1,
+              "strict": 8
+            }
+          },
+          "inside_last10_with_contact": 0,
+          "lost_strict": 0,
+          "missing": 0,
+          "n": 36,
+          "observed": 36,
+          "partner_first_then_strict": 0,
+          "recovery": {
+            "confirmed": 36,
+            "regrasp": 12,
+            "regrasp_relift": 12,
+            "regrasp_relift_strict": 8
+          },
+          "status": "observed",
+          "strict": 8,
+          "strict_outside_chain": 1
+        }
+      },
+      "same_requests": {
+        "smol_vs_oft": {
+          "both_failed": 16,
+          "different_first": 9,
+          "different_first_or_phase": 12,
+          "different_phase": 12,
+          "paired": 36
+        }
+      }
+    },
+    "by_source": {
+      "4": {
+        "models": {
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "chain_strict": {
+                "k": 11,
+                "n": 12,
+                "rate": 0.916667
+              },
+              "clear_after_carry": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {},
+              "target": {
+                "clear_not_maintained": 1,
+                "strict": 11
+              }
+            },
+            "inside_last10_with_contact": 1,
+            "lost_strict": 1,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 12,
+              "regrasp_relift": 12,
+              "regrasp_relift_strict": 11
+            },
+            "status": "observed",
+            "strict": 11,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 3,
+                "n": 4,
+                "rate": 0.75
+              },
+              "chain_strict": {
+                "k": 2,
+                "n": 2,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 2,
+                "n": 3,
+                "rate": 0.666667
+              },
+              "held": {
+                "k": 4,
+                "n": 7,
+                "rate": 0.571429
+              },
+              "lift": {
+                "k": 4,
+                "n": 4,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 7,
+                "n": 12,
+                "rate": 0.583333
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 3,
+                "no_touch": 3
+              },
+              "other": {
+                "no_touch": 2
+              },
+              "partner": {},
+              "target": {
+                "no_carry": 1,
+                "no_clear_after_carry": 1,
+                "strict": 2
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 4,
+              "regrasp_relift": 4,
+              "regrasp_relift_strict": 2
+            },
+            "status": "observed",
+            "strict": 2,
+            "strict_outside_chain": 0
+          }
+        },
+        "same_requests": {
+          "smol_vs_oft": {
+            "both_failed": 1,
+            "different_first": 1,
+            "different_first_or_phase": 1,
+            "different_phase": 1,
+            "paired": 12
+          }
+        }
+      },
+      "5": {
+        "models": {
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 0,
+                "n": 0,
+                "rate": null
+              },
+              "chain_strict": {
+                "k": 0,
+                "n": 0,
+                "rate": null
+              },
+              "clear_after_carry": {
+                "k": 0,
+                "n": 0,
+                "rate": null
+              },
+              "held": {
+                "k": 2,
+                "n": 9,
+                "rate": 0.222222
+              },
+              "lift": {
+                "k": 0,
+                "n": 2,
+                "rate": 0.0
+              },
+              "touch": {
+                "k": 9,
+                "n": 12,
+                "rate": 0.75
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 7,
+                "no_touch": 3
+              },
+              "other": {},
+              "partner": {},
+              "target": {
+                "no_lift": 2
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 2,
+              "regrasp_relift": 0,
+              "regrasp_relift_strict": 0
+            },
+            "status": "observed",
+            "strict": 0,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 3,
+                "n": 4,
+                "rate": 0.75
+              },
+              "chain_strict": {
+                "k": 3,
+                "n": 3,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 3,
+                "n": 3,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 4,
+                "n": 5,
+                "rate": 0.8
+              },
+              "lift": {
+                "k": 4,
+                "n": 4,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 5,
+                "n": 12,
+                "rate": 0.416667
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 1,
+                "no_touch": 6
+              },
+              "other": {},
+              "partner": {
+                "no_touch": 1
+              },
+              "target": {
+                "no_carry": 1,
+                "strict": 3
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 4,
+              "regrasp_relift": 4,
+              "regrasp_relift_strict": 3
+            },
+            "status": "observed",
+            "strict": 3,
+            "strict_outside_chain": 0
+          }
+        },
+        "same_requests": {
+          "smol_vs_oft": {
+            "both_failed": 9,
+            "different_first": 3,
+            "different_first_or_phase": 5,
+            "different_phase": 5,
+            "paired": 12
+          }
+        }
+      },
+      "6": {
+        "models": {
+          "oft": {
+            "chain": {
+              "carry": {
+                "k": 9,
+                "n": 11,
+                "rate": 0.818182
+              },
+              "chain_strict": {
+                "k": 4,
+                "n": 8,
+                "rate": 0.5
+              },
+              "clear_after_carry": {
+                "k": 8,
+                "n": 9,
+                "rate": 0.888889
+              },
+              "held": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              },
+              "lift": {
+                "k": 11,
+                "n": 12,
+                "rate": 0.916667
+              },
+              "touch": {
+                "k": 12,
+                "n": 12,
+                "rate": 1.0
+              }
+            },
+            "first_by_phase": {
+              "none": {},
+              "other": {},
+              "partner": {},
+              "target": {
+                "clear_not_maintained": 4,
+                "no_carry": 2,
+                "no_clear_after_carry": 1,
+                "no_lift": 1,
+                "strict": 4
+              }
+            },
+            "inside_last10_with_contact": 3,
+            "lost_strict": 4,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 12,
+              "regrasp_relift": 11,
+              "regrasp_relift_strict": 4
+            },
+            "status": "observed",
+            "strict": 4,
+            "strict_outside_chain": 0
+          },
+          "smol": {
+            "chain": {
+              "carry": {
+                "k": 2,
+                "n": 4,
+                "rate": 0.5
+              },
+              "chain_strict": {
+                "k": 2,
+                "n": 2,
+                "rate": 1.0
+              },
+              "clear_after_carry": {
+                "k": 2,
+                "n": 2,
+                "rate": 1.0
+              },
+              "held": {
+                "k": 4,
+                "n": 8,
+                "rate": 0.5
+              },
+              "lift": {
+                "k": 4,
+                "n": 4,
+                "rate": 1.0
+              },
+              "touch": {
+                "k": 8,
+                "n": 12,
+                "rate": 0.666667
+              }
+            },
+            "first_by_phase": {
+              "none": {
+                "no_held": 4,
+                "no_touch": 4
+              },
+              "other": {},
+              "partner": {},
+              "target": {
+                "no_carry": 1,
+                "strict": 3
+              }
+            },
+            "inside_last10_with_contact": 0,
+            "lost_strict": 0,
+            "missing": 0,
+            "n": 12,
+            "observed": 12,
+            "partner_first_then_strict": 0,
+            "recovery": {
+              "confirmed": 12,
+              "regrasp": 4,
+              "regrasp_relift": 4,
+              "regrasp_relift_strict": 3
+            },
+            "status": "observed",
+            "strict": 3,
+            "strict_outside_chain": 1
+          }
+        },
+        "same_requests": {
+          "smol_vs_oft": {
+            "both_failed": 6,
+            "different_first": 5,
+            "different_first_or_phase": 6,
+            "different_phase": 6,
+            "paired": 12
+          }
+        }
+      }
+    }
+  },
+  "file_set_sha256": "bf147b25faf25e2c922c5a7000fa323743e7abd9890d4f1167a1532adbc3c80f",
+  "files": 108,
+  "official": false,
+  "same_request_different_handoff": {
+    "oft": {
+      "both_failed": 13,
+      "different_first": 13,
+      "different_first_or_phase": 13,
+      "different_phase": 10,
+      "drop_strict": 15,
+      "e0_strict": 16,
+      "paired": 36
+    },
+    "smol": {
+      "both_failed": 20,
+      "different_first": 14,
+      "different_first_or_phase": 17,
+      "different_phase": 6,
+      "drop_strict": 8,
+      "e0_strict": 9,
+      "paired": 36
+    }
+  },
+  "schema": "basket-event-development-v1",
+  "source_tasks": [
+    4,
+    5,
+    6
+  ]
+}
