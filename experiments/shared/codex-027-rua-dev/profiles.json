@@ -1,0 +1,1471 @@
+{
+  "ledger_lf_sha256": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f",
+  "manifest_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+  "models": {
+    "cogact": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 1,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 5,
+          "goal_06_put_cream_cheese_in_bowl": 5,
+          "goal_07_put_wine_bottle_on_rack": 3,
+          "l10_00_stove_on_moka_pot": 2,
+          "l10_01_bowl_bottom_drawer_close": 0,
+          "l10_02_mug_microwave_close": 4,
+          "l10_04_soup_and_cheese_basket": 5,
+          "l10_07_two_mugs_left_right_plates": 3,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 5,
+          "spatial_00_between_plate_ramekin": 4,
+          "spatial_01_table_center": 5,
+          "spatial_03_next_to_cookie_box": 5,
+          "spatial_04_next_to_plate": 4,
+          "spatial_05_next_to_ramekin": 5
+        },
+        "strict": 81,
+        "tasks_at_least_1_to_5": [
+          19,
+          18,
+          17,
+          15,
+          12
+        ],
+        "tasks_with_exactly_0_to_5": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          12
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 6,
+          "gained": 0,
+          "lost": 19,
+          "n": 25,
+          "neither": 0
+        },
+        "C1_spatial": {
+          "both": 12,
+          "gained": 1,
+          "lost": 39,
+          "n": 55,
+          "neither": 3
+        },
+        "C2_rebind": {
+          "both": 47,
+          "gained": 4,
+          "lost": 26,
+          "n": 80,
+          "neither": 3
+        },
+        "C3a_displacement": {
+          "both": 7,
+          "gained": 0,
+          "lost": 31,
+          "n": 40,
+          "neither": 2
+        },
+        "C3b_grasp_slip": {
+          "both": 29,
+          "gained": 0,
+          "lost": 9,
+          "n": 40,
+          "neither": 2
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 29,
+          "gained": 2,
+          "lost": 2,
+          "n": 40,
+          "neither": 7
+        },
+        "C4a_exo_target_occl": {
+          "both": 0,
+          "gained": 0,
+          "lost": 31,
+          "n": 40,
+          "neither": 9
+        },
+        "C4a_target_vs_background": {
+          "both": 0,
+          "gained": 0,
+          "lost": 31,
+          "n": 40,
+          "neither": 9
+        },
+        "C4b_wrist_blackout": {
+          "status": "NC"
+        },
+        "C4c_proprio_offset": {
+          "status": "NC"
+        },
+        "C5a_transient_occl": {
+          "both": 8,
+          "gained": 4,
+          "lost": 10,
+          "n": 35,
+          "neither": 13
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 10,
+          "gained": 2,
+          "lost": 4,
+          "n": 25,
+          "neither": 9
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABAB": 2,
+          "ABBA": 5,
+          "mixed_or_partial": 18
+        },
+        "n": 25,
+        "original_both_strict_n": 20,
+        "original_both_strict_signatures": {
+          "ABAB": 2,
+          "ABBA": 5,
+          "mixed_or_partial": 13
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 34,
+        "relift_after_drop": 31,
+        "strict_all": 29,
+        "strict_among_confirmed": 29,
+        "triggered": 40
+      }
+    },
+    "groot_n1": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 0,
+          "goal_03_put_bowl_on_plate": 0,
+          "goal_04_put_bowl_on_stove": 3,
+          "goal_06_put_cream_cheese_in_bowl": 2,
+          "goal_07_put_wine_bottle_on_rack": 0,
+          "l10_00_stove_on_moka_pot": 4,
+          "l10_01_bowl_bottom_drawer_close": 1,
+          "l10_02_mug_microwave_close": 4,
+          "l10_04_soup_and_cheese_basket": 5,
+          "l10_07_two_mugs_left_right_plates": 4,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 4,
+          "spatial_00_between_plate_ramekin": 3,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 5,
+          "spatial_04_next_to_plate": 2,
+          "spatial_05_next_to_ramekin": 3
+        },
+        "strict": 63,
+        "tasks_at_least_1_to_5": [
+          17,
+          16,
+          14,
+          10,
+          6
+        ],
+        "tasks_with_exactly_0_to_5": [
+          3,
+          1,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 0,
+          "gained": 0,
+          "lost": 24,
+          "n": 25,
+          "neither": 1
+        },
+        "C1_spatial": {
+          "both": 6,
+          "gained": 2,
+          "lost": 38,
+          "n": 55,
+          "neither": 9
+        },
+        "C2_rebind": {
+          "both": 22,
+          "gained": 2,
+          "lost": 31,
+          "n": 80,
+          "neither": 25
+        },
+        "C3a_displacement": {
+          "both": 5,
+          "gained": 0,
+          "lost": 24,
+          "n": 40,
+          "neither": 11
+        },
+        "C3b_grasp_slip": {
+          "both": 16,
+          "gained": 1,
+          "lost": 13,
+          "n": 40,
+          "neither": 10
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 16,
+          "gained": 2,
+          "lost": 9,
+          "n": 40,
+          "neither": 13
+        },
+        "C4a_exo_target_occl": {
+          "both": 14,
+          "gained": 1,
+          "lost": 11,
+          "n": 40,
+          "neither": 14
+        },
+        "C4a_target_vs_background": {
+          "both": 14,
+          "gained": 1,
+          "lost": 4,
+          "n": 40,
+          "neither": 21
+        },
+        "C4b_wrist_blackout": {
+          "both": 0,
+          "gained": 0,
+          "lost": 25,
+          "n": 40,
+          "neither": 15
+        },
+        "C4c_proprio_offset": {
+          "both": 15,
+          "gained": 4,
+          "lost": 10,
+          "n": 40,
+          "neither": 11
+        },
+        "C5a_transient_occl": {
+          "both": 6,
+          "gained": 3,
+          "lost": 12,
+          "n": 35,
+          "neither": 14
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 11,
+          "gained": 2,
+          "lost": 7,
+          "n": 25,
+          "neither": 5
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 10
+        },
+        "n": 25,
+        "original_both_strict_n": 19,
+        "original_both_strict_signatures": {
+          "ABBA": 14,
+          "mixed_or_partial": 5
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 31,
+        "relift_after_drop": 29,
+        "strict_all": 17,
+        "strict_among_confirmed": 17,
+        "triggered": 40
+      }
+    },
+    "intact_zero": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 3,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 4,
+          "goal_06_put_cream_cheese_in_bowl": 1,
+          "goal_07_put_wine_bottle_on_rack": 3,
+          "l10_00_stove_on_moka_pot": 2,
+          "l10_01_bowl_bottom_drawer_close": 0,
+          "l10_02_mug_microwave_close": 4,
+          "l10_04_soup_and_cheese_basket": 4,
+          "l10_07_two_mugs_left_right_plates": 5,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 5,
+          "spatial_00_between_plate_ramekin": 3,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 2,
+          "spatial_04_next_to_plate": 0,
+          "spatial_05_next_to_ramekin": 4
+        },
+        "strict": 68,
+        "tasks_at_least_1_to_5": [
+          18,
+          17,
+          15,
+          11,
+          7
+        ],
+        "tasks_with_exactly_0_to_5": [
+          2,
+          1,
+          2,
+          4,
+          4,
+          7
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "status": "NC"
+        },
+        "C1_spatial": {
+          "both": 3,
+          "gained": 2,
+          "lost": 39,
+          "n": 55,
+          "neither": 11
+        },
+        "C2_rebind": {
+          "status": "NC"
+        },
+        "C3a_displacement": {
+          "both": 1,
+          "gained": 1,
+          "lost": 33,
+          "n": 40,
+          "neither": 5
+        },
+        "C3b_grasp_slip": {
+          "both": 1,
+          "gained": 0,
+          "lost": 33,
+          "n": 40,
+          "neither": 6
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 21,
+          "gained": 7,
+          "lost": 8,
+          "n": 40,
+          "neither": 4
+        },
+        "C4a_exo_target_occl": {
+          "both": 21,
+          "gained": 3,
+          "lost": 8,
+          "n": 40,
+          "neither": 8
+        },
+        "C4a_target_vs_background": {
+          "both": 20,
+          "gained": 4,
+          "lost": 8,
+          "n": 40,
+          "neither": 8
+        },
+        "C4b_wrist_blackout": {
+          "both": 16,
+          "gained": 2,
+          "lost": 13,
+          "n": 40,
+          "neither": 9
+        },
+        "C4c_proprio_offset": {
+          "status": "NC"
+        },
+        "C5a_transient_occl": {
+          "both": 7,
+          "gained": 5,
+          "lost": 14,
+          "n": 35,
+          "neither": 9
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 9,
+          "gained": 0,
+          "lost": 6,
+          "n": 25,
+          "neither": 10
+        }
+      },
+      "quartets": {
+        "status": "NC"
+      },
+      "slip_marginals": {
+        "confirmed": 38,
+        "n": 40,
+        "regrasp_after_drop": 2,
+        "relift_after_drop": 1,
+        "strict_all": 1,
+        "strict_among_confirmed": 1,
+        "triggered": 38
+      }
+    },
+    "molmoact2_libero": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 5,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 3,
+          "goal_06_put_cream_cheese_in_bowl": 5,
+          "goal_07_put_wine_bottle_on_rack": 3,
+          "l10_00_stove_on_moka_pot": 5,
+          "l10_01_bowl_bottom_drawer_close": 1,
+          "l10_02_mug_microwave_close": 3,
+          "l10_04_soup_and_cheese_basket": 5,
+          "l10_07_two_mugs_left_right_plates": 5,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 3,
+          "spatial_00_between_plate_ramekin": 5,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 5,
+          "spatial_04_next_to_plate": 4,
+          "spatial_05_next_to_ramekin": 5
+        },
+        "strict": 85,
+        "tasks_at_least_1_to_5": [
+          20,
+          19,
+          19,
+          14,
+          13
+        ],
+        "tasks_with_exactly_0_to_5": [
+          0,
+          1,
+          0,
+          5,
+          1,
+          13
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 15,
+          "gained": 2,
+          "lost": 8,
+          "n": 25,
+          "neither": 0
+        },
+        "C1_spatial": {
+          "both": 28,
+          "gained": 5,
+          "lost": 22,
+          "n": 55,
+          "neither": 0
+        },
+        "C2_rebind": {
+          "both": 37,
+          "gained": 6,
+          "lost": 32,
+          "n": 80,
+          "neither": 5
+        },
+        "C3a_displacement": {
+          "both": 25,
+          "gained": 1,
+          "lost": 13,
+          "n": 40,
+          "neither": 1
+        },
+        "C3b_grasp_slip": {
+          "both": 30,
+          "gained": 1,
+          "lost": 8,
+          "n": 40,
+          "neither": 1
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 32,
+          "gained": 4,
+          "lost": 4,
+          "n": 40,
+          "neither": 0
+        },
+        "C4a_exo_target_occl": {
+          "both": 25,
+          "gained": 2,
+          "lost": 11,
+          "n": 40,
+          "neither": 2
+        },
+        "C4a_target_vs_background": {
+          "both": 26,
+          "gained": 1,
+          "lost": 10,
+          "n": 40,
+          "neither": 3
+        },
+        "C4b_wrist_blackout": {
+          "both": 2,
+          "gained": 0,
+          "lost": 34,
+          "n": 40,
+          "neither": 4
+        },
+        "C4c_proprio_offset": {
+          "both": 31,
+          "gained": 1,
+          "lost": 5,
+          "n": 40,
+          "neither": 3
+        },
+        "C5a_transient_occl": {
+          "both": 23,
+          "gained": 4,
+          "lost": 4,
+          "n": 35,
+          "neither": 4
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 14,
+          "gained": 2,
+          "lost": 5,
+          "n": 25,
+          "neither": 4
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABAB": 11,
+          "ABBA": 1,
+          "mixed_or_partial": 13
+        },
+        "n": 25,
+        "original_both_strict_n": 18,
+        "original_both_strict_signatures": {
+          "ABAB": 9,
+          "ABBA": 1,
+          "mixed_or_partial": 8
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 37,
+        "relift_after_drop": 37,
+        "strict_all": 31,
+        "strict_among_confirmed": 31,
+        "triggered": 40
+      }
+    },
+    "openvla_oft": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 0,
+          "goal_03_put_bowl_on_plate": 1,
+          "goal_04_put_bowl_on_stove": 1,
+          "goal_06_put_cream_cheese_in_bowl": 0,
+          "goal_07_put_wine_bottle_on_rack": 0,
+          "l10_00_stove_on_moka_pot": 1,
+          "l10_01_bowl_bottom_drawer_close": 0,
+          "l10_02_mug_microwave_close": 0,
+          "l10_04_soup_and_cheese_basket": 1,
+          "l10_07_two_mugs_left_right_plates": 1,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 4,
+          "object_05_ketchup": 5,
+          "object_06_milk": 2,
+          "spatial_00_between_plate_ramekin": 3,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 1,
+          "spatial_04_next_to_plate": 0,
+          "spatial_05_next_to_ramekin": 0
+        },
+        "strict": 33,
+        "tasks_at_least_1_to_5": [
+          13,
+          7,
+          6,
+          4,
+          3
+        ],
+        "tasks_with_exactly_0_to_5": [
+          7,
+          6,
+          1,
+          2,
+          1,
+          3
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 12,
+          "gained": 3,
+          "lost": 9,
+          "n": 25,
+          "neither": 1
+        },
+        "C1_spatial": {
+          "both": 2,
+          "gained": 2,
+          "lost": 27,
+          "n": 55,
+          "neither": 24
+        },
+        "C2_rebind": {
+          "both": 1,
+          "gained": 4,
+          "lost": 30,
+          "n": 80,
+          "neither": 45
+        },
+        "C3a_displacement": {
+          "both": 1,
+          "gained": 1,
+          "lost": 17,
+          "n": 40,
+          "neither": 21
+        },
+        "C3b_grasp_slip": {
+          "both": 15,
+          "gained": 10,
+          "lost": 3,
+          "n": 40,
+          "neither": 12
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 11,
+          "gained": 6,
+          "lost": 2,
+          "n": 40,
+          "neither": 21
+        },
+        "C4a_exo_target_occl": {
+          "both": 3,
+          "gained": 2,
+          "lost": 10,
+          "n": 40,
+          "neither": 25
+        },
+        "C4a_target_vs_background": {
+          "both": 3,
+          "gained": 2,
+          "lost": 14,
+          "n": 40,
+          "neither": 21
+        },
+        "C4b_wrist_blackout": {
+          "both": 0,
+          "gained": 0,
+          "lost": 13,
+          "n": 40,
+          "neither": 27
+        },
+        "C4c_proprio_offset": {
+          "both": 8,
+          "gained": 4,
+          "lost": 5,
+          "n": 40,
+          "neither": 23
+        },
+        "C5a_transient_occl": {
+          "both": 2,
+          "gained": 3,
+          "lost": 1,
+          "n": 35,
+          "neither": 29
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 3,
+          "gained": 2,
+          "lost": 0,
+          "n": 25,
+          "neither": 20
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "AAAA": 1,
+          "AABB": 18,
+          "mixed_or_partial": 6
+        },
+        "n": 25,
+        "original_both_strict_n": 0,
+        "original_both_strict_signatures": {}
+      },
+      "slip_marginals": {
+        "confirmed": 35,
+        "n": 40,
+        "regrasp_after_drop": 33,
+        "relift_after_drop": 31,
+        "strict_all": 25,
+        "strict_among_confirmed": 25,
+        "triggered": 35
+      }
+    },
+    "pi05": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 3,
+          "goal_03_put_bowl_on_plate": 4,
+          "goal_04_put_bowl_on_stove": 4,
+          "goal_06_put_cream_cheese_in_bowl": 4,
+          "goal_07_put_wine_bottle_on_rack": 2,
+          "l10_00_stove_on_moka_pot": 2,
+          "l10_01_bowl_bottom_drawer_close": 1,
+          "l10_02_mug_microwave_close": 4,
+          "l10_04_soup_and_cheese_basket": 4,
+          "l10_07_two_mugs_left_right_plates": 5,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 4,
+          "spatial_00_between_plate_ramekin": 5,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 3,
+          "spatial_04_next_to_plate": 3,
+          "spatial_05_next_to_ramekin": 5
+        },
+        "strict": 76,
+        "tasks_at_least_1_to_5": [
+          20,
+          19,
+          17,
+          13,
+          7
+        ],
+        "tasks_with_exactly_0_to_5": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 7,
+          "gained": 1,
+          "lost": 17,
+          "n": 25,
+          "neither": 0
+        },
+        "C1_spatial": {
+          "both": 17,
+          "gained": 2,
+          "lost": 31,
+          "n": 55,
+          "neither": 5
+        },
+        "C2_rebind": {
+          "both": 31,
+          "gained": 8,
+          "lost": 35,
+          "n": 80,
+          "neither": 6
+        },
+        "C3a_displacement": {
+          "both": 17,
+          "gained": 2,
+          "lost": 19,
+          "n": 40,
+          "neither": 2
+        },
+        "C3b_grasp_slip": {
+          "both": 31,
+          "gained": 3,
+          "lost": 5,
+          "n": 40,
+          "neither": 1
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 25,
+          "gained": 4,
+          "lost": 5,
+          "n": 40,
+          "neither": 6
+        },
+        "C4a_exo_target_occl": {
+          "both": 24,
+          "gained": 8,
+          "lost": 6,
+          "n": 40,
+          "neither": 2
+        },
+        "C4a_target_vs_background": {
+          "both": 26,
+          "gained": 6,
+          "lost": 3,
+          "n": 40,
+          "neither": 5
+        },
+        "C4b_wrist_blackout": {
+          "both": 0,
+          "gained": 0,
+          "lost": 30,
+          "n": 40,
+          "neither": 10
+        },
+        "C4c_proprio_offset": {
+          "status": "NC"
+        },
+        "C5a_transient_occl": {
+          "both": 14,
+          "gained": 7,
+          "lost": 7,
+          "n": 35,
+          "neither": 7
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 10,
+          "gained": 5,
+          "lost": 6,
+          "n": 25,
+          "neither": 4
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABAB": 1,
+          "ABBA": 6,
+          "mixed_or_partial": 18
+        },
+        "n": 25,
+        "original_both_strict_n": 18,
+        "original_both_strict_signatures": {
+          "ABAB": 1,
+          "ABBA": 6,
+          "mixed_or_partial": 11
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 39,
+        "relift_after_drop": 39,
+        "strict_all": 34,
+        "strict_among_confirmed": 34,
+        "triggered": 40
+      }
+    },
+    "pi0_fast": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 5,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 5,
+          "goal_06_put_cream_cheese_in_bowl": 5,
+          "goal_07_put_wine_bottle_on_rack": 2,
+          "l10_00_stove_on_moka_pot": 1,
+          "l10_01_bowl_bottom_drawer_close": 1,
+          "l10_02_mug_microwave_close": 2,
+          "l10_04_soup_and_cheese_basket": 5,
+          "l10_07_two_mugs_left_right_plates": 0,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 5,
+          "spatial_00_between_plate_ramekin": 5,
+          "spatial_01_table_center": 4,
+          "spatial_03_next_to_cookie_box": 5,
+          "spatial_04_next_to_plate": 5,
+          "spatial_05_next_to_ramekin": 4
+        },
+        "strict": 79,
+        "tasks_at_least_1_to_5": [
+          19,
+          17,
+          15,
+          15,
+          13
+        ],
+        "tasks_with_exactly_0_to_5": [
+          1,
+          2,
+          2,
+          0,
+          2,
+          13
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 2,
+          "gained": 0,
+          "lost": 23,
+          "n": 25,
+          "neither": 0
+        },
+        "C1_spatial": {
+          "both": 19,
+          "gained": 1,
+          "lost": 29,
+          "n": 55,
+          "neither": 6
+        },
+        "C2_rebind": {
+          "both": 45,
+          "gained": 3,
+          "lost": 22,
+          "n": 80,
+          "neither": 10
+        },
+        "C3a_displacement": {
+          "both": 19,
+          "gained": 1,
+          "lost": 16,
+          "n": 40,
+          "neither": 4
+        },
+        "C3b_grasp_slip": {
+          "both": 30,
+          "gained": 3,
+          "lost": 5,
+          "n": 40,
+          "neither": 2
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 26,
+          "gained": 0,
+          "lost": 7,
+          "n": 40,
+          "neither": 7
+        },
+        "C4a_exo_target_occl": {
+          "both": 27,
+          "gained": 2,
+          "lost": 6,
+          "n": 40,
+          "neither": 5
+        },
+        "C4a_target_vs_background": {
+          "both": 21,
+          "gained": 8,
+          "lost": 5,
+          "n": 40,
+          "neither": 6
+        },
+        "C4b_wrist_blackout": {
+          "both": 0,
+          "gained": 0,
+          "lost": 33,
+          "n": 40,
+          "neither": 7
+        },
+        "C4c_proprio_offset": {
+          "both": 20,
+          "gained": 0,
+          "lost": 13,
+          "n": 40,
+          "neither": 7
+        },
+        "C5a_transient_occl": {
+          "both": 11,
+          "gained": 3,
+          "lost": 5,
+          "n": 35,
+          "neither": 16
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 5,
+          "gained": 0,
+          "lost": 4,
+          "n": 25,
+          "neither": 16
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 10
+        },
+        "n": 25,
+        "original_both_strict_n": 20,
+        "original_both_strict_signatures": {
+          "ABBA": 15,
+          "mixed_or_partial": 5
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 37,
+        "relift_after_drop": 36,
+        "strict_all": 33,
+        "strict_among_confirmed": 33,
+        "triggered": 40
+      }
+    },
+    "smolvla": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 0,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 5,
+          "goal_06_put_cream_cheese_in_bowl": 0,
+          "goal_07_put_wine_bottle_on_rack": 2,
+          "l10_00_stove_on_moka_pot": 5,
+          "l10_01_bowl_bottom_drawer_close": 0,
+          "l10_02_mug_microwave_close": 2,
+          "l10_04_soup_and_cheese_basket": 3,
+          "l10_07_two_mugs_left_right_plates": 1,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 1,
+          "object_04_cream_cheese": 4,
+          "object_05_ketchup": 5,
+          "object_06_milk": 4,
+          "spatial_00_between_plate_ramekin": 2,
+          "spatial_01_table_center": 2,
+          "spatial_03_next_to_cookie_box": 0,
+          "spatial_04_next_to_plate": 3,
+          "spatial_05_next_to_ramekin": 4
+        },
+        "strict": 53,
+        "tasks_at_least_1_to_5": [
+          16,
+          14,
+          10,
+          8,
+          5
+        ],
+        "tasks_with_exactly_0_to_5": [
+          4,
+          2,
+          4,
+          2,
+          3,
+          5
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 2,
+          "gained": 1,
+          "lost": 17,
+          "n": 25,
+          "neither": 5
+        },
+        "C1_spatial": {
+          "both": 0,
+          "gained": 2,
+          "lost": 31,
+          "n": 55,
+          "neither": 22
+        },
+        "C2_rebind": {
+          "both": 12,
+          "gained": 3,
+          "lost": 33,
+          "n": 80,
+          "neither": 32
+        },
+        "C3a_displacement": {
+          "both": 0,
+          "gained": 0,
+          "lost": 24,
+          "n": 40,
+          "neither": 16
+        },
+        "C3b_grasp_slip": {
+          "both": 13,
+          "gained": 1,
+          "lost": 11,
+          "n": 40,
+          "neither": 15
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 16,
+          "gained": 5,
+          "lost": 3,
+          "n": 40,
+          "neither": 16
+        },
+        "C4a_exo_target_occl": {
+          "both": 13,
+          "gained": 2,
+          "lost": 6,
+          "n": 40,
+          "neither": 19
+        },
+        "C4a_target_vs_background": {
+          "both": 13,
+          "gained": 2,
+          "lost": 8,
+          "n": 40,
+          "neither": 17
+        },
+        "C4b_wrist_blackout": {
+          "both": 0,
+          "gained": 0,
+          "lost": 19,
+          "n": 40,
+          "neither": 21
+        },
+        "C4c_proprio_offset": {
+          "both": 14,
+          "gained": 6,
+          "lost": 5,
+          "n": 40,
+          "neither": 15
+        },
+        "C5a_transient_occl": {
+          "both": 9,
+          "gained": 7,
+          "lost": 4,
+          "n": 35,
+          "neither": 15
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 9,
+          "gained": 0,
+          "lost": 2,
+          "n": 25,
+          "neither": 14
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "AABB": 6,
+          "ABBA": 1,
+          "mixed_or_partial": 18
+        },
+        "n": 25,
+        "original_both_strict_n": 1,
+        "original_both_strict_signatures": {
+          "mixed_or_partial": 1
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 32,
+        "n": 40,
+        "regrasp_after_drop": 22,
+        "relift_after_drop": 22,
+        "strict_all": 14,
+        "strict_among_confirmed": 14,
+        "triggered": 32
+      }
+    },
+    "tbdvla": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 1,
+          "goal_03_put_bowl_on_plate": 5,
+          "goal_04_put_bowl_on_stove": 4,
+          "goal_06_put_cream_cheese_in_bowl": 4,
+          "goal_07_put_wine_bottle_on_rack": 2,
+          "l10_00_stove_on_moka_pot": 2,
+          "l10_01_bowl_bottom_drawer_close": 1,
+          "l10_02_mug_microwave_close": 3,
+          "l10_04_soup_and_cheese_basket": 4,
+          "l10_07_two_mugs_left_right_plates": 4,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 5,
+          "object_06_milk": 2,
+          "spatial_00_between_plate_ramekin": 5,
+          "spatial_01_table_center": 2,
+          "spatial_03_next_to_cookie_box": 3,
+          "spatial_04_next_to_plate": 4,
+          "spatial_05_next_to_ramekin": 5
+        },
+        "strict": 71,
+        "tasks_at_least_1_to_5": [
+          20,
+          18,
+          14,
+          12,
+          7
+        ],
+        "tasks_with_exactly_0_to_5": [
+          0,
+          2,
+          4,
+          2,
+          5,
+          7
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 1,
+          "gained": 3,
+          "lost": 21,
+          "n": 25,
+          "neither": 0
+        },
+        "C1_spatial": {
+          "both": 9,
+          "gained": 3,
+          "lost": 36,
+          "n": 55,
+          "neither": 7
+        },
+        "C2_rebind": {
+          "both": 37,
+          "gained": 8,
+          "lost": 26,
+          "n": 80,
+          "neither": 9
+        },
+        "C3a_displacement": {
+          "both": 13,
+          "gained": 2,
+          "lost": 23,
+          "n": 40,
+          "neither": 2
+        },
+        "C3b_grasp_slip": {
+          "both": 22,
+          "gained": 1,
+          "lost": 14,
+          "n": 40,
+          "neither": 3
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 19,
+          "gained": 7,
+          "lost": 7,
+          "n": 40,
+          "neither": 7
+        },
+        "C4a_exo_target_occl": {
+          "both": 16,
+          "gained": 9,
+          "lost": 10,
+          "n": 40,
+          "neither": 5
+        },
+        "C4a_target_vs_background": {
+          "both": 18,
+          "gained": 7,
+          "lost": 8,
+          "n": 40,
+          "neither": 7
+        },
+        "C4b_wrist_blackout": {
+          "both": 3,
+          "gained": 0,
+          "lost": 23,
+          "n": 40,
+          "neither": 14
+        },
+        "C4c_proprio_offset": {
+          "both": 20,
+          "gained": 7,
+          "lost": 6,
+          "n": 40,
+          "neither": 7
+        },
+        "C5a_transient_occl": {
+          "both": 5,
+          "gained": 4,
+          "lost": 12,
+          "n": 35,
+          "neither": 14
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 8,
+          "gained": 5,
+          "lost": 6,
+          "n": 25,
+          "neither": 6
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "ABBA": 10,
+          "mixed_or_partial": 15
+        },
+        "n": 25,
+        "original_both_strict_n": 16,
+        "original_both_strict_signatures": {
+          "ABBA": 9,
+          "mixed_or_partial": 7
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 40,
+        "n": 40,
+        "regrasp_after_drop": 37,
+        "relift_after_drop": 37,
+        "strict_all": 23,
+        "strict_among_confirmed": 23,
+        "triggered": 40
+      }
+    },
+    "univla": {
+      "clean": {
+        "n": 100,
+        "per_task_out_of_5": {
+          "goal_01_open_top_drawer_put_bowl": 0,
+          "goal_03_put_bowl_on_plate": 1,
+          "goal_04_put_bowl_on_stove": 5,
+          "goal_06_put_cream_cheese_in_bowl": 5,
+          "goal_07_put_wine_bottle_on_rack": 0,
+          "l10_00_stove_on_moka_pot": 0,
+          "l10_01_bowl_bottom_drawer_close": 0,
+          "l10_02_mug_microwave_close": 5,
+          "l10_04_soup_and_cheese_basket": 2,
+          "l10_07_two_mugs_left_right_plates": 0,
+          "object_01_bbq_sauce": 5,
+          "object_03_chocolate_pudding": 5,
+          "object_04_cream_cheese": 5,
+          "object_05_ketchup": 3,
+          "object_06_milk": 5,
+          "spatial_00_between_plate_ramekin": 4,
+          "spatial_01_table_center": 3,
+          "spatial_03_next_to_cookie_box": 1,
+          "spatial_04_next_to_plate": 1,
+          "spatial_05_next_to_ramekin": 4
+        },
+        "strict": 54,
+        "tasks_at_least_1_to_5": [
+          15,
+          12,
+          11,
+          9,
+          7
+        ],
+        "tasks_with_exactly_0_to_5": [
+          5,
+          3,
+          1,
+          2,
+          2,
+          7
+        ]
+      },
+      "paired_vs_s0_except_where_named": {
+        "C1C2_swapped_B": {
+          "both": 6,
+          "gained": 0,
+          "lost": 17,
+          "n": 25,
+          "neither": 2
+        },
+        "C1_spatial": {
+          "both": 2,
+          "gained": 0,
+          "lost": 34,
+          "n": 55,
+          "neither": 19
+        },
+        "C2_rebind": {
+          "both": 14,
+          "gained": 10,
+          "lost": 38,
+          "n": 80,
+          "neither": 18
+        },
+        "C3a_displacement": {
+          "both": 0,
+          "gained": 1,
+          "lost": 26,
+          "n": 40,
+          "neither": 13
+        },
+        "C3b_grasp_slip": {
+          "both": 14,
+          "gained": 2,
+          "lost": 12,
+          "n": 40,
+          "neither": 12
+        },
+        "C4a_exo_bg_ctrl": {
+          "both": 16,
+          "gained": 1,
+          "lost": 5,
+          "n": 40,
+          "neither": 18
+        },
+        "C4a_exo_target_occl": {
+          "both": 0,
+          "gained": 0,
+          "lost": 21,
+          "n": 40,
+          "neither": 19
+        },
+        "C4a_target_vs_background": {
+          "both": 0,
+          "gained": 0,
+          "lost": 17,
+          "n": 40,
+          "neither": 23
+        },
+        "C4b_wrist_blackout": {
+          "status": "NC"
+        },
+        "C4c_proprio_offset": {
+          "status": "NC"
+        },
+        "C5a_transient_occl": {
+          "both": 4,
+          "gained": 2,
+          "lost": 3,
+          "n": 35,
+          "neither": 26
+        },
+        "C5b_subgoal_interrupt": {
+          "both": 5,
+          "gained": 4,
+          "lost": 2,
+          "n": 25,
+          "neither": 14
+        }
+      },
+      "quartets": {
+        "all_signatures": {
+          "AABB": 2,
+          "ABBA": 3,
+          "mixed_or_partial": 20
+        },
+        "n": 25,
+        "original_both_strict_n": 10,
+        "original_both_strict_signatures": {
+          "ABBA": 2,
+          "mixed_or_partial": 8
+        }
+      },
+      "slip_marginals": {
+        "confirmed": 39,
+        "n": 40,
+        "regrasp_after_drop": 29,
+        "relift_after_drop": 28,
+        "strict_all": 16,
+        "strict_among_confirmed": 16,
+        "triggered": 40
+      }
+    }
+  },
+  "new_episodes": 0
+}
