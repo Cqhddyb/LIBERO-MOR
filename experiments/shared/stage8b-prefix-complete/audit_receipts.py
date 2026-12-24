@@ -101,8 +101,6 @@ def clean_contrast(r, old, clean):
                non_object=sum(sum(v) for k, v in suites.items() if k != 'libero_object'))
     ok = sum(now.values())
     require(r['clean_n'] == 185 and count(r['clean_success'], 185) == ok, 'clean total')
-    require(r['e0_original_a_n'] == 40, 'original_A incomplete')
-    original = count(r['e0_original_a_strict'], 40)
     base, ctrl, prev = (clean[k] for k in (*CONTROLS, old))
     require(all(int(c['overall_n']) == 185 for c in (base, ctrl, prev)), 'reference clean size')
     prior = int(prev['overall_ok'])
@@ -115,8 +113,7 @@ def clean_contrast(r, old, clean):
     require(sum(v['delta_hits'] for v in split.values()) == ok-prior, 'clean split')
     return dict(success=ok, n=185, prior=prior, delta_hits=ok-prior, by_source=split,
                 delta_pp={k: round(100*(ok-int(clean[k]['overall_ok']))/185, 3) for k in (*CONTROLS, old)},
-                clean_shortfall=max(0, 146-ok), original_a_strict=original, original_a_n=40,
-                original_a_shortfall=max(0, 25-original))
+                clean_shortfall=max(0, 146-ok))
 
 
 def bounds(p, row, old, refs):
@@ -154,7 +151,11 @@ def rebuild(train, replay):
         require(r['e0_original_a_strict'] <= r['probes']['E0']['strict'] <= r['e0_original_a_strict'] + 100,
                 'E0 consistency')
         old = t['arm']
-        result['arms'][arm] = dict(reference=old, clean=clean_contrast(r, old, clean), formal_gate=None,
+        require(r['e0_original_a_n'] == 40, 'original_A incomplete')
+        original = count(r['e0_original_a_strict'], 40)
+        contrast = clean_contrast(r, old, clean)
+        contrast.update(original_a_strict=original, original_a_n=40, original_a_shortfall=max(0, 25-original))
+        result['arms'][arm] = dict(reference=old, clean=contrast, formal_gate=None,
                                    probes={p: bounds(p, r['probes'][p], old, refs) for p in COVERAGE})
     return result
 

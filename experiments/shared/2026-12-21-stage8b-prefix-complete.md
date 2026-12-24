@@ -139,3 +139,7 @@ The task-3 B instructions match a forbidden prompt verbatim in 32 of the 256 dia
 ## 2026-12-24T23:48:00+08:00 | Codex | All four 2,000-step training arms finished
 
 See [the four training receipts](stage8b-prefix-complete/training_2026-12-24.json) and [execution log](2026-12-24-codex-030-benchmark-execution.md). Both interim and final model files were checked on the training host. The scoped evaluation queue has started. The prior prompt exception still applies. Training losses do not establish repair, retention or qualification for another stage.
+
+## 2026-12-25T00:22:20+08:00 | Codex | 02b clean 740/740 complete; necessary retention threshold not met
+
+All four final checkpoints were evaluated on the full registered clean suite. At the original doses, replacing the sampler changed counts `119→129`, `126→134`, `134→132`, `131→129` in the order above. None reaches 146/185 or is within five percentage points of R0. This necessary condition alone rules out a Stage 9 candidate regardless of withheld diagnostic outcomes. The 128 requests remain quarantined. The [clean receipts and disaggregated changes](stage8b-prefix-complete/README.md#four-arm-clean-retention-740740-episodes) are independent of the still-running scoped diagnostic replay; no formal dual gate or architectural attribution is claimed.

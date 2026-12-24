@@ -45,3 +45,26 @@ python audit_receipts.py "$TRAINING_JSON" "$PARTIAL_REPLAY_JSON"
 ```
 
 The second command reads the pinned historical CSVs, checks the training/replay binding and reports clean counts on the same tasks and doses. `clean_shortfall` measures distance to **146 hits** (146/185 = 78.92% after rounding; use the registered integer, not the historical label 78.78%). It is not a dual gate. `original_a_shortfall` is relative to 25/40. `done` on the clean suites is not the diagnostic strict endpoint. For each selected binary diagnostic, `count_bounds` is the range of possible total counts given the withheld conditions. It is not a statistical interval, a fill rule, or a joint guarantee. Lower collateral contact is preferable. Divide observed `strict20` by `followed` only if the latter is positive. No formal gate or candidate selection is emitted.
+
+## Four-arm clean retention (740/740 episodes)
+
+```bash
+# From the repository root. No GPU, simulator, or private paths required.
+D=experiments/shared/stage8b-prefix-complete
+python "$D/clean_only.py"
+```
+
+[Training summaries](training_2026-12-24.json) · [Clean receipts and differences](clean_only.json) · [Preregistration](../2026-12-21-stage8b-prefix-complete.md)
+
+Read each row as the previous on-manifold recipe **versus the same dose with prefix-only dev anchors** (one training seed). Clean uses the historical environment `done` criterion, not the diagnostic `strict` endpoint. There are 37 tasks × 5 initializations per arm, not 185 independent tasks. Differences count successes, not the number of individual episodes that flipped. `dev` and `3–6` below are slices of the **clean** object suite, not the E0/E1/E4 diagnostics.
+
+| Recipe | Prior /185 | Prefix /185 | Δ hits | Δ dev /15 | Δ 3–6 /20 | Δ other suites /150 | Short of 146 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Drop 6.25% | 119 | 129 | +10 | 0 | +4 | +6 | 17 |
+| Drop 12.5% | 126 | 134 | +8 | +2 | +1 | +5 | 12 |
+| Swap E1 6.25% | 134 | 132 | −2 | 0 | −2 | 0 | 14 |
+| Joint 12.5% | 131 | 129 | −2 | −2 | +4 | −4 | 17 |
+
+**None meets the necessary clean threshold.** The highest count, 134/185, is 19 below R0 (153/185). In the two drop arms, gains are mostly outside the anchored dev tasks; those tasks score 0/15 and 2/15 respectively. Restricting the anchor sampler to early frames was not sufficient in this setting. This does not isolate a structural limitation, rule out all training remedies, or identify unobserved pretraining exposure. Even favorable missing diagnostic outcomes could not make these arms eligible. The incomplete formal gate remains null.
+
+`clean_only.py --private-work WORK` checks the four completed jobs on the private host and emits a redacted receipt. The public checker reconstructs the counts and same-dose contrasts. It does not run physics. With a completed scoped audit, additionally pass `--replay PARTIAL_REPLAY_JSON` to check all four arrays and final checkpoint bindings against that report.
