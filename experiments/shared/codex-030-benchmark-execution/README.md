@@ -97,3 +97,16 @@ Columns 2–6 are clean only. `Lost` means at least one strict window **and** a 
 **Audit trail.** The private extractor uses the 024 gates, source identities, CPU verdicts and exact row-level strict bits, then checks the existing cards' event counts. `--private BASE STEP08 --projection NEW_FILE` requires the original private archives. The default public command needs no private files. It checks the projection SHA-256, the [frozen ternary ledger](../codex-024-b3/ten_policy/ledger.json), modality exclusions, cards and event counts, and rebuilds the summary. It does not independently attest to the simulator or the private files. The digest over each model's shard names and LF-normalized file hashes is newly recorded, not a historical commitment.
 
 Each projection has 560 entries in manifest order. A null row means NC. Otherwise fields are first touch, bilateral streak, goal and strict times; first monitored stable grasp time; first-grasp class (0 none, 1 requested set, 2 other/multiple); terminal goal maintained; any monitored terminal contact; `strict20` (null without follow-up). C3b appends trigger time, confirmed drop, regrasp, relift. C5b appends trigger time, undo, recontact. Missing event times are null. Terminal strict comes from the frozen ledger and must agree with goal/contact. No images, instructions, weights or action arrays are exported.
+
+## Can the Stage 8 repair pools also identify the effect of training coverage?
+
+**No.** The registered 8B contrast still uses the exact historical doses. This separate check asks if the same demonstrations could double as a matched, full-trajectory training × architecture experiment. It inspects only the two exact, previously verified dev manifests, not the original motions or images. To reproduce the counts from the [non-linguistic projection](dev_pairing.json), run `python experiments/shared/codex-030-benchmark-execution/dev_pairing.py`.
+
+| Pool | Episodes | Unique (source, init, cell) | Unique (source, init) | Same-init original + swapped, for A / B | Full quartets by dev task 0 / 1 / 2 |
+|---|---:|---:|---:|---:|---:|
+| `P_onmanifold_swap_e1` | 80 | 80 | 32 | 29 / 9 | 0 / 8 / 0 |
+| `P_onmanifold_drop_recov` | 80 | 80 | 38 | 24 / 9 | 0 / 2 / 0 |
+
+The [historical merger](../stage8-smolvla-onmanifold-bootstrap/merge_onmanifold_pools.py) sums unique initial states **within** task/cell shards. Its total of 80 per pool is not 80 different source initializations per pool. There are 31 common source-initialization keys and 39 in the union, not 160 independent scenes. The source key is not a claim that two post-intervention simulator states are identical. The different teachers and handoffs (36 vs 130) must not be pooled as controls. Neither begins at home.
+
+For a future causal contrast, split on source and initialization before constructing cells; reserve disjoint validation groups; use only allowed targets in both layouts, an identical start and demonstrator, and match observation, motion and training budgets. This needs a separate registration and fresh eligibility checks. The current evidence says nothing about what was in a policy's pretraining corpus.
