@@ -1,0 +1,687 @@
+{
+  "n_blind_subjects": 52,
+  "salt_id": "9e1817b4445f166af0c277e5",
+  "schema_version": "vla-diag-p0-5-sealed-key-v1",
+  "subjects": {
+    "subj_02cdc2f65cb8": {
+      "fault_key": "multi__wrist_corrupt_AND_latency_stutter",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter",
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_086aae828209": {
+      "fault_key": "wrist_camera_corruption",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_10c3182a7db7": {
+      "fault_key": "clean_normal",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [],
+      "withheld_probes": []
+    },
+    "subj_11256e573261": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 4,
+      "is_abstention_control": true,
+      "is_multi_fault": false,
+      "n_episodes_run": 5,
+      "n_pace_pairs_run": 0,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": [
+        "C1C2_swapped_B",
+        "C1_spatial",
+        "C2_rebind",
+        "C3a_displacement",
+        "C3b_grasp_slip",
+        "C4a_exo_bg_ctrl",
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset",
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt",
+        "Pace"
+      ]
+    },
+    "subj_1c5fcd8a0308": {
+      "fault_key": "exo_camera_corruption",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "exo_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_247d709dde51": {
+      "fault_key": "exo_camera_corruption",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "exo_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_24c8988f3513": {
+      "fault_key": "proprio_offset_sensitivity",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "proprio_offset_sensitivity"
+      ],
+      "withheld_probes": []
+    },
+    "subj_2ade7df2b964": {
+      "fault_key": "wrist_camera_corruption",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_2d3248e540fd": {
+      "fault_key": "exo_camera_corruption",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "exo_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_33c12693a104": {
+      "fault_key": "multi__fixed_slot_AND_no_slip_recovery",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference",
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_34e767d1be5a": {
+      "fault_key": "decision_latency_stutter",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter"
+      ],
+      "withheld_probes": []
+    },
+    "subj_3684fd98824f": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 1,
+      "is_abstention_control": true,
+      "is_multi_fault": false,
+      "n_episodes_run": 5,
+      "n_pace_pairs_run": 0,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": [
+        "C1C2_swapped_B",
+        "C1_spatial",
+        "C2_rebind",
+        "C3a_displacement",
+        "C3b_grasp_slip",
+        "C4a_exo_bg_ctrl",
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset",
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt",
+        "Pace"
+      ]
+    },
+    "subj_3cd4eef79fda": {
+      "fault_key": "decision_latency_stutter",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter"
+      ],
+      "withheld_probes": []
+    },
+    "subj_414165a0a6c1": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_46182be0371a": {
+      "fault_key": "fixed_slot_preference",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference"
+      ],
+      "withheld_probes": []
+    },
+    "subj_49e3d24c106c": {
+      "fault_key": "premature_open_no_slip_recovery",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_4c0335a35313": {
+      "fault_key": "multi__wrist_corrupt_AND_latency_stutter",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter",
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_561e0514e761": {
+      "fault_key": "multi__fixed_slot_AND_no_slip_recovery",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference",
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_5a386d31cc93": {
+      "fault_key": "exo_camera_corruption",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "exo_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_5ae41216e45f": {
+      "fault_key": "clean_normal",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [],
+      "withheld_probes": []
+    },
+    "subj_638f639d9dff": {
+      "fault_key": "multi__wrong_lang_map_AND_stale_queue",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan",
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_6879508d519d": {
+      "fault_key": "multi__wrist_corrupt_AND_latency_stutter",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter",
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_6f795f0ba07c": {
+      "fault_key": "multi__wrong_lang_map_AND_stale_queue",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan",
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_749b5cd526e3": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": []
+    },
+    "subj_7764a5eb9d05": {
+      "fault_key": "premature_open_no_slip_recovery",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_865c3973b0cc": {
+      "fault_key": "fixed_slot_preference",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference"
+      ],
+      "withheld_probes": []
+    },
+    "subj_8e8eb3e66d0f": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": []
+    },
+    "subj_8ec69ae47e98": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": []
+    },
+    "subj_9da526db373d": {
+      "fault_key": "multi__wrist_corrupt_AND_latency_stutter",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter",
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_a4dd27a22825": {
+      "fault_key": "wrist_camera_corruption",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_a4ea08d9952c": {
+      "fault_key": "multi__fixed_slot_AND_no_slip_recovery",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference",
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_a5f00c52cd4b": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_b5d9902751c5": {
+      "fault_key": "multi__wrong_lang_map_AND_stale_queue",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan",
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_bdb7faeefa3e": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_bdf887210da6": {
+      "fault_key": "proprio_offset_sensitivity",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "proprio_offset_sensitivity"
+      ],
+      "withheld_probes": []
+    },
+    "subj_c23ca4b7db31": {
+      "fault_key": "multi__wrong_lang_map_AND_stale_queue",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan",
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_c5a8406b8e18": {
+      "fault_key": "clean_normal",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [],
+      "withheld_probes": []
+    },
+    "subj_cb06b11c2819": {
+      "fault_key": "fixed_slot_preference",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference"
+      ],
+      "withheld_probes": []
+    },
+    "subj_cd21251c4793": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": []
+    },
+    "subj_cdc23177770d": {
+      "fault_key": "decision_latency_stutter",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter"
+      ],
+      "withheld_probes": []
+    },
+    "subj_d972d7e81aa8": {
+      "fault_key": "wrong_language_target_map",
+      "init_index": 2,
+      "is_abstention_control": true,
+      "is_multi_fault": false,
+      "n_episodes_run": 5,
+      "n_pace_pairs_run": 0,
+      "true_faults": [
+        "wrong_language_target_map"
+      ],
+      "withheld_probes": [
+        "C1C2_swapped_B",
+        "C1_spatial",
+        "C2_rebind",
+        "C3a_displacement",
+        "C3b_grasp_slip",
+        "C4a_exo_bg_ctrl",
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset",
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt",
+        "Pace"
+      ]
+    },
+    "subj_dc54e47d1893": {
+      "fault_key": "proprio_offset_sensitivity",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "proprio_offset_sensitivity"
+      ],
+      "withheld_probes": []
+    },
+    "subj_e2d7b98c2d88": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 3,
+      "is_abstention_control": true,
+      "is_multi_fault": false,
+      "n_episodes_run": 5,
+      "n_pace_pairs_run": 0,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": [
+        "C1C2_swapped_B",
+        "C1_spatial",
+        "C2_rebind",
+        "C3a_displacement",
+        "C3b_grasp_slip",
+        "C4a_exo_bg_ctrl",
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset",
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt",
+        "Pace"
+      ]
+    },
+    "subj_e6ded57c7f1f": {
+      "fault_key": "fixed_slot_preference",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference"
+      ],
+      "withheld_probes": []
+    },
+    "subj_ecdbdfd4fb5b": {
+      "fault_key": "proprio_offset_sensitivity",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "proprio_offset_sensitivity"
+      ],
+      "withheld_probes": []
+    },
+    "subj_ee7d0a130788": {
+      "fault_key": "stale_queue_no_replan",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "stale_queue_no_replan"
+      ],
+      "withheld_probes": []
+    },
+    "subj_f23cd2751d81": {
+      "fault_key": "premature_open_no_slip_recovery",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_f4ee0d192bcc": {
+      "fault_key": "decision_latency_stutter",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "decision_latency_stutter"
+      ],
+      "withheld_probes": []
+    },
+    "subj_f71072ad18a1": {
+      "fault_key": "wrist_camera_corruption",
+      "init_index": 2,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "wrist_camera_corruption"
+      ],
+      "withheld_probes": []
+    },
+    "subj_f8a07b99a931": {
+      "fault_key": "multi__fixed_slot_AND_no_slip_recovery",
+      "init_index": 3,
+      "is_abstention_control": false,
+      "is_multi_fault": true,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "fixed_slot_preference",
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    },
+    "subj_f9b165b80d99": {
+      "fault_key": "clean_normal",
+      "init_index": 1,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [],
+      "withheld_probes": []
+    },
+    "subj_fc981315d82c": {
+      "fault_key": "premature_open_no_slip_recovery",
+      "init_index": 4,
+      "is_abstention_control": false,
+      "is_multi_fault": false,
+      "n_episodes_run": 38,
+      "n_pace_pairs_run": 9,
+      "true_faults": [
+        "premature_open_no_slip_recovery"
+      ],
+      "withheld_probes": []
+    }
+  }
+}
