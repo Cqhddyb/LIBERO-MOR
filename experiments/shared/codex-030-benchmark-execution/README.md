@@ -2,6 +2,25 @@
 
 This is an example external policy, not a new checkpoint or a second independent team. The policy imports only LeRobot, Torch, NumPy and the standard library. It receives no environment seed, task identifier, simulator state, scores or privileged events. Its own generator is reset to 60500 every episode. The simulator still uses each manifest seed. The resulting scores are **not** interchangeable with native runs using a different RNG protocol.
 
+## Full external run (03): what does the card show?
+
+[Read the generated card](external_card.md) · [Compact counts and receipts](external_core.json) · [Adapter](smolvla_external.py)
+
+The external adapter completed all 560 requests with zero NC. Independent CPU replay on the evaluation node matched the handover, score and exact final state on all 560. Local checks rebuilt the same card and stage tables, including a second implementation of the joint counts. The two smoke requests do not add to these denominators.
+
+- **Coverage and consistency differ.** Clean strict was 53/100. Of 20 tasks, 16 passed at least one of five starts, but only 3 passed all five. A start is a different initial condition, not another retry.
+- **An unchanged score can hide different successes.** On the 40 starts with a proprioception offset, the clean and offset versions each passed 21. Only 14 passed both; 7 were gained and 7 lost. On the 80 rebind starts, 11 passed both, 4 were gained, 35 lost and 30 failed both.
+- **First success is not retention.** On clean starts, 58 reached a strict window, 57 passed the 20-step follow-up and 5 of those 57 subsequently lost terminal strictness. Under external target occlusion, 7 of the 19 follow-up passes were lost, versus 1 of 18 with equal-area background occlusion. The eligible subsets differ; these fractions are not a paired causal effect.
+- **Selection and completion differ.** Of 50 swapped requests in 25 complete quartets, the first stable grasp was the requested object in 9 (4 strict), its partner in 25 (0 strict), and absent in 16 (0 strict). Only 1/25 quartets passed both original requests. Among 40 slip requests, 34 drops were confirmed, 22 were regrasped and lifted again, and 14 ended strict. This run did not record the motion supplement.
+
+Rebuild locally without a checkpoint, simulator or GPU:
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/external_projection.py" --report markdown
+python "$d/core_recount.py" 03
+```
+
 **CPU acceptance check.** From the repository root with Python 3.10+ and NumPy, run:
 
 ```sh
@@ -33,7 +52,7 @@ To rebuild the **two-episode** published fixture without the model or simulator:
 python scripts/vla_diag.py verify --out experiments/shared/codex-030-benchmark-execution/smoke
 ```
 
-The fixture contains no images, raw actions or model weights. Verification rebuilds a card from a ledger and replay receipts; it is not another physics replay. Only the smoke pair is represented here. It cannot support claims about a population, architecture, training exposure or real-time pace.
+The smoke fixture contains no images, raw actions or model weights. Verification rebuilds the two-episode card from a ledger and replay receipts; it is not another physics replay. The full example above uses a separate compact projection, not a public raw ledger. Neither example supports claims about a population, architecture, training exposure or real-time pace.
 
 ## Joint event pilot: measure progress without forcing a single path
 

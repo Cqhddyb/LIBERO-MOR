@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE.parent/'stage8b-prefix-complete'
 # Only add a digest after the separate private and local checks agree. Never auto-pin from disk.
 PROJECTIONS = {
-    '03': ('external_core.json', None),
+    '03': ('external_core.json', '18bd9dbf4eea0400acab71f7468aa215e7835be95550e07372f37002081043af'),
     '05d': ('motion_core.json', None),
     '07c': ('factor_projection.json', None),
     '09b': ('policy_changes.json', None),
@@ -93,8 +93,12 @@ def upper_receipts():
 
 def supplemental(tag,doc,external_doc):
     if tag=='03':
-        card,stage = external.rebuild(doc)
+        from vla_diag_motion import motion_report
+        from vla_diag_report import render
+        card,stage,rows = external.unpack(doc)
         motion.require_core(card)
+        text = render(card,stage,motion_report(rows,card))
+        need((HERE/'external_card.md').read_text(encoding='utf8')==text, 'External Markdown differs')
         return dict(independent_count_sha256=core_recount.check(doc,card,stage),
                     card=card['card_sha256'],episodes=stage['n'],clean=stage['by_probe']['s0']['strict'],
                     task_coverage=card['diagnostics']['tasks_at_least_1_to_5'])

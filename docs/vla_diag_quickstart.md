@@ -60,17 +60,19 @@ For a readable Markdown card, run one command on the verified files. No model, G
 # Public two-episode example, with a matched baseline:
 d=experiments/shared/codex-030-benchmark-execution
 python scripts/vla_diag.py report --out "$d/motion_smoke" --before "$d/smoke"
+# Public full Core example, from its compact, verified event projection:
+python "$d/external_projection.py" --report markdown
 # Your own completed run; optionally add --before outputs/previous-core
 python scripts/vla_diag.py report --out outputs/my-core > my-card.md
 ```
 
-The example's rebound request passed 20 further strict steps and still failed at the endpoint. It also completed the recorded transport and disengagement sequence. Neither that path nor a short follow-up guarantees final success. In this example both versions made the same errors: the added motion recorder is **not** a policy change. For two different versions, inspect the separate gain, loss and paired clean-loss columns. The report refuses a mismatched handover even if the task IDs and seeds match. The `compare`, `stages` and `motion` commands below retain the detailed JSON tables.
+The two-episode example's rebound request passed 20 further strict steps and still failed at the endpoint. It also completed the recorded transport and disengagement sequence. Neither that path nor a short follow-up guarantees final success. In this example both versions made the same errors: the added motion recorder is **not** a policy change. For two different versions, inspect the separate gain, loss and paired clean-loss columns. The report refuses a mismatched handover even if the task IDs and seeds match. The `compare`, `stages` and `motion` commands below retain the detailed JSON tables.
 
 
 - `episodes.jsonl` records events and contact-aware outcomes. `replay.json` records independent CPU checks. `run.json` binds the split, interface, adapter, ledger, replay and manifest. `card.json` contains the local diagnostic card. A missing card is **not** a completed run. The worker's recorded prediction timings are not deployment measurements.
 - `dimensions` and `probes` report separate numerators and denominators, not a single overall score. Read `strict20` over `followed`, not all successes. Read `diagnostics.paired_vs_s0` for preserved, lost, gained and failed-both counts. `tasks_at_least_1_to_5` requires all 100 clean episodes. `failure_stage_attribution` reports observed events; the local goal-given-grasp count uses the same-episode intersection, not a timing or causal claim.
 - `diagnostics.binding` separates first grasp (target, paired object, other, none) from strict completion, with **all** quartets and a conditional subset where both original instructions succeeded. Use common IDs for cross-policy comparisons. `NC`, untested and zero are different. `training_exposure` and `architecture_limitation` remain unverified: [why the same signature can have two causes](../experiments/shared/codex-029-user-benchmark/README.md).
-- Validation to date: the fixture passed a physical two-episode smoke run and independent replay. Full-grid aggregation was tested with synthetic rows, not a new 560-rollout external checkpoint run. This is not official Gate 0.3, a blind test, or an independently reproduced ten-model table.
+- [Full external SmolVLA example](../experiments/shared/codex-030-benchmark-execution/external_card.md): all 560 requests passed the CPU replay check. This does **not** mean 560 task successes. Clean strict was 53/100: 16/20 tasks passed at least one of five starts; only 3/20 passed all five. On the same 40 starts, clean and offset proprioception both scored 21/40, yet seven successes were lost and seven gained. The [recount](../experiments/shared/codex-030-benchmark-execution/README.md) verifies the joint counts from compact columns; it does not repeat physics. This is a self-service test of a real checkpoint, not an independent team replication, a new leaderboard entry, Gate 0.3, a blind test or a Pace run.
 
 ## 5. Inspect when a goal was reached and whether it held
 
