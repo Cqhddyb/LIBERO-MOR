@@ -335,3 +335,28 @@ python scripts/vla_diag_rulecheck.py questions
 ¹ Two separate fractions over the same pairs, not conditional on a change. The last two columns are item counts. No invalid outputs. Both models reproduced all 24 original control inputs and replies on their respective versions. The eight prior grip sites have only seven distinct image pairs. The 112 items repeat 16 prompts over seven backgrounds; they are not 112 independent scenes. The private audit checked image hashes and the shared packets. Only gray packets can be regenerated without those images.
 
 **What the control separates.** 8B was perfect at applying the stated hypothetical condition but did not change its choice in any of the six earlier real-state comparisons. Treating that as evidence of an inability to follow *any* conditional instruction would be misleading. It does not follow that vision was the only problem: the premise, instructions and information available differ, and a single frame need not identify the three-frame event. For 2B, a post-hoc inspection localized all 27 errors on stored images and its one gray error to the same cell: *assume not gripping; if gripping choose PLATE, otherwise STOVE*. It chose PLATE instead. This motivates reporting complete four-cell blocks, not just average item accuracy. These controls do not revisit the decision to keep the physical study on the development track.
+
+### Does a three-frame display help the router respond to a changed grip? (08d)
+
+[Try the paired scoring API](../../../docs/vla_diag_quickstart.md#optional-control-do-the-two-preceding-frames-change-a-grip-decision) · [2B receipts](history_2b.json) · [8B receipts](history_8b.json)
+
+**Neither router got all four decisions right on any changed-state start.** Replacing three copies of the current image with three consecutive frames changed one of the 2B router's 24 real-scene answers and none of the 8B router's. The single 2B change corrected a decision for one rule, but the inverted rule still failed on that start.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/history_probe.py" verify
+python -m unittest discover -s "$d" -p test_history.py
+```
+
+The unit behind the first two columns is one clean/slip pair whose three-tick grip label changed. Each such start contributes two rules. The last column includes both states of **all four** starts. Counts separated by a semicolon are changes and pairs with both answers correct, respectively; they use the same denominator.
+
+| Router / input | All four routes correct | Direct grip readout: both correct | Same rule across states: changed ; correct | Same image across rules: changed ; correct |
+|---|---:|---:|---:|---:|
+| 2B / repeat tick 70 | 0/3 | 0/3 | 0/6 ; 0/6 | 0/8 ; 0/8 |
+| 2B / ticks 68–70 | 0/3 | 0/3 | 1/6 ; 1/6 | 1/8 ; 1/8 |
+| 8B / repeat tick 70 | 0/3 | 0/3 | 0/6 ; 0/6 | 8/8 ; 3/8 |
+| 8B / ticks 68–70 | 0/3 | 0/3 | 0/6 ; 0/6 | 8/8 ; 3/8 |
+
+- For both models all three changed-state starts failed the four-answer test in **both** conditions (no gain or loss). Neither passed the separate stable-state start. There were no invalid answers. The 8B router gave the same three answers on every real and gray panel: YES, PLATE if the positive clause named PLATE, STOVE otherwise. Both routers always answered YES to the new direct question, including on gray, despite reproducing the earlier NO answers on the original requests. Changing the wording and display together does not isolate which mattered.
+- We replayed the same eight online action traces, not eight new rollouts. All matched the saved GPU and CPU event records, executed actions, handovers, terminal state and original decision images. Each view contained three 128×128 panels plus one gray tile. Both cameras differed between the two conditions at every site, and none of the three changed starts had identical clean/slip inputs. There were seven distinct image pairs per condition. Each upper reproduced 24 original controls, then answered 51 panel questions including three on gray (45 distinct inputs, no conflicting repeats). Public hashes permit checking the pairing, not reconstructing private images.
+- This **post-hoc offline** check measures responses to a particular low-resolution display, not skill execution or video understanding. The contact masks were constant within each three-frame window. Earlier frames could provide visual context, but were not necessary to compute the label from an ideal contact sensor. Contact itself may be invisible in RGB. No formal Pace pairs were opened.

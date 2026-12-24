@@ -48,6 +48,18 @@ class PublicChecks(unittest.TestCase):
         self.assertEqual(panels['07b']['distinct_snapshots'],24)
         self.assertEqual(panels['08b3']['8b']['state_changes']['changed']['k'],0)
         self.assertEqual(panels['08c']['8b']['gray']['full_quartets']['k'],4)
+        for name in ('2b','8b'):
+            result = panels['08d'][name]
+            self.assertEqual((result['calls'],result['controls'],result['distinct_inputs']),(51,24,45))
+            self.assertEqual((result['new_episodes'],result['formal_pairs'],result['conflicting_inputs']),(0,0,0))
+            self.assertEqual(result['same_views'],dict(external=0,wrist=0,both=0))
+            summary = result['scores']
+            self.assertEqual(summary['repeat_to_history'],dict(both=0,gain=0,loss=0,neither=3))
+            history = summary['by_condition']['history']
+            self.assertEqual(history['route_both_correct']['n'],6)
+            self.assertEqual(history['route_both_correct']['k'],int(name=='2b'))
+            self.assertEqual(history['rule_changed']['k'],1 if name=='2b' else 8)
+            self.assertEqual(history['grip_both_correct']['k'],0)
         check = subprocess.run(script,capture_output=True)
         self.assertEqual(check.returncode,2 if pending else 0)
         self.assertEqual(json.loads(check.stdout),doc)

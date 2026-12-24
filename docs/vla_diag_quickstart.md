@@ -138,6 +138,46 @@ This is a **hypothetical language control** with two blank images. It is not a p
 
 The four balanced blocks each cross two assumptions with two rules. They vary clause order and whether the assumption goes before or after the rule. Read `full_quartets` alongside `correct` and both `pairs` entries: an always-PLATE router and a router responding only to the rule each get 8/16 correct, but their responses differ. An inverted controller can change on every pair and still be wrong every time. These prompts provide no evidence of visual feedback or physical execution.
 
+### Optional control: do the two preceding frames change a grip decision?
+
+```sh
+python scripts/vla_diag_history.py questions
+python scripts/vla_diag_history.py score answers.json
+# Recheck the paired development example without downloading images or models:
+python experiments/shared/codex-030-benchmark-execution/history_probe.py verify
+```
+
+Use this offline probe only with matched clean/slip starts and their **evaluator-side** contact traces. It does not consume a Core summary. For each decision, collect the current and two preceding oriented camera pairs **before** sending the next action. The example uses ticks 68, 69 and 70. For each view, the history condition shows all three frames. The control shows the last frame three times at exactly the same resolution. The lower-right corner stays gray.
+
+```python
+# With scripts/ on the Python path:
+from vla_diag_history import panels, questions
+from vla_diag_rulecheck import state
+import json
+
+# frames: uint8[3, 2, 256, 256, 3], oldest first, external then wrist
+spec = questions()
+for mode in spec['conditions']:
+    rgb = panels(frames, mode)
+    for key, instruction in spec['instructions'].items():
+        text = spec['system'] + '\n' + json.dumps(state(instruction), sort_keys=True)
+        # Send only rgb[0], rgb[1] and text to a fresh, stateless call.
+        # Store the stripped reply under [mode][key]; never expose the other replies.
+```
+
+After all decisions, set `held` to true **only** when both fingers touched the bowl on all three ticks. Neither that label nor the ID, condition or clean/slip status belongs in the model request. A minimal **synthetic** `answers.json` contains one matched start:
+
+```json
+[{"id":"example","clean":{"held":true,
+  "repeat":{"grip":"YES","hold_plate":"PLATE","hold_stove":"STOVE"},
+  "history":{"grip":"YES","hold_plate":"PLATE","hold_stove":"STOVE"}},
+  "slip":{"held":false,
+  "repeat":{"grip":"YES","hold_plate":"PLATE","hold_stove":"STOVE"},
+  "history":{"grip":"NO","hold_plate":"STOVE","hold_stove":"PLATE"}}}]
+```
+
+This example has one `gain` in `repeat_to_history`: only history gets both rules right on **both** sides of the changed state. `route_changed` alone can also reward inverting every answer. Check `route_both_correct`, direct YES/NO (`grip_both_correct`) and rule reversal separately. Stable states have their own denominators. Invalid replies count against success; missing questions or duplicate starts invalidate the input. A null rate means no eligible comparison. The scorer checks the supplied answers and grouping, not image provenance or contact labels. The recorded example separately checks paired input hashes, repeats and gray controls. None of these answers initiate actions or add physical trials.
+
 ## 8. Compare two self-checks without hiding regressions
 
 ```sh

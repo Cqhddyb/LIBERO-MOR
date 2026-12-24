@@ -91,6 +91,16 @@ def upper_receipts():
     return physical,language
 
 
+def history_receipts():
+    import history_probe
+    results = history_probe.compare(
+        read_pin(HERE/'history_2b.json','cc567788fc72069fb7c04ce2b248b5e977f6705298c150fb23e725ec61c5a81e'),
+        read_pin(HERE/'history_8b.json','fe5f02e4d5d1f00ff7b350ef5a511a8d8c7ef9e316a7001269a99f69588ac17e'))
+    rendered = (json.dumps(results,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+    need(route.sha(rendered)=='6df6cda2443486cd8c52a7bb284106ff0c532f112aa7d05aa8f6d0d878648317','Three-frame comparison drift')
+    return {r['size']:r for r in results}
+
+
 def supplemental(tag,doc,external_doc):
     if tag=='03':
         from vla_diag_motion import motion_report
@@ -137,7 +147,8 @@ def verify():
     need(__debug__, 'Assertions required')
     physical,language = upper_receipts()
     checked = {'stage8b':prefix_receipts(),'03+05c-smoke':paired_smoke(),
-               '07b':factor.fit_receipts(HERE/'factor_training.json'),'08b3':physical,'08c':language}
+               '07b':factor.fit_receipts(HERE/'factor_training.json'),'08b3':physical,'08c':language,
+               '08d':history_receipts()}
     docs = {tag:read_pin(HERE/file,pin) for tag,(file,pin) in PROJECTIONS.items()}
     pending = []
     for tag,doc in docs.items():
