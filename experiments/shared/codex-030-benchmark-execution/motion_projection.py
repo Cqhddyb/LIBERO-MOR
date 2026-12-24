@@ -159,8 +159,11 @@ if __name__=='__main__':
     parser.add_argument('--prior',type=Path,default=HERE/'external_core.json')
     parser.add_argument('--projection',type=Path)
     parser.add_argument('--private',type=Path,help='Export only after verification; never overwrite')
-    parser.add_argument('--report',choices=['card','motion','stages','changes','all'])
+    parser.add_argument('--report',choices=['card','motion','stages','changes','all','markdown'])
+    parser.add_argument('--pair',choices=[a+'-to-'+b for a,b in panel.PAIRS],help='Required for changes Markdown')
     args = parser.parse_args()
+    if bool(args.pair)!=(args.mode=='changes' and args.report=='markdown'):
+        parser.error('Pass --pair only and always for changes --report markdown')
     paired = args.mode=='changes'
     path = args.projection or HERE/('policy_changes.json' if paired else 'motion_core.json')
     if paired:
@@ -175,7 +178,15 @@ if __name__=='__main__':
         with path.open('x',encoding='utf8',newline='\n') as f:
             f.write(raw+'\n')
     reports = rebuild(json.loads(path.read_bytes()))
-    if args.report:
+    if args.report=='markdown':
+        from vla_diag_report import render
+        if paired:
+            left,right = args.pair.split('-to-')
+            text = render(**reports[right],before=reports[left]['card'],diff=reports['changes'][args.pair])
+        else:
+            text = render(**reports['repeat'],before=base.rebuild(prior)[0],diff=reports['changes'])
+        print(text,end='')
+    elif args.report:
         if args.report=='changes':
             reports = reports['changes']
         elif args.report!='all':

@@ -452,7 +452,14 @@ def main():
     compare = sub.add_parser('compare', help='Paired outcomes and regressions on common self-check IDs')
     compare.add_argument('--before', required=True, type=Path)
     compare.add_argument('--after', required=True, type=Path)
+    markdown = sub.add_parser('report', help='Verified Markdown diagnostic card, optionally against a baseline')
+    markdown.add_argument('--out', required=True, type=Path)
+    markdown.add_argument('--before', type=Path)
     args = p.parse_args()
+    if args.cmd == 'report':
+        from vla_diag_report import report as markdown_report
+        print(markdown_report(args.out, args.before), end='')
+        return
     if args.cmd == 'compare':
         from vla_diag_compare import compare_runs
         print(json.dumps(compare_runs(args.before, args.after), allow_nan=False, sort_keys=True, indent=2))

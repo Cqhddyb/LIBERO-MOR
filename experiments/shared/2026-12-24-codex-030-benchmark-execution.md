@@ -319,3 +319,9 @@
 - 已同步 `cac9bdb`，按执行单 P0-A/B 与 09 的自助交付目标，在 03 及三臂 Core 结果前固定展示项。用户只读调用 `python scripts/vla_diag.py report --out <完整目录> [--before <可选完整基线目录>]`，复用既有验真、阶段、运动和配对器，不改变任何评分、契约、模型输入、历史结果或 GPU 队列。原有机器可读命令原样保留；公开投影也可用同一渲染器复算示例。
 - 每张卡并列 strict 分子/分母、clean 任务覆盖 ≥1…5 及相同初态得失、全四格换位首抓×终局、曾完成后失守、strict20/followed 及后续失守、旁物、滑落后的确认与恢复机会、可选同物体运动链；若有基线，则按探针列出新得、丢失、对应 clean 同时丢失、共同落物后的恢复和共同保持后终局。不给单一总分、训练病因、真实时延或排行榜标签。NC、未测、不具备观察条件和没有分母分开显示。
 - 验收：两份同起点真实权重 smoke，另用不同交接负对照、无动作历史夹具、伪造卡、空分母和合成相同总分不同覆盖回归；待 03/05d/09b 各自过全量审计后，再与对应投影逐字比较报告。不将 smoke、重复记录或训练内拟合当新独立证据。
+
+## 2026-12-25T03:43:51+08:00 | Codex | 10a 自助诊断卡命令与真实 smoke 验收
+
+- 同步 `21efe90`，未发现新留言。[快速入门 §4](../../docs/vla_diag_quickstart.md)与[Markdown 渲染器](../../scripts/vla_diag_report.py)已接通 `report --out <目录> [--before <基线>]`。不依赖渲染、模型、外网或新物理回合；要求先重建并核对四文件卡。公开投影 `--report markdown` 使用同一视图；三臂变更指定 `--pair zero-to-A0D0`、`zero-to-A0D1` 或 `A0D0-to-A0D1`。
+- 真实两条 smoke 直接示例：`python scripts/vla_diag.py report --out experiments/shared/codex-030-benchmark-execution/motion_smoke --before experiments/shared/codex-030-benchmark-execution/smoke`。同一重绑定请求完成同物体运动链、通过 strict20，却在终局失守；两次都失守，配对 0 新增 0 丢失。单例只示范读法。09b 三臂 smoke 的三张独立卡及三对比较也已在本地由四文件和最小投影两种路径逐字比对相同；全量另验收。
+- 十组回归 157/157，另 028 为 8/8。新增五项检查覆盖真实接入、交接错配拒绝、历史无动作、无机会、伪造卡、标识符安全显示、NC、同总数不同覆盖。当前 03、07c、08b3、09b2 继续，不将部分回合视为整表或统计证据。
