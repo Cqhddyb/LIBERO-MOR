@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首抓与接触盲审</title><style>
+*{box-sizing:border-box}body{background:#f1f6f6;font:16px/1.6 system-ui,"Microsoft YaHei";color:#162e43;max-width:1100px;margin:auto;padding:24px}section{background:white;border-radius:14px;padding:18px 24px;margin:16px 0}h1{font-size:26px;margin:0}h2{font:600 16px monospace;color:#0b6b64}nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,select,input{font:inherit;border-radius:6px;color:#112a3b;border:1px solid #8fadb4;padding:6px 12px;background:white}input[type=number]{width:110px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}button.primary{background:#006660;color:white}svg{width:100%;height:auto;display:block;cursor:crosshair;background:#f8fafb}small{font-size:14px;color:#425970}label{display:inline-block}#info{color:#965012;font-variant-numeric:tabular-nums}p{margin:.4em 0}#load{max-width:260px}#progress{margin-left:auto}strong{color:#006660}
+</style><header><h1>首抓与接触盲审</h1><small>独立抽样 · 40 条记录 · 仅本机运行，答案不会上传</small></header>
+<section><p>选择<strong>最早连续 3 步均被左右指同时接触的同一物体</strong>，记录第 3 步的编号（从 1 开始）。点击图上对应位置可填入物体与步号，再用数字框微调。不同物体的接触不可合并。没有达标选「无」，同一时刻多个物体达标或证据不足选「不确定」。高度仅用于辅助判断，不能替代接触。</p><small>上两条色带：蓝色为左指，橙色为右指。下方曲线：相对初始高度（毫米）；虚线为 +20 mm。请独立判断，不查阅程序标签。</small></section>
+<nav><button id="prev">上一条</button><select id="idx"></select><button id="next">下一条</button><strong id="progress"></strong></nav>
+<section id="tracks"></section><section><nav><label>物体 <select id="obj"></select></label><label>步号 <input id="step" type="number" min="3" step="1"></label><button id="save" class="primary">记录并继续</button></nav><p id="info" aria-live="polite"></p></section>
+<footer><button id="download">导出已记录的 JSON</button><label>继续上次判读 <input type="file" id="load" accept=".json"></label><small>关闭前请先导出。完成后请将 40 条判读 JSON 交回核对。</small></footer>
+<script>
+const traces=/*TRACES*/, ids=Object.keys(traces), el=x=>document.getElementById(x);
+let answers={},i=0,dirty=false;
+function show(n){i=Math.max(0,Math.min(n,ids.length-1));const id=ids[i],data=traces[id],answer=answers[id];
+ el('prev').disabled=!i;el('next').disabled=i===ids.length-1;el('progress').textContent=`已记录 ${Object.keys(answers).length} / ${ids.length}`;
+ el('idx').replaceChildren(...ids.map((s,k)=>new Option((answers[s]?'✓ ':'')+s,k,false,i===k)));
+ el('obj').replaceChildren(new Option('请选择',''),...Object.keys(data).map(x=>new Option(x,x)),new Option('无','-'),new Option('不确定','?'));
+ el('obj').value=answer?.name||'';el('step').value=answer?.step||'';el('info').textContent='';el('tracks').replaceChildren();
+ for(const [name,{bits,mm}] of Object.entries(data)){
+  let h=document.createElement('h2');h.textContent=name;el('tracks').append(h);const w=920/bits.length,x=t=>48+(t+.5)*w;el('step').max=bits.length;
+  const max=mm?Math.max(45,...mm):45,min=mm?Math.min(-10,...mm):-10,y=z=>127-65*(z-min)/(max-min);let body='';
+  for(let j=0;j<bits.length;j++){
+   if(j%25===0) body+=`<path d="M${x(j)} 8V135" stroke="#d2dfe3"/><text x="${x(j)}" y="151" text-anchor="middle">${j+1}</text>`;
+   for(let a=0;a<2;a++) if(Number(bits[j])&(1<<a))body+=`<rect x="${x(j)-w/2}" y="${8+a*25}" width="${w}" height="20" fill="${a?'#c46517':'#17658b'}"/>`;
+  }
+  if(mm)body+=`<path d="M48 ${y(20)}H968" stroke="#ac7272" stroke-dasharray="4,4"/><polyline points="${mm.map((z,t)=>`${x(t)},${y(z)}`).join(' ')}" stroke="#06776b" stroke-width="1.8" fill="none"/>`;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 980 161');svg.innerHTML='<g font-size="13" fill="#315063"><text x="8" y="23">左指</text><text x="8" y="49">右指</text><text x="8" y="92">mm</text>'+body+'</g><path stroke="#233347" pointer-events="none"/>';el('tracks').append(svg);
+  function point(e){const rect=svg.getBoundingClientRect();return Math.max(0,Math.min(bits.length-1,Math.floor(((e.clientX-rect.left)*980/rect.width-48)/w)))}
+  svg.onpointermove=e=>{const j=point(e);svg.lastChild.setAttribute('d',`M${x(j)} 3V134`);el('info').textContent=`${name} · 第 ${j+1} 步 · ${['无接触','仅左','仅右','左右同时'][+bits[j]]} · 高度 ${mm?mm[j]+' mm':'未记录'}`};
+  svg.onclick=e=>{el('obj').value=name;el('step').value=point(e)+1};
+ }}
+el('idx').onchange=e=>show(+e.target.value);el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);
+el('save').onclick=()=>{let name=el('obj').value,step=['-','?'].includes(name)?null:+el('step').value;if(!name||step!==null&&(!Number.isInteger(step)||step<3||step>+el('step').max)){el('info').textContent='请选择物体并填写有效步号，或明确选择无 / 不确定。';return}answers[ids[i]]={name,step};dirty=true;let n=ids.findIndex((id,k)=>!answers[id]&&k>i);if(n<0)n=ids.findIndex(id=>!answers[id]);show(n<0?i:n);if(n<0)el('info').textContent='全部已记录，请导出 JSON。'};
+el('download').onclick=()=>{const a=document.createElement('a');a.download='review-answers.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);dirty=false};
+el('load').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());if(Object.keys(a).some(id=>!ids.includes(id)||!a[id]?.name))throw Error();if(dirty&&!confirm('用导入文件替换未导出的记录？'))return;answers=a;dirty=false;show(ids.findIndex(id=>!answers[id]))}catch{alert('无法读取判读文件')}};window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};show(0);
+</script></html>

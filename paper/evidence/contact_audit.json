@@ -1,0 +1,16 @@
+{
+  "human_review": "pending",
+  "missing_not_counted_as_lift_match": true,
+  "neither": 1,
+  "paired": 39,
+  "recorded_contact_match": 40,
+  "replay": 40,
+  "same_instance": 39,
+  "selection_set_sha256": "f3a39f25cae7e25806a188f4af8d955092974a6d9d8efbc8886300536f9897a8",
+  "suites": {
+    "libero_10": 10,
+    "libero_goal": 10,
+    "libero_object": 10,
+    "libero_spatial": 10
+  }
+}
