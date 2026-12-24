@@ -4,6 +4,8 @@
 
 [Overview](#overview) · [VLA-Diag Core Suite & Diagnostic Card](#vla-diag-core-suite-and-automated-diagnostic-card) · [Cross-Model & Pace Results](#cross-model-diagnostic-cards-and-stage-7-pace-results) · [Known-Fault Calibration](#known-fault-blind-calibration) · [Stage 8 Intervention Audit](#stage-8-13-arm-intervention-and-clean-retention-audit) · [CPU-Only Claim Verification](#cpu-only-claim-and-reproducibility-verification) · [Installation](#installation) · [LIBERO-MOR v1 (13,400 Episodes)](#libero-mor-v1-multimodal-robustness-protocol-13400-episodes) · [Custom Policies](#adding-a-custom-policy) · [Repository Structure](#repository-structure)
 
+**Test your own model:** [VLA-Diag Core self-check](docs/vla_diag_quickstart.md) - run the CPU example, implement one adapter, then verify a physical smoke run and read the diagnostic card.
+
 For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).
 
 ---

@@ -1,0 +1,20 @@
+{
+  "adapter": {
+    "file_sha256": "1640627faf1742464c20d9853c80f06adc73ad38fdfaded6587f0114b4f7dee9",
+    "interface": {
+      "horizon": 5,
+      "name": "open_hold_fixture",
+      "revision": "example-v1",
+      "uses_language": true,
+      "uses_proprio": true,
+      "wrist": true
+    }
+  },
+  "ledger_sha256": "3b8aba04d06a41a275938ded89c7a593e4ec6aadacc3f0184bc84f10ac603ced",
+  "manifest_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+  "nc": {},
+  "official": false,
+  "replay_sha256": "e0721836c680aa6276f4cc9334e37dfc365c1d25c6b18d128406cc0aa97403ad",
+  "schema": "vla-diag-self-check-v1",
+  "split": "smoke"
+}

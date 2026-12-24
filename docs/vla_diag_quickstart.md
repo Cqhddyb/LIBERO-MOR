@@ -1,0 +1,60 @@
+# Evaluate your own policy on VLA-Diag Core
+
+This is a **local self-check**, not a leaderboard submission. It uses the frozen [Core-v1 manifest](../experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json), physical evaluator and scoring rules. You do not need to edit the repository's model registry. The adapter path is separate from the historical paper runs and the older LIBERO-MOR v1 CLI. Pace, tool-agent tracks and training interventions are **not** run here.
+
+## 1. Test the interface without a simulator or GPU
+
+Run these commands from the repository root in a source checkout with Python 3.10+ and NumPy. The first loads a no-motion example in a separate process, checks its first chunk twice after reset, and prints the applicable *plan* (560 entries, zero rollouts). The second reconstructs a card from [two recorded fixture episodes](../experiments/shared/codex-029-user-benchmark/smoke/), including the independent CPU replay verdicts. It does not simulate again.
+
+```sh
+python scripts/vla_diag.py check --adapter scripts/vla_diag_example.py --split core
+python scripts/vla_diag.py verify --out experiments/shared/codex-029-user-benchmark/smoke
+```
+
+Expect `Clean 0/1`, `C2_Language 0/1` and all other dimensions untested. The fixture always keeps the gripper open. It tests the plumbing, not a model. The example card ID starts with `ef5466fa`. Copy all four files together without editing line endings. `verify` checks file digests, exact IDs, metadata, replay coverage, handover equality for paired instructions, and the rebuilt card. It does not authenticate a third-party submission or inspect missing raw trajectories.
+
+## 2. Implement one trusted adapter
+
+Copy [vla_diag_example.py](../scripts/vla_diag_example.py) outside the tracked tree. Supply `INTERFACE` and a no-argument `Policy` class. Load weights once in `__init__`; set `revision` to an unambiguous checkpoint identifier. Use environment variables for local paths, never embedded credentials. Run only code you trust. The worker isolates dependencies and restricts observations, **not** filesystem access. It can inherit local environment variables. The worker clears `PYTHONPATH` and the simulator configuration; install model dependencies in its own environment. Never import `libero`, `mujoco` or `robosuite` in the adapter. Reserve stdout for the worker protocol; send diagnostics to stderr.
+
+| Interface | Meaning |
+|---|---|
+| `name`, `revision` | Nonempty public identifiers. The adapter file is hashed; weights and imported dependencies are not automatically attested. |
+| `wrist`, `uses_proprio`, `uses_language` | Boolean declarations. Unavailable groups are omitted, not replaced with dummy values. `NC` is not a zero and not independently certified by this path. |
+| `horizon` | Number of consecutive actions to execute before the next query, `1..220`. If the model predicts a longer chunk, return only its executable prefix. |
+| `reset()` | Clear all recurrent state, caches, queues and sampling randomness. For stochastic models use a documented fixed inference seed. No task IDs, evaluator seed, rewards or scores are given. |
+| `predict(obs)` | Return a finite numeric CPU array of shape `(horizon, 7)`, in `[-1,1]`. Columns are normalized LIBERO OSC pose deltas (translation, axis-angle) and gripper command (`-1` open, `+1` close). No clipping or silent reshaping. |
+
+`obs` always includes `agentview_image` and optionally `robot0_eye_in_hand_image`, both raw simulator RGB `uint8[256,256,3]`. Apply your checkpoint's image orientation and normalization in the adapter. `instruction` is a string. Proprioception is `robot0_eef_pos[3]`, `robot0_eef_quat[4]` (xyzw) and `robot0_gripper_qpos[2]` as float32. There are no tool observations, timing callbacks, action feedback or hidden-state labels. For policies relying on those inputs, **do not** represent this wrapper as a matched interface. A disabled channel excludes its dedicated probes: for example, no language removes `C2_rebind` and `C1C2_swapped_B` (105 entries).
+
+## 3. Run the physical smoke check before a full run
+
+Use Linux, a dedicated idle NVIDIA GPU with EGL, the [simulator requirements](../requirements-sim.txt), PyTorch for reading trusted initial-state files, PyYAML and Pillow, this checkout's extended LIBERO wrappers and standard LIBERO scene assets. See [asset setup](ASSETS.md) for the link layout, not the v1 task schedule. Use the checked-in task definitions and initial states. Do not regenerate tasks. A manifest hash is not an asset hash. Missing/mismatched assets or rendering dependencies must be resolved before comparing results. Keep the worker's Python separate if necessary.
+
+```sh
+export LIBERO_CONFIG_PATH="$PWD/.cache/vla-diag-local"
+python scripts/configure_libero.py --assets "$ASSET_DIR" --check-assets
+# Set GPU to an idle physical ordinal. The output directory must not already exist.
+python scripts/vla_diag.py run --adapter scripts/vla_diag_example.py --gpu "$GPU" \
+    --split smoke --out outputs/diag-smoke
+python scripts/vla_diag.py verify --out outputs/diag-smoke
+```
+
+Smoke uses a single initial state of one goal task, with the instruction changed from plate to stove in the paired episode. The full-language fixture must produce **two** exactly replayed 300-tick episodes. A no-language interface runs only `s0` here. Identical model failures are not an infrastructure error. A new run may have a different card hash because it records real timings and the exact adapter bytes. Failure to obtain an exact replay is an infrastructure failure, not a model zero. This entry point deliberately refuses to resume in a nonempty run directory.
+
+For your own model, point `ADAPTER` to its trusted Python file, `MODEL_PYTHON` to the model interpreter, and set `GPU`. Use a fresh output name for each run. The default split is always `smoke` and the GPU is hidden from `check` unless specified.
+
+```sh
+python scripts/vla_diag.py check --adapter "$ADAPTER" --worker-python "$MODEL_PYTHON" --gpu "$GPU" --split core
+python scripts/vla_diag.py run --adapter "$ADAPTER" --worker-python "$MODEL_PYTHON" --gpu "$GPU" --split smoke --out outputs/my-smoke
+# Optional, potentially expensive: up to 560 policy rollouts plus a CPU replay of each.
+python scripts/vla_diag.py run --adapter "$ADAPTER" --worker-python "$MODEL_PYTHON" --gpu "$GPU" --split core --out outputs/my-core
+python scripts/vla_diag.py verify --out outputs/my-core
+```
+
+## 4. Read results without over-interpreting them
+
+- `episodes.jsonl` records events and contact-aware outcomes. `replay.json` records independent CPU checks. `run.json` binds the split, interface, adapter, ledger, replay and manifest. `card.json` contains the local diagnostic card. A missing card is **not** a completed run. The worker's recorded prediction timings are not deployment measurements.
+- `dimensions` and `probes` report separate numerators and denominators, not a single overall score. Read `strict20` over `followed`, not all successes. Read `diagnostics.paired_vs_s0` for preserved, lost, gained and failed-both counts. `tasks_at_least_1_to_5` requires all 100 clean episodes. `failure_stage_attribution` reports observed events; the local goal-given-grasp count uses the same-episode intersection, not a timing or causal claim.
+- `diagnostics.binding` separates first grasp (target, paired object, other, none) from strict completion, with **all** quartets and a conditional subset where both original instructions succeeded. Use common IDs for cross-policy comparisons. `NC`, untested and zero are different. `training_exposure` and `architecture_limitation` remain unverified: [why the same signature can have two causes](../experiments/shared/codex-029-user-benchmark/README.md).
+- Validation to date: the fixture passed a physical two-episode smoke run and independent replay. Full-grid aggregation was tested with synthetic rows, not a new 560-rollout external checkpoint run. This is not official Gate 0.3, a blind test, or an independently reproduced ten-model table.
