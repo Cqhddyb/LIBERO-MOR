@@ -402,3 +402,25 @@ The unit behind the first two columns is one clean/slip pair whose three-tick gr
 - For both models all three changed-state starts failed the four-answer test in **both** conditions (no gain or loss). Neither passed the separate stable-state start. There were no invalid answers. The 8B router gave the same three answers on every real and gray panel: YES, PLATE if the positive clause named PLATE, STOVE otherwise. Both routers always answered YES to the new direct question, including on gray, despite reproducing the earlier NO answers on the original requests. Changing the wording and display together does not isolate which mattered.
 - We replayed the same eight online action traces, not eight new rollouts. All matched the saved GPU and CPU event records, executed actions, handovers, terminal state and original decision images. Each view contained three 128×128 panels plus one gray tile. Both cameras differed between the two conditions at every site, and none of the three changed starts had identical clean/slip inputs. There were seven distinct image pairs per condition. Each upper reproduced 24 original controls, then answered 51 panel questions including three on gray (45 distinct inputs, no conflicting repeats). Public hashes permit checking the pairing, not reconstructing private images.
 - This **post-hoc offline** check measures responses to a particular low-resolution display, not skill execution or video understanding. The contact masks were constant within each three-frame window. Earlier frames could provide visual context, but were not necessary to compute the label from an ideal contact sensor. Contact itself may be invisible in RGB. No formal Pace pairs were opened.
+
+### Can a strict endpoint identify a correct routing decision? (08e)
+
+**Not on a complete changed-grip quartet in this development panel.** For each of the three starts where grip changed, we crossed clean/slip with the two opposite rules. Of the resulting 12 questions, seven had a strict pass only with the requested skill, and five had none with either skill. Those five included at least one question at every start. Even a router choosing the requested skill every time could not have produced four strict passes at any of the three starts using these recorded branches.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag_route_opportunities.py "$d/route_2b.json" --compare "$d/route_8b.json" --markdown
+```
+
+| Group | Only the requested skill passes on every question | All answers correct: 2B / 8B | All answers correct and all strict: 2B / 8B |
+|---|---:|---:|---:|
+| Primary spatial decision | 3/4 | 1/4 ; 0/4 | 0/4 ; 0/4 |
+| Primary grip decision | 5/8 | 3/8 ; 3/8 | 3/8 ; 2/8 |
+| Same view, opposite grip rules | 2/8 | 0/8 ; 3/8 | 0/8 ; 1/8 |
+| Same rule, changed grip | 1/6 | 0/6 ; 0/6 | 0/6 ; 0/6 |
+| Changed grip, all four decisions | 0/3 | 0/3 ; 0/3 | 0/3 ; 0/3 |
+| Left/right and mirrored view, all four decisions | 3/4 | 0/4 ; 0/4 | 0/4 ; 0/4 |
+
+Both routers answered all four questions correctly on **0/3** changed-grip starts. Their accuracy conditional on fully discriminating execution is **undefined**, not 0%. Spatial quartets differ: three starts could distinguish every decision, and neither router answered all four correctly there (0/3). The one unchanged-grip start is separate. The shared skill scores were identical across the two runs. Only the primary decisions controlled the robot; the other rows reuse the same branches. This is a post-hoc audit of **08b3**, not 08d, new trials or a new model gate. It does not establish that either destination is physically unreachable with a different expert, prefix or budget.
+
+For a future panel, check both branches against the requested destination before relying on a terminal score to assess the router. Keep and report all prespecified starts. Separate the answer test from the subset where the expert makes every answer observable at the endpoint. [Definitions and JSON fields](../../../docs/vla_diag_quickstart.md#can-strict-outcomes-distinguish-the-two-decisions).

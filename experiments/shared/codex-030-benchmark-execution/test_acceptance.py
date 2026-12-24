@@ -49,6 +49,10 @@ class PublicChecks(unittest.TestCase):
         self.assertEqual(panels['08b3']['8b']['state_changes']['changed']['k'],0)
         self.assertEqual(panels['08c']['8b']['gray']['full_quartets']['k'],4)
         for name in ('2b','8b'):
+            branch = panels['08e']['panels'][name]
+            self.assertEqual(branch['pairs']['grip_truth_changed']['discriminating']['k'],1)
+            self.assertEqual(branch['quartets']['grip_changed']['possible'],dict(k=0,n=3,rate=0.))
+            self.assertIsNone(branch['quartets']['grip_changed']['correct_if_discriminating']['rate'])
             result = panels['08d'][name]
             self.assertEqual((result['calls'],result['controls'],result['distinct_inputs']),(51,24,45))
             self.assertEqual((result['new_episodes'],result['formal_pairs'],result['conflicting_inputs']),(0,0,0))

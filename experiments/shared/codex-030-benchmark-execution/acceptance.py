@@ -15,6 +15,7 @@ import factor_statistics as factor
 import motion_projection as motion
 import rule_controls as rules
 import vla_diag_route as route
+import vla_diag_route_opportunities as opportunities
 from vla_diag_attempts import attempt_report
 from vla_diag_binding import binding_report
 from vla_diag_compare import compare_panels, verified
@@ -79,7 +80,8 @@ def paired_smoke():
 
 
 def upper_receipts():
-    cards = [route.card(read_pin(HERE/f'route_{s}.json',p)) for s,p in rules.PINS.items()]
+    ledgers = [read_pin(HERE/f'route_{s}.json',p) for s,p in rules.PINS.items()]
+    cards = [route.card(doc) for doc in ledgers]
     contrast = route.contrast(*cards)
     split = dict(left=cards[0],right=cards[1],right_vs_left=contrast)
     rendered = (json.dumps(split,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
@@ -97,7 +99,12 @@ def upper_receipts():
             state_changes=c['paired_queries']['grip_truth_changed'])
         language[name] = dict(physical_runs=r['physical_runs'],control_calls=r['controls'],
             **{k:{s:r[k][s] for s in ('correct','full_quartets')} for k in ('gray','stored_rgb')})
-    return physical,language
+    checks = opportunities.compare(*ledgers)
+    pin = route.sha(route.canonical(checks).encode())
+    need(pin=='d4fd8d91140227e99e27f7cb7fc06ffddf51fb65ea415d5eead31f383ce596b7', 'Branch opportunity drift')
+    return physical,language,dict(sha256=pin,new_episodes=0,formal_n=0,
+        panels={name:{section:r[section] for section in ('primary','pairs','quartets')}
+                for name,r in zip(rules.PINS,checks,strict=True)})
 
 
 def history_receipts():
@@ -185,10 +192,10 @@ def supplemental(tag,doc,external_doc):
 
 def verify():
     need(__debug__, 'Assertions required')
-    physical,language = upper_receipts()
+    physical,language,branches = upper_receipts()
     checked = {'stage8b':prefix_receipts(),'03+05c-smoke':paired_smoke(),
                '07b':factor.fit_receipts(HERE/'factor_training.json'),'08b3':physical,'08c':language,
-               '08d':history_receipts()}
+               '08d':history_receipts(),'08e':branches}
     docs = {tag:read_pin(HERE/file,pin) for tag,(file,pin) in PROJECTIONS.items()}
     pending = []
     for tag,doc in docs.items():

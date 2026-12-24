@@ -153,6 +153,19 @@ python scripts/vla_diag_route.py "$d/route_2b.json" --compare "$d/route_8b.json"
 
 Compare `paired_queries.reverse_grip_rule` with `paired_queries.grip_truth_changed`. The [matched 2B/8B example](../experiments/shared/codex-030-benchmark-execution/README.md) shows why these can't be combined: 8B changed its choice in 8/8 rule reversals, yet changed it in 0/6 eligible state comparisons. Check `right_vs_left` for both strict gains and losses. The two-skill paired reruns are not 48 new tasks, an official ranking or an estimate of deployment pace.
 
+### Can strict outcomes distinguish the two decisions?
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag_route_opportunities.py "$d/route_2b.json" --compare "$d/route_8b.json" --markdown
+```
+
+Run this on verified two-skill development ledgers. For **each request**, the scorer checks both recorded executions against the same requested destination. The runs are matched by executed skill, not by which one ran online. In JSON, `cells` counts individual questions where only the requested skill, only the other skill, both or neither passed. These questions recur across tables, so do not sum rows.
+
+Read the remaining columns per **complete group**, not per question. `possible` requires at least one passing branch for every question. `requested_succeeds` requires the requested branch to pass each time. `discriminating` also requires the other branch to fail each time. This last condition is what would let you use strict success to distinguish correct from incorrect skill selection throughout the group. `correct_if_discriminating` has a null rate if there are no such groups. Always report the full answer denominator as well. A rejected answer can still yield a successful fallback but receives no decision credit.
+
+The primary rows are actual live decisions. Paired and four-question endpoints are lookups on the same two branches, not new physical trials. In the [worked example](../experiments/shared/codex-030-benchmark-execution/README.md#can-a-strict-endpoint-identify-a-correct-routing-decision-08e), no changed-grip quartet had a passing branch for every question. This limits what the endpoint can measure, even if all the answers were correct.
+
 ### Optional control: can my router apply a rule to a stated assumption?
 
 ```sh
