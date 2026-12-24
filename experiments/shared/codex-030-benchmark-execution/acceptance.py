@@ -13,6 +13,7 @@ import core_recount
 import external_projection as external
 import factor_statistics as factor
 import motion_projection as motion
+import motion_witness
 import rule_controls as rules
 import vla_diag_route as route
 import vla_diag_route_opportunities as opportunities
@@ -149,7 +150,7 @@ def supplemental(tag,doc,external_doc):
         pins = change_witness.verify('05d',doc,result['changes'],external_doc)
         repeated = result['repeat']
         rows = motion.unpack(doc,'repeat')[1]
-        attempt_report(repeated['card'],rows)
+        attempts_pin = motion_witness.check(doc,attempt_report(repeated['card'],rows))
         old,_,before = external.unpack(external_doc)
         binding = binding_report(repeated['card'],rows,(old,before))
         core_recount.check_binding(doc['base'],binding,external_doc)
@@ -157,7 +158,7 @@ def supplemental(tag,doc,external_doc):
         need(all(r['before_only']==r['after_only']==0 for r in matched.values()), 'Repeat quartet drift')
         return dict(independent_count_sha256=core_recount.check(doc['base'],repeated['card'],repeated['stages']),
                     matched=result['changes']['common'],comparison_sha256=pins['03-to-repeat'],
-                    additional_independent_trials=0,
+                    attempts_sha256=attempts_pin,additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
         from factor_witness import verify as verify_factor_arithmetic
@@ -181,7 +182,7 @@ def supplemental(tag,doc,external_doc):
     for arm,record in doc['policies'].items():
         core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
         bundles[arm] = reports[arm]['card'],motion.unpack(record,arm)[1]
-        attempt_report(*bundles[arm])
+        motion_witness.check(record,attempt_report(*bundles[arm]))
     for left,right in motion.panel.PAIRS:
         binding = binding_report(*bundles[right],before=bundles[left])
         core_recount.check_binding(doc['policies'][right]['base'],binding,doc['policies'][left]['base'])

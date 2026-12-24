@@ -251,6 +251,19 @@ The original succeeded despite a contact break. The rebound completed an uninter
 
 After the corresponding full projections pass their original checks, `python "$D/motion_projection.py" repeat --report attempts` and `python "$D/motion_projection.py" changes --report attempts` return the same view keyed by run. `--report attempts-markdown` renders the per-run tables. These views do not change the existing motion report, control policy or score.
 
+### Independent transport check (05f)
+
+```sh
+D=experiments/shared/codex-030-benchmark-execution
+# No GPU or private data. Includes the two motion examples and a synthetic full grid.
+python -m unittest discover -s "$D" -p test_motion_witness.py
+# Each command below requires the corresponding audited full projection:
+python "$D/motion_projection.py" repeat --report attempts | python -I -S "$D/motion_witness.py" 05d
+python "$D/motion_projection.py" changes --report attempts | python -I -S "$D/motion_witness.py" 09b
+```
+
+The [standard-library check](motion_witness.py) independently counts sets of attempts, target occurrences and episodes. It compares every probe with the submitted JSON, including empty cells and the forced-open split. The recorded attempt spans the stable grasp through `clear3` inclusive, the tick before the next stable grasp or the horizon. It may extend beyond the first bilateral break. The C3b overlap flag must agree with intersection with ticks 1 through 15 **after** the trigger, including attempts without transport. These checks cannot derive a contact trace, verify displacement distances from timestamps or establish intent. The original private replay and file checks remain required.
+
 ## Training coverage versus a visual-language connection: matched inputs
 
 See the [preregistered comparison](factor_protocol.md) and run `python experiments/shared/codex-030-benchmark-execution/dev_corpus.py` to verify the **assignment and receipt summary**, not to regenerate images. We use only the 60 training-pool source keys. Paired demonstrations have both target requests, start at home and last 235 ticks. A fixed hash assigns ten groups per source to layout replacement. We collected the union, not duplicate videos:
