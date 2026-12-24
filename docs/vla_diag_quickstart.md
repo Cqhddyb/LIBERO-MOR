@@ -100,3 +100,19 @@ This standalone command verifies the [recorded two-skill ledger](../experiments/
 - `online` separates a legal wrong choice from a rejected reply (fall back to the original skill). `choice_by_online_opposite` is an exhaustive table for scored sites: `wrong:01` means a wrong legal choice failed and forcing the other skill on a matched prefix succeeded. `correct:00` means neither branch finished despite the correct choice. `switch_rescues_wrong` conditions on failed **wrong legal** choices; `switch_rescues_any` includes every failed decision. These are opportunities, not automatic improvements.
 - `paired_queries` separates changing the requested side, mirroring the external image, reversing a conditional rule and reacting to an actual change in the three-frame grip criterion. `changed` requires two legal and different skills; `both_correct` asks whether the change was appropriate. An unchanged grip state is not a missed response. A zero opportunity count yields a null rate.
 - Four spatial and eight grip decisions directly controlled the expert. The other 12 physical branches forced the opposite choice. The 132 shadow calls are **not** executions. `full_grid_lookup_including_primary` reuses the same 24 outcomes; its grids overlap the online calls. Do not add those denominators. The card checks joint consistency and recorded receipts, not raw trajectories or the identity of the operator.
+
+## 8. Compare two self-checks without hiding regressions
+
+```sh
+D=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag.py compare --before "$D/smoke" --after "$D/motion_smoke"
+# For two complete Core runs in the same environment:
+python scripts/vla_diag.py compare --before outputs/before --after outputs/after > changes.json
+```
+
+Both runs must independently pass `verify` and the stage checks. This read-only command pairs by episode ID, requires byte-identical simulated handovers on the intersection, and reports each side's declared NC and unpaired counts. Different splits, missing applicable rows or mismatched starts stop the comparison. For example, the older no-motion fixture and the real-weight smoke have the same IDs and seeds but **different** handover digests. They are not a matched pair. The two real-weight runs above match and have zero strict changes; the rebound request was lost after a successful follow-up in both.
+
+- `by_probe` has a before/after table for strict success, collateral contact, first choice, reaching strict at any point and losing it again. `before_only` in `strict` counts regressions; `after_only` counts gains. For an adverse event like `other_run3`, the interpretation reverses. A zero net change need not mean the same trials succeeded.
+- Read `probe_by_clean_before_after` as **row = probe outcome**, **column = corresponding clean outcome**, both before then after. For example `["01"]["10"]` counts probe gains accompanied by clean losses on the same initial state. `["01"]["11"]` counts gains with clean success preserved. Do not add these tables across probes: the same clean episode can appear in multiple tables.
+- `task_coverage.tasks_with_at_least` counts tasks above each threshold from 1 to 5 clean successes in five different initial states. It is absent (`null`) on smoke. These are not repeated independent attempts at one initial state. A policy can cover more tasks yet succeed on fewer starts per task.
+- `C3b_grasp_slip.recovery` includes all triggers and confirmations, each model's own confirmed-drop denominator, and **paired** outcomes where both experienced a confirmed drop. Similarly, `retained_given_both_strict20` conditions on both passing the follow-up. Those subsets can change with the policies; they are not randomized comparisons. Zero opportunities produce null rates. Improvements and regressions are observations, not evidence of a training mechanism.

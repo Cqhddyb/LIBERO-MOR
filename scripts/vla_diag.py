@@ -329,6 +329,11 @@ def rebuild(root):
                 starts.setdefault(layout, r['handover_state_sha256']) == r['handover_state_sha256'],
                 'Unmatched rebind handover',
             )
+    return assemble_card(rows, meta, spec)
+
+
+def assemble_card(rows, meta, spec):
+    """Aggregate already validated rows. Untrusted self-check bundles must go through rebuild()."""
     card = build_diagnostic_card(
         Client.model_id, rows, contracts_payload={'models': {Client.model_id: spec}}, provenance=meta
     )
@@ -444,7 +449,14 @@ def main():
             a.add_argument('--motion', action='store_true', help='Record and CPU-verify same-object motion events')
         if name != 'check':
             a.add_argument('--out', type=Path, required=True)
+    compare = sub.add_parser('compare', help='Paired outcomes and regressions on common self-check IDs')
+    compare.add_argument('--before', required=True, type=Path)
+    compare.add_argument('--after', required=True, type=Path)
     args = p.parse_args()
+    if args.cmd == 'compare':
+        from vla_diag_compare import compare_runs
+        print(json.dumps(compare_runs(args.before, args.after), allow_nan=False, sort_keys=True, indent=2))
+        return
     if args.cmd in ('verify', 'stages', 'motion'):
         card = rebuild(args.out)
         need(card == json.loads((args.out / 'card.json').read_bytes()), 'Card mismatch')
