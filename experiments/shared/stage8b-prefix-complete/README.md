@@ -33,3 +33,15 @@ python scoped_eval.py clean "$WORK" --arm "$ARM"
 python scoped_eval.py diagnostic "$WORK" --arm "$ARM"   # or all four disjoint --part 0..3, never both
 CUDA_VISIBLE_DEVICES='' python scoped_eval.py audit "$WORK"  # after all four arms
 ```
+
+## Offline audit (02c)
+
+`audit_receipts.py` validates four training summaries keyed by their **prefix output identities**. The trainer's internal names are the corresponding `onmanifold_*` recipes. Checkpoint digests are recomputed on the private node by `scoped_eval.verify_train`; checking the public receipt is not a new hash of any weights. The last loss is the mean over the last logged block of updates, not an evaluation metric. The training budget per arm is 128,000 exposures: 8,000 prefix anchors, 8,000 or 16,000 repair samples, and the balance from replay. Repeated frames do not count as independent examples.
+
+```bash
+python audit_receipts.py "$TRAINING_JSON"
+# Only when the four-arm scoped CPU replay is complete:
+python audit_receipts.py "$TRAINING_JSON" "$PARTIAL_REPLAY_JSON"
+```
+
+The second command reads the pinned historical CSVs, checks the training/replay binding and reports clean counts on the same tasks and doses. `clean_shortfall` measures distance to **146 hits** (146/185 = 78.92% after rounding; use the registered integer, not the historical label 78.78%). It is not a dual gate. `original_a_shortfall` is relative to 25/40. `done` on the clean suites is not the diagnostic strict endpoint. For each selected binary diagnostic, `count_bounds` is the range of possible total counts given the withheld conditions. It is not a statistical interval, a fill rule, or a joint guarantee. Lower collateral contact is preferable. Divide observed `strict20` by `followed` only if the latter is positive. No formal gate or candidate selection is emitted.
