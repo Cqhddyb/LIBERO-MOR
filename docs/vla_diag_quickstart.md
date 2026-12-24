@@ -58,3 +58,19 @@ python scripts/vla_diag.py verify --out outputs/my-core
 - `dimensions` and `probes` report separate numerators and denominators, not a single overall score. Read `strict20` over `followed`, not all successes. Read `diagnostics.paired_vs_s0` for preserved, lost, gained and failed-both counts. `tasks_at_least_1_to_5` requires all 100 clean episodes. `failure_stage_attribution` reports observed events; the local goal-given-grasp count uses the same-episode intersection, not a timing or causal claim.
 - `diagnostics.binding` separates first grasp (target, paired object, other, none) from strict completion, with **all** quartets and a conditional subset where both original instructions succeeded. Use common IDs for cross-policy comparisons. `NC`, untested and zero are different. `training_exposure` and `architecture_limitation` remain unverified: [why the same signature can have two causes](../experiments/shared/codex-029-user-benchmark/README.md).
 - Validation to date: the fixture passed a physical two-episode smoke run and independent replay. Full-grid aggregation was tested with synthetic rows, not a new 560-rollout external checkpoint run. This is not official Gate 0.3, a blind test, or an independently reproduced ten-model table.
+
+## 5. Inspect when a goal was reached and whether it held
+
+`stages` checks the same complete four-file bundle as `verify`. It then prints a separate JSON report; it changes no scores or files. It needs Python and NumPy, not the simulator or weights. Try the [real SmolVLA adapter and its two-episode fixture](../experiments/shared/codex-030-benchmark-execution/README.md):
+
+```sh
+python scripts/vla_diag.py stages --out experiments/shared/codex-030-benchmark-execution/smoke
+# For your own completed self-check:
+python scripts/vla_diag.py stages --out outputs/my-core > my-core-stages.json
+```
+
+In the recorded `C2_rebind` example the policy first touched the bowl at step 43, met the three-step bilateral-contact criterion at 53 and reached the new goal predicate at 85. It completed ten contact-free goal steps at 101 and stayed clear for the next 20. Yet the last ten steps included **four steps of bowl contact**. The goal still held; strict terminal success did not. `strict20_then_terminal_loss=1` and `goal_maintained_with_terminal_contact=1` describe the **same episode**, not two failures or proof of a language deficit.
+
+- `by_probe`, `by_suite` and `by_target_count` are separate views of the same rows. Suite totals mix probe types and are not rankings. `first_by_outcome` crosses the monitor's first stable choice with mutually exclusive outcomes. `other_or_multiple` includes simultaneous grasps: the first stored object alone does not resolve a tie. The recorded counters concern behavior, not intent.
+- `ordered_firsts` uses nested, within-episode opportunities: target contact → three consecutive bilateral target-set frames → **first** goal strictly later → strict endpoint. On multi-target tasks the target contributing a contact can change; the sequence does not establish a continuous grasp. A prior or simultaneous first goal, or success without the path, is counted separately. The ledger cannot establish a general lift time, continuous carry or precise release time. Zero eligible opportunities give a null rate, not zero success.
+- `C3b_grasp_slip.recovery` concerns the first specified target. Compare all requests with confirmed drops, then check regrasp, relift and strict completion jointly. `C5b_subgoal_interrupt.interruption` distinguishes no first subgoal, no observation after interruption, and observed undo or loop-back. A return to the first object is not necessarily an error. A recorded event can coexist with eventual success. `NC` and `untested` probes have no event scores.

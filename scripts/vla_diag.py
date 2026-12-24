@@ -424,9 +424,9 @@ def show(card):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='cmd', required=True)
-    for name in ('check', 'run', 'verify'):
+    for name in ('check', 'run', 'verify', 'stages'):
         a = sub.add_parser(name)
-        if name != 'verify':
+        if name in ('check', 'run'):
             a.add_argument(
                 '--adapter', type=Path, required=True, help='Trusted Python file with INTERFACE and Policy'
             )
@@ -436,9 +436,18 @@ def main():
         if name != 'check':
             a.add_argument('--out', type=Path, required=True)
     args = p.parse_args()
-    if args.cmd == 'verify':
+    if args.cmd in ('verify', 'stages'):
         card = rebuild(args.out)
         need(card == json.loads((args.out / 'card.json').read_bytes()), 'Card mismatch')
+        if args.cmd == 'stages':
+            from vla_diag_stages import stage_report
+
+            data = (args.out / 'episodes.jsonl').read_bytes()
+            meta = card['provenance']
+            need(hashlib.sha256(data).hexdigest() == meta['ledger_sha256'], 'Ledger changed')
+            rows = [json.loads(line) for line in data.splitlines()]
+            print(json.dumps(stage_report(rows, card), allow_nan=False, sort_keys=True, indent=2))
+            return
         show(card)
         print('Rebuilt', card['card_sha256'], 'from ledger, not a new physics replay')
         return

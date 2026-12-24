@@ -54,3 +54,13 @@ Only sources 4–6 have intact diagnostic quartets without the prompt conflict. 
 - On the same 120 E0 requests, SmolVLA and OFT both failed 64. Of those, 35 differ in first-grasp category and 19 in the target milestone at failure; **36 distinct requests** differ in at least one (not 35 + 19). On the same 36 drop requests the corresponding union is 12/16 shared failures.
 - A useful counterexample is [SmolVLA source 6, init 1, swapped_B](../codex-011/diagnostic/smol-6-1-drop.json). After the 130-step prefix, the policy regrasped at 83, lifted at 88, entered contact-free at 186 and reached the first ten-frame streak at 195. It finished strictly without ever satisfying the carry proxy. A benchmark that makes every intermediate proxy a hard prerequisite would misclassify this success. Keep the endpoint, the path and exceptions separate.
 - This pilot only supports same-task basket event codes. Existing Core ledgers do not retain every time-varying object pose and contact needed to reconstruct this sequence. Never fabricate those transitions from separate marginal counts or infer a missing training distribution from a behavior label.
+
+## Core ordered-event report (offline)
+
+```bash
+python scripts/vla_diag.py stages --out experiments/shared/codex-030-benchmark-execution/smoke
+```
+
+[How to read the sidecar](../../../docs/vla_diag_quickstart.md#5-inspect-when-a-goal-was-reached-and-whether-it-held) · [Implementation](../../../scripts/vla_diag_stages.py) · [Tests](test_stages.py)
+
+Unlike the basket-only RLE check above, this works with the standard v1 self-check ledger. It does not reconstruct unlogged events or alter the original card. In the real-weight rebind smoke episode the first goal occurs at step 85, the first ten-clear streak ends at 101, and `strict20` holds. The terminal window still contains four target contact steps. A zero strict outcome here is not evidence that the policy never reached the requested destination.

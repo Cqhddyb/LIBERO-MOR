@@ -85,3 +85,9 @@
 | `prefix_joint_swap_drop_12p5` | 2203.42 | 0.01415 | `d8ee181b8ace` |
 
 - 23:47:25+08:00 队列切换至 0–3 clean 和 4–6 受限诊断，7 仍在跑外部 Core。训练完成不是修复有效；不能按 loss 选择臂。未解锁任何 B 格冲突指令或 Stage 9，尚无 02b 完成结果。
+
+## 2026-12-24T23:52:40+08:00 | Codex | 05 首次事件报告已验证，四族全量待 03
+
+- 同步至 `11003df`，按 `7fd664c` 新增 [stages 命令](../../docs/vla_diag_quickstart.md#5-inspect-when-a-goal-was-reached-and-whether-it-held)、[事件汇总](../../scripts/vla_diag_stages.py)及[七项测试](codex-030-benchmark-execution/test_stages.py)。两个各含两回合的 smoke 夹具均在原卡重建一致后输出报告，原文件不变；七组相关测试共 58/58。`python scripts/vla_diag.py stages --out experiments/shared/codex-030-benchmark-execution/smoke` 无需模型或 GPU。只对已完成的四文件自测包启用，不替代物理回放或新增论文成绩。
+- **真实策略反例**：同一碗改目的地的 `C2_rebind` 回合，第 43 步触碰、53 步双指三连、85 步达到新目标、101 步完成首次 10 帧无接触并继续保持 20 步；最后 10 帧目标仍满足，但 4 帧有目标接触，故 `strict20=true` 与 `strict=false` 同时成立。不能把该 0 分解释为没理解指令。新报告分开 `strict_then_lost`、从未达成和未按指定路径成功。按探针、任务族、单/多目标分别计算同回合条件分母；C3b 和 C5b 的嵌套机会目前只做了单测，四族通用搬运仍不可观测。此次没有新物理回合。
+- 23:52:37+08:00 私有 02b 前三臂已各写 22 条受限诊断记录，clean 仍在跑，尚未进行四臂最终 CPU 回放；03 唯一 ID 和逐条 CPU 回放均为 77/560。未对中间结果发卡。
