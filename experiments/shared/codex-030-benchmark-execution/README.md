@@ -2,6 +2,16 @@
 
 This is an example external policy, not a new checkpoint or a second independent team. The policy imports only LeRobot, Torch, NumPy and the standard library. It receives no environment seed, task identifier, simulator state, scores or privileged events. Its own generator is reset to 60500 every episode. The simulator still uses each manifest seed. The resulting scores are **not** interchangeable with native runs using a different RNG protocol.
 
+**CPU acceptance check.** From the repository root with Python 3.10+ and NumPy, run:
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/acceptance.py" --available
+python "$d/acceptance.py" --available --json
+```
+
+Remove `--available` to require all registered example panels (exit 2 for not yet published). Missing or altered published evidence always fails, even with `--available`. `03` is the external full Core, `05d` its instrumented repeat, `07c` the 26-block development validation and `09b` the three fixed policy versions. The smoke example never substitutes for these. `stage8b` verifies a **partial**, quarantined physical battery, not the model called 8B in the routing tests. A successful public check does not fill that quarantine, grant a model pass or launch a new simulation.
+
 From the repository root, on an idle GPU with the [self-service environment](../../../docs/vla_diag_quickstart.md) and the complete local `lerobot/smolvla_libero` checkpoint, including its processors and cached tokenizer:
 
 ```bash
