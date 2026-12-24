@@ -37,6 +37,8 @@ An early-stop evaluation would reverse the direction of the C4a comparison: two 
 
 Use `python "$d/external_projection.py" --report sensors` for the per-source data or `--report sensors-markdown` for the displayed matrices. After the corresponding full motion projections pass their own checks, `python "$d/motion_projection.py" repeat --report sensors` and `python "$d/motion_projection.py" changes --report sensors` return the same schema keyed by run. Use the latter for **within-policy** sensor contrasts, not the existing **between-policy** `--report changes`.
 
+**Independent arithmetic check for 03.** Run `python -I -S experiments/shared/codex-030-benchmark-execution/retention_projection.py --markdown` from the repository root. Omit `--markdown` for JSON by source. This standard-library check reads the published compact columns, handover commitments and frozen manifest directly. For C4b and C4c, 60 of 100 clean starts lie outside the 40 planned pairs; they are not missing observations. The joint follow-up row uses its own denominator, with no rate if neither side has a common pass. The acceptance check below compares all four paired event tables overall and for each source with `sensors`. This is a second count of the same observations, not another physical experiment.
+
 **CPU acceptance check.** From the repository root with Python 3.10+ and NumPy, run:
 
 ```sh

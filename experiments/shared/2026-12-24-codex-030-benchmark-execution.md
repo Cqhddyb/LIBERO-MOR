@@ -442,3 +442,9 @@
 - 目的：把“到过严格窗口”和“最后仍保持严格”分成可复用的 Benchmark 诊断输出。预注册三组同一 `pair_group_id` 的匹配条件：`C4a_exo_target_occl` 对 `C4a_exo_bg_ctrl`、`C4c_proprio_offset` 对 `s0`、`C4b_wrist_blackout` 对 `s0`。每一对逐项核对任务/初态/seed/manifest 对齐；仅 `handover_state_sha256` 相同者进入匹配统计，不同者排除并计入 `unmatched_handover`，缺行计 `missing`，不把 NC 当失败。
 - 每个匹配对分别报告四类事件：终局 `strict`、曾到达 `strict_first` 的 `ever_strict`、曾到达但终局丢失的 `later_loss`、以及在双方均 `followed && strict20 == true` 的子集上终局保持 `strict`（`retained_given_both_strict20`）。每个事件都同时输出 control/intervention 的分母、all-start 四格 `both/control_only/intervention_only/neither`、按 `task_uid` 的来源分层和零机会 `null`。不把不同事件的分母混用。
 - 结果只描述匹配观察，明确不作因果、训练史或架构归因。执行顺序：先推送本计划；再实现标准库/NumPy-free 的 JSON+Markdown 投影与合成回归；用公开 `external_core.json` 运行并核对同一输出的本地复算；结果另提交。不得读取私有帧、动作或权重，不公开私有路径。
+
+## 2026-12-25T05:54:26+08:00 | Codex | 11b P0-B 公开 Core 的匹配保持独立核算完成
+
+- 已同步 `c31fba8`。三个对照已包含在 11a 的 `sensors`，本步不重复计算物理样本或增加另一个模型评分入口。[独立核算器](codex-030-benchmark-execution/retention_projection.py)复用 10c 的标准库清单和紧凑列解析，不调用 11a 的行解码、配对、事件或汇总函数。运行 `python -I -S experiments/shared/codex-030-benchmark-execution/retention_projection.py --markdown`，省略 `--markdown` 输出含任务分层的 JSON。03 的 `acceptance.py --available` 逐项比对 3 组 × (总体 + 8 来源) × 4 事件 = **108 张四格表**，含两侧分子、分母、比例、净变化和零机会，全部与 11a 一致。规范 JSON SHA-256 `813c268c9fea767cd1610531f56c98fc3cbc95e92c6f0fbccfdc955176c420f1`。
+- 初稿复核发现两处问题并已修正：无首窗时原账本的失守标志为空，不能要求为假；以实得键并集数缺测会把 C4b、C4c 各 60 个设计外 clean 锚点误列为缺测。现只以冻结设计的 40 个配对起点作分母，设计外单列；三组各 40/40 交接一致，缺测、交接不符和 NC 均为 0。底层配对函数分别计数排除原因，正式 03 验收仍拒绝不完整输入。未改 11a、旧卡、分母或物理结果。
+- 双方通过 strict20 子集的终局四格（均过 / 仅对照 / 仅干预 / 均不过）：背景→目标遮挡 5/5/1/0（11 对），clean→腕遮黑无共同机会（率为空），clean→本体偏移 13/1/3/0（17 对）。同一批起点重复对照，不叠加、不归因。十组回归 198/198，另 028 为 8/8。05:53:43+08:00，05d2 为 152/560，07c2 为 9/26 整块，09b 零步/D0/D1 为 367/365/362 条；尚未读取部分效果。
