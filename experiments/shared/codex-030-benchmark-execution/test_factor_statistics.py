@@ -14,6 +14,14 @@ def row(first,strict=False):
 
 
 class Statistics(unittest.TestCase):
+    def test_published_training_receipts(self):
+        out = fs.fit_receipts(fs.HERE/'factor_training.json')
+        self.assertEqual(out['distinct_snapshots'],24)
+        self.assertFalse(out['closed_loop_assessed'])
+        self.assertEqual([r['runs'] for r in out['fixed_control_loss'].values()],[12,12])
+        with self.assertRaises(ValueError):
+            fs.fit_receipts(fs.HERE/'factor_gate.json')
+
     def test_primary_counts_not_conditioned_on_grasp(self):
         key = ('A1D0',60702,1200)
         rows = [row(letter if init < 40 else ('none' if letter=='A' else 'A'),letter=='A')

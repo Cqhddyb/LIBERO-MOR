@@ -24,6 +24,7 @@ CONTRASTS = {
     'coverage_average': (-.5, .5, -.5, .5), 'path_average': (-.5, -.5, .5, .5),
     'interaction': (1, -1, -1, 1),
 }
+FIT_PIN = '2a1cc2646d5e444c4817e21c397abb7464f3964da19ca91cbff1065c654fb6cb'
 N_BOOT = 10000
 BOOT_SEED = 60704
 CHOICES = ('requested','partner','other','none')
@@ -54,6 +55,19 @@ def training_check(training):
             fits[a,s,t] = (run['initial_fit'],v['fit'])
     require(len(set(streams.values())) == 6, 'Repeated stochastic stream')
     return weights, fits
+
+
+def fit_receipts(path):
+    from statistics import median
+    require(digest_file(path)==FIT_PIN, 'Unrecognized public fit receipts')
+    weights, fits = training_check(read(path))
+    by_dose = {}
+    for t in BUDGETS:
+        pairs = [v for key,v in fits.items() if key[2]==t]
+        by_dose[str(t)] = dict(runs=len(pairs), lower_fixed_loss=sum(b<a for a,b in pairs),
+                               median_zero=median(a for a,b in pairs), median_fit=median(b for a,b in pairs))
+    return dict(training_sha256=FIT_PIN, distinct_snapshots=len(set(weights.values()))-1,
+                fixed_control_loss=by_dose, closed_loop_assessed=False)
 
 
 def decode(key, record):
@@ -196,7 +210,11 @@ if __name__ == '__main__':
     p.add_argument('--training',type=Path,default=HERE/'factor_training.json')
     p.add_argument('--projection',type=Path,default=HERE/'factor_projection.json')
     p.add_argument('--full',action='store_true',help='Include every per-run count and paired interval')
+    p.add_argument('--training-only',action='store_true',help='Check published offline fit receipts only')
     args = p.parse_args()
+    if args.training_only:
+        print(json.dumps(fit_receipts(args.training),sort_keys=True,indent=2,allow_nan=False))
+        raise SystemExit(0)
     result = report(read(args.projection),read(args.training),digest_file(args.training))
     if not args.full:
         values = result.pop('effects')
