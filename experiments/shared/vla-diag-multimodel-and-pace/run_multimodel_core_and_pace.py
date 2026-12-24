@@ -40,6 +40,7 @@ from pace_engine import (  # noqa: E402
     PaceClosedLoopControllerAdapter,
     aggregate_pace_tracks,
 )
+from expansion_contract import NATIVE, MANIFEST_HASH, check_gate, check_manifest  # noqa: E402
 from policy_ipc_worker import SubprocessPolicyClient  # noqa: E402
 from run_feasibility_audit import load_task_assets, run_pure_cpu_subprocess_replay  # noqa: E402
 
@@ -89,6 +90,17 @@ def run_gate03_audit(
     chunk_lang, _ = _query_once(lang_obs)
     lang_max_diff = float(np.max(np.abs(chunk_a - chunk_lang)))
 
+    expansion = {}
+    if client.model_id in NATIVE:
+        ext_obs = dict(base_obs)
+        ext_obs["agentview_image"] = np.zeros_like(base_obs["agentview_image"])
+        chunk_ext, _ = _query_once(ext_obs)
+        check_gate(client.model_id, client.worker_info,
+                   (chunk_a, chunk_b, chunk_prop, chunk_wrist, chunk_lang, chunk_ext))
+        expansion = {"agentview_blackout_max_abs_diff": float(np.abs(chunk_ext - chunk_a).max()),
+                     "revision": client.worker_info["revision"], "simulator_modules": [],
+                     "manifest_sha256": MANIFEST_HASH, "precision": "bfloat16"}
+
     uses_proprio_contract = bool(contract.get("uses_proprio", True))
     uses_lang_contract = bool(contract.get("uses_language", True))
     has_wrist_contract = "robot0_eye_in_hand_image" in tuple(contract.get("rgb_views", ()))
@@ -121,6 +133,7 @@ def run_gate03_audit(
         "nc_no_language_zero_verified": (not uses_lang_contract and lang_max_diff == 0.0),
         "sample_steady_infer_ms": round(lat_a, 3),
         "gate_passed": True,
+        **expansion,
     }
 
 
@@ -204,11 +217,13 @@ def run_core560_shard(
                     res,
                     scratch_dir,
                 )
-                if not cpu_rep["passed"]:
+                if not cpu_rep["passed"] or (client.model_id in NATIVE and not cpu_rep["terminal_state_exact"]):
                     raise RuntimeError(f"Pure-CPU replay parity FAILED on {ep['episode_id']}: {cpu_rep}")
                 replay_records.append(cpu_rep)
 
                 clean_rec = {k: v for k, v in res.items() if not k.startswith("_")}
+                if client.model_id in NATIVE:
+                    clean_rec["cpu_replay"] = cpu_rep
                 clean_rec["primary_targets"] = list(ep["primary_targets"])
                 clean_rec["task_name"] = str(ep["task_name"])
                 clean_rec["instruction"] = str(ep["instruction"])
@@ -222,6 +237,13 @@ def run_core560_shard(
         finally:
             env.close()
 
+    if client.model_id in NATIVE:
+        # A job can be interrupted after the JSONL flush but before writing the shard report.
+        replay_records = [json.loads(line)["cpu_replay"] for line in out_jsonl.read_text().splitlines() if line]
+        if (len(replay_records) != len(shard_eps) or
+                {r["episode_id"] for r in replay_records} != {e["episode_id"] for e in shard_eps} or
+                not all(r["passed"] and r["terminal_state_exact"] for r in replay_records)):
+            raise RuntimeError("Incomplete or inexact extension replays")
     rep_summary = {
         "model_id": client.model_id,
         "shard_id": shard_id,
@@ -315,8 +337,14 @@ def run_pace3_shard(
                         init_states[init_i],
                         pace_ctrl,
                         c3_shift_xy=c3_sh,
-                        record_actions=False,
+                        record_actions=client.model_id in NATIVE,
                     )
+                    if client.model_id in NATIVE:
+                        with tempfile.TemporaryDirectory(dir=out_jsonl.parent) as scratch:
+                            cpu = run_pure_cpu_subprocess_replay(bddl_path, ep, init_states[init_i],
+                                                                res["_executed_actions"], res, Path(scratch))
+                        if not cpu["passed"] or not cpu["terminal_state_exact"]:
+                            raise RuntimeError(f"Pace replay failed: {tkey}, {cpu}")
                     c3_trig = res.get("probe_events", {}).get("c3a_trigger_step")
                     telem = pace_ctrl.episode_telemetry(c3a_trigger_step=c3_trig)
                     rec = {
@@ -330,6 +358,7 @@ def run_pace3_shard(
                         "score": res["score"],
                         "probe_events": res["probe_events"],
                         "pace_telemetry": telem,
+                        **({"cpu_replay": cpu} if client.model_id in NATIVE else {}),
                     }
                     with out_jsonl.open("a", encoding="utf-8", newline="\n") as fout:
                         fout.write(json.dumps(rec, sort_keys=True) + "\n")
@@ -369,7 +398,14 @@ def main() -> int:
         raise KeyError(f"Unknown model_id {args.model_id!r} in {args.contracts}")
     contract = contracts_all["models"][args.model_id]
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if args.model_id in NATIVE:
+        check_manifest(manifest)
+        if not 0 <= args.shard_id < args.num_shards <= 39:
+            raise ValueError("Invalid extension shard")
     extra_cfg = json.loads(args.extra_json)
+    if args.model_id == "molmoact2_libero":
+        if extra_cfg.setdefault("dtype", "bfloat16") not in ("bf16", "bfloat16"):
+            raise ValueError("Expansion registered at BF16")
     extra_cfg.setdefault("repo_root", str(REPO_ROOT))
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -383,6 +419,13 @@ def main() -> int:
         extra_config=extra_cfg,
     )
     try:
+        if args.model_id in NATIVE and args.mode != "gate03":
+            gate = json.loads((args.out_dir / f"gate03_{args.model_id}.json").read_bytes())
+            keys = ("model_id", "gpu_name", "native_chunk_size", "replan_horizon", "revision", "simulator_modules")
+            if (not gate["gate_passed"] or gate["manifest_sha256"] != MANIFEST_HASH or
+                    gate["reset_determinism_max_abs_diff"] != 0 or gate["mujoco_imported_in_worker"] or
+                    any(gate[k] != client.worker_info[k] for k in keys)):
+                raise RuntimeError("Gate 0.3 is missing or does not match the current worker")
         if args.mode == "gate03":
             rep = run_gate03_audit(client, contract, egl_gpu_id=args.gpu)
             out_p = args.out_dir / f"gate03_{args.model_id}.json"

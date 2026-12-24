@@ -1,0 +1,177 @@
+{
+  "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+  "accepted": true,
+  "formal_n": 0,
+  "agent": {
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "torch": "2.7.1+cu126",
+    "transformers": "4.57.6",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "precision": "bf16",
+    "greedy": true,
+    "max_new_tokens": 32,
+    "prompt_sha256": "fa67bdf28db1d506467b1e1422f34bd1588ad655ae95ba20d723e0e79114aba0",
+    "simulator_imported": false
+  },
+  "rows": [
+    {
+      "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+      "track": "lockstep",
+      "counts": {
+        "tool_ticks": 220,
+        "hold_ticks": 0,
+        "delay_ticks": 0,
+        "motion_ticks": 220,
+        "unique_responses": 1,
+        "adjacent_repeats": 10,
+        "accepted_moves": 11,
+        "stop": 0,
+        "rejected": 0
+      },
+      "score": {
+        "horizon": 220,
+        "goal_maintained": false,
+        "strict": false,
+        "relaxed": false,
+        "relaxed_only": false,
+        "strict_first": null,
+        "relaxed_first": null,
+        "goal_first": null,
+        "touch_first": null,
+        "grasp_first": null,
+        "followed": false,
+        "strict20": null,
+        "relaxed20": null,
+        "goal20": null,
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "other_steps": 0,
+        "other_total3": false,
+        "other_run3": false,
+        "terminal_contact_steps": {},
+        "terminal_disallowed": []
+      },
+      "cpu": {
+        "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+        "handover_match": true,
+        "passed": true,
+        "score_match": true,
+        "terminal_state_exact": true
+      },
+      "handover": "96a251974546f3ed4d85381bb9b4d9bdb793e75ce114098da0cf313ed5ae0c84",
+      "terminal": "59af10b93974e3234465dc213c20b8982d6d28816d0ea6340197adbf36391cb5",
+      "actions_sha256": "49c4eb75d03e625d302243cd46b5b74fd6444dc37925a6dae403cbadfd059f17",
+      "calls_sha256": "9fb00145fb40dcd914a2310b3bf808a7c6bbebfa0e56ba35c1f3b35440935e6e",
+      "probe_events": {
+        "first_grasp_label": "none",
+        "first_grasp_instance": null,
+        "first_grasp_step": null
+      },
+      "pace_telemetry": {
+        "mode": "lockstep",
+        "synthetic_delay_steps": 0,
+        "n_steps": 220,
+        "n_replans": 11,
+        "replan_latencies_ms": [
+          412.045,
+          408.826,
+          427.56,
+          413.876,
+          420.504,
+          419.034,
+          415.522,
+          413.109,
+          436.196,
+          421.878,
+          424.907
+        ],
+        "total_infer_wall_ms": 4613.456,
+        "simulated_physical_ms": 11000.0,
+        "rtf_episode": 0.419405,
+        "mean_observation_age_ms": 475.0,
+        "p95_observation_age_ms": 902.5,
+        "starvation_steps": 0,
+        "queue_starvation_rate": 0.0,
+        "recovery_reaction_time_ms": null
+      }
+    },
+    {
+      "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+      "track": "pace_budgeted_realtime",
+      "counts": {
+        "tool_ticks": 156,
+        "hold_ticks": 0,
+        "delay_ticks": 64,
+        "motion_ticks": 156,
+        "unique_responses": 1,
+        "adjacent_repeats": 7,
+        "accepted_moves": 8,
+        "stop": 0,
+        "rejected": 0
+      },
+      "score": {
+        "horizon": 220,
+        "goal_maintained": false,
+        "strict": false,
+        "relaxed": false,
+        "relaxed_only": false,
+        "strict_first": null,
+        "relaxed_first": null,
+        "goal_first": null,
+        "touch_first": null,
+        "grasp_first": null,
+        "followed": false,
+        "strict20": null,
+        "relaxed20": null,
+        "goal20": null,
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "other_steps": 0,
+        "other_total3": false,
+        "other_run3": false,
+        "terminal_contact_steps": {},
+        "terminal_disallowed": []
+      },
+      "cpu": {
+        "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+        "handover_match": true,
+        "passed": true,
+        "score_match": true,
+        "terminal_state_exact": true
+      },
+      "handover": "96a251974546f3ed4d85381bb9b4d9bdb793e75ce114098da0cf313ed5ae0c84",
+      "terminal": "bf923e2b276070ac8dd4976e35f1f6c38fbf03f4e269f001a0f32aff1709003a",
+      "actions_sha256": "f5b2d5b69d29a83353e1619d992a629012ec22bfe8e0f445c0bc7817ba18831f",
+      "calls_sha256": "88dceac3710d721052c925cbea8c32257043ad12d42566a7decf687e86540d3d",
+      "probe_events": {
+        "first_grasp_label": "none",
+        "first_grasp_instance": null,
+        "first_grasp_step": null
+      },
+      "pace_telemetry": {
+        "mode": "pace_budgeted_realtime",
+        "synthetic_delay_steps": 0,
+        "n_steps": 220,
+        "n_replans": 8,
+        "replan_latencies_ms": [
+          415.434,
+          413.057,
+          414.485,
+          421.154,
+          415.676,
+          409.968,
+          413.435,
+          416.886
+        ],
+        "total_infer_wall_ms": 3320.095,
+        "simulated_physical_ms": 11000.0,
+        "rtf_episode": 0.301827,
+        "mean_observation_age_ms": 689.247,
+        "p95_observation_age_ms": 1313.488,
+        "starvation_steps": 64,
+        "queue_starvation_rate": 0.290909,
+        "recovery_reaction_time_ms": null
+      }
+    }
+  ]
+}

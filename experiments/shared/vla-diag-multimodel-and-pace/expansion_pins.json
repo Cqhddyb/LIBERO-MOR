@@ -1,0 +1,160 @@
+{
+  "molmo": {
+    "files": {
+      "chat_template.jinja": [
+        3169,
+        "c1149ea803d36a1b379786becf193259356464b5"
+      ],
+      "config.json": [
+        4271,
+        "61c829d8e3a3e1306dc8735401203cae05a320c4"
+      ],
+      "configuration_molmoact2.py": [
+        20708,
+        "e17786c5b78cc08615847e86b134181d7c8c3223"
+      ],
+      "generation_config.json": [
+        116,
+        "bab1089d8a05e0cb6eaabb81f0d3c9b0783cb86d"
+      ],
+      "image_processing_molmoact2.py": [
+        22359,
+        "e28471c185d83f9c23e2e003b9162d6f73464721"
+      ],
+      "inference.py": [
+        25938,
+        "6da66f145d664029e6c42c3b77aea4631dd7e6a6"
+      ],
+      "model-00001-of-00005.safetensors": [
+        4919324120,
+        "5aa56113a3c1c95f0c03b90bada5b7ac2babf59c752a3d6201b8362a530c6809"
+      ],
+      "model-00002-of-00005.safetensors": [
+        4844690992,
+        "1fd95aec9ad144d3f4eac42db88a000321e016beeae606ecfcb84fcbdb13ecf4"
+      ],
+      "model-00003-of-00005.safetensors": [
+        4844691024,
+        "e6c455434915e74a8d750bedd0fc4c23b5a8ce37954aaff9c3e3f22085a26890"
+      ],
+      "model-00004-of-00005.safetensors": [
+        4877619536,
+        "4e5bcf5bad81573153d6deaa3d25c3e53dc697658488b1cdbab4c8a3dffba1b6"
+      ],
+      "model-00005-of-00005.safetensors": [
+        2282630240,
+        "76140ad00c225f95b80eb6b6a5fea2f985e4fdde3356a3c67c93d87d083d4ee2"
+      ],
+      "model.safetensors.index.json": [
+        131529,
+        "63c7b98a522f73edb29ab0ad5bd34e6b422c6bf9"
+      ],
+      "modeling_molmoact2.py": [
+        190994,
+        "9c22ac3e5ad4b69ac723fb906053d096f394824a"
+      ],
+      "norm_stats.json": [
+        5767,
+        "c1f25805af514a94d32e1154b3103fd295c6b88d"
+      ],
+      "processing_molmoact2.py": [
+        17254,
+        "15b928f078032a2a491fcf75f3ac7625f3c01b6b"
+      ],
+      "processor_config.json": [
+        1853,
+        "5e7c55130e1c7a136124bfa2d9dbead2d606fb51"
+      ],
+      "tokenizer.json": [
+        11983605,
+        "d5395aefc9b1b7f0385d8c86a2f1775e5af81bdfbf9f2d97827ea37921d9f862"
+      ],
+      "tokenizer_config.json": [
+        782,
+        "b3b4200316d8af2cd1afeaa4890045d7cd33a145"
+      ],
+      "video_processing_molmoact2.py": [
+        37191,
+        "df17335f75f3f0ae045559946638994dd53556a5"
+      ]
+    },
+    "repo": "allenai/MolmoAct2-LIBERO",
+    "revision": "0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "qwen": {
+    "files": {
+      "chat_template.json": [
+        5502,
+        "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+      ],
+      "config.json": [
+        1505,
+        "0cd8c646eb55794594b14fefcd1d3acea5cc000f"
+      ],
+      "generation_config.json": [
+        269,
+        "7bb37933d2d86e4ceaabcc6540be989658f238e9"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "model.safetensors": [
+        4255140312,
+        "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    },
+    "repo": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203"
+  },
+  "tbd": {
+    "files": {
+      "config.json": [
+        2356,
+        "edb15f2e70794a93afc4f703d0b2e4f599204369"
+      ],
+      "model.safetensors": [
+        4256162416,
+        "331255312f5fac0f7c962f927b08e1fbb36fe5fec52265a8351a51e6a82ab4dd"
+      ],
+      "policy_postprocessor.json": [
+        658,
+        "510d39d865a03e191a3cba016faa6ad3fdea85d5"
+      ],
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": [
+        11012,
+        "aa80da41a153f10ce4f1759bba94555c165c1ceb8a4a12572c04232177ca0c14"
+      ],
+      "policy_preprocessor.json": [
+        1749,
+        "b3df9ff46e7ca663e6bcecffe0f5be29fd19fcf8"
+      ],
+      "policy_preprocessor_step_3_normalizer_processor.safetensors": [
+        11012,
+        "aa80da41a153f10ce4f1759bba94555c165c1ceb8a4a12572c04232177ca0c14"
+      ]
+    },
+    "repo": "sean1295/tbdvla_libero",
+    "revision": "399fc49ccc3450ea2056800e585b970856b3facb"
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+    "accepted": false,
+    "formal_n": 0,
+    "agent": {
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "torch": "2.7.1+cu126",
+      "transformers": "4.57.6",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "precision": "bf16",
+      "greedy": true,
+      "max_new_tokens": 32,
+      "prompt_sha256": "645f30732895d7beb414bf29a8cd3062c91444f3c8e23be1eabd5f3be368ed3b",
+      "simulator_imported": false
+    },
+    "rows": [
+      {
+        "track": "lockstep",
+        "counts": {
+          "tool_ticks": 0,
+          "hold_ticks": 220,
+          "delay_ticks": 0,
+          "accepted_moves": 0,
+          "stop": 0,
+          "rejected": 11
+        },
+        "calls_sha256": "f2a15d45f17591a454b6ad5069e76b314406a10e0a4052f70f43a8d195dab3ce",
+        "cpu": {
+          "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+          "handover_match": true,
+          "passed": true,
+          "score_match": true,
+          "terminal_state_exact": true
+        }
+      },
+      {
+        "track": "pace_budgeted_realtime",
+        "counts": {
+          "tool_ticks": 0,
+          "hold_ticks": 160,
+          "delay_ticks": 60,
+          "accepted_moves": 0,
+          "stop": 0,
+          "rejected": 9
+        },
+        "calls_sha256": "f390b1d40e43a66dd780240f53506fef1610c559193202079e75ceeac46cffd3",
+        "cpu": {
+          "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+          "handover_match": true,
+          "passed": true,
+          "score_match": true,
+          "terminal_state_exact": true
+        }
+      }
+    ]
+  },
+  {
+    "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+    "accepted": false,
+    "formal_n": 0,
+    "agent": {
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "torch": "2.7.1+cu126",
+      "transformers": "4.57.6",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "precision": "bf16",
+      "greedy": true,
+      "max_new_tokens": 32,
+      "prompt_sha256": "fa67bdf28db1d506467b1e1422f34bd1588ad655ae95ba20d723e0e79114aba0",
+      "simulator_imported": false
+    },
+    "rows": [
+      {
+        "track": "lockstep",
+        "counts": {
+          "tool_ticks": 0,
+          "hold_ticks": 220,
+          "delay_ticks": 0,
+          "motion_ticks": 0,
+          "accepted_moves": 0,
+          "stop": 0,
+          "rejected": 11
+        },
+        "calls_sha256": "4be06666948e786581edb2302ac92ad059417bc2997a500375ada317829f44b5",
+        "cpu": {
+          "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+          "handover_match": true,
+          "passed": true,
+          "score_match": true,
+          "terminal_state_exact": true
+        }
+      },
+      {
+        "track": "pace_budgeted_realtime",
+        "counts": {
+          "tool_ticks": 0,
+          "hold_ticks": 156,
+          "delay_ticks": 64,
+          "motion_ticks": 0,
+          "accepted_moves": 0,
+          "stop": 0,
+          "rejected": 8
+        },
+        "calls_sha256": "be3973f14a54dacfe24996e845a6c760ebafc74bdaddb688de3250fd67aef6ec",
+        "cpu": {
+          "episode_id": "spatial_00_between_plate_ramekin__init4__s0",
+          "handover_match": true,
+          "passed": true,
+          "score_match": true,
+          "terminal_state_exact": true
+        }
+      }
+    ]
+  }
+]

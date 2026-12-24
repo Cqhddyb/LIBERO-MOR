@@ -75,7 +75,7 @@ class TBDPolicy:
         self.pre.reset()
         self.post.reset()
 
-    def predict(self, observation, language_instruction, robot_state):
+    def _inputs(self, observation, language_instruction, robot_state):
         torch = self.torch
         def tensor(key):
             return torch.as_tensor(np.asarray(robot_state[key]), dtype=torch.float32)[None]
@@ -91,7 +91,20 @@ class TBDPolicy:
         # Saved preprocessor adds its own batch dimension for unbatched inputs.
         batch = {k: v[0] for k, v in batch.items()}
         batch["task"] = language_instruction
-        with torch.inference_mode():
-            normalized = self.pre(batch)
-            action = self.post(self.policy.select_action(normalized))
+        return self.pre(batch)
+
+    def predict(self, observation, language_instruction, robot_state):
+        with self.torch.inference_mode():
+            inputs = self._inputs(observation, language_instruction, robot_state)
+            action = self.post(self.policy.select_action(inputs))
         return action7(action.detach().float().cpu().numpy()[0])
+
+    def predict_chunk(self, observation, language_instruction, robot_state):
+        """Decode once; run the saved postprocessor as for each select_action call."""
+        with self.torch.inference_mode():
+            inputs = self._inputs(observation, language_instruction, robot_state)
+            chunk = self.policy.predict_action_chunk(inputs)
+            if tuple(chunk.shape) != (1, self.policy.config.n_action_steps, 7):
+                raise ValueError(f'Unexpected TBD-VLA policy output {chunk.shape}')
+            return np.stack([self.post(a).detach().float().cpu().numpy()[0]
+                             for a in chunk.transpose(0, 1)])

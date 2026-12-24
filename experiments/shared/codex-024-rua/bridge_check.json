@@ -1,0 +1,285 @@
+{
+  "plan": "dadf515",
+  "formal_n": 0,
+  "model": {
+    "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
+    "config": "5c2728c53f4b33ee16380140f303713fdb5df78a8d26ee1489ace374fc54327a",
+    "openpi": "215abfb",
+    "weights": "39d8bd0eb7d4aa4ce9e6642bb28ef9cd966437aabd5a4d2897ca19a73287e573",
+    "norm": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84",
+    "tokenizer": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+    "source": "01abd0766486589d133dc2662530346d4e29adbef8e9a26c8bd29f3a2627c9e0",
+    "adapter": "e29c856b14f42d04f0f87f5a71156a8ad46b96200d958551405bab2ed25eeff8",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.11.0+cu130",
+    "native": [
+      10,
+      7
+    ],
+    "horizon": 5,
+    "discrete_state_input": false,
+    "precision": "bfloat16",
+    "num_steps": 10
+  },
+  "cpu_verified_cells": [
+    "original_A",
+    "original_B",
+    "swapped_A",
+    "swapped_B"
+  ],
+  "cpu_control_sha256": "5158a873b92bd7e54478215d12e5141b0e113d7214f20ff9477d49207a09c0bc",
+  "cpu_summary_sha256": "d1ec0614950ad84c499e8085aecf5097a9bfac78f41ae789226bed241ff2cca0",
+  "bridge_sha256": "7e84072dcb6c7378c3ec704bc707f9ef8bd675ef78a9d9d75e3e3ef10c16e239",
+  "bridge": {
+    "schema": "codex-022-rua-interface-v1",
+    "formal_n": 0,
+    "source_done_used_for_stop_or_score": false,
+    "forbidden_observation_fields": [
+      "done",
+      "reward",
+      "success",
+      "task",
+      "source_done",
+      "sim",
+      "env",
+      "target"
+    ],
+    "action_baseline": [
+      {
+        "cell": "original_A",
+        "block_pattern": [
+          1
+        ],
+        "calls": 280,
+        "steps": 280,
+        "initial_max_abs": 1.4224732503009818e-15,
+        "matches": {
+          "initial": true,
+          "inputs": true,
+          "actions": true,
+          "states": true,
+          "events": true,
+          "contacts": true,
+          "source_done": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "original_B",
+        "block_pattern": [
+          10
+        ],
+        "calls": 28,
+        "steps": 280,
+        "initial_max_abs": 1.4224732503009818e-15,
+        "matches": {
+          "initial": true,
+          "inputs": true,
+          "actions": true,
+          "states": true,
+          "events": true,
+          "contacts": true,
+          "source_done": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "swapped_A",
+        "block_pattern": [
+          20
+        ],
+        "calls": 14,
+        "steps": 280,
+        "initial_max_abs": 1.694230008176107e-15,
+        "matches": {
+          "initial": true,
+          "inputs": true,
+          "actions": true,
+          "states": true,
+          "events": true,
+          "contacts": true,
+          "source_done": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "swapped_B",
+        "block_pattern": [
+          7
+        ],
+        "calls": 40,
+        "steps": 280,
+        "initial_max_abs": 1.694230008176107e-15,
+        "matches": {
+          "initial": true,
+          "inputs": true,
+          "actions": true,
+          "states": true,
+          "events": true,
+          "contacts": true,
+          "source_done": true,
+          "meter": true
+        },
+        "passed": true
+      }
+    ],
+    "pose_tool": [
+      {
+        "cell": "original_A",
+        "initial_max_abs": 1.4224732503009818e-15,
+        "segments": [
+          {
+            "name": "translate",
+            "position_error_mm": 1.123532776965656,
+            "rotation_error_deg": 0.19581543119231232,
+            "steps": 20
+          },
+          {
+            "name": "rotate",
+            "position_error_mm": 0.23212989099719858,
+            "rotation_error_deg": 0.055637805593278834,
+            "steps": 20
+          },
+          {
+            "name": "return_close",
+            "position_error_mm": 1.00751125895902,
+            "rotation_error_deg": 0.1767613474198154,
+            "steps": 20
+          }
+        ],
+        "say_channel": "progress",
+        "say_text_length": 22,
+        "calls": 6,
+        "steps": 60,
+        "rejected_calls": 1,
+        "matches": {
+          "pose_position": true,
+          "pose_rotation": true,
+          "say_no_physics": true,
+          "stop_no_physics": true,
+          "post_stop_rejected": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "original_B",
+        "initial_max_abs": 1.4224732503009818e-15,
+        "segments": [
+          {
+            "name": "translate",
+            "position_error_mm": 1.123532776965656,
+            "rotation_error_deg": 0.19581543119231232,
+            "steps": 20
+          },
+          {
+            "name": "rotate",
+            "position_error_mm": 0.23212989099719858,
+            "rotation_error_deg": 0.055637805593278834,
+            "steps": 20
+          },
+          {
+            "name": "return_close",
+            "position_error_mm": 1.00751125895902,
+            "rotation_error_deg": 0.1767613474198154,
+            "steps": 20
+          }
+        ],
+        "say_channel": "progress",
+        "say_text_length": 22,
+        "calls": 6,
+        "steps": 60,
+        "rejected_calls": 1,
+        "matches": {
+          "pose_position": true,
+          "pose_rotation": true,
+          "say_no_physics": true,
+          "stop_no_physics": true,
+          "post_stop_rejected": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "swapped_A",
+        "initial_max_abs": 1.694230008176107e-15,
+        "segments": [
+          {
+            "name": "translate",
+            "position_error_mm": 1.123532776965656,
+            "rotation_error_deg": 0.19581543119231232,
+            "steps": 20
+          },
+          {
+            "name": "rotate",
+            "position_error_mm": 0.23212989099719858,
+            "rotation_error_deg": 0.055637805593278834,
+            "steps": 20
+          },
+          {
+            "name": "return_close",
+            "position_error_mm": 1.00751125895902,
+            "rotation_error_deg": 0.1767613474198154,
+            "steps": 20
+          }
+        ],
+        "say_channel": "progress",
+        "say_text_length": 22,
+        "calls": 6,
+        "steps": 60,
+        "rejected_calls": 1,
+        "matches": {
+          "pose_position": true,
+          "pose_rotation": true,
+          "say_no_physics": true,
+          "stop_no_physics": true,
+          "post_stop_rejected": true,
+          "meter": true
+        },
+        "passed": true
+      },
+      {
+        "cell": "swapped_B",
+        "initial_max_abs": 1.694230008176107e-15,
+        "segments": [
+          {
+            "name": "translate",
+            "position_error_mm": 1.123532776965656,
+            "rotation_error_deg": 0.19581543119231232,
+            "steps": 20
+          },
+          {
+            "name": "rotate",
+            "position_error_mm": 0.23212989099719858,
+            "rotation_error_deg": 0.055637805593278834,
+            "steps": 20
+          },
+          {
+            "name": "return_close",
+            "position_error_mm": 1.00751125895902,
+            "rotation_error_deg": 0.1767613474198154,
+            "steps": 20
+          }
+        ],
+        "say_channel": "progress",
+        "say_text_length": 22,
+        "calls": 6,
+        "steps": 60,
+        "rejected_calls": 1,
+        "matches": {
+          "pose_position": true,
+          "pose_rotation": true,
+          "say_no_physics": true,
+          "stop_no_physics": true,
+          "post_stop_rejected": true,
+          "meter": true
+        },
+        "passed": true
+      }
+    ],
+    "accepted": true
+  }
+}

@@ -33,6 +33,9 @@ from typing import Any, Mapping
 import numpy as np
 
 
+from expansion_contract import NATIVE, camera_pair, checked_chunk, tbd_source, verify_snapshot
+
+
 FRAME_BYTES = 256 * 256 * 3
 
 
@@ -84,6 +87,11 @@ class SubprocessPolicyClient:
         if extra_env:
             child_env.update({str(k): str(v) for k, v in extra_env.items()})
 
+        if self.model_id in NATIVE:
+            for name in ("LIBERO_CONFIG_PATH", "PYTHONPATH", "PYTHONHOME"):
+                child_env.pop(name, None)
+            child_env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1")
+
         cfg_json = json.dumps({
             "model_id": self.model_id,
             "checkpoint_path": str(checkpoint_path),
@@ -116,8 +124,8 @@ class SubprocessPolicyClient:
         self._send_json({
             "cmd": "reset",
             "seed": int(seed),
-            "suite": str(suite),
-            "task_name": str(task_name),
+            "suite": "" if self.model_id in NATIVE else str(suite),
+            "task_name": "" if self.model_id in NATIVE else str(task_name),
             "instruction": str(instruction),
         })
         resp = json.loads(self.io.readline().decode("utf-8"))
@@ -614,29 +622,66 @@ class _UniVLAWorkerBackend(_WorkerBackendBase):
         return np.asarray(act, dtype=np.float32).reshape(1, 7)
 
 
+class _TBDWorkerBackend(_WorkerBackendBase):
+    """Pinned TBD fork, strict LIBERO weights and the checkpoint's own 12-step decoder."""
+    def __init__(self, ckpt_path, extra):
+        self.revision = verify_snapshot(ckpt_path, "tbd")
+        verify_snapshot(extra["backbone_assets"], "qwen")
+        sys.path[:0] = [str(tbd_source(extra["custom_lerobot_repo"])), str(Path(__file__).resolve().parents[3])]
+        from benchmark_plugins.tbdvla import TBDPolicy
+        self.adapter = TBDPolicy(ckpt_path, backbone_assets=extra["backbone_assets"])
+        cfg = self.adapter.policy.config
+        self.native_chunk_size, self.replan_horizon = cfg.chunk_size, cfg.n_action_steps
+        if (cfg.chunk_size, cfg.n_action_steps, cfg.n_diffusion_steps, cfg.latency_timestep,
+            cfg.max_task_tokens, cfg.precision, cfg.attn_implementation) != (16, 12, 2, 0, 64, "bfloat16", "sdpa"):
+            raise ValueError("Unexpected saved TBD execution contract")
+        self.tokenizer = self.adapter.policy.model.processor.tokenizer
+
+    def reset(self, *, seed, **_):
+        random.seed(seed)
+        np.random.seed(seed)
+        self.adapter.torch.manual_seed(seed)
+        self.adapter.reset()
+
+    def predict_replan_chunk(self, ext_rgb, wrist_rgb, eef_pos, eef_quat, gripper_qpos, instruction):
+        text = instruction.lower().strip().replace("_", " ")
+        if len(self.tokenizer.encode(text, add_special_tokens=False)) > 64:
+            raise ValueError("TBD task token truncation")
+        # LiberoProcessorStep inside TBDPolicy performs both RGB flips and state conversion.
+        x = self.adapter.predict_chunk(
+            {"agentview_image": ext_rgb, "robot0_eye_in_hand_image": wrist_rgb}, instruction,
+            {"robot0_eef_pos": eef_pos, "robot0_eef_quat": eef_quat, "robot0_gripper_qpos": gripper_qpos})
+        return checked_chunk(x, self.replan_horizon)
+
+
 class _MolmoAct2WorkerBackend(_WorkerBackendBase):
     """Official MolmoAct2-LIBERO continuous-action checkpoint backend."""
 
     def __init__(self, ckpt_path: str, extra: Mapping[str, Any]):
+        self.revision = verify_snapshot(ckpt_path, "molmo")
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
         self.device = torch.device("cuda:0")
         self.ckpt_dir = Path(ckpt_path).resolve()
         self.processor = AutoProcessor.from_pretrained(
-            str(self.ckpt_dir), trust_remote_code=True
+            str(self.ckpt_dir), trust_remote_code=True, local_files_only=True
         )
         dtype_name = str(extra.get("dtype", "float32")).lower()
+        if dtype_name not in {"bf16", "bfloat16", "float32"}:
+            raise ValueError("Invalid MolmoAct2 dtype")
         dtype = torch.bfloat16 if dtype_name in {"bf16", "bfloat16"} else torch.float32
         self.model = AutoModelForImageTextToText.from_pretrained(
             str(self.ckpt_dir),
-            trust_remote_code=True,
+            trust_remote_code=True, local_files_only=True, use_safetensors=True,
             dtype=dtype,
         ).to(self.device).eval()
         self.native_chunk_size = 10
-        self.replan_horizon = int(extra.get("replan_horizon", 8))
+        self.replan_horizon = int(extra.get("replan_horizon", 10))
         self.num_steps = int(extra.get("num_steps", 10))
         self.enable_cuda_graph = bool(extra.get("enable_cuda_graph", False))
+        if self.replan_horizon != 10 or self.num_steps != 10 or self.enable_cuda_graph:
+            raise ValueError("MolmoAct2 expansion uses native 10/10, ten denoising steps, no CUDA graph")
         self.dtype = dtype
 
     def reset(self, *, seed: int, suite: str, task_name: str, instruction: str) -> None:
@@ -662,10 +707,7 @@ class _MolmoAct2WorkerBackend(_WorkerBackendBase):
             with autocast:
                 result = self.model.predict_action(
                     processor=self.processor,
-                    images=[
-                        np.ascontiguousarray(ext_rgb),
-                        np.ascontiguousarray(wrist_rgb),
-                    ],
+                    images=camera_pair(ext_rgb, wrist_rgb),
                     task=str(instruction),
                     state=state,
                     norm_tag="libero",
@@ -679,12 +721,7 @@ class _MolmoAct2WorkerBackend(_WorkerBackendBase):
         actions = getattr(result, "actions", result)
         if hasattr(actions, "detach"):
             actions = actions.detach().float().cpu().numpy()
-        actions = np.asarray(actions, dtype=np.float32)
-        if actions.ndim == 3:
-            actions = actions[0]
-        if actions.ndim != 2 or actions.shape[1] < 7 or actions.shape[0] < self.replan_horizon:
-            raise RuntimeError(f"MolmoAct2 returned invalid action shape {actions.shape}")
-        return np.clip(actions[: self.replan_horizon, :7], -1.0, 1.0).astype(np.float32)
+        return checked_chunk(actions, self.native_chunk_size)
 
 
 class _OpenPIJAXWorkerBackend(_WorkerBackendBase):
@@ -778,7 +815,9 @@ def _instantiate_worker_backend(model_id: str, ckpt_path: str, extra: Mapping[st
         return _IntactZeroWorkerBackend(ckpt_path, extra)
     if model_id == "pi05" and (Path(ckpt_path) / "params").is_dir():
         return _OpenPIJAXWorkerBackend(model_id, ckpt_path, extra)
-    if model_id in ("smolvla", "pi05", "tbdvla"):
+    if model_id == "tbdvla":
+        return _TBDWorkerBackend(ckpt_path, extra)
+    if model_id in ("smolvla", "pi05"):
         return _LeRobotPolicyWorkerBackend(model_id, ckpt_path, extra)
     if model_id == "openvla_oft":
         return _OpenVLAOFTWorkerBackend(ckpt_path, extra)
@@ -800,6 +839,8 @@ def _worker_main(fd: int, cfg_json: str) -> int:
     model_id = str(cfg["model_id"])
     ckpt_path = str(cfg["checkpoint_path"])
     extra = dict(cfg.get("extra", {}))
+    if model_id == "molmoact2_libero" and extra.get("dependency_dir"):
+        sys.path.insert(0, str(Path(extra["dependency_dir"]).resolve(strict=True)))
     # Prevent any transitive `libero` package `__init__.py` from prompting on stdin when `LIBERO_CONFIG_PATH` is unset
     if "LIBERO_CONFIG_PATH" not in os.environ:
         import tempfile
@@ -852,6 +893,10 @@ def _worker_main(fd: int, cfg_json: str) -> int:
                 if torch.cuda.is_available():
                     gpu_name = torch.cuda.get_device_name(0)
 
+            if model_id in NATIVE:
+                modules = sorted(set(sys.modules).intersection({"libero", "mujoco", "robosuite"}))
+                if modules:
+                    raise RuntimeError(f"Simulator in policy process: {modules}")
             _reply({
                 "ok": True,
                 "info": {
@@ -859,6 +904,7 @@ def _worker_main(fd: int, cfg_json: str) -> int:
                     "gpu_name": gpu_name,
                     "mujoco_imported_in_worker": ("mujoco" in sys.modules),
                     **backend.metadata(),
+                    **({"revision": backend.revision, "simulator_modules": modules} if model_id in NATIVE else {}),
                 },
             })
         except Exception as exc:
