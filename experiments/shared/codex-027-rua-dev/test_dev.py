@@ -101,6 +101,33 @@ class TestTools(unittest.TestCase):
             c(obs())
 
 
+class TestPublicRelease(unittest.TestCase):
+    def setUp(self):
+        self.doc = json.loads((s.HERE / 'development.json').read_bytes())
+
+    def test_dev_grid_and_summary(self):
+        self.assertEqual(audit_dev.summarize(self.doc), self.doc['summary'])
+        for row in self.doc['rows']:
+            self.assertNotIn('terminal_contact_steps', row['score'])
+            self.assertNotIn('terminal_disallowed', row['score'])
+            self.assertIn(row['probe_events']['first_grasp_instance'],
+                          (None, 'chocolate_pudding_1', 'bbq_sauce_1', 'other'))
+
+    def test_no_duplicates_or_masked_replay_failure(self):
+        self.doc['rows'][0]['cpu']['terminal_state_exact'] = False
+        with self.assertRaisesRegex(ValueError, 'Clock/replay'):
+            audit_dev.summarize(self.doc)
+        self.doc['rows'][0] = self.doc['rows'][1]
+        with self.assertRaisesRegex(ValueError, 'Dev grid'):
+            audit_dev.summarize(self.doc)
+
+    def test_pass_through_must_match_expert(self):
+        r = next(row for row in self.doc['rows'] if row['arm'] == 'live' and set(row['tools']) == {'ACT'})
+        r['actions_sha256'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'Pass-through'):
+            audit_dev.summarize(self.doc)
+
+
 class TestEvidence(unittest.TestCase):
     def test_gate_no_credit_for_forwarding(self):
         arms = {arm: dict(tools={'BACKOFF': 0, 'RELEASE': 0, 'STOP': 0},
