@@ -290,6 +290,10 @@ def rebuild(root):
         'Bad CPU replay',
     )
     starts = {}
+    motion = any('motion' in r for r in rows) or any('motion_sha256' in a for a in rep['replays'])
+    if motion:
+        from motion_trace import receipt
+        receipts = {a['episode_id']: a.get('motion_sha256') for a in rep['replays']}
     for r in rows:
         e = expected[r['episode_id']]
         need(
@@ -317,6 +321,8 @@ def rebuild(root):
             and type(r['score']['strict']) is bool,
             'Invalid record',
         )
+        if motion:
+            need('motion' in r and receipt(e, r) == receipts[r['episode_id']], 'Missing or mismatched motion receipt')
         if r['probe'] in ('s0', 'C2_rebind', 'C1_spatial', 'C1C2_swapped_B'):
             layout = (r['pair_group_id'], r['probe'] in ('C1_spatial', 'C1C2_swapped_B'))
             need(
@@ -394,6 +400,7 @@ def execute(args):
             shard_id=0,
             scratch_dir=Path(tmp),
             egl_gpu_id=egl,
+            record_motion=args.motion,
         )
     save(
         root / 'run.json',
@@ -424,7 +431,7 @@ def show(card):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='cmd', required=True)
-    for name in ('check', 'run', 'verify', 'stages'):
+    for name in ('check', 'run', 'verify', 'stages', 'motion'):
         a = sub.add_parser(name)
         if name in ('check', 'run'):
             a.add_argument(
@@ -433,20 +440,25 @@ def main():
             a.add_argument('--worker-python', default=sys.executable)
             a.add_argument('--gpu', type=int, required=name == 'run')
             a.add_argument('--split', choices=('smoke', 'core'), default='smoke')
+        if name == 'run':
+            a.add_argument('--motion', action='store_true', help='Record and CPU-verify same-object motion events')
         if name != 'check':
             a.add_argument('--out', type=Path, required=True)
     args = p.parse_args()
-    if args.cmd in ('verify', 'stages'):
+    if args.cmd in ('verify', 'stages', 'motion'):
         card = rebuild(args.out)
         need(card == json.loads((args.out / 'card.json').read_bytes()), 'Card mismatch')
-        if args.cmd == 'stages':
-            from vla_diag_stages import stage_report
+        if args.cmd in ('stages', 'motion'):
+            if args.cmd == 'motion':
+                from vla_diag_motion import motion_report as report
+            else:
+                from vla_diag_stages import stage_report as report
 
             data = (args.out / 'episodes.jsonl').read_bytes()
             meta = card['provenance']
             need(hashlib.sha256(data).hexdigest() == meta['ledger_sha256'], 'Ledger changed')
             rows = [json.loads(line) for line in data.splitlines()]
-            print(json.dumps(stage_report(rows, card), allow_nan=False, sort_keys=True, indent=2))
+            print(json.dumps(report(rows, card), allow_nan=False, sort_keys=True, indent=2))
             return
         show(card)
         print('Rebuilt', card['card_sha256'], 'from ledger, not a new physics replay')

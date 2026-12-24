@@ -563,6 +563,7 @@ def run_audited_episode(
     c1_shift_xy: Sequence[float] | None = None,
     c3_shift_xy: Sequence[float] | None = None,
     record_actions: bool = True,
+    record_motion: bool = False,
 ) -> dict[str, Any]:
     """Execute one episode through the privileged-state isolation boundary and score events."""
     probe = str(episode_spec["probe"])
@@ -623,6 +624,7 @@ def run_audited_episode(
     raw_actions: list[np.ndarray] = []
     executed_actions: list[np.ndarray] = []
     occluded_area_px: list[int] = []
+    motion_xyz: list[np.ndarray] | None = [] if record_motion else None
 
     def apply_sensor_probe(obs_dict: dict[str, Any], step_0based: int) -> dict[str, Any]:
         out = filter_policy_observation(
@@ -712,6 +714,8 @@ def run_audited_episode(
 
         mask, stable = monitor.observe(step_1)
         contact_trace.append(mask)
+        if motion_xyz is not None:
+            motion_xyz.append(data.xpos[target_body_ids].copy())
         g_now = eval_predicate_conjunction(env, goal_preds)
         goal_trace.append(g_now)
         if shortcut_trace is not None:
@@ -833,6 +837,10 @@ def run_audited_episode(
         "score": score,
         "probe_events": probe_events,
     }
+    if motion_xyz is not None:
+        from motion_trace import motion_trace
+        result["motion"] = motion_trace(primary_targets, initial_target_z, motion_xyz, contact_trace,
+                                        goal_trace, probe_events)
     if record_actions:
         exec_arr = np.stack(executed_actions, axis=0).astype(np.float32)
         result["executed_actions_sha256"] = array_sha256(exec_arr)
@@ -862,6 +870,7 @@ def verify_cpu_replay(
             idx["t"] += 1
             return a
 
+        with_motion = "motion" in recorded_result
         replayed = run_audited_episode(
             env,
             episode_spec,
@@ -869,7 +878,8 @@ def verify_cpu_replay(
             replay_policy,
             c1_shift_xy=c1_shift,
             c3_shift_xy=c3_shift,
-            record_actions=False,
+            record_actions=with_motion,
+            record_motion=with_motion,
         )
         handover_match = replayed["handover_state_sha256"] == recorded_result["handover_state_sha256"]
         terminal_match = replayed["terminal_state_sha256"] == recorded_result["terminal_state_sha256"]
@@ -879,7 +889,16 @@ def verify_cpu_replay(
             score_match = score_match and (
                 replayed["score"].get("shortcut_strict") == recorded_result["score"].get("shortcut_strict")
             )
+        extra = {}
+        if with_motion:
+            from motion_trace import receipt
+            digest = receipt(episode_spec, replayed)
+            if not (handover_match and terminal_match and score_match and
+                    digest == receipt(episode_spec, recorded_result)):
+                raise ValueError("Motion replay requires exact actions, states, score and trace")
+            extra["motion_sha256"] = digest
         return {
+            **extra,
             "episode_id": episode_spec["episode_id"],
             "handover_match": bool(handover_match),
             "terminal_state_exact": bool(terminal_match),

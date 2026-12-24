@@ -148,6 +148,7 @@ def run_core560_shard(
     shard_id: int,
     scratch_dir: Path,
     egl_gpu_id: int = -1,
+    record_motion: bool = False,
 ) -> dict[str, Any]:
     """Run shard of applicable `manifest_vla_diag_core_v1` episodes + 100% pure-CPU subprocess replay."""
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -207,6 +208,7 @@ def run_core560_shard(
                     c1_shift_xy=c1_sh,
                     c3_shift_xy=c3_sh,
                     record_actions=True,
+                    record_motion=record_motion,
                 )
                 # 100% independent pure-CPU subprocess replay verification (`CUDA_VISIBLE_DEVICES=""`)
                 cpu_rep = run_pure_cpu_subprocess_replay(
