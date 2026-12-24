@@ -310,6 +310,21 @@ Use [the self-service comparison](../../../docs/vla_diag_quickstart.md) on **you
 
 This is paired behavior on registered requests, **not generalization to novel objects**, a ranking, or evidence about an unobserved pretraining set. Only the separate multi-seed development study has the matched attention intervention and exposure controls. Do not pool new and old runs, smoke and Core, or the same clean anchor across different probes.
 
+### Independent check of policy changes (09c)
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+# Arithmetic control: compare 03 with itself. No additional episodes.
+python -I -S "$d/change_witness.py" 03
+# Run each line only after the corresponding complete panel is published:
+python "$d/motion_projection.py" repeat --report changes | python -I -S "$d/change_witness.py" 05d
+python "$d/motion_projection.py" changes --report changes | python -I -S "$d/change_witness.py" 09b
+```
+
+The [independent check](change_witness.py) reads compact event columns and the frozen manifest with the standard library. It verifies the full comparison JSON, including the direction of change, against intersections of source and start IDs. Use `--report FILE` instead of stdin for a saved comparison. `acceptance.py` also checks the published file hashes. The witness checks arithmetic, not the identity of a private checkpoint or the physics of a rollout.
+
+In `by_probe.C1C2_swapped_B.probe_by_clean_before_after`, row `01` is the set of newly successful swapped-B requests. Column `10` of that row counts how many **of those same starts** lost clean strict success. The four columns separate clean failure on both versions (`00`), improvement (`01`), regression (`10`) and success on both (`11`). Neither the two marginal scores nor the total number of clean losses determines this count. The 25 swapped-B anchors are a subset of the 100 clean starts. Report each probe separately. For C3b distinguish drops confirmed under each policy from the intersection of both sets. Conditional rates without common opportunities remain null.
+
 ## Tool routing: rule reversal and physical feedback are different tests (08b3)
 
 On the same four starts of two development tasks, Qwen3-VL-8B-Instruct changed skills on **8/8** reversed grip rules. Only **3/8** pairs were correct in both directions. Neither 2B nor 8B changed skills in **any of six** comparisons where the grip state changed and the rule stayed fixed. This is a distinction between observed responses, **not** a claim about how either model was trained.

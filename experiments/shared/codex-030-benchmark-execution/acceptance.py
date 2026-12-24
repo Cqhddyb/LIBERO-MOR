@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import change_witness
 import core_recount
 import external_projection as external
 import factor_statistics as factor
@@ -138,6 +139,7 @@ def supplemental(tag,doc,external_doc):
     if tag=='05d':
         need(external_doc is not None,'Motion repeat requires the original')
         result = motion.repeat_report(external_doc,doc)
+        pins = change_witness.verify('05d',doc,result['changes'],external_doc)
         repeated = result['repeat']
         rows = motion.unpack(doc,'repeat')[1]
         attempt_report(repeated['card'],rows)
@@ -147,7 +149,8 @@ def supplemental(tag,doc,external_doc):
         matched = binding['all']['paired']
         need(all(r['before_only']==r['after_only']==0 for r in matched.values()), 'Repeat quartet drift')
         return dict(independent_count_sha256=core_recount.check(doc['base'],repeated['card'],repeated['stages']),
-                    matched=result['changes']['common'],additional_independent_trials=0,
+                    matched=result['changes']['common'],comparison_sha256=pins['03-to-repeat'],
+                    additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
         from factor_witness import verify as verify_factor_arithmetic
@@ -166,6 +169,7 @@ def supplemental(tag,doc,external_doc):
     need(tag=='09b','Unknown panel')
     reports = motion.changes_report(doc)
     changes = reports['changes']
+    pins = change_witness.verify('09b',doc,changes)
     bundles = {}
     for arm,record in doc['policies'].items():
         core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
@@ -174,7 +178,9 @@ def supplemental(tag,doc,external_doc):
     for left,right in motion.panel.PAIRS:
         binding = binding_report(*bundles[right],before=bundles[left])
         core_recount.check_binding(doc['policies'][right]['base'],binding,doc['policies'][left]['base'])
-    return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict']) for k,v in changes.items()}
+    return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict'],comparison_sha256=pins[k],
+                   swap_gains_by_clean=v['by_probe'][change_witness.SWAP]['probe_by_clean_before_after']['01'])
+            for k,v in changes.items()}
 
 
 def verify():
