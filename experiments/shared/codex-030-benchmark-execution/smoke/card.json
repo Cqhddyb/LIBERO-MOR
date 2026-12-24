@@ -1,0 +1,634 @@
+{
+  "card_sha256": "730b189845874867b740cc0b8e612b16f13dee69777b26729a5ce679ffe4de4b",
+  "diagnostics": {
+    "architecture_limitation": "unverified",
+    "binding": {
+      "status": "untested"
+    },
+    "cause": "not_identified_by_behavior",
+    "clean_hits_by_task": {
+      "goal_03_put_bowl_on_plate": 1
+    },
+    "paired_vs_s0": {
+      "C2_rebind": {
+        "both": 0,
+        "gained": 0,
+        "lost": 1,
+        "neither": 0
+      }
+    },
+    "tasks_at_least_1_to_5": null,
+    "training_exposure": "unverified"
+  },
+  "dimensions": {
+    "C1_Spatial": {
+      "ci95": [
+        null,
+        null
+      ],
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "nc_subprobes": [],
+      "probes": [
+        "C1_spatial"
+      ],
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested",
+      "untested_subprobes": [
+        "C1_spatial"
+      ]
+    },
+    "C2_Language": {
+      "ci95": [
+        null,
+        null
+      ],
+      "descriptive_only": true,
+      "k_strict": 0,
+      "n_episodes": 1,
+      "n_independent_tasks": 1,
+      "n_suites": 1,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": -1.0,
+      "probes_evaluated": [
+        "C2_rebind"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.0,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "C3_Recovery": {
+      "ci95": [
+        null,
+        null
+      ],
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "nc_subprobes": [],
+      "probes": [
+        "C3a_displacement",
+        "C3b_grasp_slip"
+      ],
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested",
+      "untested_subprobes": [
+        "C3a_displacement",
+        "C3b_grasp_slip"
+      ]
+    },
+    "C4_Sensor": {
+      "ci95": [
+        null,
+        null
+      ],
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "nc_subprobes": [],
+      "probes": [
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset"
+      ],
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested",
+      "untested_subprobes": [
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset"
+      ]
+    },
+    "C5_Memory": {
+      "ci95": [
+        null,
+        null
+      ],
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "nc_subprobes": [],
+      "probes": [
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt"
+      ],
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested",
+      "untested_subprobes": [
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt"
+      ]
+    },
+    "Clean": {
+      "ci95": [
+        null,
+        null
+      ],
+      "descriptive_only": true,
+      "k_strict": 1,
+      "n_episodes": 1,
+      "n_independent_tasks": 1,
+      "n_suites": 1,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probes_evaluated": [
+        "s0"
+      ],
+      "status": "evaluated",
+      "strict_sr": 1.0,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    }
+  },
+  "display_name": "SmolVLA-LIBERO-external",
+  "failure_stage_attribution": {
+    "clean_s0_funnel": {
+      "collateral_contact_other_run3": {
+        "k": 0,
+        "n_all": 1,
+        "rate_all": 0.0
+      },
+      "far_routing_touch": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0
+      },
+      "n_total": 1,
+      "near_grasp_bilateral3": {
+        "k": 1,
+        "n_all": 1,
+        "n_cond_touch": 1,
+        "rate_all": 1.0,
+        "rate_cond_touch": 1.0
+      },
+      "post_first_strict_20step_retention": {
+        "k_strict20": 1,
+        "n_followed": 1,
+        "n_insufficient_followup": 0,
+        "rate_cond_followed": 1.0
+      },
+      "release_relaxed_terminal10": {
+        "k": 1,
+        "n_all": 1,
+        "rate_all": 1.0
+      },
+      "release_strict_terminal10": {
+        "k": 1,
+        "n_all": 1,
+        "n_cond_goal": 1,
+        "rate_all": 1.0,
+        "rate_cond_goal": 1.0
+      },
+      "transport_goal_reached": {
+        "k": 1,
+        "k_goal_and_grasp": 1,
+        "n_all": 1,
+        "n_cond_grasp": 1,
+        "rate_all": 1.0,
+        "rate_cond_grasp": 1.0
+      }
+    },
+    "dynamic_slip_recovery_c3b": {
+      "confirmed_drop": {
+        "k": 0,
+        "n_all": 0,
+        "rate_all": null
+      },
+      "n_total": 0,
+      "regrasp_given_confirmed_drop": {
+        "k": 0,
+        "n_confirmed": 0,
+        "rate": null
+      },
+      "relift_given_confirmed_drop": {
+        "k": 0,
+        "n_confirmed": 0,
+        "rate": null
+      },
+      "strict_complete_all_denominator": {
+        "k": 0,
+        "n_all": 0,
+        "rate_all": null
+      },
+      "strict_complete_given_confirmed_drop": {
+        "k": 0,
+        "n_confirmed": 0,
+        "rate": null
+      },
+      "triggered": {
+        "k": 0,
+        "n_all": 0,
+        "rate_all": null
+      }
+    },
+    "multi_subgoal_progress_c5b": {
+      "loopback_or_undo_given_sg1": {
+        "k": 0,
+        "n_sg1": 0,
+        "rate": null
+      },
+      "n_total": 0,
+      "subgoal1_reached": {
+        "k": 0,
+        "n_all": 0,
+        "rate_all": null
+      },
+      "subgoal2_strict_given_sg1": {
+        "k": 0,
+        "n_sg1": 0,
+        "rate": null
+      }
+    }
+  },
+  "interface_contract": {
+    "control_hz": 20,
+    "native_chunk_size": null,
+    "native_replan_horizon": 10,
+    "nc_verified": false,
+    "rgb_views": [
+      "agentview_image",
+      "robot0_eye_in_hand_image"
+    ],
+    "uses_language": true,
+    "uses_proprio": true
+  },
+  "model_id": "external_local",
+  "pace": {
+    "note": "No wall-clock or pace-budgeted closed-loop measurements provided; lockstep trajectories never back-fill synthetic latency (EXPERIMENT_PLAN.md Sec. 2).",
+    "status": "untested"
+  },
+  "paradigm": null,
+  "per_suite": {
+    "libero_10": {
+      "active_interventions": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      },
+      "s0_clean": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      }
+    },
+    "libero_goal": {
+      "active_interventions": {
+        "k": 0,
+        "n": 1,
+        "strict_sr": 0.0
+      },
+      "s0_clean": {
+        "k": 1,
+        "n": 1,
+        "strict_sr": 1.0
+      }
+    },
+    "libero_object": {
+      "active_interventions": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      },
+      "s0_clean": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      }
+    },
+    "libero_spatial": {
+      "active_interventions": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      },
+      "s0_clean": {
+        "k": 0,
+        "n": 0,
+        "strict_sr": null
+      }
+    }
+  },
+  "probes": {
+    "C1C2_swapped_B": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C1_C2_quartet",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C1C2_swapped_B",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C1_spatial": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C1",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C1_spatial",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C2_rebind": {
+      "ci95": [
+        null,
+        null
+      ],
+      "default_shortcut_rate": 0.0,
+      "descriptive_only": true,
+      "dimension": "C2",
+      "k_default_shortcut_G_old": 0,
+      "k_other_run3": 0,
+      "k_relaxed": 0,
+      "k_strict": 0,
+      "n_episodes": 1,
+      "n_independent_tasks": 1,
+      "n_suites": 1,
+      "other_run3_rate": 0.0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": -1.0,
+      "per_suite_counts": {
+        "libero_goal": 1
+      },
+      "probe": "C2_rebind",
+      "relaxed_sr": 0.0,
+      "status": "evaluated",
+      "strict_sr": 0.0,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.0,
+        0.793451
+      ]
+    },
+    "C3a_displacement": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C3",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C3a_displacement",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C3b_grasp_slip": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C3",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C3b_grasp_slip",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C4a_exo_bg_ctrl": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C4_ctrl",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C4a_exo_bg_ctrl",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C4a_exo_target_occl": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C4",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C4a_exo_target_occl",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C4b_wrist_blackout": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C4",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C4b_wrist_blackout",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C4c_proprio_offset": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C4",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C4c_proprio_offset",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C5a_transient_occl": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C5",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C5a_transient_occl",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "C5b_subgoal_interrupt": {
+      "ci95": [
+        null,
+        null
+      ],
+      "dimension": "C5",
+      "k_strict": null,
+      "n_episodes": 0,
+      "n_independent_tasks": 0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probe": "C5b_subgoal_interrupt",
+      "reason": "No episodes recorded for this probe",
+      "status": "untested",
+      "strict_sr": null,
+      "tag": "Untested"
+    },
+    "s0": {
+      "ci95": [
+        null,
+        null
+      ],
+      "descriptive_only": true,
+      "dimension": "Clean",
+      "k_other_run3": 0,
+      "k_relaxed": 1,
+      "k_strict": 1,
+      "n_episodes": 1,
+      "n_independent_tasks": 1,
+      "n_suites": 1,
+      "other_run3_rate": 0.0,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "per_suite_counts": {
+        "libero_goal": 1
+      },
+      "probe": "s0",
+      "relaxed_sr": 1.0,
+      "status": "evaluated",
+      "strict_sr": 1.0,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.206549,
+        1.0
+      ]
+    }
+  },
+  "provenance": {
+    "adapter": {
+      "file_sha256": "be7fa4ac8a4444800791a15b41d3e5d184e3a39673616dbb97cd94bb63b6f97a",
+      "interface": {
+        "horizon": 10,
+        "name": "SmolVLA-LIBERO-external",
+        "revision": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+        "uses_language": true,
+        "uses_proprio": true,
+        "wrist": true
+      }
+    },
+    "ledger_sha256": "62013f6fd26e2ab5ab4a2c0ca49b3d0b524288d72c1f0332af2510071af9b736",
+    "manifest_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+    "nc": {},
+    "official": false,
+    "replay_sha256": "e0721836c680aa6276f4cc9334e37dfc365c1d25c6b18d128406cc0aa97403ad",
+    "schema": "vla-diag-self-check-v1",
+    "split": "smoke"
+  },
+  "schema_version": "vla-diag-self-check-v1",
+  "spatial_language_signatures": {
+    "behavioral_evidence_disclaimer": "Behavioral signatures classify observable cross-layout first-grasp choices; internal causal mechanisms require additional intervention verification.",
+    "counts": {},
+    "n_quartets_complete": 0,
+    "n_quartets_expected": 0,
+    "quartets": [],
+    "rates": {},
+    "signature_definitions": {
+      "AAAA": "Canonical-A object lock across layouts and rebound instructions (behavioral evidence of language-rebind deafness)",
+      "AABB": "Behavior consistent with fixed spatial slot preference (behavioral evidence)",
+      "ABAB": "Target-identity-consistent cross-layout selection (behavioral evidence, not direct proof of internal grounding mechanism)",
+      "ABBA": "Behavior consistent with instruction-indexed canonical slot selection (behavioral evidence, not direct proof of lookup table)",
+      "BBAA": "Fixed partner-slot preference across layouts (behavioral evidence)",
+      "BBBB": "Canonical-B object lock across all four cells (behavioral evidence)",
+      "incomplete_quartet": "Missing one or more cells of the 2x2 quartet",
+      "mixed_or_partial": "Mixed, partial, or non-canonical selection pattern across quartet",
+      "no_grasp": "Zero stable grasps across all four cells in quartet"
+    },
+    "status": "untested"
+  }
+}
