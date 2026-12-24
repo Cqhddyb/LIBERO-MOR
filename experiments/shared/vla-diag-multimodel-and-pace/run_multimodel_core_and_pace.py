@@ -396,6 +396,11 @@ def main() -> int:
     # Set simulator EGL GPU binding before MuJoCo creates its offscreen context
     os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpu)
     egl_id = resolve_egl_device(args.gpu) if args.model_id in NATIVE else args.gpu
+    if args.model_id in NATIVE:
+        # robosuite interprets any listed CUDA ordinals as EGL ordinals too.
+        # The renderer needs only EGL; SubprocessPolicyClient sets the CUDA
+        # mask explicitly in its isolated policy process. CPU replays stay dark.
+        os.environ["CUDA_VISIBLE_DEVICES"] = ""
     os.environ["MUJOCO_EGL_DEVICE_ID"] = str(egl_id)
     route = {"method": "EGL_CUDA_DEVICE_NV", "cuda_physical_index": args.gpu, "egl_index": egl_id}
     os.environ["MUJOCO_GL"] = "egl"
