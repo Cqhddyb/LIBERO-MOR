@@ -40,3 +40,15 @@ class InputTests(unittest.TestCase):
         self.rows[2]['records'][1][1][4] = [65535, 2]
         with self.assertRaises(ValueError):
             v.summarize(self.rows)
+
+    def test_exposure_null_vs_invisible(self):
+        import dev_visibility as m
+        groups = [dict(task=t, init=i, pixels=[[[[0, 3], [2, 3]] for _ in 'AB'] for _ in range(2)])
+                  for t, i in m.baseline()]
+        groups[0]['pixels'][0][1][0] = None
+        groups[1]['pixels'][0][1][1] = [3, 2]
+        result = m.summarize(groups)['views']
+        self.assertEqual([result[k]['aligned'] for k in v.VIEWS], [179, 179])
+        self.assertEqual([result[k]['both_visible'] for k in v.VIEWS], [0, 179])
+        with self.assertRaises(ValueError):
+            m.summarize(groups[1:])
