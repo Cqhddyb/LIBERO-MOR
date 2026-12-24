@@ -153,3 +153,22 @@ Both runs must independently pass `verify` and the stage checks. This read-only 
 - Read `probe_by_clean_before_after` as **row = probe outcome**, **column = corresponding clean outcome**, both before then after. For example `["01"]["10"]` counts probe gains accompanied by clean losses on the same initial state. `["01"]["11"]` counts gains with clean success preserved. Do not add these tables across probes: the same clean episode can appear in multiple tables.
 - `task_coverage.tasks_with_at_least` counts tasks above each threshold from 1 to 5 clean successes in five different initial states. It is absent (`null`) on smoke. These are not repeated independent attempts at one initial state. A policy can cover more tasks yet succeed on fewer starts per task.
 - `C3b_grasp_slip.recovery` includes all triggers and confirmations, each model's own confirmed-drop denominator, and **paired** outcomes where both experienced a confirmed drop. Similarly, `retained_given_both_strict20` conditions on both passing the follow-up. Those subsets can change with the policies; they are not randomized comparisons. Zero opportunities produce null rates. Improvements and regressions are observations, not evidence of a training mechanism.
+
+## 9. Match sensor changes to when strict success was lost
+
+```sh
+# One verified run, not two policies. Add --markdown for compact tables.
+python scripts/vla_diag.py sensors --out outputs/my-core > my-sensors.json
+python scripts/vla_diag.py sensors --out outputs/my-core --markdown
+# Public full example: no checkpoint or simulator needed.
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/external_projection.py" --report sensors-markdown
+python "$d/external_projection.py" --report sensors
+```
+
+The [example tables](../experiments/shared/codex-030-benchmark-execution/external_sensors.md) ask whether an intervention changed **which requests reached a strict window** or **which were still strict at the end**. The terminal result remains the score.
+
+- Within each contrast, `before` is the control and `after` is the intervention, not a time sequence. C4a compares background with target occlusion. C4b and C4c compare the matching clean starts with wrist blackout and position offset, respectively. The background control uses the target box size on *its own* trajectory. Matching initial states does not force the same subsequent trajectory or equal occluded area across different rollouts.
+- Read `contrasts.C4a.all.state_table` as control rows and intervention columns. `never` means no strict window, not necessarily no goal; `lost` means an earlier strict window but a non-strict endpoint. `terminal` allows losing and later regaining success. In the example, 11 control successes were lost: 6 never reached a strict window and 5 reached one but lost it. Seven other requests gained terminal success. Net change: -4/40, even though 2 more reached a strict window.
+- `followup_control` and `followup_intervention` use each side's own opportunities. `retained_given_both_strict20` instead uses only starts passing the follow-up in **both** conditions. This subset is selected by outcomes; it is not a randomized estimate. Inspect `by_task`: 11 such C4a pairs in the example came from only 4 of 8 sources. A null rate means no eligible pair. An absent modality gives `NC`; smoke does not score C4. A missing applicable trial or mismatched handover stops the command.
+- `motion` is null within a contrast unless the input was recorded with `--motion`. For each requested object, `clear3_path_given_both_transport` asks whether a transport was followed by three clear frames in the **same attempt**, conditional on transport on both sides. This measures a path, not intentional release. The `episodes` fields count starts, not objects. Never sum contrasts: they reuse starts.

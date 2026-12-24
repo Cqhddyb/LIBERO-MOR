@@ -99,7 +99,14 @@ def supplemental(tag,doc,external_doc):
         motion.require_core(card)
         text = render(card,stage,motion_report(rows,card))
         need((HERE/'external_card.md').read_text(encoding='utf8')==text, 'External Markdown differs')
-        return dict(independent_count_sha256=core_recount.check(doc,card,stage),
+        from vla_diag_sensors import render as render_sensors, sensor_report
+        sensors = sensor_report(card,rows)
+        need((HERE/'external_sensors.md').read_text(encoding='utf8')==render_sensors(sensors),
+             'Sensor Markdown differs')
+        sensor_pin = hashlib.sha256(core_recount.canonical(sensors)).hexdigest()
+        need(sensor_pin=='f7e77b5186fc49ebb10ed2410df50046bfa829832ea6797a06314ff1f398e9cc',
+             'Matched sensor events differ')
+        return dict(independent_count_sha256=core_recount.check(doc,card,stage),sensors_sha256=sensor_pin,
                     card=card['card_sha256'],episodes=stage['n'],clean=stage['by_probe']['s0']['strict'],
                     task_coverage=card['diagnostics']['tasks_at_least_1_to_5'])
     if tag=='05d':

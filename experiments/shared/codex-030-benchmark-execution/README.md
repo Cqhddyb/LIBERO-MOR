@@ -10,7 +10,7 @@ The external adapter completed all 560 requests with zero NC. Independent CPU re
 
 - **Coverage and consistency differ.** Clean strict was 53/100. Of 20 tasks, 16 passed at least one of five starts, but only 3 passed all five. A start is a different initial condition, not another retry.
 - **An unchanged score can hide different successes.** On the 40 starts with a proprioception offset, the clean and offset versions each passed 21. Only 14 passed both; 7 were gained and 7 lost. On the 80 rebind starts, 11 passed both, 4 were gained, 35 lost and 30 failed both.
-- **First success is not retention.** On clean starts, 58 reached a strict window, 57 passed the 20-step follow-up and 5 of those 57 subsequently lost terminal strictness. Under external target occlusion, 7 of the 19 follow-up passes were lost, versus 1 of 18 with equal-area background occlusion. The eligible subsets differ; these fractions are not a paired causal effect.
+- **First success is not retention.** On clean starts, 58 reached a strict window, 57 passed the 20-step follow-up and 5 of those 57 subsequently lost terminal strictness. Under external target occlusion, 7 of the 19 follow-up passes were lost, versus 1 of 18 with the matched background mask. The eligible subsets differ; these fractions are not a paired causal effect.
 - **Selection and completion differ.** Of 50 swapped requests in 25 complete quartets, the first stable grasp was the requested object in 9 (4 strict), its partner in 25 (0 strict), and absent in 16 (0 strict). Only 1/25 quartets passed both original requests. Among 40 slip requests, 34 drops were confirmed, 22 were regrasped and lifted again, and 14 ended strict. This run did not record the motion supplement.
 
 Rebuild locally without a checkpoint, simulator or GPU:
@@ -20,6 +20,22 @@ d=experiments/shared/codex-030-benchmark-execution
 python "$d/external_projection.py" --report markdown
 python "$d/core_recount.py" 03
 ```
+
+### Matched sensor transitions (11a, post hoc)
+
+[Compact tables](external_sensors.md) · [How to read the JSON and run on a new policy](../../../docs/vla_diag_quickstart.md#9-match-sensor-changes-to-when-strict-success-was-lost)
+
+For this one adapter, each comparison below uses the same 40 starts from eight sources. `Lost` counts earlier strict windows that were not strict at the end. Counts are control to intervention, not independent samples. `Both passed` restricts the terminal comparison to shared `strict20` passes; the last column gives how many sources contributed to that subset.
+
+| Control to intervention | Ever strict | Lost | Terminal | Control only / intervention only at terminal | Terminal if both passed | Sources |
+|---|---:|---:|---:|---:|---:|---:|
+| Background to target occlusion | 19 to 21 | 1 to 7 | 18 to 14 | 11 / 7 | 10/11 to 6/11 | 4/8 |
+| Clean to wrist blackout | 24 to 0 | 3 to 0 | 21 to 0 | 21 / 0 | No common passes | 0/8 |
+| Clean to position offset | 24 to 23 | 3 to 2 | 21 to 21 | 7 / 7 | 14/17 to 16/17 | 6/8 |
+
+An early-stop evaluation would reverse the direction of the C4a comparison: two more starts reached a strict window, but six more lost it by the endpoint. The common subset is not representative of all sources. This breakdown was designed after inspecting the aggregate results. It neither identifies a cause nor adds trials. The matching mask is sized using each rollout's own geometry, not identical frame-by-frame across divergent trajectories.
+
+Use `python "$d/external_projection.py" --report sensors` for the per-source data or `--report sensors-markdown` for the displayed matrices. After the corresponding full motion projections pass their own checks, `python "$d/motion_projection.py" repeat --report sensors` and `python "$d/motion_projection.py" changes --report sensors` return the same schema keyed by run. Use the latter for **within-policy** sensor contrasts, not the existing **between-policy** `--report changes`.
 
 **CPU acceptance check.** From the repository root with Python 3.10+ and NumPy, run:
 
