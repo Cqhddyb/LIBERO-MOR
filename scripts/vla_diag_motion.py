@@ -59,6 +59,8 @@ def summarize(rows):
                         complete_strict=complete and strict, strict_no_path=strict and not any_path,
                         strict_outside_all=strict and not complete, endpoint_contact=outcome['endpoint_contact'],
                         lost=outcome['lost'], forced=row['probe_events'].get('c3b_triggered', False))
+    # Counter.update(**kwargs) can retain bool values in a singleton group.
+    episodes = Counter({k: int(v) for k, v in episodes.items()})
     n, t = len(rows), episodes['n']
     return dict(episodes=dict(n=n, strict=fraction(episodes['strict'], n),
                               first_choice_by_furthest_event_and_endpoint=dict(cross),

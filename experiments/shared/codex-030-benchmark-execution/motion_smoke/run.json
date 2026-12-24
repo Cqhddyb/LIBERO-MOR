@@ -1,0 +1,20 @@
+{
+  "adapter": {
+    "file_sha256": "be7fa4ac8a4444800791a15b41d3e5d184e3a39673616dbb97cd94bb63b6f97a",
+    "interface": {
+      "horizon": 10,
+      "name": "SmolVLA-LIBERO-external",
+      "revision": "9a9f6413e42c0f332fccbce9a0dc796af2790f82cf002f791cdbf7e01e1afca8",
+      "uses_language": true,
+      "uses_proprio": true,
+      "wrist": true
+    }
+  },
+  "ledger_sha256": "1f86f8f47392f81cf32e8df432f6da09624f095d9b0bb56bc7644d9c7013a547",
+  "manifest_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+  "nc": {},
+  "official": false,
+  "replay_sha256": "b43fafc9d0e2cad3d4e8cf686bfa645a3ba9d5a915cdf12f9dd237f36a795df5",
+  "schema": "vla-diag-self-check-v1",
+  "split": "smoke"
+}

@@ -1,0 +1,26 @@
+{
+  "model_id": "external_local",
+  "n_passed": 2,
+  "n_replayed": 2,
+  "n_terminal_state_exact": 2,
+  "num_shards": 1,
+  "replays": [
+    {
+      "episode_id": "goal_03_put_bowl_on_plate__init4__s0",
+      "handover_match": true,
+      "motion_sha256": "de1e66aa08f4429dae0d3eb5f369467e5bc7aa54e93fe543580aa967929146a3",
+      "passed": true,
+      "score_match": true,
+      "terminal_state_exact": true
+    },
+    {
+      "episode_id": "goal_03_put_bowl_on_plate__init4__C2_rebind",
+      "handover_match": true,
+      "motion_sha256": "045f687b01327758d9cdabfb86069a74c431cc40fa3730312a337c07d20c95a4",
+      "passed": true,
+      "score_match": true,
+      "terminal_state_exact": true
+    }
+  ],
+  "shard_id": 0
+}

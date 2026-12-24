@@ -108,3 +108,21 @@ class MotionTests(unittest.TestCase):
                     del items[1]['motion']
                 with self.assertRaisesRegex(ValueError, 'motion receipt'):
                     check(items)
+
+    def test_real_rerun_identity_and_disjoint_events(self):
+        def read(root):
+            return [json.loads(line) for line in (root / 'episodes.jsonl').read_bytes().splitlines()]
+        here = HERE / 'motion_smoke'
+        rows = read(here)
+        for a, b in zip(read(HERE / 'smoke'), rows, strict=True):
+            self.assertEqual(set(a) | {'motion'}, set(b))
+            for k in a.keys() - {'replan_latencies_ms'}:
+                self.assertEqual(a[k], b[k])
+        doc = motion_report(rows, v.rebuild(here))['by_probe']
+        for probe in ('s0', 'C2_rebind'):
+            e = doc[probe]['episodes']
+            self.assertIs(type(e['strict']['k']), int)
+            self.assertIs(type(e['strict_given_all_paths']['n']), int)
+        self.assertEqual(doc['s0']['episodes']['strict_without_any_path'], 1)
+        self.assertEqual(doc['C2_rebind']['episodes']['strict_then_terminal_loss'], 1)
+        self.assertEqual(doc['C2_rebind']['episodes']['paths_all_targets'], 1)

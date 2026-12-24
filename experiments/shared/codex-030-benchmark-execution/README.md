@@ -158,3 +158,23 @@ Run `python experiments/shared/codex-030-benchmark-execution/dev_views.py` and `
 - All 360 starts matched the independent physics witnesses. A/B had identical two-view and proprioceptive tensors in 180/180 layouts. Swapping XY changed both RGB arrays but not state8 in all 90 pairs. The selector changes outside the simulator; this does not exercise a tokenizer.
 - Rerendering after `forward()` did not verify a single mask. We kept the abstentions. In a separate run the sensor's original render, a same-call geometry mask and an immediate RGB repeat were paired before any further physics update. Each original tensor and start was checked against the first run. The projected counts agree across both resets for all 180 layouts per view.
 - Both targets have nonzero external pixels in **180/180** layouts (minimum 86 pixels per object) vs **168/180** at the wrist. Exposure is not recognition. Report missing evidence separately from a wrong choice; never drop the other 12 layouts to inflate success. No masks or simulator state reach the policy.
+
+## Did the object stay in the same grasp all the way to release?
+
+The optional [motion supplement](../../../docs/vla_diag_quickstart.md#6-opt-in-to-same-object-motion-events-on-a-new-run) adds no policy inputs. It verifies per-target geometry and contacts at each step in a new independent CPU replay. To reconstruct the report offline:
+
+```sh
+D=experiments/shared/codex-030-benchmark-execution
+python scripts/vla_diag.py verify --out "$D/motion_smoke"
+python scripts/vla_diag.py motion --out "$D/motion_smoke"
+python -m unittest discover -s "$D" -p test_motion.py
+```
+
+This is one paired SmolVLA smoke rerun. Both action hashes, handovers, exact terminal states and scores are identical to the original pair. The difference is what an evaluator can now say:
+
+| Request | Stable grasp / lift / transport | First bilateral break | First three clear frames completed | Terminal strict |
+|---|---|---:|---:|---|
+| Original | 48 / 52 / 59 | 73 | 91, **different** attempt (stable at 76) | Yes |
+| Rebound | 53 / 55 / 63 | 89 | 94, same attempt | No |
+
+The original succeeded despite a contact break. The rebound completed an uninterrupted measured path to disengagement, achieved ten strict frames by step 101 and held another 20, but touched the bowl in four of the last ten frames. A single uninterrupted path is **neither required nor sufficient** for these observed outcomes. Neither row identifies intent, general skill, or a mechanism. Legacy runs still return `not_observed` for motion.
