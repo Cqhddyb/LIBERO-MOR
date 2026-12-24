@@ -223,6 +223,8 @@ def run_core560_shard(
 
                 clean_rec = {k: v for k, v in res.items() if not k.startswith("_")}
                 if client.model_id in NATIVE:
+                    clean_rec["model_id"] = client.model_id
+                    clean_rec["run_binding"] = client.run_binding
                     clean_rec["cpu_replay"] = cpu_rep
                 clean_rec["primary_targets"] = list(ep["primary_targets"])
                 clean_rec["task_name"] = str(ep["task_name"])
@@ -358,8 +360,13 @@ def run_pace3_shard(
                         "score": res["score"],
                         "probe_events": res["probe_events"],
                         "pace_telemetry": telem,
-                        **({"cpu_replay": cpu} if client.model_id in NATIVE else {}),
                     }
+                    if client.model_id in NATIVE:
+                        rec.update(cpu_replay=cpu, run_binding=client.run_binding,
+                                   replan_ms_raw=pace_ctrl.replan_latencies_ms)
+                        for key in ("seed", "handover_state_sha256", "terminal_state_sha256",
+                                    "executed_actions_sha256"):
+                            rec[key] = res[key]
                     with out_jsonl.open("a", encoding="utf-8", newline="\n") as fout:
                         fout.write(json.dumps(rec, sort_keys=True) + "\n")
                         fout.flush()
@@ -420,17 +427,21 @@ def main() -> int:
     )
     try:
         if args.model_id in NATIVE and args.mode != "gate03":
-            gate = json.loads((args.out_dir / f"gate03_{args.model_id}.json").read_bytes())
+            gate_bytes = (args.out_dir / f"gate03_{args.model_id}.json").read_bytes()
+            gate = json.loads(gate_bytes)
             keys = ("model_id", "gpu_name", "native_chunk_size", "replan_horizon", "revision", "simulator_modules")
             if (not gate["gate_passed"] or gate["manifest_sha256"] != MANIFEST_HASH or
                     gate["reset_determinism_max_abs_diff"] != 0 or gate["mujoco_imported_in_worker"] or
                     any(gate[k] != client.worker_info[k] for k in keys)):
                 raise RuntimeError("Gate 0.3 is missing or does not match the current worker")
+            client.run_binding = {
+                "gate_sha256": hashlib.sha256(gate_bytes).hexdigest(), "gpu_name": client.worker_info["gpu_name"],
+                "shard_id": args.shard_id, "num_shards": args.num_shards, "mode": args.mode,
+            }
         if args.mode == "gate03":
             rep = run_gate03_audit(client, contract, egl_gpu_id=args.gpu)
             out_p = args.out_dir / f"gate03_{args.model_id}.json"
-            out_p.write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-            print(json.dumps(rep, sort_keys=True))
+            # Publish the gate only after a clean worker shutdown (below).
         elif args.mode == "core560":
             out_j = args.out_dir / f"episodes_{args.model_id}_shard{args.shard_id}of{args.num_shards}.jsonl"
             rep_j = args.out_dir / f"cpu_replay_{args.model_id}_shard{args.shard_id}of{args.num_shards}.json"
@@ -457,8 +468,16 @@ def main() -> int:
                 egl_gpu_id=args.gpu,
             )
             print(json.dumps(info, sort_keys=True))
-    finally:
-        client.close()
+    except BaseException:
+        try:
+            client.close()
+        except Exception as exc:
+            print(f"Additional policy cleanup error: {exc}", file=sys.stderr)
+        raise
+    client.close()
+    if args.mode == "gate03":
+        out_p.write_text(json.dumps(rep, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(rep, sort_keys=True))
     return 0
 
 

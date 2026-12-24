@@ -1,9 +1,11 @@
 import hashlib
 import json
 from pathlib import Path
+import socket
+import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -67,3 +69,30 @@ class TestExpansion(unittest.TestCase):
         client._send_json = calls.append
         client.reset(seed=0, suite='SECRET', task_name='SECRET', instruction='move')
         self.assertNotIn('SECRET', json.dumps(calls))
+
+    def test_close_requires_ack_and_clean_exit(self):
+        for ack, rc, expected in [(b'{"ok":true}\n', 0, None), (b'{"ok":false}\n', 0, RuntimeError),
+                                  (b'', 0, RuntimeError), (b'{"ok":true}\n', 1, RuntimeError),
+                                  (b'{"ok":true}\n', None, subprocess.TimeoutExpired)]:
+            with self.subTest(ack=ack, rc=rc):
+                client = SubprocessPolicyClient.__new__(SubprocessPolicyClient)
+                client.model_id = 'tbdvla'
+                client._sock, peer = socket.socketpair()
+                client.io = client._sock.makefile('rwb')
+                client.proc = Mock()
+                client.proc.wait.side_effect = [rc] if rc is not None else [subprocess.TimeoutExpired('worker', 30), -9]
+                with peer:
+                    peer.settimeout(1)
+                    peer.sendall(ack)
+                    peer.shutdown(socket.SHUT_WR)
+                    if expected:
+                        with self.assertRaises(expected):
+                            client.close()
+                    else:
+                        client.close()
+                        client.close()
+                    self.assertEqual(json.loads(peer.recv(100)), {'cmd': 'close'})
+                self.assertTrue(client.io.closed)
+                self.assertEqual(client._sock.fileno(), -1)
+                self.assertEqual(client.proc.kill.called, rc is None)
+                self.assertEqual(client.proc.wait.call_count, 2 if rc is None else 1)

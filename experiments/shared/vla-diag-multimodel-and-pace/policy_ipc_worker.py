@@ -171,22 +171,26 @@ class SubprocessPolicyClient:
         return np.asarray(resp["chunk"], dtype=np.float32), float(resp["infer_ms"])
 
     def close(self) -> None:
+        if self.io.closed:
+            return
+        # The worker flushes an ACK. Closing our reader first can turn a good run
+        # into a BrokenPipeError in the worker's buffered writer at shutdown.
         try:
-            self._send_json({"cmd": "close"})
-        except Exception:
-            pass
-        try:
-            self.io.close()
-        except Exception:
-            pass
-        try:
-            self._sock.close()
-        except Exception:
-            pass
-        try:
-            self.proc.wait(timeout=30)
-        except Exception:
-            self.proc.kill()
+            with self._sock, self.io:
+                self._sock.settimeout(10)
+                self._send_json({"cmd": "close"})
+                ack = self.io.readline()
+                if not ack or json.loads(ack).get("ok") is not True:
+                    raise RuntimeError(f"Missing policy shutdown ACK ({self.model_id})")
+        finally:
+            try:
+                rc = self.proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait()
+                raise
+        if rc != 0:
+            raise RuntimeError(f"Policy worker {self.model_id} exited with rc={rc}")
 
 
 # ===========================================================================
@@ -919,10 +923,7 @@ def _worker_main(fd: int, cfg_json: str) -> int:
             req = json.loads(line.decode("utf-8"))
             cmd = req.get("cmd")
             if cmd == "close":
-                try:
-                    _reply({"ok": True})
-                except BrokenPipeError:
-                    pass
+                _reply({"ok": True})
                 break
             if cmd == "reset":
                 action_queue.clear()
