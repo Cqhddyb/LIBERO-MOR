@@ -1,11 +1,24 @@
 """Audit the 6 x 3 dev ledger, not a leaderboard. No simulator or inference needed."""
 from collections import Counter
 import json
+import re
 
 from supervisor import (ARMS, BLOCK, COMMANDS, CORE, HERE, PROMPT_SHA, PROBES, TICKS,
                         require, select_dev)
 from expansion_contract import PINS
 from diagnostic_card import compute_quartet_signatures
+
+
+def binding_results(doc):
+    """Fixed advancement rule from the registration. A positive result is not a transfer claim."""
+    arms = doc['summary']
+    success = {k: arms[k]['strict_by_probe'] for k in ARMS}
+    unique = [p for p in PROBES[1:] if success['live'][p] and
+              not success['expert'][p] and not success['gray'][p]]
+    retained = not success['expert']['s0'] or success['live']['s0']
+    active = any(arms['live']['tools'][k] for k in ('BACKOFF', 'RELEASE', 'STOP'))
+    return dict(unique_intervention_gains=unique, clean_not_lost=retained,
+                non_forward_decision=active, eligible_for_separate_proposal=bool(unique and retained and active))
 
 
 def summarize(doc):
@@ -27,6 +40,14 @@ def summarize(doc):
             require(r['score']['horizon'] == TICKS and all(r['cpu'][k] is True for k in
                     ('passed', 'score_match', 'handover_match', 'terminal_state_exact')), 'Clock/replay')
             require(r['route'] == dict(renderer='G', expert='C', supervisor='C', same_gpu=True), 'GPU placement')
+            require(all(re.fullmatch('[a-f0-9]{64}', r[k]) for k in ('actions_sha256', 'requested_sha256',
+                        'calls_sha256', 'terminal', 'handover')), 'Incomplete digest')
+            require(type(r['score']['strict']) is bool and 0 <= r['open_ticks'] <= TICKS
+                    and 0 <= r['close_ticks'] <= TICKS - r['open_ticks'], 'Invalid score or grip accounting')
+            if p == 'C3b_grasp_slip':
+                pe = r['probe_events']
+                require(pe['c3b_triggered'] >= pe['c3b_confirmed_drop'] >= pe['c3b_regrasp_after_drop']
+                        >= pe['c3b_relift_after_drop'], 'Impossible slip event sequence')
             tools, shadow, c = r['tools'], r['shadow'], r['counts']
             require(0 < len(tools) <= TICKS // BLOCK and 'STOP' not in tools[:-1] and
                     (tools[-1] == 'STOP' or len(tools) == TICKS // BLOCK), 'Early stop/budget')
@@ -46,6 +67,7 @@ def summarize(doc):
         group = [rows[arm, p] for p in PROBES]
         require(group[0]['handover'] == group[1]['handover'] != group[2]['handover'] == group[3]['handover'],
                 'Expected unchanged scene within each layout and changed scene across layouts')
+        require(group[0]['handover'] == group[4]['handover'] == group[5]['handover'], 'C3 handover')
         quartet, = compute_quartet_signatures([dict(ep, probe_events=r['probe_events'], score=r['score'])
                                                for ep, r in zip(eps[:4], group[:4])])['quartets']
         counts = sum((Counter(r['counts']) for r in group), Counter())
@@ -69,3 +91,4 @@ if __name__ == '__main__':
     doc = json.loads((HERE / 'development.json').read_bytes())
     require(summarize(doc) == doc['summary'], 'Summary mismatch')
     print(json.dumps(doc['summary'], indent=2, sort_keys=True))
+    print('Advance?', binding_results(doc))

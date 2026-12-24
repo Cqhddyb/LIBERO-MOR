@@ -87,6 +87,7 @@ def build():
             key = row['task_uid'], row['init_index']
             require(key not in scores[row['probe']], 'Repeated task/init')
             scores[row['probe']][key] = row['score']['strict']
+        require(scores['C3a_displacement'].keys() == scores['C3b_grasp_slip'].keys(), 'Slip and shift grids')
         clean = scores['s0']
         pairs = {p: paired(clean, scores[p]) if p in scores else {'status': 'NC'}
                  for p in card['probes'] if p != 's0'}

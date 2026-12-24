@@ -1,9 +1,12 @@
 import json
 import unittest
+import tempfile
+from pathlib import Path
 import numpy as np
 
 import profiles
 import audit_dev
+import export_dev as ex
 import supervisor as s
 
 
@@ -96,6 +99,50 @@ class TestTools(unittest.TestCase):
             c(obs(1))
         with self.assertRaises(ValueError):
             c(obs())
+
+
+class TestEvidence(unittest.TestCase):
+    def test_gate_no_credit_for_forwarding(self):
+        arms = {arm: dict(tools={'BACKOFF': 0, 'RELEASE': 0, 'STOP': 0},
+                          strict_by_probe={p: p == 's0' for p in s.PROBES}) for arm in s.ARMS}
+        doc = dict(summary=arms)
+        key = 'eligible_for_separate_proposal'
+        self.assertFalse(audit_dev.binding_results(doc)[key])
+        arms['live']['strict_by_probe']['C3b_grasp_slip'] = True
+        self.assertFalse(audit_dev.binding_results(doc)[key])
+        arms['live']['tools']['BACKOFF'] = 1
+        self.assertTrue(audit_dev.binding_results(doc)[key])
+        arms['gray']['strict_by_probe']['C3b_grasp_slip'] = True
+        self.assertFalse(audit_dev.binding_results(doc)[key])
+        arms['gray']['strict_by_probe']['C3b_grasp_slip'] = False
+        arms['live']['strict_by_probe']['s0'] = False
+        self.assertFalse(audit_dev.binding_results(doc)[key])
+
+    def test_private_execution_trace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            log = json.dumps([dict(start=i*s.BLOCK, tool='ACT', ticks=s.BLOCK) for i in range(14)]).encode()
+            (folder / 'decisions.json').write_bytes(log)
+            raw = np.zeros((s.TICKS, 7), dtype=np.float32)
+            raw[:, 6] = 1.
+            acts = raw.copy()
+            acts[100:115, 6] = -1.
+            np.savez(folder / 'actions.npz', raw=raw, executed=acts)
+            row = dict(arm='expert', probe_events={'c3b_triggered': True, 'c3b_trigger_step': 100},
+                       requested_sha256=ex.sha(raw.tobytes()), actions_sha256=ex.sha(acts.tobytes()),
+                       calls_sha256=ex.sha(log), open_ticks=15, close_ticks=265, tools=['ACT']*14, shadow=[])
+            (folder / 'result.json').write_text(json.dumps(row))
+            self.assertEqual(len(ex.check_row(row, folder)), 14)
+            row['probe_events']['c3b_trigger_step'] = 99
+            (folder / 'result.json').write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError, 'Execution'):
+                ex.check_row(row, folder)
+
+    def test_gray_control_rejects_live_pixels(self):
+        call = dict(tool='ACT', response_sha256=ex.sha(b'ACT'), infer_ms=10, rgb_sha256=ex.GRAY)
+        ex.check_input(call, True)
+        with self.assertRaises(ValueError):
+            ex.check_input(call, False)
 
 
 if __name__ == '__main__':
