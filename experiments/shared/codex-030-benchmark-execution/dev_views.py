@@ -24,13 +24,18 @@ def reference():
             for r in doc['groups']}
 
 
-def open_scene(task):
+def open_scene(task, *, resolved_egl=None):
     name, _, states = source(task)  # Reject any other source before opening a simulator.
     sys.path[:0] = [str(SHARED / s) for s in ('vla-diag-multimodel-and-pace', 'codex-004', 'codex-003')]
     from expansion_contract import resolve_egl_device
-    gpu = int(os.environ['CUDA_VISIBLE_DEVICES'])
-    egl = resolve_egl_device(gpu)
-    os.environ.update(MUJOCO_EGL_DEVICE_ID=str(egl), CUDA_VISIBLE_DEVICES='')
+    if resolved_egl is None:
+        gpu = int(os.environ['CUDA_VISIBLE_DEVICES'])
+        egl = resolve_egl_device(gpu)
+        os.environ.update(MUJOCO_EGL_DEVICE_ID=str(egl), CUDA_VISIBLE_DEVICES='')
+    else:
+        egl = resolved_egl
+        require(type(egl) is int and egl >= 0 and os.environ.get('MUJOCO_EGL_DEVICE_ID') == str(egl)
+                and os.environ.get('CUDA_VISIBLE_DEVICES') == '', 'Inconsistent EGL binding')
     import audit
     from check_layouts import ControlEnv
     require(audit.LIB.resolve() == LIB.resolve() and audit.CAMERAS == VIEWS, 'asset root or view drift')

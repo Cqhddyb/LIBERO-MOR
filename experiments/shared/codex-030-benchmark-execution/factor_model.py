@@ -8,8 +8,7 @@ from types import MethodType
 
 import numpy as np
 
-from dev_corpus import digest_file
-from dev_home import require
+from factor_integrity import digest_file, require
 from smolvla_external import INTERFACE
 
 BACKBONE = {

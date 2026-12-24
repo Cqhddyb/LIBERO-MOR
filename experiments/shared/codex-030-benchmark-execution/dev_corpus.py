@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 import re
 
-from dev_home import DEV, HERE, LAYOUTS, PAIRS, pinned, require
+from dev_home import HERE, LAYOUTS, PAIRS, pinned, require
+from factor_integrity import digest_file
 import dev_visibility as exposure
 
 HORIZON = 235
@@ -39,15 +40,6 @@ def target_id(key):
 def directory(key):
     target_id(key)
     return '-'.join(map(str, key))
-
-
-def digest_file(path):
-    require(not path.is_symlink() and path.is_file(), 'Unexpected input file')
-    h = sha256()
-    with path.open('rb') as f:
-        for block in iter(lambda: f.read(8 << 20), b''):
-            h.update(block)
-    return h.hexdigest()
 
 
 def reference():

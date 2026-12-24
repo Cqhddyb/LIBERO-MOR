@@ -10,8 +10,8 @@ import sys
 
 import numpy as np
 
-from dev_corpus import ALL, DEV, HORIZON, PAIRS, directory, digest_file, reference, summarize, target_id
-from dev_home import HERE, SHARED, pinned, require, source
+from dev_corpus import ALL, HORIZON, PAIRS, directory, digest_file, reference, summarize, target_id
+from dev_home import DEV, HERE, SHARED, pinned, require, source
 from dev_home_wait import check_wait
 import dev_views as views
 from smolvla_external import image, state8
