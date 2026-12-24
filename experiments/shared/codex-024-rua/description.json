@@ -1,0 +1,39 @@
+{
+  "ledger_sha256": "567473b7f1adaf3c9b1b73c03443cd2f4c6bbf447eee1a93ac1064fc72f2b816",
+  "matched_first_payload_and_response": 39,
+  "pairs": 39,
+  "plan": "7ff439f",
+  "post_hoc": true,
+  "tracks": {
+    "lockstep": {
+      "calls_per_command": [
+        156,
+        492
+      ],
+      "close_calls": 648,
+      "distinct_numeric_commands": 2,
+      "episodes_with_repeated_input_hash": 0,
+      "exact_prompt_example": 0,
+      "first_calls_per_command": [
+        6,
+        33
+      ],
+      "open_calls": 0
+    },
+    "pace_budgeted_realtime": {
+      "calls_per_command": [
+        114,
+        357
+      ],
+      "close_calls": 471,
+      "distinct_numeric_commands": 2,
+      "episodes_with_repeated_input_hash": 0,
+      "exact_prompt_example": 0,
+      "first_calls_per_command": [
+        6,
+        33
+      ],
+      "open_calls": 0
+    }
+  }
+}

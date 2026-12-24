@@ -95,3 +95,23 @@ class TestRUA(unittest.TestCase):
                 bad['rows'][1]['counts']['delay_ticks'] += 1
             with self.assertRaises(ValueError):
                 summarize(bad, ep, proof['agent'])
+
+    def test_call_description_compares_numeric_commands_and_authenticates_logs(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from describe_calls import describe, sha, PROMPT, TRACKS
+        ledger = dict(rows=[], agent={'prompt_sha256': sha(PROMPT.encode())}, plan='test')
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for track in TRACKS:
+                calls = [dict(text=f'MOVE {dx} 0 0 0 CLOSE', input_sha256=str(i), status='accepted')
+                         for i, dx in enumerate(('1', '1.00'))]
+                raw = json.dumps(calls).encode()
+                (root / f'{track}.calls.json').write_bytes(raw)
+                ledger['rows'].append(dict(episode_id='', track=track, calls_sha256=sha(raw), counts={'accepted_moves': 2}))
+            result = describe(ledger, root)
+            self.assertEqual(result['matched_first_payload_and_response'], 1)
+            self.assertEqual(result['tracks'][TRACKS[0]]['calls_per_command'], [2])
+            (root / f'{TRACKS[0]}.calls.json').write_bytes(b'[]')
+            with self.assertRaises(ValueError):
+                describe(ledger, root)

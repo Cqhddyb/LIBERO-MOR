@@ -41,3 +41,13 @@ python "$D/audit_rua.py" --private "$RUN/formal" --out "$EXPORT"
 
 The private audit additionally reconciles the exact executed action arrays, request digests,
 reject/stop semantics, queue delays and gripper-preserving holds. Do not publish the raw run.
+
+## Post-hoc check: command collapse
+
+[Digest-bound counts](description.json) do not change the pre-registered result. Among 648 Lockstep and 471 Pace decisions, **all requested CLOSE, none requested OPEN**. In each track there were only two numerically distinct commands, selected on the first call in 33 and 6 episodes. No response exactly copied the prompt's example. All 39 pairs started with matching payload and response hashes/text across tracks. Within an episode the input digests changed; this includes the remaining budget and feedback and does **not** prove visual use. These are observations about a fixed tool policy, not an explanation of its internal mechanism. Render and inference GPU co-location was not independently verified in this run; do not interpret latency as an isolated hardware limit.
+
+Recompute from the private decision logs after verifying the public ledger:
+
+```sh
+python "$D/describe_calls.py" --private "$RUN/formal"
+```
