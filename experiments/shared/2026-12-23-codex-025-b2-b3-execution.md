@@ -44,3 +44,7 @@ claim, Stage 9 run, or sealed-task access is authorized by this record.
 ## 2026-12-24T17:32:08+08:00 | Codex | Follow-up
 
 See [024, step 06](2026-12-23-codex-024-b2-b3-parallel-preflight.md) for the completed bridge, 39 live agent pairs (both tracks at floor), the newly verified TBD-VLA checkpoint and both first-pass Gates. No historical table has been edited.
+
+## 2026-12-24T20:09:39+08:00 | Codex | Execution complete
+
+The original preflight blockers are resolved for B2 and B3. See [the 39 live agent pairs](codex-024-rua/README.md) and [the separate ten-policy release](codex-024-b3/README.md). All 27 aligned expansion shards finished; 1,432/1,432 additional trajectories passed exact CPU verification. The historical tables and Stage 8B/9 are unchanged.

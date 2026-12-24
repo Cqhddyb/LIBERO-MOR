@@ -213,6 +213,14 @@ def check_handover(core_rows, pace_rows):
     for r in core_rows + pace_rows:
         h = r['handover_state_sha256']
         require(by_id.setdefault(r['episode_id'], h) == h, 'Mismatch in matched initial states')
+    # Post-run consistency check only. The same policy/seed was invoked via
+    # infer_step for Core and infer_chunk for Lockstep, in separate processes.
+    core = {r['episode_id']: r for r in core_rows}
+    for r in pace_rows:
+        if r.get('track') == 'lockstep' and r['episode_id'] in core:
+            ref = core[r['episode_id']]
+            for key in ('executed_actions_sha256', 'terminal_state_sha256', 'score'):
+                require(r[key] == ref[key], f'Core vs Lockstep: {key}')
 
 
 def frozen_card(mid):
@@ -319,6 +327,28 @@ def decode(mid, card, record, core, pace):
                       paired_delta=delta['point'], ci95=delta['ci95'], source_tasks=delta['n_tasks'])
 
 
+def matched_context(records):
+    """Descriptive slices of the two extensions; no new trials or pooling across probes."""
+    core, pace = specs()
+    def compare(pairs):
+        return dict(n=len(pairs), control=sum(a for a, b in pairs), intervention=sum(b for a, b in pairs),
+                    lost=sum(a > b for a, b in pairs), gained=sum(a < b for a, b in pairs))
+
+    result = {}
+    for mid in SHARDS:
+        rec = records[mid]
+        outcomes = {e['episode_id']: int(b) for e, b in zip(core, rec['core'])}
+        clean = {e['pair_group_id']: outcomes[e['episode_id']] for e in core if e['probe'] == 's0'}
+        wrist = [(clean[e['pair_group_id']], outcomes[e['episode_id']]) for e in core
+                 if e['probe'] == 'C4b_wrist_blackout']
+        lock, rt = rec['tracks']['lockstep'], rec['tracks']['pace_budgeted_realtime']
+        require(all(outcomes[e['episode_id']] == int(v) for e, v in zip(pace, lock)), 'Core vs Lockstep strict')
+        slices = {p: compare([(int(a), int(b)) for e, a, b in zip(pace, lock, rt) if e['probe'] == p])
+                  for p in ('s0', 'C3a_displacement')}
+        result[mid] = dict(lockstep_to_pace=slices, matched_clean_to_wrist_blackout=compare(wrist))
+    return result
+
+
 def summary(cards, records):
     core, pace = specs()
     all_rows, paired = {}, {}
@@ -387,6 +417,7 @@ def private(baseline, step=None, *, partial=False, out=None):
                 write(out / f'diagnostic_card_{mid}.json', cards[mid])
                 (out / f'gate03_{mid}.json').write_bytes((extension_root(step, mid) / f'gate03_{mid}.json').read_bytes())
             render(out, cards, audit)
+            write(out / 'matched_context.json', matched_context(records))
         write(out / 'ledger.json', {'manifest_sha256': MANIFEST_HASH, 'models': records})
         write(out / 'audit.json', dict(audit, ledger_sha256=sha(out / 'ledger.json')))
     return audit
@@ -411,6 +442,7 @@ def verify(out, *, historical=False):
     audit = summary(cards, ledger['models'])
     require(dict(audit, ledger_sha256=sha(out / 'ledger.json')) == read(out / 'audit.json'), 'Summary mismatch')
     if not historical:
+        require(matched_context(ledger['models']) == read(out / 'matched_context.json'), 'Pair slices')
         with tempfile.TemporaryDirectory() as tmp:
             render(Path(tmp), cards, audit)
             for f in Path(tmp).iterdir():

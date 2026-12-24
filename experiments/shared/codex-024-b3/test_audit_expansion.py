@@ -74,3 +74,25 @@ class AuditTests(unittest.TestCase):
                     load()
             with self.assertRaises(ValueError):
                 a.check_handover([row], [dict(row, handover_state_sha256='4'*64)])
+
+    def test_ten_policy_export_and_preserved_archive(self):
+        out = a.HERE / 'ten_policy'
+        data = a.verify(out)
+        self.assertEqual((data['core_n'], data['pace_n']), (5255, 1560))
+        for ext in ('csv', 'md'):
+            name = f'table1_multidim_capabilities.{ext}'
+            old = (a.OLD / name).read_text(encoding='utf8').splitlines()
+            new = (out / name).read_text(encoding='utf8').splitlines()
+            self.assertEqual([line for line in new if line in old], old)
+        for mid, rec in a.read(out / 'matched_context.json').items():
+            self.assertEqual(sum(x['n'] for x in rec['lockstep_to_pace'].values()), 39)
+            self.assertEqual(rec['matched_clean_to_wrist_blackout']['n'], 40)
+            self.assertEqual(sum(x['lost'] for x in rec['lockstep_to_pace'].values()), data['pace_paired'][mid]['lost'])
+
+    def test_lockstep_and_core_must_agree_beyond_success(self):
+        row = dict(episode_id='e', handover_state_sha256='a', terminal_state_sha256='b',
+                   executed_actions_sha256='c', score={'strict': True})
+        a.check_handover([row], [dict(row, track='lockstep')])
+        with self.assertRaises(ValueError):
+            a.check_handover([row], [dict(row, track='lockstep', executed_actions_sha256='d')])
+        a.check_handover([row], [dict(row, track='pace_budgeted_realtime', executed_actions_sha256='d')])
