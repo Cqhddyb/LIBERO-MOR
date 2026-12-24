@@ -131,3 +131,7 @@ unseen-repair gates already registered in the Stage 8 protocol.
 ## 2026-12-24T23:08:40+08:00 | Codex | Same-source block cleared; launch registered
 
 The original host is back. See the [recovery log and training plan](2026-12-24-codex-030-benchmark-execution.md) and [allowlisted input snapshot](stage8b-prefix-complete/inputs_2026-12-24.json). The prior block is historical. Both original pool manifests, collection summary, teacher and base weights match; all eight fresh simulator gates passed. No recollection, altered doses, new holdout authorization or completed training result is implied.
+
+## 2026-12-24T23:23:00+08:00 | Codex | Scope exception before 8B evaluation
+
+The task-3 B instructions match a forbidden prompt verbatim in 32 of the 256 diagnostic requests per arm. The original task-pair split permits overlapping object identities, but does not override the later text-isolation rule. These requests stay **withheld** (128/1,024); do not send, replace, score as zero or treat the remaining rows as a complete battery. Full clean retention is independent. See [the scoped execution record](2026-12-24-codex-030-benchmark-execution.md) for the preregistered subset, pending three-party clarification. No change to the frozen protocol or Stage 9 authorization.

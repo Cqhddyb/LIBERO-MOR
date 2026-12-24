@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent
 sys.path.insert(0, str(SHARED / 'claude-003'))
 
+from train_stage8_smolvla import SEALED_TASK_STRINGS
 from eval_stage8_smolvla import (  # noqa: E402
     SEALED_SOURCE_TASKS,
     SUITES,
@@ -56,12 +57,15 @@ def run_clean_retention_detailed(args) -> int:
         s_ok = 0
         s_tot = 0
         suite_tasks = {}
-        for tid in range(suite_obj.n_tasks):
+        # Skip reserved task IDs before any task lookup, not only after reading a name.
+        for tid in range(7 if suite == 'libero_object' else suite_obj.n_tasks):
             task = suite_obj.get_task(tid)
             tname = task.name
             if suite == 'libero_object' and tname in SEALED_SOURCE_TASKS:
                 continue
             assert_clean_task_unsealed(suite, tname)
+            if task.language.strip().lower() in SEALED_TASK_STRINGS:
+                raise ValueError('Reserved instruction')
             bddl_file = str(ev.LIB / 'bddl_files' / task.problem_folder / task.bddl_file)
             init_states = suite_obj.get_task_init_states(tid)
             env = OffScreenRenderEnv(

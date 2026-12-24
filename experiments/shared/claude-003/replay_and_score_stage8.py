@@ -31,8 +31,10 @@ from replay_and_score import (  # noqa: E402
 from scoring import score_quartet  # noqa: E402
 
 
-def replay_arm_group(args_tuple):
+def replay_arm_group(args_tuple, *, scope=None):
     work_str, arm, task_id, init_idx = args_tuple
+    if arm.startswith('prefix_') and scope is None:
+        raise ValueError('Stage 8B requires scoped replay')
     os.environ['CUDA_VISIBLE_DEVICES'] = ''
     work = Path(work_str)
     sys.path.insert(0, str(SHARED / 'codex-010'))
@@ -43,7 +45,7 @@ def replay_arm_group(args_tuple):
     raw_dir = work / arm / 'raw'
     doc = json.loads((raw_dir / f'{stem}.raw.json').read_bytes())
     assert doc['arm'] == arm and doc['task_id'] == task_id and doc['init'] == init_idx
-    task_name, seed, cell_specs = load_diag_group(work, task_id, init_idx)
+    task_name, seed, cell_specs = load_diag_group(work, task_id, init_idx, scope=scope)
     assert doc['source_task'] == task_name and doc['seed'] == seed
 
     probes = CORE_PROBES if init_idx <= 2 else EXT_PROBES
@@ -51,7 +53,11 @@ def replay_arm_group(args_tuple):
     public_cells = []
     try:
         with np.load(raw_dir / f'{stem}.npz', allow_pickle=False) as arc:
-            for cell in CELLS:
+            assert set(doc['cells']) == set(cell_specs)
+            if scope is not None:
+                assert doc['schema'] == 'stage8b-scoped-raw-v1'
+                assert set(arc.files) == {f'{c}__{p}' for c in cell_specs for p in probes}
+            for cell in cell_specs:
                 _, _, _, o7, o11, _ = cell_specs[cell]
                 c_doc = doc['cells'][cell]
                 arm_res = {}
@@ -113,11 +119,15 @@ def replay_arm_group(args_tuple):
     finally:
         env.close()
 
-    for a_cell, b_cell in ((public_cells[0], public_cells[1]), (public_cells[2], public_cells[3])):
-        for key in ('initial', 'inputs'):
-            assert a_cell['arms']['E0'][key] == b_cell['arms']['E0'][key]
-
-    q_e0 = score_quartet({c['cell']: c['arms']['E0']['first_grasp'] for c in public_cells})
+    q_e0 = None
+    if len(public_cells) == len(CELLS):
+        for a_cell, b_cell in ((public_cells[0], public_cells[1]), (public_cells[2], public_cells[3])):
+            for key in ('initial', 'inputs'):
+                assert a_cell['arms']['E0'][key] == b_cell['arms']['E0'][key]
+        q_e0 = score_quartet({c['cell']: c['arms']['E0']['first_grasp'] for c in public_cells})
+    else:
+        assert scope is not None and task_id == 3
+        assert [c['cell'] for c in public_cells] == ['original_A', 'swapped_A']
     return dict(
         arm=arm,
         task_id=task_id,

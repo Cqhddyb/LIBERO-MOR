@@ -107,21 +107,24 @@ def load_smolvla(checkpoint_dir: Path, horizon: int):
     return pol
 
 
-def load_diag_group(work: Path, task_id: int, init_idx: int):
+def load_diag_group(work: Path, task_id: int, init_idx: int, *, scope=None):
     _, ev, _, _, _ = _sim()
     assert_diagnostic_scope(task_id, init_idx)
-    table = ev.read(ev.BASE / 'physical_v1.csv')
-    tasks = sorted({r['source_task'] for r in table})
-    task_name = tasks[task_id]
+    if scope is None:
+        table = ev.read(ev.BASE / 'physical_v1.csv')
+        tasks = sorted({r['source_task'] for r in table})
+        task_name = tasks[task_id]
+        rows = {r['cell']: r for r in table if ev.key(r)[:2] == (task_name, init_idx)}
+        cells, all_refs = CELLS, ev.refs()
+    else:
+        task_name, rows, cells, all_refs = scope(ev.BASE, task_id, init_idx)
     assert task_name not in SEALED_SOURCE_TASKS
     seed = 60100 + 100 * task_id + init_idx
-    rows = {r['cell']: r for r in table if ev.key(r)[:2] == (task_name, init_idx)}
-    assert set(rows) == set(CELLS)
+    assert cells and set(rows) == set(cells) <= set(CELLS)
     for cell, row in rows.items():
         assert row['split'] == 'diagnostic' and row['physics'] == 'witnessed'
         assert row['target'] == row[cell[-1]]
 
-    all_refs = ev.refs()
     source_states, _ = ev.read_source(task_name, rows['original_A'])
     source_vec = source_states[init_idx]
     old007_doc = json.loads((SHARED / f'codex-007/diagnostic/oft-{task_id}-{init_idx}.json').read_bytes())
@@ -141,7 +144,7 @@ def load_diag_group(work: Path, task_id: int, init_idx: int):
         npz_path = next((p for p in npz_candidates if p.is_file()), None)
         assert npz_path is not None, f'Missing oracle drop archive for {task_id}:{init_idx}'
         with np.load(npz_path, allow_pickle=False) as arc:
-            for cell in CELLS:
+            for cell in cells:
                 prefix = arc[cell][:130].copy()
                 old = old011_rows[cell]
                 for t in (36, 110, 130):
@@ -149,7 +152,7 @@ def load_diag_group(work: Path, task_id: int, init_idx: int):
                 prefixes[cell] = prefix
 
     specs = {}
-    for cell in CELLS:
+    for cell in cells:
         row = rows[cell]
         ref = all_refs[task_name, init_idx, cell.split('_')[0]]
         specs[cell] = (row, ref, source_vec, old007_rows[cell], old011_rows.get(cell), prefixes.get(cell))
@@ -263,7 +266,9 @@ def run_diag_arm(env, cell_spec, vectors, policy, seed: int, arm_probe: str, pro
     )
 
 
-def run_diagnostic_mode(args) -> int:
+def run_diagnostic_mode(args, *, scope=None) -> int:
+    if args.arm.startswith('prefix_') and scope is None:
+        raise ValueError('Stage 8B requires the scoped evaluation entry point')
     Observer, ev, oracle, pixels, _ = _sim()
     gpu = os.environ['CUDA_VISIBLE_DEVICES']
     assert gpu.isdigit() and gpu == os.environ['MUJOCO_EGL_DEVICE_ID']
@@ -292,7 +297,7 @@ def run_diagnostic_mode(args) -> int:
 
     with np.load(trusted, allow_pickle=False) as vectors:
         for t_id, idx, stem in pending:
-            task_name, seed, cell_specs = load_diag_group(work, t_id, idx)
+            task_name, seed, cell_specs = load_diag_group(work, t_id, idx, scope=scope)
             probes = CORE_PROBES if idx <= 2 else EXT_PROBES
             scratch = Path(tempfile.mkdtemp(dir=raw_dir, prefix=f'incomplete-{stem}-'))
             archive = {}
@@ -312,7 +317,7 @@ def run_diagnostic_mode(args) -> int:
                 render_gpu_device_id=int(gpu),
             )
             try:
-                for cell in CELLS:
+                for cell in cell_specs:
                     row = cell_specs[cell][0]
                     arms_out = {}
                     for probe_name in probes:
@@ -327,13 +332,13 @@ def run_diagnostic_mode(args) -> int:
                         B=row['B'],
                         arms=arms_out,
                     )
-                e0_ok = sum(1 for c in CELLS if cells_out[c]['arms']['E0']['first_grasp'] == c[-1])
-                print(f'[{args.arm} gpu-{gpu}] {stem} probes={list(probes)} e0_first_grasp_correct={e0_ok}/4', flush=True)
+                e0_ok = sum(1 for c in cell_specs if cells_out[c]['arms']['E0']['first_grasp'] == c[-1])
+                print(f'[{args.arm} gpu-{gpu}] {stem} probes={list(probes)} e0_first_grasp_correct={e0_ok}/{len(cell_specs)}', flush=True)
             finally:
                 env.close()
 
             doc = dict(
-                schema='claude-003-stage8-raw-v1',
+                schema='claude-003-stage8-raw-v1' if scope is None else 'stage8b-scoped-raw-v1',
                 arm=args.arm,
                 backbone='lerobot/smolvla_libero',
                 weights_sha256=weights_sha,
