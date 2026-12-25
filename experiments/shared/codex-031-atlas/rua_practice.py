@@ -99,6 +99,11 @@ def practice(c,views,controls,ask):
 
 def freeze(order,rows):
     need(len(rows)==2 and [r['key'] for r in rows]==[Practice(order,s).key for s in (0,1)],'cross-order memory')
+    return form_note(order,rows)
+
+
+def form_note(order,rows):
+    # Only after the host has derived both practice records from the chosen branches.
     lines=['Earlier practice log. Original instruction: '+bank.ORDER[order]]
     evidence=[]
     for s,r in enumerate(rows):
