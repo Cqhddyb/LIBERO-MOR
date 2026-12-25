@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import attempt_change_witness
 import change_witness
 import core_recount
 import external_projection as external
@@ -18,6 +19,7 @@ import rule_controls as rules
 import vla_diag_route as route
 import vla_diag_route_opportunities as opportunities
 from vla_diag_attempts import attempt_report
+from vla_diag_attempt_changes import report as attempt_changes
 from vla_diag_binding import binding_report
 from vla_diag_compare import compare_panels, verified
 from vla_diag_report import report
@@ -183,10 +185,14 @@ def supplemental(tag,doc,external_doc):
         core_recount.check(record['base'],reports[arm]['card'],reports[arm]['stages'])
         bundles[arm] = reports[arm]['card'],motion.unpack(record,arm)[1]
         motion_witness.check(record,attempt_report(*bundles[arm]))
+    motion_pins = {}
     for left,right in motion.panel.PAIRS:
         binding = binding_report(*bundles[right],before=bundles[left])
         core_recount.check_binding(doc['policies'][right]['base'],binding,doc['policies'][left]['base'])
+        motion_pins[left+'-to-'+right] = attempt_change_witness.check(
+            doc['policies'][left],doc['policies'][right],attempt_changes(bundles[left],bundles[right]))
     return {k:dict(matched=v['common'],clean=v['by_probe']['s0']['strict'],comparison_sha256=pins[k],
+                   motion_changes_sha256=motion_pins[k],
                    swap_gains_by_clean=v['by_probe'][change_witness.SWAP]['probe_by_clean_before_after']['01'])
             for k,v in changes.items()}
 

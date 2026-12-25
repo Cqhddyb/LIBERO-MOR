@@ -131,6 +131,22 @@ Use a complete four-file self-check directory. The command verifies it before co
 2. **Target occurrences.** Count each transported target once per episode. Any same-attempt path takes precedence. Without one, `later_different_attempt` means at least one clear on a different grasp after a carry, even if another clear came earlier. Otherwise all clears came before the first carry, or none occurred. `path_only_on_later_carry` is a subset of same-attempt paths: the first carried attempt did not clear, a later carried attempt did. It is not a confirmed recovery.
 3. **Episodes.** Each episode contributes once to the path-by-endpoint table, even with multiple targets or repeated grasps. `some_targets` means at least one but not every requested target has a path. The bundled original request succeeds without a same-attempt path; the rebound request has a path but loses strict success. Do not use path completion to replace the strict score or infer intentional release.
 
+### Where did motion change on the same requests?
+
+```sh
+# Two complete runs of the same split, both recorded with --motion:
+python scripts/vla_diag.py attempts --before outputs/baseline --out outputs/new --markdown
+# Public example, no simulation or checkpoint:
+D=experiments/shared/codex-030-benchmark-execution
+python "$D/motion_projection.py" changes --report attempt-changes-markdown --pair zero-to-A0D1
+```
+
+This compares two verified runs. Without `--before` the command still reports attempts on one run. Without motion on both sides, paired motion is `not_observed`. Only common requests with identical handovers, targets and horizons contribute. NC and untested probes are listed separately. Check environment and adapter compatibility yourself.
+
+The unit is one **episode**, even with several targets. Read the second table as the deepest milestone **every** requested target reached in the new run. `Missing touch` means at least one target was never touched. `Touch` means all were touched but not all were stably grasped. A carry and its three clear frames must belong to the same grasp of the same target. Attempts on different targets need not coincide. The events neither gate strict success nor establish intent. Use the single-run table to check relocation censoring and forced-opening overlap.
+
+Without `--markdown`, inspect `by_probe.s0.all.lost.before_by_after`: rows are baseline milestones and columns are new milestones. The four outcomes `kept`, `lost`, `gained`, `neither` concern **terminal strict success**. Rates use the size of that outcome group, not the whole probe. `lost_grasp` counts a transition from stable grasps on all targets to missing at least one; it is a subset of `missing_grasp_after`. `strict_then_lost_after` instead counts earlier strict windows lost within the new run. A group with no requests has null rates. See the [worked comparison](../experiments/shared/codex-030-benchmark-execution/README.md#where-did-the-lost-clean-successes-stop-05g-post-hoc).
+
 ## 7. Separate development track: did choosing a different tool help?
 
 ```sh

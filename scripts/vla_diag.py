@@ -455,8 +455,8 @@ def main():
         view = sub.add_parser(name, help=description)
         view.add_argument('--out', required=True, type=Path)
         view.add_argument('--markdown', action='store_true', help='Show compact tables instead of JSON')
-        if name == 'binding':
-            view.add_argument('--before', type=Path, help='Compare against a matched Core run')
+        if name in ('binding', 'attempts'):
+            view.add_argument('--before', type=Path, help='Compare against a matched self-check')
     compare = sub.add_parser('compare', help='Paired outcomes and regressions on common self-check IDs')
     compare.add_argument('--before', required=True, type=Path)
     compare.add_argument('--after', required=True, type=Path)
@@ -466,16 +466,18 @@ def main():
     args = p.parse_args()
     if args.cmd in ('sensors', 'attempts', 'binding'):
         from vla_diag_compare import verified
-        options = {}
-        if args.cmd == 'attempts':
+        if args.cmd == 'attempts' and args.before:
+            from vla_diag_attempt_changes import report, render
+            data = report(verified(args.before), verified(args.out))
+        elif args.cmd == 'attempts':
             from vla_diag_attempts import attempt_report as build, render
+            data = build(*verified(args.out))
         elif args.cmd == 'binding':
             from vla_diag_binding import binding_report as build, render
-            if args.before:
-                options['before'] = verified(args.before)
+            data = build(*verified(args.out), before=verified(args.before) if args.before else None)
         else:
             from vla_diag_sensors import sensor_report as build, render
-        data = build(*verified(args.out), **options)
+            data = build(*verified(args.out))
         if args.markdown:
             print(render(data), end='')
         else:

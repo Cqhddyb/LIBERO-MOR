@@ -161,12 +161,17 @@ if __name__=='__main__':
     parser.add_argument('--private',type=Path,help='Export only after verification; never overwrite')
     parser.add_argument('--report',choices=['card','motion','stages','changes','all','markdown',
                                            'sensors','sensors-markdown','attempts','attempts-markdown',
+                                           'attempt-changes','attempt-changes-markdown',
                                            'binding','binding-markdown'])
     parser.add_argument('--pair',choices=[a+'-to-'+b for a,b in panel.PAIRS],
-                        help='Required for changes with markdown, binding or binding-markdown')
+                        help='Required for changes with markdown, binding or paired motion reports')
     args = parser.parse_args()
-    if bool(args.pair)!=(args.mode=='changes' and args.report in ('markdown','binding','binding-markdown')):
-        parser.error('Pass --pair for changes with markdown, binding or binding-markdown only')
+    paired_motion = args.report in ('attempt-changes','attempt-changes-markdown')
+    if paired_motion and args.mode!='changes':
+        parser.error('Paired motion needs two instrumented runs; 03 was not instrumented')
+    if bool(args.pair)!=(args.mode=='changes' and (paired_motion or args.report in
+                                                 ('markdown','binding','binding-markdown'))):
+        parser.error('Pass --pair only for changes with markdown, binding or paired motion reports')
     paired = args.mode=='changes'
     path = args.projection or HERE/('policy_changes.json' if paired else 'motion_core.json')
     if paired:
@@ -182,16 +187,22 @@ if __name__=='__main__':
             f.write(raw+'\n')
     document = json.loads(path.read_bytes())
     reports = rebuild(document)
-    if args.report in ('binding','binding-markdown'):
-        from vla_diag_binding import binding_report, render
+    if paired_motion or args.report in ('binding','binding-markdown'):
         if paired:
             left,right = args.pair.split('-to-')
             old = reports[left]['card'],unpack(document['policies'][left],left)[1]
-            data = binding_report(reports[right]['card'],unpack(document['policies'][right],right)[1],old)
+            new = reports[right]['card'],unpack(document['policies'][right],right)[1]
         else:
             old,_,rows = base.unpack(prior)
-            data = binding_report(reports['repeat']['card'],unpack(document,'repeat')[1],(old,rows))
-        if args.report=='binding-markdown':
+            old = old,rows
+            new = reports['repeat']['card'],unpack(document,'repeat')[1]
+        if paired_motion:
+            from vla_diag_attempt_changes import report, render
+            data = report(old,new)
+        else:
+            from vla_diag_binding import binding_report, render
+            data = binding_report(*new,before=old)
+        if args.report.endswith('-markdown'):
             print(render(data),end='')
         else:
             print(json.dumps(data,sort_keys=True,indent=2,allow_nan=False))

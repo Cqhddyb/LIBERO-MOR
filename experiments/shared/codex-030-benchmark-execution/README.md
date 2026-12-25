@@ -356,6 +356,31 @@ The columns below always follow **zero / A0D0 / A0D1**, with 560 matched request
 - **Binding:** On 25 complete quartets, in order original A, original B, swapped A, swapped B, correct first-object counts were `[20,3,0,12]`, `[0,0,3,0]`, `[4,0,1,0]`. Strict counts were `[18,0,0,3]`, then all zeros in both updates. No quartet had four correct first choices or four strict endpoints. Both updates lost all 18 successful clean anchors for this subset. Two of the three lost swapped-B successes also lost clean. With no new swapped-B successes, clean loss **conditional on gaining swapped B** is undefined, not zero.
 - **Recovery:** Of 40 slip requests per version, confirmed drops, regrasp, relift and terminal strict after a drop numbered `[33,23,23,16]`, `[5,3,3,0]`, `[7,6,6,0]`. Restricting to drops confirmed on both sides of each comparison leaves five per pair. Each update went from 2/5 to 0/5 relative to zero; comparing updates gives 0/5 to 0/5. These small intersections are not the unconditional rate.
 
+### Where did the lost clean successes stop? (05g, post hoc)
+
+On the same 100 clean starts, both updates lost many successes **before stable grasp of all targets**. The table conditions on losing terminal strict success. A new grasp gap means all targets had stable grasps before, but at least one lacked a stable grasp after. The last column contains six exclusive counts on the new run: missing touch on at least one target, touch only, grasp, lift, transport, and carry with three clear frames. All but the first require every target to reach the milestone. The single- and multiple-target rows partition the all-target-count row.
+
+| Update vs zero | Targets | Losses / starts | New grasp gap / losses | Last common milestone after update |
+|---|---|---:|---:|---|
+| A0D0 | All | 52/100 | 47/52 | 36, 11, 1, 0, 4, 0 |
+| A0D0 | Single | 47/90 | 42/47 | 31, 11, 1, 0, 4, 0 |
+| A0D0 | Multiple | 5/10 | 5/5 | 5, 0, 0, 0, 0, 0 |
+| A0D1 | All | 50/100 | 46/50 | 30, 16, 2, 0, 2, 0 |
+| A0D1 | Single | 45/90 | 41/45 | 25, 16, 2, 0, 2, 0 |
+| A0D1 | Multiple | 5/10 | 5/5 | 5, 0, 0, 0, 0, 0 |
+
+On neither set of losses did a new run reach a strict window and then lose it, or preserve a complete path on every target. Neither update gained any clean endpoints over zero. A0D1 gained two over A0D0, losing none. Both gains were on single-target tasks with transport but no same-attempt clearance on A0D1. A complete path is not required for success. An empty gain or loss group has undefined rates. These comparisons reuse 09b, not new trials; they do not explain why grasps disappeared.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+for pair in zero-to-A0D0 zero-to-A0D1 A0D0-to-A0D1; do
+    python "$d/motion_projection.py" changes --report attempt-changes-markdown --pair "$pair"
+    python "$d/motion_projection.py" changes --report attempt-changes --pair "$pair" | python -I -S "$d/attempt_change_witness.py" "$pair"
+done
+```
+
+The [self-service command](../../../docs/vla_diag_quickstart.md#where-did-motion-change-on-the-same-requests) and the public projection produced identical paired tables. The [second implementation](attempt_change_witness.py) intersects sets of manifest indices from compact columns and checks each cell, including empty groups. It does not reconstruct raw trajectories.
+
 ### What the projections verify
 
 Use [the self-service comparison](../../../docs/vla_diag_quickstart.md) on **your own** two complete bundles. The following study-specific projections are just a way to reproduce the example **after** private verification without redistributing full ledgers. They are not inputs to the private `verify` command.
