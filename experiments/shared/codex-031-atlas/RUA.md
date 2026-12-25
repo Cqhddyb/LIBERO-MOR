@@ -151,3 +151,15 @@ After the common pick the host issues the update, then the worker chooses the ro
 | Two single demonstrations | 8/8 | 0/8 | 0/8 | 8/16 | 8/8 |
 
 Qwen3-VL-2B-Instruct made 96 distinct decisions on CPU BF16 (two unscored warmups and four synthetic gate calls excluded). No invalid or cached exam responses. In each arm it selected each route eight times and always acted on the **original** allocation. It declared DONE on every terminal view. Neither demonstration arm changed the correctness of any matched decision. This identifies a behavioral failure to implement this wording of the revision and a completion-reporting problem. It does not separate ignoring the update from misunderstanding the relational instruction, prove that training cannot help, or measure execution throughput.
+
+## AT09k · Does the form of the revision matter?
+
+`python experiments/shared/codex-031-atlas/explicit_update.py --verify experiments/shared/codex-031-atlas/explicit_update.json` checks the [32 new decisions](explicit_update.json) and the 16 reused no-demonstration cells. This exploratory contrast was registered after observing AT09j. It changes only the update sentence and compares two semantically equivalent orders of explicit destination assignments. Same model, CPU profile, prior orders, views, action options and scoring.
+
+| Revision | KEEP | SWAP | Requested basket for pudding on SWAP | Said DONE on SWAP | SWAP correct and declared DONE |
+|---|---:|---:|---:|---:|---:|
+| Relative (reused) | 8/8 | 0/8 | 4/8 | 8/8 | 0/8 |
+| Explicit, pudding first | 8/8 | 6/8 | 6/8 | 5/8 | 5/8 |
+| Explicit, cream cheese first | 8/8 | 4/8 | 8/8 | 0/8 | 0/8 |
+
+The two explicit orders agreed on 14/16 route choices. The cream-cheese-first revision elicited **BASKET and FAILED every time destinations changed**, even on the four successful branches. Its zero false-DONE count does not mean it can recognize success. The no-demo worker can implement some explicit corrections, contradicting a blanket claim that it never uses updates. These probes cannot determine whether the cause is training, architecture or prompting. No inference about the official ASPIRE policy follows.
