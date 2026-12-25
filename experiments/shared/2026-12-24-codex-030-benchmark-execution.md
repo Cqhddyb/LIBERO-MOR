@@ -588,3 +588,8 @@
 - 已推送核对预登记 `fe33f0a`。新增[独立四格核算](codex-030-benchmark-execution/factor_binding_witness.py)与[可读卡](codex-030-benchmark-execution/factor_card.py)，接入[统一验收](codex-030-benchmark-execution/acceptance.py)。沿用 07e 独立训练绑定与拟合键生成，按 3×10 的验证网格以集合交并复核。复用了 Core 独立复算器的纯集合运算；Core 自身仍要求 5×5 起点，不改原首抓编码或分母。另在 [README](codex-030-benchmark-execution/README.md) 更正 05d 确已重跑物理、但不新增独立样本。
 - [合成测试](codex-030-benchmark-execution/test_factor_card.py) 4/4：在同一来源互换两个起点的换位请求，原位与换位的首抓边际及各自分类均不变，联合表却变化，旧表被拒绝。更改拟合/哨兵读数不改变四格核算；缺块、错误 run 或权重、改写来源/终局和归因标签均拒绝。合成 CLI 卡保留拟合失败和受影响的 `not_identified`。030 全套 177/177；`acceptance.py --available` 通过十组，严格模式仅因 07c 未发布按预期退出 2。
 - 12:40:22+08:00，07c4 三路各 43/44/44 条新 CPU verified，均未退出。**上述检查使用合成输入或已发布的其他面板，不是 07c 效果。** 真实全组通过原验证后，另运行 `factor_binding.py | factor_binding_witness.py` 与 `factor_card.py`；卡只读转录，不代替公开投影指纹或私有回放。
+
+## 2026-12-25T12:54:46+08:00 | Codex | 13a 预登记：外部用户离线验收是否依赖未提交的工作目录？
+
+- 已同步 `11e0f01`，07c4 仅查状态，等全组验收。本步不运行任何策略实测或新统计分析。仅从已提交 Git 对象取**具名白名单**上的公开 Python 模块、冻结 Core 清单、三个公开两例夹具及已发布的小型收据，重建到临时空目录。禁整库导出，不收集模拟器任务目录、原始私有文件、模型或场景；与论文匿名包分开，不改正文和总览。
+- 从临时目录用同一 Python、禁用 CUDA、移除外部 `PYTHONPATH`，执行快速入门示例适配器 `check`（560 计划、NC 0、物理 0）、029 固定双例 `verify` 以及 030 `acceptance.py --json`，核对干净副本与同提交工作树的规范化 JSON 一致。白名单缺项、非普通文件、额外归档成员、命令失败、摘要不符均不算通过；只有已登记未发布整组可显式 `--available`。07c 仍须真实收据全齐后另交并重验严格模式；不得复制未提交投影或将此工程检查当作独立物理证据。若依赖缺项保留记录，仅补入允许的公开文件。
