@@ -59,6 +59,22 @@ reset, independent replay and scoring.
    to a registered intervention. Results stay in the RUA table and never enter
    the native VLA leaderboard.
 
+### 2026-12-26 amendment: AT11-B1 worker availability gate
+
+The official RoboRSIBench policy tree is still unavailable locally. To keep the
+RUA path moving without changing that evidence boundary, AT11-B1 will run the
+already pinned Qwen3-VL-2B worker through the existing external JSONL IPC gate on
+an allowed idle GPU. This is only a real model/worker availability and
+determinism gate for the lower-level RUA bridge. It is **not** an official
+ASPIRE policy run, does not pass AT11-C, and produces no physical or model score.
+
+The source checkpoint remains pinned to revision
+`89644892e4d85e24eaac8bacfd4f463576704203` and the exact
+`model.safetensors` byte size/hash already recorded by AT09aa. The worker sees
+only the existing synthetic IPC packets; no simulator, scorer, hidden labels or
+sealed tasks are exposed. The AT11-C physical pilot remains blocked until a real
+ASPIRE policy tree and its manually started service-health receipts are present.
+
 ### Planned outputs
 
 - `experiments/shared/codex-033-rua-aspire/aspire_external.py`
