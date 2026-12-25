@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 
 import numpy as np
 
@@ -17,6 +16,7 @@ from vla_diag import encode as packet,contract
 
 PROTOCOL = 'AT08l-tbd-wire-gate-v1'
 ENTRY = HERE/'tbd_external.py'
+ADAPTER = 'c5fd15b77ef0df0c3f1da74ebea8734ea8b160d43daedbbeee0d370cb427412d'
 TESTS = ('base','reset','proprio','wrist','language','external')
 
 
@@ -34,7 +34,13 @@ def inputs(tag):
 
 def identity():
     adapter.check_files()
-    return sha(ENTRY.read_bytes().replace(b'\r\n',b'\n'))
+    need(sha(ENTRY.read_bytes().replace(b'\r\n',b'\n'))==ADAPTER,'implementation drift')
+    return ADAPTER
+
+
+def handshake(info,raw):
+    need(sha(raw.replace(b'\r\n',b'\n'))==ADAPTER,'changed implementation')
+    need(info==dict(interface=adapter.INTERFACE,file_sha256=sha(raw)),'handshake drift')
 
 
 def report(rows):
@@ -59,7 +65,7 @@ def run(root,gpu,python,deps):
         os.environ['ATLAS_POLICY_DEVICE'] = os.environ['CUDA_VISIBLE_DEVICES']
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
         with policy_worker(ENTRY,python,deps) as client:
-            need(client.info==dict(interface=adapter.INTERFACE,file_sha256=identity()),'handshake drift')
+            handshake(client.info,ENTRY.read_bytes())
             for tag in TESTS:
                 obs = inputs(tag)
                 client.reset()

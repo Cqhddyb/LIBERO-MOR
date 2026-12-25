@@ -20,6 +20,14 @@ class Gate(unittest.TestCase):
             with self.assertRaises(ValueError):g.report(rows)
             rows[i]['chunk']=old
 
+    def test_transport_not_identity(self):
+        lf=g.ENTRY.read_bytes().replace(b'\r\n',b'\n')
+        for blob in (lf,lf.replace(b'\n',b'\r\n')):
+            g.handshake(dict(interface=g.adapter.INTERFACE,file_sha256=g.sha(blob)),blob)
+            with self.assertRaises(ValueError):g.handshake(dict(interface=g.adapter.INTERFACE,file_sha256='0'*64),blob)
+        bad=lf+b'# different code\n'
+        with self.assertRaises(ValueError):g.handshake(dict(interface=g.adapter.INTERFACE,file_sha256=g.sha(bad)),bad)
+
     def test_native_not_execution(self):
         cfg=SimpleNamespace(chunk_size=16,n_action_steps=12,n_diffusion_steps=2,latency_timestep=0,
                             max_task_tokens=64,precision='bfloat16',attn_implementation='sdpa')
