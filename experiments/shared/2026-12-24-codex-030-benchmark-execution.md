@@ -548,3 +548,10 @@
 - 09b 已有的三个配对，各 560 请求，私有四文件和公开投影 JSON 与 Markdown 逐字相同。独立标准库复核所有探针、三种目标数分组、四种终局转换的每个 6×6 格；零步→D0、零步→D1、D0→D1 的规范报告摘要依次为 `cec1f9e65c6a49879f8813865565e0cae040f990d20800f4a0479af89ba5bf50`、`1cb06131acc197ea84a99c5363f705f9c3db29d0ed5b3ed028a3fdbdf4cea18c`、`b54227935a78e807708889925bac0b05ea21de6b5cddcf9a6c13bb56454d2374`。未新增物理回合。
 - 在同一批 100 个 clean 起点中，零步→D0 丢失 52、无新增；其中至少一目标未触碰 36、全部触碰但未全部稳定抓持 11，仅至抓持/抬升/运输/同次脱离分别 1/0/4/0。零步→D1 丢失 50、无新增，对应 30/16/2/0/2/0。**原来全部抓稳，更新后至少一个目标未抓稳**分别为 47/52、46/50；仅看单目标为 42/47、41/45，多目标各 5/5。两对丢失中，双方均有所有目标完整运动路径以及新版曾严格后失守均为 0。D0→D1 无丢失，两个新增均为单目标，已运输而未观测到同次三帧脱离，依然严格；路径不作成败门槛。未观察机会的比例为空。这是按终局筛出的描述性联合事件，不能解释为首抓错误率或归因于某种训练史或架构。
 - 新测 6/6（四类终局与全部 36 对运动阶段组合、双目标、跨次脱离、乱序、缺失、NC、交接错配、边际篡改及真实投影），十组回归 237/237，另 028 为 8/8。统一验收九项已通过，05d3、07c3 仍在运行，未采部分效果。
+
+## 2026-12-25T10:54:45+08:00 | Codex | 05d P0-B 外部 Core 运动复测收口并发布
+
+- 05d 在 `5090D-3` 完整退出：`job.exit=0`、`05d EXACT 560`、`mismatches by field {}`；落盘 `560/560` 条 Core 请求。该复测沿用已验收的外部 Core 与同源适配器，只增加运动事件记录，不增加独立物理样本。
+- 私有文件检查、原始字段/交接/终态/分数比较和本地公开投影全部通过。`motion_core.json` SHA-256 为 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`；公开比较 `03-to-repeat` SHA-256 为 `0c91222e1b97a602ce33d871e9b15ce89a2cf087fb91f1c1dc751e2d6943c1cb`，匹配数 `560`，`physics_repeated=false`。
+- 独立 witness 通过：attempts SHA-256 `deb19b2128cf3b41a68d500e55b5e23b781f4a2d1cae08bbc9b4f8080a313c27`；change witness 复核 `matched_per_pair=560` 且 `physics_repeated=false`；独立 Core 计数 SHA-256 `07f6d4d721dc548221002ac5df27464c14232600a6b7dcad077b5ee537a4592c`，与 03 一致。
+- 已将 pin 接入 [统一验收](codex-030-benchmark-execution/acceptance.py)，补充 [README](codex-030-benchmark-execution/README.md) 的复现入口和测试断言。`python -m unittest discover -s experiments/shared/codex-030-benchmark-execution -p 'test_*.py'`：`169/169 OK`；`acceptance.py --available` 现重算十组公开证据。完整验收仍因 07c 未发布而按设计退出 `2`，不提前从 07c 中间结果作统计。

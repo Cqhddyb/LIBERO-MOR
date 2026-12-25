@@ -30,7 +30,7 @@ ARCHIVE = HERE.parent/'stage8b-prefix-complete'
 # Only add a digest after the separate private and local checks agree. Never auto-pin from disk.
 PROJECTIONS = {
     '03': ('external_core.json', '18bd9dbf4eea0400acab71f7468aa215e7835be95550e07372f37002081043af'),
-    '05d': ('motion_core.json', None),
+    '05d': ('motion_core.json', '925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3'),
     '07c': ('factor_projection.json', None),
     '09b': ('policy_changes.json', '78bdfb9f2e45a4d3af8a6a3f3acc982999baa05c543f14edd7a8b1e13c72f5ab'),
 }

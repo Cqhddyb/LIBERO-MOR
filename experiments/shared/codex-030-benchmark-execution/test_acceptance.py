@@ -45,6 +45,9 @@ class PublicChecks(unittest.TestCase):
         self.assertEqual(panels['03']['episodes'],560)
         self.assertEqual(panels['03']['clean'],dict(k=53,n=100,rate=0.53))
         self.assertEqual(panels['03']['task_coverage'],[16,15,12,7,3])
+        self.assertEqual(panels['05d']['matched'],560)
+        self.assertEqual(panels['05d']['status'],'observed')
+        self.assertEqual(panels['05d']['additional_independent_trials'],0)
         clean_pairs = {'zero-to-A0D0':(1,52,0,47), 'zero-to-A0D1':(3,50,0,47),
                        'A0D0-to-A0D1':(1,0,2,97)}
         self.assertEqual(set(panels['09b']),set(clean_pairs))
