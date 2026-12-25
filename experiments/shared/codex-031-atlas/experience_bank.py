@@ -104,11 +104,11 @@ def schedule():
     return jobs,registry
 
 
-def report(rows):
-    _,registry = schedule()
+def verify_views(rows,layouts):
+    need(layouts in (EXAM,(DEMO,)), 'no mixed practice and exam views')
     source = controls()
-    selected = [source[i,g] for i in EXAM for g in ROUTES]
-    need(len(rows)==len(selected)==8,'incomplete observation bank')
+    selected = [source[i,g] for i in layouts for g in ROUTES]
+    need(len(rows)==len(selected)==2*len(layouts),'incomplete observation bank')
     for r,ctrl in zip(rows,selected,strict=True):
         d = ctrl['data']
         need(set(r)=={'control','pick','first','end','before','after'} and r['control']==ctrl['key'] and
@@ -118,6 +118,11 @@ def report(rows):
             need(len(r[name])==2 and all(re.fullmatch('[a-f0-9]{64}',v) for v in r[name]),'camera pair')
     for a,b in zip(rows[::2],rows[1::2],strict=True):
         need(a['before']==b['before'] and a['pick']==b['pick'] and a['after']!=b['after'],'ambiguous observation fork')
+
+
+def report(rows):
+    _,registry = schedule()
+    verify_views(rows,EXAM)
     return dict(registry=registry,rows=rows,summary=dict(exam_cells=48,distinct_orders=2,exam_starts=4,
                 branch_replays=8,matched_rgb_prefixes=4,practice_starts=1,new_policy_calls=0,new_physical_trials=0))
 
