@@ -117,7 +117,8 @@ def verify_cards_and_tables():
             row = provenance.get(model, {})
             need(row.get("card_file") == CARD_FILES[model] and
                  row.get("gate03_passed") is True and
-                 row.get("card_sha256") == sha(path), f"{model}: archive provenance")
+                 row.get("card_sha256") == cards[model].get("card_sha256"),
+                 f"{model}: archive provenance")
         else:
             gate = read(gate_path(model))
             need(gate.get("model_id") == model and gate.get("gate_passed") is True,

@@ -19,7 +19,7 @@ class ReleaseManifest(unittest.TestCase):
                 import os
                 os.chdir(name)
                 card = MODULE.canonical_card(
-                    MODULE.TEN / MODULE.CARD_FILES[MODULE.MODEL_ORDER[0]],
+                    MODULE.card_path(MODULE.MODEL_ORDER[0]),
                     MODULE.MODEL_ORDER[0],
                 )
             finally:
