@@ -4,6 +4,40 @@
 
 **Scope.** AT09a is an independent implementation of a narrow, documented interaction pattern, not a port of ASPIRE or a binary-compatible RoboRSIBench host. It is for trusted evaluator code. Never hand an `Exam`, its callback, simulator, or interpreter to an untrusted policy. Give an isolated worker only copies of approved data; parse bounded structured answers on the host. The interface neither runs generated programs nor grants internet or model gateway access.
 
+## Bring a policy: practice and exam on a fixed decision tree
+
+The [AT09q host](../../../scripts/vla_diag_atlas_rua_tree.py) is a separate, data-only interface. It evaluates routing and completion reports, **not** motor control, arbitrary Python programs, or native ASPIRE. The pose API below is for online interaction, not the two-route replay host.
+
+### Try it from a checkout
+
+With Python 3.10+ and NumPy, from the repository root:
+
+```sh
+python scripts/vla_diag_atlas_rua_tree.py plan
+python scripts/vla_diag_atlas_rua_tree.py self-test
+python scripts/vla_diag_atlas_practice_card.py --check
+```
+
+`self-test` feeds blank views to an intentionally wrong constant policy. It exercises both phases but publishes no score. To try the real response ledger without a simulator, weights, or private images, export it to a **new** folder and run the same verifier:
+
+```sh
+python experiments/shared/codex-031-atlas/external_parity.py --export replay-example
+python scripts/vla_diag_atlas_rua_tree.py verify --receipt replay-example/practice.json
+python scripts/vla_diag_atlas_rua_tree.py verify --receipt replay-example/exam.json --frozen replay-example/practice.json --pin f4de6877785494ae879e629864f2f97b5b441338531e9cd569f99e13c5ce78d7
+```
+
+This imports six practice and 96 exam replies, checks all 64 note deliveries and recovers the same three-arm table for 48 cells. It does not replay the older five-condition comparison or the masking ablation as additional calls. The external host binds its own identity to the user-supplied policy digest. Its ledger pins therefore differ from the original benchmark exports even though prompts, observations and decisions agree.
+
+### Connect a new stateless worker
+
+1. **Local data.** On the trusted host, provide the private artifacts from `practice_views.py --run` and `experience_bank.py --run` with the locked AT09i control directory as `--source`. Each root contains `<control-digest>/before.npy` and `after.npy` with two RGB frames. Public Git includes only the digests. Missing frames or a changed pair are errors, never zero scores. `plan` and `self-test` do not require this data.
+2. **Policy identity.** Compute a 64-character lowercase SHA-256 of your own immutable model, adapter and decoding manifest. Use the same digest in both phases. Run each command under a supervisor with a bidirectional pipe to a fresh, isolated worker. Do not connect one phase's conversation to the next. The host only exchanges data and cannot enforce process isolation on the supervisor's behalf.
+3. **Transport.** For each line of host stdout parse `[stage, prompt, rgb]`. `rgb` is base64 encoding of raw, contiguous `uint8[2,256,256,3]`, front then wrist. Send one JSON line back on host stdin, e.g. `{"answer":"BASKET","output_tokens":3}`. Stage 1 requires PLATE or BASKET, naming the pudding's destination. Stage 3 requires DONE or FAILED. Only a valid route receives the corresponding terminal views. Unknown words are invalid decisions, not retries in the exam. Log to a separate stream. Responses are bounded to 4 KiB and 1–12 reported output tokens. This is not a billing gateway. Set an external timeout, do not give workers access to receipt files or labels, and reset conversation state for **each** independent prompt.
+4. **Practice.** Use `python scripts/vla_diag_atlas_rua_tree.py practice --policy POLICY_SHA --views PRACTICE_ROOT --out NEW_PRACTICE_DIR`. Only failed practice attempts can be revised once. The host emits the canonical practice receipt digest on stderr; record it outside the exam directory **before** exam dispatch.
+5. **Exam.** Use `python scripts/vla_diag_atlas_rua_tree.py exam --policy POLICY_SHA --views EXAM_ROOT --frozen NEW_PRACTICE_DIR/receipt.json --pin PRACTICE_DIGEST --out NEW_EXAM_DIR`. No-note, same-order and opposite-order arms get identical starts and revisions. The worker does not receive hidden geometry, case IDs or exam feedback. Read `arms` in `NEW_EXAM_DIR/receipt.json`. Verify as in the example above with your paths and pin.
+
+This is a developer-facing protocol, not a tamper-proof submission system. Store the policy manifest, pin and logs independently. Verification reconstructs input identities and grading from the ledger; it cannot attest to the worker's weights, honesty about token usage, or absence of outside memory. Never count a new ledger as new physical trajectories.
+
 ## Inspect the results without a simulator
 
 - [Practice and feedback card](practice_card.md): `python scripts/vla_diag_atlas_practice_card.py --check` audits revisions, note reads and a matched feedback-label ablation.
