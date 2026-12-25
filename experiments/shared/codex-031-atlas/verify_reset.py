@@ -8,12 +8,8 @@ from bank_audit import HERE, need, sha
 from native_reset import BRANCHES, PROTOCOL, summarize
 
 
-def verify(doc):
-    need(set(doc)=={'protocol','bank_sha256','stack','parsed','branch_order','summary','rows'},'header')
-    need(doc['protocol']==PROTOCOL and doc['bank_sha256']==json.loads((HERE/'candidate.json').read_bytes())['manifest_sha256'], 'input drift')
-    need(doc['stack']['mujoco']=='3.4.0' and doc['stack']['robosuite']=='1.4.1', 'simulation')
-    need(doc['parsed']==5400 and doc['branch_order']==list(BRANCHES),'parser count or assignments')
-    for row in doc['rows']:
+def check_fields(rows):
+    for row in rows:
         need(set(row)=={'start_id','branches'} and len(row['branches'])==2,'record fields')
         for b in row['branches']:
             if 'exception' in b:
@@ -26,6 +22,14 @@ def verify(doc):
             for field,n in [('moving',5),('off_surface',5),('true_predicates',4)]:
                 need(b[field]==sorted(set(b[field])) and all(type(i) is int and 0<=i<n for i in b[field]),field)
             need(all(0<=a<c<5 for a,c in b['contact']), 'contact index')
+
+
+def verify(doc):
+    need(set(doc)=={'protocol','bank_sha256','stack','parsed','branch_order','summary','rows'},'header')
+    need(doc['protocol']==PROTOCOL and doc['bank_sha256']==json.loads((HERE/'candidate.json').read_bytes())['manifest_sha256'], 'input drift')
+    need(doc['stack']['mujoco']=='3.4.0' and doc['stack']['robosuite']=='1.4.1', 'simulation')
+    need(doc['parsed']==5400 and doc['branch_order']==list(BRANCHES),'parser count or assignments')
+    check_fields(doc['rows'])
     need(summarize(doc['rows'])==doc['summary'],'summary drift')
     return doc['summary']
 
