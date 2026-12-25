@@ -86,10 +86,17 @@ def worker_environment(base=None):
     return env
 
 
+def runtime_executable(path):
+    """Validate a runtime path without resolving a venv symlink to system Python."""
+    path = Path(path).absolute()
+    need(path.is_file(), "worker runtime missing")
+    return path
+
+
 def run(args):
     worker = args.worker.resolve(strict=True)
     checkpoint = args.checkpoint.resolve(strict=True)
-    python = args.python.resolve(strict=True)
+    python = runtime_executable(args.python)
     need(worker.name == "agent_worker.py", "unexpected worker entrypoint")
     need(checkpoint.is_dir() and python.is_file(), "worker assets missing")
     need(type(args.gpu) is int and args.gpu >= 0, "invalid GPU")

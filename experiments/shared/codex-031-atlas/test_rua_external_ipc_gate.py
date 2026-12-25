@@ -10,6 +10,12 @@ import rua_external_ipc_gate as gate
 
 
 class ExternalIpcGate(unittest.TestCase):
+    def test_runtime_executable_preserves_path_spelling(self):
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "runtime-python"
+            path.write_bytes(b"runtime")
+            self.assertEqual(gate.runtime_executable(path), path.absolute())
+
     def test_worker_environment_preserves_runtime_loader_paths(self):
         env = gate.worker_environment({
             "PATH": "/bin",
