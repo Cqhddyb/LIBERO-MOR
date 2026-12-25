@@ -124,3 +124,27 @@ reported as compatibility, not as RUA capability.
   `model_scores = 0`. Direct worker startup diagnostics and warmups are not
   benchmark calls and are excluded from all reported counts. This no-go status
   does not authorize AT11-C or any physical RUA claim.
+
+## 2026-12-25 | official surface audit and adapter completion
+
+The RoboRSIBench ASPIRE documentation was checked against the adapter's
+normalized receipt protocol. The reusable boundary is now explicit and
+audited: `Policy(BasePolicy)`, atomic `api.policy_available_keys` reads,
+`plan_ee`/`plan_motion`, `navigation.map`, `robot.get_state`, bounded
+`action`/`robot.move_joints` receipts, `policy.record`, `request.status`, the
+Playground/Exam declaration lifecycle, and separated gateway/policy usage
+ledgers. Declaration parameters (`seed_mode`, `generation`, `reason`, and
+`declaration_source`) are retained rather than discarded; an adapter-sourced
+fallback declaration cannot be counted as autonomous success.
+
+The following tests pass after the audit:
+
+- `codex-033-rua-aspire`: `9/9`;
+- existing `codex-031-atlas` ASPIRE surface + compatibility suites: `12/12`;
+- module self-test: passed with `physical_trials = 0` and `model_scores = 0`.
+
+This remains a compatibility milestone only. The official policy tree, its
+manually started SAM3/Contact-GraspNet service-health receipts, a real worker
+IPC pass, and a trusted-host Playground -> frozen-skill -> Exam physical pilot
+are still required before AT11-C. No ASPIRE task, service, or synthetic trace
+is admitted to a native VLA denominator or reported as RUA capability.

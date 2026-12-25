@@ -57,6 +57,38 @@ class AspireExternal(unittest.TestCase):
         with self.assertRaises(ValueError):
             a.validate_event(event, phase="exam", available_keys=[])
 
+    def test_documented_auxiliary_api_events_are_audited(self):
+        events = [
+            {"op": "navigation.map", "frame": 1, "status": "returned",
+             "observation_ref": "obs:1"},
+            {"op": "robot.get_state", "frame": 1, "status": "returned",
+             "observation_ref": "obs:1"},
+            {"op": "robot.move_joints", "frame": 1, "requested_steps": 2,
+             "admitted_steps": 2, "executed_steps": 2, "charged_steps": 2,
+             "budget_before": 10, "budget_after": 8, "status": "executed",
+             "observation_ref": "obs:2"},
+            {"op": "policy.record", "frame": 2, "kind": "verification",
+             "status": "recorded"},
+            {"op": "request.status", "frame": 2, "request_id": "req:1",
+             "status": "completed", "execution_state": "executed",
+             "executed_steps": 2},
+        ]
+        for event in events:
+            self.assertTrue(a.validate_event(event, phase="exam",
+                                              available_keys=[]))
+
+    def test_declaration_parameters_and_adapter_source_are_explicit(self):
+        self.assertTrue(a.validate_event({
+            "op": "done", "seed_mode": "same",
+            "include_settled_attempt": False,
+            "reason": "verified from public evidence",
+            "declaration_source": "agent",
+        }, phase="exam", available_keys=[]))
+        self.assertTrue(a.validate_event({
+            "op": "finish", "generation": 2, "status": "give_up",
+            "reason": "adapter timeout", "declaration_source": "adapter",
+        }, phase="playground", available_keys=[]))
+
     def test_model_usage_rejects_double_count_and_wrong_method(self):
         row = lambda call_id, method, source: {
             "call_id": call_id, "method": method, "source": source,

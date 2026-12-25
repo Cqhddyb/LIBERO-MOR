@@ -45,3 +45,30 @@ worker must pass the separate IPC gate and then a trusted-host physical pilot.
 The resulting RUA card will report strict/strict20, tolerant progress,
 intervention recovery, real-clock wait, Pace, model/service usage and all
 independent replay hashes in a separate RUA table.
+
+## Documented ASPIRE surface covered by this adapter
+
+The adapter now audits the public RoboRSIBench surface needed by a real
+`Policy(BasePolicy)` worker:
+
+- atomic `api.read` permission decisions and observation references;
+- `api.robot.plan_ee`, `api.robot.plan_motion`, `api.navigation.map`, and
+  `api.robot.get_state` as host-owned, no-hidden-state receipts;
+- `api.action` and `api.robot.move_joints` with requested/admitted/executed/
+  charged step arithmetic;
+- `api.policy.record` and `api.request.status` as non-scoring audit events;
+- Playground-only reset/submit/finish and Exam single-attempt declarations,
+  including `seed_mode`, `generation`, `reason`, and `declaration_source`;
+- `api.model.open`/`coding`/`call`/`responses` versus policy-side
+  `api.model.request`/`begin`/`report` ledgers with unique call IDs.
+
+This is an interface adapter, not a native ASPIRE runtime. The benchmark host
+still owns the LIBERO observation snapshot, action admission, physical Check,
+strict/strict20 scoring, replay, and denominator. ASPIRE's BEHAVIOR-1K scene
+bank, official scores, third-party service processes, and arbitrary generated
+program execution are not imported into the native VLA table.
+
+The documented service policy remains manual and external: the evaluator may
+verify `ports.json` and record health evidence, but it does not start or mutate
+SAM3 or Contact-GraspNet. A package gate or IPC handshake alone never produces
+a RUA capability score.

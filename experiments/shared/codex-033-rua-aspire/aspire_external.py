@@ -29,8 +29,22 @@ REQUIRED_SERVICES = ("contact_graspnet", "sam3")
 SERVICE_START_POLICY = "manual_external_host_only"
 OBSERVATION_KEYS = tuple(surface.OBSERVATION_KEYS)
 PHASES = ("playground", "exam")
-OPS = ("read", "plan_ee", "plan_motion", "action", "done", "give_up",
-       "reset", "submit", "finish")
+OPS = (
+    "read",
+    "plan_ee",
+    "plan_motion",
+    "navigation.map",
+    "robot.get_state",
+    "robot.move_joints",
+    "action",
+    "policy.record",
+    "request.status",
+    "done",
+    "give_up",
+    "reset",
+    "submit",
+    "finish",
+)
 EXAM_FORBIDDEN_OPS = {"reset", "submit", "finish"}
 USAGE_SOURCES = ("gateway", "policy")
 USAGE_METHODS = {
@@ -100,7 +114,12 @@ def host_contract():
             "api.read": "authorized VLA-Diag frame snapshot",
             "api.robot.plan_ee": "host planner; plan receipt only",
             "api.robot.plan_motion": "host planner; plan receipt only",
+            "api.navigation.map": "authorized navigation snapshot; no hidden map state",
+            "api.robot.get_state": "authorized robot/action-group snapshot",
+            "api.robot.move_joints": "bounded joint target routed through host action receipt",
             "api.action": "bounded host action with actual execution receipt",
+            "api.policy.record": "audit-only program/verification evidence; no score effect",
+            "api.request.status": "host receipt query; no action replay",
             "api.done/api.give_up": "declaration; independent Check decides success",
             "api.reset": "Playground-only retry and fresh current-scene receipt",
             "api.submit": "Playground-only session close after settled attempt",
@@ -206,6 +225,60 @@ def _common_event(event, phase):
     return op
 
 
+def _validate_optional_declaration_fields(event, *, allow_seed=True,
+                                          allow_generation=False,
+                                          allow_status=False):
+    """Validate optional ASPIRE declaration parameters without hiding them."""
+    allowed = {"op", "reason", "declaration_source"}
+    if allow_seed:
+        allowed.update({"seed_mode", "include_settled_attempt"})
+    if allow_generation:
+        allowed.add("generation")
+    if allow_status:
+        allowed.add("status")
+    need(set(event) <= allowed, "invalid declaration fields")
+    if "seed_mode" in event:
+        need(event["seed_mode"] in ("same", "random"), "invalid seed mode")
+    if "include_settled_attempt" in event:
+        need(type(event["include_settled_attempt"]) is bool,
+             "invalid settled-attempt flag")
+    if "generation" in event:
+        need(type(event["generation"]) is int and event["generation"] >= 0,
+             "invalid generation")
+    if "status" in event:
+        need(event["status"] in (None, "done", "give_up"),
+             "invalid submission status")
+    if "reason" in event:
+        need(event["reason"] is None or
+             (type(event["reason"]) is str and event["reason"]),
+             "invalid declaration reason")
+    if "declaration_source" in event:
+        need(event["declaration_source"] in ("agent", "adapter"),
+             "invalid declaration source")
+
+
+def _validate_action_receipt(event):
+    expected = {"op", "frame", "requested_steps", "admitted_steps",
+                "executed_steps", "charged_steps", "budget_before",
+                "budget_after", "status", "observation_ref"}
+    need(set(event) == expected, "invalid action event fields")
+    _frame(event["frame"])
+    for key in ("requested_steps", "admitted_steps", "executed_steps",
+                "charged_steps", "budget_before", "budget_after"):
+        need(type(event[key]) is int and not isinstance(event[key], bool)
+             and event[key] >= 0, f"invalid action count: {key}")
+    need(event["admitted_steps"] <= event["requested_steps"] and
+         event["executed_steps"] <= event["admitted_steps"] and
+         event["charged_steps"] == event["executed_steps"] and
+         event["budget_after"] == event["budget_before"] - event["charged_steps"],
+         "action budget arithmetic drift")
+    need(event["status"] in ("executed", "partially_executed", "not_executed"),
+         "invalid action status")
+    need(event["observation_ref"] is None or
+         (type(event["observation_ref"]) is str and event["observation_ref"]),
+         "invalid action reference")
+
+
 def validate_event(event, *, phase, available_keys):
     """Validate one normalized receipt event from a real ASPIRE worker."""
     op = _common_event(event, phase)
@@ -231,36 +304,47 @@ def validate_event(event, *, phase, available_keys):
         need(event["observation_ref"] is None or
              (type(event["observation_ref"]) is str and event["observation_ref"]),
              "invalid planning reference")
-    elif op == "action":
-        expected = {"op", "frame", "requested_steps", "admitted_steps",
-                    "executed_steps", "charged_steps", "budget_before",
-                    "budget_after", "status", "observation_ref"}
-        need(set(event) == expected, "invalid action event fields")
+    elif op in ("action", "robot.move_joints"):
+        _validate_action_receipt(event)
+    elif op in ("navigation.map", "robot.get_state"):
+        expected = {"op", "frame", "status", "observation_ref"}
+        need(set(event) == expected, "invalid snapshot event fields")
         _frame(event["frame"])
-        for key in ("requested_steps", "admitted_steps", "executed_steps",
-                    "charged_steps", "budget_before", "budget_after"):
-            need(type(event[key]) is int and not isinstance(event[key], bool)
-                 and event[key] >= 0, f"invalid action count: {key}")
-        need(event["admitted_steps"] <= event["requested_steps"] and
-             event["executed_steps"] <= event["admitted_steps"] and
-             event["charged_steps"] == event["executed_steps"] and
-             event["budget_after"] == event["budget_before"] - event["charged_steps"],
-             "action budget arithmetic drift")
-        need(event["status"] in ("executed", "partially_executed", "not_executed"),
-             "invalid action status")
+        need(event["status"] in ("returned", "failed"),
+             "invalid snapshot status")
         need(event["observation_ref"] is None or
              (type(event["observation_ref"]) is str and event["observation_ref"]),
-             "invalid action reference")
+             "invalid snapshot reference")
+    elif op == "policy.record":
+        expected = {"op", "frame", "kind", "status"}
+        need(set(event) == expected, "invalid policy record event fields")
+        _frame(event["frame"])
+        need(event["kind"] in ("program", "verification"),
+             "invalid policy record kind")
+        need(event["status"] in ("recorded", "failed"),
+             "invalid policy record status")
+    elif op == "request.status":
+        expected = {"op", "frame", "request_id", "status",
+                    "execution_state", "executed_steps"}
+        need(set(event) == expected, "invalid request status event fields")
+        _frame(event["frame"])
+        need(type(event["request_id"]) is str and event["request_id"],
+             "invalid request id")
+        need(event["status"] in ("pending", "completed", "expired", "unknown"),
+             "invalid request status")
+        need(event["execution_state"] in (
+            "executed", "partially_executed", "not_executed", "unknown", None),
+             "invalid execution state")
+        need(event["executed_steps"] is None or
+             (type(event["executed_steps"]) is int and event["executed_steps"] >= 0),
+             "invalid confirmed steps")
     elif op in ("done", "give_up"):
-        need(set(event) == {"op"}, "invalid declaration event fields")
+        _validate_optional_declaration_fields(event)
     elif op == "reset":
-        need(set(event) == {"op", "generation"}, "invalid reset event fields")
-        need(type(event["generation"]) is int and event["generation"] >= 0,
-             "invalid reset generation")
+        _validate_optional_declaration_fields(event, allow_generation=True)
     else:
-        need(set(event) == {"op", "generation"}, "invalid submission event fields")
-        need(type(event["generation"]) is int and event["generation"] >= 0,
-             "invalid submission generation")
+        _validate_optional_declaration_fields(
+            event, allow_seed=False, allow_generation=True, allow_status=True)
     return True
 
 
@@ -321,8 +405,10 @@ def validate_trace(trace, *, manifest):
     check = trace["independent_check"]
     need(type(check) is dict and type(check.get("passed")) is bool,
          "missing independent Check")
+    declaration_source = trace["events"][-1].get("declaration_source", "agent")
     need(trace["autonomous_success"] is
-         (trace["declaration"] == "done" and check["passed"]),
+         (trace["declaration"] == "done" and check["passed"] and
+          declaration_source == "agent"),
          "autonomous success rule drift")
     validate_model_usage(trace["model_usage"])
     timing = trace["timing"]
