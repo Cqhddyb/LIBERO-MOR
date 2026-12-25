@@ -57,3 +57,7 @@ The [receipt](pose_controls.json) contains 20 distinct action and state digests 
 | Both destinations achievable, wrong destination excluded | 10/10 pairs |
 
 The two branches pick up the same box and then diverge. Under **this controller**, choosing the destination can change the result. This rules out physical impossibility for these specific transfers. It does not show that a nonprivileged worker can estimate object poses, select the tool or recover from a disturbance. Do not append these runs to a model table or count them as independent new scenes.
+
+## AT09c: public-channel fixtures for the enhanced tool track
+
+`python experiments/shared/codex-031-atlas/calibrated_views.py --verify experiments/shared/codex-031-atlas/calibrated_views.json` recounts five handovers and ten [paired observations](calibrated_views.json). Each camera was sampled twice without stepping. The separate [sensor publisher](../../../scripts/vla_diag_atlas_rgbd.py) exports uint8 color, float32 axial depth in metres, pinhole intrinsics, optical-to-world transform, and measured robot pose/fingers. Pixel centres start at `(0,0)` top left. Never pass object states, IDs or masks. The Mesa version uses only visual geometry and a verified llvmpipe software device. It is **not** the original two-RGB GPU profile. A tiny projection round-trip residual tests arithmetic, not the accuracy of any predicted object centre. Only start 1 was made available for visual-tool development; these are still development scenes, not a new blind split.
