@@ -108,3 +108,7 @@ Across three surfaces, two cabinet styles and two bystanders, the candidate bank
 ## AT08c · Why the reset hash must travel with the result
 
 `python experiments/shared/codex-031-atlas/host_parity.py --verify experiments/shared/codex-031-atlas/host_parity.json` rechecks the [cross-host receipt](host_parity.json). All 18 Linux reconstructions passed their local reset gate; **none** had a bit-identical trace or final state to Windows, even with matching package versions. This is not a measurement of the size of the discrepancy. Never silently substitute matching seeds for matching states or treat an environment mismatch as a policy failure.
+
+## AT08e · A host-local development fixture, not a portable leaderboard
+
+`python experiments/shared/codex-031-atlas/linux_camera.py --verify experiments/shared/codex-031-atlas/linux_camera.json` checks the [five-start receipt](linux_camera.json). CPU and EGL matched across opposite assignments on this host. Their 256² camera hashes and segmentation counts matched in the two rendered branches. Start 1 did **not** match the other Linux host. Replay or re-establish the gate on the deployment stack before pooling results. AT08d recorded a partial asset list: include the robosuite `models/assets/base.xml` fixture as specified in AT08e-r1. The legacy data, split and leaderboard are not inputs.
