@@ -1,0 +1,14 @@
+{
+  "arenas": 4,
+  "manifest_sha256": "e2c3d04e29535422dc631e8c48255d54ddda679d232d6393ccd81932dc4239b8",
+  "matched_starts": 900,
+  "policy_runs": 0,
+  "protocol": "AT01-scene-bank-v1",
+  "requests": 5400,
+  "scene_graphs": 180,
+  "scene_tasks": 1080,
+  "scope": "Syntax, uniqueness and balance only. Not proof of physical feasibility or model performance.",
+  "semantic_goals": 210,
+  "status": "candidate",
+  "verified_physical_starts": 0
+}

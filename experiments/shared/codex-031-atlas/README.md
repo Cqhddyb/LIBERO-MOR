@@ -1,0 +1,20 @@
+# VLA-Diag Atlas · full-process transfer extension
+
+[Experiment registry and status](../2026-12-25-codex-031-atlas.md) · [frozen Core quickstart](../../../docs/vla_diag_quickstart.md) · [prior ten-policy audit](../codex-024-b3/README.md)
+
+## AT01 · Inspect the candidate task bank (Python 3.10+, standard library)
+
+From the repository root, use fresh paths for the two exports:
+
+```sh
+python experiments/shared/codex-031-atlas/bank_audit.py
+python scripts/vla_diag_atlas.py scenes
+python scripts/vla_diag_atlas.py export --scene kitchen--butter--red_coffee_mug --init 1 --goal ar-bp --out example-request
+python scripts/vla_diag_atlas.py manifest --out candidate.jsonl
+```
+
+`ar-bp` means **put the butter in the wooden tray and the red coffee mug on the plate**. These are simultaneous goal predicates, not a prescribed temporal order. `ap-br` reverses the destinations while keeping the requested objects. `ap`, `ar`, `bp`, `br` request just one object. `p` always denotes the plate; `r` denotes the basket or the wooden tray. The bystander mug is never a target. A policy must **not** receive `request.json`, source IDs, `slots_mm`, predicates, region geometry or any other privileged state.
+
+The four first layouts form a target-slot × receiver-slot cross; the fifth varies positions. A scene graph is the joint work surface, pair of manipulable categories, two receivers and a bystander. It is **not** a new room mesh. The 4 arena types and 45 pairs yield 180 graphs. The same graph under six assignments gives 1,080 scene tasks. Collapsing across contexts leaves 30 single and 180 conjunctive semantic goals (210 total). The 900 reset specifications give 5,400 clean request specifications; multiple requests per start are dependent, not independent trials. The [digest](candidate.json) binds the exact JSONL stream, including generated BDDL hashes and seeds.
+
+This is a **candidate** bank. `bank_audit.py` independently parses each generated specification and checks matched assignments, references and coverage. It does not prove that an item is reachable or that a model has never seen it. Fixed BDDL regions alone are not exact simulator snapshots. Do not reuse historical scores, mix with Core, or count planned perturbations as executed runs.
