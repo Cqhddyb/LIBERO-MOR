@@ -157,3 +157,22 @@ python "$d/robot_witness.py" --verify "$d/witnesses.json"
 This is an evaluator-only **privileged positive control**, not a benchmark agent. At the smallest screened layout in 20 of the 180 scene graphs, the same controller tried both opposed assignments. Each run executed 560 physical ticks without resetting between placements. Each package must independently be held bilaterally for ≥3 ticks, lifted ≥30 mm and transported ≥100 mm while grasped. The last ten samples must have both correct predicates and direct receiver contacts, neither wrong predicate, and no monitored finger contact. An independent process replayed the actual commands and checked the full state and event digests in all 40 cases. `--verify` recounts compact [receipts](witnesses.json); it does not regenerate the private trajectories.
 
 Both objects were transported in 40/40 runs, but only 38/40 passed the terminal checks (main, kitchen, living: 10/10 each; study: 8/10). At least one assignment was witnessed in 20/20 graphs, both in 18/20. These 38 scene–task pairs represent 20 distinct predicate sets when arena is ignored. A failed control is not an impossibility certificate. Do not infer that all starts or all tasks in a witnessed scene are solvable.
+
+## AT02f · Physical coverage of the dual-transfer bank
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/dual_census.py" --verify "$d/dual_census.json"
+```
+
+[New rows and combined ledger](dual_census.json) · [40 reused pilot rows](witnesses.json) · [Registry and exclusions](../2026-12-25-codex-031-atlas.md). The verifier rebuilds the key set, checks disjointness and recounts both files. Run `--run NEW_PRIVATE_DIR --workers 4` instead to execute just the 320 nonpilot cases on the original physical stack. Never dispatch the pilot again as part of that command.
+
+| Workspace | Matched dual assignments with a physical witness |
+|---|---:|
+| Main | 89/90 |
+| Kitchen | 90/90 |
+| Living | 89/90 |
+| Study | 80/90 |
+| Combined | 348/360 |
+
+The split is 38/40 pilot and 310/320 additional. All 360 attempts achieved both carries and passed independent action replay. Twelve failed the final placement-plus-support check. Strict20 passed on 345/345 eligible follow-ups, not 360/360. All 180 scene graphs have a witness, 168 have witnesses for both assignments. Removing the workspace but retaining the receiver type leaves 180 distinct predicate sets with at least one witness. `summary.witnesses` enumerates the exact `(scene, layout, goal)` triples. This positive control uses privileged initial geometry and one screened layout per graph. It does not establish feasibility at every start, describe a learned policy, certify the single-object bank, or establish more distinct worlds than another benchmark.
