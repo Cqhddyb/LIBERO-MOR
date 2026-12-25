@@ -104,3 +104,7 @@ Across three surfaces, two cabinet styles and two bystanders, the candidate bank
 ## AT03b · Fixture start coverage, not policy scores
 
 `python experiments/shared/codex-031-atlas/fixture_census.py --verify experiments/shared/codex-031-atlas/fixture_census.json` checks the [468 additional measurements](fixture_census.json) plus the locked 12 pilot rows. The 290/480 passing starts retain 236/240 scene endpoints and 376/384 scene programs. Their shared physical definitions correspond to 708 single and 836 ordered requests, **not** independent physical trials. All 190 rejected starts violated the requested initial joint state by handover. Neither a stable final pose nor failure of the opposite predicate implies that a joint started in the required state. The `eligible_ids` list only certifies this reset gate.
+
+## AT08c · Why the reset hash must travel with the result
+
+`python experiments/shared/codex-031-atlas/host_parity.py --verify experiments/shared/codex-031-atlas/host_parity.json` rechecks the [cross-host receipt](host_parity.json). All 18 Linux reconstructions passed their local reset gate; **none** had a bit-identical trace or final state to Windows, even with matching package versions. This is not a measurement of the size of the discrepancy. Never silently substitute matching seeds for matching states or treat an environment mismatch as a policy failure.
