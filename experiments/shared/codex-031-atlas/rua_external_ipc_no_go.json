@@ -1,0 +1,34 @@
+{
+  "protocol": "atlas-rua-external-worker-ipc-v1",
+  "status": "no_go",
+  "valid_model_calls": 0,
+  "physical_trials": 0,
+  "model_scores": 0,
+  "attempts": [
+    {
+      "run": "AT09aa-r1",
+      "host": "Pro6000D-3",
+      "status": "no_go",
+      "reason": "CUDA cuInit failed before worker handshake"
+    },
+    {
+      "run": "AT09aa-r2",
+      "host": "H20-96-2",
+      "status": "no_go",
+      "reason": "all eight GPUs occupied by another process group before launch"
+    },
+    {
+      "run": "AT09aa-r3",
+      "host": "Pro6000D-2",
+      "status": "no_go",
+      "reason": "nvidia-smi-free GPU 3 PCI bus was absent from CUDA enumeration"
+    }
+  ],
+  "asset_checks": {
+    "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "model_safetensors_bytes": 4255140312,
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "official_compatibility": false
+}
