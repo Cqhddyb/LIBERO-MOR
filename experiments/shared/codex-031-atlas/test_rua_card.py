@@ -35,6 +35,17 @@ class Card(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unmatched'):
             card.section(self.rows,wrong)
 
+    def test_destination_table(self):
+        matrix = card.destinations(self.rows)
+        self.assertEqual(matrix['switch']['PLATE'],dict(PLATE=0,BASKET=1,INVALID=0))
+        self.assertEqual(matrix['keep']['PLATE'],dict(PLATE=1,BASKET=0,INVALID=0))
+        self.assertEqual(matrix,card.destinations(self.rows[::2]))
+        invalid = deepcopy(self.rows[:1])
+        invalid[0]['online']['decisions'][1]['reply']['choice'] = 'INVALID'
+        self.assertEqual(card.destinations(invalid)['keep']['BASKET']['INVALID'],1)
+        with self.assertRaisesRegex(ValueError,'inconsistent'):
+            card.destinations(invalid+self.rows)
+
     def test_empty_opportunity(self):
         p = card.section(self.rows[2:4],self.inv[1:2])
         self.assertEqual(p['release']['eligible'],card.ratio(0,1))

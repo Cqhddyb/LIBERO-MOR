@@ -38,6 +38,22 @@ def stage_accuracy(rows, stage, valid):
     return dict(requests=ratio(sum(incoming.values()),len(incoming)), cells=ratio(successes,len(rows)))
 
 
+def destinations(rows):
+    """Descriptive cross-tab, added after seeing AT09f. Do not count the two fault siblings twice."""
+    seen = {}
+    options = live.wire.OPTIONS[1]
+    matrix = {update:{goal:{answer:0 for answer in (*options,'INVALID')} for goal in options}
+              for update in ('keep','switch')}
+    for row in rows:
+        reply = row['online']['decisions'][1]['reply']
+        goal = options['pr'.index(row['goal'][1])]
+        cell = ('switch' if row['switch'] else 'keep', goal, reply['choice'])
+        need(seen.setdefault(reply['query'],cell) == cell, 'inconsistent routing request')
+    for update, goal, answer in seen.values():
+        matrix[update][goal][answer] += 1
+    return matrix
+
+
 def task_group(rows):
     c = live.count(rows)
     n = len(rows)
@@ -57,7 +73,8 @@ def section(rows, inventory):
     paired = [c for c in inventory if c['reason'] == 'eligible']
     cp = len(paired)
     recoverable = [c for c in paired if not c['outcomes']['original']['strict'] and c['outcomes']['RETRY']['strict']]
-    valid = lambda r: live.wire.OPTIONS[1]['pr'.index(r['goal'][1])]
+    def valid(r):
+        return live.wire.OPTIONS[1]['pr'.index(r['goal'][1])]
     route = {name:stage_accuracy([r for r in rows if r['switch'] == changed],1,valid)
              for name,changed in (('keep',False),('switch',True))}
     route['any'] = stage_accuracy(rows,1,valid)
@@ -92,7 +109,7 @@ def section(rows, inventory):
         costs[k] = sum(r['online']['clock']['full'][k] for r in rows)
     return dict(starts=sorted({r['init'] for r in rows}), groups=groups, routing=route, tools=tools,
                 invalid_format=ratio(sum(r['choice']=='INVALID' for r in fresh),len(fresh)),
-                declaration=terminal, release=metrics, clock=costs)
+                declaration=terminal, release=metrics, clock=costs, destination_table=destinations(rows))
 
 
 def load(filename, recount):
@@ -154,6 +171,11 @@ def markdown(doc):
     for k,title in [('sim_s','Simulated action time'),('wall_s','Action wall time'),('blocked_s','Blocked in action loop'),
                     ('post_s','Final observation and declaration'),('declaration_wait_s','Of which: declaration wait')]:
         line(title,lambda x:f"{x['clock'][k]:.3f} s")
+    lines.extend(['', '### Destination choices, pooled over distinct requests (post-hoc)', '',
+                  '| User update | Required | Chose plate | Chose basket | Invalid |', '|---|---|---:|---:|---:|'])
+    for update, matrix in doc['panels']['combined']['destination_table'].items():
+        for goal, replies in matrix.items():
+            lines.append(f"| {update} | {goal} | {replies['PLATE']} | {replies['BASKET']} | {replies['INVALID']} |")
     lines.extend(['',f"{doc['primary']} primary trials. {doc['new_forced']} additional CPU branches, never counted as agent episodes. "
                   'A natural tool choice is reused rather than simulated twice. A rescue requires the same state and action prefix through tick 240.',
                   '', 'A declaration is not a physical verdict. A format violation is not a legal tool choice. Empty denominators are undefined.',
