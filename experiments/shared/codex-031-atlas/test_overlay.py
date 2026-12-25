@@ -10,7 +10,7 @@ class OverlayTests(unittest.TestCase):
     def test_roles(self):
         rt = stage.rt
         with stage.overlay():
-            for name in [stage.SIM+'robosuite/models/assets/robots/panda/robot.xml',
+            for name in [stage.SIM+'robosuite/models/assets/base.xml',stage.SIM+'robosuite/models/assets/robots/panda/robot.xml',
                          stage.SIM+'numpy/array.py',stage.SIM+'numba/core/utils.py',
                          stage.SIM+'cv2/core.so',stage.SIM+'skimage/__init__.py',
                          stage.DIST+'lerobot/processor/base.py',rt.ASSETS+stage.SCENE[0]]:

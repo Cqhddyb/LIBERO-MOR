@@ -42,7 +42,7 @@ def owner(name):
     pkg = rel.split('/')[0].split('-')[0]
     if rel.startswith('robosuite/models/assets/'):
         asset = rel.removeprefix('robosuite/models/assets/')
-        if not asset.startswith(SUITE_MESH):
+        if asset != 'base.xml' and not asset.startswith(SUITE_MESH):
             return None
     if pkg in ('numba','llvmlite'):
         return 'jit'
