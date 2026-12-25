@@ -4,6 +4,13 @@
 
 **Scope.** AT09a is an independent implementation of a narrow, documented interaction pattern, not a port of ASPIRE or a binary-compatible RoboRSIBench host. It is for trusted evaluator code. Never hand an `Exam`, its callback, simulator, or interpreter to an untrusted policy. Give an isolated worker only copies of approved data; parse bounded structured answers on the host. The interface neither runs generated programs nor grants internet or model gateway access.
 
+## Inspect the results without a simulator
+
+- [Online agent card](rua_card.md): `python scripts/vla_diag_atlas_rua_card.py --check` verifies 40 real interactions and 18 extra recovery controls.
+- [Two-package decision card](experience_card.md): `python scripts/vla_diag_atlas_experience_card.py --check` verifies frozen demonstrations, mid-task language revisions and completion judgments. Use `--json` instead of `--check` for the structured export. These decisions reuse eight physical paths; never append them to the online denominator.
+
+The commands check committed evidence and do not require model weights, simulator assets or GPU access. They cannot reproduce private action streams from their hashes.
+
 ## How to attach one decision
 
 From the repository root run `python -m unittest discover -s experiments/shared/codex-031-atlas -p test_rua.py` (Python 3.10+, NumPy). The host builds `Exam(instruction, raw_observation, step, budget=280)`. `step` takes one normalized float32 OSC command and returns the next raw LIBERO observation. Use the following pattern in a trusted adapter:
@@ -28,11 +35,11 @@ async def move_once(api, choose):
 - The host enforces a fixed budget and an explicit same-frame decision basis. Querying status cannot replay a command. A step callback can fail after moving; its confirmed prefix is a lower bound, `executed_steps` is unknown, further actions are forbidden. A declaration ends interaction but cannot confer success. Independent physical scoring and any post-stop holds belong to the evaluation runner.
 - Missing: official socket protocol and `BasePolicy` runtime, retained historical frames, joint trajectories, navigation, calibrated RGB-D, planning services, code execution, external gateway billing and persistent skills. Do not advertise native ASPIRE support. Its documented observation path needs camera calibration and depth; SAM3 and Contact-GraspNet need separately provisioned services. Treat a richer sensor/tool profile as a **separate track**, not the VLA input-matched table.
 
-## Proposed comparison, not an executed result
+## Original protocol sketch and remaining comparisons
 
 First establish that two different tools can change the outcome at an identical decision prefix. Report available opportunities and both-branches-fail separately. Compare a real multi-turn policy to the same policy without feedback and to forced alternatives. Count primary trajectories once. Charge separate action, wall, blocked, inference/tool and practice budgets. Compare physical `strict` first, then `done AND strict`, false completion, missed completion, successful retries and harmless versus disruptive contact. Do not convert an unobserved opportunity to an error.
 
-For a later experience experiment, freeze a new disjoint Atlas development split before practice. On the **same** evaluation tasks and starts compare (1) no practice, (2) same-task practice on other starts, (3) prerequisite-only practice, e.g. two one-object transfers before a dual assignment. Do not allow examination-time writes, reset, or other seeds' histories; pin and verify manifests of skills, logged reads and actual calls. Report training exposure separately: no agent practice is not proof that pretraining omitted the task. This proposal does not authorize any historical sealed task.
+AT09j below tests supplied, frozen demonstrations. For a later autonomous practice experiment, freeze a new disjoint Atlas development split before practice. On the **same** evaluation tasks and starts compare (1) no practice, (2) same-task practice on other starts, (3) prerequisite-only practice, e.g. two one-object transfers before a dual assignment. Do not allow examination-time writes, reset, or other seeds' histories; pin and verify manifests of skills, logged reads and actual calls. Report training exposure separately: no agent practice is not proof that pretraining omitted the task. This proposal does not authorize any historical sealed task.
 
 ## Source mapping
 

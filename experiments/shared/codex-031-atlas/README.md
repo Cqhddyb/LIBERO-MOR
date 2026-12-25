@@ -179,4 +179,4 @@ The split is 38/40 pilot and 310/320 additional. All 360 attempts achieved both 
 
 ## AT09i–j · What changes after a demonstration?
 
-[Visual skill composition and paired demonstration results](RUA.md#at09i--can-the-visual-skills-be-composed) · [48 matched decisions](experience_exam.json). The three experience arms each achieved 8/16, but all eight preserved allocations and none of the eight swaps were correct per arm. The eight verified physical paths were reused. No ASPIRE, training-transfer or fresh-trajectory claim is made.
+[Paired RUA diagnostic card](experience_card.md) · [Visual skill composition and paired demonstration results](RUA.md#at09i--can-the-visual-skills-be-composed) · [48 matched decisions](experience_exam.json). The three experience arms each achieved 8/16, but all eight preserved allocations and none of the eight swaps were correct per arm. The eight verified physical paths were reused. No ASPIRE, training-transfer or fresh-trajectory claim is made.
