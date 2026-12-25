@@ -6,6 +6,7 @@
 
 ## Inspect the results without a simulator
 
+- [Practice and feedback card](practice_card.md): `python scripts/vla_diag_atlas_practice_card.py --check` audits revisions, note reads and a matched feedback-label ablation.
 - [Online agent card](rua_card.md): `python scripts/vla_diag_atlas_rua_card.py --check` verifies 40 real interactions and 18 extra recovery controls.
 - [Two-package decision card](experience_card.md): `python scripts/vla_diag_atlas_experience_card.py --check` verifies frozen demonstrations, mid-task language revisions and completion judgments. Use `--json` instead of `--check` for the structured export. These decisions reuse eight physical paths; never append them to the online denominator.
 
@@ -33,7 +34,7 @@ async def move_once(api, choose):
 - Public streams are `[1,256,256,3]` uint8, rotated 180° once like the Atlas external adapter. Permission is checked before returning any element of a batch. A read reference fixes its field set. Forward only current, episode-local references. No exam seed, simulator state, object pose, truth, goal progress or reward is sent.
 - Atlas offers one `right_ee` pose: absolute world metres, unit `qw qx qy qz`, opening 0 closed or 1 open. Readback is continuous, not a valid binary target by default. Intermediate targets are rejected. Both sensed and requested positions are translated by `(0,0,1)` m before 022 applies OSC feedback. The conversion reorders to `xyzw`, maps closed/open to `+1/-1` and executes 1–20 control ticks at 20 Hz. This is **not** a collision-checked IK path. The controller reaching the requested pose is not implied by a completed receipt.
 - The host enforces a fixed budget and an explicit same-frame decision basis. Querying status cannot replay a command. A step callback can fail after moving; its confirmed prefix is a lower bound, `executed_steps` is unknown, further actions are forbidden. A declaration ends interaction but cannot confer success. Independent physical scoring and any post-stop holds belong to the evaluation runner.
-- Missing: official socket protocol and `BasePolicy` runtime, retained historical frames, joint trajectories, navigation, calibrated RGB-D, planning services, code execution, external gateway billing and persistent skills. Do not advertise native ASPIRE support. Its documented observation path needs camera calibration and depth; SAM3 and Contact-GraspNet need separately provisioned services. Treat a richer sensor/tool profile as a **separate track**, not the VLA input-matched table.
+- Missing: official socket protocol and `BasePolicy` runtime, retained historical frames, joint trajectories, navigation, calibrated RGB-D **inside the pose API**, planning services, code execution, external gateway billing and executable skill inheritance. AT09c publishes a separate calibrated observation profile; AT09n freezes text notes, not executable skills. Do not advertise native ASPIRE support. Its documented observation path needs camera calibration and depth; SAM3 and Contact-GraspNet need separately provisioned services. Treat a richer sensor/tool profile as a **separate track**, not the VLA input-matched table.
 
 ## Original protocol sketch and remaining comparisons
 
@@ -170,3 +171,13 @@ Qwen3-VL-2B-Instruct made 96 distinct decisions on CPU BF16 (two unscored warmup
 | Explicit, cream cheese first | 8/8 | 4/8 | 8/8 | 0/8 | 0/8 |
 
 The two explicit orders agreed on 14/16 route choices. The cream-cheese-first revision elicited **BASKET and FAILED every time destinations changed**, even on the four successful branches. Its zero false-DONE count does not mean it can recognize success. The no-demo worker can implement some explicit corrections, contradicting a blanket claim that it never uses updates. These probes cannot determine whether the cause is training, architecture or prompting. No inference about the official ASPIRE policy follows.
+
+## AT09m–r · Does a failed attempt help on another layout?
+
+[Practice card](practice_card.md) · [Observation split](practice_views.json) · [Practice logs](rua_practice.json) · [Frozen-history exam](note_exam.json) · [Outcome-label ablation](mask_feedback.json).
+
+The program chooses between exactly two verified continuations. It is **not** writing code. During practice, the 2B worker receives one binary result on failure and may revise once. Each valid route costs 560 equivalent steps including the replayed prefix. The host formats two immutable notes from all attempts, including mistakes. No human correction or answer key is inserted. The first route, retries and all charges are independently recounted. Practice took six calls and used both continuations of layout 1. Neither retry changed the original choice.
+
+The exam uses layouts 0, 2, 3 and 4. It assigns a version based only on the initial order. A different process gets the note text, never the order index, trace ID, check result or a mutable store. Both KEEP and SWAP use the entire same note. Only the selected physical branch supplies terminal images. All reads commit the version ID, prompt hash and input digest. Delivery alone cannot establish that the policy made use of the content.
+
+Compared with the shared no-note baseline, same-order notes corrected three of eight swaps, all toward the basket. Opposite-order notes did not change any choice. Replacing just `PASS` and `FAIL` with `----` erased all three changes. Attempt counts and text length in characters stayed fixed; tokenization need not be identical. Every wrong branch still elicited DONE. The label contrast is exploratory and one-directional, with related layouts in one scene. This does not establish learning a general swap rule, general-purpose skill transfer, training exposure or architectural cause.
