@@ -129,3 +129,12 @@ python "$d/policy_smoke.py" --verify "$d/policy_smoke.json"
 The [receipt](policy_smoke.json) checks a **single start** using SmolVLA-LIBERO. Four clean instructions, one zero control, two actuator/environment interventions, four sensory interventions, two determinate rewrites and two set-valued instructions produced 15 episodes, 420 requests and 15 matching CPU replays. No clean assignment succeeded (0/4), so this scene alone cannot measure a perturbation-induced loss in success. All four sensory interventions changed the delivered input and the action at tick 11. Five gripper closures on `ap` resulted in **no stable target grip**. Gripper activity is not evidence of successful retries.
 
 Full-horizon totals were 65.391 s wall, 210.000 s simulated and 38.149 s blocked. These are measured synchronous evaluation intervals, not the GPU reservation time, a deployment-rate experiment, or an estimate made from RTF. The verifier recomputes the public summary; full simulated replay also requires the private commands, not distributed here. A new physical run requires a compatible host-local reset gate, a fresh directory, dedicated GPU, independent worker interpreter and the pinned model and tokenizer. See the [session](../../../scripts/vla_diag_atlas_session.py) for the interface boundary.
+
+## AT08g · A clean panel without redispatch
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/clean_panel.py" --verify "$d/clean_panel.json"
+```
+
+[The locked roster](clean_schedule.json) reuses exactly four clean AT08f cells. The [report](clean_panel.json) contains only 16 new episode receipts, plus the combined score. One of 20 runs touched and stably gripped the target (layout 4, `br`). Fifteen had extra closing segments but none reacquired a stable grip. Neither strict nor tolerant success occurred on any task. `strict20` is **undefined**, not zero. This one-scene floor does not identify a cause or establish an actionable skill set for a routing agent.
