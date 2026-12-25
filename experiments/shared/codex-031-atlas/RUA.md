@@ -131,3 +131,23 @@ The menu, image profile, prompt, hardware layer, selected object categories and 
 Run `python experiments/shared/codex-031-atlas/visual_composition.py --verify experiments/shared/codex-031-atlas/visual_composition.json` from the repository root. The [ten controls](visual_composition.json) used the five frozen RGB-D predictions from AT09d-r1. No simulator pose entered either skill planner. The host chose which tools to run, so **none of these is an agent success**.
 
 Both arrangements of the two packages passed the two-transfer physical witness in all five layouts (one tool-development layout and four others). Each pair began with identical actions and states for 140 ticks. Each first transfer matched all 280 ticks of its earlier atomic counterpart. Without resetting, both objects met their respective grasp, lift and transport gates and the two placements survived the terminal checks. All ten independent CPU action replays matched. This establishes a decision point with two feasible continuations, not general visual competence or knowledge transfer.
+
+## AT09j · Frozen demonstrations and instruction revisions
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/experience_bank.py" --verify "$d/experience_bank.json"
+python "$d/experience_exam.py" --verify "$d/experience_exam.json"
+```
+
+[Observation and lesson registry](experience_bank.json) · [Decision receipts](experience_exam.json). Inspired by RoboRSIBench's separation of experience sources, **not** an official protocol run. The comparison uses supplied text demonstrations of previously executed public visual tools, not an agent writing or training its own skills. The demonstration was fixed by the original order *before* any update; it contains no evaluation score. A single dual demonstration (560 control ticks) and two isolated prerequisites (280 each) came from layout 1. No demonstration was taken from an exam path. Layouts 0, 2, 3 and 4 each contribute two initial orders crossed with KEEP or SWAP. These are related development examples, not a test of pretraining exposure.
+
+After the common pick the host issues the update, then the worker chooses the route for **both** packages. It sees the front and wrist images at tick 140; only the chosen branch's final images are sent for a separate completion declaration. The host reads the chosen branch's two physical placements against the **updated** order, not its original positive-control label. The two continuations per layout are previously executed and independently verified; there are eight physical paths, **not** 48 new rollouts. Only inference was repeated under changed conditions.
+
+| Experience source | KEEP | SWAP | Both correct for the same original order | Correct overall | False DONE / wrong |
+|---|---:|---:|---:|---:|---:|
+| None | 8/8 | 0/8 | 0/8 | 8/16 | 8/8 |
+| One dual demonstration | 8/8 | 0/8 | 0/8 | 8/16 | 8/8 |
+| Two single demonstrations | 8/8 | 0/8 | 0/8 | 8/16 | 8/8 |
+
+Qwen3-VL-2B-Instruct made 96 distinct decisions on CPU BF16 (two unscored warmups and four synthetic gate calls excluded). No invalid or cached exam responses. In each arm it selected each route eight times and always acted on the **original** allocation. It declared DONE on every terminal view. Neither demonstration arm changed the correctness of any matched decision. This identifies a behavioral failure to implement this wording of the revision and a completion-reporting problem. It does not separate ignoring the update from misunderstanding the relational instruction, prove that training cannot help, or measure execution throughput.

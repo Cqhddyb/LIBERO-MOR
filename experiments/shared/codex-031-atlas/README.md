@@ -176,3 +176,7 @@ python "$d/dual_census.py" --verify "$d/dual_census.json"
 | Combined | 348/360 |
 
 The split is 38/40 pilot and 310/320 additional. All 360 attempts achieved both carries and passed independent action replay. Twelve failed the final placement-plus-support check. Strict20 passed on 345/345 eligible follow-ups, not 360/360. All 180 scene graphs have a witness, 168 have witnesses for both assignments. Removing the workspace but retaining the receiver type leaves 180 distinct predicate sets with at least one witness. `summary.witnesses` enumerates the exact `(scene, layout, goal)` triples. This positive control uses privileged initial geometry and one screened layout per graph. It does not establish feasibility at every start, describe a learned policy, certify the single-object bank, or establish more distinct worlds than another benchmark.
+
+## AT09i–j · What changes after a demonstration?
+
+[Visual skill composition and paired demonstration results](RUA.md#at09i--can-the-visual-skills-be-composed) · [48 matched decisions](experience_exam.json). The three experience arms each achieved 8/16, but all eight preserved allocations and none of the eight swaps were correct per arm. The eight verified physical paths were reused. No ASPIRE, training-transfer or fresh-trajectory claim is made.
