@@ -132,7 +132,7 @@ def report(check,rows):
 
 
 @contextmanager
-def session(entry,runtime,gpu):
+def session(entry,runtime):
     entry = entry.resolve(strict=True)
     need(entry.name=='experience_worker.py' and entry.parent!=HERE,'separate deployment required')
     for name in ('experience_worker.py','agent_worker.py','agent_protocol.py'):
@@ -140,9 +140,9 @@ def session(entry,runtime,gpu):
     env = {k:os.environ[k] for k in ('PATH','HOME','LANG') if k in os.environ}
     env.update(PYTHONPATH=str(runtime/'deps'),PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',
                CUDA_VISIBLE_DEVICES='',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',
-               HF_HOME=str(runtime/'hf'),TRANSFORMERS_VERBOSITY='error',OMP_NUM_THREADS='1',
-               OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
-    argv = [sys.executable,str(entry),'--gpu',str(gpu),'--checkpoint',str(runtime/'qwen')]
+               HF_HOME=str(runtime/'hf'),TRANSFORMERS_VERBOSITY='error',OMP_NUM_THREADS='6',
+               OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='6')
+    argv = [sys.executable,str(entry),'--checkpoint',str(runtime/'qwen')]
     with subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,env=env,cwd=entry.parent) as proc:
         try:
             check = receive(proc.stdout,240)
@@ -168,7 +168,7 @@ def run(args):
     cases,_ = bank.schedule()
     save(root/'lock.json',[key(c) for c in cases])
     rows,cache = [],{}
-    with session(args.worker,args.runtime.resolve(strict=True),args.gpu) as (check,call):
+    with session(args.worker,args.runtime.resolve(strict=True)) as (check,call):
         save(root/'gate.json',check)
         def request(k,text,ref,which):
             rgb = np.load(args.views/ref['control']/(which+'.npy'),allow_pickle=False)
@@ -210,7 +210,6 @@ if __name__=='__main__':
     mode=ap.add_mutually_exclusive_group(required=True)
     for k in ('verify','run'):mode.add_argument('--'+k,type=Path)
     for k in ('worker','runtime','views'):ap.add_argument('--'+k,type=Path)
-    ap.add_argument('--gpu',type=int)
     args=ap.parse_args()
     if args.run: run(args)
     else:

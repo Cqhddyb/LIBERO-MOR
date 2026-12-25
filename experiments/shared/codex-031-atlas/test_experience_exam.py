@@ -55,6 +55,7 @@ class Exam(unittest.TestCase):
             r=reply(k,text,e.worker.rgb_pins(rgb),'INVALID')
             pairs.append([r,r.copy()])
         e.worker.audit(e.worker.INFO,pairs)
+        with self.assertRaises(ValueError): e.worker.audit(dict(e.worker.INFO,device='GPU'),pairs)
         pairs[1][1]['choice']='DONE'
         with self.assertRaises(ValueError): e.worker.audit(e.worker.INFO,pairs)
         with self.assertRaises(ValueError): e.worker.pack(2,'instruction',rgb)
