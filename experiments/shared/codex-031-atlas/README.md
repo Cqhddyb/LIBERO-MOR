@@ -24,3 +24,16 @@ This is a **candidate** bank. `bank_audit.py` independently parses each generate
 `python experiments/shared/codex-031-atlas/verify_reset.py` checks the [paired CPU receipt](reset.json), including the exact roster and per-pair equality. It does not simulate. To run the physical gate, install the reference simulator stack and scene/object assets, and use `python experiments/shared/codex-031-atlas/native_reset.py --out NEW_PRIVATE_DIRECTORY` (CPU only). The handover is after 30 open-gripper, zero-motion ticks at 20 Hz. Inspection uses all frames from tick 20 through 30. The branch index order is `ap-br`, `ar-bp`. Object indices correspond to A, B, plate, second receiver, bystander. Predicate indices are `ap`, `ar`, `bp`, `br`.
 
 The native parser accepted all 5,400 request specifications. AT02a physically checked **20 of 900 starts**: each pair of independent environments gave equal state traces and terminal hashes and all 40 branches met the initial-state checks. This is an initialization check, not an action, reachability or visibility test.
+
+## AT04a · Instruction contrasts and underspecified requests
+
+```sh
+python scripts/vla_diag_atlas_language.py show --scene kitchen--butter--red_coffee_mug --init 1
+python scripts/vla_diag_atlas_language.py show --scene kitchen--butter--red_coffee_mug --init 1 --key correct_target--ap
+python scripts/vla_diag_atlas_language.py manifest --out language-candidates.jsonl
+python experiments/shared/codex-031-atlas/language_audit.py
+```
+
+Each start has 24 additional determinate prompts and 8 set-valued prompts. Clean controls, alternate targets and alternate receivers point back to AT01. A correction is in the original utterance, **not** a mid-execution interruption. Exclusion disambiguates the requested goal; it is not an independent prohibition on all contact. Reversing conjunction order does not prescribe action order. Choices and destinations are mentioned in both orders for underspecified requests. These are matched variants, not additional independent tasks, physical rollouts or human-rated prompts.
+
+`show --key` prints the policy-facing utterance only. Keep the manifest and `Request` on the evaluator side. Call `Request.score` with four observed terminal booleans (`ap, ar, bp, br`). This reports predicate compatibility, not contact-audited SR. For a genuinely set-valued request `determinate_goal_met` is null. A multi-goal hit is shown separately. Only after an explicit question on a preregistered interactive branch may the evaluator issue `confirmation(choice)` and pass the corresponding choice to `score(…, asked=True, clarified=choice)`. Never grade a single ambiguous utterance against one arbitrarily chosen intent. Report paired reply branches separately from unassisted episodes. `summary` distinguishes no eligible opportunities from zero correct. The [pinned metadata](language.json) does not certify image visibility, naturalness or model capability.

@@ -1,0 +1,22 @@
+{
+  "bank_sha256": "e2c3d04e29535422dc631e8c48255d54ddda679d232d6393ccd81932dc4239b8",
+  "human_reviewed": 0,
+  "kinds": {
+    "ambiguous_destination": 3600,
+    "ambiguous_target": 3600,
+    "correct_destination": 3600,
+    "correct_target": 3600,
+    "exclude_destination": 3600,
+    "exclude_target": 3600,
+    "paraphrase": 5400,
+    "reverse_clauses": 1800
+  },
+  "manifest_sha256": "6d6be562ba588886d75a468f5e20db0d3d35bf23e8f3860601dedff83b2b250e",
+  "physical_runs": 0,
+  "policy_calls": 0,
+  "prompts": 28800,
+  "schema": "atlas-language-v1",
+  "scope": "Matched references and logical endpoints only. No scene visibility or language accuracy claim.",
+  "status": "candidate",
+  "truth_table_checks": 138240
+}
