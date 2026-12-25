@@ -118,3 +118,14 @@ Across three surfaces, two cabinet styles and two bystanders, the candidate bank
 `python scripts/vla_diag_atlas_breadth.py --plan PLAN.json --pin CANONICAL_PLAN_SHA256 --results RESULTS.json` checks the pinned list of eligible **clean** single-goal requests and returns a JSON card. See [the executable example](test_breadth.py) for the envelope shape and falsification tests. Each `item` binds its own physical handover, scene, assignment and start. Provide an independently pinned plan, not a list extracted from successful outputs. The scorer checks replay digest consistency; it does not itself run the independent simulator. On incomplete inputs it returns missing IDs, no scores and exit code 2.
 
 For a task with `r` strict passes among `n` distinct starts, coverage at `k` is `1 − choose(n−r,k)/choose(n,k)`. The denominator can change with `k`; use `coverage_complete_five` for a fixed task panel. This is an observed finite set, not five stochastic retries of the same physical initial state. Two synthetic policies both score 8/20. Results per task of `[5,3,0,0]` cover 2/4 tasks and solve 1/4 on every start; `[2,2,2,2]` cover 4/4 and solve 0/4 on every start. Neither dominates both axes.
+
+## AT08f · First real Atlas policy, shared-start development only
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/policy_smoke.py" --verify "$d/policy_smoke.json"
+```
+
+The [receipt](policy_smoke.json) checks a **single start** using SmolVLA-LIBERO. Four clean instructions, one zero control, two actuator/environment interventions, four sensory interventions, two determinate rewrites and two set-valued instructions produced 15 episodes, 420 requests and 15 matching CPU replays. No clean assignment succeeded (0/4), so this scene alone cannot measure a perturbation-induced loss in success. All four sensory interventions changed the delivered input and the action at tick 11. Five gripper closures on `ap` resulted in **no stable target grip**. Gripper activity is not evidence of successful retries.
+
+Full-horizon totals were 65.391 s wall, 210.000 s simulated and 38.149 s blocked. These are measured synchronous evaluation intervals, not the GPU reservation time, a deployment-rate experiment, or an estimate made from RTF. The verifier recomputes the public summary; full simulated replay also requires the private commands, not distributed here. A new physical run requires a compatible host-local reset gate, a fresh directory, dedicated GPU, independent worker interpreter and the pinned model and tokenizer. See the [session](../../../scripts/vla_diag_atlas_session.py) for the interface boundary.
