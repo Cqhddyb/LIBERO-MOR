@@ -61,3 +61,20 @@ The two branches pick up the same box and then diverge. Under **this controller*
 ## AT09c: public-channel fixtures for the enhanced tool track
 
 `python experiments/shared/codex-031-atlas/calibrated_views.py --verify experiments/shared/codex-031-atlas/calibrated_views.json` recounts five handovers and ten [paired observations](calibrated_views.json). Each camera was sampled twice without stepping. The separate [sensor publisher](../../../scripts/vla_diag_atlas_rgbd.py) exports uint8 color, float32 axial depth in metres, pinhole intrinsics, optical-to-world transform, and measured robot pose/fingers. Pixel centres start at `(0,0)` top left. Never pass object states, IDs or masks. The Mesa version uses only visual geometry and a verified llvmpipe software device. It is **not** the original two-RGB GPU profile. A tiny projection round-trip residual tests arithmetic, not the accuracy of any predicted object centre. Only start 1 was made available for visual-tool development; these are still development scenes, not a new blind split.
+
+## AT09d: isolate a tool-frame error before attributing errors to an agent
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/visual_controls.py" --verify "$d/visual_controls.json"
+python "$d/jaw_controls.py" --verify "$d/jaw_controls.json"
+```
+
+The [vision worker](../../../scripts/vla_diag_atlas_table_tool.py) receives only public arrays. It uses a tabletop mode, metric size and color priors specific to two packages, a plate and a basket. It does not infer which object the user requested. The [first run](visual_controls.json) incorrectly assumed that the jaws move along wrist-local X. Mount and finger rotations cancel, so the actual slide axis is Y. The [correction](jaw_controls.py) uses the static robot description and measured wrist orientation. It keeps the same five detector outputs, arm position setpoints, opening commands and times, changing only commanded rotation. The first version is retained deliberately for reproduction. Use the corrected transform for new callers.
+
+| Forced visual tools, same 20 cells | Bilateral | Lift | Carry | Strict | Discriminating forks |
+|---|---:|---:|---:|---:|---:|
+| Wrong jaw transform | 20 | 8 | 2 | 0 | 0/10 |
+| [Corrected transform](jaw_controls.json) | 20 | 20 | 20 | 20 | 10/10 |
+
+All 40 trajectories passed independent replay. After correction, 4/4 development-start and 16/16 remaining-start requests reached strict success. This isolates an interface fault in this tool, not in SmolVLA. Neither row is an autonomous agent score. The inputs are richer than the RGB policy profile; the tasks share five initial states and are not 20 independent scenes.
