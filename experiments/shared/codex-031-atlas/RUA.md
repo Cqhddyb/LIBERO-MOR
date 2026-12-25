@@ -78,3 +78,28 @@ The [vision worker](../../../scripts/vla_diag_atlas_table_tool.py) receives only
 | [Corrected transform](jaw_controls.json) | 20 | 20 | 20 | 20 | 10/10 |
 
 All 40 trajectories passed independent replay. After correction, 4/4 development-start and 16/16 remaining-start requests reached strict success. This isolates an interface fault in this tool, not in SmolVLA. Neither row is an autonomous agent score. The inputs are richer than the RGB policy profile; the tasks share five initial states and are not 20 independent scenes.
+
+## AT09t/e: real local worker with a frozen four-stage tool menu
+
+To verify the public summaries without weights, a GPU or a policy account:
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/agent_worker.py" --verify "$d/worker_check.json"
+python "$d/live_agent.py" --verify "$d/live_agent.json"
+```
+
+**What the agent sees.** [Wire format](agent_protocol.py) and [host](agent_session.py). A policy receives one JSON line with `meta` and `rgb`. `rgb` is base64 for two consecutive 256x256x3 uint8 views, front then wrist, top-left origin. Meta contains only the stage, original instruction, current user update (null on the first turn), requested tool words, and measured gripper opening. No simulation handle, scores, package poses, fault signal or proof-of-success flag. The fixed visual skill uses the richer calibrated RGB-D profile at handover. The language worker does not get those depth maps. The local process boundary is for a trusted implementation; it is not a security sandbox for arbitrary code.
+
+| Tick | Decision based on current evidence | Consequence |
+|---:|---|---|
+| 0 | `PUDDING` / `CHEESE` | Select one of two frozen visual picks, ending after lift. |
+| 140 | `PLATE` / `BASKET` | User asks to keep the destination or switch to the other one. Attempt transport and release. |
+| 240 | `RETRY` / `RETRACT` | Repeat opening before retreat, or retreat with the last executed gripper command. No ground-truth fix. |
+| 280 | `DONE` / `FAILED` | No further motion. Report self-assessment separately from physics. |
+
+To test another trusted decision function, implement `call(packet: bytes) -> dict`, decode with `agent_protocol.unpack`, then return the fields validated in `agent_protocol.check`: `query` (SHA-256 of the unchanged packet), `response` (digest of output tokens and text), `choice`, `tokens`, and synchronized `ms`. Only the exact word after case and whitespace normalization is accepted; otherwise return `INVALID`. Use `agent_session.Decisions(call)` with an independent worker and a new model/runtime manifest. The registered runner is intentionally pinned to the tested model; do not replace weights behind its identity. There is no free-form generated code, billing gateway, practice coordinator or online skill update here.
+
+**Audit semantics.** The [host](live_agent.py) checks all 14 action receipts per trial. The fault branch replaces only actual opening commands at ticks 221–240 with a closed command. Report the request, actual effect, bilateral target contact at 240, retry, and final result separately. A retry followed by success alone does not prove it was necessary. The last declaration is outside the 14 s simulation horizon. Cache hits are not new model calls. Primary wall time includes sensing, controls and inference but excludes reset, model load, warmup and replay. Do not interpret these lockstep clocks as an online pace score. A separate CPU process steps the saved executed commands, verifies state hashes, contacts, events and terminal windows and checks stored request bytes against replayed opening and history; it does not regenerate images or decisions. The public verifier recounts summaries, not private trajectories.
+
+**[Development receipt](live_agent.json), one start.** Qwen3-VL-2B-Instruct chose the requested package in 8/8 cells (two distinct requests) and the correct updated destination in 6/8 (three of four distinct requests). Strict success was 3/4 normally and 0/4 under interrupted release. All four interrupted trials had bilateral target contact at tick 240: two `RETRACT`, two `INVALID`, zero `RETRY`. All eight final replies were `DONE`, including five physical failures. One normal `INVALID` at 240 was followed by physical success without motion to a new setpoint. Two kinds of error can therefore be measured separately: violation of the output contract and a false declaration. This is not a claim about a general inability to recover, or a trained-versus-architectural diagnosis.
