@@ -154,6 +154,8 @@ def main():
         return run(args.run.resolve(),args.workers,base)
     if args.verify is not None:
         raw=args.verify.read_bytes().replace(b'\r\n',b'\n')
+        need(sha(raw)=='1d4af58a4fcbd39fd8b0ccdbea632b5d31a65231259dd887b62312a55523042b',
+             'not the published AT02b result')
         doc=json.loads(raw)
         need(encode(report(base,doc['new_pairs']))+b'\n'==raw,'census or summary drift')
         print('Receipt verified (not an assertion of feasibility):',sha(raw),compact(doc))

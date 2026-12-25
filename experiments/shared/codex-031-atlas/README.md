@@ -56,3 +56,12 @@ result = recorder.finish()
 `terminal.strict` is the legacy ten-tick readout, not an attempt count. The independent `quality.tolerant` requires terminal goal retention and fingers off the target, allowing repeated attempts or a brief brush only if collateral displacement and tilt stay within 10 mm and 10° and total collateral robot contact spans ≤2 sampled ticks. An early knock can fail that check even if terminal strict passes. `quality.first_pass` also requires terminal strict, one stable grip per target, as many closure segments as targets, and no collateral contact. Segment counts are behavioral proxies, not human labels. `quality` is null without complete motion and robot-contact channels. A contact between control samples may be missed. These thresholds are protocol conventions, not safety limits.
 
 `clock.full` measures the entire post-handover horizon and `clock.first_strict` ends at the first completed strict window, or is null if none. `wall_minus_sim_s` is signed. It includes more than inference and is **not** the same as `blocked_s`. `request_sum_s` can exceed `request_union_s` for concurrent calls. P50/P95 use complete replies only. Use one monotonic timebase, not host clocks from different machines. No clock is inferred for legacy records.
+
+## AT02b · All paired CPU starts, with failures
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/reset_census.py" --verify "$d/census.json"
+```
+
+The [receipt](census.json) reuses the 20 checked AT02a pairs and binds the other 880 to the generator and target assignments. Both independent branches produced identical simulator state traces in **900/900 pairs**, but **13 pairs failed the initial-state gates**. They remain recorded with reasons under `summary.failures`, not counted as zero model scores. Of 180 scene graphs, 169 retained five eligible starts, nine retained four and two retained three at this gate. `eligible_reset_indices` records **only** this test. It does not certify that the intended objects stayed at their slots before tick 20, that the camera sees them, that either transfer is achievable or that the scene is suitable for OOD claims. No policy was run. The `--run` mode requires a fresh private output directory and is not needed for verification.
