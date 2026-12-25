@@ -47,6 +47,11 @@ def key(trial):
 
 
 def handover(t,folder,egl):
+    return handover_from(t,folder,egl,lock())
+
+
+def handover_from(t,folder,egl,proof):
+    need(t.scene_id==proof['scene_id'] and proof['summary']['matched']==5,'wrong physical layer')
     m,bddl=t.scene.compile(t.init,t.goal)
     path=folder/'episode.bddl'
     if egl is None:
@@ -54,7 +59,6 @@ def handover(t,folder,egl):
     else:
         with path.open('xb') as f:
             f.write(bddl.encode())
-    proof=lock()
     pin=proof['cpu'][t.init][0]
     seed(m['seed'])
     env=make_deterministic_env(str(path),use_camera=egl is not None,gpu_id=egl if egl is not None else 0)
