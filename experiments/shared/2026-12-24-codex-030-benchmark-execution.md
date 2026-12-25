@@ -555,3 +555,8 @@
 - 私有文件检查、原始字段/交接/终态/分数比较和本地公开投影全部通过。`motion_core.json` SHA-256 为 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`；公开比较 `03-to-repeat` SHA-256 为 `0c91222e1b97a602ce33d871e9b15ce89a2cf087fb91f1c1dc751e2d6943c1cb`，匹配数 `560`，`physics_repeated=false`。
 - 独立 witness 通过：attempts SHA-256 `deb19b2128cf3b41a68d500e55b5e23b781f4a2d1cae08bbc9b4f8080a313c27`；change witness 复核 `matched_per_pair=560` 且 `physics_repeated=false`；独立 Core 计数 SHA-256 `07f6d4d721dc548221002ac5df27464c14232600a6b7dcad077b5ee537a4592c`，与 03 一致。
 - 已将 pin 接入 [统一验收](codex-030-benchmark-execution/acceptance.py)，补充 [README](codex-030-benchmark-execution/README.md) 的复现入口和测试断言。`python -m unittest discover -s experiments/shared/codex-030-benchmark-execution -p 'test_*.py'`：`169/169 OK`；`acceptance.py --available` 现重算十组公开证据。完整验收仍因 07c 未发布而按设计退出 `2`，不提前从 07c 中间结果作统计。
+
+## 2026-12-25T12:02:00+08:00 | Codex | 07c 迁移登记：释放指定节点并转移至 5090-15
+
+- 用户要求释放 `5090D-2/3/4/5`、`5090-12/13/14` 供其他工作使用。逐节点核对后，只有 `5090-14` 上存在本实验的 07c 两条 lane；其余指定节点没有匹配的 `codex030` 进程，未干预它们的其他 GPU 作业。已终止 `5090-14` 上本实验的两个 dispatch 和其 worker，保留日志与部分输出；停止时两条 lane 的公开日志分别为 `12` 和 `11` 个 `AUDITED` blocks，共 `23/26`，该部分不发布、不计入完整分母。
+- 替代节点选定为 `5090-15`：8 张 RTX 5090 空闲，`/data` 可用空间约 `2.4 TB`。按现有 `factor_dispatch.py --migrate --resume-verified` 协议迁移，不新建实验条件、不改变 `26` blocks、`3,120/324/520` 分母、训练摘要 SHA 或前置九个固定收据；迁移前先复制并复核已登记环境、训练根、私有部分输出和日志，迁移后重新执行 9 个前缀 recheck，再只继续剩余 17 个 block。
