@@ -129,6 +129,8 @@ if __name__ == '__main__':
     if args.run:
         raise SystemExit(run(args.run.resolve(),reused,starts,args.workers))
     raw = args.verify.read_bytes().replace(b'\r\n',b'\n')
+    if args.verify.resolve() == HERE/'fixture_census.json':
+        need(sha(raw) == '0ed7b4d6089e4af0f2dac4c04ebc8c2b0ac7f43f9dc1be898876b1107929e3c4', 'published receipt changed')
     doc = report(reused, starts, json.loads(raw)['new_rows'])
     need(encode(doc)+b'\n'==raw,'receipt mismatch')
     print(sha(raw),doc['summary'])
