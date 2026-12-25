@@ -112,3 +112,9 @@ Across three surfaces, two cabinet styles and two bystanders, the candidate bank
 ## AT08e · A host-local development fixture, not a portable leaderboard
 
 `python experiments/shared/codex-031-atlas/linux_camera.py --verify experiments/shared/codex-031-atlas/linux_camera.json` checks the [five-start receipt](linux_camera.json). CPU and EGL matched across opposite assignments on this host. Their 256² camera hashes and segmentation counts matched in the two rendered branches. Start 1 did **not** match the other Linux host. Replay or re-establish the gate on the deployment stack before pooling results. AT08d recorded a partial asset list: include the robosuite `models/assets/base.xml` fixture as specified in AT08e-r1. The legacy data, split and leaderboard are not inputs.
+
+## AT06b · Breadth at equal strict SR
+
+`python scripts/vla_diag_atlas_breadth.py --plan PLAN.json --pin CANONICAL_PLAN_SHA256 --results RESULTS.json` checks the pinned list of eligible **clean** single-goal requests and returns a JSON card. See [the executable example](test_breadth.py) for the envelope shape and falsification tests. Each `item` binds its own physical handover, scene, assignment and start. Provide an independently pinned plan, not a list extracted from successful outputs. The scorer checks replay digest consistency; it does not itself run the independent simulator. On incomplete inputs it returns missing IDs, no scores and exit code 2.
+
+For a task with `r` strict passes among `n` distinct starts, coverage at `k` is `1 − choose(n−r,k)/choose(n,k)`. The denominator can change with `k`; use `coverage_complete_five` for a fixed task panel. This is an observed finite set, not five stochastic retries of the same physical initial state. Two synthetic policies both score 8/20. Results per task of `[5,3,0,0]` cover 2/4 tasks and solve 1/4 on every start; `[2,2,2,2]` cover 4/4 and solve 0/4 on every start. Neither dominates both axes.
