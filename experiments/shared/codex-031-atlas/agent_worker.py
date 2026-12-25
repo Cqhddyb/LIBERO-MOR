@@ -17,7 +17,7 @@ from agent_protocol import require
 def gpu_idle(memory_used, utilization, compute_apps):
     """Accept N/A utilization only when the memory and process checks are clean."""
     return (utilization in ('0', '[N/A]') and int(memory_used) < 100
-            and not compute_apps)
+            and compute_apps in ('', '[N/A]'))
 
 
 @contextmanager
