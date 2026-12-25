@@ -619,3 +619,24 @@
 - 对照已推送登记 `311a92b`。**事后描述，不作新门禁**。`python scripts/vla_diag.py binding --out <新 Core> --before <旧 Core> --markdown` 在原 25 个四请求组上，按 50 个起点×目标单元分开列首抓与终局的 4×4 变化；去掉 `--markdown` 可查 `target_changes.by_source`。无换位新增则条件比率为 `null`。同策略 05d 复测两表零得失。09b 的 zero→D0、zero→D1、D0→D1 换位首抓分别新增/失去 3/12、1/12、1/3 次，其中与原位首抓失去同请求的分别 3、1、0 次；三对均无换位 strict 新增。这里是新增、失去两个计数，非比率。
 - [开发集表](codex-030-benchmark-execution/README.md#were-these-the-same-requests-12c-post-hoc) `python experiments/shared/codex-030-benchmark-execution/factor_binding.py --changes --markdown`。D0→D1 的 A0、1,200 步在 180 个匹配单元中，换位首抓新增 39、失去 6，原位新增 8、失去 41。净变化 +33 和 −33，但换位新增中的原位状态分解为**均未选对 31、新增 1、失去 6、保持 1**。同请求原位回退只占 `6/39`，分训练种子为 `3/13、0/9、3/17`。A1 同预算 `1/41`；450 步 A0、A1 分别 `5/12、4/13`。1,200 步换位 strict 新增与原位 strict 回退同请求为 `0/17、0/12`。这是同一批记录的交集，不证明能力交换、训练史或结构限制，24 个拟合失败全部保留。
 - 生产计数按四请求组逐目标计算，[独立实现](codex-030-benchmark-execution/core_recount.py)用事件集合交并核对总计与各来源；[开发核算](codex-030-benchmark-execution/factor_binding_witness.py)独立重建验证顺序及匹配种子。开发变化规范 JSON SHA-256 `8270d8022c437d7e77c3e96277c8d899bfa40b00c08e986c5260f6e501ab737e` 已接入严格验收，不改 11 组既有摘要。新增[回归](codex-030-benchmark-execution/test_layout_changes.py) 5/5，含相同边际不同目标、无机会、调换种子、篡改来源、拟合排除和真实投影；030 全套 188/188，原 26 块四格复核与统一验收均通过。
+
+## 2026-12-25T13:37:16+08:00 | Codex | 14:00 阶段验收索引：能复算什么，不能据此声称什么
+
+**验收版本 `v2-dev@2293d4a`。** 从仓库根目录用 Python 3.10+、NumPy 执行下列第一条即可核查公开交付；其余三条分别读外部策略、同请求变化和 RUA 执行判别性。换自己的策略看[接入步骤](../../docs/vla_diag_quickstart.md)。
+
+```sh
+python experiments/shared/codex-030-benchmark-execution/public_checkout.py
+python experiments/shared/codex-030-benchmark-execution/external_projection.py --report markdown
+python experiments/shared/codex-030-benchmark-execution/factor_binding.py --changes --markdown
+python scripts/vla_diag_route_opportunities.py experiments/shared/codex-030-benchmark-execution/route_2b.json --compare experiments/shared/codex-030-benchmark-execution/route_8b.json --markdown
+```
+
+| 交付及提交 | 固定分母与可复核观察 | 解释限制 |
+| --- | --- | --- |
+| P0-A [外部策略卡](codex-030-benchmark-execution/external_card.md) `b217dd1` | SmolVLA 完整 Core 560/560，NC 0；clean strict 53/100。20 项任务中 16 项至少过一次，3 项五个初态全过。40 次掉落请求中确认 34，重抓再抬升 22，最终严格完成 14。 | 不同初态不是重试；外部接入示例不是新增榜单模型。 |
+| P0-B [运动与得失](codex-030-benchmark-execution/README.md#where-did-the-lost-clean-successes-stop-05g-post-hoc) `3fe4a9b`、`41c0c9d`、`61cf443` | 05d 同策略复测 560；09b 三版本分别 560，共 1,680。对各自匹配的零步，A0D0、A0D1 丢失的 52、50 个 clean 成功中，47、46 个不再稳定抓住全部目标。 | 05d 不新增独立样本。09b 使用自己的零步对照；失守位置不是失守原因。 |
+| P0-C [双因素卡](codex-030-benchmark-execution/factor_card.md) `0ef54b7`、`2293d4a` | 26 块，验证 3,120、闭环拟合 324、clean 哨兵 520 分报。1,200 步 D1−D0 平均换位首抓 +19.44 pp、原位 −17.50 pp。事后按同请求匹配，A0 换位新增 39 个，只有 6 个同时丢失原位正确首抓。 | 12 次训练的 24 个快照全部未达拟合阈值，7 项均为 `not_identified`。不据此归因为训练覆盖不足或架构限制。 |
+| P1-A/B [RUA 开发卡](codex-030-benchmark-execution/README.md#can-a-strict-endpoint-identify-a-correct-routing-decision-08e) `f2471d7`、`881e9ad`、`9acb049`、`90bbb07` | 两个任务、四个起点；08b3 两上层共 48 条物理分支、288 次调用。8B 反转规则时 8/8 改选，3/8 双答正确；真实握持变化时两上层均 0/6 改选。08c、08d 每上层各 128、51 个新问，另各 24 个复核请求；08e 只查表。 | 变真值起点中，0/3 能用终局区分全部四格，条件答对率为 `null`。不把查询当物理回合，正式 RUA 测评未启动。 |
+| [Stage 8B](stage8b-prefix-complete/README.md) `2f30028`、`32cdcca` | 四臂 clean 各 185，共 740，最高 134，门槛 146。获准诊断 896/896 回放一致，正式覆盖 896/1,024。 | 128 条仍隔离；必要条件未过，完整判定为空，无 Stage 9 候选。 |
+
+**本轮只做公开 CPU 复核。** 08b3、08c、08d 的 LF 输出及 08e 规范 JSON 摘要与各登记一致。030 回归 188/188；严格验收及空目录复核均通过 11 组，`pending=[]`。104 个 Git 文件摘要 `4f5e5313bdfdabfcb04497fb286cdb8235cbb1f8be1107d10e54b93edfdfd8b6`；验收摘要 `b4fcb5107931f2eee16a4ccafb8031e662627314ea07729d7c153f258c56e90a`。接口检查生成 560 个计划请求、实际新增物理 0。复用本机解释器，未复跑私有轨迹或验证独立安装，不是论文匿名包认证。07c4 已正常退出，无在跑队列；三方总览、论文、封存范围和旧分母不变。
