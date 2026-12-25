@@ -314,6 +314,50 @@ The witness reads JSON from stdin (or `--report <file>`). It reconstructs the 3,
 
 ## Paired policy changes: audit path
 
+### Did either update gain strict successes? (09b)
+
+**No new strict endpoints relative to the matched zero-step policy in any of the 12 probes.** This is one prespecified SmolVLA example, not a general result about fine-tuning. [Rebuild from the public events](policy_changes.json) without a GPU:
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/acceptance.py" --available
+python "$d/motion_projection.py" changes
+python "$d/motion_projection.py" changes --report markdown --pair zero-to-A0D1
+python "$d/motion_projection.py" changes --report binding-markdown --pair zero-to-A0D0
+python "$d/motion_projection.py" changes --report attempts-markdown
+python "$d/core_recount.py" 09b
+```
+
+The columns below always follow **zero / A0D0 / A0D1**, with 560 matched requests per version, zero NC, 1,680 exact CPU replays and six separate smoke checks. The [two snapshots](factor_training.json) use the native A0 path, seed 60701 and 1,200 updates. D0 kept all original positions; D1 swapped half the training starts for both instructions. Each used 120 demonstrations (28,200 frames). All three evaluations use SDPA, ten actions per replan and the same reset seed 60500. Use **this** zero, not 03: even with identical clean totals the two adapters have different coverage. These snapshots also appear in 07c, which uses a different development environment. Do not pool the studies.
+
+| Probe | Requests per version | Terminal strict | Other contact (`other_run3`) | Carry and clear for all targets |
+|---|---:|---:|---:|---:|
+| `s0` | 100 | 53 / 1 / 3 | 14 / 26 / 28 | 63 / 1 / 4 |
+| `C1_spatial` | 55 | 1 / 0 / 0 | 28 / 17 / 18 | 5 / 0 / 0 |
+| `C1C2_swapped_B` | 25 | 3 / 0 / 0 | 6 / 18 / 20 | 5 / 0 / 0 |
+| `C2_rebind` | 80 | 14 / 1 / 2 | 46 / 45 / 42 | 16 / 1 / 2 |
+| `C3a_displacement` | 40 | 0 / 0 / 0 | 6 / 19 / 17 | 1 / 1 / 1 |
+| `C3b_grasp_slip` | 40 | 16 / 0 / 0 | 2 / 18 / 17 | 18 / 0 / 2 |
+| `C4a_exo_target_occl` | 40 | 17 / 0 / 0 | 12 / 16 / 12 | 19 / 0 / 0 |
+| `C4a_exo_bg_ctrl` | 40 | 19 / 0 / 0 | 7 / 11 / 9 | 24 / 1 / 0 |
+| `C4b_wrist_blackout` | 40 | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 0 |
+| `C4c_proprio_offset` | 40 | 25 / 0 / 2 | 7 / 9 / 10 | 24 / 0 / 2 |
+| `C5a_transient_occl` | 35 | 12 / 0 / 0 | 1 / 4 / 9 | 11 / 0 / 1 |
+| `C5b_subgoal_interrupt` | 25 | 9 / 0 / 0 | 1 / 0 / 0 | 13 / 0 / 0 |
+
+| Clean, same 100 starts | Kept | Lost | Gained | Neither |
+|---|---:|---:|---:|---:|
+| zero to A0D0 | 1 | 52 | 0 | 47 |
+| zero to A0D1 | 3 | 50 | 0 | 47 |
+| A0D0 to A0D1 | 1 | 0 | 2 | 97 |
+
+- **Coverage:** Tasks with at least 1, 2, 3, 4 or 5 clean successes out of five starts were `[16,14,12,8,3]`, `[1,0,0,0,0]` and `[2,1,0,0,0]` out of 20. A0D1 gained two clean, one rebind and two proprioception-offset endpoints over A0D0. Each was already successful at zero. Count separately: different probes reuse starts.
+- **Where performance changed:** Among 110 requested target occurrences on 100 clean starts, touch, stable grasp, lift, transport and three clear frames after transport in the same attempt numbered `[105,92,91,90,71]`, `[43,15,12,11,1]` and `[51,22,18,17,4]`. The difference was visible before release. Complete paths coincided with terminal strict on 47, 0 and 1 starts. Paths are neither required for scoring nor evidence of intentional release. Clean `strict20 / followed` was 55/56, **no opportunity**, 1/1; subsequent losses were 3/55, **undefined**, 0/1.
+- **Binding:** On 25 complete quartets, in order original A, original B, swapped A, swapped B, correct first-object counts were `[20,3,0,12]`, `[0,0,3,0]`, `[4,0,1,0]`. Strict counts were `[18,0,0,3]`, then all zeros in both updates. No quartet had four correct first choices or four strict endpoints. Both updates lost all 18 successful clean anchors for this subset. Two of the three lost swapped-B successes also lost clean. With no new swapped-B successes, clean loss **conditional on gaining swapped B** is undefined, not zero.
+- **Recovery:** Of 40 slip requests per version, confirmed drops, regrasp, relift and terminal strict after a drop numbered `[33,23,23,16]`, `[5,3,3,0]`, `[7,6,6,0]`. Restricting to drops confirmed on both sides of each comparison leaves five per pair. Each update went from 2/5 to 0/5 relative to zero; comparing updates gives 0/5 to 0/5. These small intersections are not the unconditional rate.
+
+### What the projections verify
+
 Use [the self-service comparison](../../../docs/vla_diag_quickstart.md) on **your own** two complete bundles. The following study-specific projections are just a way to reproduce the example **after** private verification without redistributing full ledgers. They are not inputs to the private `verify` command.
 
 - [External projection](external_projection.py) records a position in the fixed applicable manifest, a handover digest for each position, first-event times, a small set of score and intervention fields, and the report IDs. The non-timing ledger hash commits to the ordered private rows except replan latency and the motion supplement. It cannot be independently recomputed from these public fields.
