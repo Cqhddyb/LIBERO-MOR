@@ -14,6 +14,12 @@ import agent_protocol as wire
 from agent_protocol import require
 
 
+def gpu_idle(memory_used, utilization, compute_apps):
+    """Accept N/A utilization only when the memory and process checks are clean."""
+    return (utilization in ('0', '[N/A]') and int(memory_used) < 100
+            and not compute_apps)
+
+
 @contextmanager
 def reserve(gpu):
     import fcntl
@@ -25,8 +31,8 @@ def reserve(gpu):
             return subprocess.check_output(['nvidia-smi','-i',str(gpu),'--format=csv,noheader,nounits',arg],
                                            text=True,timeout=15).strip()
         uuid,bus,mem,load=smi('--query-gpu=uuid,pci.bus_id,memory.used,utilization.gpu').split(', ')
-        require(re.fullmatch(r'GPU-[0-9a-fA-F-]{36}',uuid) and load=='0' and int(mem)<100
-                and not smi('--query-compute-apps=pid'),'busy GPU')
+        require(re.fullmatch(r'GPU-[0-9a-fA-F-]{36}',uuid)
+                and gpu_idle(mem, load, smi('--query-compute-apps=pid')),'busy GPU')
         os.environ.update(CUDA_VISIBLE_DEVICES=uuid,CUDA_DEVICE_ORDER='PCI_BUS_ID',HF_HUB_OFFLINE='1',
                           TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',HF_HUB_DISABLE_TELEMETRY='1')
         lib=ct.CDLL('libcuda.so.1'); count=ct.c_int(); found=ct.create_string_buffer(80)
