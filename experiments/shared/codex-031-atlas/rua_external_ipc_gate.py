@@ -74,6 +74,18 @@ def row(index, stage, packet, reply, elapsed_ns):
     }
 
 
+def worker_environment(base=None):
+    """Keep loader paths needed by the selected isolated runtime."""
+    source = os.environ if base is None else base
+    env = {key: source[key] for key in
+           ("PATH", "HOME", "LANG", "PYTHONPATH", "LD_LIBRARY_PATH")
+           if key in source}
+    env.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
+               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
+               TOKENIZERS_PARALLELISM="false")
+    return env
+
+
 def run(args):
     worker = args.worker.resolve(strict=True)
     checkpoint = args.checkpoint.resolve(strict=True)
@@ -81,9 +93,7 @@ def run(args):
     need(worker.name == "agent_worker.py", "unexpected worker entrypoint")
     need(checkpoint.is_dir() and python.is_file(), "worker assets missing")
     need(type(args.gpu) is int and args.gpu >= 0, "invalid GPU")
-    env = {key: os.environ[key] for key in ("PATH", "HOME", "LANG") if key in os.environ}
-    env.update(PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
-               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
+    env = worker_environment()
     argv = [str(python), str(worker), "--serve", "--gpu", str(args.gpu),
             "--checkpoint", str(checkpoint)]
     start = time.perf_counter_ns()

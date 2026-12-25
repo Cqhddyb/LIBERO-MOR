@@ -10,6 +10,20 @@ import rua_external_ipc_gate as gate
 
 
 class ExternalIpcGate(unittest.TestCase):
+    def test_worker_environment_preserves_runtime_loader_paths(self):
+        env = gate.worker_environment({
+            "PATH": "/bin",
+            "HOME": "/home/test",
+            "LANG": "C.UTF-8",
+            "PYTHONPATH": "/runtime/deps",
+            "LD_LIBRARY_PATH": "/runtime/lib",
+            "CUDA_VISIBLE_DEVICES": "7",
+        })
+        self.assertEqual(env["PYTHONPATH"], "/runtime/deps")
+        self.assertEqual(env["LD_LIBRARY_PATH"], "/runtime/lib")
+        self.assertNotIn("CUDA_VISIBLE_DEVICES", env)
+        self.assertEqual(env["HF_HUB_OFFLINE"], "1")
+
     def receipt(self):
         rows = []
         for index, stage in enumerate((0, 1, 2, 3, 0)):
