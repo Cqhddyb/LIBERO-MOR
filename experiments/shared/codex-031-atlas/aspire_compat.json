@@ -1,0 +1,15 @@
+{
+  "protocol": "atlas-rua-aspire-compat-v1",
+  "status": "passed",
+  "manifest_verified": true,
+  "skill_read_verified": true,
+  "usage_sources_verified": [
+    "gateway",
+    "policy"
+  ],
+  "focused_regression_tests": 24,
+  "arbitrary_code_execution": false,
+  "official_compatibility": false,
+  "physical_trials": 0,
+  "model_scores": 0
+}
