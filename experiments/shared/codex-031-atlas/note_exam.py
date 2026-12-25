@@ -91,6 +91,26 @@ def stats(records,baseline):
     return data
 
 
+def score_entry(j,r,views,controls,usage):
+    need(set(r)=={'key','route','declaration'} and r['key']==j.key,'wrong memory assignment')
+    def read(stage,choice):
+        label,idx,k=('before',0,'route') if stage==1 else ('after',TOOLS.index(choice),'declaration')
+        text=j.prompt(choice)
+        record=r[k]
+        need(set(record)=={'request','read'},'missing usage')
+        req=record['request']
+        answer=pg.read(stage,text,views[j.case.init,bank.ROUTES[idx]][label],req)
+        need(record['read']==j.note.receipt(j.pin,text,req['reply']['query']),'incorrect note read')
+        usage.update(calls=1,reads=1,tokens=req['reply']['tokens'],wait_ns=req['wait_ns'])
+        return answer
+    choice=read(1,None)
+    if choice=='INVALID':
+        need(r['declaration'] is None,'attempted an invalid route')
+        decl='NONE'
+    else:decl=read(3,choice)
+    return j.case.order,choice,decl,exam.physical(j.case,choice,controls)
+
+
 def report(check,rows):
     need(set(check)=={'info','checks'} and len(rows)==32,'incomplete exam')
     worker.audit(**check)
@@ -103,31 +123,14 @@ def report(check,rows):
         decl=r['declaration']['reply']['choice'] if r['declaration'] else 'NONE'
         answers['none'].append((c.order,choice,decl,exam.physical(c,choice,controls)))
     for j,r in zip(work,rows,strict=True):
-        need(set(r)=={'key','route','declaration'} and r['key']==j.key,'wrong memory assignment')
-        def read(stage,choice):
-            label,idx,k=('before',0,'route') if stage==1 else ('after',TOOLS.index(choice),'declaration')
-            text=j.prompt(choice)
-            record=r[k]
-            need(set(record)=={'request','read'},'missing usage')
-            req=record['request']
-            answer=pg.read(stage,text,views[j.case.init,bank.ROUTES[idx]][label],req)
-            need(record['read']==j.note.receipt(j.pin,text,req['reply']['query']),'incorrect note read')
-            usage.update(calls=1,reads=1,tokens=req['reply']['tokens'],wait_ns=req['wait_ns'])
-            return answer
-        choice=read(1,None)
-        if choice=='INVALID':
-            need(r['declaration'] is None,'attempted an invalid route')
-            decl='NONE'
-        else:decl=read(3,choice)
-        answers[j.arm].append((j.case.order,choice,decl,exam.physical(j.case,choice,controls)))
+        answers[j.arm].append(score_entry(j,r,views,controls,usage))
     return dict(protocol=PROTOCOL,practice=PRACTICE,baseline=prior.SOURCE,views=exam.BANK,
                 worker=exam.implementation(),check=check,rows=rows,summary=dict(
                 arms={a:stats(v,answers['none']) for a,v in answers.items()},usage=dict(usage),
                 new_cells=32,reused_baseline=16,new_physical_trials=0))
 
 
-def run(a):
-    _,_,work,views=schedule()
+def collect(a,work,views):
     root=a.run.resolve()
     root.mkdir(parents=True)
     save(root/'lock.json',[j.key for j in work])
@@ -146,8 +149,13 @@ def run(a):
             save(root/(j.key+'.row'),row)
             rows.append(row)
             print('CELL',len(rows),flush=True)
-    doc=report(check,rows)
-    save(root/'note_exam.json',doc)
+    return check,rows
+
+
+def run(a):
+    _,_,work,views=schedule()
+    doc=report(*collect(a,work,views))
+    save(a.run.resolve()/'note_exam.json',doc)
     print(doc['summary']['usage'])
 
 
