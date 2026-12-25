@@ -116,7 +116,8 @@ def motion(points, contacts, name):
     return dict(lifted=first_lift,carried=first_carry)
 
 
-def episode(env,t,actions=None):
+def episode(env,t,actions=None,*,targets=None):
+    """Replay takes precedence. AT09b alone uses the privileged planner."""
     rec = TransferRecorder(env,t.scene_id,t.goal,N)
     target,dest = map(bank.inst,t.scene.assignments(t.goal)[0])
     states,commands,codes = [],[],[]
@@ -131,7 +132,9 @@ def episode(env,t,actions=None):
         return raw
     if actions is None:
         api = Exam(t.prompt,env.env._get_observations(),step,budget=N,rgb=False)
-        receipts = asyncio.run(execute(api,program(*geometry(rec,target,dest),t.goal[1]=='r')))
+        if targets is None:
+            targets=program(*geometry(rec,target,dest),t.goal[1]=='r')
+        receipts = asyncio.run(execute(api,targets))
     else:
         receipts = None
         need(actions.shape==(N,7),'wrong replay length')
@@ -149,12 +152,14 @@ def episode(env,t,actions=None):
     return result,receipts,array
 
 
-def run_one(root,index,replay=False):
+def run_one(root,index,replay=False,*,targets=None,make_key=key,runner=__file__):
+    if make_key is not key and not replay:
+        need(targets is not None,'public planner must supply targets')
     t = request(*PLAN[index])
-    folder = root/key(t)
+    folder = root/make_key(t)
     if not replay:
         folder.mkdir()
-        save(folder/'lock.json',dict(key=key(t),index=index))
+        save(folder/'lock.json',dict(key=make_key(t),index=index))
         with (folder/'episode.bddl').open('xb') as f:
             f.write(t.scene.compile(t.init,t.goal)[1].encode())
     else:
@@ -162,7 +167,7 @@ def run_one(root,index,replay=False):
     env = smoke.handover(t,folder,None)
     try:
         commands = np.load(folder/'actions.npy',allow_pickle=False) if replay else None
-        data,receipts,actions = episode(env,t,commands)
+        data,receipts,actions = episode(env,t,commands,targets=targets)
     finally:
         env.close()
     if replay:
@@ -172,11 +177,11 @@ def run_one(root,index,replay=False):
     with (folder/'actions.npy').open('xb') as f:
         np.save(f,actions,allow_pickle=False)
     save(folder/'primary.json',data)
-    subprocess.run([sys.executable,str(Path(__file__).resolve()),'--replay',str(root),'--index',str(index)],
+    subprocess.run([sys.executable,str(Path(runner).resolve()),'--replay',str(root),'--index',str(index)],
                    check=True,timeout=150)
     replay_sha = json.loads((folder/'replay.json').read_bytes())
     need(replay_sha==sha(encode(data)),'missing replay')
-    row = dict(key=key(t),init=t.init,goal=t.goal,receipts=receipts,physical=data,replay=replay_sha)
+    row = dict(key=make_key(t),init=t.init,goal=t.goal,receipts=receipts,physical=data,replay=replay_sha)
     save(folder/'receipt.json',row)
     print('VERIFIED',index,flush=True)
     return row
@@ -195,28 +200,32 @@ def scores(row):
                 strict20=term['strict20'] is True, other_run3=term['other_run3'])
 
 
+def check_row(i,g,r,make_key=key):
+    t = request(i,g)
+    need(set(r)=={'key','init','goal','receipts','physical','replay'} and (r['init'],r['goal'])==(i,g)
+         and r['key']==make_key(t),'unexpected control')
+    need(r['receipts']==[[x,20,x+20,N-x-20] for x in range(0,N,20)],'action count')
+    p = r['physical']
+    need(set(p)=={'process','endpoint','motion','commands','states','prefix'} and len(p['prefix'])==2
+         and all(re.fullmatch('[a-f0-9]{64}',s) for s in (p['commands'],p['states'],*p['prefix']))
+         and r['replay']==sha(encode(p)),'unsigned or incomplete replay')
+    term = p['process']['terminal']
+    end = p['endpoint']
+    need(len(end['window'])==4 and all(re.fullmatch('[0123]{10}',x) for x in end['window']),'window')
+    need(end==terminal_readout([[int(x) for x in v] for v in zip(*end['window'])],None)
+         and term['goal_maintained']==end['predicates'][g] and term['horizon']==N,'endpoint drift')
+    times = [term['touch_first'],term['grasp_first'],p['motion']['lifted'],p['motion']['carried']]
+    prev=1
+    for stamp in times:
+        if stamp is not None: need(type(stamp) is int and prev<=stamp<=N,'event order')
+        prev = stamp if stamp is not None else N+1
+
+
 def report(rows):
     need(len(rows)==20,'incomplete panel')
     groups = {}
     for (i,g),r in zip(PLAN,rows,strict=True):
-        t = request(i,g)
-        need(set(r)=={'key','init','goal','receipts','physical','replay'} and (r['init'],r['goal'])==(i,g)
-             and r['key']==key(t),'unexpected control')
-        need(r['receipts']==[[x,20,x+20,N-x-20] for x in range(0,N,20)],'action count')
-        p = r['physical']
-        need(set(p)=={'process','endpoint','motion','commands','states','prefix'} and len(p['prefix'])==2
-             and all(re.fullmatch('[a-f0-9]{64}',s) for s in (p['commands'],p['states'],*p['prefix']))
-             and r['replay']==sha(encode(p)),'unsigned or incomplete replay')
-        term = p['process']['terminal']
-        end = p['endpoint']
-        need(len(end['window'])==4 and all(re.fullmatch('[0123]{10}',x) for x in end['window']),'window')
-        need(end==terminal_readout([[int(x) for x in v] for v in zip(*end['window'])],None)
-             and term['goal_maintained']==end['predicates'][g] and term['horizon']==N,'endpoint drift')
-        times = [term['touch_first'],term['grasp_first'],p['motion']['lifted'],p['motion']['carried']]
-        prev=1
-        for stamp in times:
-            if stamp is not None: need(type(stamp) is int and prev<=stamp<=N,'event order')
-            prev = stamp if stamp is not None else N+1
+        check_row(i,g,r)
         for label in ('all',g):
             total = groups.setdefault(label,{})
             for k,v in scores(r).items(): total[k]=total.get(k,0)+int(v)
