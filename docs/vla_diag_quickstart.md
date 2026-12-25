@@ -18,10 +18,10 @@ Expect `Clean 0/1`, `C2_Language 0/1` and all other dimensions untested. The fix
 From a trusted Git checkout, run:
 
 ```sh
-python experiments/shared/codex-030-benchmark-execution/public_checkout.py --available
+python experiments/shared/codex-030-benchmark-execution/public_checkout.py
 ```
 
-The [checkout check](../experiments/shared/codex-030-benchmark-execution/public_checkout.py) copies only named files from the current commit to a temporary directory, runs the interface and smoke examples there, and compares the [public receipt summaries](../experiments/shared/codex-030-benchmark-execution/README.md) with the local tree. Look for `interface_requests: 560`, `physical_runs: 0` and `pending: []` for complete public coverage. Omit `--available` to require every registered example. This uses the same Python installation; it does not download weights, test your own adapter, or rerun physics.
+The [checkout check](../experiments/shared/codex-030-benchmark-execution/public_checkout.py) copies only named files from the current commit to a temporary directory, runs the interface and smoke examples there, and compares the [public receipt summaries](../experiments/shared/codex-030-benchmark-execution/README.md) with the local tree. Look for `interface_requests: 560`, `physical_runs: 0` and `pending: []` for complete public coverage. All 11 example panels are required. See the [training calibration card](../experiments/shared/codex-030-benchmark-execution/factor_card.md) for a case where better swapped first choices did not establish a repair. This uses the same Python installation; it does not download weights, test your own adapter, or rerun physics.
 
 ## 2. Implement one trusted adapter
 

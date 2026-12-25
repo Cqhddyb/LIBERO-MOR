@@ -31,7 +31,7 @@ ARCHIVE = HERE.parent/'stage8b-prefix-complete'
 PROJECTIONS = {
     '03': ('external_core.json', '18bd9dbf4eea0400acab71f7468aa215e7835be95550e07372f37002081043af'),
     '05d': ('motion_core.json', '925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3'),
-    '07c': ('factor_projection.json', None),
+    '07c': ('factor_projection.json', 'e3e24b98fb38a8c8416d8e1b7b0acb1f6248757fa0f549f5547a47b55e7baa6a'),
     '09b': ('policy_changes.json', '78bdfb9f2e45a4d3af8a6a3f3acc982999baa05c543f14edd7a8b1e13c72f5ab'),
 }
 
@@ -47,6 +47,17 @@ def read_pin(path, pin):
     data = json.loads(raw)
     need(isinstance(data,dict), 'Invalid published document: '+path.name)
     return data
+
+
+def check_factor_card(path, summary):
+    need(not path.is_symlink(), 'Linked calibration card')
+    if summary is None:
+        need(not path.exists(), 'Unregistered calibration card')
+        return
+    need(path.is_file(), 'Missing calibration card')
+    text = path.read_text(encoding='utf8')  # Normalize checkout line endings, not Markdown content.
+    need(hashlib.sha256(text.encode('utf8')).hexdigest() == summary['card_sha256'],
+         'Calibration Markdown differs from independently checked projection')
 
 
 def prefix_receipts():
@@ -207,6 +218,7 @@ def verify():
             pending.append(tag)
         else:
             checked[tag] = supplemental(tag,doc,docs['03'])
+    check_factor_card(HERE/'factor_card.md', checked.get('07c'))
     return dict(schema='codex-030-public-acceptance-v1',public_checks=checked,unpublished=pending,
                 all_public_checks_present=not pending,physics_repeated=False,official=False)
 

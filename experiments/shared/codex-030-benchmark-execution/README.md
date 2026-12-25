@@ -29,13 +29,13 @@ python "$d/external_projection.py" --report binding-markdown
 
 On the same 25 starts, the external policy chose the requested object first on 22/50 original and 9/50 swapped requests. It switched between A and B on **3/25 pairs in each layout**. All three original switches were correct (`AB`); all three swapped switches were reversed (`BA`). The two sets share just two starts, both `ABBA`. Every switch came from one of five sources, `object_04_cream_cheese` (3/5 starts per layout). The 16 original and 14 swapped unresolved pairs each include at least one missing grasp. No start had four correct first choices or four strict endpoints. This describes one adapter and the same 100 requests already counted in 03. It does not identify language understanding, training history or an architectural limit.
 
-[Run on another policy](../../../docs/vla_diag_quickstart.md#does-the-first-grasp-follow-both-requests). After each corresponding full projection passes verification, use the following to inspect matched changes or validation-only counts:
+[Run on another policy](../../../docs/vla_diag_quickstart.md#does-the-first-grasp-follow-both-requests). Use the following to inspect matched changes or validation-only counts:
 
 ```sh
 python "$d/motion_projection.py" repeat --report binding-markdown
 python "$d/motion_projection.py" changes --report binding --pair zero-to-A0D0
 # The other registered pairs are zero-to-A0D1 and A0D0-to-A0D1.
-python "$d/factor_binding.py" --projection "$PHYSICS"
+python "$d/factor_binding.py"
 ```
 
 07c keeps 30 validation starts per condition separate from fitting controls and clean sentinels. It codes simultaneous first grasps as `other`, while Core uses the first recorded instance. The environments and task sets also differ. Do not pool these records or replace the registered primary contrast with the quartet summaries.
@@ -62,16 +62,16 @@ Use `python "$d/external_projection.py" --report sensors` for the per-source dat
 
 ```sh
 d=experiments/shared/codex-030-benchmark-execution
-python "$d/acceptance.py" --available
-python "$d/acceptance.py" --available --json
+python "$d/acceptance.py"
+python "$d/acceptance.py" --json
 ```
 
-Remove `--available` to require all registered example panels (exit 2 for not yet published). Missing or altered published evidence always fails, even with `--available`. `03` is the external full Core, `05d` its instrumented repeat, `07c` the 26-block development validation and `09b` the three fixed policy versions. The smoke example never substitutes for these. `stage8b` verifies a **partial**, quarantined physical battery, not the model called 8B in the routing tests. A successful public check does not fill that quarantine, grant a model pass or launch a new simulation.
+All 11 registered example panels are published. Strict mode requires every panel (exit 2 if a panel is still unpublished). Missing or altered published evidence always fails, even with `--available`. `03` is the external full Core, `05d` its instrumented repeat, `07c` the 26-block development validation and `09b` the three fixed policy versions. The smoke example never substitutes for these. `stage8b` verifies a **partial**, quarantined physical battery, not the model called 8B in the routing tests. A successful public check does not fill that quarantine, grant a model pass or launch a new simulation.
 
 **Check the committed files, not just the working tree.** From a trusted Git checkout:
 
 ```sh
-python "$d/public_checkout.py" --available
+python "$d/public_checkout.py"
 ```
 
 This [check](public_checkout.py) reads a fixed list of Git blobs at `HEAD` and reconstructs the files in an empty temporary directory. It runs the [quickstart](../../../docs/vla_diag_quickstart.md) interface test and two-episode fixture there, then requires the public acceptance JSON to match the working tree after canonical serialization. It reports the commit, file-set digest, acceptance digest, verified panels and pending panels. The same strict exit rule applies. Commit changes to checked files first. No simulator tasks, private run directories or checkpoints are copied. CUDA and `PYTHONPATH` are cleared for the checks, but they share your installed interpreter and packages. This is not a sandbox, a fresh environment install, or the paper's anonymous package.
@@ -272,7 +272,7 @@ python "$D/motion_projection.py" changes --report attempts | python -I -S "$D/mo
 
 The [standard-library check](motion_witness.py) independently counts sets of attempts, target occurrences and episodes. It compares every probe with the submitted JSON, including empty cells and the forced-open split. The recorded attempt spans the stable grasp through `clear3` inclusive, the tick before the next stable grasp or the horizon. It may extend beyond the first bilateral break. The C3b overlap flag must agree with intersection with ticks 1 through 15 **after** the trigger, including attempts without transport. These checks cannot derive a contact trace, verify displacement distances from timestamps or establish intent. The original private replay and file checks remain required.
 
-The published `05d` Core repeat contains all `560` requests. It reran the physics with motion logging on the same starts, adding **no independent samples**. Non-timing fields shared with `03`, including handovers, terminal states and scores, match exactly. The paired comparison has zero strict gains or losses. The pinned projection is `motion_core.json` (SHA-256 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`). Reproduce the public checks with `python "$D/acceptance.py" --available`; the full acceptance gate remains pending until `07c` is published.
+The published `05d` Core repeat contains all `560` requests. It reran the physics with motion logging on the same starts, adding **no independent samples**. Non-timing fields shared with `03`, including handovers, terminal states and scores, match exactly. The paired comparison has zero strict gains or losses. The pinned projection is `motion_core.json` (SHA-256 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`). Reproduce the public checks with `python "$D/acceptance.py"`.
 
 ## Training coverage versus a visual-language connection: matched inputs
 
@@ -287,15 +287,38 @@ The two conditions intentionally share 60 original episodes. All **180** distinc
 
 **Precision matters.** The external worker casts the individual pose arrays to float32 before converting the quaternion to axis-angle. On 68/180 handovers this is not bitwise equivalent to computing `state8` directly from the simulator arrays. Both conventions passed the within-group equality check; training and evaluation must both use the worker convention. The raw and transported digests are not interchangeable.
 
-## Matched validation: how to read a complete result
+## Matched validation: did better swapped choices mean a repair? (07c)
+
+[Full calibration card](factor_card.md) · [Compact projection](factor_projection.json) · [Training receipts](factor_training.json) · [Preregistered protocol](factor_protocol.md)
+
+**No broad repair was demonstrated.** Under native attention (A0), replacing half the demonstrations with swapped layouts (D1 vs D0) produced 33 more correct first grasps after a swap and 33 fewer in the original layout. For the same 30 starts, **no block** got the first grasp right on all four requests at any start. The improvement in one layout did not establish correct binding across layouts.
+
+Counts below use the 1,200-step snapshots. Each trained row sums the three fixed training seeds (60 requests per layout and 20 clean sentinels per seed). The two zero-step baselines ran once each. These are repeated measurements, not extra independent starts. `First` counts the requested object as the first stable grasp. `Strict` is the terminal criterion.
+
+| Path and data | Original first | Swapped first | Original strict | Swapped strict | Clean sentinels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A0 before training | 30/60 | 8/60 | 29/60 | 8/60 | 11/20 |
+| A0D0 | 67/180 | 12/180 | 9/180 | 2/180 | 1/60 |
+| A0D1 | 34/180 | 45/180 | 1/180 | 18/180 | 2/60 |
+| A1 before training | 30/60 | 9/60 | 28/60 | 8/60 | 10/20 |
+| A1D0 | 65/180 | 8/180 | 7/180 | 2/180 | 3/60 |
+| A1D1 | 35/180 | 45/180 | 3/180 | 13/180 | 1/60 |
+
+- **Which baseline?** Across paths, D1 minus D0 was +19.44 percentage points for swapped first choice (conditional 95% interval +12.50 to +26.11) but -17.50 for original first choice (-26.94 to -8.33). Original collateral contact (`other_run3`) rose by 32.50 points. Swapped strict completion was 7.50 points higher than D0, yet **below the corresponding zero-step baseline** by 3.33 points at A0 and 6.11 at A1. All four trained conditions lost 45.00 to 53.33 points on their small clean sentinel sets relative to their own initial path.
+- **Which path?** A1 blocked only visual queries reading language keys. The average A1 minus A0 difference on swapped first choice was -1.11 points (-6.67 to +2.50); the interaction was +2.22 (-3.89 to +9.44). Before training, the path gap was +1.67 points. This does not establish equivalence, an architectural ceiling, or the contents of pretraining.
+- **Why no attribution?** All 24 trained snapshots reduced fixed-noise loss but **none** reached the prespecified 9/12 first-grasp threshold on training starts (best 8/12). The three coverage contrasts met the direction check, not the fit check. All seven response labels remain `not_identified`. No failure was removed. The 450-step and 1,200-step checkpoints share training histories.
+
+All 26 blocks passed the private rollout and CPU replay checks: 3,120 validation requests, 324 training-start controls and 520 clean sentinels, kept separate. The final run reused 23 re-audited blocks after migration and completed three missing ones. No interrupted fragment entered the projection. The public arithmetic checks cannot reauthenticate images, weights or raw rollouts. This is a three-pair development study, not a replacement Core score.
+
+### Reproduce the registered readouts
 
 [Design and gates](factor_protocol.md) · [Public readout](factor_statistics.py) · [Private physical audit](factor_rollout_audit.py)
 
 ```sh
 d=experiments/shared/codex-030-benchmark-execution
 python -m unittest discover -s "$d" -p 'test_factor_statistics.py'
-# Only with a completed 12-fit report and the corresponding 26-block projection:
-python "$d/factor_statistics.py" --training "$FITS" --projection "$PHYSICS" --full
+python "$d/factor_statistics.py" --full
+python "$d/factor_card.py"
 ```
 
 The second command rejects missing, duplicate or reordered blocks, unmatched noise streams, changed training bindings and impossible event sequences. It cannot reauthenticate raw observations, actions or weights from public fingerprints. Read `runs` for per-seed, per-pair counts and training-pool controls. `strict_by_first` partitions the strict successes by the first stable object, including no grasp. `strict20` counts only followed cases; the denominator is `followed`, not all requests. Original and swapped each have 60 requests per checkpoint. Only the 1,200-step **swapped requested-object first choice** is primary. The 20 fixed clean sentinels are not the 100-episode Core clean score.
@@ -310,10 +333,10 @@ With only the code and published training receipts, run the in-memory **syntheti
 python -m unittest discover -s "$d" -p 'test_factor_witness.py'
 ```
 
-Only after a **complete** 26-block projection has passed the private checks, cross-check the full statistics with the [independent implementation](factor_witness.py):
+Cross-check the full 26-block projection with the [independent implementation](factor_witness.py):
 
 ```sh
-python "$d/factor_statistics.py" --projection "$PHYSICS" --full | python "$d/factor_witness.py" --projection "$PHYSICS"
+python "$d/factor_statistics.py" --full | python "$d/factor_witness.py"
 ```
 
 The witness reads JSON from stdin (or `--report <file>`). It reconstructs the 3,120 development requests, 324 fitting checks and 520 clean sentinels separately, including the overlapping D0/D1 controls at zero updates. It checks first choice jointly with strict completion, each training run's fit gate, seven conditional response labels and 238 estimates with their intervals. Instead of multiplying resampling weights, it indexes repeated cell positions directly, keeping both requests together. It uses the registered random stream, not a second independent sample. Gate signs are checked before rounding, including when an interval touches zero. The integrated acceptance check pins the published inputs separately. Agreement verifies arithmetic, not training provenance, physical correctness or a model's root cause.
@@ -325,9 +348,9 @@ Correct first-grasp counts in each layout can survive a mistaken pairing of star
 ```sh
 # Always available: synthetic controls only, including swapped partners with unchanged margins.
 python -m unittest discover -s "$d" -p 'test_factor_card.py'
-# Only after complete physical verification, with PHYSICS pointing to the full projection:
-python "$d/factor_binding.py" --projection "$PHYSICS" | python "$d/factor_binding_witness.py" --projection "$PHYSICS"
-python "$d/factor_card.py" --projection "$PHYSICS"
+# The complete published projection, including every fit failure:
+python "$d/factor_binding.py" | python "$d/factor_binding_witness.py"
+python "$d/factor_card.py"
 ```
 
 Each block reuses **the same 30 starts**. The three four-way counts overlap: correct first choices on all four requests, strict endpoints on all four, and their intersection. They are not extra samples or a new success criterion. Use `acceptance.py` to verify the published projection's digest separately; agreement between two calculations cannot authenticate a changed input.

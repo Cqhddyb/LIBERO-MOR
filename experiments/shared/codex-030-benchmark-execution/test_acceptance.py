@@ -31,6 +31,21 @@ class PublicChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'requires the original'):
             a.supplemental('05d',{},None)
 
+    def test_published_factor_card_must_match_the_recalculation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'factor_card.md'
+            summary = dict(card_sha256=hashlib.sha256(b'checked\n').hexdigest())
+            a.check_factor_card(p, None)
+            with self.assertRaisesRegex(ValueError, 'Missing calibration'):
+                a.check_factor_card(p, summary)
+            p.write_bytes(b'checked\r\n')
+            a.check_factor_card(p, summary)
+            with self.assertRaisesRegex(ValueError, 'Unregistered calibration'):
+                a.check_factor_card(p, None)
+            p.write_bytes(b'changed\n')
+            with self.assertRaisesRegex(ValueError, 'Markdown differs'):
+                a.check_factor_card(p, summary)
+
     def test_public_summary_and_strict_exit(self):
         script = [sys.executable,str(HERE/'acceptance.py'),'--json']
         doc = json.loads(subprocess.check_output(script+['--available']))
@@ -57,6 +72,21 @@ class PublicChecks(unittest.TestCase):
             self.assertEqual(tuple(change['clean'][k] for k in ('both','before_only','after_only','neither')),counts)
             self.assertEqual(change['swap_gains_by_clean'],{'00':0,'01':0,'10':0,'11':0})
         self.assertEqual(panels['07b']['distinct_snapshots'],24)
+        self.assertEqual(pending, [])
+        self.assertEqual(len(panels), 11)
+        panel = panels['07c']
+        denominators = dict(validation=3120, fit=324, clean_sentinel=520)
+        self.assertEqual(panel['denominators'], denominators)
+        self.assertEqual(panel['complete_blocks'], 26)
+        self.assertEqual(panel['independent_recount'], dict(blocks=26, denominators=denominators,
+            estimates_and_intervals=238, gates=7, fit_failures=24, arithmetic_only=True))
+        self.assertEqual(panel['binding_recount'], dict(blocks=26, validation_requests=3120,
+            quartets_per_block=30, sources_per_block=3, arithmetic_only=True))
+        self.assertEqual(panel['card_sha256'], '5508a83ebca8837c1f97119cd21b14c98326127a1a977642b3283708ad2fde06')
+        self.assertEqual(panel['binding_sha256'], '10583ecab84380e8ab9393a6d42add9ae5f4f32d61d6ae66ed2e399bf315eb94')
+        self.assertEqual(panel['fit_failures'], [list(key) for key in a.factor.run_keys() if key[2]])
+        self.assertEqual(panel['causal_attribution'], 'not_identified')
+        self.assertEqual(panel['conditional_responses'], dict.fromkeys(a.factor.CONTRASTS, 'not_identified'))
         self.assertEqual(panels['08b3']['8b']['state_changes']['changed']['k'],0)
         self.assertEqual(panels['08c']['8b']['gray']['full_quartets']['k'],4)
         for name in ('2b','8b'):
@@ -78,6 +108,49 @@ class PublicChecks(unittest.TestCase):
         check = subprocess.run(script,capture_output=True)
         self.assertEqual(check.returncode,2 if pending else 0)
         self.assertEqual(json.loads(check.stdout),doc)
+
+    def test_factor_receipts_and_closed_loop_controls(self):
+        import factor_move as move
+        import factor_binding
+        filename, pin = a.PROJECTIONS['07c']
+        doc = a.read_pin(HERE/filename, pin)
+        move.check_schedule()
+        final = dict(zip(move.PENDING, (
+            'bfd193c546584e0baa89dc4185840ee05f03ff70bf75e6ab60a00318258c71f8',
+            'fdb31dde43aa6501462d95c56d2fe02b984f4f627a1f46c8e3fac539189eb64b',
+            '5dfd5f037d2e899dbd8b987f1c2661d60795d8d644e75c8b331092e20dba949b'), strict=True))
+        self.assertEqual({tuple(r['key']): r['run'] for r in doc['rows']}, move.COMPLETED | final)
+        stats = a.factor.report(doc, a.factor.read(HERE/'factor_training.json'), a.factor.FIT_PIN)
+        fitted = [c for r in stats['runs'][2:] for c in r['controls'].values()]
+        self.assertEqual(len(fitted), 24)
+        self.assertTrue(all(c['loss_delta'] < 0 and c['n'] == 12 and not c['fit_ok'] for c in fitted))
+        self.assertEqual(max(c['first']['requested'] for c in fitted), 8)
+        # The 30 validation starts are reused in each block, not independent across checkpoints.
+        for run in factor_binding.report(doc)['runs']:
+            self.assertEqual(run['all']['quartets'], 30)
+            for outcome in ('four_first', 'four_strict', 'four_joint'):
+                self.assertEqual(run['all']['outcomes'][outcome], dict(k=0, n=30, rate=0.))
+        # Original and swapped first choices, then endpoints, collateral and clean at the final dose.
+        for arm, expected in {'A0D0': (67,12,9,2,10,60,1), 'A0D1': (34,45,1,18,67,39,2),
+                              'A1D0': (65,8,7,2,11,58,3), 'A1D1': (35,45,3,13,71,41,1)}.items():
+            runs = [r for r in stats['runs'] if r['key'][0] == arm and r['key'][2] == 1200]
+            self.assertEqual(len(runs), 3)
+            rows = [[r['validation'][layout]['all'] for r in runs] for layout in ('original','swapped')]
+            self.assertTrue(all(c['n'] == 60 for group in rows for c in group))
+            observed = [sum(c['first']['requested'] for c in group) for group in rows]
+            observed.extend(sum(c[k] for c in group) for k in ('strict','other_run3') for group in rows)
+            observed.append(sum(r['clean']['strict'] for r in runs))
+            self.assertEqual(tuple(observed), expected, arm)
+        primary = stats['effects']['swapped_requested']['contrasts']
+        self.assertEqual({k for k, v in primary.items() if v['gate']['same_nonzero_direction']},
+                         {'coverage_given_A0', 'coverage_given_A1', 'coverage_average'})
+        self.assertTrue(all(not v['gate']['fit_ok'] for v in primary.values()))
+        for name, values in {'coverage_average': (70/360, .125, 94/360),
+                             'path_average': (-4/360, -24/360, 9/360),
+                             'interaction': (4/180, -7/180, 17/180)}.items():
+            effect = primary[name]['1200']
+            for observed, expected in zip([effect['delta'], *effect['ci95']], values, strict=True):
+                self.assertAlmostEqual(observed, expected, places=12)
 
     def test_policy_changes_observed_counts(self):
         filename,pin = a.PROJECTIONS['09b']
