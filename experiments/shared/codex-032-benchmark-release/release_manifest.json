@@ -1,0 +1,266 @@
+{
+  "completed_models": [
+    {
+      "card": {
+        "bytes": 32297,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_openvla_oft.json",
+        "sha256": "657122295875a6d9a150edb70b616e915d66876cb86c2e381bff1150308944ea"
+      },
+      "cpu_replays": 560,
+      "display_name": "OpenVLA-OFT",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "openvla_oft",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32131,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi05.json",
+        "sha256": "492a8757590fd9a998fb9e2df69accd8c25165f4a2a4f9e30d78f7b4908113d1"
+      },
+      "cpu_replays": 520,
+      "display_name": "pi0.5",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "pi05",
+      "n_evaluated_episodes": 520,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 31860,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_univla.json",
+        "sha256": "c3b4c39a6413d843b9214312818907c207a9dedd4b4b230259d24423149c7595"
+      },
+      "cpu_replays": 480,
+      "display_name": "UniVLA",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "univla",
+      "n_evaluated_episodes": 480,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32349,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_groot_n1.json",
+        "sha256": "865ff6b90ce1915031ffa7a29a8c21952647d207bb286e91386c150c05ed03f6"
+      },
+      "cpu_replays": 560,
+      "display_name": "GR00T-N1.7-LIBERO",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "groot_n1",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 31811,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_cogact.json",
+        "sha256": "b3b0f7450a2967a94bfca2aa8fb5e57d70e6a44100b853d520004b4d208dad3e"
+      },
+      "cpu_replays": 480,
+      "display_name": "CogACT-Libero",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "cogact",
+      "n_evaluated_episodes": 480,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32290,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_pi0_fast.json",
+        "sha256": "3dc74db84d9931104e9d30403c43cfe62da4d73c92e24591fbab58273ce73d5e"
+      },
+      "cpu_replays": 560,
+      "display_name": "pi0-fast",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "pi0_fast",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32464,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_smolvla.json",
+        "sha256": "f998ccb08df1d7fcfac33dc4239bf8ca176364945147ae3a76647ac3dbe7a3a7"
+      },
+      "cpu_replays": 560,
+      "display_name": "SmolVLA",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "smolvla",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 16979,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/diagnostic_card_intact_zero.json",
+        "sha256": "6e170c8202d098f93cde2d294b1a8cd02810bd0b69c214536470bc22c88171d3"
+      },
+      "cpu_replays": 415,
+      "display_name": "INTACT-zero",
+      "gate": {
+        "bytes": 5894,
+        "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+        "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+      },
+      "model_id": "intact_zero",
+      "n_evaluated_episodes": 415,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32532,
+        "path": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_tbdvla.json",
+        "sha256": "6d2a8608ba71b414979ba0887cbb482be09c098dde4a1540557eae23bc4daaad"
+      },
+      "cpu_replays": 560,
+      "display_name": "TBD-VLA",
+      "gate": {
+        "bytes": 1059,
+        "path": "experiments/shared/codex-024-b3/ten_policy/gate03_tbdvla.json",
+        "sha256": "969da4161a1021129420349404a7d0f353220926cddab3f70085cee8c73c8f4f"
+      },
+      "model_id": "tbdvla",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    },
+    {
+      "card": {
+        "bytes": 32532,
+        "path": "experiments/shared/codex-024-b3/ten_policy/diagnostic_card_molmoact2_libero.json",
+        "sha256": "03b7252bc6f67277aae0a3068b4c870e163029ab14e6bd04b276e520166ac0e1"
+      },
+      "cpu_replays": 560,
+      "display_name": "MolmoAct2-LIBERO",
+      "gate": {
+        "bytes": 1072,
+        "path": "experiments/shared/codex-024-b3/ten_policy/gate03_molmoact2_libero.json",
+        "sha256": "329bad3e456c9f6fe54ebdd614c117a8007076e0c1115d13c21f222383d4421a"
+      },
+      "model_id": "molmoact2_libero",
+      "n_evaluated_episodes": 560,
+      "status": "completed"
+    }
+  ],
+  "evidence_boundary": {
+    "learned_policy_scores_from_atlas_positive_control": false,
+    "new_model_calls": 0,
+    "new_physical_trials": 0,
+    "rua_claims_made": false,
+    "sealed_holdout_touched": false
+  },
+  "expanded_physical_bank": {
+    "accepted_initial_physics": 887,
+    "dual_both_carried": 360,
+    "dual_strict": 348,
+    "dual_strict20": 345,
+    "dual_transfer_trials": 360,
+    "graphs_with_both_assignments": 168,
+    "graphs_with_witness": 180,
+    "interpretation": "physical feasibility and verifier coverage only",
+    "learned_policy_calls": 0,
+    "scene_graphs": 180,
+    "scene_task_groups": 900,
+    "semantic_denominator": 180,
+    "workspaces": 4
+  },
+  "four_suite_core": {
+    "audited_core_rows": 5255,
+    "audited_pace_rows": 1560,
+    "core_manifest_sha256": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745",
+    "eight_model_archive_sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "ten_policy_audit_sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6"
+  },
+  "model_contract_count": 12,
+  "pending_models": [
+    {
+      "model_id": "avavla",
+      "reason": "contract exists but no completed release artifact",
+      "status": "pending"
+    },
+    {
+      "model_id": "rovla",
+      "reason": "contract exists but no completed release artifact",
+      "status": "pending"
+    }
+  ],
+  "schema_version": "vla-diag-release-manifest-v1",
+  "source_artifacts": [
+    {
+      "bytes": 633618,
+      "path": "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+      "sha256": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+    },
+    {
+      "bytes": 5894,
+      "path": "experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json",
+      "sha256": "6770d8eff81957f2e4b7ab08634176799a1affede24e45790bb9a255901646a1"
+    },
+    {
+      "bytes": 9166,
+      "path": "experiments/shared/codex-024-b3/ten_policy/audit.json",
+      "sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6"
+    },
+    {
+      "bytes": 3036,
+      "path": "experiments/shared/codex-024-b3/ten_policy/table1_multidim_capabilities.csv",
+      "sha256": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4"
+    },
+    {
+      "bytes": 2141,
+      "path": "experiments/shared/codex-024-b3/ten_policy/table2_stage7_pace_closed_loop.md",
+      "sha256": "eccf3a5e9b9cfcce060f1f13dc5de3cf6269d2da86ac181cecca0e9a3f26ac9a"
+    },
+    {
+      "bytes": 605615,
+      "path": "experiments/shared/codex-031-atlas/census.json",
+      "sha256": "1d4af58a4fcbd39fd8b0ccdbea632b5d31a65231259dd887b62312a55523042b"
+    },
+    {
+      "bytes": 203712,
+      "path": "experiments/shared/codex-031-atlas/dual_census.json",
+      "sha256": "5a1bf3071f87526e8577cb62b24947092b072e68dbfc058afce6bd0a79ec47d5"
+    },
+    {
+      "bytes": 21149,
+      "path": "artifacts/model_io_contracts.json",
+      "sha256": "36ed9daa84bd748acd914e7f48b3eab98c2504f4b292b61f2a7e407d475cd370"
+    }
+  ],
+  "status": "audited"
+}
