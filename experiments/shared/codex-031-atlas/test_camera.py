@@ -13,3 +13,10 @@ class CameraTests(unittest.TestCase):
         d=dict(a,end='c'*64)
         self.assertEqual(gpu_check(b,[d,d]),['cpu_mismatch'])
         with self.assertRaises(ValueError):gpu_check(b,[a,dict(a,raw='private')])
+
+    def test_pci_binding(self):
+        from vla_diag_atlas_device import unique_egl
+        self.assertEqual(unique_egl({4:0},'00000000:DA:00.0','0000:da:00.0'),4)
+        for mapping in [{},{1:1},{0:0,1:0}]:
+            with self.assertRaises(RuntimeError):unique_egl(mapping,'0000:01:00.0','0000:01:00.0')
+        with self.assertRaises(RuntimeError):unique_egl({1:0},'0000:01:00.0','0000:01:00.1')
