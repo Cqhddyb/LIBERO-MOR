@@ -37,3 +37,23 @@ For a later experience experiment, freeze a new disjoint Atlas development split
 ## Source mapping
 
 RoboEvolve documentation reviewed 2026-12-25: [ASPIRE adaptation](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/), [experience protocols](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/protocols/), [policy lifecycle](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/api-policy/), [read](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/api-read/), [action](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/api-action/), [receipts](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/api-runtime/). The documented adapter baseline `fb72245` and NVlabs reference `fa00f0e` identify the source of the design, not locally tested dependencies.
+
+## AT09b: positive control on physical execution, **not an agent score**
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/pose_controls.py" --verify "$d/pose_controls.json"
+```
+
+The [receipt](pose_controls.json) contains 20 distinct action and state digests for the 20 AT08g cells. At handover the evaluator used privileged geometry once to construct a pose program. No image, language model, human placement or state edit drove the motion. Each program sent 14 pose requests to the interface and physically executed 280 ticks. A new CPU process replayed the commands for each cell. The public check recounts the receipts; rebuilding the physical evidence requires the pinned host and simulator assets, and `--run NEW_PRIVATE_DIRECTORY` instead of `--verify`.
+
+| Measurement | Result |
+|---|---:|
+| Verified pose receipts / separate episode replays | 280 / 20 |
+| Stable grasp → lift ≥30 mm → carry ≥100 mm → release | 20/20 |
+| Final strict, direct receiver support and subsequent strict20 | 20/20 each |
+| Either finger on an unrelated body for three consecutive ticks | 0/20 |
+| Matched pairs with identical actions and states through tick 140 | 10/10 |
+| Both destinations achievable, wrong destination excluded | 10/10 pairs |
+
+The two branches pick up the same box and then diverge. Under **this controller**, choosing the destination can change the result. This rules out physical impossibility for these specific transfers. It does not show that a nonprivileged worker can estimate object poses, select the tool or recover from a disturbance. Do not append these runs to a model table or count them as independent new scenes.
