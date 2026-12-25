@@ -133,13 +133,13 @@ def verify_cards_and_tables():
 def verify_atlas_bank():
     census = read(CENSUS)
     summary = census["summary"]
-    need(summary["groups"] == 900 and summary["new_environments"] == 1760,
+    need(summary["groups"] == 900 and summary["new_environments"] == 1760 and
+         summary["policy_runs"] == 0,
          "Atlas scene bank count")
-    need(summary["distinct_semantics"] == 180 and summary["policy_runs"] == 0,
-         "Atlas semantic bank boundary")
     dual = read(DUAL)["summary"]
     total = dual["total"]
-    need(dual["semantic_denominator"] == 180, "Atlas semantic denominator")
+    need(dual["semantic_denominator"] == 180 and dual["distinct_semantics"] == 180,
+         "Atlas semantic denominator")
     need(total["n"] == 360 and total["both_carried"] == 360 and
          total["strict"] == 348 and total["strict20"] == 345,
          "Atlas dual witness counts")
