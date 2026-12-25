@@ -88,3 +88,15 @@ python "$d/sightlines.py" --verify "$d/sightlines.json"
 Use `summary.screened_indices` from [the receipt](sightlines.json), not the count of syntactically valid requests. The original 900 matched traces were replayed once each. Of the 887 previously eligible starts, 29 more had layout problems and 30 others had insufficient geometric exposure. The intersection retains **828 starts**, covering all 180 graphs but only 132 complete five-start blocks. Use complete blocks for balanced paired analyses or explicitly report missing cells. A screen failure is not a model failure.
 
 The layout test checks each of five bodies at all 31 sampled poses (maximum planar drift ≤25 mm and local up-axis change ≤20°), plus final slot distance ≤35 mm and a unique nearest slot. The external-camera check counts first visible geom hits over a 96×96 grid at the handover camera transform. A, B and both receivers each require ≥12 hits. The bystander contributes an occluder but has no minimum count. This is **not** an RGB recognition or reachability test. The original 13 AT02b failures are still ineligible. The optional `--run NEW_PRIVATE_DIRECTORY` performs a whole new physics audit and is unnecessary for checking the receipt.
+
+## AT03a · Change the mechanism, not just the wording
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/articulation_gate.py" --verify "$d/articulation.json"
+python scripts/vla_diag_atlas_articulation.py export --out fixture-example --id atlas-articulation-v1--main--wooden_cabinet--flat_stove--butter--s0--top--off--close_top-then-on
+```
+
+The example requests **close the top drawer then turn on the stove**. Its reversal uses the same physical definition and terminal predicate list. Pass only the instruction and allowed observations to the policy. `score(start, actions, handover, path, horizon=...)` consumes evaluator-side joint positions (three drawer translations in metres, then knob radians). It separates final ten-tick retention, first three-tick subgoal completions, order errors, loss after retention, and movement of other controls. Uncommanded motion includes transient excursions. Order is not expressible in the terminal BDDL conjunction alone. This is not the transfer grip/contact score.
+
+Across three surfaces, two cabinet styles and two bystanders, the candidate bank has 12 graphs, 240 scene endpoints, 384 order-sensitive programs, 480 reset specifications and 2,640 requests. Collapsing contexts gives 38 predicate sets or 20 operation sets if cabinet styles are also collapsed. [The pilot](articulation.json) parsed all requests and tested 12 physical starts; 10 passed. In two, nominally closed drawers drifted into a dead band. Do not invert `open` to infer `closed`, nor `on` to infer `off`. No policy ran in this pilot.

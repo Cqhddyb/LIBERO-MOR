@@ -208,6 +208,8 @@ if __name__ == '__main__':
         run(a.run.resolve())
     else:
         raw = a.verify.read_bytes().replace(b'\r\n',b'\n')
+        if a.verify.resolve() == HERE/'articulation.json':
+            need(sha(raw) == '99ae87e07225cde1c3367e40a8c75902f475a0d67cd4d9166aa6d2eb1c1d15e7', 'published receipt changed')
         doc = json.loads(raw)
         digest = hashlib.sha256()
         for m,_ in art.rows():
