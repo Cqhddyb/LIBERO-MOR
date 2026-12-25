@@ -76,6 +76,56 @@ def by_source(data, before=None):
     return dict(all=block(data), by_source={str(k):block(keys) for k,keys in strata.items()})
 
 
+TRANSITIONS = ('00', '01', '10', '11')
+
+
+def target_changes(before, after):
+    """Pair each requested identity across both layouts and two matched policies."""
+    need(before and before.keys() == after.keys() and all(before[k].anchor == q.anchor for k,q in after.items()),
+         'Unmatched target identity or handover')
+    counts = defaultdict(Counter)
+    units = Counter()
+    for key, old in before.items():
+        new = after[key]
+        for q in (old, new):
+            events(q)  # Same four-cell and type checks as the single-policy binding report.
+        for offset, target in enumerate('AB'):
+            units[key[0]] += 1
+            for metric in ('first', 'strict'):
+                def bit(q, i):
+                    return int(q.first[i] == target if metric == 'first' else q.strict[i])
+                orig, swap = (f'{bit(old, i)}{bit(new, i)}' for i in (offset, offset+2))
+                counts[key[0]][metric, orig, swap] += 1
+
+    def block(c, size):
+        output = dict(n=size)
+        for metric in ('first', 'strict'):
+            matrix = {a: {b: c[metric,a,b] for b in TRANSITIONS} for a in TRANSITIONS}
+            need(sum(sum(row.values()) for row in matrix.values()) == size, 'Target count mismatch')
+            n = sum(row['01'] for row in matrix.values())
+            output[metric] = dict(original_by_swapped=matrix,
+                original_given_swap_gain={a: fraction(row['01'], n) for a,row in matrix.items()})
+        return output
+    total = Counter()
+    for c in counts.values():
+        total.update(c)
+    return dict(all=block(total, 2*len(before)), by_source={str(k):block(c,units[k]) for k,c in counts.items()})
+
+
+def render_changes(lines, changes):
+    from vla_diag_report import table
+    lines += ['### Did a swapped gain coincide with losing the original request?', '',
+              'Each unit is one target at one start across both layouts. Rows: original; columns: swapped. '
+              'Bits denote before and after: 00 neither, 01 gained, 10 lost, 11 kept. '
+              'The 10 / 01 cell is a same-request overlap, not a causal attribution.', '']
+    for metric, title in [('first','Correct first grasp'), ('strict','Strict endpoint')]:
+        m = changes['all'][metric]
+        table(lines, [title, *TRANSITIONS, 'Of swapped gains'],
+              [(a, *(m['original_by_swapped'][a][b] for b in TRANSITIONS),
+                f"{value['k']}/{value['n']}" if value['n'] else 'No gains')
+               for a in TRANSITIONS for value in [m['original_given_swap_gain'][a]]])
+
+
 def core_groups(card, rows):
     from diagnostic_card import classify_quartet_signature
     signatures = card['spatial_language_signatures']
@@ -133,7 +183,10 @@ def binding_report(card, rows, before=None):
     if status != 'evaluated':
         return result
     data = core_groups(card, rows)
-    result.update(by_source(data, core_groups(prior,old) if before is not None else None))
+    baseline = core_groups(prior, old) if before is not None else None
+    result.update(by_source(data, baseline))
+    if baseline is not None:
+        result['target_changes'] = target_changes(baseline, data)
     for key, stats in [('all', result['all']), *result['by_source'].items()]:
         legacy = card['diagnostics']['binding']
         check = (legacy if key == 'all' else legacy['by_task'][key])['all']
@@ -167,4 +220,5 @@ def render(data):
         table(lines, ['Event','Kept','Lost','Gained','Neither'],
               [(name, *(item['paired'][name][k] for k in ('both','before_only','after_only','neither')))
                for name in sorted(item['paired'])])
+        render_changes(lines, data['target_changes'])
     return '\n'.join(lines + ['Behavioral observations only. Changing objects is not proof of understanding.', ''])

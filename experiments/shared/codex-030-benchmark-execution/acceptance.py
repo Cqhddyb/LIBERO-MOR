@@ -219,6 +219,12 @@ def verify():
         else:
             checked[tag] = supplemental(tag,doc,docs['03'])
     check_factor_card(HERE/'factor_card.md', checked.get('07c'))
+    if docs['07c'] is not None:
+        from factor_binding import changes as layout_changes
+        # Post-hoc consistency check only. Do not add another panel, trial count or response gate.
+        layouts = core_recount.canonical(layout_changes(docs['07c']))
+        need(hashlib.sha256(layouts).hexdigest() == '8270d8022c437d7e77c3e96277c8d899bfa40b00c08e986c5260f6e501ab737e',
+             'Changed development layout transitions')
     return dict(schema='codex-030-public-acceptance-v1',public_checks=checked,unpublished=pending,
                 all_public_checks_present=not pending,physics_repeated=False,official=False)
 

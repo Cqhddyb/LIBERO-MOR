@@ -112,6 +112,37 @@ def quartets(groups, keys):
     return dict(quartets=len(keys), swapped_trials=2*len(keys), signatures=dict(patterns), first_grasp=first)
 
 
+def target_events(groups, keys, requests):
+    """Convert verified first identities and strict endpoints to independent target-level flags."""
+    events = {}
+    for i in keys:
+        for j, letter in enumerate('AB'):
+            row = {layout: groups[cells[j]][i] for layout,cells in requests.items()}
+            require(row['original']['target'] == row['swapped']['target'], 'changed target across layouts')
+            events[i,letter] = {(layout,metric): value for layout,r in row.items() for metric,value in
+                                [('strict', r['strict']), ('first', r['first_grasp_instance'] == r['target'])]}
+    return events
+
+
+def check_target_changes(before, after, report):
+    require(before.keys() == after.keys() and before, 'unmatched target keys')
+    def block(ids):
+        out = dict(n=len(ids))
+        for metric in ('first', 'strict'):
+            def groups(layout):
+                a,b = ({k for k in ids if data[k][layout,metric]} for data in (before,after))
+                return {'00':ids-a-b, '01':b-a, '10':a-b, '11':a&b}
+            orig, swap = groups('original'), groups('swapped')
+            out[metric] = dict(original_by_swapped={i:{j:len(x & y) for j,y in swap.items()} for i,x in orig.items()},
+                original_given_swap_gain={i:fraction(x, swap['01']) for i,x in orig.items()})
+        return out
+    strata = defaultdict(set)
+    for key in before:
+        strata[str(key[0][0])].add(key)
+    expected = dict(all=block(set(before)), by_source={k:block(ids) for k,ids in strata.items()})
+    require(canonical(report) == canonical(expected), 'target transition cells')
+
+
 def binding_sets(doc):
     """Reconstruct each layout by set intersections, without reading card signatures."""
     groups = index(doc)
@@ -140,20 +171,21 @@ def layout_sets(groups, keys, requests):
         flags[layout+'_joint'] = classes['AB'] & flags[layout+'_strict']
     for suffix in ('_first', '_strict', '_joint'):
         flags['four'+suffix] = flags['original'+suffix] & flags['swapped'+suffix]
-    return keys, categories, flags, margins
+    return keys, categories, flags, margins, target_events(groups, keys, requests)
 
 
 def check_binding(doc, report, before=None):
     sets = binding_sets(doc)
     earlier = None
     if before is not None:
-        prior, _, earlier, _ = binding_sets(before)
+        prior, _, earlier, _, prior_events = binding_sets(before)
         require(prior == sets[0], 'unmatched binding keys')
+        check_target_changes(prior_events, sets[-1], report['target_changes'])
     check_cells(report, sets, [5]*5, earlier)
 
 
 def check_cells(report, sets, sizes, earlier=None):
-    keys, classes, flags, margins = sets
+    keys, classes, flags, margins, _ = sets
     strata = {task: {i for i in keys if i[0] == task} for task, _ in keys}
     require(sorted(map(len, strata.values())) == sizes and strata.keys() == report['by_source'].keys(),
             'binding strata')

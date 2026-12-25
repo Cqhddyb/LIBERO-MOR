@@ -310,6 +310,28 @@ Counts below use the 1,200-step snapshots. Each trained row sums the three fixed
 
 All 26 blocks passed the private rollout and CPU replay checks: 3,120 validation requests, 324 training-start controls and 520 clean sentinels, kept separate. The final run reused 23 re-audited blocks after migration and completed three missing ones. No interrupted fragment entered the projection. The public arithmetic checks cannot reauthenticate images, weights or raw rollouts. This is a three-pair development study, not a replacement Core score.
 
+### Were these the same requests? (12c, post hoc)
+
+**Only 6 of the 39 newly correct swapped first grasps coincided with losing the same original request** under A0 at 1,200 steps. The equal and opposite net changes (+33 and -33) conceal turnover: 39 gains and 6 losses after the swap, 8 gains and 41 losses before swapping. Among the other 33 swap gains, 31 were incorrect in the original layout under both policies, one became correct there too and one stayed correct. No same-request exchange can be inferred from net counts alone.
+
+```sh
+d=experiments/shared/codex-030-benchmark-execution
+python "$d/factor_binding.py" --changes --markdown
+# Separate Core example, not a replication on the development starts:
+python "$d/motion_projection.py" changes --pair A0D0-to-A0D1 --report binding-markdown
+```
+
+Each row compares D0 to D1 at the **same** attention path, budget, training seed, source, start and target. Each metric uses 180 repeated measurements (30 starts x 2 targets x 3 matched seeds). The last column for each metric counts the overlap among swapped gains, **not** among all requests. A dash means no eligible gains.
+
+| Path / step | First: original + / - | First: swapped + / - | Also lost original | Strict: original + / - | Strict: swapped + / - | Also lost original |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A0 / 450 | 5 / 47 | 12 / 6 | 5/12 | 4 / 7 | 3 / 4 | 0/3 |
+| A0 / 1,200 | 8 / 41 | 39 / 6 | 6/39 | 0 / 8 | 17 / 1 | 0/17 |
+| A1 / 450 | 5 / 49 | 13 / 7 | 4/13 | 1 / 8 | 0 / 1 | - |
+| A1 / 1,200 | 9 / 39 | 41 / 4 | 1/41 | 3 / 7 | 12 / 1 | 0/12 |
+
+Omit `--markdown` for matrices by seed and source. This question was added **after** seeing the margins. A matched overlap is not a causal tradeoff. No new trials or gates were added. On the separate 09b Core comparison, A0D0 to A0D1 gained one swapped first choice and lost three among 50 matched target-start units. No swapped strict endpoint was gained. The [same diagnostic](../../../docs/vla_diag_quickstart.md#does-the-first-grasp-follow-both-requests) is available for new full Core self-checks via `binding --before`.
+
 ### Reproduce the registered readouts
 
 [Design and gates](factor_protocol.md) · [Public readout](factor_statistics.py) · [Private physical audit](factor_rollout_audit.py)

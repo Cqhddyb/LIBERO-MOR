@@ -8,11 +8,11 @@ from pathlib import Path
 import re
 import sys
 
-from core_recount import check_cells, layout_sets
+from core_recount import check_cells, check_target_changes, layout_sets
 from factor_witness import FIELDS, FITS, HERE, LAYOUTS, canonical, check, controls, references
 
 
-def verify(doc, panel):
+def checked_events(doc, panel):
     refs, _ = references()
     check(set(doc) == {'schema', 'fields', 'training_sha256', 'rows'} and
           doc['schema'] == 'dev-factor-projection-v1' and doc['fields'] == FIELDS and
@@ -25,7 +25,7 @@ def verify(doc, panel):
     validation = set(product(range(3), range(40, 50), LAYOUTS, 'AB'))
     starts = {(str(t), i) for t, i, _, _ in validation}
     requests = {layout: [(layout, x) for x in 'AB'] for layout in LAYOUTS}
-    seen = set()
+    seen, events = set(), {}
     for key, raw, saved in zip(refs, doc['rows'], panel['runs'], strict=True):
         arm, _, step = key
         check(set(raw) == {'key', 'run', 'weights', 'dev', 'clean'} and
@@ -50,9 +50,34 @@ def verify(doc, panel):
             groups[layout, target][str(t), i] = dict(target=target, strict=strict,
                 first_grasp_instance=None if first == 'none' else first)
         check(all(g.keys() == starts for g in groups.values()), 'binding validation grid')
-        check_cells(saved, layout_sets(groups, starts, requests), [10]*3)
-    return dict(blocks=len(seen), validation_requests=len(validation)*len(seen),
-                quartets_per_block=len(starts), sources_per_block=3, arithmetic_only=True)
+        sets = layout_sets(groups, starts, requests)
+        check_cells(saved, sets, [10]*3)
+        events[key] = sets[-1]
+    return events
+
+
+def verify(doc, panel):
+    events = checked_events(doc, panel)
+    return dict(blocks=len(events), validation_requests=sum(len(e)*2 for e in events.values()),
+                quartets_per_block=30, sources_per_block=3, arithmetic_only=True)
+
+
+def verify_changes(doc, panel, result):
+    events = checked_events(doc, panel)
+    expected = list(product(('A0','A1'), (450,1200)))
+    check(result['attribution'] == 'not_identified' and result['official'] is False and
+          result['post_hoc'] is True and result['direction'] == 'D0-to-D1', 'changes interpretation')
+    for (path, step), row in zip(expected, result['comparisons'], strict=True):
+        check((row['path'], row['step']) == (path, step) and
+              set(row['by_seed']) == {'60701','60702','60703'}, 'changes grid')
+        pooled = [{}, {}]
+        for seed in (60701,60702,60703):
+            pair = [events[path+d,seed,step] for d in ('D0','D1')]
+            check_target_changes(*pair, row['by_seed'][str(seed)])
+            for target, source in zip(pooled, pair, strict=True):
+                for ((task, start), letter), values in source.items():
+                    target[(task, start, seed), letter] = values
+        check_target_changes(*pooled, row['combined'])
 
 
 if __name__ == '__main__':
