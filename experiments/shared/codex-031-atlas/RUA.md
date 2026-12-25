@@ -2,6 +2,13 @@
 
 [Registry](../2026-12-25-codex-031-atlas.md) · [Exam subset](../../../scripts/vla_diag_atlas_rua.py) · [existing pose controller](../codex-022/bridge_v2.py)
 
+For a program-like external RUA lifecycle, see [the ASPIRE-inspired Atlas
+profile](RUA_ASPIRE.md) and its [CLI](../../../scripts/vla_diag_atlas_aspire.py).
+It reuses the Playground/Exam boundary and independent declaration rule from
+the RoboRSIBench ASPIRE adapter, but it is not official ASPIRE compatibility:
+the worker emits only host-validated declarative actions and never receives a
+simulator, scorer, receipt store or arbitrary-code executor.
+
 **Scope.** AT09a is an independent implementation of a narrow, documented interaction pattern, not a port of ASPIRE or a binary-compatible RoboRSIBench host. It is for trusted evaluator code. Never hand an `Exam`, its callback, simulator, or interpreter to an untrusted policy. Give an isolated worker only copies of approved data; parse bounded structured answers on the host. The interface neither runs generated programs nor grants internet or model gateway access.
 
 ## Bring a policy: practice and exam on a fixed decision tree
