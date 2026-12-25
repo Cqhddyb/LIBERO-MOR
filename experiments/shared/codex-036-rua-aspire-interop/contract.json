@@ -1,0 +1,55 @@
+{
+  "admission_requirements": [
+    "package_manifest_verified",
+    "external_ipc_receipt_passed",
+    "manual_service_health_receipt_passed",
+    "non_sealed_task",
+    "Exam_trace_and_agent_declaration",
+    "independent_host_check",
+    "strict_replay_digest"
+  ],
+  "official_cli": "roborsibench",
+  "pilot_protocol": "vla-diag-rua-aspire-pilot-v1",
+  "policy_boundary": {
+    "base_class": "Policy(BasePolicy)",
+    "entrypoint": "policy.py",
+    "exam": [
+      "append",
+      "done",
+      "give_up"
+    ],
+    "model_usage_sources": [
+      "gateway",
+      "policy"
+    ],
+    "observations_are_host_authorized": true,
+    "playground": [
+      "append",
+      "revise",
+      "repeat",
+      "done",
+      "give_up",
+      "reset",
+      "submit",
+      "finish"
+    ],
+    "upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "protocol": "vla-diag-rua-aspire-interop-v1",
+  "required_services": [
+    "contact_graspnet",
+    "sam3"
+  ],
+  "run_protocols": [
+    "direct",
+    "transfer"
+  ],
+  "score_boundary": {
+    "interop_contract_trials": 0,
+    "native_vla_leaderboard": false,
+    "official_aspire_score_claimed": false,
+    "package_gate_trials": 0,
+    "pilot_trial_unit": "one trusted Exam seed"
+  },
+  "service_start_policy": "manual_external_host_only"
+}
