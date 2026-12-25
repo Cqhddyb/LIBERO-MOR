@@ -24,6 +24,9 @@ CAMERA='09c1f00f000e49af604c4bcfab6e7c9a1603782f065e5b263f129243135d6737'
 CPU='e63e6e2800da4a4bccd7d9fb0a31c8490ce90286b797d5e55d9efc261809e7c9'
 GATE='81a93f7c5387994b28287f7274ddeebfb19d1f62fbd4f44918176096b1919c0d'
 TICKS=280
+SCHEDULE='a0b5454631d597bd46ea5b3b58629cdcb2d5603edf3a1a7587cc484adef23c42'
+IDENTITY='3008224f09945f9d29db4c16606db3258174b0ad439b3edfff0a0e9d7c28b94e'
+SNAPSHOT='7df47bd1d597254a67edea96a6f21bc53d11ccc687cc598d201b41205321e033'
 JOBS=tuple(sim.Trial(sim.SCENE.id,i,g,c) for i in (1,0,2,3,4) for g in ('ap','ar','bp','br')
            for c in (('clean','zero') if (i,g)==(1,'ap') else ('clean',)))
 
@@ -58,6 +61,7 @@ def schedule():
 def locked():
     spec=schedule()
     need((HERE/'native_schedule.json').read_bytes().replace(b'\r\n',b'\n')==encode(spec)+b'\n','dispatch drift')
+    need(sha(encode(spec)+b'\n')==SCHEDULE and breadth.digest(spec['identity'])==IDENTITY,'wrong dispatch identity')
     return spec
 
 
@@ -96,12 +100,19 @@ def report(rows):
             m=spec['plan']['items'][len(accepted)]
             accepted.append(dict(request_id=m['request_id'],handover=m['handover'],result=row))
     data=dict(plan_sha256=spec['plan_sha256'],identity=spec['identity'],rows=accepted)
-    card=breadth.score(spec['plan'],spec['plan_sha256'],data)
+    card=breadth.score(spec['plan'],spec['plan_sha256'],data,revision_identity_sha256=IDENTITY)
     need(card['complete'],'incomplete panel')
     terms=[item['result']['physical']['process']['terminal'] for item in accepted]
     funnel=dict(touch=sum(t['touch_first'] is not None for t in terms),grasp=sum(t['grasp_first'] is not None for t in terms),
                 ever_strict=sum(t['strict_first'] is not None for t in terms),strict=sum(t['strict'] for t in terms))
     return dict(protocol=PROTOCOL,schedule=sha(encode(spec)),rows=rows,card=card,funnel=funnel)
+
+
+def recover(raw):
+    need(len(raw)==53851 and sha(raw)==SNAPSHOT,'unregistered 21-row snapshot')
+    rows=[json.loads(line) for line in raw.splitlines()]
+    need(b''.join(encode(r)+b'\n' for r in rows)==raw,'noncanonical source')
+    return dict(**report(rows),snapshot=SNAPSHOT)
 
 
 def replay(root,k):
@@ -179,7 +190,8 @@ def run(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group(required=True)
-    for k in ('freeze','verify','run','replay'):mode.add_argument('--'+k,type=Path)
+    for k in ('freeze','verify','run','replay','recover'):mode.add_argument('--'+k,type=Path)
+    parser.add_argument('--out',type=Path)
     parser.add_argument('--slot',type=int)
     parser.add_argument('--gpu',type=int)
     parser.add_argument('--worker-python',type=Path)
@@ -187,9 +199,12 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.freeze:save(args.freeze,schedule())
     elif args.replay:replay(args.replay,args.slot)
+    elif args.recover:
+        save(args.out,recover(args.recover.read_bytes()))
     elif args.verify:
         raw=args.verify.read_bytes().replace(b'\r\n',b'\n')
-        doc=report(json.loads(raw)['rows'])
+        got=json.loads(raw)
+        doc=recover(b''.join(encode(r)+b'\n' for r in got['rows']))
         need(encode(doc)+b'\n'==raw,'changed report')
         print(sha(raw),doc['funnel'],doc['card']['scores']['full'])
     else:run(args)

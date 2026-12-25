@@ -126,12 +126,19 @@ def summarize_time(spans):
     return dict(n=len(spans),**{k:sum(x[j] for x in spans) if spans else None for j,k in enumerate(keys)})
 
 
-def score(plan,pin,data):
+def score(plan,pin,data,*,revision_identity_sha256=None):
+    """A Hub revision requires a separate trusted commitment, never a digest from the submitted result."""
     roster=index(plan,pin)
     need(set(data)=={'plan_sha256','identity','rows'} and data['plan_sha256']==pin,'wrong result header')
     identity=data['identity']
-    need(set(identity)=={'policy','adapter','reset_seed'} and valid_hash(identity['policy']) and
-         valid_hash(identity['adapter']) and type(identity['reset_seed']) is int, 'model identity')
+    need(set(identity)=={'policy','adapter','reset_seed'} and valid_hash(identity['adapter']) and
+         type(identity['reset_seed']) is int, 'model identity')
+    if revision_identity_sha256 is None:
+        need(valid_hash(identity['policy']),'model identity')
+    else:
+        need(valid_hash(revision_identity_sha256) and type(identity['policy']) is str and
+             re.fullmatch('[0-9a-f]{40}',identity['policy']) and digest(identity)==revision_identity_sha256,
+             'uncommitted policy revision')
     results={}
     for envelope in data['rows']:
         rid=envelope['request_id']

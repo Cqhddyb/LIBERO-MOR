@@ -5,6 +5,17 @@ import native_table as t
 
 
 class Table(unittest.TestCase):
+    def test_revision_needs_external_commitment(self):
+        spec=t.locked()
+        data=dict(identity=spec['identity'].copy(),rows=[],plan_sha256=spec['plan_sha256'])
+        def compute(**kw):return t.breadth.score(spec['plan'],spec['plan_sha256'],data,**kw)
+        with self.assertRaises(ValueError):compute()
+        self.assertFalse(compute(revision_identity_sha256=t.IDENTITY)['complete'])
+        for k,v in [('policy','f'*40),('adapter','a'*64),('reset_seed',4)]:
+            data['identity']=dict(spec['identity'],**{k:v})
+            with self.assertRaises(ValueError):compute(revision_identity_sha256=t.IDENTITY)
+        with self.assertRaises(ValueError):t.recover(b'0'*53851)
+
     def test_layer_and_roster(self):
         spec=t.locked()
         self.assertEqual(len(set(spec['keys'])),21)
