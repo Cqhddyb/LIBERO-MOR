@@ -356,13 +356,13 @@ def paired(rows, offset, tick):
     return dict(pairs=len(pairs), matched=matches, changed_choice=changed_choice, appropriate_both=response)
 
 
-def report(rows, gate_path):
+def report(rows, gate_path, *, plan=PLAN, protocol=PROTOCOL):
     info, gate_pin = session.gate(gate_path)
     pins = source_pins()
     views = visual.load_receipt()
-    need(len(rows) == len(PLAN) and len({r['key'] for r in rows}) == len(rows), 'incomplete or repeated cases')
+    need(len(rows) == len(plan) and len({r['key'] for r in rows}) == len(rows), 'incomplete or repeated cases')
     seen = {}
-    for case, row in zip(PLAN, rows, strict=True):
+    for case, row in zip(plan, rows, strict=True):
         check_case(case, row, seen, views)
     groups = dict(all=count(rows))
     for name, flag in (('fault', 'fault'), ('normal', 'fault'), ('switch', 'switch'), ('keep', 'switch')):
@@ -382,18 +382,18 @@ def report(rows, gate_path):
     summary = dict(groups=groups, forks=forks, stages=stages, fresh_calls=len(seen), reused=4*len(rows)-len(seen),
                    clock=clocks, cpu_replays=len(rows), action_receipts=sum(len(r['online']['receipts']) for r in rows),
                    prefix_gate=all(p['matched'] == p['pairs'] for p in forks.values()))
-    return dict(protocol=PROTOCOL, worker=info, synthetic_gate=gate_pin, visual_tool=JAW,
-                profile='frozen-table-skills-llvmpipe-lockstep', predictions={str(c.init):pins[c.init] for c in PLAN},
+    return dict(protocol=protocol, worker=info, synthetic_gate=gate_pin, visual_tool=JAW,
+                profile='frozen-table-skills-llvmpipe-lockstep', predictions={str(c.init):pins[c.init] for c in plan},
                 rows=rows, summary=summary)
 
 
-def run_one(root, index, *, agent=None, plans=None):
-    case = PLAN[index]
+def run_one(root, index, *, agent=None, plans=None, plan=PLAN, protocol=PROTOCOL, runner=__file__):
+    case = plan[index]
     folder = root/case.key
     live = agent is not None
     if live:
         folder.mkdir()
-        save(folder/'lock.json', dict(key=case.key, index=index, protocol=PROTOCOL))
+        save(folder/'lock.json', dict(key=case.key, index=index, protocol=protocol))
         with (folder/'episode.bddl').open('xb') as f:
             f.write(case.trial.scene.compile(case.init, case.goal)[1].encode())
     else:
@@ -408,7 +408,7 @@ def run_one(root, index, *, agent=None, plans=None):
         save(folder/'replay.json', sha(encode(data)))
         return
     save(folder/'primary.json', data)
-    subprocess.run([sys.executable, str(Path(__file__).resolve()), '--replay', str(root), '--index', str(index)],
+    subprocess.run([sys.executable, str(Path(runner).resolve()), '--replay', str(root), '--index', str(index)],
                    check=True, timeout=150)
     replay = json.loads((folder/'replay.json').read_bytes())
     need(replay == sha(encode(data)), 'bad replay receipt')
@@ -419,12 +419,12 @@ def run_one(root, index, *, agent=None, plans=None):
     return row
 
 
-def run(args):
+def run(args, *, plan=PLAN, protocol=PROTOCOL, runner=__file__, summarize=report):
     info, gate_pin = session.gate(args.gate)
     need(gate_pin == session.gate(HERE/'worker_check.json')[1], 'unregistered gate')
     pins = source_pins()
-    plans = {i: programs(args.source/f'vision{i}.json', pins[i]) for i in sorted({c.init for c in PLAN})}
-    ids = [c.key for c in PLAN]
+    plans = {i: programs(args.source/f'vision{i}.json', pins[i]) for i in sorted({c.init for c in plan})}
+    ids = [c.key for c in plan]
     need(len(set(ids)) == len(ids), 'repeated request')
     root = args.run.resolve()
     root.mkdir(parents=True)
@@ -433,32 +433,37 @@ def run(args):
     save(root/'plan.json', dict(keys=ids, prompts=PROMPTS, gate=gate_pin, visual=JAW))
     with session.worker(args.worker, args.runtime, args.gpu, info) as call:
         agent = session.Decisions(call)
-        rows = [run_one(root, k, agent=agent, plans=plans[c.init]) for k, c in enumerate(PLAN)]
-    doc = report(rows, args.gate)
-    save(root/'live_agent.json', doc)
+        rows = [run_one(root, k, agent=agent, plans=plans[c.init], plan=plan, protocol=protocol, runner=runner)
+                for k, c in enumerate(plan)]
+    doc = summarize(rows, args.gate)
+    save(root/(Path(runner).stem+'.json'), doc)
     print('Complete audit', doc['summary']['cpu_replays'], doc['summary']['prefix_gate'])
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, plan=PLAN, protocol=PROTOCOL, runner=__file__, summarize=report, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     mode = parser.add_mutually_exclusive_group(required=True)
     for name in ('run', 'verify', 'replay'):
         mode.add_argument('--'+name, type=Path)
     for name in ('worker', 'runtime', 'source', 'gate'):
         parser.add_argument('--'+name, type=Path)
     parser.add_argument('--gpu', type=int)
-    parser.add_argument('--index', type=int, choices=range(len(PLAN)))
+    parser.add_argument('--index', type=int, choices=range(len(plan)))
     args = parser.parse_args()
     if args.verify:
         raw = args.verify.read_bytes().replace(b'\r\n', b'\n')
-        doc = report(json.loads(raw)['rows'], HERE/'worker_check.json')
+        doc = summarize(json.loads(raw)['rows'], HERE/'worker_check.json')
         need(encode(doc)+b'\n' == raw, 'summary drift')
         print(sha(raw), json.dumps(doc['summary'], indent=2))
     else:
         need(os.environ.get('CUDA_VISIBLE_DEVICES') == '', 'simulator must be CPU only')
         if args.replay:
             need(args.index is not None, 'missing replay slot')
-            run_one(args.replay, args.index)
+            run_one(args.replay, args.index, plan=plan, protocol=protocol, runner=runner)
         else:
             need(all(x is not None for x in (args.source, args.worker, args.runtime, args.gate, args.gpu)), 'inputs')
-            run(args)
+            run(args, plan=plan, protocol=protocol, runner=runner, summarize=summarize)
+
+
+if __name__ == '__main__':
+    main()
