@@ -146,3 +146,14 @@ python "$d/clean_panel.py" --verify "$d/clean_panel.json"
 ## AT09b–h · Frozen-tool RUA pilot
 
 [Diagnostic card](rua_card.md) · [How to interpret and recount it](RUA.md#at09fgh-five-start-diagnostic-card-and-matched-release-controls). Run `python scripts/vla_diag_atlas_rua_card.py --check` from the repository root. A local Qwen3-VL-2B-Instruct worker made four decisions in each of 40 related physical trials, with exact-input memoization. Strict SR was 15/20 normally and 0/20 under interrupted release. At 15 matched, correctly routed failures, changing only the final tool salvaged all 15. This is a single-scene development test of decision quality under a fixed visual skill set. It is not a native ASPIRE run, a VLA ranking, or a measurement of generalization to unseen tasks.
+
+## AT02e · Physical witnesses for two-object goals
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/robot_witness.py" --verify "$d/witnesses.json"
+```
+
+This is an evaluator-only **privileged positive control**, not a benchmark agent. At the smallest screened layout in 20 of the 180 scene graphs, the same controller tried both opposed assignments. Each run executed 560 physical ticks without resetting between placements. Each package must independently be held bilaterally for ≥3 ticks, lifted ≥30 mm and transported ≥100 mm while grasped. The last ten samples must have both correct predicates and direct receiver contacts, neither wrong predicate, and no monitored finger contact. An independent process replayed the actual commands and checked the full state and event digests in all 40 cases. `--verify` recounts compact [receipts](witnesses.json); it does not regenerate the private trajectories.
+
+Both objects were transported in 40/40 runs, but only 38/40 passed the terminal checks (main, kitchen, living: 10/10 each; study: 8/10). At least one assignment was witnessed in 20/20 graphs, both in 18/20. These 38 scene–task pairs represent 20 distinct predicate sets when arena is ignored. A failed control is not an impossibility certificate. Do not infer that all starts or all tasks in a witnessed scene are solvable.
