@@ -23,6 +23,7 @@ SUITE_MESH = ('robots/panda/', 'grippers/meshes/panda_gripper/', 'grippers/panda
               'mounts/', 'textures/')
 GROUPS = {
     'adapter': tuple(DIST+name for pkg in POLICY for name in (pkg.split('-')[0],pkg+'.dist-info')),
+    'processor': tuple(DIST+x for x in ('num2words','num2words-0.5.14.dist-info','docopt.py','docopt-0.6.2.dist-info')),
     'table': tuple(rt.ASSETS+x for x in SCENE),
     'physics': ('sim2/gl6',SIM[:-1]),
     'jit': (SIM[:-1],), 'math': (SIM[:-1],), 'vision': (SIM[:-1],), 'plot': (SIM[:-1],),
@@ -31,7 +32,7 @@ GROUPS = {
 
 def owner(name):
     if name.startswith(DIST):
-        return 'adapter'
+        return 'processor' if name.startswith(GROUPS['processor']) else 'adapter'
     if name.startswith(rt.ASSETS):
         return 'table'
     if name.startswith('sim2/gl6/'):

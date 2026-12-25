@@ -13,7 +13,7 @@ class OverlayTests(unittest.TestCase):
             for name in [stage.SIM+'robosuite/models/assets/base.xml',stage.SIM+'robosuite/models/assets/robots/panda/robot.xml',
                          stage.SIM+'numpy/array.py',stage.SIM+'numba/core/utils.py',
                          stage.SIM+'cv2/core.so',stage.SIM+'skimage/__init__.py',
-                         stage.DIST+'lerobot/processor/base.py',rt.ASSETS+stage.SCENE[0]]:
+                         stage.DIST+'lerobot/processor/base.py',stage.DIST+'num2words/__init__.py',stage.DIST+'docopt.py',rt.ASSETS+stage.SCENE[0]]:
                 self.assertEqual([g for g in stage.GROUPS if rt.permitted(g,name)],[stage.owner(name)])
             for name in [stage.SIM+'robosuite/models/assets/robots/other/base.xml',stage.SIM+'numba/tests/a.py',
                          stage.DIST+'torch/a.so',rt.ASSETS+'scenes/kitchen/foo.xml',rt.ASSETS+'scenes/a.bddl',
