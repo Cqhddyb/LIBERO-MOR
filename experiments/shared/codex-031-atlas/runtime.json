@@ -1,0 +1,91 @@
+{
+  "gpu_loads": 0,
+  "policy": {
+    "lerobot": "0.4.4",
+    "numpy": "1.26.4",
+    "peft": "0.21.3",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "transformers": "4.53.2"
+  },
+  "protocol": "AT08d-minimal-runtime-v2",
+  "reused": {
+    "bytes": 911583258,
+    "files": 17,
+    "group": "policy",
+    "sha256": "bec87c85e9ecdccadba0dd3c8e0d9ee60c29c45642c10d39ed7b88c4bac9fc90"
+  },
+  "roles": {
+    "adapter": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 28552419,
+        "files": 1574,
+        "group": "adapter",
+        "sha256": "b8e0d7894a607d62365ba260e5bd3cb9f7b8b4bba595fd07c5a9b344896365f0"
+      }
+    },
+    "jit": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 144715505,
+        "files": 418,
+        "group": "jit",
+        "sha256": "687a972d24adc3a6b9172d639a4a353d49a5a169076956daf94e5830fd96aa19"
+      }
+    },
+    "math": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 158428049,
+        "files": 1130,
+        "group": "math",
+        "sha256": "fc476a2b5eaf7169c96e0cd9bc007d25dd90efc85a843a330438375b773ea7b4"
+      }
+    },
+    "physics": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 201971722,
+        "files": 6218,
+        "group": "physics",
+        "sha256": "70b698bdd824b6f9e6ee43e18c2f2c5c0c4513e353ad6caedb1d4d2c980e3270"
+      }
+    },
+    "plot": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 106872382,
+        "files": 1706,
+        "group": "plot",
+        "sha256": "4e5de42c2c6b485782fa69c96138bc448f239123aff4ba58323fdf3d3ceebef0"
+      }
+    },
+    "table": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 49727335,
+        "files": 27,
+        "group": "table",
+        "sha256": "3f0f3d1df1e2cde93b42ba89593fcea2f616967f3c4933b5fcfcc24c07ebfee5"
+      }
+    },
+    "vision": {
+      "attempt": 1,
+      "receipt": {
+        "bytes": 173798070,
+        "files": 85,
+        "group": "vision",
+        "sha256": "ad88276eeae7b0862de097e5dd6970724752d097e8f857bc65bac3a347617dfb"
+      }
+    }
+  },
+  "simulator": {
+    "bddl": "1.0.1",
+    "mujoco": "3.4.0",
+    "numpy": "1.24.3",
+    "opencv_python": "4.6.0.66",
+    "robosuite": "1.4.1",
+    "scipy": "1.13.1"
+  }
+}
