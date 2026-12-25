@@ -71,3 +71,33 @@ The next real RUA adapter should implement the same JSONL contract around a
 trusted Atlas host. It must pass the synthetic gate, then a no-score IPC gate,
 then an independently replayable physical pilot. Its results stay in a RUA
 table and never enter the native VLA leaderboard.
+
+## AT09ab: strict ASPIRE surface mapping
+
+The documentation's stronger integration boundary is captured by
+`aspire_surface.py`. It requires the policy tree to retain `upstream/`,
+`aspire_runtime/`, `prompts/`, `ports.json`, and `policy.py`, pins the upstream
+revision, and records a path-independent manifest. The service policy is
+`host_manual_only`: the evaluator does not start or mutate third-party
+inference services.
+
+The manifest records both the requested observation set and the final
+`policy_available_keys` delivered by the trusted host. The surface uses the
+documented lifecycle split: Playground permits `append`, `revise`, `repeat`,
+`done`, and `give_up`; Exam permits only `append`, `done`, and `give_up`.
+Revision replay, Coordinator calls, reset calls, and skill writes are audited
+in the receipt, with the Exam counts forced to zero. Frozen skill reads remain
+content-addressed evidence rather than proof by file inheritance alone.
+
+Usage rows distinguish `api.model.open`/`api.model.coding` gateway calls from
+`api.model.request` policy calls. Call IDs are globally unique, so an inference
+cannot be billed twice. This surface is still an Atlas adapter, not the
+official RoboRSIBench runtime: it produces no physical trial or model score
+until a later trusted-host Playground-to-Exam pilot passes the independent
+physical Check.
+
+Run the no-score surface gate with:
+
+    python scripts/vla_diag_atlas_aspire_surface.py plan
+    python scripts/vla_diag_atlas_aspire_surface.py self-test
+    python -m unittest experiments/shared/codex-031-atlas/test_aspire_surface.py
