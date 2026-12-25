@@ -68,6 +68,14 @@ python "$d/acceptance.py" --available --json
 
 Remove `--available` to require all registered example panels (exit 2 for not yet published). Missing or altered published evidence always fails, even with `--available`. `03` is the external full Core, `05d` its instrumented repeat, `07c` the 26-block development validation and `09b` the three fixed policy versions. The smoke example never substitutes for these. `stage8b` verifies a **partial**, quarantined physical battery, not the model called 8B in the routing tests. A successful public check does not fill that quarantine, grant a model pass or launch a new simulation.
 
+**Check the committed files, not just the working tree.** From a trusted Git checkout:
+
+```sh
+python "$d/public_checkout.py" --available
+```
+
+This [check](public_checkout.py) reads a fixed list of Git blobs at `HEAD` and reconstructs the files in an empty temporary directory. It runs the [quickstart](../../../docs/vla_diag_quickstart.md) interface test and two-episode fixture there, then requires the public acceptance JSON to match the working tree after canonical serialization. It reports the commit, file-set digest, acceptance digest, verified panels and pending panels. The same strict exit rule applies. Commit changes to checked files first. No simulator tasks, private run directories or checkpoints are copied. CUDA and `PYTHONPATH` are cleared for the checks, but they share your installed interpreter and packages. This is not a sandbox, a fresh environment install, or the paper's anonymous package.
+
 From the repository root, on an idle GPU with the [self-service environment](../../../docs/vla_diag_quickstart.md) and the complete local `lerobot/smolvla_libero` checkpoint, including its processors and cached tokenizer:
 
 ```bash

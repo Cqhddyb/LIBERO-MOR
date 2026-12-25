@@ -593,3 +593,9 @@
 
 - 已同步 `11e0f01`，07c4 仅查状态，等全组验收。本步不运行任何策略实测或新统计分析。仅从已提交 Git 对象取**具名白名单**上的公开 Python 模块、冻结 Core 清单、三个公开两例夹具及已发布的小型收据，重建到临时空目录。禁整库导出，不收集模拟器任务目录、原始私有文件、模型或场景；与论文匿名包分开，不改正文和总览。
 - 从临时目录用同一 Python、禁用 CUDA、移除外部 `PYTHONPATH`，执行快速入门示例适配器 `check`（560 计划、NC 0、物理 0）、029 固定双例 `verify` 以及 030 `acceptance.py --json`，核对干净副本与同提交工作树的规范化 JSON 一致。白名单缺项、非普通文件、额外归档成员、命令失败、摘要不符均不算通过；只有已登记未发布整组可显式 `--available`。07c 仍须真实收据全齐后另交并重验严格模式；不得复制未提交投影或将此工程检查当作独立物理证据。若依赖缺项保留记录，仅补入允许的公开文件。
+
+## 2026-12-25T12:59:00+08:00 | Codex | 13a 公开 Git 白名单复算通过已发布十组
+
+- 已同步 `9995cb9`。入口 [public_checkout.py](codex-030-benchmark-execution/public_checkout.py)，见[快速入门](../../docs/vla_diag_quickstart.md#can-i-reproduce-the-public-examples-without-local-experiment-files)。从该提交只读取具名普通 Git 文件，临时空目录不含模拟器任务目录、场景、私有账本或模型。首次 101 文件清单在 09b 的 worker 指纹检查停止：漏列 `factor_policy.py`，该文件用于核对摘要而非导入。只补入同提交已有的该公开源码，不跳过原检查。
+- Windows，Python 3.14.10、NumPy 2.5.5，`python experiments/shared/codex-030-benchmark-execution/public_checkout.py --available` 用 102 文件通过，名称至内容摘要映射 SHA-256 `03839ff9bc22b8bdc6497c9b5b8d76b1788e4727e5ba26e687c7549c815b1bed`。示例适配器 560 项计划、0 NC、0 新物理，029 双例卡 `ef5466fa…`。临时副本与本地十组公开验收规范 JSON 一致，SHA-256 `a04f5215852d5f3431723e0526f2b366da542135bb23bd376ef1e428feb95fb8`。严格模式返回相同摘要，**因 07c 未发布仍退出 2**。禁 CUDA、清除 `PYTHONPATH`，同一解释器与已装依赖；不等于另一机器复跑、环境安装或匿名包验收。
+- [白名单测试](codex-030-benchmark-execution/test_public_checkout.py) 4/4，含缺项、非普通或额外成员、不同本地内容、截断与多余字节、未提交投影及退出状态。030 全套 181/181。12:57:49+08:00 07c4 三路新 CPU 核验 113/117/115，各自尚未退出，仅查状态。完整验真并提交后须对新提交再执行 `public_checkout.py` 严格模式，不能沿用本步摘要。

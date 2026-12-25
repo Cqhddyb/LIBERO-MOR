@@ -13,6 +13,16 @@ python scripts/vla_diag.py verify --out experiments/shared/codex-029-user-benchm
 
 Expect `Clean 0/1`, `C2_Language 0/1` and all other dimensions untested. The fixture always keeps the gripper open. It tests the plumbing, not a model. The example card ID starts with `ef5466fa`. Copy all four files together without editing line endings. `verify` checks file digests, exact IDs, metadata, replay coverage, handover equality for paired instructions, and the rebuilt card. It does not authenticate a third-party submission or inspect missing raw trajectories.
 
+### Can I reproduce the public examples without local experiment files?
+
+From a trusted Git checkout, run:
+
+```sh
+python experiments/shared/codex-030-benchmark-execution/public_checkout.py --available
+```
+
+The [checkout check](../experiments/shared/codex-030-benchmark-execution/public_checkout.py) copies only named files from the current commit to a temporary directory, runs the interface and smoke examples there, and compares the [public receipt summaries](../experiments/shared/codex-030-benchmark-execution/README.md) with the local tree. Look for `interface_requests: 560`, `physical_runs: 0` and `pending: []` for complete public coverage. Omit `--available` to require every registered example. This uses the same Python installation; it does not download weights, test your own adapter, or rerun physics.
+
 ## 2. Implement one trusted adapter
 
 Copy [vla_diag_example.py](../scripts/vla_diag_example.py) outside the tracked tree. Supply `INTERFACE` and a no-argument `Policy` class. Load weights once in `__init__`; set `revision` to an unambiguous checkpoint identifier. Use environment variables for local paths, never embedded credentials. Run only code you trust. The worker isolates dependencies and restricts observations, **not** filesystem access. It can inherit local environment variables. The worker clears `PYTHONPATH` and the simulator configuration; install model dependencies in its own environment. Never import `libero`, `mujoco` or `robosuite` in the adapter. Reserve stdout for the worker protocol; send diagnostics to stderr.
