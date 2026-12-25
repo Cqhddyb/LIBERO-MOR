@@ -1,0 +1,87 @@
+# Codex 033 / AT11: RoboRSIBench ASPIRE external-policy adapter
+
+## 2026-12-25 | preregistration
+
+### Question
+
+Can the RoboRSIBench ASPIRE policy package be used as a real RUA input to
+VLA-Diag, while preserving VLA-Diag's host-owned physical verifier, strict
+terminal rules, pace accounting, and independent replay boundary?
+
+### Decision
+
+Yes, with an explicit two-layer adapter. ASPIRE's mature policy lifecycle is
+reused at the policy boundary; its BEHAVIOR-1K tasks, runtime, scores and
+simulator assumptions are not imported into the VLA-Diag denominator.
+
+The adapter accepts an external policy tree containing:
+
+- `policy.py` exporting `Policy(BasePolicy)`;
+- the pinned `upstream/` checkout, `aspire_runtime/`, role prompts and
+  `ports.json`;
+- the documented upstream commit
+  `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`;
+- host-declared `policy_available_keys`, manually started external services,
+  and a disjoint model/service usage ledger.
+
+### Host mapping
+
+| ASPIRE boundary | VLA-Diag RUA boundary |
+| --- | --- |
+| `BasePolicy.interact()` | One host-controlled RUA session per seed |
+| `api.read(keys, ref=...)` | Atomic read from an authorized VLA-Diag frame snapshot; no hidden labels or simulator handles |
+| `api.action(...)` / planning | Bounded LIBERO host action or trajectory request with actual executed-step receipt and observation reference |
+| `done()` / `give_up()` / `reset()` / `submit()` | Playground retry and Exam single-attempt lifecycle, with independent Check determining strict success |
+| `api.model.open/coding/call` | Host-metered model calls; logical requests and retry attempts remain separate |
+| `api.model.request().attempt()` | Manual external-service ledger for SAM3/Contact-GraspNet-like services |
+| `policy_available_keys` | Per-run observation allowlist; batch permission failures are fail-closed |
+| manually started services | Evaluator records service identity and port/health evidence but never starts or mutates third-party services |
+
+The action bridge is deliberately not a code-execution sandbox inside the
+benchmark process. The external policy is run in its own worker/runtime boundary;
+the VLA-Diag host owns observation delivery, action admission, step budgets,
+reset, independent replay and scoring.
+
+### Staged acceptance
+
+1. **AT11-A, no-score package gate**: validate tree layout, upstream revision,
+   ports, source digests, policy entrypoint, requested/available observation
+   keys, service-start policy, model usage schema and Playground/Exam rules.
+2. **AT11-B, external IPC gate**: run one real worker handshake and one
+   read/action/declaration exchange. This produces no model score or physical
+   denominator row.
+3. **AT11-C, trusted-host physical pilot**: only after A/B pass, run a small
+   matched Playground -> frozen-skill -> Exam pilot on non-sealed LIBERO inputs.
+   Archive raw receipts, independent replay, strict/strict20, tolerant progress,
+   recoverability, wall-clock/Pace and service/model ledgers.
+4. **AT11-D, RUA diagnostic battery**: expand only if the pilot proves that the
+   upper policy makes a non-forwarding decision or shows a measurable response
+   to a registered intervention. Results stay in the RUA table and never enter
+   the native VLA leaderboard.
+
+### Planned outputs
+
+- `experiments/shared/codex-033-rua-aspire/aspire_external.py`
+- `experiments/shared/codex-033-rua-aspire/test_aspire_external.py`
+- `experiments/shared/codex-033-rua-aspire/README.md`
+- a path-independent ASPIRE adapter manifest and no-score gate receipt;
+- if and only if the physical gates pass, a separate RUA diagnostic card.
+
+### Evidence boundary and exclusions
+
+- `libero_object` tasks 7--9 remain sealed and untouched.
+- No ASPIRE package, service, synthetic executor or positive-control witness is
+  a learned-policy score.
+- No claim will distinguish training coverage from architectural limitation from
+  behavior alone; that requires a preregistered factor/control comparison.
+- No new GPU or external service is started before the package gate is committed
+  and pushed.
+- The currently blocked external Qwen worker remains a no-go; this registration
+  does not turn its zero-call receipt into a result.
+- Forbidden/occupied nodes are not accessed, polled or stopped.
+
+### Completion rule
+
+AT11 is complete only when the package gate, IPC gate and any claimed physical
+pilot each have independent verification artifacts. A package-only pass is
+reported as compatibility, not as RUA capability.
