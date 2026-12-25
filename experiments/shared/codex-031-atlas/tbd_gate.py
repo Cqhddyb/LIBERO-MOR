@@ -1,5 +1,6 @@
-"""AT08l. Synthetic, isolated reset and four-channel check; no task bank or simulator."""
+"""AT08l / AT08n. Synthetic, isolated reset and four-channel check; no task bank or simulator."""
 import argparse
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -32,18 +33,37 @@ def inputs(tag):
                 agentview_image=255-frame if tag=='external' else frame.copy())
 
 
-def identity():
-    adapter.check_files()
-    need(sha(ENTRY.read_bytes().replace(b'\r\n',b'\n'))==ADAPTER,'implementation drift')
-    return ADAPTER
+@dataclass(frozen=True)
+class Profile:
+    protocol: str
+    entry: Path
+    adapter_sha: str
 
 
-def handshake(info,raw):
-    need(sha(raw.replace(b'\r\n',b'\n'))==ADAPTER,'changed implementation')
+DEFAULT = Profile(PROTOCOL, ENTRY, ADAPTER)
+ORIGINAL = Profile('AT08n-tbd-original-runtime-gate-v1', HERE/'tbd_original.py',
+                   'bc63871494707185d17218364dc0a9588d6285ff35e50a5b0963e6c0db1ee577')
+
+
+def identity(profile=DEFAULT):
+    need(profile in (DEFAULT,ORIGINAL),'unknown profile')
+    if profile == ORIGINAL:
+        import tbd_original
+        tbd_original.check_files()
+        need(tbd_original.INTERFACE==adapter.INTERFACE and tbd_original.SEED==adapter.SEED,'interface drift')
+    else:
+        adapter.check_files()
+    need(sha(profile.entry.read_bytes().replace(b'\r\n',b'\n'))==profile.adapter_sha,'implementation drift')
+    return profile.adapter_sha
+
+
+def handshake(info,raw,profile=DEFAULT):
+    identity(profile)
+    need(sha(raw.replace(b'\r\n',b'\n'))==profile.adapter_sha,'changed implementation')
     need(info==dict(interface=adapter.INTERFACE,file_sha256=sha(raw)),'handshake drift')
 
 
-def report(rows):
+def report(rows,profile=DEFAULT):
     spec = contract(adapter.INTERFACE)
     need(len(rows)==6,'missing intervention')
     for tag,r in zip(TESTS,rows,strict=True):
@@ -53,19 +73,24 @@ def report(rows):
     need({k:rows[0][k] for k in ('query','chunk','min','max')}==
          {k:rows[1][k] for k in ('query','chunk','min','max')},'reset drift')
     need(all(r['chunk']!=rows[0]['chunk'] for r in rows[2:]),'unresponsive channel')
-    return dict(protocol=PROTOCOL,adapter=identity(),interface=adapter.INTERFACE,seed=adapter.SEED,
-                synthetic_calls=6,physical_trials=0,rows=rows)
+    doc = dict(protocol=profile.protocol,adapter=identity(profile),interface=adapter.INTERFACE,seed=adapter.SEED,
+               synthetic_calls=6,physical_trials=0,rows=rows)
+    if profile == ORIGINAL:
+        import tbd_original
+        doc.update(runtime=tbd_original.RUNTIME.copy(),conversion=tbd_original.BASE,
+                   backbone=adapter.BACKBONE, native_chunk=16, diffusion_steps=2)
+    return doc
 
 
-def run(root,gpu,python,deps):
+def run(root,gpu,python,deps,profile=DEFAULT):
     root.mkdir(parents=True)
-    save(root/'lock.json',dict(adapter=identity(),tests=TESTS))
+    save(root/'lock.json',dict(adapter=identity(profile),tests=TESTS))
     rows = []
     with reserve(gpu):
         os.environ['ATLAS_POLICY_DEVICE'] = os.environ['CUDA_VISIBLE_DEVICES']
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
-        with policy_worker(ENTRY,python,deps) as client:
-            handshake(client.info,ENTRY.read_bytes())
+        with policy_worker(profile.entry,python,deps) as client:
+            handshake(client.info,profile.entry.read_bytes(),profile)
             for tag in TESTS:
                 obs = inputs(tag)
                 client.reset()
@@ -75,7 +100,7 @@ def run(root,gpu,python,deps):
                 rows.append(row)
                 save(root/(tag+'.json'),row)
                 print(tag,flush=True)
-    result = report(rows)
+    result = report(rows,profile)
     save(root/'tbd_gate.json',result)
 
 
@@ -87,11 +112,13 @@ if __name__=='__main__':
     ap.add_argument('--gpu',type=int)
     ap.add_argument('--worker-python',type=Path)
     ap.add_argument('--dependencies')
+    ap.add_argument('--original',action='store_true',help='Use the locked AT08n profile; no automatic fallback')
     args = ap.parse_args()
+    profile = ORIGINAL if args.original else DEFAULT
     if args.verify:
         raw = args.verify.read_bytes().replace(b'\r\n',b'\n')
-        doc = report(json.loads(raw)['rows'])
+        doc = report(json.loads(raw)['rows'],profile)
         need(encode(doc)+b'\n'==raw,'altered gate')
         print(sha(raw),doc['synthetic_calls'])
     else:
-        run(args.run.resolve(),args.gpu,args.worker_python,args.dependencies)
+        run(args.run.resolve(),args.gpu,args.worker_python,args.dependencies,profile)

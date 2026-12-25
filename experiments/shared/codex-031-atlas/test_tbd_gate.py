@@ -28,6 +28,27 @@ class Gate(unittest.TestCase):
         bad=lf+b'# different code\n'
         with self.assertRaises(ValueError):g.handshake(dict(interface=g.adapter.INTERFACE,file_sha256=g.sha(bad)),bad)
 
+    def test_distinct_pinned_original(self):
+        import tbd_original as o
+        raw=g.ORIGINAL.entry.read_bytes()
+        info=dict(interface=o.INTERFACE,file_sha256=g.sha(raw))
+        g.handshake(info,raw,g.ORIGINAL)
+        with self.assertRaises(ValueError):g.handshake(info,raw)
+        with self.assertRaises(ValueError):g.identity(g.Profile('AT08n',g.ENTRY,g.ADAPTER))
+        o.check_runtime(o.RUNTIME,1)
+        for k in o.RUNTIME:
+            with self.assertRaises(ValueError):o.check_runtime({**o.RUNTIME,k:'wrong'},1)
+        with self.assertRaises(ValueError):o.check_runtime(o.RUNTIME,2)
+        rows=[dict(tag=n,query=g.sha(g.packet(g.inputs(n),g.contract(o.INTERFACE))),
+                   chunk=str(max(1,i))*64,min=-1.,max=1.) for i,n in enumerate(g.TESTS)]
+        doc=g.report(rows,g.ORIGINAL)
+        self.assertEqual(doc['runtime']['torch'],'2.7.1+cu126')
+        self.assertEqual(doc['conversion'],g.identity())
+        self.assertNotEqual(doc['adapter'],g.identity())
+        self.assertNotIn('runtime',g.report(rows))
+        self.assertIs(o.Policy.predict,g.adapter.Policy.predict)
+        self.assertIs(o.Policy.reset,g.adapter.Policy.reset)
+
     def test_native_not_execution(self):
         cfg=SimpleNamespace(chunk_size=16,n_action_steps=12,n_diffusion_steps=2,latency_timestep=0,
                             max_task_tokens=64,precision='bfloat16',attn_implementation='sdpa')
