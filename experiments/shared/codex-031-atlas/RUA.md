@@ -125,3 +125,9 @@ The first command recomputes canonical summaries and compares both committed out
 * **Declaring vs. completing.** The agent declared DONE in 40/40. Only 15 were strictly successful. Report 25/40 false among declarations and 25/25 false among physical failures separately. Neither metric estimates reliability on other scenes.
 
 The menu, image profile, prompt, hardware layer, selected object categories and development layouts define the scope. We cannot infer whether training coverage, model architecture, the interface vocabulary or vision caused the failure. A direct test of visual/proprioceptive dependence needs an independently registered input intervention. A test of experience transfer additionally needs disjoint practice/exam seeds and a frozen, traceable skill library. The two comparisons must not be conflated with this fixed-tool baseline.
+
+## AT09i · Can the visual skills be composed?
+
+Run `python experiments/shared/codex-031-atlas/visual_composition.py --verify experiments/shared/codex-031-atlas/visual_composition.json` from the repository root. The [ten controls](visual_composition.json) used the five frozen RGB-D predictions from AT09d-r1. No simulator pose entered either skill planner. The host chose which tools to run, so **none of these is an agent success**.
+
+Both arrangements of the two packages passed the two-transfer physical witness in all five layouts (one tool-development layout and four others). Each pair began with identical actions and states for 140 ticks. Each first transfer matched all 280 ticks of its earlier atomic counterpart. Without resetting, both objects met their respective grasp, lift and transport gates and the two placements survived the terminal checks. All ten independent CPU action replays matched. This establishes a decision point with two feasible continuations, not general visual competence or knowledge transfer.
