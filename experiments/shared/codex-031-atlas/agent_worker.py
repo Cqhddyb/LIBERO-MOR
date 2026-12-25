@@ -33,7 +33,9 @@ def reserve(gpu):
         uuid,bus,mem,load=smi('--query-gpu=uuid,pci.bus_id,memory.used,utilization.gpu').split(', ')
         require(re.fullmatch(r'GPU-[0-9a-fA-F-]{36}',uuid)
                 and gpu_idle(mem, load, smi('--query-compute-apps=pid')),'busy GPU')
-        os.environ.update(CUDA_VISIBLE_DEVICES=uuid,CUDA_DEVICE_ORDER='PCI_BUS_ID',HF_HUB_OFFLINE='1',
+        # Some installed drivers reject UUID filters even though index mapping
+        # works. The PCI bus check below still proves the logical card identity.
+        os.environ.update(CUDA_VISIBLE_DEVICES=str(gpu),CUDA_DEVICE_ORDER='PCI_BUS_ID',HF_HUB_OFFLINE='1',
                           TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',HF_HUB_DISABLE_TELEMETRY='1')
         lib=ct.CDLL('libcuda.so.1'); count=ct.c_int(); found=ct.create_string_buffer(80)
         require(lib.cuInit(0)==0 and lib.cuDeviceGetCount(ct.byref(count))==0 and count.value==1
