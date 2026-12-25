@@ -103,3 +103,25 @@ To test another trusted decision function, implement `call(packet: bytes) -> dic
 **Audit semantics.** The [host](live_agent.py) checks all 14 action receipts per trial. The fault branch replaces only actual opening commands at ticks 221–240 with a closed command. Report the request, actual effect, bilateral target contact at 240, retry, and final result separately. A retry followed by success alone does not prove it was necessary. The last declaration is outside the 14 s simulation horizon. Cache hits are not new model calls. Primary wall time includes sensing, controls and inference but excludes reset, model load, warmup and replay. Do not interpret these lockstep clocks as an online pace score. A separate CPU process steps the saved executed commands, verifies state hashes, contacts, events and terminal windows and checks stored request bytes against replayed opening and history; it does not regenerate images or decisions. The public verifier recounts summaries, not private trajectories.
 
 **[Development receipt](live_agent.json), one start.** Qwen3-VL-2B-Instruct chose the requested package in 8/8 cells (two distinct requests) and the correct updated destination in 6/8 (three of four distinct requests). Strict success was 3/4 normally and 0/4 under interrupted release. All four interrupted trials had bilateral target contact at tick 240: two `RETRACT`, two `INVALID`, zero `RETRY`. All eight final replies were `DONE`, including five physical failures. One normal `INVALID` at 240 was followed by physical success without motion to a new setpoint. Two kinds of error can therefore be measured separately: violation of the output contract and a false declaration. This is not a claim about a general inability to recover, or a trained-versus-architectural diagnosis.
+
+## AT09f/g/h: five-start diagnostic card and matched release controls
+
+[Read the card](rua_card.md) · [JSON](rua_card.json) · [Recount CLI](../../../scripts/vla_diag_atlas_rua_card.py) · [Development input](live_agent.json) · [Other starts](layouts_agent.json) · [Forced branches, development](release_dev.json) · [Forced branches, other starts](release_rest.json)
+
+From the repository root, with Python 3.10 and NumPy, run:
+
+```sh
+python scripts/vla_diag_atlas_rua_card.py --check
+python scripts/vla_diag_atlas_rua_card.py
+python scripts/vla_diag_atlas_rua_card.py --json
+```
+
+The first command recomputes canonical summaries and compares both committed outputs. It needs no GPU, simulator, model files or network. It is a **receipt recount**, not a new physical replay. The 40 primary trajectories and 18 new forced alternatives were each replayed in separate CPU processes during the run. The unpublished inputs include images and executed commands. These cannot be recovered from the public hashes.
+
+### What the paired experiment distinguishes
+
+* **Updating a plan vs. selecting a fixed destination.** On 10 distinct KEEP requests the policy selected the right receiver 10 times. SWITCH was correct on 5/10, but the post-hoc required-vs-chosen table shows that it always selected the basket. The physical fault happens later; counting each sibling as another independent answer would double the apparent sample size.
+* **Execution error vs. missed recovery.** In the 20 interrupted episodes, the requested target remained between the fingers at tick 240. Five had already routed to a wrong receiver. In the other 15, both choices were correct and the nominal counterpart no longer held the object. The evaluator reconstructed the same 240-tick actions and states and compared two 40-tick suffixes. Opening again before retreat succeeded in 15/15, retreat alone in 0/15. On these same opportunities the agent had issued 12 legal retreats and 3 invalid replies. Reuse the observed arm, if any. Never add a forced success to the agent's score.
+* **Declaring vs. completing.** The agent declared DONE in 40/40. Only 15 were strictly successful. Report 25/40 false among declarations and 25/25 false among physical failures separately. Neither metric estimates reliability on other scenes.
+
+The menu, image profile, prompt, hardware layer, selected object categories and development layouts define the scope. We cannot infer whether training coverage, model architecture, the interface vocabulary or vision caused the failure. A direct test of visual/proprioceptive dependence needs an independently registered input intervention. A test of experience transfer additionally needs disjoint practice/exam seeds and a frozen, traceable skill library. The two comparisons must not be conflated with this fixed-tool baseline.

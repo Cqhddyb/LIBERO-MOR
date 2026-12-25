@@ -142,3 +142,7 @@ python "$d/clean_panel.py" --verify "$d/clean_panel.json"
 ## AT09a · Exam interaction for a pose-tool agent
 
 [Interface profile and adoption limits](RUA.md) · [host code](../../../scripts/vla_diag_atlas_rua.py) · [executable examples](test_rua.py). This is a local subset of the published RoboRSIBench interface. No official plugin or ASPIRE run is implied.
+
+## AT09b–h · Frozen-tool RUA pilot
+
+[Diagnostic card](rua_card.md) · [How to interpret and recount it](RUA.md#at09fgh-five-start-diagnostic-card-and-matched-release-controls). Run `python scripts/vla_diag_atlas_rua_card.py --check` from the repository root. A local Qwen3-VL-2B-Instruct worker made four decisions in each of 40 related physical trials, with exact-input memoization. Strict SR was 15/20 normally and 0/20 under interrupted release. At 15 matched, correctly routed failures, changing only the final tool salvaged all 15. This is a single-scene development test of decision quality under a fixed visual skill set. It is not a native ASPIRE run, a VLA ranking, or a measurement of generalization to unseen tasks.
