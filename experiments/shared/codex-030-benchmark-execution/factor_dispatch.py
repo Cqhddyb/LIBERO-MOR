@@ -85,6 +85,12 @@ def prepare_prefix(report, prior, logs, out, *, migrate=False):
                 expected_events.extend([[b'RECHECK' if j < 2 else b'START', *audit[1:-1]], audit])
             expected_events.append([b'START', *(str(v).encode() for v in schedule[depth])])
             require(events == expected_events, 'Prior execution order')
+    copy_verified(report, prior, out, pins)
+
+
+def copy_verified(report, prior, out, pins):
+    require(__debug__ and not prior.is_symlink() and not out.is_symlink() and not any(out.iterdir()),
+            'Require a new empty output root')
     files = {'dev.jsonl', 'clean.jsonl', 'replay.json', 'run.json'}
     for key in pins:
         folder = prior/folder_name(key)
@@ -120,6 +126,10 @@ def lane(args):
             print('RECHECK', *key, flush=True)
             print('AUDITED', *key, PREFIX[key], flush=True)
         schedule = schedule[2:]
+    run_blocks(args, schedule)
+
+
+def run_blocks(args, schedule):
     for arm, seed, step in schedule:
         key = arm, seed, step
         dst = args.out/folder_name(key)
