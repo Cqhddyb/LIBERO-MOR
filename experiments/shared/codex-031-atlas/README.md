@@ -180,3 +180,27 @@ The split is 38/40 pilot and 310/320 additional. All 360 attempts achieved both 
 ## AT09i–j · What changes after a demonstration?
 
 [Paired RUA diagnostic card](experience_card.md) · [Visual skill composition and paired demonstration results](RUA.md#at09i--can-the-visual-skills-be-composed) · [48 matched decisions](experience_exam.json). The three experience arms each achieved 8/16, but all eight preserved allocations and none of the eight swaps were correct per arm. The eight verified physical paths were reused. No ASPIRE, training-transfer or fresh-trajectory claim is made.
+
+## AT08s · TBD-VLA on the separate AT08p tabletop layer
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/tbd_gate.py" --native --verify "$d/tbd_native_gate.json"
+python "$d/linux_camera.py" --verify "$d/native_camera.json"
+python "$d/native_table.py" --verify "$d/native_table.json"
+```
+
+[Twenty requests and one independent zero check](native_schedule.json) · [Full compact receipts](native_table.json). Original 16-action architecture, execution horizon 12; the final chunk contributes four commands. The five starts pass their own CPU/EGL checks. **Do not combine with AT08e**: the ten pairs of images and pixel counts matched but none of the five physical state traces did. The synthetic gate and the zero check are not performance samples.
+
+| Stage | Development outcomes |
+|---|---:|
+| Target touched / grasped | 10/20 / 10/20 |
+| Strict window reached at least once | 6/20 |
+| Strict20 on eligible follow-ups | 6/6 |
+| Later lost strict by the fixed horizon | 3/6 |
+| Terminal strict / tolerant / first-pass | 3/20 / 4/20 / 2/20 |
+| At least one strict start / all starts strict | 3/4 tasks / 0/4 tasks |
+
+Each of pudding→plate, pudding→basket and cream-cheese→plate succeeded at one of five starts; cream-cheese→basket at none. Each layout yielded target contact on only one package's two requests. This is a target-contact pattern, not evidence that a particular strategy or training deficit caused it. The 20 trials used 480 policy calls over 280 simulated seconds. Their measured episode clocks total 245.599 s wall time including 138.686 s waiting. This excludes startup, warmup, reset and independent replay; it does **not** imply meeting a real-time deadline.
+
+The first reducer rejected the 40-character Hub revision after all 21 independent CPU replays had finished. The recount preserves the original row bytes and requires a separate, preregistered SHA-256 commitment to the full policy identity. It does not resubmit any requests. Public verification checks recorded evidence; it is not a rerun of the private action streams.
