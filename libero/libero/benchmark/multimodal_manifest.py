@@ -750,9 +750,24 @@ class TaskSuiteLoader:
             raise ValueError("num_init_states must be positive")
 
     def load(self, suite_name: str) -> list[TaskMetadata]:
+        return self.load_filtered(suite_name)
+
+    def load_filtered(
+        self,
+        suite_name: str,
+        *,
+        exclude_task_ids: Sequence[int] = (),
+    ) -> list[TaskMetadata]:
+        """Load only allowed task IDs, skipping excluded files before any read."""
         suite = normalize_suite_name(suite_name)
+        excluded = {int(task_id) for task_id in exclude_task_ids}
+        if any(task_id < 0 or task_id >= len(ORIGINAL_TASK_NAMES[suite])
+               for task_id in excluded):
+            raise ValueError(f"exclude_task_ids contains an invalid task for {suite}")
         tasks: list[TaskMetadata] = []
         for task_id, task_name in enumerate(ORIGINAL_TASK_NAMES[suite]):
+            if task_id in excluded:
+                continue
             bddl_rel = Path(suite) / f"{task_name}.bddl"
             init_rel = Path(suite) / f"{task_name}.pruned_init"
             bddl_path = self.libero_root / "bddl_files" / bddl_rel
@@ -822,13 +837,13 @@ def normalize_config(config: Mapping[str, Any]) -> dict[str, Any]:
 
     allowed_perturbations = V2_ALL_PERTURBATIONS if is_v2 else ALL_PERTURBATIONS
     raw_perturbations = benchmark.get("perturbations", "core_v2" if is_v2 else "all")
-    if is_v2 and raw_perturbations in {"all", "core_v2"}:
+    if is_v2 and isinstance(raw_perturbations, str) and raw_perturbations in {"all", "core_v2"}:
         perturbations = list(V2_CORE_PERTURBATIONS)
-    elif is_v2 and raw_perturbations == "ood_v2":
+    elif is_v2 and isinstance(raw_perturbations, str) and raw_perturbations == "ood_v2":
         perturbations = list(HELD_OUT_OOD_OPS)
-    elif is_v2 and raw_perturbations == "all_v2":
+    elif is_v2 and isinstance(raw_perturbations, str) and raw_perturbations == "all_v2":
         perturbations = list(V2_ALL_PERTURBATIONS)
-    elif not is_v2 and raw_perturbations == "all":
+    elif not is_v2 and isinstance(raw_perturbations, str) and raw_perturbations == "all":
         perturbations = list(ALL_PERTURBATIONS)
     else:
         perturbations = _unique_strings(raw_perturbations, "benchmark.perturbations")
@@ -863,6 +878,21 @@ def normalize_config(config: Mapping[str, Any]) -> dict[str, Any]:
             f"sampling.init_states_per_task must be in [1, {DEFAULT_INIT_STATES_PER_TASK}]"
         )
 
+    raw_exclusions = sampling.get("exclude_task_ids", {})
+    if not isinstance(raw_exclusions, Mapping):
+        raise ValueError("sampling.exclude_task_ids must be a mapping")
+    excluded_task_ids: dict[str, list[int]] = {}
+    for suite in suites:
+        raw_ids = raw_exclusions.get(suite, [])
+        if not isinstance(raw_ids, Sequence) or isinstance(raw_ids, (str, bytes)):
+            raise ValueError(f"sampling.exclude_task_ids[{suite}] must be a list")
+        ids = [int(task_id) for task_id in raw_ids]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"sampling.exclude_task_ids[{suite}] contains duplicates")
+        if any(task_id < 0 or task_id >= len(ORIGINAL_TASK_NAMES[suite]) for task_id in ids):
+            raise ValueError(f"sampling.exclude_task_ids[{suite}] contains an invalid task")
+        excluded_task_ids[suite] = sorted(ids)
+
     normalized: dict[str, Any] = {
         "name": str(benchmark.get("name", "vla_diag_v2" if is_v2 else "libero_multimodal_robustness")),
         "seed": seed,
@@ -874,6 +904,8 @@ def normalize_config(config: Mapping[str, Any]) -> dict[str, Any]:
         "severities": severities,
         "init_states_per_task": init_pool_size,
     }
+    if "exclude_task_ids" in sampling:
+        normalized["exclude_task_ids"] = excluded_task_ids
     if is_v2:
         normalized["protocol_version"] = V2_PROTOCOL_VERSION
         normalized["camera_height"] = int(benchmark.get("camera_height", V2_DEFAULT_CAMERA_HEIGHT))
@@ -1023,7 +1055,9 @@ def build_benchmark_manifest(
 
     selected_tasks: list[TaskMetadata] = []
     for suite in normalized["suites"]:
-        suite_tasks = loader.load(suite)
+        suite_tasks = loader.load_filtered(
+            suite, exclude_task_ids=normalized.get("exclude_task_ids", {}).get(suite, [])
+        )
         limit = _task_limit(normalized["num_tasks_per_suite"], suite, len(suite_tasks))
         selected_tasks.extend(
             _select_tasks(

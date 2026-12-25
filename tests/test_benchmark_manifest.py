@@ -31,6 +31,11 @@ class TaskSuiteLoaderTest(unittest.TestCase):
             all_tasks.extend(tasks)
         self.assertEqual(len(all_tasks), 40)
 
+    def test_filtered_loader_skips_sealed_task_files(self) -> None:
+        loader = generator.TaskSuiteLoader(LIBERO_ROOT)
+        tasks = loader.load_filtered("libero_object", exclude_task_ids=(7, 8, 9))
+        self.assertEqual([task.task_id for task in tasks], list(range(7)))
+
 
 class BenchmarkManifestTest(unittest.TestCase):
     @classmethod
@@ -115,6 +120,27 @@ class BenchmarkManifestTest(unittest.TestCase):
     def test_json_round_trip_validates(self) -> None:
         round_trip = json.loads(generator.manifest_json(self.full_manifest))
         generator.validate_manifest(round_trip, libero_root=LIBERO_ROOT)
+
+    def test_v2_configs_exclude_sealed_holdout_before_file_reads(self) -> None:
+        for name in ("v2_core.yaml", "v2_ood_l3c.yaml", "v2_small.yaml"):
+            with self.subTest(config=name):
+                config = generator.load_benchmark_config(ROOT / "configs" / "benchmark" / name)
+                manifest = generator.build_benchmark_manifest(config, LIBERO_ROOT)
+                object_ids = [
+                    int(task["task_id"])
+                    for task in manifest["tasks"]
+                    if task["suite"] == "libero_object"
+                ]
+                self.assertTrue(object_ids)
+                self.assertTrue(all(task_id in range(7) for task_id in object_ids))
+                self.assertEqual(
+                    manifest["sampling"]["exclude_task_ids"]["libero_object"],
+                    [7, 8, 9],
+                )
+                self.assertFalse(any(
+                    row["suite"] == "libero_object" and int(row["task_id"]) in {7, 8, 9}
+                    for row in manifest["entries"]
+                ))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,74 @@
+{
+  "core": {
+    "by_modality": {
+      "action": 4440,
+      "environment": 4440,
+      "language": 5920,
+      "proprioception": 4440,
+      "vision": 7400
+    },
+    "by_perturbation": {
+      "action_delay": 1480,
+      "action_dropout": 1480,
+      "action_execution_noise": 1480,
+      "ambiguous_instruction": 1480,
+      "camera_pose_shift": 1480,
+      "distractor_instruction": 1480,
+      "distractor_object": 1480,
+      "gaussian_noise": 1480,
+      "illumination_shift": 1480,
+      "initial_pose_shift": 1480,
+      "motion_blur": 1480,
+      "object_dynamics": 1480,
+      "occlusion": 1480,
+      "paraphrase": 1480,
+      "proprio_dropout_hold": 1480,
+      "proprio_dropout_zero": 1480,
+      "proprio_sensor_noise": 1480,
+      "typo": 1480
+    },
+    "by_suite": {
+      "libero_10": 7200,
+      "libero_goal": 7200,
+      "libero_object": 5040,
+      "libero_spatial": 7200
+    },
+    "path": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+    "s0_variants": 6660,
+    "sealed_task_ids_present": [],
+    "sha256": "ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173",
+    "status": "verified",
+    "tasks": 37,
+    "variants": 26640
+  },
+  "model_scores": 0,
+  "ood_l3c": {
+    "by_modality": {
+      "vision": 5920
+    },
+    "by_perturbation": {
+      "camera_shake_dynamic": 1480,
+      "compression": 1480,
+      "defocus_blur": 1480,
+      "splash": 1480
+    },
+    "by_suite": {
+      "libero_10": 1600,
+      "libero_goal": 1600,
+      "libero_object": 1120,
+      "libero_spatial": 1600
+    },
+    "path": "experiments/shared/vla-diag-v2-robustness/manifest_v2_ood_l3c.json",
+    "s0_variants": 1480,
+    "sealed_task_ids_present": [],
+    "sha256": "222e982d9390c711ee28ac6eaf1906a04d3ff44de5def1c820b99d5920b91ac3",
+    "status": "verified",
+    "tasks": 37,
+    "variants": 5920
+  },
+  "physical_trials": 0,
+  "schema": "vla-diag-v2-manifest-gate-v1",
+  "score_boundary": "specification_only; no rollout or model result",
+  "sealed_libero_object_tasks_touched": false,
+  "status": "passed"
+}

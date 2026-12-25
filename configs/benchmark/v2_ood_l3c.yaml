@@ -20,7 +20,10 @@ sampling:
   num_tasks_per_suite: all
   task_selection: first
   num_seeds: 10
+  exclude_task_ids:
+    libero_object: [7, 8, 9]
   severities:
+    - s0
     - easy
     - medium
     - hard
