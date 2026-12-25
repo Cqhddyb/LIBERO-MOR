@@ -215,6 +215,8 @@ if __name__ == '__main__':
     if args.run:
         raise SystemExit(run(args.run.resolve(), args.workers, stack, jobs))
     raw = args.verify.read_bytes().replace(b'\r\n',b'\n')
+    if args.verify.resolve() == HERE/'sightlines.json':
+        need(sha(raw) == '11df41c2eb6cf99d16225da8e29eeaa61a6c4bc6cbd6579fce5fabf9f63da41d', 'published receipt changed')
     rebuilt = report(json.loads(raw)['rows'],jobs)
     need(encode(rebuilt)+b'\n' == raw, 'receipt drift')
     print(sha(raw), rebuilt['summary']['total'])

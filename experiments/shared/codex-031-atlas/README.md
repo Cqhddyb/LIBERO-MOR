@@ -77,3 +77,14 @@ The evaluator, **not a policy**, positioned two objects above their respective d
 `python experiments/shared/codex-031-atlas/calibrate_faults.py --verify experiments/shared/codex-031-atlas/fault_calibration.json` reconstructs the [published calibration](fault_calibration.json) without stepping an environment. `--run NEW_PRIVATE_DIRECTORY` requires the reference CPU stack. Do not run a new calibration just to verify the old one. The primary roster consists of four starts times native, zero, J2 torque attenuation (ticks 11–16), and a one-tick lateral force on A (tick 11). The additional eight replays are checks, not independent trials. At fixed scripted commands, zero matched native on 4/4 starts, and 4/4 starts per active intervention cleared the effect thresholds (1 mrad or 10 mm relative to native). No model was tested here.
 
 Apply [SensorFault](../../../scripts/vla_diag_atlas_faults.py) to clean observations on **every control tick**, including ticks without a new policy request. Distinguish an active window from a query that actually receives changed data. A policy not consuming the channel is NC. The image patch, stale wrist image, stale EEF y and stale gripper probes currently have synthetic tests only. Do not expose physics handles, contact labels, trigger metadata or uncorrupted alternatives to the policy.
+
+## AT02d · Filter early displacement and poor camera exposure before running a policy
+
+```sh
+d=experiments/shared/codex-031-atlas
+python "$d/sightlines.py" --verify "$d/sightlines.json"
+```
+
+Use `summary.screened_indices` from [the receipt](sightlines.json), not the count of syntactically valid requests. The original 900 matched traces were replayed once each. Of the 887 previously eligible starts, 29 more had layout problems and 30 others had insufficient geometric exposure. The intersection retains **828 starts**, covering all 180 graphs but only 132 complete five-start blocks. Use complete blocks for balanced paired analyses or explicitly report missing cells. A screen failure is not a model failure.
+
+The layout test checks each of five bodies at all 31 sampled poses (maximum planar drift ≤25 mm and local up-axis change ≤20°), plus final slot distance ≤35 mm and a unique nearest slot. The external-camera check counts first visible geom hits over a 96×96 grid at the handover camera transform. A, B and both receivers each require ≥12 hits. The bystander contributes an occluder but has no minimum count. This is **not** an RGB recognition or reachability test. The original 13 AT02b failures are still ineligible. The optional `--run NEW_PRIVATE_DIRECTORY` performs a whole new physics audit and is unnecessary for checking the receipt.
