@@ -47,10 +47,15 @@ def _fail(code, **info):
     raise ToolError(Response(_id(), dict(code=code, **info), 'failed'))
 
 
-def _shift(obs):
+def _shift(obs, rgb):
     # Never forward the original dict, which also contains privileged fields.
-    out = {k: np.array(obs[k], copy=True) for k in INPUTS}
+    out = {k: np.array(obs[k], copy=True) for k in INPUTS[2:]}
     for k in INPUTS[:2]:
+        if not rgb:
+            # The original Bridge stores both keys; do not fabricate camera frames.
+            out[k] = np.empty(0, dtype=np.uint8)
+            continue
+        out[k] = np.array(obs[k], copy=True)
         if out[k].dtype != np.uint8 or out[k].shape != (256, 256, 3):
             raise ValueError('expected Atlas RGB')
     for k, size in zip(INPUTS[2:], (3, 4, 2), strict=True):
@@ -100,10 +105,12 @@ class ReceiptBook:
 class Exam:
     """Single-use trusted host. Clocks are lockstep, never inferred from model latency."""
     phase = 'exam'
-    policy_available_keys = KEYS
 
-    def __init__(self, instruction, observation, step, *, budget=280):
-        self._engine = Bridge(instruction, _shift(observation), lambda u: _shift(step(u)), budget)
+    def __init__(self, instruction, observation, step, *, budget=280, rgb=True):
+        if type(rgb) is not bool:
+            raise ValueError('explicit camera profile required')
+        self.policy_available_keys = KEYS if rgb else tuple(k for k in KEYS if k not in RGB)
+        self._engine = Bridge(instruction, _shift(observation, rgb), lambda u: _shift(step(u), rgb), budget)
         self._refs = {}
         self._broken = False
         self.request = ReceiptBook()
@@ -159,7 +166,7 @@ class Exam:
         if (type(items) is not list or not items or not all(type(k) is str for k in items)
                 or len(items) != len(set(items)) or type(capture_ref) is not bool or encoded is not False):
             _fail('INVALID_REQUEST')
-        if not set(items) <= set(KEYS):
+        if not set(items) <= set(self.policy_available_keys):
             _fail('PERMISSION_DENIED')
         if ref is not None: self._ref(ref, items)
         value = self._value(keys) if one else {k:self._value(k) for k in keys}
@@ -196,7 +203,7 @@ class Exam:
         receipt.update(execution_state='executed', executed_steps=steps, first_control_frame=start+1,
                        end_frame=self._engine.steps, budget_after=self._budget())
         self.request.entries[request_id] = deepcopy(receipt)
-        if capture_ref: receipt['observation_ref'] = self._pin(KEYS)
+        if capture_ref: receipt['observation_ref'] = self._pin(self.policy_available_keys)
         return Response(request_id, receipt)
 
     def _declare(self, value):
