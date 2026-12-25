@@ -33,6 +33,8 @@ MODEL_ORDER = (
 PENDING_MODELS = ("avavla", "rovla")
 CARD_FILES = {model: f"diagnostic_card_{model}.json" for model in MODEL_ORDER}
 GATE_FILES = {model: f"gate03_{model}.json" for model in MODEL_ORDER}
+BASE_MODELS = MODEL_ORDER[:8]
+BASE_AUDIT = PACE / "multimodel_audit_manifest.json"
 
 
 def _ensure_import_paths():
@@ -69,6 +71,14 @@ def artifact(path):
     return {"path": relative(path), "sha256": sha(path), "bytes": len(canonical_bytes(path))}
 
 
+def card_path(model):
+    return PACE / CARD_FILES[model] if model in BASE_MODELS else TEN / CARD_FILES[model]
+
+
+def gate_path(model):
+    return BASE_AUDIT if model in BASE_MODELS else TEN / GATE_FILES[model]
+
+
 def canonical_card(path, model):
     _ensure_import_paths()
     card = read(path)
@@ -96,13 +106,22 @@ def verify_source_audits():
 
 
 def verify_cards_and_tables():
+    archive = read(BASE_AUDIT)
+    need(archive.get("models_completed") == list(BASE_MODELS), "eight-model archive order")
+    provenance = archive.get("per_model_provenance", {})
     cards = {}
     for model in MODEL_ORDER:
-        path = TEN / CARD_FILES[model]
+        path = card_path(model)
         cards[model] = canonical_card(path, model)
-        gate = read(TEN / GATE_FILES[model])
-        need(gate.get("model_id") == model and gate.get("gate_passed") is True,
-             f"{model}: gate")
+        if model in BASE_MODELS:
+            row = provenance.get(model, {})
+            need(row.get("card_file") == CARD_FILES[model] and
+                 row.get("gate03_passed") is True and
+                 row.get("card_sha256") == sha(path), f"{model}: archive provenance")
+        else:
+            gate = read(gate_path(model))
+            need(gate.get("model_id") == model and gate.get("gate_passed") is True,
+                 f"{model}: gate")
     with (TEN / "table1_multidim_capabilities.csv").open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     need([row["model_id"] for row in rows] == list(MODEL_ORDER), "table1 model order")
@@ -165,8 +184,8 @@ def build():
             "model_id": model,
             "display_name": card["display_name"],
             "status": "completed",
-            "card": artifact(TEN / CARD_FILES[model]),
-            "gate": artifact(TEN / GATE_FILES[model]),
+            "card": artifact(card_path(model)),
+            "gate": artifact(gate_path(model)),
             "n_evaluated_episodes": card["provenance"]["n_evaluated_episodes"],
             "cpu_replays": card["provenance"]["cpu_subprocess_replays_passed"],
         })
