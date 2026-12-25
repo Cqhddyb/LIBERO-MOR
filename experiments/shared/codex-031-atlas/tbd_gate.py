@@ -1,4 +1,4 @@
-"""AT08l / AT08n. Synthetic, isolated reset and four-channel check; no task bank or simulator."""
+"""AT08l / AT08n / AT08r. Synthetic, isolated reset and four-channel check; no task bank or simulator."""
 import argparse
 from dataclasses import dataclass
 import json
@@ -45,14 +45,26 @@ ORIGINAL = Profile('AT08n-tbd-original-runtime-gate-v1', HERE/'tbd_original.py',
                    'bc63871494707185d17218364dc0a9588d6285ff35e50a5b0963e6c0db1ee577')
 
 
-def identity(profile=DEFAULT):
-    need(profile in (DEFAULT,ORIGINAL),'unknown profile')
+NATIVE = Profile('AT08r-tbd-native54-wire-v1', HERE/'tbd_native.py',
+                 'a70506da288aeff958a6acb9dec28714d69fc8ef9a6cc8e1e432affe23324fab')
+
+
+def module(profile):
+    need(profile in (DEFAULT,ORIGINAL,NATIVE),'unknown profile')
+    if profile == NATIVE:
+        import tbd_native
+        need(sha(ORIGINAL.entry.read_bytes().replace(b'\r\n',b'\n'))==ORIGINAL.adapter_sha,'loader drift')
+        return tbd_native
     if profile == ORIGINAL:
         import tbd_original
-        tbd_original.check_files()
-        need(tbd_original.INTERFACE==adapter.INTERFACE and tbd_original.SEED==adapter.SEED,'interface drift')
-    else:
-        adapter.check_files()
+        return tbd_original
+    return adapter
+
+
+def identity(profile=DEFAULT):
+    impl = module(profile)
+    impl.check_files()
+    need(impl.INTERFACE==adapter.INTERFACE and impl.SEED==adapter.SEED,'interface drift')
     need(sha(profile.entry.read_bytes().replace(b'\r\n',b'\n'))==profile.adapter_sha,'implementation drift')
     return profile.adapter_sha
 
@@ -75,9 +87,9 @@ def report(rows,profile=DEFAULT):
     need(all(r['chunk']!=rows[0]['chunk'] for r in rows[2:]),'unresponsive channel')
     doc = dict(protocol=profile.protocol,adapter=identity(profile),interface=adapter.INTERFACE,seed=adapter.SEED,
                synthetic_calls=6,physical_trials=0,rows=rows)
-    if profile == ORIGINAL:
-        import tbd_original
-        doc.update(runtime=tbd_original.RUNTIME.copy(),conversion=tbd_original.BASE,
+    if profile != DEFAULT:
+        impl = module(profile)
+        doc.update(runtime=impl.RUNTIME.copy(),conversion=impl.BASE,
                    backbone=adapter.BACKBONE, native_chunk=16, diffusion_steps=2)
     return doc
 
@@ -112,9 +124,11 @@ if __name__=='__main__':
     ap.add_argument('--gpu',type=int)
     ap.add_argument('--worker-python',type=Path)
     ap.add_argument('--dependencies')
-    ap.add_argument('--original',action='store_true',help='Use the locked AT08n profile; no automatic fallback')
+    runtime = ap.add_mutually_exclusive_group()
+    runtime.add_argument('--native',action='store_true',help='Use AT08r on native Transformers 5.4.0')
+    runtime.add_argument('--original',action='store_true',help='Use the locked AT08n profile; no automatic fallback')
     args = ap.parse_args()
-    profile = ORIGINAL if args.original else DEFAULT
+    profile = NATIVE if args.native else ORIGINAL if args.original else DEFAULT
     if args.verify:
         raw = args.verify.read_bytes().replace(b'\r\n',b'\n')
         doc = report(json.loads(raw)['rows'],profile)

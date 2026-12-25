@@ -49,6 +49,20 @@ class Gate(unittest.TestCase):
         self.assertIs(o.Policy.predict,g.adapter.Policy.predict)
         self.assertIs(o.Policy.reset,g.adapter.Policy.reset)
 
+    def test_54_not_legacy_overlay(self):
+        import tbd_native as n, tbd_original as o
+        raw=g.NATIVE.entry.read_bytes()
+        info=dict(interface=n.INTERFACE,file_sha256=g.sha(raw))
+        g.handshake(info,raw,g.NATIVE)
+        for profile in (g.DEFAULT,g.ORIGINAL):
+            with self.assertRaises(ValueError):g.handshake(info,raw,profile)
+        self.assertEqual(n.RUNTIME['transformers'],'5.4.0')
+        n.check_runtime(n.RUNTIME,1)
+        with self.assertRaises(ValueError):n.check_runtime(o.RUNTIME,1)
+        with self.assertRaises(ValueError):n.check_runtime(n.RUNTIME,0)
+        self.assertIs(n.Policy.predict,g.adapter.Policy.predict)
+        self.assertIs(n.Policy.reset,g.adapter.Policy.reset)
+
     def test_native_not_execution(self):
         cfg=SimpleNamespace(chunk_size=16,n_action_steps=12,n_diffusion_steps=2,latency_timestep=0,
                             max_task_tokens=64,precision='bfloat16',attn_implementation='sdpa')
