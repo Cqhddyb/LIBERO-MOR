@@ -71,9 +71,10 @@ def handover(t,folder,egl):
         raise
 
 
-def replay(root,k):
+def replay(root,k,*,init=1):
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='','replay must be CPU only')
-    t=jobs()[k]
+    t=jobs(init)[k]
+    need(init==1 or t.condition=='clean','only clean branches may be extended')
     folder=root/key(t)
     need(not (folder/'replay.json').exists(),'duplicate replay')
     commands=np.load(folder/'actions.npy',allow_pickle=False)
@@ -88,8 +89,9 @@ def replay(root,k):
     save(folder/'replay.json',dict(key=key(t),physical_sha256=sha(encode(phys))))
 
 
-def run_one(root,k,client,egl):
-    t=jobs()[k]
+def run_one(root,k,client,egl,*,init=1):
+    t=jobs(init)[k]
+    need(init==1 or t.condition=='clean','only clean branches may be extended')
     folder=root/key(t)
     folder.mkdir(exist_ok=False)
     save(folder/'lock.json',dict(key=key(t),slot=k,protocol=PROTOCOL))
@@ -106,7 +108,7 @@ def run_one(root,k,client,egl):
     cp=dict(os.environ,CUDA_VISIBLE_DEVICES='')
     for name in ('MUJOCO_EGL_DEVICE_ID','ATLAS_POLICY_DEVICE','SMOLVLA_LIBERO'):
         cp.pop(name,None)
-    subprocess.run([sys.executable,str(Path(__file__).resolve()),'--replay',str(root),'--slot',str(k)],
+    subprocess.run([sys.executable,str(Path(__file__).resolve()),'--replay',str(root),'--slot',str(k),'--init',str(init)],
                    check=True,timeout=140,env=cp)
     playback=json.loads((folder/'replay.json').read_bytes())
     need(playback==dict(key=key(t),physical_sha256=sha(encode(physical))),'replay receipt')
@@ -189,6 +191,7 @@ def main():
     g.add_argument('--replay',type=Path,help=argparse.SUPPRESS)
     g.add_argument('--verify',type=Path)
     ap.add_argument('--slot',type=int,choices=range(15))
+    ap.add_argument('--init',type=int,choices=range(5),default=1,help=argparse.SUPPRESS)
     ap.add_argument('--gpu',type=int)
     ap.add_argument('--worker-python',type=Path)
     ap.add_argument('--dependencies',type=Path)
@@ -200,7 +203,7 @@ def main():
         need(encode(doc)+b'\n'==data,'report drift')
         print(sha(data),doc['summary'])
     elif a.replay:
-        replay(a.replay,a.slot)
+        replay(a.replay,a.slot,init=a.init)
     else:
         root=a.run.resolve()
         root.mkdir(parents=True,exist_ok=False)
