@@ -117,8 +117,13 @@ def binding_sets(doc):
     groups = index(doc)
     keys = set(groups[CELLS[-1]])
     require(len(keys) == 25 and all(keys <= groups[p].keys() for p in CELLS), 'binding grid')
+    return layout_sets(groups, keys, {'original': CELLS[:2], 'swapped': CELLS[2:]})
+
+
+def layout_sets(groups, keys, requests):
+    """Pure set arithmetic; each caller must first verify its own grid and target coding."""
     categories, flags, margins = {}, {}, {}
-    for layout, (p, q) in [('original', CELLS[:2]), ('swapped', CELLS[2:])]:
+    for layout, (p, q) in requests.items():
         first = {(r, i): groups[r][i]['first_grasp_instance'] for r in (p, q) for i in keys}
         a = {j for j, obj in first.items() if obj == groups[p][j[1]]['target']}
         b = {j for j, obj in first.items() if obj == groups[q][j[1]]['target']}
@@ -139,12 +144,18 @@ def binding_sets(doc):
 
 
 def check_binding(doc, report, before=None):
-    keys, classes, flags, margins = binding_sets(doc)
+    sets = binding_sets(doc)
+    earlier = None
     if before is not None:
         prior, _, earlier, _ = binding_sets(before)
-        require(prior == keys, 'unmatched binding keys')
+        require(prior == sets[0], 'unmatched binding keys')
+    check_cells(report, sets, [5]*5, earlier)
+
+
+def check_cells(report, sets, sizes, earlier=None):
+    keys, classes, flags, margins = sets
     strata = {task: {i for i in keys if i[0] == task} for task, _ in keys}
-    require(sorted(map(len, strata.values())) == [5]*5 and strata.keys() == report['by_source'].keys(),
+    require(sorted(map(len, strata.values())) == sizes and strata.keys() == report['by_source'].keys(),
             'binding strata')
     for task, ids in [(None, keys), *strata.items()]:
         layouts = {}
@@ -159,7 +170,7 @@ def check_binding(doc, report, before=None):
                   for x, left in classes['original'].items()}
         expected = dict(quartets=len(ids), layouts=layouts, original_by_swapped=matrix,
                         outcomes={name: fraction(hits, ids) for name, hits in flags.items()})
-        if before is not None:
+        if earlier is not None:
             expected['paired'] = {}
             for name, current in flags.items():
                 prev, now = earlier[name] & ids, current & ids

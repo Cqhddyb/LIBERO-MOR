@@ -264,7 +264,7 @@ python "$D/motion_projection.py" changes --report attempts | python -I -S "$D/mo
 
 The [standard-library check](motion_witness.py) independently counts sets of attempts, target occurrences and episodes. It compares every probe with the submitted JSON, including empty cells and the forced-open split. The recorded attempt spans the stable grasp through `clear3` inclusive, the tick before the next stable grasp or the horizon. It may extend beyond the first bilateral break. The C3b overlap flag must agree with intersection with ticks 1 through 15 **after** the trigger, including attempts without transport. These checks cannot derive a contact trace, verify displacement distances from timestamps or establish intent. The original private replay and file checks remain required.
 
-The published `05d` Core repeat contains all `560` requests. Its non-instrumented fields, handovers, terminal states and scores match the external `03` panel; the repeat adds no physics trials and reports zero strict gains or losses in the paired comparison. The pinned projection is `motion_core.json` (SHA-256 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`). Reproduce the public checks with `python "$D/acceptance.py" --available`; the full acceptance gate remains pending until `07c` is published.
+The published `05d` Core repeat contains all `560` requests. It reran the physics with motion logging on the same starts, adding **no independent samples**. Non-timing fields shared with `03`, including handovers, terminal states and scores, match exactly. The paired comparison has zero strict gains or losses. The pinned projection is `motion_core.json` (SHA-256 `925c455ef57bf2ea97cb1d4acaf3a6199e8cdf6dd0a4c3277c2c8b930616c7c3`). Reproduce the public checks with `python "$D/acceptance.py" --available`; the full acceptance gate remains pending until `07c` is published.
 
 ## Training coverage versus a visual-language connection: matched inputs
 
@@ -309,6 +309,20 @@ python "$d/factor_statistics.py" --projection "$PHYSICS" --full | python "$d/fac
 ```
 
 The witness reads JSON from stdin (or `--report <file>`). It reconstructs the 3,120 development requests, 324 fitting checks and 520 clean sentinels separately, including the overlapping D0/D1 controls at zero updates. It checks first choice jointly with strict completion, each training run's fit gate, seven conditional response labels and 238 estimates with their intervals. Instead of multiplying resampling weights, it indexes repeated cell positions directly, keeping both requests together. It uses the registered random stream, not a second independent sample. Gate signs are checked before rounding, including when an interval touches zero. The integrated acceptance check pins the published inputs separately. Agreement verifies arithmetic, not training provenance, physical correctness or a model's root cause.
+
+### Is the right request linked to the right endpoint? (12b)
+
+Correct first-grasp counts in each layout can survive a mistaken pairing of starts. The [independent quartet check](factor_binding_witness.py) reconstructs the validation keys separately from the evaluator, excludes fitting controls and uses set intersections to verify the full original-by-swapped matrix and joint endpoint counts for each source and block. The [readable card](factor_card.py) runs both 07e and 12b before printing anything. It shows all seven contrasts, fitting failures, strict and collateral changes, and all 26 blocks without ranking them.
+
+```sh
+# Always available: synthetic controls only, including swapped partners with unchanged margins.
+python -m unittest discover -s "$d" -p 'test_factor_card.py'
+# Only after complete physical verification, with PHYSICS pointing to the full projection:
+python "$d/factor_binding.py" --projection "$PHYSICS" | python "$d/factor_binding_witness.py" --projection "$PHYSICS"
+python "$d/factor_card.py" --projection "$PHYSICS"
+```
+
+Each block reuses **the same 30 starts**. The three four-way counts overlap: correct first choices on all four requests, strict endpoints on all four, and their intersection. They are not extra samples or a new success criterion. Use `acceptance.py` to verify the published projection's digest separately; agreement between two calculations cannot authenticate a changed input.
 
 ### Offline fit receipts (07b)
 

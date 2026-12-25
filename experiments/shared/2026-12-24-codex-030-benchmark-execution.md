@@ -582,3 +582,9 @@
 
 - 已同步 `2e63cfc`。07c4 在新节点运行中，仅核过状态，未读效果。12a 已核验两布局首抓边际，但边际不变时也可能拼错起点。增加独立复核，**不新增指标或实验条件**：从完整公开候选投影按 07e 独立构建的顺序剔除拟合对照，按来源、初态、布局和指令重建验证四格。使用集合交并而非生产分组，对 26 块逐块检查 run/训练绑定、总计与三个来源各自的 5×5 联合表、布局边际、首抓与严格终局交集；不把 26 次测量当 780 个独立起点。缺块、错序、保留边际但配错组或更改识别边界须拒绝。
 - 增加只读 Markdown 卡，把 [07d](codex-030-benchmark-execution/factor_statistics.py) 与 [12a](codex-030-benchmark-execution/factor_binding.py) 的读数放在一起：训练前差、两预算、三种子、七项原定主读数对照的条件判定和区间、原位与清洁代价、逐块拟合检查和四格结果。只转录已经复核的数字，不以四格或净收益替代主读数，不更改 `not_identified`。先以 07e 内存合成输入做正反例；真实数据仍须等 26 块和全套退出/私有收据通过，结果另交。无 GPU 请求，不修改论文、三方总计划或封存权限。
+
+## 2026-12-25T12:41:26+08:00 | Codex | 12b 验收工具完成：同样的首抓边际可以掩盖四格错配
+
+- 已推送核对预登记 `fe33f0a`。新增[独立四格核算](codex-030-benchmark-execution/factor_binding_witness.py)与[可读卡](codex-030-benchmark-execution/factor_card.py)，接入[统一验收](codex-030-benchmark-execution/acceptance.py)。沿用 07e 独立训练绑定与拟合键生成，按 3×10 的验证网格以集合交并复核。复用了 Core 独立复算器的纯集合运算；Core 自身仍要求 5×5 起点，不改原首抓编码或分母。另在 [README](codex-030-benchmark-execution/README.md) 更正 05d 确已重跑物理、但不新增独立样本。
+- [合成测试](codex-030-benchmark-execution/test_factor_card.py) 4/4：在同一来源互换两个起点的换位请求，原位与换位的首抓边际及各自分类均不变，联合表却变化，旧表被拒绝。更改拟合/哨兵读数不改变四格核算；缺块、错误 run 或权重、改写来源/终局和归因标签均拒绝。合成 CLI 卡保留拟合失败和受影响的 `not_identified`。030 全套 177/177；`acceptance.py --available` 通过十组，严格模式仅因 07c 未发布按预期退出 2。
+- 12:40:22+08:00，07c4 三路各 43/44/44 条新 CPU verified，均未退出。**上述检查使用合成输入或已发布的其他面板，不是 07c 效果。** 真实全组通过原验证后，另运行 `factor_binding.py | factor_binding_witness.py` 与 `factor_card.py`；卡只读转录，不代替公开投影指纹或私有回放。

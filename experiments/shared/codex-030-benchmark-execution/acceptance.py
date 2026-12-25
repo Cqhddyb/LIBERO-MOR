@@ -163,15 +163,12 @@ def supplemental(tag,doc,external_doc):
                     attempts_sha256=attempts_pin,additional_independent_trials=0,
                     status=result['repeat']['motion']['status'])
     if tag=='07c':
-        from factor_witness import verify as verify_factor_arithmetic
-        from factor_binding import report as factor_quartets
-        path = HERE/'factor_training.json'
-        result = factor.report(doc,factor.read(path),factor.digest_file(path))
+        import factor_card
+        result, validation, arithmetic, quartets = factor_card.audit(doc)
         primary = result['effects']['swapped_requested']['contrasts']
-        validation = factor_quartets(doc)
-        need(len(validation['runs'])==26 and all(x['all']['quartets']==30 for x in validation['runs']),
-             'Validation quartet grid')
-        return dict(independent_recount=verify_factor_arithmetic(doc,result),
+        text = factor_card.render(result, validation)
+        return dict(independent_recount=arithmetic, binding_recount=quartets,
+                    card_sha256=hashlib.sha256(text.encode('utf8')).hexdigest(),
                     binding_sha256=hashlib.sha256(core_recount.canonical(validation)).hexdigest(),
                     denominators=result['n'],complete_blocks=len(result['runs']),fit_failures=result['fit_failures'],
                     conditional_responses={k:v['gate']['response'] for k,v in primary.items()},
