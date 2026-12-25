@@ -1,0 +1,32 @@
+{
+  "schema_version": "vla-diag-rua-aspire-package-gate-v1",
+  "protocol": "vla-diag-rua-aspire-external-v1",
+  "status": "package_gate_passed",
+  "git_commit": "88944e4",
+  "upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+  "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "checks": {
+    "module_self_test": "passed",
+    "unit_tests": {
+      "passed": 7,
+      "total": 7
+    },
+    "plan_command": "passed",
+    "manifest_path_independence": "passed",
+    "atomic_observation_permission": "passed",
+    "playground_exam_boundary": "passed",
+    "actual_action_budget_receipt": "passed",
+    "model_usage_deduplication": "passed",
+    "independent_check_success_rule": "passed"
+  },
+  "evidence_boundary": {
+    "official_score_claimed": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "real_external_policy_tree_found": false,
+    "external_services_started": false,
+    "external_ipc_gate_passed": false
+  },
+  "next_status": "blocked_until_real_aspire_policy_tree_and_manual_service_health_receipts_are_available"
+}
