@@ -37,3 +37,22 @@ python experiments/shared/codex-031-atlas/language_audit.py
 Each start has 24 additional determinate prompts and 8 set-valued prompts. Clean controls, alternate targets and alternate receivers point back to AT01. A correction is in the original utterance, **not** a mid-execution interruption. Exclusion disambiguates the requested goal; it is not an independent prohibition on all contact. Reversing conjunction order does not prescribe action order. Choices and destinations are mentioned in both orders for underspecified requests. These are matched variants, not additional independent tasks, physical rollouts or human-rated prompts.
 
 `show --key` prints the policy-facing utterance only. Keep the manifest and `Request` on the evaluator side. Call `Request.score` with four observed terminal booleans (`ap, ar, bp, br`). This reports predicate compatibility, not contact-audited SR. For a genuinely set-valued request `determinate_goal_met` is null. A multi-goal hit is shown separately. Only after an explicit question on a preregistered interactive branch may the evaluator issue `confirmation(choice)` and pass the corresponding choice to `score(…, asked=True, clarified=choice)`. Never grade a single ambiguous utterance against one arbitrarily chosen intent. Report paired reply branches separately from unassisted episodes. `summary` distinguishes no eligible opportunities from zero correct. The [pinned metadata](language.json) does not certify image visibility, naturalness or model capability.
+
+## AT06a · Add process quality and timings to a new transfer rollout
+
+Use [the private observer](../../../scripts/vla_diag_atlas_metrics.py) on the evaluator side, for determinate goals only. Record a full fixed horizon, never stop at first success. Both camera acquisition and bookkeeping after handover cost wall time. This pseudocode is for a synchronous adapter; record the actual wait spans and the full outstanding request spans separately for asynchronous adapters.
+
+```python
+recorder = TransferRecorder(env, scene_id, goal, horizon)  # at handover, after warmup
+for tick in range(horizon):
+    if needs_chunk():
+        actions = recorder.clock.synchronous(get_cpu_reply, allowed_observation)
+    applied = actuator(next_command(actions))
+    step_and_update_observation(applied)
+    recorder.tick(applied[-1])  # executed gripper command, not requested one
+result = recorder.finish()
+```
+
+`terminal.strict` is the legacy ten-tick readout, not an attempt count. The independent `quality.tolerant` requires terminal goal retention and fingers off the target, allowing repeated attempts or a brief brush only if collateral displacement and tilt stay within 10 mm and 10° and total collateral robot contact spans ≤2 sampled ticks. An early knock can fail that check even if terminal strict passes. `quality.first_pass` also requires terminal strict, one stable grip per target, as many closure segments as targets, and no collateral contact. Segment counts are behavioral proxies, not human labels. `quality` is null without complete motion and robot-contact channels. A contact between control samples may be missed. These thresholds are protocol conventions, not safety limits.
+
+`clock.full` measures the entire post-handover horizon and `clock.first_strict` ends at the first completed strict window, or is null if none. `wall_minus_sim_s` is signed. It includes more than inference and is **not** the same as `blocked_s`. `request_sum_s` can exceed `request_union_s` for concurrent calls. P50/P95 use complete replies only. Use one monotonic timebase, not host clocks from different machines. No clock is inferred for legacy records.
