@@ -101,3 +101,26 @@ ASPIRE policy tree and its manually started service-health receipts are present.
 AT11 is complete only when the package gate, IPC gate and any claimed physical
 pilot each have independent verification artifacts. A package-only pass is
 reported as compatibility, not as RUA capability.
+
+## 2026-12-25 | AT11-B1 execution audit and no-go boundary
+
+- The ASPIRE package gate remains valid: `7/7` adapter tests and the existing
+  AT09 ASPIRE contract suite pass. No official RoboRSIBench policy tree or
+  third-party ASPIRE service was available, so AT11-C was not started.
+- The pinned Qwen snapshot was independently copied and verified on the retry
+  nodes with size `4,255,140,312` bytes and SHA-256
+  `7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0`.
+- Commit `9378ce1` fixes a real gate portability defect: resolving a venv
+  symlink changed `/data/junhanenv/venv/bin/python` into `/usr/bin/python3.10`
+  and dropped the runtime site-packages. The gate now validates the executable
+  without resolving the symlink; regression coverage is `5/5`.
+- `4090-7` and `4090-48-5` were not used once their selected GPUs became busy;
+  the worker's own lock and `nvidia-smi` checks rejected those launches. The
+  retry on `Pro6000D-2` was rejected by the CUDA PCI identity gate: GPU 3 had a
+  different CUDA ordinal/PCI mapping, while GPU 7 returned `cuInit` no device.
+  `4090-9` received the verified snapshot, but its selected GPU was occupied by
+  a new process group before launch.
+- Therefore AT11-B1 has **no formal pass receipt**, `physical_trials = 0`, and
+  `model_scores = 0`. Direct worker startup diagnostics and warmups are not
+  benchmark calls and are excluded from all reported counts. This no-go status
+  does not authorize AT11-C or any physical RUA claim.
