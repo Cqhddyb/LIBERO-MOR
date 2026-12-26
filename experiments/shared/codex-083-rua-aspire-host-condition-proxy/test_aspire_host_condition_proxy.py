@@ -9,9 +9,12 @@ import unittest
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+BRIDGE_DIR = HERE.parent / "codex-082-rua-roborsibench-aspire-operational-bridge"
+for path in (HERE, BRIDGE_DIR):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 import aspire_host_condition_proxy as proxy  # noqa: E402
+import aspire_episode_bridge as bridge  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -157,6 +160,62 @@ class HostConditionProxyTests(unittest.TestCase):
         receipt = proxy.json.loads(receipt_path.read_text(encoding="utf-8"))
         self.assertTrue(proxy.validate_receipt(receipt))
         self.assertFalse(receipt["official_score_imported"])
+
+    def test_proxy_receipt_plugs_into_operational_bridge(self):
+        api = FakeApi()
+        config = proxy.ConditionConfig(
+            condition_id="vision_occlusion",
+            seed=0,
+            paired_clean_id="aspire-transfer-supermarket-B1-seed0-clean",
+        )
+        wrapped, recorder = proxy.wrap_api(api, config, self.out / "vla_diag")
+        wrapped.get_observation()
+        condition_path, _ = recorder.write()
+        run_root = self.out / "run"
+        run_root.mkdir()
+        for name, contents in {
+            "plan.json": "{}",
+            "model-usage.json": "{}",
+            "frozen-manifest.sha256": "fixture",
+            "run.json": "{}",
+            "receipt.json": "{}",
+            "events.json": "[]",
+            "trace.json": "[]",
+        }.items():
+            (run_root / name).write_text(contents, encoding="utf-8")
+        host = run_root / "vla_diag"
+        host.mkdir()
+        (host / "host-condition-receipt.json").write_bytes(condition_path.read_bytes())
+        (host / "condition-events.json").write_bytes((condition_path.parent / "condition-events.json").read_bytes())
+        for name in ("trajectory.bin", "checker.json", "manifest.json", "replay.json"):
+            (host / name).write_text("fixture", encoding="utf-8")
+        spec = bridge.EpisodeSpec(
+            protocol="transfer", phase="exam", scene="supermarket", target="B1",
+            seed=0, condition_id="vision_occlusion", condition_hidden_from_policy=True,
+            paired_clean_id="aspire-transfer-supermarket-B1-seed0-clean",
+        )
+        preflight = {
+            "status": "passed",
+            "policy_root": str(self.out / "policy"),
+            "sealed_holdout_touched": False,
+            "official_upstream": {"observed_commit": bridge.EXPECTED_UPSTREAM},
+            "score_boundary": dict(bridge.preflight.SCORE_BOUNDARY),
+            "receipt_sha256": "fixture",
+        }
+        health = {"status": "healthy", "health_check_performed": True, "receipt_sha256": "fixture"}
+        receipt = bridge.build_episode_receipt(
+            spec,
+            run_root=run_root,
+            condition_receipt=host / "host-condition-receipt.json",
+            trajectory=host / "trajectory.bin",
+            checker=host / "checker.json",
+            manifest=host / "manifest.json",
+            replay=host / "replay.json",
+            preflight_receipt=preflight,
+            service_health_receipt=health,
+        )
+        self.assertEqual(receipt["status"], "ready_for_independent_checker")
+        self.assertTrue(receipt["condition_bridge"]["host_receipt_verified"])
 
     def test_unsupported_proprioception_does_not_fabricate_state(self):
         config = proxy.ConditionConfig(
