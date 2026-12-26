@@ -1,0 +1,71 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-lifecycle-matrix-v1",
+  "experiment": "codex-066-rua-aspire-lifecycle-matrix",
+  "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "official_upstream": {
+    "repository": "NVlabs/ASPIRE",
+    "revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+    "entrypoint": "policy.py:Policy(BasePolicy)"
+  },
+  "decision": {
+    "use_aspire_as": [
+      "external_policy_ingress",
+      "worker_lifecycle",
+      "skill_provenance",
+      "model_usage_and_service_evidence"
+    ],
+    "do_not_use_aspire_as": [
+      "independent_vla_diag_checker",
+      "strict_strict20_relaxed_weak_scorer",
+      "native_vla_leaderboard_denominator"
+    ]
+  },
+  "lifecycle": {
+    "playground": {
+      "reset_allowed": true,
+      "skill_write_allowed": true,
+      "score_eligible": false,
+      "requires_frozen_manifest": false
+    },
+    "exam_direct": {
+      "protocol": "direct",
+      "reset_allowed": false,
+      "skill_write_allowed": false,
+      "score_eligible": true,
+      "requires_frozen_manifest": true,
+      "requires_independent_checker": true,
+      "requires_cpu_replay": true
+    },
+    "exam_transfer": {
+      "protocol": "transfer",
+      "reset_allowed": false,
+      "skill_write_allowed": false,
+      "score_eligible": true,
+      "requires_frozen_manifest": true,
+      "requires_source_dependency": true,
+      "requires_independent_checker": true,
+      "requires_cpu_replay": true
+    }
+  },
+  "required_artifacts": [
+    "plan.json",
+    "model-usage.json",
+    "ports.json",
+    "service-health.json",
+    "run-receipt.json",
+    "checker-receipt.json",
+    "cpu-replay-receipt.json"
+  ],
+  "exam_artifacts": ["behavior/frozen-manifest.sha256"],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_tasks": {
+    "suite": "libero_object",
+    "task_ids": [7, 8, 9],
+    "touched": false
+  }
+}

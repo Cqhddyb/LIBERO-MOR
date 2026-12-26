@@ -1,0 +1,573 @@
+{
+  "matrix": {
+    "admission": {
+      "exam_rows_require_cpu_replay": true,
+      "exam_rows_require_independent_checker": true,
+      "official_done_is_not_score": true,
+      "playground_rows_score_eligible": false
+    },
+    "conditions": [
+      "clean",
+      "motion_blur",
+      "action_delay"
+    ],
+    "experiment": "codex-066-rua-aspire-lifecycle-matrix",
+    "official_upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+    "protocol": "vla-diag-rua-roborsibench-aspire-lifecycle-matrix-v1",
+    "row_count": 18,
+    "rows": [
+      {
+        "condition": "clean",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s0-clean",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 0,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s0-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 0,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s0-action_delay",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 0,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "clean",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s1-clean",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 1,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s1-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 1,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "playground",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json"
+        ],
+        "requires": [
+          "host_trace"
+        ],
+        "reset_allowed": true,
+        "run_id": "playground-direct-supermarket-A1-s1-action_delay",
+        "scene": "supermarket",
+        "score_eligible": false,
+        "seed": 1,
+        "skill_write_allowed": true,
+        "target": "A1"
+      },
+      {
+        "condition": "clean",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s0-clean",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s0-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s0-action_delay",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "clean",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s1-clean",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s1-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "exam",
+        "protocol": "direct",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-direct-supermarket-A1-s1-action_delay",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "clean",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s0-clean",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s0-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s0-action_delay",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 0,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "clean",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s1-clean",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "motion_blur",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s1-motion_blur",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      },
+      {
+        "condition": "action_delay",
+        "phase": "exam",
+        "protocol": "transfer",
+        "required_artifacts": [
+          "plan.json",
+          "model-usage.json",
+          "ports.json",
+          "service-health.json",
+          "run-receipt.json",
+          "checker-receipt.json",
+          "cpu-replay-receipt.json",
+          "behavior/frozen-manifest.sha256"
+        ],
+        "requires": [
+          "host_trace",
+          "independent_vla_diag_checker",
+          "strict",
+          "strict20",
+          "relaxed",
+          "weak_success",
+          "cpu_no_render_replay",
+          "timing",
+          "source_exam_dependency"
+        ],
+        "reset_allowed": false,
+        "run_id": "exam-transfer-supermarket-A1-s1-action_delay",
+        "scene": "supermarket",
+        "score_eligible": true,
+        "seed": 1,
+        "skill_write_allowed": false,
+        "target": "A1"
+      }
+    ],
+    "scene": "supermarket",
+    "score_boundary": {
+      "model_scores": 0,
+      "native_vla_leaderboard": false,
+      "official_score_imported": false,
+      "physical_trials": 0
+    },
+    "sealed_holdout_touched": false,
+    "seeds": [
+      0,
+      1
+    ],
+    "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+    "target": "A1"
+  },
+  "receipt": {
+    "experiment": "codex-066-rua-aspire-lifecycle-matrix",
+    "matrix_sha256": "8ddb8d9a31f0fb2c483c6de0bea13d79d008ab39090961f9d3552117b4d7c078",
+    "model_scores": 0,
+    "physical_trials": 0,
+    "protocol": "vla-diag-rua-roborsibench-aspire-lifecycle-matrix-v1",
+    "row_count": 18,
+    "score_boundary": {
+      "model_scores": 0,
+      "native_vla_leaderboard": false,
+      "official_score_imported": false,
+      "physical_trials": 0
+    },
+    "sealed_holdout_touched": false,
+    "status": "compiled"
+  }
+}
