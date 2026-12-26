@@ -1,0 +1,20 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-evidence-gate-v1",
+  "experiment": "codex-064-rua-aspire-evidence-gate",
+  "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "official_upstream": {"repository": "NVlabs/ASPIRE", "revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7", "entrypoint": "policy.py:Policy(BasePolicy)"},
+  "lifecycle": {
+    "playground": {"reset_allowed": true, "skill_write_allowed": true, "score_eligible": false},
+    "exam": {"reset_allowed": false, "skill_write_allowed": false, "frozen_manifest_required": true, "downstream_skill_read_required": true, "score_eligible": true}
+  },
+  "evidence": {
+    "required_files": ["plan.json", "model-usage.json", "ports.json", "service-health.json", "run-receipt.json"],
+    "exam_required_files": ["behavior/frozen-manifest.sha256"],
+    "model_usage_sources": {"gateway": ["api.model.open", "api.model.coding"], "policy": ["api.model.request", "api.model.request.attempt", "api.model.report"]},
+    "services": ["sam3", "contact_graspnet"],
+    "distinct_service_ports": true
+  },
+  "admission": {"ready_status": "ready_for_independent_checker", "official_done_is_not_score": true, "independent_vla_diag_checker_required": true, "strict_strict20_relaxed_weak_required": true, "cpu_no_render_replay_required": true, "official_score_imported": false, "native_vla_leaderboard": false},
+  "score_boundary": {"physical_trials": 0, "model_scores": 0, "official_score_imported": false, "native_vla_leaderboard": false},
+  "sealed_tasks": {"suite": "libero_object", "task_ids": [7, 8, 9]}
+}
