@@ -1,0 +1,37 @@
+{
+  "protocol": "vla-diag-v2-pi05-language-paraphrase-v1",
+  "experiment": "codex-068-v2-pi05-language-paraphrase",
+  "purpose": "paired real-weight lexical language generalization extension for Pi0.5",
+  "source_manifest": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+  "source_task_selection": "first three source tasks in each of four LIBERO suites",
+  "denominator": {
+    "source_tasks": 12,
+    "perturbed_rows": 12,
+    "paired_clean_rows": 12,
+    "total_rollouts": 24,
+    "seed_index": 0,
+    "severity": "easy"
+  },
+  "operator": {
+    "name": "paraphrase",
+    "family": "language",
+    "semantic_contract": "same target, destination and ordered subgoals; wording changes only",
+    "host_label_hidden": true
+  },
+  "admission": {
+    "real_checkpoint_required": true,
+    "execution_valid_required": true,
+    "paired_init_state_required": true,
+    "independent_checker_required": true,
+    "strict_states_not_imputed": true,
+    "cpu_no_render_replay_required": true,
+    "nc_not_run_invalid_not_zero": true,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}

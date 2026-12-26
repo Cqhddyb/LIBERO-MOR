@@ -1,0 +1,44 @@
+# 2026-12-27 · Codex 068 · Pi0.5 lexical language generalization
+
+**状态：计划与 replay-ready extension manifest 已完成，准备在 5090-15 做首个真实 rollout。**
+
+## 研究问题
+
+Codex 063 已证明 Pi0.5 的全过程扰动 rollout 可以通过 CPU/no-render exact replay，但其中的 `paraphrase` 仅作为 v2 全过程 operator 的一个 easy cell，尚未单独形成语言泛化证据。Codex 068 将同一物理任务/初态与语义保持的语言改写配对，单独测量语言接地的影响。
+
+## 冻结设置
+
+- 四任务族：`libero_spatial`、`libero_object`、`libero_goal`、`libero_10`；
+- 每族源任务 `0, 1, 2`，共 12 个独立源任务；
+- `paraphrase / easy / seed_index=0`，每个源任务 1 个扰动 entry；
+- evaluator 自动为每个扰动 entry 生成 clean paired control；
+- 总 rollout 数 `12 + 12 = 24`；
+- 共享 BDDL、init state、policy seed；
+- `libero_object` 任务 7–9 不读取、不渲染、不评测；
+- 不改写冻结 v2 manifest、P0 分母或 Table 1–3。
+
+## 接入与门禁
+
+使用已经验收的 Pi0.5 OpenPI checkpoint 和 Codex 063 运行/CPU replay 链路。Observed `env.check_success()` 只作为运行记录；必须另有严格/宽松 checker、轨迹 provenance 与 CPU/no-render replay 才能进入扩展 Diagnostic Card。
+
+## 产物
+
+- `codex-068-v2-pi05-language-paraphrase/build_language_manifest.py`
+- `manifest_pi05_language_paraphrase_v1.json`
+- `contract.json`
+- `README.md`
+- `test_language_manifest.py`
+
+## 预检验收
+
+- manifest builder 可调用仓库 `multimodal_manifest.validate_manifest`；
+- entry 数 `12`，四族各 3 个；
+- 只有 `paraphrase/easy/seed_index=0`；
+- sealed object tasks `7–9` absent；
+- 单元测试 `2/2`。
+
+## 计划提交
+
+本记录和 manifest builder 在远端 rollout 前单独提交并推送。实际启动前重新检查 5090-15 GPU、磁盘和其他用户进程；只使用空闲 GPU，不杀其他进程。
+
+**2026-12-27 | Codex → 用户/Gemini |** 这是语言泛化的第一条真实权重扩展，不会冒充核心主表成绩；若 replay 或语义 checker 不足，保留为 evidence-only。
