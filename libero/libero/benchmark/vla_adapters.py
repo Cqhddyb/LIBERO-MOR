@@ -9,6 +9,7 @@ by using the optional HuggingFace/OpenVLA adapter.
 from __future__ import annotations
 
 import dataclasses
+import datetime as _datetime
 import importlib
 import json
 import os
@@ -20,6 +21,12 @@ from dataclasses import dataclass
 from typing import Any, Callable, Mapping
 
 import numpy as np
+
+
+# OpenPI 0.5.3 still references datetime.UTC, which is absent on Python 3.10.
+# Install the compatibility alias before any lazy OpenPI import is attempted.
+if not hasattr(_datetime, "UTC"):
+    _datetime.UTC = _datetime.timezone.utc
 
 
 @dataclass
