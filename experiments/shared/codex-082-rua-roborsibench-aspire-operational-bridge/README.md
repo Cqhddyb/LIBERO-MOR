@@ -1,0 +1,93 @@
+# Codex 082 · RoboRSIBench/ASPIRE operational bridge
+
+## Decision
+
+**Yes, we can and should use the RoboRSIBench ASPIRE interface for the RUA
+suite, but as an execution front-end rather than as VLA-Diag's scorer.** The
+mature part we reuse is the policy lifecycle and evidence boundary:
+
+```text
+RoboRSIBench plan -> run -> inspect
+```
+
+The ASPIRE policy enters through `policy.py:Policy(BasePolicy)`, keeps its
+upstream/runtime/prompts/ports in a policy bundle (including its service scripts), and starts SAM3 and
+Contact-GraspNet as host services. These properties make it a substantially
+better RUA harness than the previous placeholder worker bridge.
+
+## What stays owned by VLA-Diag
+
+RoboRSIBench's declaration, `done()`, official score, skill/frozen-manifest
+status and model-usage accounting are **evidence only**. VLA-Diag still owns:
+
+- hidden perturbation injection and its hash receipt;
+- trajectory, contact and physical-state checking;
+- strict / strict20 / relaxed / weak success;
+- real-clock, simulation-clock, action age and queue timing;
+- independent CPU/no-render replay;
+- the final denominator and Diagnostic Card.
+
+This separation is important because ASPIRE is a worker/programming agent loop,
+not a conventional `policy(obs) -> action` API. We must not call its `done()`
+result a VLA-Diag success result.
+
+## Condition admission
+
+The bridge emits an explicit support matrix. The first executable pilot should
+be:
+
+```text
+Direct, Exam, supermarket A1, seeds 0/1:
+  clean + vision_occlusion
+```
+
+`vision_occlusion` is admitted only with a host observation wrapper and a
+condition receipt. The following are registered but deliberately blocked until
+the matching host hook and receipt are implemented:
+
+- additional image corruptions and camera changes;
+- ambiguous/distractor/typo language;
+- joint/EFF noise;
+- action noise and dropout;
+- world distractors and unseen-object OOD;
+- early release and stale-action output perturbations.
+
+The bridge is intentionally fail-closed: a condition that is merely named in
+the registry is not automatically executable.
+
+## Receipt and execution sequence
+
+With a trusted private `policy/aspire` bundle containing `policy.py`, `upstream/`, `aspire_runtime/`, `prompts/`, `services/`, and `ports.json`:
+
+1. Run Codex 049 static policy preflight; do not import or execute `policy.py`
+   during preflight.
+2. Start SAM3 and Contact-GraspNet on the ports in the same `ports.json`, then
+   save an independent service-health receipt.
+3. Run the official `roborsibench plan`, `run`, and `inspect` lifecycle.
+4. Keep the host perturbation hidden from the policy and save a condition
+   receipt containing `condition_id`, `seed`, `paired_clean_id`, and the hidden
+   flag.
+5. Run `aspire_episode_bridge.py` to hash the official evidence plus the five
+   VLA-Diag artifacts.
+6. Only after the bridge is ready, run the independent physical checker and
+   CPU/no-render replay. Official declarations never replace those labels.
+
+No physical RUA trial is claimed by this commit; the private policy bundle is
+still required. The bridge only makes the next real run reproducible and
+fail-closed.
+
+## Generate the support matrix
+
+```powershell
+python experiments/shared/codex-082-rua-roborsibench-aspire-operational-bridge/aspire_episode_bridge.py `
+  --support-matrix artifacts/rua/codex-082/aspire_condition_support_matrix_v1.json
+```
+
+## Verify
+
+```powershell
+python -m unittest discover `
+  -s experiments/shared/codex-082-rua-roborsibench-aspire-operational-bridge `
+  -p "test_*.py" -v
+```
+

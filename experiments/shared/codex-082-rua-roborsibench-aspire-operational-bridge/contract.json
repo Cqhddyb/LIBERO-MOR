@@ -1,0 +1,68 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-operational-bridge-v1",
+  "experiment": "codex-082-rua-roborsibench-aspire-operational-bridge",
+  "purpose": "Use the mature RoboRSIBench/ASPIRE lifecycle as the RUA execution front-end while keeping perturbation injection, physical checking, labels, timing and replay under VLA-Diag control.",
+  "source": {
+    "aspire_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+    "retrieved_date": "2026-12-26",
+    "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "execution_frontend": {
+    "lifecycle": [
+      "plan",
+      "run",
+      "inspect"
+    ],
+    "entrypoint": "policy.py:Policy(BasePolicy)",
+    "required_policy_tree": [
+      "policy.py",
+      "upstream/",
+      "aspire_runtime/",
+      "prompts/",
+      "services/",
+      "ports.json"
+    ],
+    "service_ports": {
+      "sam3": 8114,
+      "contact_graspnet": 8115
+    },
+    "service_owner": "host",
+    "official_declaration_is_score": false,
+    "service_entrypoints": [
+      "services/bootstrap.sh",
+      "services/start.sh",
+      "services/check.py"
+    ]
+  },
+  "vla_diag_owns": [
+    "hidden condition injection and receipt",
+    "trajectory and physical-state checker",
+    "strict/strict20/relaxed/weak labels",
+    "real-clock and simulation-clock timing",
+    "CPU/no-render replay",
+    "final denominator and Diagnostic Card"
+  ],
+  "official_artifacts_are_evidence_only": [
+    "plan.json",
+    "model-usage.json",
+    "frozen-manifest.sha256",
+    "run.json",
+    "receipt.json",
+    "events.json",
+    "trace.json"
+  ],
+  "vla_diag_artifacts_required": [
+    "condition_receipt",
+    "trajectory",
+    "checker",
+    "manifest",
+    "replay"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "status": "bridge_implemented_bundle_still_required"
+}

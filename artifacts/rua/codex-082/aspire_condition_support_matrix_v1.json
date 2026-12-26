@@ -1,0 +1,195 @@
+{
+  "adapter_revision": "c082001",
+  "experiment": "codex-082-rua-roborsibench-aspire-operational-bridge",
+  "matrix_sha256": "00b862eb26903148fe9e40a46bbc5e17daead05cbcd7ffd5e4dd9959534c1063",
+  "model_scores": 0,
+  "official_score_imported": false,
+  "physical_trials": 0,
+  "protocol": "vla-diag-rua-roborsibench-aspire-operational-bridge-v1",
+  "rows": [
+    {
+      "boundary": "none",
+      "condition_id": "clean",
+      "injection_hook": null,
+      "mechanism": "no perturbation",
+      "score_eligible": false,
+      "status": "native"
+    },
+    {
+      "boundary": "observation",
+      "condition_id": "vision_occlusion",
+      "injection_hook": "camera.rgb.before_policy",
+      "mechanism": "observation gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "language",
+      "condition_id": "language_paraphrase",
+      "injection_hook": "instruction.before_policy",
+      "mechanism": "task-prompt variant",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "proprioception",
+      "condition_id": "proprio_missing",
+      "injection_hook": "proprioception.channel.before_policy",
+      "mechanism": "observation gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "execution",
+      "condition_id": "execution_action_delay",
+      "injection_hook": "action.ack.before_next_observation",
+      "mechanism": "action acknowledgement proxy",
+      "score_eligible": false,
+      "status": "host_proxy_required"
+    },
+    {
+      "boundary": "world",
+      "condition_id": "world_environment_intervention",
+      "injection_hook": "world.object.pose_mid_episode",
+      "mechanism": "synchronised environment sidecar",
+      "score_eligible": false,
+      "status": "host_sidecar_required"
+    },
+    {
+      "boundary": "action_output",
+      "condition_id": "output_stale_action",
+      "injection_hook": "action.queue.before_execute",
+      "mechanism": "action queue proxy",
+      "score_eligible": false,
+      "status": "host_proxy_required"
+    },
+    {
+      "condition_id": "vision_gaussian_noise",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_motion_blur",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_defocus_blur",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_compression",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_brightness",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_shadow",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_splash",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_camera_shake",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "vision_camera_pose_shift",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "language_ambiguity",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "language_distractor",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "language_typo",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "proprio_joint_state_noise",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "proprio_eef_pose_noise",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "execution_action_noise",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "execution_action_dropout",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "world_object_dynamics",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "world_distractor_object",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "ood_unseen_object",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "output_early_gripper_release",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    }
+  ],
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
+}
