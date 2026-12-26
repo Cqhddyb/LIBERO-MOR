@@ -37,7 +37,7 @@ The bridge emits an explicit support matrix. The first executable pilot should
 be:
 
 ```text
-Direct, Exam, supermarket A1, seeds 0/1:
+Transfer, Exam, supermarket B1, seeds 0/1 (documented A1/A2 ancestors):
   clean + vision_occlusion
 ```
 
@@ -90,4 +90,5 @@ python -m unittest discover `
   -s experiments/shared/codex-082-rua-roborsibench-aspire-operational-bridge `
   -p "test_*.py" -v
 ```
+
 
