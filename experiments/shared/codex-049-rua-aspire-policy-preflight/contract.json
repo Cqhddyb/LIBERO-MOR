@@ -1,0 +1,38 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-preflight-v1",
+  "adapter_revision": "c049000",
+  "purpose": "Fail-closed provenance and layout gate before real ASPIRE Worker IPC",
+  "official_upstream": {
+    "repository": "NVlabs/ASPIRE",
+    "revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+    "required_policy_entrypoint": "policy.py",
+    "required_base_class": "Policy(BasePolicy)"
+  },
+  "required_layout": [
+    "policy.py",
+    "upstream/",
+    "aspire_runtime/",
+    "prompts/",
+    "ports.json"
+  ],
+  "service_ports": ["sam3", "contact_graspnet"],
+  "score_boundary": {
+    "official_aspire_score_claimed": false,
+    "native_vla_leaderboard": false,
+    "physical_trials": 0,
+    "model_scores": 0
+  },
+  "execution_boundary": {
+    "imports_third_party_policy": false,
+    "starts_services": false,
+    "runs_worker_ipc": false,
+    "touches_sealed_tasks": false
+  },
+  "next_gate": [
+    "real_worker_ipc_receipt",
+    "manual_sam3_and_contact_graspnet_health_receipt",
+    "independent_vla_diag_check",
+    "strict_strict20_relaxed_weak_receipt",
+    "cpu_or_no_render_replay"
+  ]
+}
