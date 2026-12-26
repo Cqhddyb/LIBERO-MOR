@@ -1,0 +1,16 @@
+{
+  "protocol": "vla-diag-full-process-core-paired-matrix-v1",
+  "experiment": "codex-081-full-process-core-paired-matrix",
+  "purpose": "Make every frozen Core perturbation mechanically paired to its same-task/init clean reference.",
+  "source": "experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json",
+  "rows": 560,
+  "clean_rows": 100,
+  "perturbed_rows": 460,
+  "pair_groups": 100,
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
