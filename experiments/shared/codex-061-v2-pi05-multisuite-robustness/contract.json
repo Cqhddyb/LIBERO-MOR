@@ -1,0 +1,31 @@
+{
+  "protocol": "vla-diag-v2-pi05-multisuite-paired-v1",
+  "experiment": "codex-061-v2-pi05-multisuite-robustness",
+  "status": "planned",
+  "frozen_selection": {
+    "suites": ["libero_spatial", "libero_object", "libero_goal", "libero_10"],
+    "task_id": 0,
+    "seed_index": 0,
+    "severity": "easy",
+    "operators": ["motion_blur", "paraphrase"],
+    "perturbed_rows": 8,
+    "clean_rows": 4,
+    "expected_rows": 12
+  },
+  "admission_gates": [
+    "subset_source_manifest_hash_exact",
+    "all_12_rows_present",
+    "one_clean_control_per_suite",
+    "one_motion_blur_and_one_paraphrase_per_suite",
+    "execution_valid_true_for_all_rows",
+    "no_sealed_libero_object_tasks_7_9",
+    "cpu_no_render_replay_passes",
+    "strict_relaxed_weak_states_not_imputed"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
