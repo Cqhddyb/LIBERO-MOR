@@ -33,9 +33,22 @@ class FakeTaskContext:
     task_id: int = 1
 
 
+class FakeRobot:
+    def __init__(self, owner: "FakeApi") -> None:
+        self.owner = owner
+
+    def get_state(self) -> str:
+        return "state"
+
+    def move_joints(self, value: str) -> dict[str, object]:
+        self.owner.calls.append(("move_joints", value))
+        return {"ok": True, "value": value}
+
+
 class FakeApi:
     def __init__(self) -> None:
         self.calls: list[object] = []
+        self.robot = FakeRobot(self)
         self.camera = FakeCamera(
             rgb=np.full((8, 10, 3), 255, dtype=np.uint8),
             depth_m=np.full((8, 10), 0.5, dtype=np.float32),
@@ -92,6 +105,23 @@ class HostConditionProxyTests(unittest.TestCase):
         self.assertEqual(context.language, "place the crimson item inside the bowl")
         self.assertEqual(context.task_id, 1)
         self.assertEqual(api.get_task_context().language, "put the red object in the bowl")
+
+    def test_nested_robot_move_joints_uses_same_action_gate(self):
+        api = FakeApi()
+        slept: list[float] = []
+        config = proxy.ConditionConfig(
+            condition_id="action_delay",
+            seed=0,
+            paired_clean_id="clean-0",
+            action_delay_s=0.1,
+        )
+        recorder = proxy.ConditionRecorder(config)
+        wrapped = proxy.AspireConditionProxy(api, config, recorder, sleep=slept.append)
+        result = wrapped.robot.move_joints("target")
+        self.assertEqual(result["value"], "target")
+        self.assertEqual(slept, [0.1])
+        self.assertEqual(api.calls, [("move_joints", "target")])
+        self.assertEqual(recorder.events[0]["event"], "robot.move_joints")
 
     def test_action_delay_and_stale_action_are_host_side(self):
         api = FakeApi()

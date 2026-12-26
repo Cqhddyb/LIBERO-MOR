@@ -242,6 +242,27 @@ class ConditionRecorder:
         return receipt_path, events_path
 
 
+class _RobotProxy:
+    """Proxy the documented nested robot surface without exposing the condition."""
+
+    def __init__(self, robot: Any, owner: "AspireConditionProxy") -> None:
+        self._robot = robot
+        self._owner = owner
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._robot, name)
+
+    def get_state(self, *args: Any, **kwargs: Any) -> Any:
+        raw = self._robot.get_state(*args, **kwargs)
+        self._owner._recorder.record("robot.get_state", before=raw, after=raw)
+        return raw
+
+    def move_joints(self, *args: Any, **kwargs: Any) -> Any:
+        return self._owner._call_action(
+            "robot.move_joints", self._robot.move_joints, *args, **kwargs
+        )
+
+
 class AspireConditionProxy:
     """Transparent API proxy that hides and applies one host condition."""
 
@@ -259,6 +280,10 @@ class AspireConditionProxy:
         self._sleep = sleep
         self._last_action: Any = None
         self._stale_remaining = 0
+
+    @property
+    def robot(self) -> Any:
+        return _RobotProxy(self._api.robot, self)
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._api, name)
