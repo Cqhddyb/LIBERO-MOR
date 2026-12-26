@@ -61,3 +61,25 @@ dependency preflight failure, not a score.
 `terminal_state_exact=false` and `mismatch_count=24`; this evidence remains
 unadmitted and must not be reported as a benchmark result.
 - Retry 2 will use the source selector above and a fresh output directory.
+
+## Reproducible retry runner
+
+`run_pilot.sh` is the fail-closed source-selector launcher for the next real
+rollout. It uses the original v2 manifest plus
+`subset_pi05_language_paraphrase_v1.json`, preserves source episode IDs, refuses
+to overwrite receipts, runs CPU/no-render replay, and invokes
+`aggregate_language_paraphrase.py` only after the replay gate passes.
+
+```bash
+ROOT=/path/to/LIBERO-MOR \
+CHECKPOINT=/path/to/pi05_libero \
+OPENPI_REPO=/path/to/openpi \
+OPENPI_PYTHON=/path/to/python \
+OPENPI_DATA_HOME=/path/to/openpi-data \
+CUDA_DEVICE=0 \
+experiments/shared/codex-068-v2-pi05-language-paraphrase/run_pilot.sh
+```
+
+The runner emits evidence-only output. It will not create a strict benchmark
+score because the independent physical checker is not part of this extension
+yet.
