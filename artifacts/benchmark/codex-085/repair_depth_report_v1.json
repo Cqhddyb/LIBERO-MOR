@@ -1,0 +1,32 @@
+{
+  "architecture_vs_exposure_claim_allowed": false,
+  "claim_note": "A verdict is a registered repair classification, not a standalone architecture proof; exposure ledger, matched held-out pair and equal-budget provenance remain required.",
+  "class_counts": {},
+  "experiment": "codex-085-repair-depth-classifier",
+  "model_scores": 0,
+  "official_score_imported": false,
+  "outcome_count": 0,
+  "outcomes": [],
+  "physical_trials": 0,
+  "protocol": "vla-diag-repair-depth-classifier-v1",
+  "report_sha256": "5631091f2659d5d9e9cf7efeb4d201e9bf178c53ca7e466c6a869852d8da6d6d",
+  "rubric": {
+    "clean_drop_redline_pp": 5.0,
+    "d0_r_s2_min": 0.7,
+    "d1_r_s2_max_exclusive": 0.7,
+    "d1_r_s3_min": 0.7,
+    "d2_r_s3_max_exclusive": 0.5,
+    "interface_fixable_r_eng_min": 0.7,
+    "partial_r_s3_max_exclusive": 0.7,
+    "partial_r_s3_min": 0.5
+  },
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "spec_source": "BENCHMARK_V2_1_CAPABILITY_SPEC.md",
+  "status": "contract_only"
+}

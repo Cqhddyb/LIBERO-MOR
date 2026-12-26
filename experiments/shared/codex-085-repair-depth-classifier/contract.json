@@ -1,0 +1,22 @@
+{
+  "protocol": "vla-diag-repair-depth-classifier-v1",
+  "experiment": "codex-085-repair-depth-classifier",
+  "spec_source": "BENCHMARK_V2_1_CAPABILITY_SPEC.md",
+  "status": "contract_only",
+  "rubric": {
+    "Interface-Fixable": "R_eng >= 0.70",
+    "D0_Surface_DR_Gap": "R_S2 >= 0.70 and clean_drop <= 5 pp",
+    "D1_Data-Recoverable_Gap": "R_S2 < 0.70 and R_S3 >= 0.70 and clean_drop <= 5 pp",
+    "Partial_Recovery": "0.50 <= R_S3 < 0.70 and clean_drop <= 5 pp",
+    "D2_Intrinsic_Model_Hard_Boundary": "R_S3 < 0.50 or clean_drop > 5 pp"
+  },
+  "architecture_vs_exposure_claim_allowed": false,
+  "official_score_imported": false,
+  "sealed_holdout_touched": false,
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
