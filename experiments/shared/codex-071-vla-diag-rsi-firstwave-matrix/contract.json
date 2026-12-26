@@ -1,0 +1,21 @@
+{
+  "protocol": "vla-diag-rua-rsi-firstwave-matrix-v1",
+  "experiment": "codex-071-vla-diag-rsi-firstwave-matrix",
+  "source": "codex-070-rua-rsi-transfer-admission/manifest_robodojo42_rsi_v1.json",
+  "default_seeds": [0, 1],
+  "default_conditions": [
+    "clean",
+    "language_paraphrase",
+    "vision_occlusion",
+    "proprio_dropout",
+    "action_delay",
+    "environment_intervention"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  }
+}
