@@ -1,0 +1,14 @@
+{
+  "protocol": "vla-diag-codex-069-pi05-language-diagnostic-card-v1",
+  "experiment": "codex-069-v2-pi05-language-diagnostic-card",
+  "inputs": ["codex-068 results.jsonl", "codex-068 cpu_replay.json", "manifest_v2_core.json", "trace.jsonl"],
+  "outputs": ["checker_receipts.jsonl", "episodes.jsonl", "diagnostic_card.json", "checker_run.json"],
+  "score_boundary": {
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "frozen_p0_denominator_modified": false,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  },
+  "outcome_owner": "vla_diag_independent_physical_checker",
+  "timing_policy": "unavailable_is_null"
+}
