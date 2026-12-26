@@ -1,0 +1,536 @@
+{
+  "conditions": {
+    "catalog": [
+      "clean",
+      "vision_occlusion",
+      "language_paraphrase",
+      "language_ambiguity",
+      "proprio_dropout",
+      "action_delay",
+      "environment_intervention",
+      "ood_unseen_object"
+    ],
+    "pilot": [
+      "clean",
+      "vision_occlusion"
+    ],
+    "score_boundary": "All non-clean conditions require host-owned receipts and an independent VLA-Diag checker."
+  },
+  "experiment": "codex-077-rua-roborsibench-aspire-canonical-plan",
+  "model_scores": 0,
+  "physical_trials": 0,
+  "protocol": "vla-diag-rua-roborsibench-aspire-canonical-plan-v1",
+  "real_policy_bundle_present": false,
+  "registry_sha256": "3ba08d84c3e78913f02e9bf3af8d08bd8dc62a1b806dabe8161f0bf202ce83e4",
+  "schema_version": "aspire-canonical-plan-v1",
+  "scope": {
+    "exam_seed_ids": [
+      0,
+      1
+    ],
+    "official_protocol_scope": {
+      "direct": "all 30 tasks",
+      "transfer": "B1-B3 and C1-C2 in each scene (15 tasks)",
+      "zero-shot": "all 30 tasks"
+    },
+    "planned_exam_count_total": 150,
+    "planned_exam_counts": {
+      "direct": 60,
+      "transfer": 30,
+      "zero-shot": 60
+    },
+    "protocols": [
+      "zero-shot",
+      "direct",
+      "transfer"
+    ],
+    "scenes": [
+      "supermarket",
+      "kitchen",
+      "lab"
+    ],
+    "scope": {
+      "direct": [
+        "supermarket:A1",
+        "supermarket:A2",
+        "supermarket:A3",
+        "supermarket:A4",
+        "supermarket:A5",
+        "supermarket:B1",
+        "supermarket:B2",
+        "supermarket:B3",
+        "supermarket:C1",
+        "supermarket:C2",
+        "kitchen:A1",
+        "kitchen:A2",
+        "kitchen:A3",
+        "kitchen:A4",
+        "kitchen:A5",
+        "kitchen:B1",
+        "kitchen:B2",
+        "kitchen:B3",
+        "kitchen:C1",
+        "kitchen:C2",
+        "lab:A1",
+        "lab:A2",
+        "lab:A3",
+        "lab:A4",
+        "lab:A5",
+        "lab:B1",
+        "lab:B2",
+        "lab:B3",
+        "lab:C1",
+        "lab:C2"
+      ],
+      "transfer": [
+        "supermarket:B1",
+        "supermarket:B2",
+        "supermarket:B3",
+        "supermarket:C1",
+        "supermarket:C2",
+        "kitchen:B1",
+        "kitchen:B2",
+        "kitchen:B3",
+        "kitchen:C1",
+        "kitchen:C2",
+        "lab:B1",
+        "lab:B2",
+        "lab:B3",
+        "lab:C1",
+        "lab:C2"
+      ],
+      "zero-shot": [
+        "supermarket:A1",
+        "supermarket:A2",
+        "supermarket:A3",
+        "supermarket:A4",
+        "supermarket:A5",
+        "supermarket:B1",
+        "supermarket:B2",
+        "supermarket:B3",
+        "supermarket:C1",
+        "supermarket:C2",
+        "kitchen:A1",
+        "kitchen:A2",
+        "kitchen:A3",
+        "kitchen:A4",
+        "kitchen:A5",
+        "kitchen:B1",
+        "kitchen:B2",
+        "kitchen:B3",
+        "kitchen:C1",
+        "kitchen:C2",
+        "lab:A1",
+        "lab:A2",
+        "lab:A3",
+        "lab:A4",
+        "lab:A5",
+        "lab:B1",
+        "lab:B2",
+        "lab:B3",
+        "lab:C1",
+        "lab:C2"
+      ]
+    },
+    "targets": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2"
+    ],
+    "task_counts": {
+      "direct": 30,
+      "transfer": 15,
+      "zero-shot": 30
+    }
+  },
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "source": {
+    "aspire_policy_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+    "official_lifecycle": [
+      "plan",
+      "run",
+      "inspect"
+    ],
+    "policy_entrypoint": "policy.py:Policy(BasePolicy)",
+    "protocol_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/protocols/",
+    "required_policy_tree": [
+      "policy.py",
+      "upstream/",
+      "aspire_runtime/",
+      "prompts/",
+      "ports.json"
+    ],
+    "required_service_ports": {
+      "contact_graspnet": 8115,
+      "sam3": 8114
+    },
+    "retrieved_date": "2026-12-26",
+    "task_table_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+    "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "status": "protocol_planned_bundle_blocked",
+  "tasks": [
+    {
+      "depends_on": [],
+      "full_task_id": "supermarket.A_get_drink",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A1",
+      "task_id": "supermarket:A1",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "supermarket.A_sort_drinks",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A2",
+      "task_id": "supermarket:A2",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "supermarket.A_restock_shelf",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A3",
+      "task_id": "supermarket:A3",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "supermarket.A_transfer_crate",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A4",
+      "task_id": "supermarket:A4",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "supermarket.A_scan_checkout",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A5",
+      "task_id": "supermarket:A5",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [
+        "A1",
+        "A2"
+      ],
+      "full_task_id": "supermarket.B_get_drink",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B1",
+      "task_id": "supermarket:B1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A3"
+      ],
+      "full_task_id": "supermarket.B_rotate_shelf_stock",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B2",
+      "task_id": "supermarket:B2",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "full_task_id": "supermarket.B_scan_inventory",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B3",
+      "task_id": "supermarket:B3",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B1",
+        "B2"
+      ],
+      "full_task_id": "supermarket.C_get_dated_product",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C1",
+      "task_id": "supermarket:C1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B1",
+        "B3"
+      ],
+      "full_task_id": "supermarket.C_open_freezer_get_drink",
+      "scene": "supermarket",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C2",
+      "task_id": "supermarket:C2",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "kitchen.A_place_ingredient",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A1",
+      "task_id": "kitchen:A1",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "kitchen.A_hang_mug",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A2",
+      "task_id": "kitchen:A2",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "kitchen.A_retrieve_spice",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A3",
+      "task_id": "kitchen:A3",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "kitchen.A_carry_pot",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A4",
+      "task_id": "kitchen:A4",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "kitchen.A_pour_potato",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A5",
+      "task_id": "kitchen:A5",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "full_task_id": "kitchen.B_search_drawers",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B1",
+      "task_id": "kitchen:B1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A4",
+        "A1"
+      ],
+      "full_task_id": "kitchen.B_swap_pots",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B2",
+      "task_id": "kitchen:B2",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A2",
+        "A5"
+      ],
+      "full_task_id": "kitchen.B_make_coffee",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B3",
+      "task_id": "kitchen:B3",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "full_task_id": "kitchen.C_fry_meat",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C1",
+      "task_id": "kitchen:C1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B1",
+        "B3"
+      ],
+      "full_task_id": "kitchen.C_clear_dishes",
+      "scene": "kitchen",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C2",
+      "task_id": "kitchen:C2",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "lab.A_pick_designated_tube",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A1",
+      "task_id": "lab:A1",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "lab.A_turn_tube_cap",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A2",
+      "task_id": "lab:A2",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "lab.A_single_aspiration",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A3",
+      "task_id": "lab:A3",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "lab.A_close_thermal_cycler",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A4",
+      "task_id": "lab:A4",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [],
+      "full_task_id": "lab.A_set_thermal_mixer",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "A5",
+      "task_id": "lab:A5",
+      "transfer_eligible": false
+    },
+    {
+      "depends_on": [
+        "A1"
+      ],
+      "full_task_id": "lab.B_rearrange_tubes",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B1",
+      "task_id": "lab:B1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "full_task_id": "lab.B_sample_tubes",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B2",
+      "task_id": "lab:B2",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "A4",
+        "A5"
+      ],
+      "full_task_id": "lab.B_load_balanced_centrifuge",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "B3",
+      "task_id": "lab:B3",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "full_task_id": "lab.C_process_and_balance",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C1",
+      "task_id": "lab:C1",
+      "transfer_eligible": true
+    },
+    {
+      "depends_on": [
+        "B2",
+        "B3"
+      ],
+      "full_task_id": "lab.C_transfer_cycler_to_centrifuge",
+      "scene": "lab",
+      "score_eligible": false,
+      "source": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+      "target": "C2",
+      "task_id": "lab:C2",
+      "transfer_eligible": true
+    }
+  ]
+}

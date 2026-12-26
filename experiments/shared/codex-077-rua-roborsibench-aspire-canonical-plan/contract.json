@@ -1,0 +1,34 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-canonical-plan-v1",
+  "experiment": "codex-077-rua-roborsibench-aspire-canonical-plan",
+  "purpose": "Record the public RoboRSIBench/ASPIRE task and protocol contract as a score-free VLA-Diag execution front-end.",
+  "scope": {
+    "zero-shot": "30 tasks",
+    "direct": "30 tasks",
+    "transfer": "15 tasks (B1-B3 and C1-C2 per scene)",
+    "exam_seeds": 2,
+    "pilot_conditions": ["clean", "vision_occlusion"]
+  },
+  "source": {
+    "aspire_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+    "task_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/tasks/",
+    "protocol_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/protocols/",
+    "retrieved_date": "2026-12-26",
+    "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "required_next_gates": [
+    "trusted policy bundle",
+    "Codex 049 preflight",
+    "SAM3 and Contact-GraspNet service-health receipt",
+    "RoboRSIBench plan/run/inspect execution",
+    "Codex 064 evidence gate",
+    "independent VLA-Diag checker",
+    "CPU/no-render replay"
+  ]
+}

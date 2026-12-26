@@ -1,0 +1,374 @@
+{
+  "execution_started": false,
+  "experiment": "codex-077-rua-roborsibench-aspire-canonical-plan",
+  "group_count": 9,
+  "groups": [
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\zero-shot\\supermarket"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\zero-shot\\supermarket",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "supermarket",
+        "--include-task-graph"
+      ],
+      "protocol": "zero-shot",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "supermarket",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "supermarket",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\zero-shot\\kitchen"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\zero-shot\\kitchen",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "kitchen",
+        "--include-task-graph"
+      ],
+      "protocol": "zero-shot",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "kitchen",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "kitchen",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\zero-shot\\lab"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\zero-shot\\lab",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "lab",
+        "--include-task-graph"
+      ],
+      "protocol": "zero-shot",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "zero-shot",
+        "--scene",
+        "lab",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "lab",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\direct\\supermarket"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\direct\\supermarket",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "direct",
+        "--scene",
+        "supermarket",
+        "--include-task-graph"
+      ],
+      "protocol": "direct",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "direct",
+        "--scene",
+        "supermarket",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "supermarket",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\direct\\kitchen"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\direct\\kitchen",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "direct",
+        "--scene",
+        "kitchen",
+        "--include-task-graph"
+      ],
+      "protocol": "direct",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "direct",
+        "--scene",
+        "kitchen",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "kitchen",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\direct\\lab"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\direct\\lab",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "direct",
+        "--scene",
+        "lab",
+        "--include-task-graph"
+      ],
+      "protocol": "direct",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "direct",
+        "--scene",
+        "lab",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "lab",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\transfer\\supermarket"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\transfer\\supermarket",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "supermarket",
+        "--include-task-graph"
+      ],
+      "protocol": "transfer",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "supermarket",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "supermarket",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\transfer\\kitchen"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\transfer\\kitchen",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "kitchen",
+        "--include-task-graph"
+      ],
+      "protocol": "transfer",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "kitchen",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "kitchen",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    },
+    {
+      "inspect": [
+        "roborsibench",
+        "inspect",
+        "C:\\path\\to\\runs\\codex-077\\transfer\\lab"
+      ],
+      "output_dir": "C:\\path\\to\\runs\\codex-077\\transfer\\lab",
+      "plan": [
+        "roborsibench",
+        "plan",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "lab",
+        "--include-task-graph"
+      ],
+      "protocol": "transfer",
+      "run": [
+        "roborsibench",
+        "run",
+        "--protocol",
+        "transfer",
+        "--scene",
+        "lab",
+        "--policy",
+        "C:\\path\\to\\policy\\aspire",
+        "--runtime-launcher",
+        "C:\\path\\to\\roboevolve-python.sh",
+        "--output",
+        "C:\\path\\to\\runs\\codex-077"
+      ],
+      "scene": "lab",
+      "score_boundary": {
+        "model_scores": 0,
+        "native_vla_leaderboard": false,
+        "official_score_imported": false,
+        "physical_trials": 0
+      }
+    }
+  ],
+  "model_scores": 0,
+  "native_vla_leaderboard": false,
+  "next_gate": [
+    "trusted policy bundle and Codex 049 preflight",
+    "manual SAM3/Contact-GraspNet health receipt",
+    "host-owned condition injection",
+    "RoboRSIBench plan/run/inspect execution",
+    "Codex 064 evidence gate",
+    "independent VLA-Diag checker and CPU/no-render replay"
+  ],
+  "official_score_imported": false,
+  "physical_trials": 0,
+  "protocol": "codex-077-rua-roborsibench-aspire-batch-cli-v1",
+  "receipt_sha256": "2fb9c8bd25142ca0c4a218848288b09aac4126be859d73a4f77ef0903310a768",
+  "registry_sha256": "3ba08d84c3e78913f02e9bf3af8d08bd8dc62a1b806dabe8161f0bf202ce83e4",
+  "sealed_holdout_touched": false
+}
