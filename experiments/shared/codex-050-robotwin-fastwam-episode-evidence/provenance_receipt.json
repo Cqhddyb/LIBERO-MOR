@@ -1,0 +1,74 @@
+{
+  "adapter_revision": "c050000",
+  "experiment": "codex-050-robotwin-fastwam-episode-evidence",
+  "official_evaluator": {
+    "official_eval_success": true,
+    "official_score_imported": false,
+    "official_steps": 111,
+    "official_success_d": 1,
+    "official_success_n": 1
+  },
+  "protocol": "vla-diag-robotwin-fastwam-episode-evidence-provenance-v1",
+  "provenance_sha256": "8aaf045a53cb420f9571b9843b7725e6e201e319a9e851b96721d346d813ad63",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_aspire_or_robotwin_score_claimed": false,
+    "physical_trials": 0,
+    "reason": "official evaluator stopped at first success; no independent checker or 20-step post-success continuation yet"
+  },
+  "source": {
+    "checkpoint_path": "/data/chenqihang/robotwin-vla-diag-run/checkpoints/fastwam-robotwin/model.safetensors",
+    "checkpoint_sha256": "4bde52ed3e7091e33459ce6b0a0e3c26a5c70332bc7b17fce6869a09e22cf8f6",
+    "dataset_stats_path": "/data/chenqihang/robotwin-vla-diag-run/checkpoints/fastwam-robotwin/robotwin_uncond_3cam_384_dataset_stats.json",
+    "dataset_stats_sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+    "official_result_path": "/data/chenqihang/robotwin-vla-diag-run/eval_result/lift_pot/FastWAM/demo_clean/fastwam-robotwin/2026-12-26_13-43-49_762481/_result.txt",
+    "official_result_sha256": "29d76fbecf70af83a323fa7caa1b46ccba914c787a86cd6013138eb377a187c0",
+    "policy_server": {
+      "device": "CUDA_VISIBLE_DEVICES=1",
+      "host": "127.0.0.1",
+      "port": 18766,
+      "protocol": "ws"
+    },
+    "robotwin_revision": "11702113eb0ef07d57222e2de88770d020b925c5",
+    "xpolicylab_revision": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e"
+  },
+  "status": "evidence_only_not_admitted_score",
+  "task": {
+    "action_dimension": 14,
+    "action_type": "joint",
+    "instruction_type": "seen",
+    "runner_seed": 100000,
+    "seed": 0,
+    "task_config": "demo_clean",
+    "task_name": "lift_pot",
+    "test_num": 1
+  },
+  "trace": {
+    "artifact": "trace_lift_pot_seed0_20261226.json",
+    "canonical_trace_sha256": "29e30c0f0d354937ff8c4e8742880b5c96838596129adcc47b3d1e26dc88ee37",
+    "executed_action_count": 111,
+    "file_sha256": "9bb6128bff5db8a5eb92ca1862c137c6378e7220505323fbbfe9154114a553d5",
+    "observation_count": 112,
+    "official_return_summary": {
+      "kind": "tuple",
+      "length": 2,
+      "truncated": false,
+      "values": [
+        100001,
+        1
+      ]
+    },
+    "policy_rpc_count": 119
+  },
+  "vla_diag": {
+    "cpu_no_render_replay": "not_run",
+    "diagnostic_card_admitted": false,
+    "independent_checker": "not_run",
+    "relaxed": "NC",
+    "strict": "NC",
+    "strict20": "NC",
+    "terminal_hold": "NC",
+    "weak": "NC"
+  }
+}
