@@ -1,0 +1,16 @@
+{
+  "protocol": "vla-diag-rua-rsi-firstwave-ipc-smoke-v1",
+  "experiment": "codex-072-rua-rsi-firstwave-ipc-smoke",
+  "upstream_components": [
+    "codex-060-rua-aspire-worker-ipc",
+    "codex-070-rua-rsi-transfer-admission",
+    "codex-071-vla-diag-rsi-firstwave-matrix"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  }
+}
