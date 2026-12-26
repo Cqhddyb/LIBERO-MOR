@@ -1,0 +1,18 @@
+{
+  "protocol": "vla-diag-v2-manifest-hash-portability-v1",
+  "experiment": "codex-055-v2-manifest-hash-portability",
+  "problem": "raw file hashes made v2 subset admission depend on CRLF versus LF checkout line endings",
+  "fix": {
+    "v2": "use canonical multimodal_manifest.manifest_sha256(manifest)",
+    "legacy": "retain historical raw-byte hash"
+  },
+  "affected_entrypoints": [
+    "scripts/evaluate_vla.py",
+    "scripts/execute_benchmark.py"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "native_vla_leaderboard": false
+  }
+}

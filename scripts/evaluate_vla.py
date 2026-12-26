@@ -51,6 +51,7 @@ from execute_benchmark import (  # noqa: E402
     _load_states,
     _variant_contract_errors,
     manifest_api,
+    manifest_digest,
     required_distractor_pool,
     select_entries,
 )
@@ -687,7 +688,7 @@ def run(args: argparse.Namespace) -> int:
     manifest_path = Path(args.manifest).resolve()
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
-    manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest_digest_value = manifest_digest(manifest, manifest_bytes)
     libero_root = Path(args.libero_root).resolve()
     manifest_api.validate_manifest(manifest, libero_root=libero_root)
 
@@ -705,7 +706,7 @@ def run(args: argparse.Namespace) -> int:
                 f"got {args.camera_height}x{args.camera_width} (pass --allow-resolution-override only for debug)"
             )
 
-    candidates = _subset_entries(manifest, args.subset_spec, manifest_digest)
+    candidates = _subset_entries(manifest, args.subset_spec, manifest_digest_value)
     max_episodes = len(candidates) if args.max_episodes is None else int(args.max_episodes)
     if max_episodes <= 0:
         raise ValueError("--max-episodes must be positive")
@@ -762,7 +763,7 @@ def run(args: argparse.Namespace) -> int:
             "camera_height": int(args.camera_height),
             "camera_width": int(args.camera_width),
             "replan_horizon": int(args.replan_horizon) if getattr(args, "replan_horizon", 0) else None,
-            "manifest_sha256": manifest_digest,
+            "manifest_sha256": manifest_digest_value,
         }, indent=2))
         return 0
 
@@ -837,7 +838,7 @@ def run(args: argparse.Namespace) -> int:
     results = _load_resume_rows(
         output_path,
         policy_name=policy_name,
-        manifest_sha256=manifest_digest,
+        manifest_sha256=manifest_digest_value,
     ) if args.resume else []
     completed = {_execution_key(row) for row in results}
     work: list[dict[str, Any]] = []
@@ -900,7 +901,7 @@ def run(args: argparse.Namespace) -> int:
                             condition=_condition,
                             max_steps=horizon,
                             num_steps_wait=int(args.num_steps_wait),
-                            manifest_sha256=manifest_digest,
+                            manifest_sha256=manifest_digest_value,
                             diagnostic_dir=(
                                 Path(args.diagnostic_dir).resolve() if args.diagnostic_dir else None
                             ),
@@ -934,7 +935,7 @@ def run(args: argparse.Namespace) -> int:
                             entry,
                             policy_name=policy_name,
                             condition=_condition,
-                            manifest_sha256=manifest_digest,
+                            manifest_sha256=manifest_digest_value,
                             camera_height=int(args.camera_height),
                             camera_width=int(args.camera_width),
                         )

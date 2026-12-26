@@ -53,6 +53,20 @@ def _load_manifest_module():
 manifest_api = _load_manifest_module()
 
 
+def manifest_digest(manifest: Mapping[str, Any], raw_bytes: bytes) -> str:
+    """Return the stable run hash for a manifest.
+
+    Manifest v2 is generated with the canonical JSON serializer and therefore
+    must not depend on the checkout's CRLF/LF line endings.  Legacy manifests
+    retain their historical byte hash so old receipts are not reinterpreted.
+    """
+    if manifest.get("schema_version") == getattr(
+        manifest_api, "V2_SCHEMA_VERSION", "vla-diag-manifest-v2"
+    ):
+        return str(manifest_api.manifest_sha256(manifest))
+    return hashlib.sha256(raw_bytes).hexdigest()
+
+
 def _csv_values(value: str) -> list[str]:
     return [part.strip() for part in str(value).split(",") if part.strip()]
 
@@ -437,7 +451,7 @@ def run(args: argparse.Namespace) -> int:
         "engine_version": "benchmark-execution-v2",
         "artifact_type": "episode_execution_results",
         "manifest": str(manifest_path),
-        "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+        "manifest_sha256": manifest_digest(manifest, manifest_bytes),
         "policy": args.policy,
         "selection": args.selection,
         "requested_max_episodes": max_episodes,

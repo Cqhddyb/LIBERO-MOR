@@ -1,0 +1,33 @@
+{
+  "protocol": "vla-diag-v2-paired-pilot-current-manifest-v1",
+  "experiment": "codex-054-v2-paired-pilot-current-manifest",
+  "source_manifest": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+  "rollout_scope": {
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "seed_index": 0,
+    "init_state_id": 47,
+    "severity": "easy",
+    "operators": [
+      "motion_blur",
+      "paraphrase",
+      "proprio_sensor_noise",
+      "action_delay",
+      "object_dynamics"
+    ],
+    "paired_clean": true,
+    "expected_rollouts": 6
+  },
+  "admission": {
+    "status_before_rollout": "planned",
+    "requires_clean_perturbed_pairing": true,
+    "requires_independent_replay": true,
+    "requires_checkpoint_provenance": true,
+    "requires_no_sealed_libero_object_7_9": true
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "native_vla_leaderboard": false
+  }
+}
