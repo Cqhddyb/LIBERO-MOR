@@ -5,6 +5,7 @@ CHECKPOINT="${CHECKPOINT:?set CHECKPOINT to the complete pi05_libero directory}"
 OPENPI_REPO="${OPENPI_REPO:?set OPENPI_REPO to the OpenPI checkout}"
 OPENPI_PYTHON="${OPENPI_PYTHON:?set OPENPI_PYTHON to the evaluation Python}"
 OPENPI_DATA_HOME="${OPENPI_DATA_HOME:?set OPENPI_DATA_HOME to OpenPI data root}"
+LEROBOT_ROOT="${LEROBOT_ROOT:-}"
 CUDA_DEVICE="${CUDA_DEVICE:-0}"
 BASE="${BASE:-/data/chenqihang/vla-diag-work}"
 RESULTS="${RESULTS:-$BASE/results/codex063_pi05_multisuite_full_process.jsonl}"
@@ -16,13 +17,18 @@ SUBSET="$ROOT/experiments/shared/codex-063-v2-pi05-multisuite-full-process/subse
 LIBERO_ROOT="${LIBERO_ROOT:-$ROOT/libero/libero}"
 PARTIAL="${CHECKPOINT}.partial"
 
+if [[ -n "$LEROBOT_ROOT" && ! -d "$LEROBOT_ROOT/lerobot" ]]; then
+  echo "LEROBOT_ROOT must contain the lerobot package: $LEROBOT_ROOT" >&2
+  exit 2
+fi
+
 if [[ -e "$PARTIAL" || ! -d "$CHECKPOINT" ]]; then echo "checkpoint incomplete" >&2; exit 2; fi
 for required in params/manifest.ocdbt params/_METADATA params/_sharding; do test -f "$CHECKPOINT/$required" || { echo "missing $required" >&2; exit 2; }; done
 for output in "$PROVENANCE" "$RESULTS" "$REPLAY" "$AGGREGATION"; do if [[ -e "$output" ]]; then echo "refusing to overwrite $output" >&2; exit 3; fi; done
 mkdir -p "$(dirname "$RESULTS")" "$TRACE_ROOT" "$(dirname "$PROVENANCE")"
 "$OPENPI_PYTHON" "$ROOT/experiments/shared/codex-057-v2-pi05-real-paired-pilot/record_provenance.py" --checkpoint "$CHECKPOINT" --openpi-repo "$OPENPI_REPO" --config-name pi05_libero --out "$PROVENANCE"
 export CUDA_VISIBLE_DEVICES="$CUDA_DEVICE"
-export PYTHONPATH="$ROOT:$OPENPI_REPO/src:$OPENPI_REPO/packages/openpi-client/src:${PYTHONPATH:-}"
+export PYTHONPATH="$ROOT:$OPENPI_REPO/src:$OPENPI_REPO/packages/openpi-client/src${LEROBOT_ROOT:+:$LEROBOT_ROOT}:${PYTHONPATH:-}"
 export LIBERO_CONFIG_PATH="${LIBERO_CONFIG_PATH:-$HOME/.libero}"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 export OPENPI_DATA_HOME

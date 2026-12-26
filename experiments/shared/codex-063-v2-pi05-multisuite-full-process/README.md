@@ -31,3 +31,37 @@ python -m unittest discover `
 
 `run_pilot.sh` uses a real public OpenPI Pi0.5 checkpoint and refuses to
 overwrite any receipt.  It does not alter the original P0 denominator.
+
+
+## Runtime dependency boundary
+
+Pi0.5's OpenPI checkout imports the pinned LeRobot package. On a machine where
+LeRobot is not installed into `OPENPI_PYTHON`, set `LEROBOT_ROOT` to a checkout
+whose `lerobot/` directory matches the OpenPI lock revision; the launcher adds
+it only to the isolated evaluation `PYTHONPATH`. `OPENPI_DATA_HOME` must also
+contain the PaliGemma tokenizer cache or an equivalent approved local cache.
+The launcher refuses a missing `LEROBOT_ROOT/lerobot` instead of silently
+producing invalid rows.
+
+## Admitted evidence
+
+The first real-weight full-process cell was admitted after a CPU/no-render replay
+on `5090-15`.  The evidence bundle is checked in under
+`evidence/2026-12-26-5090-15-retry1/` and contains the rollout rows, replay
+receipt, aggregation, checkpoint provenance, and an admission receipt.
+
+- frozen denominator: **4 clean + 20 perturbed = 24**;
+- execution-valid rows: **24 / 24**;
+- observed success: **24 / 24** (this is not a strict benchmark score);
+- CPU/no-render replay: **24 / 24**, `mismatch_count=0`,
+  `terminal_state_exact=true`, `success_exact=true`;
+- source-manifest SHA-256: `ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173`;
+- independent `strict`, `strict20`, `relaxed`, and `weak` fields remain
+  `not_recorded`, so this evidence is not a complete Diagnostic Card;
+- the score boundary remains `physical_trials=0`,
+  `model_scores=0`, `official_score_imported=false`.
+
+`replay_cpu.py` now normalizes text-artifact line endings and installs a temporary
+CPU/no-render robosuite macro overlay instead of editing the simulator checkout.
+This avoids an eager EGL import on installations whose private robosuite macros
+force GPU rendering, while leaving physics and recorded actions untouched.

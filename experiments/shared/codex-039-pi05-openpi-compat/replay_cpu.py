@@ -14,6 +14,7 @@ import random
 from pathlib import Path
 import re
 import sys
+import tempfile
 from typing import Any, Mapping
 
 import numpy as np
@@ -35,6 +36,58 @@ def encode(value: Any) -> bytes:
 def digest(value: bytes | Any) -> str:
     raw = value if isinstance(value, bytes) else encode(value)
     return hashlib.sha256(raw).hexdigest()
+
+
+def _normalized_text_bytes(raw: bytes) -> bytes:
+    """Make text-artifact hashes independent of checkout line endings."""
+    return raw.replace(b"\r\n", b"\n")
+
+
+def _install_cpu_no_render_overlay() -> str | None:
+    """Disable robosuite's eager GPU renderer without editing its checkout.
+
+    Some LIBERO/robosuite distributions set ``MUJOCO_GPU_RENDERING=True`` in
+    ``macros_private.py``.  That setting forces an EGL import even when this
+    replay has no image consumer and ``MUJOCO_GL=disable`` is requested.  The
+    overlay keeps the vendor package intact, overrides only the macro before
+    robosuite's package initializer runs, and extends the package path back to
+    the original checkout.  This is a CPU/no-render import shim, not a physics
+    or action modification.
+    """
+    if "robosuite" in sys.modules:
+        # The caller has already imported the package; changing its macro now
+        # would be too late because binding_utils may already have imported EGL.
+        return None
+    os.environ["MUJOCO_GL"] = "disable"
+    os.environ.pop("PYOPENGL_PLATFORM", None)
+    package: Path | None = None
+    for item in sys.path:
+        root = Path(item or ".")
+        candidate = root / "robosuite"
+        if (candidate / "__init__.py").is_file() and (candidate / "macros.py").is_file():
+            package = candidate.resolve()
+            break
+    if package is None:
+        return None
+    overlay_root = Path(tempfile.mkdtemp(prefix="vla_diag_robosuite_overlay_"))
+    overlay = overlay_root / "robosuite"
+    overlay.mkdir()
+    init_text = (package / "__init__.py").read_text(encoding="utf-8")
+    (overlay / "__init__.py").write_text(
+        f"# VLA-Diag CPU/no-render overlay\n__path__.append({str(package)!r})\n"
+        + init_text,
+        encoding="utf-8",
+    )
+    macros_text = (package / "macros.py").read_text(encoding="utf-8")
+    macros_text = macros_text.replace("MUJOCO_GPU_RENDERING = True", "MUJOCO_GPU_RENDERING = False")
+    (overlay / "macros.py").write_text(macros_text, encoding="utf-8")
+    # The vendor private macro file mirrors macros.py in the evaluation image;
+    # only the renderer switch matters for this import boundary.
+    (overlay / "macros_private.py").write_text(
+        "MUJOCO_GPU_RENDERING = False\n", encoding="utf-8"
+    )
+    sys.path.insert(0, str(overlay_root))
+    return str(overlay_root)
 
 
 def terminal_state_receipt(env: Any) -> dict[str, Any]:
@@ -197,13 +250,15 @@ def _is_paired_subset_schema(schema_version: str) -> bool:
     upgrades testable without constructing a simulator.
     """
     return bool(re.fullmatch(
-        r"vla-diag-v2-paired-pilot-subset-v[0-9]+", str(schema_version),
+        r"(?:vla-diag-v2-paired-pilot-subset|vla-diag-v2-full-process-paired-subset)-v[0-9]+",
+        str(schema_version),
     ))
 
 
 def _make_replay_env(*, entry: dict[str, Any], condition: str,
                      schedule_entries: list[dict[str, Any]], libero_root: Path,
                      run_seed: int) -> Any:
+    _install_cpu_no_render_overlay()
     from libero.libero.envs.env_wrapper import ControlEnv
     from libero.libero.envs.multimodal_perturbations import PerturbationSchedule
 
@@ -243,7 +298,7 @@ def main() -> int:
     args = parser.parse_args()
 
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
-    manifest_raw = args.manifest.read_bytes()
+    manifest_raw = _normalized_text_bytes(args.manifest.read_bytes())
     manifest = json.loads(manifest_raw)
     source_manifest_raw: bytes | None = None
     # Paired-pilot subsets are intentionally versioned independently from the
@@ -259,7 +314,7 @@ def main() -> int:
         if source_path is None:
             source_path = ROOT / str(source_info["path"])
         source_path = source_path.resolve()
-        source_manifest_raw = source_path.read_bytes()
+        source_manifest_raw = _normalized_text_bytes(source_path.read_bytes())
         expected_source_sha = str(source_info.get("sha256", ""))
         actual_source_sha = digest(source_manifest_raw)
         if expected_source_sha and actual_source_sha != expected_source_sha:

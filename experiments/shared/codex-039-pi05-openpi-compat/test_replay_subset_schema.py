@@ -17,6 +17,11 @@ class ReplaySubsetSchemaTest(unittest.TestCase):
         self.assertTrue(module._is_paired_subset_schema("vla-diag-v2-paired-pilot-subset-v1"))
         self.assertTrue(module._is_paired_subset_schema("vla-diag-v2-paired-pilot-subset-v2"))
         self.assertTrue(module._is_paired_subset_schema("vla-diag-v2-paired-pilot-subset-v99"))
+        self.assertTrue(module._is_paired_subset_schema("vla-diag-v2-full-process-paired-subset-v1"))
+        self.assertTrue(module._is_paired_subset_schema("vla-diag-v2-full-process-paired-subset-v99"))
+
+    def test_text_artifact_hashes_ignore_crlf_checkout_conversion(self):
+        self.assertEqual(module._normalized_text_bytes(b"a\r\nb\r\n"), b"a\nb\n")
 
     def test_rejects_unversioned_or_wrong_family(self):
         for value in ("", "vla-diag-v2", "vla-diag-v2-paired-pilot-subset", "vla-diag-v3-paired-pilot-subset-v2"):
