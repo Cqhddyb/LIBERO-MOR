@@ -1,0 +1,45 @@
+{
+  "protocol": "vla-diag-rua-rsi-transfer-admission-v1",
+  "experiment": "codex-070-rua-rsi-transfer-admission",
+  "references": {
+    "roborsibench_aspire": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+    "embodied_evo_repository": "https://github.com/Einsia/EmbodiedEvo",
+    "embodied_evo_source_commit": "2d8d905935d76bd7290ae05321d61992df6d53ef",
+    "recipe_repository": "https://github.com/RoboProbe/RoboProbe",
+    "recipe_commit": "52300752080325086095854e01977a8cf281b684"
+  },
+  "phases": {
+    "playground": {
+      "reset_allowed": true,
+      "skill_write_allowed": true,
+      "score_eligible": false
+    },
+    "direct_exam": {
+      "reset_allowed": false,
+      "skill_write_allowed": false,
+      "fresh_workspace": true,
+      "score_eligible": "candidate_only"
+    },
+    "transfer_exam": {
+      "reset_allowed": false,
+      "skill_write_allowed": false,
+      "fresh_workspace": true,
+      "source_snapshot_required": true,
+      "score_eligible": "candidate_only"
+    }
+  },
+  "required_gates": [
+    "independent_vla_diag_checker",
+    "strict_strict20_relaxed_weak",
+    "cpu_no_render_replay",
+    "sealed_task_isolation",
+    "score_boundary"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  }
+}
