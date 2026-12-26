@@ -42,3 +42,26 @@ Codex 063 已证明 Pi0.5 的全过程扰动 rollout 可以通过 CPU/no-render 
 本记录和 manifest builder 在远端 rollout 前单独提交并推送。实际启动前重新检查 5090-15 GPU、磁盘和其他用户进程；只使用空闲 GPU，不杀其他进程。
 
 **2026-12-27 | Codex → 用户/Gemini |** 这是语言泛化的第一条真实权重扩展，不会冒充核心主表成绩；若 replay 或语义 checker 不足，保留为 evidence-only。
+
+## 2026-12-27 correction after first rollout attempts
+
+The first remote invocation exposed two infrastructure/contract issues:
+
+1. `pi05-venv2` needs the pinned LeRobot checkout on `PYTHONPATH`; without it,
+   all 24 rows were correctly marked `execution_valid=false` and were archived
+   as `dependency_failure` evidence.
+2. After adding LeRobot, Retry 1 produced `24/24` execution-valid and
+   `24/24` observed-success rows, but the CPU/no-render replay reported
+   `mismatch_count=24`, `terminal_state_exact=false`, `success_exact=true`.
+   No score was admitted. The extension manifest had reindexed the original v2
+   `episode` IDs; the next retry is changed to use a selector against the
+   original frozen v2 manifest, preserving those IDs exactly. This is a
+   protocol correction, not a reclassification of the failed replay.
+
+New source-selector artifacts:
+
+- `build_language_subset.py`
+- `subset_pi05_language_paraphrase_v1.json`
+- `test_language_subset.py`
+
+The fresh retry output must remain separate from the archived Retry 1 output.

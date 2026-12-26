@@ -18,30 +18,46 @@ Table 1–3 denominators.
 - 24 total rollouts, with shared BDDL/init state/policy seed within each pair;
 - `libero_object` tasks 7–9 remain untouched.
 
-The manifest is derived from the frozen v2 manifest and passes the repository's
-`multimodal_manifest.validate_manifest` before launch.  It uses the existing v2
-paraphrase operator so the environment-side perturbation implementation is not
-silently replaced by a string-only rewrite.
+## Important selector boundary
 
-## Execution
+The rollout **must use the selector**
+`subset_pi05_language_paraphrase_v1.json` against the original frozen
+`manifest_v2_core.json`:
 
-The remote launch uses the already admitted Pi0.5 OpenPI checkpoint and the
-same CPU/no-render replay path as Codex 063.  The evaluator must record the
-original and perturbed instruction, paired state, policy seed, runtime and
-checker provenance.  Observed `env.check_success()` is not a strict score;
-strict/strict20/relaxed/weak remain null until an independent checker and replay
-receipt are attached.
+```bash
+python scripts/evaluate_vla.py \
+  --manifest experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json \
+  --subset-spec experiments/shared/codex-068-v2-pi05-language-paraphrase/subset_pi05_language_paraphrase_v1.json \
+  --condition paired --max-episodes 12 --modalities language
+```
+
+The selector preserves the original v2 global `episode` IDs.  A first local
+extension manifest with reindexed episode IDs was useful for schema validation,
+but its rollout/replay pair produced `terminal_state_exact=false` on all 24
+rows despite `success_exact=true`; it is therefore not admitted.  The source
+selector is the corrected replay boundary and is required for the next retry.
+
+## Verification
 
 ```powershell
 python experiments/shared/codex-068-v2-pi05-language-paraphrase/build_language_manifest.py
+python experiments/shared/codex-068-v2-pi05-language-paraphrase/build_language_subset.py
 python -m unittest discover `
   -s experiments/shared/codex-068-v2-pi05-language-paraphrase `
   -p "test_*.py" -v
 ```
 
-## Status before remote launch
+The evaluator must record the original and perturbed instruction, paired state,
+policy seed, runtime and checker provenance.  Observed `env.check_success()` is
+not a strict score; strict/strict20/relaxed/weak remain null until an
+independent checker and replay receipt are attached.
 
-- Plan and manifest builder are committed before any remote rollout.
-- No physical trial is admitted by this package yet.
-- The first launch target is `5090-15`; GPUs and disk must be rechecked at
-  launch and no other user's process may be disturbed.
+## Remote audit history
+
+- Initial launch without `LEROBOT_ROOT`: `0/24` execution-valid; archived as a
+dependency preflight failure, not a score.
+- Retry 1 with the pinned LeRobot checkout: `24/24` execution-valid and
+`24/24` observed success. CPU replay returned `success_exact=true` but
+`terminal_state_exact=false` and `mismatch_count=24`; this evidence remains
+unadmitted and must not be reported as a benchmark result.
+- Retry 2 will use the source selector above and a fresh output directory.
