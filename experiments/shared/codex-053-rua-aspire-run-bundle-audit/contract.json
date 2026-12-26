@@ -1,0 +1,24 @@
+{
+  "protocol": "vla-diag-rua-aspire-run-bundle-audit-v1",
+  "experiment": "codex-053-rua-aspire-run-bundle-audit",
+  "docs_url": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "official_upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+  "audited_artifacts": [
+    "plan.json",
+    "model-usage.json",
+    "frozen-manifest.sha256",
+    "optional VLA-Diag run plan"
+  ],
+  "score_boundary": {
+    "official_score_imported": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "requires_host_trace": true,
+    "requires_independent_check_and_replay": true
+  },
+  "admission_fragment_targets": [
+    "codex-051-rua-aspire-worker-adapter",
+    "codex-036-rua-aspire-interop"
+  ]
+}
