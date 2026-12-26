@@ -561,8 +561,15 @@ async def run_policy(policy_type: type, api: AspireHostApi, *,
     result = interact()
     if inspect.isawaitable(result):
         result = await result
-    _need(any(event.get("op") in ("done", "give_up") for event in api.host.events),
-          "policy finished without an autonomous declaration")
+    # The in-process adapter exposes ``api.host``.  An isolated Worker only
+    # sees the public proxy, so it reports the same invariant through the
+    # adapter-owned declaration flag instead of receiving host internals.
+    if hasattr(api, "host"):
+        declared = any(event.get("op") in ("done", "give_up")
+                       for event in api.host.events)
+    else:
+        declared = bool(getattr(api, "declaration_seen", False))
+    _need(declared, "policy finished without an autonomous declaration")
     return result
 
 

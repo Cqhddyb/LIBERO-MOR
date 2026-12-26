@@ -1,0 +1,48 @@
+{
+  "protocol": "vla-diag-rua-aspire-worker-ipc-v1",
+  "experiment": "codex-060-rua-aspire-worker-ipc",
+  "revision": "c060001",
+  "transport": {
+    "kind": "loopback_jsonl",
+    "host_owns_socket": true,
+    "policy_runs_in_child_process": true,
+    "authentication": "per-run random token",
+    "max_message_bytes": 8388608
+  },
+  "child_surface": {
+    "entrypoint": "policy.py",
+    "class": "Policy(BasePolicy)",
+    "host_internals_exposed": false,
+    "score_fields_exposed": false,
+    "public_api_proxy": [
+      "policy_available_keys",
+      "read",
+      "action",
+      "robot.*",
+      "navigation.*",
+      "request.status",
+      "policy.record",
+      "model.*",
+      "done",
+      "give_up",
+      "reset",
+      "submit",
+      "finish",
+      "close"
+    ]
+  },
+  "receipt": {
+    "host_trace_is_authoritative": true,
+    "worker_stdout_stderr_hashed": true,
+    "independent_checker_required": true,
+    "cpu_no_render_replay_required": true,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false
+  },
+  "tests": [
+    "external Policy runs in a separate child process",
+    "authorized read and bounded action are recorded by host",
+    "unauthorized read fails closed across IPC"
+  ]
+}
