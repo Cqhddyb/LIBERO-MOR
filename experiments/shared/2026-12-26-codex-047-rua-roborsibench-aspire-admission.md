@@ -36,3 +36,9 @@
   5. 由 VLA-Diag 独立 Check/replay 复核后，才扩展到 RUA 诊断电池与跨模型比较。
 
 状态：`ADMISSION_ACCEPTED_STATIC_ONLY`；`physical_trials=0`; `model_scores=0`。
+
+### 验证补充
+
+- `experiments/shared/codex-047-rua-aspire-admission`: 7/7 通过。
+- `experiments/shared/codex-044-rua-roborsibench-live-host`: 6/6 通过。
+- 从 `experiments/shared` 根目录做统一 `unittest discover` 时，3 个既有目录测试因其模块按“目录作为当前工作目录”导入（`blind_predict`、`expansion_contract`、`pace_engine`）而被 Python 3.14 根发现器报 `ModuleNotFoundError`；这不是本步改动引入的回归。按各实验目录约定分别执行后，本步相关测试全绿。
