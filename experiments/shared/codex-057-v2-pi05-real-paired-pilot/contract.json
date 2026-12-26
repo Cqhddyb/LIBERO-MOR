@@ -1,11 +1,11 @@
 {
   "protocol": "vla-diag-v2-real-pi05-paired-pilot-v1",
   "experiment": "codex-057-v2-pi05-real-paired-pilot",
-  "status": "planned",
+  "status": "admitted_evidence",
   "source_subset": {
     "path": "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json",
     "schema_version": "vla-diag-v2-paired-pilot-subset-v2",
-    "sha256": "TO_BE_RECORDED_AFTER_CHECKOUT"
+    "sha256": "5f93d604e37b0d5229dedc77fa7e3e7ab4b21109e04537b6dad1f269a66b76e5"
   },
   "frozen_selection": {
     "source_manifest_sha256": "ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173",
@@ -46,5 +46,21 @@
     "model_scores": 0,
     "official_score_imported": false,
     "native_vla_leaderboard": false
+  },
+  "evidence": {
+    "path": "experiments/shared/codex-057-v2-pi05-real-paired-pilot/evidence/2026-12-26-h20-96-3",
+    "results_sha256": "8188f3151ddd6890ee55124f518ec954b4bf72928025048baf667f3452aa0f62",
+    "replay_sha256": "0f11f6ed6a08ab535efeca22c9db02affc5ca4b0914b25750ce2c92bcdebadc0",
+    "aggregation_sha256": "0f224e7f74e9e328f206eee95e865da95648fcc5c2e7833de3bbf9ca30de4e8b",
+    "rows": 6,
+    "execution_valid_rows": 6,
+    "cpu_replay_mismatch_count": 0,
+    "terminal_state_exact": true,
+    "success_exact": true,
+    "strict_fields": "not_recorded",
+    "strict20_fields": "not_recorded",
+    "relaxed_fields": "not_recorded",
+    "weak_fields": "not_recorded",
+    "score_boundary": "evidence_only; not a native leaderboard score"
   }
 }

@@ -38,9 +38,7 @@ all `vla-diag-v2-paired-pilot-subset-vN` revisions while retaining the SHA gate.
 
 ## Status
 
-`planned` until the real checkpoint finishes downloading and the six rows plus
-replay receipt are attached.  A mock smoke is evidence that the pipeline can
-start; it is not included here as a model result.
+`admitted_evidence` after the public JAX checkpoint, six real rows, and CPU/no-render replay were attached under `evidence/2026-12-26-h20-96-3/`.  The pilot is still not a full Diagnostic Card: the rollout evaluator did not emit independent `strict`, `strict20`, `relaxed`, or `weak` fields, so those states remain `not_recorded` rather than being imputed from `success`.
 
 ## Reproducible pipeline script
 

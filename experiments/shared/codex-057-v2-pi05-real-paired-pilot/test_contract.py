@@ -62,6 +62,25 @@ class Codex057ContractTest(unittest.TestCase):
             result_path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
             result = aggregate(results=result_path, subset=subset)
         self.assertEqual(result["perturbed_rows"], 5)
+    def test_subset_hash_is_line_ending_independent(self):
+        subset = Path.cwd() / "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json"
+        subset_obj = json.loads(subset.read_text(encoding="utf-8"))
+        rows = [{"condition": "clean", "execution_valid": True, "success": True, "suite": "libero_spatial", "task_id": 0}]
+        for kind in sorted(set(subset_obj["selection"]["operators"])):
+            rows.append({"condition": "perturbed", "execution_valid": True, "success": True, "kind": kind, "suite": "libero_spatial", "task_id": 0})
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            results = root / "results.jsonl"
+            results.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            lf = root / "subset_lf.json"
+            crlf = root / "subset_crlf.json"
+            canonical = json.dumps(subset_obj, indent=2, ensure_ascii=True, sort_keys=False) + "\n"
+            lf.write_bytes(canonical.encode("utf-8"))
+            crlf.write_bytes(canonical.replace("\n", "\r\n").encode("utf-8"))
+            a = aggregate(results=results, subset=lf)
+            b = aggregate(results=results, subset=crlf)
+        self.assertEqual(a["subset_sha256"], b["subset_sha256"])
+        self.assertEqual(a["subset_sha256"], "5f93d604e37b0d5229dedc77fa7e3e7ab4b21109e04537b6dad1f269a66b76e5")
     def test_missing_boolean_state_is_not_zero(self):
         subset = Path.cwd() / "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json"
         rows = [{"condition": "clean", "execution_valid": True, "suite": "libero_spatial", "task_id": 0}]

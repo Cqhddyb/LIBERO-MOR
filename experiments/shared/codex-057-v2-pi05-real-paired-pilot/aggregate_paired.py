@@ -17,6 +17,12 @@ def digest_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
+def digest_json_document(value: Any) -> str:
+    """Hash canonical JSON, independent of LF versus CRLF checkout bytes."""
+    canonical = json.dumps(value, indent=2, ensure_ascii=True, sort_keys=False) + "\n"
+    return digest_bytes(canonical.encode("utf-8"))
+
+
 def _read_jsonl(path: Path) -> tuple[list[dict[str, Any]], bytes]:
     raw = path.read_bytes()
     rows = []
@@ -98,7 +104,7 @@ def aggregate(*, results: Path, subset: Path, replay: Path | None = None) -> dic
         "protocol": "vla-diag-v2-real-pi05-paired-pilot-v1",
         "status": "admitted" if replay_obj is not None else "awaiting_replay",
         "results_sha256": digest_bytes(results_raw),
-        "subset_sha256": digest_bytes(subset_raw),
+        "subset_sha256": digest_json_document(subset_obj),
         "rows": len(rows),
         "clean_rows": len(clean),
         "perturbed_rows": len(perturbed),
