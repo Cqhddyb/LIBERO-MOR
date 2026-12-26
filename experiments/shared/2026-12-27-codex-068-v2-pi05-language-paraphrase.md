@@ -65,3 +65,22 @@ New source-selector artifacts:
 - `test_language_subset.py`
 
 The fresh retry output must remain separate from the archived Retry 1 output.
+
+## 2026-12-26 actual rollout / retry 5
+
+After preserving the original v2 global episode IDs, the source-selector runner
+was executed on `H20-96-3` with the pinned OpenPI Pi0.5 checkpoint. A small
+asset/dependency smoke was used only to validate the runtime seam; it was not
+part of the extension denominator. The full retry then produced:
+
+- `24/24` execution-valid rows;
+- `12/12` clean observed success and `12/12` paraphrase observed success;
+- CPU/no-render replay `mismatch_count=0`,
+  `terminal_state_exact=true`, `success_exact=true`;
+- evidence-only admission, with no physical/model score and no sealed task
+  access.
+
+The committed evidence is under
+`codex-068-v2-pi05-language-paraphrase/evidence/2026-12-26-H20-96-3-retry5/`.
+Strict, strict20, relaxed and weak outcomes remain `not_recorded`, so this
+result cannot yet be reported as a formal Diagnostic Card or language SR.

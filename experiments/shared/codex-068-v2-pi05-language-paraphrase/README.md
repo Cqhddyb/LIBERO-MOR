@@ -83,3 +83,24 @@ experiments/shared/codex-068-v2-pi05-language-paraphrase/run_pilot.sh
 The runner emits evidence-only output. It will not create a strict benchmark
 score because the independent physical checker is not part of this extension
 yet.
+
+## Admitted evidence: source-selector retry 5
+
+The corrected source-selector rollout completed on the allowed host `H20-96-3`
+using the pinned Pi0.5 checkpoint. The physical rollout and CPU/no-render replay
+were both completed before admission:
+
+- denominator: **12 clean + 12 `paraphrase/easy` = 24**;
+- execution-valid: **24/24**;
+- observed `env.check_success()`: **12/12 clean, 12/12 paraphrased**;
+- CPU/no-render replay: **24/24**, `mismatch_count=0`,
+  `terminal_state_exact=true`, `success_exact=true`;
+- sealed `libero_object` tasks 7--9: untouched;
+- evidence bundle: `evidence/2026-12-26-H20-96-3-retry5/`.
+
+This is **admitted full-process evidence**, not a strict Diagnostic Card yet:
+`strict`, `strict20`, `relaxed` and `weak_success` remain
+`not_recorded` because the independent physical checker has not been attached.
+The score boundary remains `physical_trials=0`, `model_scores=0`, and
+`official_score_imported=false`. The earlier reindexed-manifest retry remains
+unadmitted and is not overwritten by this result.
