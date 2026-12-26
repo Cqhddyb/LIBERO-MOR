@@ -12,7 +12,26 @@
     "status": "catalog_only"
   },
   "experiment": "codex-070-rua-rsi-transfer-admission",
-  "manifest_sha256": "f4ade2c51d4f6d4c2d3bed5666ddaf3907f0dc5a4b276e5be61cdf033d4906f4",
+  "first_wave": {
+    "selection_rule": "one task per distinct process/diagnostic combination; no score or adapter claim",
+    "status": "planning_only",
+    "task_count": 12,
+    "tasks": [
+      "robodojo:align_blocks",
+      "robodojo:classify_objects_by_language",
+      "robodojo:insert_key",
+      "robodojo:insert_tubes",
+      "robodojo:match_and_pick_from_conveyor",
+      "robodojo:pour_by_language",
+      "robodojo:press_by_number",
+      "robodojo:push_T",
+      "robodojo:sort_nesting_dolls_by_size",
+      "robodojo:stack_blocks_by_language",
+      "robodojo:store_laptop_and_headphones",
+      "robodojo:sweep_blocks"
+    ]
+  },
+  "manifest_sha256": "4db4432629b33ad3d7014deeb044de5fe7e2dc453a30a0b373f697de39977678",
   "protocol": "vla-diag-rua-rsi-transfer-admission-v1",
   "schema": "vla-diag-rsi-task-inventory-v1",
   "source": {
@@ -29,6 +48,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "spatial_grounding",
+          "contact_execution",
+          "recovery"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 1,
+        "rationale": "position swap + action delay + environment intervention",
+        "status": "planning_only"
+      },
       "recipe_sha256": "4d00257cabdbd93d5d05b03fd2ad996aff11705e963ba9856f8e554b28e9f7f6",
       "required_gates": [
         "observation_action_contract",
@@ -97,6 +134,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "language_grounding",
+          "object_selection",
+          "ood_object"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 2,
+        "rationale": "paraphrase/ambiguity + unseen object identity",
+        "status": "planning_only"
+      },
       "recipe_sha256": "3530200227ed6e177bc17d5f6c91da02f49f587953e22b890d3fe53c7a43b11e",
       "required_gates": [
         "observation_action_contract",
@@ -267,6 +322,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "precision_insertion",
+          "vision_dependence",
+          "action_delay"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 3,
+        "rationale": "occlusion + proprio dropout + delayed action",
+        "status": "planning_only"
+      },
       "recipe_sha256": "2552829d48617e98da8a3159e1ccc814da67b4abb0f9da1d4285a092512166f6",
       "required_gates": [
         "observation_action_contract",
@@ -284,6 +357,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "spatial_grounding",
+          "multi_step_memory",
+          "release"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 4,
+        "rationale": "occlusion + interruption + release perturbation",
+        "status": "planning_only"
+      },
       "recipe_sha256": "4828d8e10ae6d43b3ec2d61035ee8ce2d2670b80018d02ac6b5a0348d8b770ae",
       "required_gates": [
         "observation_action_contract",
@@ -335,6 +426,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "dynamic_timing",
+          "visual_tracking",
+          "recovery"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 5,
+        "rationale": "moving target + pace budget + target displacement",
+        "status": "planning_only"
+      },
       "recipe_sha256": "77da76a4ed0dde958d2b0417815b25e5c8e2c56844a956486920271f7f0657dd",
       "required_gates": [
         "observation_action_contract",
@@ -488,6 +597,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "language_grounding",
+          "release",
+          "goal_condition"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 6,
+        "rationale": "paraphrase/ambiguity + receiver swap",
+        "status": "planning_only"
+      },
       "recipe_sha256": "c704bc325b2a16c1840e92f674f9d406d497ba3ac336dd1236c4b16a350400b5",
       "required_gates": [
         "observation_action_contract",
@@ -522,6 +649,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "language_grounding",
+          "visual_binding",
+          "tool_selection"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 7,
+        "rationale": "language rewrite + target permutation",
+        "status": "planning_only"
+      },
       "recipe_sha256": "c58d619ee807ce0028ee987cb1bd0f8576a1d02302396f0973df1f6aed3852f6",
       "required_gates": [
         "observation_action_contract",
@@ -539,6 +684,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "tool_use",
+          "path_planning",
+          "contact_execution"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 8,
+        "rationale": "visual occlusion + action delay + obstacle bump",
+        "status": "planning_only"
+      },
       "recipe_sha256": "2ac3bf768070cbad322b8deead6e894158648dbb9ecfafc3fee58d28820acad7",
       "required_gates": [
         "observation_action_contract",
@@ -590,6 +753,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "multi_step_memory",
+          "ood_object",
+          "sequencing"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 9,
+        "rationale": "unseen shape/size + interruption + recovery",
+        "status": "planning_only"
+      },
       "recipe_sha256": "9e8267af65ed8053b00536607d312a40f2ca39dec19977818ac1ce74beb50c09",
       "required_gates": [
         "observation_action_contract",
@@ -624,6 +805,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "language_grounding",
+          "multi_step_memory",
+          "release"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 10,
+        "rationale": "paraphrase + goal permutation + partial proprio",
+        "status": "planning_only"
+      },
       "recipe_sha256": "272d640a7c3d896240a60b3ab09f4ef436406e086e550a8f6a1c8cf9c087ae2c",
       "required_gates": [
         "observation_action_contract",
@@ -658,6 +857,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "multi_object_memory",
+          "sequencing",
+          "recovery"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 11,
+        "rationale": "subtask interruption + object displacement",
+        "status": "planning_only"
+      },
       "recipe_sha256": "3133bf03129ea5d464f25202f347184f52438bb42395bb769c7234d1805b588f",
       "required_gates": [
         "observation_action_contract",
@@ -726,6 +943,24 @@
     {
       "adapter_status": "not_implemented",
       "coverage_status": "candidate",
+      "first_wave": {
+        "diagnostic_axes": [
+          "tool_use",
+          "contact_execution",
+          "environment_intervention"
+        ],
+        "paired_conditions": [
+          "clean",
+          "language_paraphrase",
+          "vision_occlusion",
+          "proprio_dropout",
+          "action_delay",
+          "environment_intervention"
+        ],
+        "rank": 12,
+        "rationale": "tool pose perturbation + obstacle contact + recovery",
+        "status": "planning_only"
+      },
       "recipe_sha256": "200de7d6ff589ae8add6be59c41ba43df809eae0ef553074e6a4ff20729666cc",
       "required_gates": [
         "observation_action_contract",

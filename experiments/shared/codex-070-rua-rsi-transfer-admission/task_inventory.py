@@ -83,6 +83,30 @@ def validate_inventory(inventory: Mapping[str, Any]) -> bool:
         _need(isinstance(row.get("recipe_sha256"), str)
               and len(row["recipe_sha256"]) == 64,
               f"task {task_id} has no recipe digest")
+    first_wave = inventory.get("first_wave")
+    _need(isinstance(first_wave, Mapping), "first_wave planning block is required")
+    _need(first_wave.get("status") == "planning_only",
+          "first_wave must remain planning-only")
+    _need(first_wave.get("task_count") == 12, "first_wave must contain 12 tasks")
+    _need(isinstance(first_wave.get("tasks"), list)
+          and len(first_wave["tasks"]) == 12
+          and len(set(first_wave["tasks"])) == 12,
+          "first_wave task IDs must be unique")
+    task_ids = {row["task_id"] for row in tasks}
+    _need(set(first_wave["tasks"]) <= task_ids,
+          "first_wave contains an unknown task")
+    for row in tasks:
+        if row["task_id"] in first_wave["tasks"]:
+            selection = row.get("first_wave")
+            _need(isinstance(selection, Mapping)
+                  and selection.get("status") == "planning_only",
+                  f"first_wave task {row['task_id']} lacks planning metadata")
+            _need(isinstance(selection.get("diagnostic_axes"), list)
+                  and selection["diagnostic_axes"],
+                  f"first_wave task {row['task_id']} lacks diagnostic axes")
+            _need(isinstance(selection.get("paired_conditions"), list)
+                  and "clean" in selection["paired_conditions"],
+                  f"first_wave task {row['task_id']} lacks clean pairing")
     admission = inventory.get("admission")
     _need(isinstance(admission, Mapping), "admission boundary is required")
     _need(admission.get("status") == "catalog_only",

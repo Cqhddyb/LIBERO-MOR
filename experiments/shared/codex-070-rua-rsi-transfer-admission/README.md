@@ -18,7 +18,9 @@ any external success score into VLA-Diag.
 - `manifest_robodojo42_rsi_v1.json`: the 42 public RoboDojo recipe names from
 the pinned EmbodiedEvo source export (`2d8d905935d76bd7290ae05321d61992df6d53ef`)
 and its pinned recipe manifest (`52300752080325086095854e01977a8cf281b684`).
-Every task remains `candidate / not_implemented / not_run`.
+Every task remains `candidate / not_implemented / not_run`. The manifest also marks a
+12-task first wave for future paired evaluation; its diagnostic axes and
+conditions are planning metadata only, not measured coverage.
 - `task_inventory.py`: provenance and score-boundary validator.
 - `rsi_transfer_admission.py`: fail-closed Playground → Direct Exam → Transfer
 Exam admission. It checks fresh workspaces, immutable frozen knowledge, source
