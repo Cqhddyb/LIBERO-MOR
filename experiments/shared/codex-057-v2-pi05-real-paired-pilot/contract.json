@@ -1,0 +1,50 @@
+{
+  "protocol": "vla-diag-v2-real-pi05-paired-pilot-v1",
+  "experiment": "codex-057-v2-pi05-real-paired-pilot",
+  "status": "planned",
+  "source_subset": {
+    "path": "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json",
+    "schema_version": "vla-diag-v2-paired-pilot-subset-v2",
+    "sha256": "TO_BE_RECORDED_AFTER_CHECKOUT"
+  },
+  "frozen_selection": {
+    "source_manifest_sha256": "ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173",
+    "suite": "libero_spatial",
+    "task_id": 0,
+    "seed_index": 0,
+    "init_state_id": 47,
+    "severity": "easy",
+    "perturbations": [
+      "motion_blur",
+      "paraphrase",
+      "proprio_sensor_noise",
+      "action_delay",
+      "object_dynamics"
+    ],
+    "expected_rows": 6,
+    "expected_clean_rows": 1,
+    "expected_perturbed_rows": 5
+  },
+  "policy": {
+    "id": "pi05",
+    "name": "pi05-codex057-real-jax",
+    "checkpoint_kind": "public_openpi_jax",
+    "checkpoint_provenance_required": true,
+    "historical_pytorch_conversion_is_distinct": true
+  },
+  "admission_gates": [
+    "all_expected_rows_present",
+    "execution_valid_true_for_all_rows",
+    "manifest_and_subset_hash_exact",
+    "trace_exists_for_each_row",
+    "no_sealed_libero_object_tasks_7_9",
+    "cpu_no_render_replay_passes",
+    "strict_relaxed_weak_states_not_imputed"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}

@@ -149,6 +149,18 @@ def replay_row(*, row: dict[str, Any], entry: dict[str, Any], trace: list[dict[s
     }
 
 
+def _is_paired_subset_schema(schema_version: str) -> bool:
+    """Return whether a manifest is a versioned paired-pilot subset.
+
+    The subset is only a selector; the full manifest is still loaded and
+    checked by SHA below.  Keeping this predicate separate makes schema
+    upgrades testable without constructing a simulator.
+    """
+    return bool(re.fullmatch(
+        r"vla-diag-v2-paired-pilot-subset-v[0-9]+", str(schema_version),
+    ))
+
+
 def _make_replay_env(*, entry: dict[str, Any], condition: str,
                      schedule_entries: list[dict[str, Any]], libero_root: Path,
                      run_seed: int) -> Any:
@@ -194,7 +206,12 @@ def main() -> int:
     manifest_raw = args.manifest.read_bytes()
     manifest = json.loads(manifest_raw)
     source_manifest_raw: bytes | None = None
-    if str(manifest.get("schema_version", "")).endswith("paired-pilot-subset-v1"):
+    # Paired-pilot subsets are intentionally versioned independently from the
+    # full v2 manifest. Accept newer subset revisions (for example v2) only
+    # through the same source-manifest + SHA gate; never infer entries from the
+    # subset itself or silently fall back to a mutable full manifest.
+    schema_version = str(manifest.get("schema_version", ""))
+    if _is_paired_subset_schema(schema_version):
         source_info = manifest.get("source_manifest")
         if not isinstance(source_info, dict) or not source_info.get("path"):
             raise ValueError("paired-pilot subset lacks source_manifest.path")

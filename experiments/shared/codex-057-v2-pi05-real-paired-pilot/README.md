@@ -1,0 +1,43 @@
+# Codex 057 · real Pi0.5 paired robustness pilot
+
+This experiment is the first **real-weight** execution of the frozen Codex 054
+paired cell.  It does not change the v2 manifest or the six-rollout denominator.
+The purpose is to replace the previous mock pipeline smoke with a public
+OpenPI `pi05_libero` checkpoint and retain enough provenance for independent
+CPU/no-render replay.
+
+## Frozen denominator
+
+- one clean control plus five perturbations;
+- `libero_spatial`, task `0`, `seed_index=0`, `init_state_id=47`;
+- severity `easy`;
+- perturbations: `motion_blur`, `paraphrase`, `proprio_sensor_noise`,
+  `action_delay`, `object_dynamics`;
+- source manifest SHA-256:
+  `ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173`;
+- subset schema is `vla-diag-v2-paired-pilot-subset-v2`.
+
+## Admission rule
+
+A rollout is not a benchmark result until all six rows have `execution_valid`,
+matching action traces, exact source-manifest provenance, and a passing
+CPU/no-render replay.  `NC`, `not_run`, and `invalid` are retained as explicit
+states and are never converted into zero success.
+
+This experiment must remain separate from the historical converted PyTorch
+Pi0.5 results.  The checkpoint provenance records the public JAX checkpoint,
+OpenPI revision, configuration, runtime, and file inventory.
+
+## Run and replay
+
+The remote launch uses `scripts/evaluate_vla.py` with `--condition paired` and
+`--max-episodes 5`; this produces six rows because the evaluator adds one
+paired clean control.  The CPU replay uses the same frozen subset and its
+source manifest, with `CUDA_VISIBLE_DEVICES` empty.  The replay helper accepts
+all `vla-diag-v2-paired-pilot-subset-vN` revisions while retaining the SHA gate.
+
+## Status
+
+`planned` until the real checkpoint finishes downloading and the six rows plus
+replay receipt are attached.  A mock smoke is evidence that the pipeline can
+start; it is not included here as a model result.
