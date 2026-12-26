@@ -10,6 +10,7 @@ OPENPI_PYTHON="${OPENPI_PYTHON:?set OPENPI_PYTHON to the evaluation Python}"
 OPENPI_DATA_HOME="${OPENPI_DATA_HOME:?set OPENPI_DATA_HOME to the OpenPI data root}"
 BASE="${BASE:-/data/chenqihang/vla-diag-work}"
 LEROBOT_ROOT="${LEROBOT_ROOT:-$BASE/lerobot-0cf8648}"
+SIM_SITE_PACKAGES="${SIM_SITE_PACKAGES:-$BASE/sim6_real}"
 CUDA_DEVICE="${CUDA_DEVICE:-0}"
 RESULTS="${RESULTS:-$BASE/results/codex068_pi05_language_paraphrase_retry3.jsonl}"
 TRACE_ROOT="${TRACE_ROOT:-$BASE/traces/codex068_pi05_language_paraphrase_retry3}"
@@ -47,7 +48,7 @@ mkdir -p "$(dirname "$RESULTS")" "$TRACE_ROOT" "$(dirname "$PROVENANCE")"
   --out "$PROVENANCE"
 
 export CUDA_VISIBLE_DEVICES="$CUDA_DEVICE"
-export PYTHONPATH="$ROOT:$OPENPI_REPO/src:$OPENPI_REPO/packages/openpi-client/src:$LEROBOT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT:$SIM_SITE_PACKAGES:$OPENPI_REPO/src:$OPENPI_REPO/packages/openpi-client/src:$LEROBOT_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 export LIBERO_CONFIG_PATH="${LIBERO_CONFIG_PATH:-$HOME/.libero}"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 export LD_LIBRARY_PATH="$BASE/egl_lib:/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -87,5 +88,3 @@ export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
   --out "$AGGREGATION"
 
 echo "Codex 068 retry3 passed: $AGGREGATION"
-
-
