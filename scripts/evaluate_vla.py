@@ -370,6 +370,7 @@ def execute_policy_episode(
             success = bool(env.check_success())
             row["success_checker_called"] = True
         row["success"] = success
+        row["terminal_state"] = _terminal_state_receipt(env)
         if valid_goals and row["multi_goal_success"] is None:
             row["multi_goal_success"] = _check_multi_goal(env, valid_goals, success)
         if condition == "perturbed":
@@ -470,6 +471,29 @@ def _jsonable(value: Any) -> Any:
     if isinstance(value, Path):
         return str(value)
     raise TypeError(f"cannot serialize {type(value).__name__}")
+
+
+def _terminal_state_receipt(env: Any) -> dict[str, Any]:
+    """Return a compact, exact hash of the simulator state at episode end."""
+    sim = getattr(env, "sim", None)
+    data = getattr(sim, "data", None)
+    if data is None:
+        raise RuntimeError("environment does not expose simulator data for terminal receipt")
+    fields: dict[str, Any] = {}
+    for name in ("qpos", "qvel", "ctrl", "act"):
+        value = getattr(data, name, None)
+        if value is None:
+            continue
+        array = np.ascontiguousarray(np.asarray(value))
+        fields[name] = {
+            "dtype": str(array.dtype),
+            "shape": list(array.shape),
+            "sha256": hashlib.sha256(array.tobytes()).hexdigest(),
+        }
+    if not fields:
+        raise RuntimeError("simulator data has no terminal state fields")
+    payload = json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()
+    return {"fields": fields, "sha256": hashlib.sha256(payload).hexdigest()}
 
 
 def _task_groups(entries: Sequence[Mapping[str, Any]]) -> dict[tuple[Any, ...], list[dict[str, Any]]]:

@@ -8,6 +8,7 @@ by using the optional HuggingFace/OpenVLA adapter.
 
 from __future__ import annotations
 
+import dataclasses
 import importlib
 import json
 import os
@@ -1186,6 +1187,8 @@ class OpenPIAdapter(VLAAdapter):
         *,
         repo_path: str | None = None,
         config_name: str = "pi05_libero",
+        libero_compat: bool = False,
+        pytorch_compile_mode: str | None = None,
         device: str | None = None,
         replan_steps: int = 5,
         resize_size: int = 224,
@@ -1216,6 +1219,35 @@ class OpenPIAdapter(VLAAdapter):
             ) from exc
         self._image_tools = image_tools
         cfg = training_config.get_config(config_name)
+        if libero_compat:
+            # Some pinned OpenPI runtimes expose only the base Pi0.5 config.
+            # Reuse that model config, but install the runtime's own LIBERO
+            # simulation transforms before the PyTorch policy sees the inputs.
+            from openpi.policies import sim_policy
+            from openpi import transforms
+
+            def _libero_data_transforms(model_config):
+                return transforms.Group(inputs=[
+                    sim_policy.SimVisionInputs(
+                        model_type=model_config.model_type,
+                        state_dim=8,
+                    )
+                ])
+
+            data = training_config.SimpleDataConfig(
+                repo_id="libero",
+                base_config=training_config.DataConfig(prompt_required=True),
+                data_transforms=_libero_data_transforms,
+            )
+            cfg = dataclasses.replace(cfg, data=data)
+        if pytorch_compile_mode is not None:
+            cfg = dataclasses.replace(
+                cfg,
+                model=dataclasses.replace(
+                    cfg.model,
+                    pytorch_compile_mode=pytorch_compile_mode,
+                ),
+            )
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
         self.device = str(device)
@@ -1251,6 +1283,8 @@ class OpenPIAdapter(VLAAdapter):
                 )
             norm_stats = openpi_normalize.load(norm_source.parent)
         self.config_name = str(config_name)
+        self.libero_compat = bool(libero_compat)
+        self.pytorch_compile_mode = pytorch_compile_mode
         self.norm_stats_path = str(norm_source) if norm_source is not None else None
         self.policy = policy_config.create_trained_policy(
             cfg, str(checkpoint_path), pytorch_device=self.device, norm_stats=norm_stats

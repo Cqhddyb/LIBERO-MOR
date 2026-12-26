@@ -1,0 +1,308 @@
+"""CPU-only replay of recorded VLA-Diag v2 actions.
+
+The script never loads a policy. It reconstructs the exact LIBERO task variant,
+replays the recorded actions, and compares the terminal simulator digest and
+host success checker against the GPU receipt.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from execute_benchmark import _load_states, manifest_api, required_distractor_pool  # noqa: E402
+
+
+def encode(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def digest(value: bytes | Any) -> str:
+    raw = value if isinstance(value, bytes) else encode(value)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def terminal_state_receipt(env: Any) -> dict[str, Any]:
+    data = getattr(getattr(env, "sim", None), "data", None)
+    if data is None:
+        raise RuntimeError("environment does not expose simulator data")
+    fields: dict[str, Any] = {}
+    for name in ("qpos", "qvel", "ctrl", "act"):
+        value = getattr(data, name, None)
+        if value is None:
+            continue
+        array = np.ascontiguousarray(np.asarray(value))
+        fields[name] = {
+            "dtype": str(array.dtype),
+            "shape": list(array.shape),
+            "sha256": hashlib.sha256(array.tobytes()).hexdigest(),
+        }
+    if not fields:
+        raise RuntimeError("simulator data has no terminal state fields")
+    return {"fields": fields, "sha256": digest(fields)}
+
+
+def _read_jsonl(path: Path) -> tuple[list[dict[str, Any]], bytes]:
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    return rows, raw
+
+
+def _load_trace(path: Path) -> tuple[list[dict[str, Any]], bytes]:
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    rows = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    if not rows:
+        raise ValueError(f"empty trace: {path}")
+    for row in rows:
+        if type(row) is not dict or type(row.get("action")) is not list:
+            raise ValueError(f"invalid action trace row: {path}")
+    return rows, raw
+
+
+def _step_env(env: Any, action: np.ndarray) -> tuple[Any, bool]:
+    output = env.step(action)
+    if isinstance(output, tuple):
+        obs = output[0]
+        terminated = len(output) >= 3 and bool(output[2])
+    else:
+        obs = output
+        terminated = False
+    return obs, terminated
+
+
+def replay_row(*, row: dict[str, Any], entry: dict[str, Any], trace: list[dict[str, Any]],
+               env: Any, libero_root: Path) -> dict[str, Any]:
+    """Replay one row on the already grouped environment instance.
+
+    The production evaluator reuses one environment per task/condition group.
+    Reusing it here is part of the replay contract: MuJoCo reset state includes
+    controller-side state that is not present in a pruned init-state file.
+    """
+    condition = str(row["condition"])
+    init_path = libero_root / "init_files" / str(entry["init_states_file"])
+    init_states = _load_states(init_path)
+    env.reset(multimodal_episode_index=int(entry["episode"]))
+    if condition == "perturbed":
+        active = env.get_task_variant()
+        if str(active.get("variant_id")) != str(entry["variant_id"]):
+            raise ValueError("perturbation variant mismatch during CPU replay")
+    wait_steps = 10
+    if hasattr(env, "set_wait_phase"):
+        env.set_wait_phase(True)
+    try:
+        obs = env.set_init_state(init_states[int(entry["init_state_id"])])
+        for _ in range(wait_steps):
+            obs, terminated = _step_env(env, np.array([0, 0, 0, 0, 0, 0, -1], dtype=np.float32))
+            if terminated:
+                raise RuntimeError("environment terminated during replay settling")
+    finally:
+        if hasattr(env, "set_wait_phase"):
+            env.set_wait_phase(False)
+    if hasattr(env, "on_wait_complete"):
+        obs = env.on_wait_complete(obs)
+
+    replay_steps = 0
+    terminated = False
+    for item in trace:
+        if int(item["step"]) != replay_steps:
+            raise ValueError("trace step numbering is not contiguous")
+        action = np.asarray(item["action"], dtype=np.float32).reshape(-1)
+        if action.shape != (7,) or not np.isfinite(action).all():
+            raise ValueError("invalid recorded action")
+        obs, terminated = _step_env(env, action)
+        replay_steps += 1
+        if terminated:
+            break
+    replay_success = bool(env.check_success())
+    terminal = terminal_state_receipt(env)
+    expected_terminal = row.get("terminal_state")
+    terminal_match = terminal == expected_terminal
+    success_match = replay_success == bool(row["success"])
+    length_match = replay_steps == int(row["episode_length"])
+    return {
+        "variant_id": row["variant_id"],
+        "condition": condition,
+        "trace_steps": len(trace),
+        "replayed_steps": replay_steps,
+        "length_match": length_match,
+        "replay_success": replay_success,
+        "recorded_success": bool(row["success"]),
+        "success_match": success_match,
+        "terminal_state": terminal,
+        "recorded_terminal_state": expected_terminal,
+        "terminal_state_match": terminal_match,
+        "mismatch": not (length_match and success_match and terminal_match),
+    }
+
+
+def _make_replay_env(*, entry: dict[str, Any], condition: str,
+                     schedule_entries: list[dict[str, Any]], libero_root: Path,
+                     run_seed: int) -> Any:
+    from libero.libero.envs.env_wrapper import ControlEnv
+    from libero.libero.envs.multimodal_perturbations import PerturbationSchedule
+
+    bddl_path = libero_root / "bddl_files" / str(entry["bddl_file"])
+    env_kwargs: dict[str, Any] = {
+        "bddl_file_name": str(bddl_path),
+        "camera_heights": 1,
+        "camera_widths": 1,
+        "use_camera_obs": False,
+        "has_offscreen_renderer": False,
+        "render_gpu_device_id": -1,
+        "hard_reset": False,
+        "multimodal_seed": run_seed,
+        "benchmark_distractor_pool": required_distractor_pool(entry, condition=condition),
+    }
+    if condition == "perturbed":
+        env_kwargs["multimodal_schedule"] = PerturbationSchedule(schedule_entries, seed=run_seed)
+    env = ControlEnv(**env_kwargs)
+    env.seed(run_seed)
+    return env
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--trace-root", type=Path, required=True)
+    parser.add_argument("--libero-root", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--source-manifest",
+        type=Path,
+        help=(
+            "full vla-diag manifest when --manifest is a paired-pilot subset; "
+            "otherwise the subset's source_manifest.path is resolved from the repo root"
+        ),
+    )
+    args = parser.parse_args()
+
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    manifest_raw = args.manifest.read_bytes()
+    manifest = json.loads(manifest_raw)
+    source_manifest_raw: bytes | None = None
+    if str(manifest.get("schema_version", "")).endswith("paired-pilot-subset-v1"):
+        source_info = manifest.get("source_manifest")
+        if not isinstance(source_info, dict) or not source_info.get("path"):
+            raise ValueError("paired-pilot subset lacks source_manifest.path")
+        source_path = args.source_manifest
+        if source_path is None:
+            source_path = ROOT / str(source_info["path"])
+        source_path = source_path.resolve()
+        source_manifest_raw = source_path.read_bytes()
+        expected_source_sha = str(source_info.get("sha256", ""))
+        actual_source_sha = digest(source_manifest_raw)
+        if expected_source_sha and actual_source_sha != expected_source_sha:
+            raise ValueError(
+                "source manifest sha256 mismatch: "
+                f"expected {expected_source_sha}, got {actual_source_sha}"
+            )
+        source_manifest = json.loads(source_manifest_raw)
+        manifest_api.validate_manifest(source_manifest, libero_root=args.libero_root.resolve())
+        entries = {str(item["variant_id"]): item for item in source_manifest["entries"]}
+        replay_seed = int(source_manifest.get("seed", source_manifest["benchmark"].get("seed", 0)))
+    else:
+        manifest_api.validate_manifest(manifest, libero_root=args.libero_root.resolve())
+        entries = {str(item["variant_id"]): item for item in manifest["entries"]}
+        replay_seed = int(manifest.get("seed", manifest["benchmark"].get("seed", 0)))
+    rows, results_raw = _read_jsonl(args.results)
+    if not rows:
+        raise ValueError("no result rows")
+    if any(not bool(row.get("execution_valid")) for row in rows):
+        raise ValueError("CPU replay requires all input rows to be execution_valid")
+
+    prepared: list[dict[str, Any]] = []
+    for row in rows:
+        paired = str(row.get("paired_variant_id", row["variant_id"]))
+        entry = entries.get(paired)
+        if entry is None:
+            raise ValueError(f"variant missing from manifest: {paired}")
+        safe_variant = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(row["variant_id"])).strip("._")
+        trace_path = args.trace_root / safe_variant / "trace.jsonl"
+        trace, trace_raw = _load_trace(trace_path)
+        prepared.append({"row": row, "entry": entry, "trace": trace, "trace_sha256": digest(trace_raw)})
+
+    # Mirror evaluate_vla.py's one-env-per-task/condition grouping.  A fresh
+    # environment per row is not equivalent because pruned init states omit
+    # controller-side reset state (ctrl/act), which is carried by the grouped
+    # MuJoCo instance in the production run.
+    groups: dict[tuple[str, str, str, int], list[dict[str, Any]]] = {}
+    group_order: list[tuple[str, str, str, int]] = []
+    for item in prepared:
+        condition = str(item["row"]["condition"])
+        entry = item["entry"]
+        key = (
+            condition,
+            str(entry["bddl_file"]),
+            str(entry["init_states_file"]),
+            int(required_distractor_pool(entry, condition=condition)),
+        )
+        if key not in groups:
+            groups[key] = []
+            group_order.append(key)
+        groups[key].append(item)
+
+    report_by_index: dict[int, dict[str, Any]] = {}
+    for key in group_order:
+        condition, _bddl, _init, _pool = key
+        group = groups[key]
+        schedule_entries = [item["entry"] for item in group] if condition == "perturbed" else []
+        env = _make_replay_env(
+            entry=group[0]["entry"], condition=condition,
+            schedule_entries=schedule_entries,
+            libero_root=args.libero_root.resolve(), run_seed=replay_seed,
+        )
+        try:
+            for item in group:
+                report = replay_row(
+                    row=item["row"], entry=item["entry"], trace=item["trace"],
+                    env=env, libero_root=args.libero_root.resolve(),
+                )
+                report["trace_sha256"] = item["trace_sha256"]
+                report_by_index[prepared.index(item)] = report
+        finally:
+            env.close()
+    reports = [report_by_index[index] for index in range(len(prepared))]
+
+    mismatches = sum(bool(item["mismatch"]) for item in reports)
+    receipt = {
+        "protocol": "vla-diag-v2-cpu-replay-v1",
+        "manifest_sha256": digest(manifest_raw),
+        "source_manifest_sha256": digest(source_manifest_raw) if source_manifest_raw is not None else None,
+        "results_sha256": digest(results_raw),
+        "rows": reports,
+        "replayed": len(reports),
+        "mismatch_count": mismatches,
+        "terminal_state_exact": all(item["terminal_state_match"] for item in reports),
+        "success_exact": all(item["success_match"] for item in reports),
+    }
+    receipt["receipt_sha256"] = digest(receipt)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_bytes(json.dumps(receipt, indent=2, sort_keys=True) .encode() + b"\n")
+    print(json.dumps({
+        "status": "passed" if mismatches == 0 else "failed",
+        "replayed": len(reports),
+        "mismatch_count": mismatches,
+        "terminal_state_exact": receipt["terminal_state_exact"],
+        "success_exact": receipt["success_exact"],
+        "out": str(args.out),
+    }, indent=2))
+    return 0 if mismatches == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
