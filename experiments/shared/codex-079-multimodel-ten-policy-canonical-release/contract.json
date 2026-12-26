@@ -1,0 +1,19 @@
+{
+  "protocol": "vla-diag-multimodel-ten-policy-canonical-release-v1",
+  "experiment": "codex-079-multimodel-ten-policy-canonical-release",
+  "purpose": "Promote the independently audited Codex 024-B3 ten-policy expansion to a self-contained canonical release.",
+  "required_evidence": {
+    "models": 10,
+    "core_applicable_outcomes": 5255,
+    "pace_outcomes": 1560,
+    "cpu_replays_match_evaluated_episodes": true,
+    "gate03_per_model": true
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "rua_claims_made": false
+  }
+}

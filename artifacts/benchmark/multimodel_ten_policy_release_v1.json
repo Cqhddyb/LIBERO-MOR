@@ -1,0 +1,152 @@
+{
+  "canonical_outputs": {
+    "audit.json": {
+      "path": "release/audit.json",
+      "sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6"
+    },
+    "diagnostic_cards_overview.svg": {
+      "path": "release/diagnostic_cards_overview.svg",
+      "sha256": "51a433ad54c70e417ca0514605c0998316d54ff3859c35966abe3a2f630bd9d4"
+    },
+    "figure5_stage7_pace_tradeoff.svg": {
+      "path": "release/figure5_stage7_pace_tradeoff.svg",
+      "sha256": "fc63ea9f90f7103948b55e64fba0230fbbc1d030e2e3c8967991bc51a05cfe8a"
+    },
+    "ledger.json": {
+      "path": "release/ledger.json",
+      "sha256": "b569678945fcdd2394b6f960a8ba5600da74ed03ca13ebea263a59403e89bf4f"
+    },
+    "matched_context.json": {
+      "path": "release/matched_context.json",
+      "sha256": "a72eb8ca1e47e72ceb87c083bbe1ecf1ed48ba88c58d5f8d63f753db06044417"
+    },
+    "table1_multidim_capabilities.csv": {
+      "path": "release/table1_multidim_capabilities.csv",
+      "sha256": "f6f46392501a9eaf8824abcd3a6bf184350b544ea896a20ed2118349b46308c4"
+    },
+    "table1_multidim_capabilities.md": {
+      "path": "release/table1_multidim_capabilities.md",
+      "sha256": "e4ba67b3c9df265cda9277b07980396881a59ea7aa3840b959f267f0e796f2f4"
+    },
+    "table2_stage7_pace_closed_loop.md": {
+      "path": "release/table2_stage7_pace_closed_loop.md",
+      "sha256": "eccf3a5e9b9cfcce060f1f13dc5de3cf6269d2da86ac181cecca0e9a3f26ac9a"
+    }
+  },
+  "experiment": "codex-079-multimodel-ten-policy-canonical-release",
+  "model_count": 10,
+  "model_ids": [
+    "openvla_oft",
+    "pi05",
+    "univla",
+    "groot_n1",
+    "cogact",
+    "pi0_fast",
+    "smolvla",
+    "intact_zero",
+    "tbdvla",
+    "molmoact2_libero"
+  ],
+  "models": {
+    "cogact": {
+      "card_file_sha256": "575cabb559b4506ea6132b9f5b509eb53ad898dc4543e9ca53e787ab75ff63d5",
+      "card_path": "release/diagnostic_card_cogact.json",
+      "card_sha256": "824c7040ab4fd3ee9b3ba7b92915d9864faa0b0eb386b03d59f21027e25ef4ab",
+      "cpu_subprocess_replays_passed": 480,
+      "display_name": "CogACT-Libero",
+      "n_evaluated_episodes": 480
+    },
+    "groot_n1": {
+      "card_file_sha256": "25ff507ad030ee446e9d4be276b4a225514e8b01b58e859c62ac0e1d4dd5e111",
+      "card_path": "release/diagnostic_card_groot_n1.json",
+      "card_sha256": "419a6a66d0870a1ef6f06b2fbe14e00dff46f7a11f2b13f9f83d0c743efcbeea",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "GR00T-N1.7-LIBERO",
+      "n_evaluated_episodes": 560
+    },
+    "intact_zero": {
+      "card_file_sha256": "6046facbf714a9af35625e39a79ab11ca443f377e7413684a0b4743417579dfc",
+      "card_path": "release/diagnostic_card_intact_zero.json",
+      "card_sha256": "a788ce850681b0aef452587c24f8ee448806a81004a63a9072e79a3b7667eda9",
+      "cpu_subprocess_replays_passed": 415,
+      "display_name": "INTACT-zero",
+      "n_evaluated_episodes": 415
+    },
+    "molmoact2_libero": {
+      "card_file_sha256": "03b7252bc6f67277aae0a3068b4c870e163029ab14e6bd04b276e520166ac0e1",
+      "card_path": "release/diagnostic_card_molmoact2_libero.json",
+      "card_sha256": "d8a6f920231e9248ad5851de6a54f38c47d0673c1cb348b53ec299d3888eb94a",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "MolmoAct2-LIBERO",
+      "n_evaluated_episodes": 560
+    },
+    "openvla_oft": {
+      "card_file_sha256": "bb09385317423ca837a6791a5bd746026ecc2a226b815767243e20abd1005bff",
+      "card_path": "release/diagnostic_card_openvla_oft.json",
+      "card_sha256": "416c4b1219d79861074baa42c884a76412a5201c027992a560c7ac1b26744cc6",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "OpenVLA-OFT",
+      "n_evaluated_episodes": 560
+    },
+    "pi05": {
+      "card_file_sha256": "116d286f5766ba559610f212eeae5c9b331f48743de9fa843a9decc9b393241b",
+      "card_path": "release/diagnostic_card_pi05.json",
+      "card_sha256": "ad29306e00a00a4175ec8a00ba715329551931d67f855e6af69aca96930f31f2",
+      "cpu_subprocess_replays_passed": 520,
+      "display_name": "pi0.5",
+      "n_evaluated_episodes": 520
+    },
+    "pi0_fast": {
+      "card_file_sha256": "8cc9e727991780413a0e02af6f9ecdb0e0422b1b1234cc052e064d07b9ce22b0",
+      "card_path": "release/diagnostic_card_pi0_fast.json",
+      "card_sha256": "7c78500ffa25244434f38bd92f7b143a1068579bd3d9c1f4246f28d91e65c8d9",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "pi0-fast",
+      "n_evaluated_episodes": 560
+    },
+    "smolvla": {
+      "card_file_sha256": "ebd1c931b8acaaf3aa3741102657d9434ae11efe4efa59c0ccc49ab04b4601bb",
+      "card_path": "release/diagnostic_card_smolvla.json",
+      "card_sha256": "b64c3c3a7627f02d434c3f273b440ecdf8ae9949cc65d48a91247599100db50c",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "SmolVLA",
+      "n_evaluated_episodes": 560
+    },
+    "tbdvla": {
+      "card_file_sha256": "6d2a8608ba71b414979ba0887cbb482be09c098dde4a1540557eae23bc4daaad",
+      "card_path": "release/diagnostic_card_tbdvla.json",
+      "card_sha256": "d985eee88c10cde1a3c54f3ea46fc320d87fe7fb26aec28eec24760d90b781bb",
+      "cpu_subprocess_replays_passed": 560,
+      "display_name": "TBD-VLA",
+      "n_evaluated_episodes": 560
+    },
+    "univla": {
+      "card_file_sha256": "7280bc298dd86a63e0ff31bf7c32b3aeb6fdbc1780c79663814eaf536b4e390a",
+      "card_path": "release/diagnostic_card_univla.json",
+      "card_sha256": "68356b7244d311aa7d3c7bdb77e5244274f4a2f1ab25ccd729fcb26e199f2669",
+      "cpu_subprocess_replays_passed": 480,
+      "display_name": "UniVLA",
+      "n_evaluated_episodes": 480
+    }
+  },
+  "note": "Promotion of the independently audited Codex 024-B3 ten-policy release; no GPU rerun or score reinterpretation.",
+  "protocol": "vla-diag-multimodel-ten-policy-canonical-release-v1",
+  "release_sha256": "f05481f937f242bf356940076f6d91f431769899e531d30167f377d44e2152da",
+  "schema_version": "ten-policy-release-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0,
+    "rua_claims_made": false
+  },
+  "sealed_holdout_touched": false,
+  "source_audit": {
+    "core_applicable_outcomes": 5255,
+    "pace_outcomes": 1560,
+    "path": "experiments/shared/codex-024-b3/ten_policy/audit.json",
+    "ranked_models": 10,
+    "sha256": "6f276f0d81b11c31fa613f651d1050f16444cf21ac41c7f87fa23ae1811b96d6"
+  },
+  "status": "verified_ten_policy_release"
+}

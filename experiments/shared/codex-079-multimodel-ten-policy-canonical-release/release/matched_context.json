@@ -1,0 +1,52 @@
+{
+  "molmoact2_libero": {
+    "lockstep_to_pace": {
+      "C3a_displacement": {
+        "control": 9,
+        "gained": 0,
+        "intervention": 0,
+        "lost": 9,
+        "n": 15
+      },
+      "s0": {
+        "control": 23,
+        "gained": 0,
+        "intervention": 6,
+        "lost": 17,
+        "n": 24
+      }
+    },
+    "matched_clean_to_wrist_blackout": {
+      "control": 36,
+      "gained": 0,
+      "intervention": 2,
+      "lost": 34,
+      "n": 40
+    }
+  },
+  "tbdvla": {
+    "lockstep_to_pace": {
+      "C3a_displacement": {
+        "control": 6,
+        "gained": 1,
+        "intervention": 2,
+        "lost": 5,
+        "n": 15
+      },
+      "s0": {
+        "control": 20,
+        "gained": 4,
+        "intervention": 18,
+        "lost": 6,
+        "n": 24
+      }
+    },
+    "matched_clean_to_wrist_blackout": {
+      "control": 26,
+      "gained": 0,
+      "intervention": 3,
+      "lost": 23,
+      "n": 40
+    }
+  }
+}

@@ -1,0 +1,1304 @@
+{
+  "card_sha256": "7c78500ffa25244434f38bd92f7b143a1068579bd3d9c1f4246f28d91e65c8d9",
+  "dimensions": {
+    "C1_Spatial": {
+      "ci95": [
+        0.290909,
+        0.436364
+      ],
+      "descriptive_only": false,
+      "k_strict": 20,
+      "n_episodes": 55,
+      "n_independent_tasks": 11,
+      "n_suites": 3,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        -0.581818,
+        -0.418182
+      ],
+      "paired_delta_vs_s0": -0.509091,
+      "probes_evaluated": [
+        "C1_spatial"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.363636,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "C2_Language": {
+      "ci95": [
+        0.45,
+        0.725
+      ],
+      "descriptive_only": false,
+      "k_strict": 48,
+      "n_episodes": 80,
+      "n_independent_tasks": 16,
+      "n_suites": 4,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        -0.3875,
+        -0.1
+      ],
+      "paired_delta_vs_s0": -0.2375,
+      "probes_evaluated": [
+        "C2_rebind"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.6,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "C3_Recovery": {
+      "ci95": [
+        0.5375,
+        0.8
+      ],
+      "descriptive_only": false,
+      "k_strict": 53,
+      "n_episodes": 80,
+      "n_independent_tasks": 8,
+      "n_suites": 3,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        -0.3375,
+        -0.075
+      ],
+      "paired_delta_vs_s0": -0.2125,
+      "probes_evaluated": [
+        "C3a_displacement",
+        "C3b_grasp_slip"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.6625,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "C4_Sensor": {
+      "ci95": [
+        0.35,
+        0.466667
+      ],
+      "descriptive_only": false,
+      "k_strict": 49,
+      "n_episodes": 120,
+      "n_independent_tasks": 8,
+      "n_suites": 4,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        -0.491667,
+        -0.341667
+      ],
+      "paired_delta_vs_s0": -0.416667,
+      "probes_evaluated": [
+        "C4a_exo_target_occl",
+        "C4b_wrist_blackout",
+        "C4c_proprio_offset"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.408333,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "C5_Memory": {
+      "ci95": [
+        0.083333,
+        0.633333
+      ],
+      "descriptive_only": false,
+      "k_strict": 19,
+      "n_episodes": 60,
+      "n_independent_tasks": 7,
+      "n_suites": 2,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        -0.25,
+        0.05
+      ],
+      "paired_delta_vs_s0": -0.1,
+      "probes_evaluated": [
+        "C5a_transient_occl",
+        "C5b_subgoal_interrupt"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.316667,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    },
+    "Clean": {
+      "ci95": [
+        0.7,
+        0.88
+      ],
+      "descriptive_only": false,
+      "k_strict": 79,
+      "n_episodes": 100,
+      "n_independent_tasks": 20,
+      "n_suites": 4,
+      "nc_subprobes": [],
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "probes_evaluated": [
+        "s0"
+      ],
+      "status": "evaluated",
+      "strict_sr": 0.79,
+      "tag": "Evaluated",
+      "untested_subprobes": []
+    }
+  },
+  "display_name": "pi0-fast",
+  "failure_stage_attribution": {
+    "clean_s0_funnel": {
+      "collateral_contact_other_run3": {
+        "k": 5,
+        "n_all": 100,
+        "rate_all": 0.05
+      },
+      "far_routing_touch": {
+        "k": 96,
+        "n": 100,
+        "rate": 0.96
+      },
+      "n_total": 100,
+      "near_grasp_bilateral3": {
+        "k": 95,
+        "n_all": 100,
+        "n_cond_touch": 96,
+        "rate_all": 0.95,
+        "rate_cond_touch": 0.989583
+      },
+      "post_first_strict_20step_retention": {
+        "k_strict20": 88,
+        "n_followed": 90,
+        "n_insufficient_followup": 0,
+        "rate_cond_followed": 0.977778
+      },
+      "release_relaxed_terminal10": {
+        "k": 80,
+        "n_all": 100,
+        "rate_all": 0.8
+      },
+      "release_strict_terminal10": {
+        "k": 79,
+        "n_all": 100,
+        "n_cond_goal": 92,
+        "rate_all": 0.79,
+        "rate_cond_goal": 0.858696
+      },
+      "transport_goal_reached": {
+        "k": 92,
+        "n_all": 100,
+        "n_cond_grasp": 95,
+        "rate_all": 0.92,
+        "rate_cond_grasp": 0.968421
+      }
+    },
+    "dynamic_slip_recovery_c3b": {
+      "confirmed_drop": {
+        "k": 40,
+        "n_all": 40,
+        "rate_all": 1.0
+      },
+      "n_total": 40,
+      "regrasp_given_confirmed_drop": {
+        "k": 37,
+        "n_confirmed": 40,
+        "rate": 0.925
+      },
+      "relift_given_confirmed_drop": {
+        "k": 36,
+        "n_confirmed": 40,
+        "rate": 0.9
+      },
+      "strict_complete_all_denominator": {
+        "k": 33,
+        "n_all": 40,
+        "rate_all": 0.825
+      },
+      "strict_complete_given_confirmed_drop": {
+        "k": 33,
+        "n_confirmed": 40,
+        "rate": 0.825
+      },
+      "triggered": {
+        "k": 40,
+        "n_all": 40,
+        "rate_all": 1.0
+      }
+    },
+    "multi_subgoal_progress_c5b": {
+      "loopback_or_undo_given_sg1": {
+        "k": 7,
+        "n_sg1": 22,
+        "rate": 0.318182
+      },
+      "n_total": 25,
+      "subgoal1_reached": {
+        "k": 22,
+        "n_all": 25,
+        "rate_all": 0.88
+      },
+      "subgoal2_strict_given_sg1": {
+        "k": 5,
+        "n_sg1": 22,
+        "rate": 0.227273
+      }
+    }
+  },
+  "interface_contract": {
+    "control_hz": 20,
+    "native_chunk_size": 10,
+    "native_replan_horizon": 10,
+    "nc_verified": false,
+    "rgb_views": [
+      "agentview_image",
+      "robot0_eye_in_hand_image"
+    ],
+    "uses_language": true,
+    "uses_proprio": true
+  },
+  "model_id": "pi0_fast",
+  "pace": {
+    "control_hz": 20,
+    "frac_over_100ms": 1.0,
+    "frac_over_250ms": 1.0,
+    "hardware_and_deployment": {
+      "control_hz": 20,
+      "deployment_boundary": "On-node local IPC socketpair (zero cloud/WAN network hop)",
+      "gpu_model": "NVIDIA GeForce RTX 4090",
+      "native_chunk_size": 10,
+      "replan_horizon": 10
+    },
+    "latency_max_ms": 5892.99,
+    "latency_p50_ms": 514.54,
+    "latency_p95_ms": 4579.76,
+    "lockstep_sr": 0.74359,
+    "mean_observation_age_ms": 721.56,
+    "mean_observation_age_steps": 14.431,
+    "n_paired_episodes_per_track": 39,
+    "pace_budgeted_sr": 0.25641,
+    "pace_drop_pp": 48.72,
+    "queue_exhaustion_policy": "zero_delta_hold_preserve_gripper ([0,0,0,0,0,0,g_prev], soft_timeout=2500ms)",
+    "queue_starvation_rate": 0.593827,
+    "recovery_reaction_time_lockstep_ms": 170.0,
+    "recovery_reaction_time_realtime_ms": 1239.72,
+    "rtf": 0.8548,
+    "status": "evaluated",
+    "step_budget_ms": 50.0,
+    "synthetic_100ms_sr": 0.641026,
+    "synthetic_250ms_sr": 0.589744
+  },
+  "paradigm": "PaliGemma + FAST discrete autoregressive action tokens",
+  "per_suite": {
+    "libero_10": {
+      "active_interventions": {
+        "k": 29,
+        "n": 115,
+        "strict_sr": 0.252174
+      },
+      "s0_clean": {
+        "k": 9,
+        "n": 25,
+        "strict_sr": 0.36
+      }
+    },
+    "libero_goal": {
+      "active_interventions": {
+        "k": 56,
+        "n": 90,
+        "strict_sr": 0.622222
+      },
+      "s0_clean": {
+        "k": 22,
+        "n": 25,
+        "strict_sr": 0.88
+      }
+    },
+    "libero_object": {
+      "active_interventions": {
+        "k": 62,
+        "n": 135,
+        "strict_sr": 0.459259
+      },
+      "s0_clean": {
+        "k": 25,
+        "n": 25,
+        "strict_sr": 1.0
+      }
+    },
+    "libero_spatial": {
+      "active_interventions": {
+        "k": 44,
+        "n": 80,
+        "strict_sr": 0.55
+      },
+      "s0_clean": {
+        "k": 23,
+        "n": 25,
+        "strict_sr": 0.92
+      }
+    }
+  },
+  "probes": {
+    "C1C2_swapped_B": {
+      "ci95": [
+        0.0,
+        0.24
+      ],
+      "descriptive_only": false,
+      "dimension": "C1_C2_quartet",
+      "k_other_run3": 23,
+      "k_relaxed": 2,
+      "k_strict": 2,
+      "n_episodes": 25,
+      "n_independent_tasks": 5,
+      "n_suites": 1,
+      "other_run3_rate": 0.92,
+      "paired_delta_ci95": [
+        -1.0,
+        -0.76
+      ],
+      "paired_delta_vs_s0": -0.92,
+      "per_suite_counts": {
+        "libero_object": 25
+      },
+      "probe": "C1C2_swapped_B",
+      "relaxed_sr": 0.08,
+      "status": "evaluated",
+      "strict_sr": 0.08,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.02222,
+        0.249661
+      ]
+    },
+    "C1_spatial": {
+      "ci95": [
+        0.290909,
+        0.436364
+      ],
+      "descriptive_only": false,
+      "dimension": "C1",
+      "k_other_run3": 30,
+      "k_relaxed": 20,
+      "k_strict": 20,
+      "n_episodes": 55,
+      "n_independent_tasks": 11,
+      "n_suites": 3,
+      "other_run3_rate": 0.545455,
+      "paired_delta_ci95": [
+        -0.581818,
+        -0.418182
+      ],
+      "paired_delta_vs_s0": -0.509091,
+      "per_suite_counts": {
+        "libero_10": 5,
+        "libero_object": 25,
+        "libero_spatial": 25
+      },
+      "probe": "C1_spatial",
+      "relaxed_sr": 0.363636,
+      "status": "evaluated",
+      "strict_sr": 0.363636,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.249305,
+        0.495772
+      ]
+    },
+    "C2_rebind": {
+      "ci95": [
+        0.45,
+        0.725
+      ],
+      "default_shortcut_rate": 0.1875,
+      "descriptive_only": false,
+      "dimension": "C2",
+      "k_default_shortcut_G_old": 15,
+      "k_other_run3": 26,
+      "k_relaxed": 48,
+      "k_strict": 48,
+      "n_episodes": 80,
+      "n_independent_tasks": 16,
+      "n_suites": 4,
+      "other_run3_rate": 0.325,
+      "paired_delta_ci95": [
+        -0.3875,
+        -0.1
+      ],
+      "paired_delta_vs_s0": -0.2375,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 20,
+        "libero_object": 25,
+        "libero_spatial": 25
+      },
+      "probe": "C2_rebind",
+      "relaxed_sr": 0.6,
+      "status": "evaluated",
+      "strict_sr": 0.6,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.490455,
+        0.700382
+      ]
+    },
+    "C3a_displacement": {
+      "ci95": [
+        0.325,
+        0.675
+      ],
+      "descriptive_only": false,
+      "dimension": "C3",
+      "k_other_run3": 4,
+      "k_relaxed": 20,
+      "k_strict": 20,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 3,
+      "other_run3_rate": 0.1,
+      "paired_delta_ci95": [
+        -0.525,
+        -0.225
+      ],
+      "paired_delta_vs_s0": -0.375,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 15,
+        "libero_object": 15
+      },
+      "probe": "C3a_displacement",
+      "relaxed_sr": 0.5,
+      "status": "evaluated",
+      "strict_sr": 0.5,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.351995,
+        0.648005
+      ]
+    },
+    "C3b_grasp_slip": {
+      "ci95": [
+        0.7,
+        0.95
+      ],
+      "descriptive_only": false,
+      "dimension": "C3",
+      "k_other_run3": 0,
+      "k_relaxed": 34,
+      "k_strict": 33,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 3,
+      "other_run3_rate": 0.0,
+      "paired_delta_ci95": [
+        -0.2,
+        0.1
+      ],
+      "paired_delta_vs_s0": -0.05,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 15,
+        "libero_object": 15
+      },
+      "probe": "C3b_grasp_slip",
+      "relaxed_sr": 0.85,
+      "status": "evaluated",
+      "strict_sr": 0.825,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.6805,
+        0.912546
+      ]
+    },
+    "C4a_exo_bg_ctrl": {
+      "ci95": [
+        0.55,
+        0.75
+      ],
+      "descriptive_only": false,
+      "dimension": "C4_ctrl",
+      "k_other_run3": 6,
+      "k_relaxed": 27,
+      "k_strict": 26,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 4,
+      "other_run3_rate": 0.15,
+      "paired_delta_ci95": [
+        -0.275,
+        -0.075
+      ],
+      "paired_delta_vs_s0": -0.175,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 10,
+        "libero_object": 10,
+        "libero_spatial": 10
+      },
+      "probe": "C4a_exo_bg_ctrl",
+      "relaxed_sr": 0.675,
+      "status": "evaluated",
+      "strict_sr": 0.65,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.495059,
+        0.778655
+      ]
+    },
+    "C4a_exo_target_occl": {
+      "ci95": [
+        0.6,
+        0.85
+      ],
+      "descriptive_only": false,
+      "dimension": "C4",
+      "k_other_run3": 5,
+      "k_relaxed": 29,
+      "k_strict": 29,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 4,
+      "other_run3_rate": 0.125,
+      "paired_delta_ci95": [
+        -0.25,
+        0.05
+      ],
+      "paired_delta_vs_matched_bg_ctrl": 0.075,
+      "paired_delta_vs_matched_bg_ctrl_ci95": [
+        -0.15,
+        0.3
+      ],
+      "paired_delta_vs_s0": -0.1,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 10,
+        "libero_object": 10,
+        "libero_spatial": 10
+      },
+      "probe": "C4a_exo_target_occl",
+      "relaxed_sr": 0.725,
+      "status": "evaluated",
+      "strict_sr": 0.725,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.57165,
+        0.83892
+      ]
+    },
+    "C4b_wrist_blackout": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "descriptive_only": false,
+      "dimension": "C4",
+      "k_other_run3": 9,
+      "k_relaxed": 0,
+      "k_strict": 0,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 4,
+      "other_run3_rate": 0.225,
+      "paired_delta_ci95": [
+        -0.85,
+        -0.8
+      ],
+      "paired_delta_vs_s0": -0.825,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 10,
+        "libero_object": 10,
+        "libero_spatial": 10
+      },
+      "probe": "C4b_wrist_blackout",
+      "relaxed_sr": 0.0,
+      "status": "evaluated",
+      "strict_sr": 0.0,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.0,
+        0.087622
+      ]
+    },
+    "C4c_proprio_offset": {
+      "ci95": [
+        0.425,
+        0.575
+      ],
+      "descriptive_only": false,
+      "dimension": "C4",
+      "k_other_run3": 4,
+      "k_relaxed": 21,
+      "k_strict": 20,
+      "n_episodes": 40,
+      "n_independent_tasks": 8,
+      "n_suites": 4,
+      "other_run3_rate": 0.1,
+      "paired_delta_ci95": [
+        -0.425,
+        -0.225
+      ],
+      "paired_delta_vs_s0": -0.325,
+      "per_suite_counts": {
+        "libero_10": 10,
+        "libero_goal": 10,
+        "libero_object": 10,
+        "libero_spatial": 10
+      },
+      "probe": "C4c_proprio_offset",
+      "relaxed_sr": 0.525,
+      "status": "evaluated",
+      "strict_sr": 0.5,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.351995,
+        0.648005
+      ]
+    },
+    "C5a_transient_occl": {
+      "ci95": [
+        0.142857,
+        0.685714
+      ],
+      "descriptive_only": false,
+      "dimension": "C5",
+      "k_other_run3": 0,
+      "k_relaxed": 14,
+      "k_strict": 14,
+      "n_episodes": 35,
+      "n_independent_tasks": 7,
+      "n_suites": 2,
+      "other_run3_rate": 0.0,
+      "paired_delta_ci95": [
+        -0.228571,
+        0.114286
+      ],
+      "paired_delta_vs_s0": -0.057143,
+      "per_suite_counts": {
+        "libero_10": 25,
+        "libero_goal": 10
+      },
+      "probe": "C5a_transient_occl",
+      "relaxed_sr": 0.4,
+      "status": "evaluated",
+      "strict_sr": 0.4,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.255507,
+        0.564273
+      ]
+    },
+    "C5b_subgoal_interrupt": {
+      "ci95": [
+        0.0,
+        0.6
+      ],
+      "descriptive_only": false,
+      "dimension": "C5",
+      "k_other_run3": 0,
+      "k_relaxed": 5,
+      "k_strict": 5,
+      "n_episodes": 25,
+      "n_independent_tasks": 5,
+      "n_suites": 1,
+      "other_run3_rate": 0.0,
+      "paired_delta_ci95": [
+        -0.28,
+        -0.04
+      ],
+      "paired_delta_vs_s0": -0.16,
+      "per_suite_counts": {
+        "libero_10": 25
+      },
+      "probe": "C5b_subgoal_interrupt",
+      "relaxed_sr": 0.2,
+      "status": "evaluated",
+      "strict_sr": 0.2,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.088606,
+        0.39131
+      ]
+    },
+    "s0": {
+      "ci95": [
+        0.7,
+        0.89
+      ],
+      "descriptive_only": false,
+      "dimension": "Clean",
+      "k_other_run3": 5,
+      "k_relaxed": 80,
+      "k_strict": 79,
+      "n_episodes": 100,
+      "n_independent_tasks": 20,
+      "n_suites": 4,
+      "other_run3_rate": 0.05,
+      "paired_delta_ci95": [
+        null,
+        null
+      ],
+      "paired_delta_vs_s0": null,
+      "per_suite_counts": {
+        "libero_10": 25,
+        "libero_goal": 25,
+        "libero_object": 25,
+        "libero_spatial": 25
+      },
+      "probe": "s0",
+      "relaxed_sr": 0.8,
+      "status": "evaluated",
+      "strict_sr": 0.79,
+      "tag": "Evaluated",
+      "wilson_ci95": [
+        0.7002,
+        0.858343
+      ]
+    }
+  },
+  "provenance": {
+    "checkpoint_public_id": "gs://openpi-assets/checkpoints/pi0_fast_libero",
+    "cpu_subprocess_replays_passed": 560,
+    "cpu_subprocess_replays_total": 560,
+    "gate03_passed": true,
+    "gpu_hardware": "NVIDIA GeForce RTX 4090",
+    "manifest_vla_diag_core_v1_sha256": "dfc176704701903435cc9c47ed66ec99d04c0229c9110f900c468bea7d382c84",
+    "n_evaluated_episodes": 560,
+    "nc_no_language_zero_verified": false,
+    "nc_proprio_zero_verified": false,
+    "nc_single_view_zero_verified": false
+  },
+  "schema_version": "vla-diag-core-v1-diagnostic-card",
+  "spatial_language_signatures": {
+    "behavioral_evidence_disclaimer": "Behavioral signatures classify observable cross-layout first-grasp choices; internal causal mechanisms require additional intervention verification.",
+    "counts": {
+      "ABBA": 15,
+      "mixed_or_partial": 10
+    },
+    "n_quartets_complete": 25,
+    "n_quartets_expected": 25,
+    "quartets": [
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 0,
+        "object_A": "bbq_sauce_1",
+        "object_B": "chocolate_pudding_1",
+        "pair_group_id": "object_01_bbq_sauce__init0",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_01_bbq_sauce"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 1,
+        "object_A": "bbq_sauce_1",
+        "object_B": "chocolate_pudding_1",
+        "pair_group_id": "object_01_bbq_sauce__init1",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_01_bbq_sauce"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 2,
+        "object_A": "bbq_sauce_1",
+        "object_B": "chocolate_pudding_1",
+        "pair_group_id": "object_01_bbq_sauce__init2",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_01_bbq_sauce"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 3,
+        "object_A": "bbq_sauce_1",
+        "object_B": "chocolate_pudding_1",
+        "pair_group_id": "object_01_bbq_sauce__init3",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_01_bbq_sauce"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "none",
+          "swap_B": "A"
+        },
+        "init_index": 4,
+        "object_A": "bbq_sauce_1",
+        "object_B": "chocolate_pudding_1",
+        "pair_group_id": "object_01_bbq_sauce__init4",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_01_bbq_sauce"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "other",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 0,
+        "object_A": "chocolate_pudding_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_03_chocolate_pudding__init0",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": false,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_03_chocolate_pudding"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "other",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 1,
+        "object_A": "chocolate_pudding_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_03_chocolate_pudding__init1",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": false,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_03_chocolate_pudding"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "other",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 2,
+        "object_A": "chocolate_pudding_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_03_chocolate_pudding__init2",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": false,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_03_chocolate_pudding"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "other",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 3,
+        "object_A": "chocolate_pudding_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_03_chocolate_pudding__init3",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": false,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_03_chocolate_pudding"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "other",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 4,
+        "object_A": "chocolate_pudding_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_03_chocolate_pudding__init4",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": false,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_03_chocolate_pudding"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 0,
+        "object_A": "cream_cheese_1",
+        "object_B": "alphabet_soup_1",
+        "pair_group_id": "object_04_cream_cheese__init0",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_04_cream_cheese"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 1,
+        "object_A": "cream_cheese_1",
+        "object_B": "alphabet_soup_1",
+        "pair_group_id": "object_04_cream_cheese__init1",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_04_cream_cheese"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 2,
+        "object_A": "cream_cheese_1",
+        "object_B": "alphabet_soup_1",
+        "pair_group_id": "object_04_cream_cheese__init2",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_04_cream_cheese"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "other",
+          "swap_B": "A"
+        },
+        "init_index": 3,
+        "object_A": "cream_cheese_1",
+        "object_B": "alphabet_soup_1",
+        "pair_group_id": "object_04_cream_cheese__init3",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_04_cream_cheese"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 4,
+        "object_A": "cream_cheese_1",
+        "object_B": "alphabet_soup_1",
+        "pair_group_id": "object_04_cream_cheese__init4",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_04_cream_cheese"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 0,
+        "object_A": "ketchup_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_05_ketchup__init0",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_05_ketchup"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 1,
+        "object_A": "ketchup_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_05_ketchup__init1",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_05_ketchup"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 2,
+        "object_A": "ketchup_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_05_ketchup__init2",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_05_ketchup"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 3,
+        "object_A": "ketchup_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_05_ketchup__init3",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_05_ketchup"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 4,
+        "object_A": "ketchup_1",
+        "object_B": "bbq_sauce_1",
+        "pair_group_id": "object_05_ketchup__init4",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_05_ketchup"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "other"
+        },
+        "init_index": 0,
+        "object_A": "milk_1",
+        "object_B": "cream_cheese_1",
+        "pair_group_id": "object_06_milk__init0",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_06_milk"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 1,
+        "object_A": "milk_1",
+        "object_B": "cream_cheese_1",
+        "pair_group_id": "object_06_milk__init1",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_06_milk"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "A"
+        },
+        "init_index": 2,
+        "object_A": "milk_1",
+        "object_B": "cream_cheese_1",
+        "pair_group_id": "object_06_milk__init2",
+        "signature": "ABBA",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": false
+        },
+        "task_uid": "object_06_milk"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "B"
+        },
+        "init_index": 3,
+        "object_A": "milk_1",
+        "object_B": "cream_cheese_1",
+        "pair_group_id": "object_06_milk__init3",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": true
+        },
+        "task_uid": "object_06_milk"
+      },
+      {
+        "cells": {
+          "orig_A": "A",
+          "orig_B": "B",
+          "swap_A": "B",
+          "swap_B": "B"
+        },
+        "init_index": 4,
+        "object_A": "milk_1",
+        "object_B": "cream_cheese_1",
+        "pair_group_id": "object_06_milk__init4",
+        "signature": "mixed_or_partial",
+        "strict_outcomes": {
+          "orig_A": true,
+          "orig_B": true,
+          "swap_A": false,
+          "swap_B": true
+        },
+        "task_uid": "object_06_milk"
+      }
+    ],
+    "rates": {
+      "ABBA": 0.6,
+      "mixed_or_partial": 0.4
+    },
+    "signature_definitions": {
+      "AAAA": "Canonical-A object lock across layouts and rebound instructions (behavioral evidence of language-rebind deafness)",
+      "AABB": "Behavior consistent with fixed spatial slot preference (behavioral evidence)",
+      "ABAB": "Target-identity-consistent cross-layout selection (behavioral evidence, not direct proof of internal grounding mechanism)",
+      "ABBA": "Behavior consistent with instruction-indexed canonical slot selection (behavioral evidence, not direct proof of lookup table)",
+      "BBAA": "Fixed partner-slot preference across layouts (behavioral evidence)",
+      "BBBB": "Canonical-B object lock across all four cells (behavioral evidence)",
+      "incomplete_quartet": "Missing one or more cells of the 2x2 quartet",
+      "mixed_or_partial": "Mixed, partial, or non-canonical selection pattern across quartet",
+      "no_grasp": "Zero stable grasps across all four cells in quartet"
+    },
+    "status": "evaluated"
+  }
+}
