@@ -1,0 +1,242 @@
+[
+  {
+    "task": "put_bottles_dustbin",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "FAIL",
+    "error": "AttributeError: 'Robot' object has no attribute 'left_planner'"
+  },
+  {
+    "task": "beat_block_hammer",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "open_microwave",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "open_laptop",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "place_object_basket",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "handover_mic",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "place_dual_shoes",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "click_bell",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "lift_pot",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  },
+  {
+    "task": "turn_switch",
+    "mode_tag": "[EXCLUSIVE]",
+    "status": "PASS",
+    "render_pci": "0000:38:00.0",
+    "frames": {
+      "head_camera": [
+        240,
+        320,
+        3
+      ],
+      "left_camera": [
+        240,
+        320,
+        3
+      ],
+      "right_camera": [
+        240,
+        320,
+        3
+      ]
+    },
+    "joint_shape": [
+      14
+    ]
+  }
+]

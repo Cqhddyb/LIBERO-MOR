@@ -1,0 +1,44 @@
+{
+  "experiment": "codex-074-robotwin-diverse-10-smoke",
+  "protocol": "vla-diag-robotwin-scene-observation-smoke-v1",
+  "status": "score_free_scene_smoke",
+  "host": "5090-15",
+  "remote_workdir": "/data/chenqihang/vla-wam/repo",
+  "executed_at_utc_plus_8": "2026-12-27T05:17:07+08:00",
+  "runner_revision": "289925f099110eb295e52d8e4fa14fda5a4f8c3e",
+  "runner_worktree_status_count": 6,
+  "python": "3.10.6",
+  "packages": {
+    "numpy": "1.26.4",
+    "sapien": "3.0.0b1",
+    "pyyaml": "6.0.4",
+    "torch": "2.11.0+cu130"
+  },
+  "gpu_preflight": {
+    "selected_physical_gpu": 1,
+    "name": "NVIDIA GeForce RTX 5090",
+    "pci": "00000000:38:00.0",
+    "mode": "exclusive",
+    "memory_free_mib": 32105,
+    "competing_pids": [],
+    "min_free_mib": 4036,
+    "snapshot_is_captured_in": "remote_smoke.log"
+  },
+  "source_hashes": {
+    "scripts/smoke_diverse_tasks.py": "0594190fe180e897a1a409287b86731d1181888bb2b3c4579ecc5d768352fc18",
+    "configs/robotwin_diverse_10.yaml": "7f9e60171ba4092f7950154d9bb450d2bd3bcfa4f819e8fc0ce75c9fc3b33693",
+    "assets/robotwin-diverse/manifest.json": "cd383b166222000dc40ad096771c1a7aeb91b4e3f9db4c7b09a8096d99d4aa4e",
+    "third_party/RoboTwin/README.md": "08bd114a0de29a5b797a80cd993b6689211df86531612e4121fc057a9a8f3114"
+  },
+  "artifact_hashes": {
+    "remote_smoke.log": "07450c8122c04f8cd8560e15e175baef7e2a07a9fb97c18e47ba11f109838b74",
+    "remote_smoke_receipt.json": "2c9258c26752e076972b91039cad787ccbdfc1166fd28009c1a560f9f164c507"
+  },
+  "score_boundary": {
+    "policy_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout_touched": false
+}

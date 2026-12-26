@@ -1,0 +1,31 @@
+{
+  "protocol": "vla-diag-robotwin-scene-observation-smoke-v1",
+  "experiment": "codex-074-robotwin-diverse-10-smoke",
+  "purpose": "Admit a score-free first-wave RoboTwin scene and observation contract beyond LIBERO/LIBERO-Plus.",
+  "registry": {
+    "source": "AURA-Coupling configs/robotwin_diverse_10.yaml",
+    "task_count": 10,
+    "first_wave": [
+      "put_bottles_dustbin", "beat_block_hammer", "open_microwave", "open_laptop",
+      "place_object_basket", "handover_mic", "place_dual_shoes", "click_bell",
+      "lift_pot", "turn_switch"
+    ]
+  },
+  "smoke_scope": {
+    "scene_initialization": true,
+    "rgb_observation_contract": "three 240x320x3 uint8 cameras",
+    "proprio_observation_contract": "14 finite joint values",
+    "policy_inference": false,
+    "success_scoring": false,
+    "independent_checker": false,
+    "cpu_no_render_replay": false
+  },
+  "score_boundary": {
+    "policy_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "admission_rule": "A task is not a benchmark episode until policy trace, independent checker, strict/strict20/relaxed/weak labels and CPU/no-render replay are attached.",
+  "sealed_holdout_touched": false
+}

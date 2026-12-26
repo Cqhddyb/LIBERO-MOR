@@ -1,0 +1,47 @@
+{
+  "protocol": "vla-diag-robotwin-scene-observation-smoke-v1",
+  "experiment": "codex-074-robotwin-diverse-10-smoke",
+  "status": "partial_scene_observation_subset",
+  "coverage": {
+    "registered_tasks": 10,
+    "initialized_tasks": 9,
+    "failed_tasks": 1,
+    "initialization_rate": 0.9,
+    "observation_contract": {
+      "rgb_cameras": [
+        "head_camera",
+        "left_camera",
+        "right_camera"
+      ],
+      "rgb_shape": [
+        240,
+        320,
+        3
+      ],
+      "joint_shape": [
+        14
+      ]
+    }
+  },
+  "failures": [
+    {
+      "task": "put_bottles_dustbin",
+      "error": "AttributeError: 'Robot' object has no attribute 'left_planner'"
+    }
+  ],
+  "score_boundary": {
+    "policy_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout_touched": false,
+  "evidence": {
+    "source_log_sha256": "07450c8122c04f8cd8560e15e175baef7e2a07a9fb97c18e47ba11f109838b74",
+    "source_manifest_sha256": "cd383b166222000dc40ad096771c1a7aeb91b4e3f9db4c7b09a8096d99d4aa4e",
+    "official_policy_success_imported": false,
+    "independent_checker_attached": false,
+    "cpu_no_render_replay_attached": false
+  },
+  "receipt_sha256": "1d8128cbb46b64c1e0920e75dd85e684d7391ae6d45f8e17d76eef8f0b1ed2ca"
+}
