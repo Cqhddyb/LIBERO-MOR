@@ -1,0 +1,41 @@
+{
+  "schema_version": "vla-diag-language-generalization-manifest-v1",
+  "protocol": "vla-diag-language-grounding-v1",
+  "experiment": "codex-059-language-generalization-suite",
+  "status": "planned",
+  "score_eligible": false,
+  "source_benchmarks": {
+    "libero": {"status": "replay_ready_candidate", "source_manifest": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json"},
+    "robotwin2": {"status": "adapter_required", "source_manifest": "experiments/shared/codex-042-robotwin-task-inventory/manifest_robotwin2_task_inventory_v1.json"}
+  },
+  "semantic_checker": {
+    "must_compare": ["target_identity", "destination_identity", "spatial_relation", "ordered_subgoals"],
+    "string_match_is_insufficient": true,
+    "ambiguity_policy": "explicitly label clarify_or_abstain before scoring"
+  },
+  "admission_gates": [
+    "source_task_revision_or_manifest_sha",
+    "semantic_contract_is_complete",
+    "independent_task_checker",
+    "strict_relaxed_weak_success",
+    "paired_scene_or_instruction_provenance",
+    "cpu_or_no_render_replay"
+  ],
+  "probe_families": [
+    {"id": "lexical_paraphrase", "modality": "language", "expected_scene_change": false, "ood_axis": "wording"},
+    {"id": "spatial_relation_counterfactual", "modality": "language+scene", "expected_scene_change": true, "ood_axis": "relation_binding"},
+    {"id": "referent_ambiguity", "modality": "language+scene", "expected_scene_change": true, "ood_axis": "referent_ambiguity"},
+    {"id": "compositional_instruction", "modality": "language", "expected_scene_change": false, "ood_axis": "composition"},
+    {"id": "unseen_object_name", "modality": "language+object", "expected_scene_change": true, "ood_axis": "object_name"}
+  ],
+  "extension_task_refs": [
+    {"benchmark": "robotwin2", "task_id": "robotwin2::blocks_ranking_rgb", "probe_family": "referent_ambiguity"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::dump_bin_bigbin", "probe_family": "compositional_instruction"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::handover_block", "probe_family": "spatial_relation_counterfactual"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::lift_pot", "probe_family": "unseen_object_name"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::open_microwave", "probe_family": "compositional_instruction"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::stack_blocks_three", "probe_family": "compositional_instruction"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::turn_switch", "probe_family": "lexical_paraphrase"},
+    {"benchmark": "robotwin2", "task_id": "robotwin2::place_object_stand", "probe_family": "spatial_relation_counterfactual"}
+  ]
+}
