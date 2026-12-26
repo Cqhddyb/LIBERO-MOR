@@ -1,0 +1,29 @@
+{
+  "schema": "vla-diag-exposure-ledger-v1",
+  "status": "example_only_not_a_result",
+  "models": [
+    {
+      "model_id": "example-policy",
+      "exposures": [
+        {
+          "scope": "object_identity",
+          "entity_id": "apple",
+          "status": "seen",
+          "verification": "audited",
+          "evidence": [
+            {"kind": "official_training_manifest", "uri": "evidence://replace-me", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}
+          ]
+        },
+        {
+          "scope": "object_identity",
+          "entity_id": "cup",
+          "status": "unseen",
+          "verification": "audited",
+          "evidence": [
+            {"kind": "training_scope_audit", "uri": "evidence://replace-me", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}
+          ]
+        }
+      ]
+    }
+  ]
+}

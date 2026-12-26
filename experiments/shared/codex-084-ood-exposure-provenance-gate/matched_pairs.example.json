@@ -1,0 +1,17 @@
+{
+  "pairs": [
+    {
+      "pair_id": "example-apple-cup-pair-000",
+      "clean_eval_id": "clean-000",
+      "ood_eval_id": "ood-000",
+      "seen_entity_id": "apple",
+      "unseen_entity_id": "cup",
+      "action_structure_id": "pick-and-place-v1",
+      "geometry_hash": "replace-with-same-task-geometry-sha256",
+      "same_task_geometry": true,
+      "same_init_seed": true,
+      "same_budget": true,
+      "condition_hidden_from_policy": true
+    }
+  ]
+}

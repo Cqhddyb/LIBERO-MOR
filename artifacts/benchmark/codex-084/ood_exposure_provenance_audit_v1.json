@@ -1,0 +1,66 @@
+{
+  "audit_sha256": "7c996287465e3f291aee957e233379d7407ab3e8b3593e4f8ff77b0aae4f0f7c",
+  "blocking_reasons": [
+    "audited model/object exposure ledger is missing",
+    "matched seen/unseen pair ledger is missing"
+  ],
+  "claims": {
+    "architecture_vs_exposure_conclusion_allowed": false,
+    "held_out_operator_claim_allowed": true,
+    "object_identity_unseen_claim_allowed": false,
+    "reason": "Architecture-vs-exposure requires matched equal-budget repair outcomes; this audit is specification/provenance only."
+  },
+  "experiment": "codex-084-ood-exposure-provenance-gate",
+  "exposure_ledger": {
+    "model_count": 0,
+    "status": "missing",
+    "verified_records": 0
+  },
+  "manifest": {
+    "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\vla-diag-v2-robustness\\manifest_v2_ood_l3c.json",
+    "sha256": "662ba8b4dba5eec6c3028b4bc5b2cfe3c8a0d22a130b1824e32aac4bb99c88f5",
+    "summary": {
+      "benchmark_name": "vla_diag_v2_ood_l3c",
+      "contains_rollouts": false,
+      "entry_count": 5920,
+      "held_out_ood_ops_declared": [
+        "camera_shake_dynamic",
+        "compression",
+        "defocus_blur",
+        "splash"
+      ],
+      "held_out_ood_ops_observed": [
+        "camera_shake_dynamic",
+        "compression",
+        "defocus_blur",
+        "splash"
+      ],
+      "held_out_ood_rows": 5920,
+      "manifest_artifact_type": "evaluation_specification",
+      "schema_version": "vla-diag-manifest-v2",
+      "sealed_libero_object_tasks_present": [],
+      "suites": [
+        "libero_10",
+        "libero_goal",
+        "libero_object",
+        "libero_spatial"
+      ]
+    }
+  },
+  "matched_pairs": {
+    "pair_count": 0,
+    "status": "missing"
+  },
+  "model_scores": 0,
+  "official_score_imported": false,
+  "physical_trials": 0,
+  "protocol": "vla-diag-ood-exposure-provenance-gate-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "status": "blocked_missing_exposure_provenance"
+}
