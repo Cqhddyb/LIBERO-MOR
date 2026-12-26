@@ -1,0 +1,18 @@
+{
+  "protocol": "vla-diag-v2-pi05-checkpoint-transfer-integrity-v1",
+  "experiment": "codex-067-v2-pi05-checkpoint-transfer-integrity",
+  "purpose": "Prevent a partially copied OpenPI checkpoint from passing marker-only provenance checks",
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout_touched": false,
+  "verification": {
+    "exact_relative_file_set": true,
+    "exact_file_sizes": true,
+    "sha256_all_files": true,
+    "reject_partial_directory": true
+  }
+}
