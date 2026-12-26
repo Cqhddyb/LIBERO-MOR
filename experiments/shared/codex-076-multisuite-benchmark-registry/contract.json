@@ -1,0 +1,24 @@
+{
+  "protocol": "vla-diag-multisuite-benchmark-registry-v1",
+  "experiment": "codex-076-multisuite-benchmark-registry",
+  "purpose": "Join LIBERO, RoboDojo, RoboTwin and RoboRSIBench/ASPIRE scope without score leakage.",
+  "suites": [
+    {"suite_id": "libero_core", "status": "frozen_core_manifest", "task_count": 20},
+    {"suite_id": "robodojo_catalog", "status": "catalog_only", "task_count": 42},
+    {"suite_id": "robotwin_diverse_10", "status": "partial_scene_observation_subset", "task_count": 10},
+    {"suite_id": "roborsibench_aspire", "status": "protocol_planned", "task_count": 1}
+  ],
+  "invariants": [
+    "No official external score is imported.",
+    "Only the existing LIBERO core can be score eligible in this registry.",
+    "Every suite records source hashes.",
+    "LIBERO object tasks 7-9 remain absent from all admitted task rows.",
+    "Scene initialization and protocol planning are not policy success."
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}

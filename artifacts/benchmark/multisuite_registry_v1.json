@@ -1,0 +1,813 @@
+{
+  "experiment": "codex-076-multisuite-benchmark-registry",
+  "protocol": "vla-diag-multisuite-benchmark-registry-v1",
+  "registry_sha256": "0e1ef8a4f341068891aab0e6c3ef87e9eac153d834fd684433946ec4089d6486",
+  "schema_version": "vla-diag-multisuite-registry-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "suites": [
+    {
+      "episode_count": 560,
+      "evidence": {
+        "cpu_no_render_replay_required": true,
+        "independent_checker_required": true,
+        "sealed_holdout_touched": false
+      },
+      "family": "LIBERO",
+      "score_eligible_task_count": 20,
+      "source_artifacts": [
+        {
+          "path": "experiments\\shared\\vla-diag-four-suite-core-probes\\manifest_vla_diag_core_v1.json",
+          "role": "frozen_core_manifest",
+          "sha256": "8fd71c1da21d201215eada5bb64d7fe5bd855707df24a4a3e6bc2570872bf745"
+        }
+      ],
+      "status": "frozen_core_manifest",
+      "suite_id": "libero_core",
+      "task_count": 20,
+      "task_rows": [
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_goal",
+          "task_id": "goal_01_open_top_drawer_put_bowl",
+          "task_name": "open_the_top_drawer_and_put_the_bowl_inside"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_goal",
+          "task_id": "goal_03_put_bowl_on_plate",
+          "task_name": "put_the_bowl_on_the_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_goal",
+          "task_id": "goal_04_put_bowl_on_stove",
+          "task_name": "put_the_bowl_on_the_stove"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_goal",
+          "task_id": "goal_06_put_cream_cheese_in_bowl",
+          "task_name": "put_the_cream_cheese_in_the_bowl"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_goal",
+          "task_id": "goal_07_put_wine_bottle_on_rack",
+          "task_name": "put_the_wine_bottle_on_the_rack"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_10",
+          "task_id": "l10_00_stove_on_moka_pot",
+          "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_10",
+          "task_id": "l10_01_bowl_bottom_drawer_close",
+          "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_10",
+          "task_id": "l10_02_mug_microwave_close",
+          "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_10",
+          "task_id": "l10_04_soup_and_cheese_basket",
+          "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_10",
+          "task_id": "l10_07_two_mugs_left_right_plates",
+          "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_object",
+          "task_id": "object_01_bbq_sauce",
+          "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_object",
+          "task_id": "object_03_chocolate_pudding",
+          "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_object",
+          "task_id": "object_04_cream_cheese",
+          "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_object",
+          "task_id": "object_05_ketchup",
+          "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_object",
+          "task_id": "object_06_milk",
+          "task_name": "pick_up_the_milk_and_place_it_in_the_basket"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_spatial",
+          "task_id": "spatial_00_between_plate_ramekin",
+          "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_spatial",
+          "task_id": "spatial_01_table_center",
+          "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_spatial",
+          "task_id": "spatial_03_next_to_cookie_box",
+          "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_spatial",
+          "task_id": "spatial_04_next_to_plate",
+          "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+        },
+        {
+          "held_out_ood": false,
+          "score_eligible": true,
+          "status": "frozen_core_manifest",
+          "suite": "libero_spatial",
+          "task_id": "spatial_05_next_to_ramekin",
+          "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "next_required_gates": [
+          "observation_action_contract",
+          "independent_checker",
+          "perturbation_replay",
+          "cpu_no_render_replay"
+        ],
+        "official_score_imported": false,
+        "physical_trials": 0
+      },
+      "family": "RoboDojo",
+      "first_wave_count": 12,
+      "score_eligible_task_count": 0,
+      "source_artifacts": [
+        {
+          "path": "experiments\\shared\\codex-070-rua-rsi-transfer-admission\\manifest_robodojo42_rsi_v1.json",
+          "role": "robodojo_candidate_catalog",
+          "sha256": "f44e2bf3ef812c87fc2b42aeeb1481deed7236993622a073a60a3026ec2a92e6"
+        }
+      ],
+      "status": "catalog_only",
+      "suite_id": "robodojo_catalog",
+      "task_count": 42,
+      "task_rows": [
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:align_blocks",
+          "task_name": "align_blocks"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:arrange_largest_number",
+          "task_name": "arrange_largest_number"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:build_tower",
+          "task_name": "build_tower"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:classify_objects",
+          "task_name": "classify_objects"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:classify_objects_by_language",
+          "task_name": "classify_objects_by_language"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:cover_blocks",
+          "task_name": "cover_blocks"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:deposit_coin",
+          "task_name": "deposit_coin"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:fasten_screws",
+          "task_name": "fasten_screws"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:fill_egg_holder",
+          "task_name": "fill_egg_holder"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:fill_pen_holder",
+          "task_name": "fill_pen_holder"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:fold_clothes",
+          "task_name": "fold_clothes"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:general_pickup",
+          "task_name": "general_pickup"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:hang_mugs",
+          "task_name": "hang_mugs"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:imitate_sorting_sequence",
+          "task_name": "imitate_sorting_sequence"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:insert_key",
+          "task_name": "insert_key"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:insert_tubes",
+          "task_name": "insert_tubes"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:make_kong",
+          "task_name": "make_kong"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:make_toast",
+          "task_name": "make_toast"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:match_and_pick_from_conveyor",
+          "task_name": "match_and_pick_from_conveyor"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:organize_table",
+          "task_name": "organize_table"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:pack_objects_into_box",
+          "task_name": "pack_objects_into_box"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:pick_from_conveyor_by_image",
+          "task_name": "pick_from_conveyor_by_image"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:play_Xylophone",
+          "task_name": "play_Xylophone"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:play_stacking_toy",
+          "task_name": "play_stacking_toy"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:play_tic_tac_toe",
+          "task_name": "play_tic_tac_toe"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:plug_in_charger",
+          "task_name": "plug_in_charger"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:pour_balls_into_vase",
+          "task_name": "pour_balls_into_vase"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:pour_by_language",
+          "task_name": "pour_by_language"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:pour_liquid_into_cup",
+          "task_name": "pour_liquid_into_cup"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:press_by_number",
+          "task_name": "press_by_number"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:push_T",
+          "task_name": "push_T"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:put_bottles_into_dustbin",
+          "task_name": "put_bottles_into_dustbin"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:solve_equation",
+          "task_name": "solve_equation"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:sort_nesting_dolls_by_size",
+          "task_name": "sort_nesting_dolls_by_size"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:stack_blocks",
+          "task_name": "stack_blocks"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:stack_blocks_by_language",
+          "task_name": "stack_blocks_by_language"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:stack_bowls",
+          "task_name": "stack_bowls"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:store_laptop_and_headphones",
+          "task_name": "store_laptop_and_headphones"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:store_tools_in_toolbox",
+          "task_name": "store_tools_in_toolbox"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:swap_T",
+          "task_name": "swap_T"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:swap_blocks",
+          "task_name": "swap_blocks"
+        },
+        {
+          "adapter_status": "not_implemented",
+          "coverage_status": "candidate",
+          "score_eligible": false,
+          "score_status": "not_run",
+          "status": "catalog_only",
+          "suite": "robodojo",
+          "task_id": "robodojo:sweep_blocks",
+          "task_name": "sweep_blocks"
+        }
+      ]
+    },
+    {
+      "blocked_tasks": [
+        "put_bottles_dustbin"
+      ],
+      "evidence": {
+        "cpu_no_render_replay_attached": false,
+        "independent_checker_attached": false,
+        "official_score_imported": false,
+        "policy_trials": 0
+      },
+      "family": "RoboTwin",
+      "initialized_task_count": 9,
+      "score_eligible_task_count": 0,
+      "source_artifacts": [
+        {
+          "path": "artifacts\\rua\\codex-074\\scene_smoke_audit.json",
+          "role": "robotwin_scene_observation_audit",
+          "sha256": "7589b67723231b7a29d450552bfcbe3fa6160703c07e666b27804ef272243c9f"
+        },
+        {
+          "path": "experiments\\shared\\codex-074-robotwin-diverse-10-smoke\\remote_smoke_receipt.json",
+          "role": "robotwin_scene_observation_receipt",
+          "sha256": "2c9258c26752e076972b91039cad787ccbdfc1166fd28009c1a560f9f164c507"
+        }
+      ],
+      "status": "partial_scene_observation_subset",
+      "suite_id": "robotwin_diverse_10",
+      "task_count": 10,
+      "task_rows": [
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "beat_block_hammer",
+          "task_name": "beat_block_hammer"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "click_bell",
+          "task_name": "click_bell"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "handover_mic",
+          "task_name": "handover_mic"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "lift_pot",
+          "task_name": "lift_pot"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "open_laptop",
+          "task_name": "open_laptop"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "open_microwave",
+          "task_name": "open_microwave"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "place_dual_shoes",
+          "task_name": "place_dual_shoes"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "place_object_basket",
+          "task_name": "place_object_basket"
+        },
+        {
+          "error": "AttributeError: 'Robot' object has no attribute 'left_planner'",
+          "score_eligible": false,
+          "smoke_status": "FAIL",
+          "status": "blocked",
+          "suite": "robotwin",
+          "task_id": "put_bottles_dustbin",
+          "task_name": "put_bottles_dustbin"
+        },
+        {
+          "error": null,
+          "score_eligible": false,
+          "smoke_status": "PASS",
+          "status": "scene_observation_admitted",
+          "suite": "robotwin",
+          "task_id": "turn_switch",
+          "task_name": "turn_switch"
+        }
+      ]
+    },
+    {
+      "evidence": {
+        "cpu_no_render_replay_required": true,
+        "independent_checker_required": true,
+        "official_score_imported": false,
+        "physical_trials": 0,
+        "real_policy_bundle_present": false
+      },
+      "family": "RoboRSIBench/ASPIRE",
+      "planned_row_count": 18,
+      "protocols": [
+        "zero-shot",
+        "direct",
+        "transfer"
+      ],
+      "score_eligible_task_count": 0,
+      "source_artifacts": [
+        {
+          "path": "artifacts\\rua\\codex-075\\tri_protocol_matrix.json",
+          "role": "aspire_tri_protocol_matrix",
+          "sha256": "2afee595e4bc0f16287f880cd4db8ff4f0e171c8a4fe24d00e3d58abcc75ebf0"
+        }
+      ],
+      "status": "protocol_planned",
+      "suite_id": "roborsibench_aspire",
+      "task_count": 1,
+      "task_rows": [
+        {
+          "depends_on": [
+            "A1",
+            "A2"
+          ],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned",
+          "suite": "roborsibench_aspire",
+          "target": "B1",
+          "task_id": "supermarket:B1",
+          "task_name": "supermarket:B1"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "candidate_or_planned_task_count": 53,
+    "registered_suite_count": 4,
+    "registered_task_count": 73,
+    "score_eligible_task_count": 20
+  }
+}
