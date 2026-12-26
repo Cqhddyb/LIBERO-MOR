@@ -1,0 +1,33 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-runner-binding-v1",
+  "experiment": "codex-062-rua-aspire-runner-binding",
+  "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "official_entrypoint": "roborsibench",
+  "supported_protocols": ["direct", "transfer"],
+  "command_sequence": ["plan", "run", "inspect"],
+  "runner": {
+    "policy_entrypoint": "policy.py:Policy(BasePolicy)",
+    "runtime_launcher_required": true,
+    "services_started_by_evaluator": false,
+    "service_health_receipt_required": true
+  },
+  "admission": {
+    "preflight_receipt_required": true,
+    "worker_ipc_receipt_required": true,
+    "aspire_evidence_receipt_required": true,
+    "independent_checker_required": true,
+    "cpu_no_render_replay_required": true,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout": {
+    "libero_object_tasks": [7, 8, 9],
+    "touched": false
+  }
+}
