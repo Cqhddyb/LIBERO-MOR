@@ -45,6 +45,11 @@ def _perturbation_kind(row: Mapping[str, Any]) -> str | None:
         variant = row.get("active_task_variant")
         if isinstance(variant, Mapping):
             value = variant.get("kind")
+    if isinstance(value, Mapping):
+        for key in ("type", "kind", "name"):
+            if value.get(key) is not None:
+                return str(value[key])
+        return None
     return None if value is None else str(value)
 
 
