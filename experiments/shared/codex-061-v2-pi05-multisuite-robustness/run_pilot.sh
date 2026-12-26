@@ -26,10 +26,11 @@ export PYTHONPATH="$ROOT:$OPENPI_REPO/src:$OPENPI_REPO/packages/openpi-client/sr
 export LIBERO_CONFIG_PATH="${LIBERO_CONFIG_PATH:-$HOME/.libero}"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 export OPENPI_DATA_HOME
-"$OPENPI_PYTHON" "$ROOT/scripts/evaluate_vla.py" --manifest "$ROOT/experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json" --subset-spec "$SUBSET" --policy pi05 --policy-name pi05-codex061-real-jax --condition paired --max-episodes 8 --modalities vision,language,proprioception,action,environment --checkpoint "$CHECKPOINT" --policy-kwargs '{"repo_path":"'"$OPENPI_REPO"'","config_name":"pi05_libero","device":"cuda:0"}' --output "$RESULTS" --diagnostic-dir "$TRACE_ROOT" --camera-height 256 --camera-width 256 --render-gpu-device-id 0
+"$OPENPI_PYTHON" "$ROOT/scripts/evaluate_vla.py" --manifest "$ROOT/experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json" --subset-spec "$SUBSET" --policy pi05 --policy-name pi05-codex061-real-jax --condition paired --max-episodes 12 --modalities vision,language,proprioception,action,environment --checkpoint "$CHECKPOINT" --policy-kwargs '{"repo_path":"'"$OPENPI_REPO"'","config_name":"pi05_libero","device":"cuda:0"}' --output "$RESULTS" --diagnostic-dir "$TRACE_ROOT" --camera-height 256 --camera-width 256 --render-gpu-device-id 0
 export CUDA_VISIBLE_DEVICES=""
 export MUJOCO_GL=disable
 export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 "$OPENPI_PYTHON" "$ROOT/experiments/shared/codex-039-pi05-openpi-compat/replay_cpu.py" --manifest "$SUBSET" --source-manifest "$ROOT/experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json" --results "$RESULTS" --trace-root "$TRACE_ROOT" --libero-root "$LIBERO_ROOT" --out "$REPLAY"
 "$OPENPI_PYTHON" "$ROOT/experiments/shared/codex-061-v2-pi05-multisuite-robustness/aggregate_multisuite.py" --results "$RESULTS" --subset "$SUBSET" --replay "$REPLAY" --out "$AGGREGATION"
 echo "Codex 061 passed: $AGGREGATION"
+
