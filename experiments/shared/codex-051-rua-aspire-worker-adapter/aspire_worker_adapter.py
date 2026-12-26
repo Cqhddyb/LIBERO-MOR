@@ -37,7 +37,7 @@ from roborsi_live_host import HostConfig, HostError, LiveHost  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-worker-adapter-v1"
-ADAPTER_REVISION = "c051000"
+ADAPTER_REVISION = "c051001"
 
 
 class AdapterError(ValueError):
@@ -46,11 +46,23 @@ class AdapterError(ValueError):
 
 @dataclass(frozen=True)
 class Response:
-    """Minimal response object matching the documented policy API surface."""
+    """Response compatible with the public RoboRSIBench client contract.
+
+    The first adapter revision exposed ``request_id`` because the internal
+    host receipt used that name.  RoboRSIBench policies use ``response.id``
+    and ``response.status``.  Keep the old field as a wire-compatible alias,
+    but expose the documented names as well so an unmodified Policy can run
+    against this host seam.
+    """
 
     result: Any
     request_id: str | None = None
     attachments: tuple[bytes, ...] = ()
+    status: str = "completed"
+
+    @property
+    def id(self) -> str | None:
+        return self.request_id
 
 
 
@@ -59,6 +71,7 @@ def _json_safe(value: Any) -> Any:
         return {
             "result": _json_safe(value.result),
             "request_id": value.request_id,
+            "status": value.status,
             "attachments": [digest(item) for item in value.attachments],
         }
     if isinstance(value, bytes):
@@ -139,6 +152,71 @@ class _NavigationNamespace:
         return self._api._snapshot("navigation.map")
 
 
+class _RequestNamespace:
+    """Namespace for the documented ``api.request.status`` helper."""
+
+    def __init__(self, api: "AspireHostApi") -> None:
+        self._api = api
+
+    async def status(self, request_id: str) -> Response:
+        return await self._api.request_status(request_id)
+
+
+class _PolicyNamespace:
+    """Audit-only program/verification evidence namespace."""
+
+    def __init__(self, api: "AspireHostApi") -> None:
+        self._api = api
+
+    async def record(self, kind: str, details: Mapping[str, Any]) -> Response:
+        return self._api._record_policy_evidence(kind, details)
+
+
+class _ModelAttempt:
+    """Async context manager for ``api.model.request(...).attempt()``.
+
+    The external service call remains in the policy process.  The host only
+    records the policy-owned report on exit, which is exactly the boundary we
+    need for an auditable RUA trace without pretending that a self-reported
+    external score is authoritative.
+    """
+
+    def __init__(self, api: "AspireHostApi", options: Mapping[str, Any],
+                 attempt: int) -> None:
+        self._api = api
+        self._options = dict(options)
+        self._attempt = attempt
+        self._started = 0.0
+        self.report: dict[str, Any] = {"attempt": attempt}
+
+    async def __aenter__(self) -> dict[str, Any]:
+        self._started = time.perf_counter()
+        return self.report
+
+    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        latency_ms = max(0.0, (time.perf_counter() - self._started) * 1000.0)
+        report = dict(self.report)
+        if exc is not None:
+            report["error_type"] = type(exc).__name__
+        self._api._record_external_report(
+            self._options, report, latency_ms=latency_ms,
+        )
+        return False
+
+
+class ModelRequest:
+    """Small public-compatible helper returned by ``api.model.request``."""
+
+    def __init__(self, api: "AspireHostApi", options: Mapping[str, Any]) -> None:
+        self._api = api
+        self._options = dict(options)
+        self._attempt_count = 0
+
+    def attempt(self) -> _ModelAttempt:
+        self._attempt_count += 1
+        return _ModelAttempt(self._api, self._options, self._attempt_count)
+
+
 class _ModelNamespace:
     """Metering-only model namespace.
 
@@ -171,9 +249,23 @@ class _ModelNamespace:
                                            options={"handle": handle, **options},
                                            source="gateway")
 
-    async def request(self, **options: Any) -> Response:
-        return await self._api._model_call("api.model.request", images=(),
+    async def responses(self, *, images: Sequence[bytes] = (),
+                        **options: Any) -> Response:
+        return await self._api._model_call("api.model.responses", images=images,
+                                           options=options, source="gateway")
+
+    async def begin(self, **options: Any) -> Response:
+        return await self._api._model_call("api.model.begin", images=(),
                                            options=options, source="policy")
+
+    async def report(self, **options: Any) -> Response:
+        return await self._api._model_call("api.model.report", images=(),
+                                           options=options, source="policy")
+
+    def request(self, **options: Any) -> ModelRequest:
+        # This is intentionally synchronous.  The public SDK creates a
+        # reusable request object here; each ``attempt()`` is the metered send.
+        return ModelRequest(self._api, options)
 
 
 class AspireHostApi:
@@ -201,6 +293,8 @@ class AspireHostApi:
         self.robot_name = "robot"
         self.robot = _RobotNamespace(self)
         self.navigation = _NavigationNamespace(self)
+        self.request = _RequestNamespace(self)
+        self.policy = _PolicyNamespace(self)
         self.model = _ModelNamespace(self)
         self._captured: dict[str, Mapping[str, Any]] = {}
 
@@ -250,9 +344,13 @@ class AspireHostApi:
             result = (result, observation_ref)
         return Response(result=result, request_id=observation_ref)
 
-    async def action(self, action: Any = None, *, steps: int = 1,
-                     groups: Any = None, trajectory: Any = None,
+    async def action(self, action: Any = None, *, qpos: Any = None,
+                     valid_mask: Any = None, groups: Any = None,
+                     steps: int | None = None, decision_basis: Any = None,
+                     capture_ref: bool = True, trajectory: Any = None,
                      **kwargs: Any) -> Response:
+        """Submit a documented action while retaining the older generic form."""
+        _need(isinstance(capture_ref, bool), "capture_ref must be bool")
         payload: dict[str, Any]
         if isinstance(action, Mapping):
             payload = dict(action)
@@ -260,12 +358,16 @@ class AspireHostApi:
             payload = {}
         else:
             payload = {"action": action}
-        for key, value in (("groups", groups), ("trajectory", trajectory)):
+        for key, value in (("qpos", qpos), ("valid_mask", valid_mask),
+                           ("groups", groups), ("trajectory", trajectory),
+                           ("decision_basis", decision_basis)):
             if value is not None:
                 payload[key] = value
         payload.update(kwargs)
+        requested_steps = 1 if steps is None else steps
         try:
-            receipt = self._host.action(payload, steps=steps)
+            receipt = self._host.action(payload, steps=requested_steps,
+                                        capture_ref=capture_ref)
         except HostError as exc:
             raise AdapterError(str(exc)) from exc
         return Response(result=receipt, request_id=receipt.get("request_id"))
@@ -273,17 +375,76 @@ class AspireHostApi:
     async def request_status(self, request_id: str) -> Response:
         return Response(result=self._host.request_status(request_id), request_id=request_id)
 
+    def _record_policy_evidence(self, kind: str, details: Mapping[str, Any]) -> Response:
+        _need(isinstance(details, Mapping), "policy.record details must be a mapping")
+        try:
+            self._host.record_policy_evidence(kind)
+        except HostError as exc:
+            raise AdapterError(str(exc)) from exc
+        return Response(result={
+            "recorded": True,
+            "kind": kind,
+            "details_sha256": digest(dict(details)),
+        })
+
+    def _record_external_report(self, options: Mapping[str, Any],
+                                report: Mapping[str, Any], *,
+                                latency_ms: float) -> None:
+        usage = report.get("usage", {})
+        _need(isinstance(usage, Mapping), "model report usage must be a mapping")
+        input_tokens = usage.get("input_tokens", 0)
+        output_tokens = usage.get("output_tokens", 0)
+        for value, name in ((input_tokens, "input_tokens"),
+                            (output_tokens, "output_tokens")):
+            _need(isinstance(value, int) and not isinstance(value, bool)
+                  and value >= 0, f"invalid {name}")
+        call_id = ("c051:policy:" + digest({
+            "options": dict(options), "report": dict(report),
+            "events": len(self._host.events),
+        })[:20])
+        self._host.record_model_usage({
+            "call_id": call_id,
+            "method": "api.model.report",
+            "source": "policy",
+            "prompt_sha256": digest(dict(options)),
+            "response_sha256": digest(dict(report)),
+            "tokens": input_tokens + output_tokens,
+            "latency_ms": float(latency_ms),
+        })
+
     async def done(self, *, reason: str | None = None,
-                   declaration_source: str = "agent", **kwargs: Any) -> Response:
+                   include_settled_attempt: bool = False,
+                   declaration_source: str = "agent",
+                   **kwargs: Any) -> Response:
+        _need(isinstance(include_settled_attempt, bool),
+              "include_settled_attempt must be bool")
         _need(not kwargs, "unsupported api.done fields")
-        return Response(result=self._host.done(reason=reason,
-                                               declaration_source=declaration_source))
+        result = self._host.done(
+            reason=reason, include_settled_attempt=include_settled_attempt,
+            declaration_source=declaration_source,
+        )
+        result = dict(result)
+        result.update({"generation": 0, "settled": False})
+        return Response(result=result)
 
     async def give_up(self, *, reason: str | None = None,
-                      declaration_source: str = "agent", **kwargs: Any) -> Response:
+                      include_settled_attempt: bool = False,
+                      declaration_source: str = "agent",
+                      **kwargs: Any) -> Response:
+        _need(isinstance(include_settled_attempt, bool),
+              "include_settled_attempt must be bool")
         _need(not kwargs, "unsupported api.give_up fields")
-        return Response(result=self._host.give_up(reason=reason,
-                                                  declaration_source=declaration_source))
+        result = self._host.give_up(
+            reason=reason, include_settled_attempt=include_settled_attempt,
+            declaration_source=declaration_source,
+        )
+        result = dict(result)
+        result.update({"generation": 0, "settled": False})
+        return Response(result=result)
+
+    async def close(self) -> None:
+        """Compatibility no-op; the host owns the connection lifecycle."""
+        return None
 
     async def reset(self, *, seed_mode: str = "same", **kwargs: Any) -> Response:
         _need(seed_mode in ("same", "random"), "invalid seed_mode")
@@ -461,8 +622,12 @@ def build_adapter_receipt(*, policy_root: Path, task: Mapping[str, Any],
         "protocol": PROTOCOL,
         "revision": ADAPTER_REVISION,
         "worker_return_digest": digest(result),
-        "api_surface": ["read", "action", "robot", "navigation", "request_status",
-                        "model", "done", "give_up", "reset", "submit", "finish"],
+        "api_surface": [
+            "read", "action", "robot", "navigation", "request.status",
+            "policy.record", "model.call", "model.responses", "model.open",
+            "model.coding", "model.request", "model.begin", "model.report",
+            "done", "give_up", "reset", "submit", "finish", "close",
+        ],
         "official_score_imported": False,
     }
     receipt["adapter_sha256"] = digest(receipt)
@@ -470,7 +635,8 @@ def build_adapter_receipt(*, policy_root: Path, task: Mapping[str, Any],
 
 
 __all__ = [
-    "ADAPTER_REVISION", "AdapterError", "AspireHostApi", "PROTOCOL", "Response",
-    "build_adapter_receipt", "digest", "load_policy_class", "run_policy",
+    "ADAPTER_REVISION", "AdapterError", "AspireHostApi", "ModelRequest",
+    "PROTOCOL", "Response", "build_adapter_receipt", "digest",
+    "load_policy_class", "run_policy",
 ]
 

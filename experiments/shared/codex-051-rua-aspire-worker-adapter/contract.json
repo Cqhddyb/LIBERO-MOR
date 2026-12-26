@@ -1,7 +1,7 @@
 {
   "protocol": "vla-diag-rua-aspire-worker-adapter-v1",
   "experiment": "codex-051-rua-aspire-worker-adapter",
-  "adapter_revision": "c051000",
+  "adapter_revision": "c051001",
   "official_upstream": {
     "format": "RoboRSIBench ASPIRE",
     "required_entrypoint": "policy.py",
@@ -9,13 +9,14 @@
     "upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
   },
   "reused_surface": [
-    "Response.result / Response.attachments",
+    "Response.id / Response.status / Response.result / Response.attachments",
     "api.read with atomic policy_available_keys permission",
     "api.robot.plan_ee / plan_motion / get_state / move_joints",
-    "api.action and request.status receipts",
-    "Playground-only reset and finish",
-    "agent done/give_up declaration",
-    "gateway/policy model usage ledger"
+    "api.action with qpos/groups/decision_basis/capture_ref and request receipts",
+    "api.request.status and api.policy.record",
+    "Playground-only reset, submit and finish",
+    "agent done/give_up declaration with settled-attempt compatibility fields",
+    "gateway model.call/responses/open/coding and policy request.attempt reporting"
   ],
   "score_owner": {
     "observations": "VLA-Diag host",

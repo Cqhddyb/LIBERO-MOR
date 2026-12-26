@@ -202,7 +202,8 @@ class LiveHost:
         self._request_index += 1
         return f"action-{self._request_index:04d}"
 
-    def action(self, payload: Mapping[str, Any], *, steps: int = 1) -> dict[str, Any]:
+    def action(self, payload: Mapping[str, Any], *, steps: int = 1,
+               capture_ref: bool = True) -> dict[str, Any]:
         need(isinstance(payload, Mapping), "action payload must be a mapping")
         requested = _positive_int(steps, "requested steps")
         before = self.remaining_steps
@@ -227,9 +228,9 @@ class LiveHost:
         status = ("not_executed" if executed == 0 else
                   "executed" if admitted == requested and executed == admitted
                   else "partially_executed")
-        observation_ref = _reference(
+        observation_ref = (_reference(
             "obs", {"frame": self._frame, "request_id": request_id},
-        ) if executed else None
+        ) if executed and capture_ref else None)
         event = {
             "op": "action",
             "frame": self._frame,
@@ -330,6 +331,7 @@ class LiveHost:
         self._inference_wait_ms += float(milliseconds)
 
     def _declare(self, op: str, *, reason: str | None = None,
+                 include_settled_attempt: bool = False,
                  declaration_source: str = "agent") -> dict[str, Any]:
         need(op in ("done", "give_up"), "invalid declaration")
         need(self._declaration is None, "duplicate declaration")
@@ -339,19 +341,25 @@ class LiveHost:
                                  "declaration_source": declaration_source}
         if reason is not None:
             event["reason"] = reason
+        if include_settled_attempt:
+            event["include_settled_attempt"] = True
         self._record(event)
         self._declaration = op
         self._declaration_source = declaration_source
         return {"submitted": True, "declaration": op}
 
     def done(self, *, reason: str | None = None,
+             include_settled_attempt: bool = False,
              declaration_source: str = "agent") -> dict[str, Any]:
         return self._declare("done", reason=reason,
+                             include_settled_attempt=include_settled_attempt,
                              declaration_source=declaration_source)
 
     def give_up(self, *, reason: str | None = None,
+                include_settled_attempt: bool = False,
                 declaration_source: str = "agent") -> dict[str, Any]:
         return self._declare("give_up", reason=reason,
+                             include_settled_attempt=include_settled_attempt,
                              declaration_source=declaration_source)
 
     def reset(self) -> None:

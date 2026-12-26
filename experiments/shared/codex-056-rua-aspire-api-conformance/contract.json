@@ -1,0 +1,31 @@
+{
+  "protocol": "vla-diag-rua-aspire-api-conformance-v1",
+  "experiment": "codex-056-rua-aspire-api-conformance",
+  "source_docs": {
+    "policy_entrypoint": "Policy(BasePolicy)",
+    "lifecycle": ["handshake", "interact", "done", "give_up", "submit", "finish"],
+    "response_fields": ["id", "status", "result", "attachments"],
+    "host_namespaces": ["request.status", "policy.record", "model.request.attempt"],
+    "action_fields": ["qpos", "valid_mask", "groups", "steps", "decision_basis", "capture_ref"]
+  },
+  "adapter": {
+    "path": "experiments/shared/codex-051-rua-aspire-worker-adapter/aspire_worker_adapter.py",
+    "revision": "c051001",
+    "official_upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "independent_check_owner": "VLA-Diag"
+  },
+  "physical_gate": [
+    "trusted RoboRSIBench checkout",
+    "isolated real Worker IPC",
+    "manual SAM3 and Contact-GraspNet health receipts",
+    "Playground then frozen-manifest Exam",
+    "independent VLA-Diag Check",
+    "strict20 and CPU/no-render replay"
+  ]
+}

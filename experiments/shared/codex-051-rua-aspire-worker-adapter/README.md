@@ -1,4 +1,4 @@
-# Codex 051 · ASPIRE-shaped Worker adapter for VLA-Diag RUA
+# Codex 051 · ASPIRE-shaped Worker adapter for VLA-Diag RUA (revision c051001)
 
 ## Verdict
 
@@ -6,7 +6,7 @@
 mature Worker/Policy lifecycle and evidence front-end.**  It is not allowed to
 become VLA-Diag's physical scorer or denominator.
 
-The official ASPIRE page gives us a useful stable boundary: an external
+The official ASPIRE page gives us a useful stable boundary. Revision c051001 additionally matches the public Response/request/policy/model helper names: an external
 `Policy(BasePolicy)` implements `handshake()` and `interact()`, reads only
 `api.policy_available_keys`, uses `Response.result`, sends bounded robot/action
 requests, and separates Playground from frozen Exam.  Codex 051 mirrors that
