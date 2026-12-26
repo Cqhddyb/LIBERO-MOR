@@ -41,3 +41,23 @@ all `vla-diag-v2-paired-pilot-subset-vN` revisions while retaining the SHA gate.
 `planned` until the real checkpoint finishes downloading and the six rows plus
 replay receipt are attached.  A mock smoke is evidence that the pipeline can
 start; it is not included here as a model result.
+
+## Reproducible pipeline script
+
+The tracked `run_pilot.sh` performs provenance, real rollout, CPU replay and
+aggregation in that order.  It refuses partial checkpoints and refuses to
+overwrite any existing artifact.  Example on the remote host:
+
+```bash
+ROOT=/data/chenqihang/vla-diag-work/LIBERO-MOR \
+CHECKPOINT=/data/chenqihang/vla-diag-work/openpi-data/openpi-assets/checkpoints/pi05_libero \
+OPENPI_REPO=/data/chenqihang/vla-diag-work/openpi \
+OPENPI_PYTHON=/data/chenqihang/vla-diag-work/openpi-venv/bin/python \
+OPENPI_DATA_HOME=/data/chenqihang/vla-diag-work/openpi-data \
+CUDA_DEVICE=5 \
+bash experiments/shared/codex-057-v2-pi05-real-paired-pilot/run_pilot.sh
+```
+
+The live run may use an equivalent wait wrapper when the public checkpoint is
+still downloading; the tracked script is the authoritative non-waiting
+pipeline after the directory is complete.
