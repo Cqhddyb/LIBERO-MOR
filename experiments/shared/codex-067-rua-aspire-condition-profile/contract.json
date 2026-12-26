@@ -1,0 +1,48 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-condition-profile-v1",
+  "experiment": "codex-067-rua-aspire-condition-profile",
+  "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+  "decision": {
+    "use_aspire_as": [
+      "external_policy_ingress",
+      "plan_run_inspect_lifecycle",
+      "model_usage_and_service_provenance",
+      "playground_direct_exam_transfer_exam_phase_control",
+      "frozen_skill_dependency_evidence"
+    ],
+    "do_not_use_aspire_as": [
+      "independent_vla_diag_checker",
+      "strict_strict20_relaxed_weak_scorer",
+      "native_vla_leaderboard_denominator",
+      "proof_of_ood_without_exposure_contract"
+    ]
+  },
+  "condition_boundaries": [
+    "observation",
+    "task_input",
+    "execution",
+    "world",
+    "task_scene"
+  ],
+  "required_exam_gates": [
+    "independent_vla_diag_checker",
+    "cpu_no_render_replay",
+    "strict",
+    "strict20",
+    "relaxed",
+    "weak_success",
+    "host_condition_receipt",
+    "frozen_skill_manifest"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout": {
+    "libero_object_tasks": [7, 8, 9],
+    "touched": false
+  }
+}
