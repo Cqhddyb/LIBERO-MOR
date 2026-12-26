@@ -1,0 +1,24 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-host-condition-proxy-v1",
+  "experiment": "codex-083-rua-aspire-host-condition-proxy",
+  "purpose": "Make the host-owned ASPIRE perturbation seam executable without importing the private RoboRSIBench policy bundle or official score.",
+  "implemented_hooks": {
+    "clean": "record_only",
+    "vision_occlusion": "camera.rgb.before_policy",
+    "language_paraphrase": "instruction.before_policy",
+    "action_delay": "action.ack.before_next_observation"
+  },
+  "explicitly_blocked_until_safe_hook": [
+    "proprio_dropout",
+    "environment_intervention",
+    "ood_unseen_object"
+  ],
+  "required_receipts": ["host-condition-receipt.json", "condition-events.json"],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout_touched": false
+}

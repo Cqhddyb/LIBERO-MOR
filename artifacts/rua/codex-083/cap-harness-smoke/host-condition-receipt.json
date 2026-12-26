@@ -1,0 +1,24 @@
+{
+  "adapter_revision": "c083001",
+  "canonical_condition": "vision_occlusion",
+  "condition_hidden_from_policy": true,
+  "condition_id": "vision_occlusion",
+  "documentation": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "event_count": 1,
+  "event_log": "condition-events.json",
+  "events_sha256": "20b8b224060949f4daf0225b1dde84b8c69a638e538e46fe4b63c85b60fa570e",
+  "experiment": "codex-083-rua-aspire-host-condition-proxy",
+  "injection_hook": "camera.rgb.before_policy",
+  "official_score_imported": false,
+  "paired_clean_id": "clean-0",
+  "protocol": "vla-diag-rua-roborsibench-aspire-host-condition-proxy-v1",
+  "receipt_sha256": "99b63fd088c86d29f9509b0967a934f19a091d879239aebda544088b019c8a59",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "seed": 0
+}
