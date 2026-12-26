@@ -1,0 +1,984 @@
+{
+  "boundaries": [
+    "observation",
+    "language",
+    "proprioception",
+    "execution",
+    "world",
+    "action_output"
+  ],
+  "conditions": [
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_gaussian_noise",
+      "family": "vision",
+      "injection_hook": "camera.rgb.after_decode",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "gaussian_noise"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_motion_blur",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "motion_blur"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_defocus_blur",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "defocus_blur"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_compression",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "compression"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_brightness",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "brightness"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_shadow",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "shadow"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_splash",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "splash"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_occlusion",
+      "family": "vision",
+      "injection_hook": "camera.rgb.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "occlusion"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_camera_shake",
+      "family": "vision",
+      "injection_hook": "camera.extrinsics.before_render",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "camera_shake"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_camera_pose_shift",
+      "family": "vision",
+      "injection_hook": "camera.extrinsics.before_render",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "camera_pose_shift"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_paraphrase",
+      "family": "language_grounding",
+      "injection_hook": "instruction.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "paraphrase",
+        "lexical_paraphrase"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_ambiguity",
+      "family": "language_grounding",
+      "injection_hook": "instruction.before_policy",
+      "notes": "A lucky fixed-slot action is not enough; semantic referent must be checked.",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "ambiguous_instruction",
+        "referent_ambiguity"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_distractor",
+      "family": "language_grounding",
+      "injection_hook": "instruction.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "distractor_instruction"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_typo",
+      "family": "language_grounding",
+      "injection_hook": "instruction.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "typo"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "proprioception",
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_joint_state_noise",
+      "family": "proprioception",
+      "injection_hook": "proprioception.joints.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "joint_state_noise"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "proprioception",
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_eef_pose_noise",
+      "family": "proprioception",
+      "injection_hook": "proprioception.eef.before_policy",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "eef_pose_noise"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "proprioception",
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_missing",
+      "family": "proprioception",
+      "injection_hook": "proprioception.channel.before_policy",
+      "notes": "NC is allowed only when Gate 0.3 proves the channel is not consumed.",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "missing_proprioception",
+        "proprio_dropout_zero"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "execution",
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_noise",
+      "family": "execution",
+      "injection_hook": "action.before_execute",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events",
+        "wall_s",
+        "sim_s",
+        "policy_wait_s",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "rtf"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "action_execution_noise"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "execution",
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_delay",
+      "family": "execution",
+      "injection_hook": "action.ack.before_next_observation",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events",
+        "wall_s",
+        "sim_s",
+        "policy_wait_s",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "rtf"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "action_delay"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "execution",
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_dropout",
+      "family": "execution",
+      "injection_hook": "action.before_execute",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events",
+        "wall_s",
+        "sim_s",
+        "policy_wait_s",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "rtf"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "action_dropout"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_object_dynamics",
+      "family": "world_intervention",
+      "injection_hook": "world.object.pose_mid_episode",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "object_dynamics"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_distractor_object",
+      "family": "world_intervention",
+      "injection_hook": "world.scene.before_reset",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "distractor_object"
+      ],
+      "status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_environment_intervention",
+      "family": "world_intervention",
+      "injection_hook": "world.object.pose_mid_episode",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "environment_intervention"
+      ],
+      "status": "extension_planned"
+    },
+    {
+      "boundary": "world",
+      "condition_hidden_from_policy": true,
+      "condition_id": "ood_unseen_object",
+      "family": "ood_generalization",
+      "injection_hook": "world.object.identity_before_reset",
+      "notes": "Requires an explicit exposure manifest proving the object is held out.",
+      "ood": true,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "unseen_object_name",
+        "ood_unseen_object"
+      ],
+      "status": "extension_planned"
+    },
+    {
+      "boundary": "action_output",
+      "condition_hidden_from_policy": true,
+      "condition_id": "output_early_gripper_release",
+      "family": "output_perturbation",
+      "injection_hook": "action.gripper.after_policy_before_execute",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "early_gripper_release"
+      ],
+      "status": "extension_planned"
+    },
+    {
+      "boundary": "action_output",
+      "condition_hidden_from_policy": true,
+      "condition_id": "output_stale_action",
+      "family": "output_perturbation",
+      "injection_hook": "action.queue.before_execute",
+      "notes": "",
+      "ood": false,
+      "paired_clean_required": true,
+      "required_receipts": [
+        "condition_receipt_sha256",
+        "trajectory_sha256",
+        "checker_sha256",
+        "manifest_sha256",
+        "replay_sha256"
+      ],
+      "score_fields": [
+        "strict",
+        "strict20",
+        "relaxed",
+        "weak_success",
+        "process_events",
+        "wall_s",
+        "sim_s",
+        "policy_wait_s",
+        "p50_latency_ms",
+        "p95_latency_ms",
+        "rtf"
+      ],
+      "severity_levels": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "source_names": [
+        "stale_action"
+      ],
+      "status": "extension_planned"
+    }
+  ],
+  "experiment": "codex-080-full-process-condition-registry",
+  "notes": [
+    "This registry does not create trials or scores.",
+    "Every non-clean row is paired to a same-task/seed clean row.",
+    "NC, not_run and invalid remain explicit states.",
+    "OOD rows require a separate exposure manifest before admission."
+  ],
+  "protocol": "vla-diag-full-process-condition-registry-v1",
+  "registry_sha256": "c3bf94dec8a52436d847a1ee1e8dcbf77e4e5a09d09c11bebe61a75d8f2e9679",
+  "schema_version": "full-process-condition-registry-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "severity_levels": [
+    "S0",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "source_artifacts": [
+    {
+      "name": "native_manifest",
+      "path": "benchmark_manifest.json",
+      "sha256": "98d6e1c16179995e717a2fba5c9bd21c0c63035a7dee4432d0b7162109c5ca76"
+    },
+    {
+      "name": "language_manifest",
+      "path": "experiments/shared/codex-059-language-generalization-suite/manifest_language_generalization_v1.json",
+      "sha256": "0813b0178132aaf7abed6f151437968f4890edc861e71784bedb99d04249ec23"
+    },
+    {
+      "name": "rua_condition_profile",
+      "path": "experiments/shared/codex-067-rua-aspire-condition-profile/aspire_condition_profile.py",
+      "sha256": "5e7d9279a010645c4ae37102a41b44cd95da41311fec514edb3548e08c1de878"
+    },
+    {
+      "name": "full_process_card",
+      "path": "experiments/shared/codex-041-full-process-diagnostic-card/full_process_card.py",
+      "sha256": "41e36a048639d4abacf4c10fa7f80e805c7cefa7e017e6b7c0692a85849913ca"
+    }
+  ],
+  "status": "contract_specified_score_free",
+  "summary": {
+    "by_boundary": {
+      "action_output": 2,
+      "execution": 3,
+      "language": 4,
+      "observation": 10,
+      "proprioception": 3,
+      "world": 4
+    },
+    "condition_count": 26,
+    "contract_specified_count": 22,
+    "extension_planned_count": 4,
+    "ood_condition_count": 1
+  }
+}

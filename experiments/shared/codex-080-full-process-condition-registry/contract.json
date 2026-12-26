@@ -1,0 +1,15 @@
+{
+  "protocol": "vla-diag-full-process-condition-registry-v1",
+  "experiment": "codex-080-full-process-condition-registry",
+  "purpose": "Unify hidden paired perturbations and evidence requirements across the full VLA/WAM/RUA process.",
+  "condition_count": 26,
+  "contract_specified_count": 22,
+  "extension_planned_count": 4,
+  "boundaries": ["observation", "language", "proprioception", "execution", "world", "action_output"],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
