@@ -573,22 +573,66 @@ async def run_policy(policy_type: type, api: AspireHostApi, *,
     return result
 
 
+def _prepare_policy_import_paths(root: Path) -> tuple[str, ...]:
+    """Expose only the policy tree's import roots inside the worker process.
+
+    The public RoboRSIBench package keeps ``policy.py`` next to the local
+    ``aspire_runtime`` package and an ``upstream`` checkout.  Loading the file
+    with ``spec_from_file_location`` alone leaves those imports invisible.  A
+    real policy therefore failed before it could reach the host API even
+    though the synthetic contract policy passed.  The caller is always the
+    isolated worker process; the benchmark host never imports external policy
+    code.
+    """
+    candidates = [root]
+    upstream_src = root / "upstream" / "src"
+    if upstream_src.is_dir():
+        candidates.append(upstream_src)
+    upstream = root / "upstream"
+    if upstream.is_dir():
+        candidates.append(upstream)
+    inserted: list[str] = []
+    for candidate in candidates:
+        value = str(candidate)
+        if value not in sys.path:
+            sys.path.insert(0, value)
+            inserted.append(value)
+    return tuple(inserted)
+
+
 def load_policy_class(policy_root: Path) -> type:
-    """Load only the declared ``Policy`` class from an external policy tree.
+    """Load the declared ``Policy`` class and its local package dependencies.
 
     This loader is intended for a separately isolated worker process.  The
-    contract tests use a synthetic module and do not import third-party code.
+    contract tests use a synthetic module; the same path also supports the
+    real documented layout ``policy.py`` + ``aspire_runtime/`` + ``upstream/``.
     """
     root = Path(policy_root).resolve(strict=True)
     entry = root / "policy.py"
     _need(entry.is_file(), "policy.py is missing")
-    spec = importlib.util.spec_from_file_location("vla_diag_external_aspire_policy", entry)
+    _prepare_policy_import_paths(root)
+    module_name = "vla_diag_external_aspire_policy"
+    spec = importlib.util.spec_from_file_location(
+        module_name,
+        entry,
+        submodule_search_locations=[str(root)],
+    )
     _need(spec is not None and spec.loader is not None, "cannot load policy.py")
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Relative imports in a supplied policy package need the package metadata
+    # that ``submodule_search_locations`` provides; absolute imports resolve
+    # from the explicit policy-root paths above.
+    sys.modules[module_name] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception as exc:
+        raise AdapterError(
+            f"failed to import external ASPIRE policy: {type(exc).__name__}: {exc}"
+        ) from exc
     policy_type = getattr(module, "Policy", None)
     _need(isinstance(policy_type, type), "policy.py must export class Policy")
     return policy_type
+
 
 
 def build_adapter_receipt(*, policy_root: Path, task: Mapping[str, Any],

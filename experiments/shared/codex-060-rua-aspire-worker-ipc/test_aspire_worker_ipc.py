@@ -36,6 +36,17 @@ class Policy(BasePolicy):
 '''
 
 
+LOCAL_IMPORT_POLICY = r'''
+from aspire_runtime.local_support import BasePolicy, POLICY_MARKER
+
+class Policy(BasePolicy):
+    def __init__(self, api):
+        self.api = api
+
+    async def interact(self):
+        await self.api.done(reason=POLICY_MARKER)
+'''
+
 MODEL_POLICY = r'''
 class BasePolicy:
     pass
@@ -121,6 +132,21 @@ class AspireWorkerIpcTest(unittest.TestCase):
         )
         self.assertEqual(receipt["trace"]["events"][1]["executed_steps"], 2)
         self.assertTrue(receipt["manifest"]["official_policy_format"])
+
+    def test_real_policy_layout_imports_local_runtime_package_in_child(self):
+        with TemporaryDirectory() as name:
+            root = self._policy_root(Path(name), LOCAL_IMPORT_POLICY)
+            (root / "aspire_runtime" / "__init__.py").write_text("", encoding="utf-8")
+            (root / "aspire_runtime" / "local_support.py").write_text(
+                "class BasePolicy:\n    pass\nPOLICY_MARKER = 'local-runtime-import-ok'\n",
+                encoding="utf-8",
+            )
+            receipt = self._run(root)
+        self.assertEqual(receipt["transport"]["worker_returncode"], 0)
+        self.assertEqual(receipt["trace"]["declaration"], "done")
+        self.assertEqual(
+            receipt["trace"]["events"][-1]["reason"], "local-runtime-import-ok"
+        )
 
     def test_policy_model_attempt_is_reported_without_gateway_score(self):
         with TemporaryDirectory() as name:

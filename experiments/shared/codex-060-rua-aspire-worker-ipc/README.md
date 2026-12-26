@@ -37,3 +37,17 @@ python experiments/shared/codex-060-rua-aspire-worker-ipc/aspire_worker_ipc.py
 Once the public RoboRSIBench runner is available, its worker connection can be
 attached to the same host-owned dispatch layer.  We do not import an official
 score or treat `done()`/`give_up()` as an independent physical result.
+
+
+## Real policy-tree compatibility
+
+The isolated child now adds the supplied policy root (and, when present,
+`upstream/src`) to its own import path before loading `policy.py`. This is
+required by the documented ASPIRE layout because `Policy(BasePolicy)` imports
+local `aspire_runtime` modules. The benchmark host still never imports or
+executes that tree in-process; failures are returned as a worker import error.
+
+The compatibility test uses the same `policy.py` + `aspire_runtime/` layout,
+then proves that the declaration reached the host trace. It remains a
+synthetic, score-free test until a trusted RoboRSIBench checkout and its
+manually-started services are supplied.
