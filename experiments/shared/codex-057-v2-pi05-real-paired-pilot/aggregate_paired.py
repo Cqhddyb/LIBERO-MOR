@@ -5,7 +5,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 ROOT = Path(__file__).resolve().parents[3]
 EXPECTED_PERTURBATIONS = {
@@ -28,6 +28,24 @@ def _read_jsonl(path: Path) -> tuple[list[dict[str, Any]], bytes]:
             raise ValueError(f"row {line_no} is not an object")
         rows.append(value)
     return rows, raw
+
+
+def _perturbation_kind(row: Mapping[str, Any]) -> str | None:
+    """Resolve the v2 evaluator's canonical perturbation field.
+
+    Early synthetic rows used ``kind``.  The real evaluator writes
+    ``active_task_variant.kind`` and may also expose a top-level
+    ``perturbation`` label.  Accepting these equivalent representations keeps
+    the frozen six-row denominator intact without accepting an unknown label.
+    """
+    value = row.get("kind")
+    if value is None:
+        value = row.get("perturbation")
+    if value is None:
+        variant = row.get("active_task_variant")
+        if isinstance(variant, Mapping):
+            value = variant.get("kind")
+    return None if value is None else str(value)
 
 
 def _state_counts(rows: list[dict[str, Any]], field: str) -> dict[str, int]:
@@ -57,7 +75,7 @@ def aggregate(*, results: Path, subset: Path, replay: Path | None = None) -> dic
     perturbed = [row for row in rows if row.get("condition") == "perturbed"]
     if len(clean) != 1 or len(perturbed) != 5:
         raise ValueError("paired denominator must be 1 clean + 5 perturbed")
-    kinds = {str(row.get("kind")) for row in perturbed}
+    kinds = {_perturbation_kind(row) for row in perturbed}
     if kinds != EXPECTED_PERTURBATIONS:
         raise ValueError(f"perturbation set mismatch: {sorted(kinds)}")
     invalid = [row for row in rows if not bool(row.get("execution_valid"))]

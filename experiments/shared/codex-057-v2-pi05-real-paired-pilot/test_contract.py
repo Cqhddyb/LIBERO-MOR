@@ -27,6 +27,24 @@ class Codex057ContractTest(unittest.TestCase):
         self.assertEqual(result["success"]["denominator"], 6)
         self.assertEqual(result["strict_state_counts"], {"not_recorded": 6})
 
+    def test_real_evaluator_variant_kind_is_resolved(self):
+        subset = Path.cwd() / "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json"
+        rows = [{"condition": "clean", "execution_valid": True, "success": True, "suite": "libero_spatial", "task_id": 0}]
+        for kind in sorted({"motion_blur", "paraphrase", "proprio_sensor_noise", "action_delay", "object_dynamics"}):
+            rows.append({
+                "condition": "perturbed",
+                "execution_valid": True,
+                "success": True,
+                "active_task_variant": {"kind": kind},
+                "suite": "libero_spatial",
+                "task_id": 0,
+            })
+        with tempfile.TemporaryDirectory() as td:
+            result_path = Path(td) / "results.jsonl"
+            result_path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            result = aggregate(results=result_path, subset=subset)
+        self.assertEqual(result["perturbed_rows"], 5)
+        self.assertEqual(result["success"]["denominator"], 6)
     def test_missing_boolean_state_is_not_zero(self):
         subset = Path.cwd() / "experiments/shared/codex-054-v2-paired-pilot-current-manifest/subset.json"
         rows = [{"condition": "clean", "execution_valid": True, "suite": "libero_spatial", "task_id": 0}]
