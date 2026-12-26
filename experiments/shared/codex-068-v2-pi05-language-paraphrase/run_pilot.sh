@@ -12,6 +12,7 @@ BASE="${BASE:-/data/chenqihang/vla-diag-work}"
 LEROBOT_ROOT="${LEROBOT_ROOT:-$BASE/lerobot-0cf8648}"
 SIM_SITE_PACKAGES="${SIM_SITE_PACKAGES:-$BASE/sim6_real}"
 CUDA_DEVICE="${CUDA_DEVICE:-0}"
+POLICY_NAME="${POLICY_NAME:-pi05-codex068-language-paraphrase-r3}"
 RESULTS="${RESULTS:-$BASE/results/codex068_pi05_language_paraphrase_retry3.jsonl}"
 TRACE_ROOT="${TRACE_ROOT:-$BASE/traces/codex068_pi05_language_paraphrase_retry3}"
 PROVENANCE="${PROVENANCE:-$BASE/results/codex068_pi05_language_paraphrase_retry3_checkpoint_provenance.json}"
@@ -58,7 +59,7 @@ export OPENPI_DATA_HOME
   --manifest "$SOURCE_MANIFEST" \
   --subset-spec "$SUBSET" \
   --policy pi05 \
-  --policy-name pi05-codex068-language-paraphrase-r3 \
+  --policy-name "$POLICY_NAME" \
   --condition paired \
   --max-episodes 12 \
   --modalities language \
