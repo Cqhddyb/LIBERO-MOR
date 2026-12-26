@@ -10,10 +10,11 @@ import argparse
 import hashlib
 import json
 import os
+import random
 from pathlib import Path
 import re
 import sys
-from typing import Any
+from typing import Any, Mapping
 
 import numpy as np
 
@@ -73,6 +74,43 @@ def _load_trace(path: Path) -> tuple[list[dict[str, Any]], bytes]:
     return rows, raw
 
 
+def _policy_runtime_seed(row: Mapping[str, Any]) -> int | None:
+    """Mirror evaluate_vla._seed_policy_runtime for a recorded episode.
+
+    The production rollout seeds Python/NumPy/(loaded) Torch immediately before
+    env.reset.  Replaying the same actions without restoring that boundary can
+    change simulator initialization on tasks whose contacts are numerically
+    sensitive, even though the action trace is identical.
+    """
+    policy_name = row.get("policy_name")
+    required = (policy_name, row.get("suite"), row.get("task_id"),
+                row.get("seed_index"), row.get("init_state_id"))
+    if any(value is None for value in required):
+        return None
+    token = "|".join((
+        "mrb-policy-seed-v1",
+        str(policy_name),
+        str(row["suite"]),
+        str(int(row["task_id"])),
+        str(int(row["seed_index"])),
+        str(int(row["init_state_id"])),
+    ))
+    seed = int.from_bytes(hashlib.sha256(token.encode("utf-8")).digest()[:4], "big")
+    random.seed(seed)
+    np.random.seed(seed)
+    torch = sys.modules.get("torch")
+    if torch is not None:
+        try:
+            torch.manual_seed(seed)
+            if hasattr(torch, "cuda") and torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
+        except Exception:
+            # CPU replay must not fail merely because an optional torch runtime
+            # is partially initialized; Python/NumPy seeding is authoritative.
+            pass
+    return seed
+
+
 def _step_env(env: Any, action: np.ndarray) -> tuple[Any, bool]:
     output = env.step(action)
     if isinstance(output, tuple):
@@ -95,6 +133,7 @@ def replay_row(*, row: dict[str, Any], entry: dict[str, Any], trace: list[dict[s
     condition = str(row["condition"])
     init_path = libero_root / "init_files" / str(entry["init_states_file"])
     init_states = _load_states(init_path)
+    policy_seed = _policy_runtime_seed(row)
     env.reset(multimodal_episode_index=int(entry["episode"]))
     if condition == "perturbed":
         active = env.get_task_variant()
@@ -135,6 +174,7 @@ def replay_row(*, row: dict[str, Any], entry: dict[str, Any], trace: list[dict[s
     length_match = replay_steps == int(row["episode_length"])
     return {
         "variant_id": row["variant_id"],
+        "policy_runtime_seed": policy_seed,
         "condition": condition,
         "trace_steps": len(trace),
         "replayed_steps": replay_steps,

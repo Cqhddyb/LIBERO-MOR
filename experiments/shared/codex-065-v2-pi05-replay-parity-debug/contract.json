@@ -1,0 +1,45 @@
+{
+  "protocol": "vla-diag-v2-pi05-replay-parity-debug-v1",
+  "experiment": "codex-065-v2-pi05-replay-parity-debug",
+  "upstream_experiment": "codex-061-v2-pi05-multisuite-robustness",
+  "modes": {
+    "production_like": "OffScreenRenderEnv",
+    "independent_replay": "ControlEnv"
+  },
+  "production_like_config": {
+    "camera_height": 256,
+    "camera_width": 256,
+    "use_camera_obs": true,
+    "hard_reset": false
+  },
+  "independent_replay_config": {
+    "camera_height": 1,
+    "camera_width": 1,
+    "use_camera_obs": false,
+    "has_offscreen_renderer": false,
+    "render_gpu_device_id": -1,
+    "hard_reset": false
+  },
+  "required": [
+    "same_manifest_entry",
+    "same_init_state",
+    "same_seed",
+    "same_multimodal_schedule",
+    "same_wait_sequence",
+    "same_action_trace",
+    "settle_state_comparison",
+    "per_step_state_comparison",
+    "terminal_state_comparison",
+    "success_comparison"
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_holdout": {
+    "libero_object_tasks": [7, 8, 9],
+    "touched": false
+  }
+}

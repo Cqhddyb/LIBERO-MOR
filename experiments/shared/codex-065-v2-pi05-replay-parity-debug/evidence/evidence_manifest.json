@@ -1,0 +1,40 @@
+{
+  "experiment": "codex-065-v2-pi05-replay-parity-debug",
+  "files": [
+    {
+      "mismatch_count": null,
+      "path": "codex061_aggregation_seedfix_h20_96_1.json",
+      "replayed": null,
+      "sha256": "1adb2320f5fcd4aeaef2b7d40c5f4c1a8327923f73dd3be69d297c774367d914",
+      "status": "admitted",
+      "success_exact": null,
+      "terminal_state_exact": null
+    },
+    {
+      "mismatch_count": 0,
+      "path": "codex061_cpu_replay_seedfix_h20_96_1.json",
+      "replayed": 12,
+      "sha256": "2bd0020242931ecc50f38f735990d251f7ca3b62ab456431d2efc9fc49cd207d",
+      "status": null,
+      "success_exact": true,
+      "terminal_state_exact": true
+    },
+    {
+      "mismatch_count": 0,
+      "path": "codex065_replay_parity_h20_96_1.json",
+      "replayed": 3,
+      "sha256": "6a271d17f9a0f18bb23868458a4d19cc31e4577d4f4842732f8edf4c87837b65",
+      "status": "passed",
+      "success_exact": true,
+      "terminal_state_exact": true
+    }
+  ],
+  "protocol": "vla-diag-v2-pi05-replay-parity-debug-evidence-manifest-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false
+}
