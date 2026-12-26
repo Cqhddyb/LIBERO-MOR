@@ -24,6 +24,7 @@ ALLOWED_STATUS = {
     "catalog_only",
     "partial_scene_observation_subset",
     "protocol_planned",
+    "protocol_planned_bundle_blocked",
 }
 SCORE_BOUNDARY = {
     "physical_trials": 0,
@@ -37,7 +38,7 @@ DEFAULT_INPUTS = {
     "robodojo": REPO / "experiments/shared/codex-070-rua-rsi-transfer-admission/manifest_robodojo42_rsi_v1.json",
     "robotwin_audit": REPO / "artifacts/rua/codex-074/scene_smoke_audit.json",
     "robotwin_receipt": REPO / "experiments/shared/codex-074-robotwin-diverse-10-smoke/remote_smoke_receipt.json",
-    "aspire_matrix": REPO / "artifacts/rua/codex-075/tri_protocol_matrix.json",
+    "aspire_matrix": REPO / "artifacts/rua/codex-077/aspire_canonical_manifest.json",
 }
 
 
@@ -206,7 +207,9 @@ def _robotwin_suite(audit_path: Path, receipt_path: Path) -> dict[str, Any]:
 def _aspire_suite(path: Path) -> dict[str, Any]:
     payload = _read(path)
     tasks = payload.get("tasks")
-    _need(isinstance(tasks, list) and tasks, "ASPIRE matrix has no candidate tasks")
+    _need(isinstance(tasks, list) and tasks, "ASPIRE plan has no candidate tasks")
+    canonical = payload.get("schema_version") == "aspire-canonical-plan-v1"
+    status = "protocol_planned_bundle_blocked" if canonical else "protocol_planned"
     rows: list[dict[str, Any]] = []
     for task in tasks:
         task_id = task.get("task_id")
@@ -214,27 +217,37 @@ def _aspire_suite(path: Path) -> dict[str, Any]:
         rows.append({
             "task_id": task_id,
             "suite": "roborsibench_aspire",
-            "task_name": task_id,
-            "status": "protocol_planned",
+            "task_name": task.get("full_task_id", task_id),
+            "status": status,
             "score_eligible": False,
             "scene": task.get("scene"),
             "target": task.get("target"),
             "depends_on": task.get("depends_on", []),
+            "transfer_eligible": task.get("transfer_eligible"),
         })
+    scope = payload.get("scope", {}) if canonical else {}
+    protocols = scope.get("protocols", payload.get("protocols", []))
+    planned_exam_count_total = scope.get("planned_exam_count_total", payload.get("row_count", 0))
+    planned_exam_counts = scope.get("planned_exam_counts", {})
     return {
         "suite_id": "roborsibench_aspire",
         "family": "RoboRSIBench/ASPIRE",
-        "status": "protocol_planned",
+        "status": status,
         "task_count": len(rows),
         "score_eligible_task_count": 0,
         "task_rows": rows,
-        "protocols": payload.get("protocols", []),
-        "planned_row_count": payload.get("row_count", 0),
-        "source_artifacts": [_source(path, role="aspire_tri_protocol_matrix")],
+        "protocols": protocols,
+        "planned_row_count": planned_exam_count_total,
+        "planned_exam_counts": planned_exam_counts,
+        "pilot_conditions": payload.get("conditions", {}).get("pilot", []),
+        "source_artifacts": [_source(
+            path,
+            role="aspire_canonical_task_manifest" if canonical else "aspire_tri_protocol_matrix",
+        )],
         "evidence": {
             "physical_trials": 0,
             "official_score_imported": False,
-            "real_policy_bundle_present": False,
+            "real_policy_bundle_present": payload.get("real_policy_bundle_present", False),
             "independent_checker_required": True,
             "cpu_no_render_replay_required": True,
         },

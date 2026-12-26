@@ -15,7 +15,7 @@ class MultisuiteRegistryTests(unittest.TestCase):
     def test_default_registry_covers_four_evidence_states(self):
         value = registry.build_registry()
         self.assertEqual(value["summary"]["registered_suite_count"], 4)
-        self.assertEqual(value["summary"]["registered_task_count"], 73)
+        self.assertEqual(value["summary"]["registered_task_count"], 102)
         self.assertEqual(value["summary"]["score_eligible_task_count"], 20)
         self.assertTrue(registry.validate_registry(value))
 
@@ -35,9 +35,12 @@ class MultisuiteRegistryTests(unittest.TestCase):
     def test_aspire_protocol_plan_is_not_a_physical_result(self):
         value = registry.build_registry()
         suite = next(row for row in value["suites"] if row["suite_id"] == "roborsibench_aspire")
-        self.assertEqual(suite["status"], "protocol_planned")
-        self.assertEqual(suite["planned_row_count"], 18)
+        self.assertEqual(suite["status"], "protocol_planned_bundle_blocked")
+        self.assertEqual(suite["task_count"], 30)
+        self.assertEqual(suite["planned_row_count"], 150)
+        self.assertEqual(suite["planned_exam_counts"], {"direct": 60, "transfer": 30, "zero-shot": 60})
         self.assertFalse(suite["evidence"]["real_policy_bundle_present"])
+        self.assertEqual(suite["pilot_conditions"], ["clean", "vision_occlusion"])
 
     def test_source_hashes_are_present_and_score_boundary_is_zero(self):
         value = registry.build_registry()

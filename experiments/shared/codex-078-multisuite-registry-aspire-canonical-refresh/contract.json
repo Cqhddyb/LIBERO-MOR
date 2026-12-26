@@ -1,0 +1,18 @@
+{
+  "protocol": "vla-diag-multisuite-registry-aspire-canonical-refresh-v1",
+  "experiment": "codex-078-multisuite-registry-aspire-canonical-refresh",
+  "purpose": "Make the repository multisuite registry consume the canonical RoboRSIBench/ASPIRE 30/30/15 plan.",
+  "input": "artifacts/rua/codex-077/aspire_canonical_manifest.json",
+  "expected": {
+    "aspire_task_count": 30,
+    "planned_exam_counts": {"zero-shot": 60, "direct": 60, "transfer": 30},
+    "score_eligible_task_count": 0,
+    "real_policy_bundle_present": false
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}

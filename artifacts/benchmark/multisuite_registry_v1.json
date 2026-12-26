@@ -1,7 +1,7 @@
 {
   "experiment": "codex-076-multisuite-benchmark-registry",
   "protocol": "vla-diag-multisuite-benchmark-registry-v1",
-  "registry_sha256": "0e1ef8a4f341068891aab0e6c3ef87e9eac153d834fd684433946ec4089d6486",
+  "registry_sha256": "c652fad86c60c2cf6b567bc7fd913002597b8ed4132290e1181671a55436f533",
   "schema_version": "vla-diag-multisuite-registry-v1",
   "score_boundary": {
     "model_scores": 0,
@@ -770,7 +770,16 @@
         "real_policy_bundle_present": false
       },
       "family": "RoboRSIBench/ASPIRE",
-      "planned_row_count": 18,
+      "pilot_conditions": [
+        "clean",
+        "vision_occlusion"
+      ],
+      "planned_exam_counts": {
+        "direct": 60,
+        "transfer": 30,
+        "zero-shot": 60
+      },
+      "planned_row_count": 150,
       "protocols": [
         "zero-shot",
         "direct",
@@ -779,15 +788,70 @@
       "score_eligible_task_count": 0,
       "source_artifacts": [
         {
-          "path": "artifacts\\rua\\codex-075\\tri_protocol_matrix.json",
-          "role": "aspire_tri_protocol_matrix",
-          "sha256": "2afee595e4bc0f16287f880cd4db8ff4f0e171c8a4fe24d00e3d58abcc75ebf0"
+          "path": "artifacts\\rua\\codex-077\\aspire_canonical_manifest.json",
+          "role": "aspire_canonical_task_manifest",
+          "sha256": "b1d3956fc39cc885db294cc504702b3b31076320a1a260d9da04d9929e8721da"
         }
       ],
-      "status": "protocol_planned",
+      "status": "protocol_planned_bundle_blocked",
       "suite_id": "roborsibench_aspire",
-      "task_count": 1,
+      "task_count": 30,
       "task_rows": [
+        {
+          "depends_on": [],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A1",
+          "task_id": "supermarket:A1",
+          "task_name": "supermarket.A_get_drink",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A2",
+          "task_id": "supermarket:A2",
+          "task_name": "supermarket.A_sort_drinks",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A3",
+          "task_id": "supermarket:A3",
+          "task_name": "supermarket.A_restock_shelf",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A4",
+          "task_id": "supermarket:A4",
+          "task_name": "supermarket.A_transfer_crate",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A5",
+          "task_id": "supermarket:A5",
+          "task_name": "supermarket.A_scan_checkout",
+          "transfer_eligible": false
+        },
         {
           "depends_on": [
             "A1",
@@ -795,19 +859,330 @@
           ],
           "scene": "supermarket",
           "score_eligible": false,
-          "status": "protocol_planned",
+          "status": "protocol_planned_bundle_blocked",
           "suite": "roborsibench_aspire",
           "target": "B1",
           "task_id": "supermarket:B1",
-          "task_name": "supermarket:B1"
+          "task_name": "supermarket.B_get_drink",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A3"
+          ],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B2",
+          "task_id": "supermarket:B2",
+          "task_name": "supermarket.B_rotate_shelf_stock",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A2",
+            "A3",
+            "A4",
+            "A5"
+          ],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B3",
+          "task_id": "supermarket:B3",
+          "task_name": "supermarket.B_scan_inventory",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B1",
+            "B2"
+          ],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C1",
+          "task_id": "supermarket:C1",
+          "task_name": "supermarket.C_get_dated_product",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B1",
+            "B3"
+          ],
+          "scene": "supermarket",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C2",
+          "task_id": "supermarket:C2",
+          "task_name": "supermarket.C_open_freezer_get_drink",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A1",
+          "task_id": "kitchen:A1",
+          "task_name": "kitchen.A_place_ingredient",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A2",
+          "task_id": "kitchen:A2",
+          "task_name": "kitchen.A_hang_mug",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A3",
+          "task_id": "kitchen:A3",
+          "task_name": "kitchen.A_retrieve_spice",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A4",
+          "task_id": "kitchen:A4",
+          "task_name": "kitchen.A_carry_pot",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A5",
+          "task_id": "kitchen:A5",
+          "task_name": "kitchen.A_pour_potato",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B1",
+          "task_id": "kitchen:B1",
+          "task_name": "kitchen.B_search_drawers",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A4",
+            "A1"
+          ],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B2",
+          "task_id": "kitchen:B2",
+          "task_name": "kitchen.B_swap_pots",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A2",
+            "A5"
+          ],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B3",
+          "task_id": "kitchen:B3",
+          "task_name": "kitchen.B_make_coffee",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C1",
+          "task_id": "kitchen:C1",
+          "task_name": "kitchen.C_fry_meat",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B1",
+            "B3"
+          ],
+          "scene": "kitchen",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C2",
+          "task_id": "kitchen:C2",
+          "task_name": "kitchen.C_clear_dishes",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A1",
+          "task_id": "lab:A1",
+          "task_name": "lab.A_pick_designated_tube",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A2",
+          "task_id": "lab:A2",
+          "task_name": "lab.A_turn_tube_cap",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A3",
+          "task_id": "lab:A3",
+          "task_name": "lab.A_single_aspiration",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A4",
+          "task_id": "lab:A4",
+          "task_name": "lab.A_close_thermal_cycler",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "A5",
+          "task_id": "lab:A5",
+          "task_name": "lab.A_set_thermal_mixer",
+          "transfer_eligible": false
+        },
+        {
+          "depends_on": [
+            "A1"
+          ],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B1",
+          "task_id": "lab:B1",
+          "task_name": "lab.B_rearrange_tubes",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B2",
+          "task_id": "lab:B2",
+          "task_name": "lab.B_sample_tubes",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "A4",
+            "A5"
+          ],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "B3",
+          "task_id": "lab:B3",
+          "task_name": "lab.B_load_balanced_centrifuge",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C1",
+          "task_id": "lab:C1",
+          "task_name": "lab.C_process_and_balance",
+          "transfer_eligible": true
+        },
+        {
+          "depends_on": [
+            "B2",
+            "B3"
+          ],
+          "scene": "lab",
+          "score_eligible": false,
+          "status": "protocol_planned_bundle_blocked",
+          "suite": "roborsibench_aspire",
+          "target": "C2",
+          "task_id": "lab:C2",
+          "task_name": "lab.C_transfer_cycler_to_centrifuge",
+          "transfer_eligible": true
         }
       ]
     }
   ],
   "summary": {
-    "candidate_or_planned_task_count": 53,
+    "candidate_or_planned_task_count": 82,
     "registered_suite_count": 4,
-    "registered_task_count": 73,
+    "registered_task_count": 102,
     "score_eligible_task_count": 20
   }
 }
