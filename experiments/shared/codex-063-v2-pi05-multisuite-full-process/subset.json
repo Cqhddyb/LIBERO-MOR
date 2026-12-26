@@ -1,0 +1,65 @@
+{
+  "experiment": "codex-063-v2-pi05-multisuite-full-process",
+  "schema_version": "vla-diag-v2-full-process-paired-subset-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "physical_trials": 0
+  },
+  "selection": {
+    "expected_clean_rows": 4,
+    "expected_perturbed_rows": 20,
+    "expected_rollouts": 24,
+    "families": {
+      "action_delay": "action_execution",
+      "motion_blur": "visual",
+      "object_dynamics": "environment",
+      "paraphrase": "language",
+      "proprio_sensor_noise": "proprioception"
+    },
+    "operators": [
+      "motion_blur",
+      "paraphrase",
+      "proprio_sensor_noise",
+      "action_delay",
+      "object_dynamics"
+    ],
+    "paired_clean": true,
+    "seed_index": 0,
+    "severity": "easy",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "task_id": 0
+  },
+  "source_manifest": {
+    "path": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+    "sha256": "ce107f07ee20755d3e05bf27b9b7dcbd066fa3dc6339e11c3067f5fc79f86173"
+  },
+  "status": "planned",
+  "variant_ids": [
+    "vd2_a67af48f3ed8516ed785",
+    "vd2_12c3d0f3b017acdb8157",
+    "vd2_5ae21a2ec0c8004c870a",
+    "vd2_c8a8e033e8f25cb6b62f",
+    "vd2_a88de86dd253194d6db8",
+    "vd2_ddc90a79a7d45ebb6885",
+    "vd2_f66a3c503a572f717550",
+    "vd2_7bc9d3059854c40809b6",
+    "vd2_c544b66592d80cda7378",
+    "vd2_05b757abd2456392bd8c",
+    "vd2_0e0370e4301f50356927",
+    "vd2_88026de38bd59cf13349",
+    "vd2_4c6a47fb48213b84b819",
+    "vd2_a6e55758ddb19d4112e8",
+    "vd2_9af6b4385fa23afb358c",
+    "vd2_dbcc562bb242c08b955b",
+    "vd2_dda64d0bda9eb1382206",
+    "vd2_2869faef7dc29e43609f",
+    "vd2_566fb12d7eea61afe082",
+    "vd2_0beaf3afef7701d85820"
+  ]
+}

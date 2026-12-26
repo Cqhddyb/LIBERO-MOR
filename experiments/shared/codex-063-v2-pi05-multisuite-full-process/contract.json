@@ -1,0 +1,30 @@
+{
+  "protocol": "vla-diag-v2-pi05-multisuite-full-process-v1",
+  "experiment": "codex-063-v2-pi05-multisuite-full-process",
+  "purpose": "real-weight paired full-process robustness across four LIBERO suites",
+  "source_manifest": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+  "suites": ["libero_spatial", "libero_object", "libero_goal", "libero_10"],
+  "operators": [
+    {"name": "motion_blur", "family": "visual"},
+    {"name": "paraphrase", "family": "language"},
+    {"name": "proprio_sensor_noise", "family": "proprioception"},
+    {"name": "action_delay", "family": "action_execution"},
+    {"name": "object_dynamics", "family": "environment"}
+  ],
+  "cell": {"task_id": 0, "seed_index": 0, "severity": "easy", "clean_control_per_suite": true},
+  "denominator": {"perturbed_rows": 20, "clean_rows": 4, "expected_rollouts": 24},
+  "admission": {
+    "real_checkpoint_required": true,
+    "execution_valid_required": true,
+    "cpu_no_render_replay_required": true,
+    "strict_states_are_not_imputed": true,
+    "nc_not_run_invalid_are_not_zero": true,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  },
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
