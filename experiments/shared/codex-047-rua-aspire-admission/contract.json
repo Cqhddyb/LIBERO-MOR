@@ -1,0 +1,128 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-admission-v1",
+  "adapter_revision": "c047000",
+  "official_upstream": {
+    "repository": "NVlabs/ASPIRE",
+    "revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+    "policy_entrypoint": "policy.py",
+    "policy_base_class": "Policy(BasePolicy)",
+    "runner": "run_policy(policy_type, socket_path|connection, receipt_connection, policy_config)"
+  },
+  "phase_contract": {
+    "playground": {
+      "purpose": "development_and_skill_construction",
+      "reset_allowed": true,
+      "skill_write_allowed": true,
+      "score_in_vla_diag_leaderboard": false
+    },
+    "exam": {
+      "purpose": "frozen_policy_evaluation",
+      "reset_allowed": false,
+      "skill_write_allowed": false,
+      "score_in_vla_diag_leaderboard": true
+    }
+  },
+  "api_mapping": {
+    "api.read": {
+      "vla_diag_owner": "host",
+      "host_operation": "read_authorized_snapshot",
+      "preserve": ["atomic_permission", "capture_ref", "encoded_attachments", "frame_expiry"],
+      "score_effect": "observation_and_trace_only"
+    },
+    "api.robot.plan_ee": {
+      "vla_diag_owner": "host",
+      "host_operation": "plan_receipt_no_execution",
+      "score_effect": "timing_and_plan_evidence_only"
+    },
+    "api.robot.plan_motion": {
+      "vla_diag_owner": "host",
+      "host_operation": "plan_receipt_no_execution",
+      "score_effect": "timing_and_plan_evidence_only"
+    },
+    "api.action": {
+      "vla_diag_owner": "host",
+      "host_operation": "bounded_action_and_execution_receipt",
+      "preserve": ["requested_steps", "admitted_steps", "executed_steps", "budget_after", "observation_ref"],
+      "score_effect": "independent_checker_input"
+    },
+    "api.done": {
+      "vla_diag_owner": "host",
+      "host_operation": "agent_declaration",
+      "score_effect": "never_sufficient_alone"
+    },
+    "api.give_up": {
+      "vla_diag_owner": "host",
+      "host_operation": "agent_declaration",
+      "score_effect": "never_sufficient_alone"
+    },
+    "api.reset": {
+      "vla_diag_owner": "host",
+      "host_operation": "playground_retry_only",
+      "score_effect": "development_trace_only"
+    },
+    "api.finish": {
+      "vla_diag_owner": "host",
+      "host_operation": "playground_submission_only",
+      "score_effect": "development_trace_only"
+    },
+    "api.submit": {
+      "vla_diag_owner": "adapter",
+      "host_operation": "persist_experience_then_finish",
+      "score_effect": "development_trace_only"
+    },
+    "api.model.open": {
+      "vla_diag_owner": "gateway",
+      "host_operation": "metered_gateway_session",
+      "score_effect": "timing_and_usage_evidence"
+    },
+    "api.model.coding": {
+      "vla_diag_owner": "gateway",
+      "host_operation": "metered_gateway_turn",
+      "score_effect": "timing_and_usage_evidence"
+    },
+    "api.model.request": {
+      "vla_diag_owner": "policy",
+      "host_operation": "logical_external_request",
+      "score_effect": "timing_and_usage_evidence"
+    },
+    "api.model.request.attempt": {
+      "vla_diag_owner": "policy",
+      "host_operation": "metered_external_attempt",
+      "preserve": ["request_id", "attempt", "status", "provider_request_id", "usage"],
+      "score_effect": "timing_and_usage_evidence"
+    },
+    "behavior/frozen-manifest.sha256": {
+      "vla_diag_owner": "adapter",
+      "host_operation": "skill_provenance_receipt",
+      "score_effect": "transfer_and_frozen_policy_provenance"
+    },
+    "ports.json": {
+      "vla_diag_owner": "operator",
+      "host_operation": "manual_service_snapshot",
+      "score_effect": "service_health_and_reproducibility_evidence"
+    }
+  },
+  "score_boundary": {
+    "autonomous_success": "agent_done AND independent_vla_diag_check",
+    "independent_check": ["strict", "strict20", "relaxed", "weak"],
+    "replay": ["cpu_or_no_render", "contact_and_terminal_hold_audit"],
+    "official_roborsibench_score_imported": false,
+    "native_vla_leaderboard": false,
+    "physical_trials": 0,
+    "model_scores": 0
+  },
+  "admission_gates": [
+    "official_policy_tree_and_upstream_hash",
+    "real_worker_ipc_receipt",
+    "manual_sam3_and_contact_graspnet_health_receipt_if_used",
+    "authorized_observation_and_action_trace",
+    "independent_vla_diag_check",
+    "strict_strict20_relaxed_weak_receipt",
+    "cpu_or_no_render_replay",
+    "sealed_holdout_untouched"
+  ],
+  "sealed_tasks": {
+    "suite": "libero_object",
+    "task_ids": [7, 8, 9]
+  }
+}
