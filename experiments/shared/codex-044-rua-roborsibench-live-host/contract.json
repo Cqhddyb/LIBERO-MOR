@@ -1,0 +1,42 @@
+{
+  "adapter_revision": "c044000",
+  "host_api": [
+    "read",
+    "plan_ee",
+    "plan_motion",
+    "action",
+    "request.status",
+    "navigation.map",
+    "robot.get_state",
+    "robot.move_joints",
+    "policy.record",
+    "done",
+    "give_up",
+    "reset",
+    "finish"
+  ],
+  "official_policy_base_class": "Policy(BasePolicy)",
+  "official_policy_entrypoint": "policy.py",
+  "physical_admission": [
+    "real_worker_ipc",
+    "manual_service_health",
+    "independent_host_check",
+    "strict_strict20_relaxed_weak",
+    "cpu_or_no_render_replay"
+  ],
+  "protocol": "vla-diag-rua-aspire-live-host-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_aspire_score_claimed": false,
+    "physical_trials": 0
+  },
+  "sealed_tasks": {
+    "suite": "libero_object",
+    "task_ids": [
+      7,
+      8,
+      9
+    ]
+  }
+}

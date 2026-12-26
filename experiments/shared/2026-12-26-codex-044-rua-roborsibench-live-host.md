@@ -104,3 +104,34 @@ unchanged.
 
 `PLANNED`: no policy tree, worker IPC receipt, or physical RUA score is claimed
 by this plan.
+
+## Code-gate result — 2026-12-26 10:25 UTC+8
+
+Implemented the host-owned execution seam in
+`experiments/shared/codex-044-rua-roborsibench-live-host/`:
+
+- `roborsi_live_host.py` provides authorized reads, bounded actions, request
+  status, planner/snapshot receipts, policy evidence, model-use rollback,
+  declaration provenance, Playground/Exam restrictions, timing, and a
+  score-free receipt builder;
+- `contract.json` records the stable host contract;
+- `test_roborsi_live_host.py` covers six fail-closed cases, including atomic
+  permission failure, partial action budget, sealed-task rejection, Exam
+  lifecycle rejection, adapter-vs-agent declaration, and model-ledger rollback.
+
+Verification:
+
+```text
+codex-044 tests: 6 passed
+full current benchmark/RUA/extension test sweep: 68 passed
+py_compile: passed
+git diff --check: passed
+physical_trials: 0
+model_scores: 0
+```
+
+This is a host-core/code gate only. The real `Policy(BasePolicy)` socket worker,
+manual service-health receipt, and physical Exam pilot remain pending and must
+not be inferred from these tests.
+
+`CODE_GATE_PASSED; LIVE_IPC_PENDING; PHYSICAL_TRIALS=0`
