@@ -59,3 +59,11 @@ and a concise result record. Checkpoints, videos, private paths and raw traces
 remain outside Git.
 
 `PLAN_REGISTERED; POLICY_TRIAL_PENDING; PHYSICAL_TRIALS=0`
+
+## 2026-12-26T12:34:00+08:00 | Codex | 步骤 02 | 计划
+
+- **同步与变更原因**：`codex-046` 计划的 FastWAM checkpoint 已复制到 H200-2 并通过源/目标 SHA-256 一致性核验，但实际加载发现 released checkpoint 是 HuggingFace/LeRobot `model.safetensors`，而 XPolicyLab FastWAM loader 当前只接受包含 `mot`/`proprio_encoder` 的 `torch.save` payload。不能把“文件存在”当作 adapter 通过。
+- **目的**：增加一个只针对本 pilot 的、可审计的 safetensors→FastWAM state-dict compatibility shim；不改 checkpoint、不改任务/seed、不改官方环境或 checker。确认 1,651 个 checkpoint keys 能映射到 `mot` 1,649 keys 与 `proprio_encoder` 2 keys，`missing=0`、`unexpected=0` 后，再进入 official policy-server handshake。
+- **设置**：checkpoint SHA-256 `4bde52ed3e7091e33459ce6b0a0e3c26a5c70332bc7b17fce6869a09e22cf8f6`；dataset stats SHA-256 `7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095`；H200-2 GPU 1；RoboTwin `lift_pot`、`demo_clean`、runner seed `100000`；adapter 只在独立 pilot workspace 通过 `PYTHONPATH` shim 注入，不改 upstream checkout。
+- **执行**：把 shim、key-prefix contract 和测试记录到本仓库；在远端用 `sitecustomize`/显式兼容层启动 FastWAM `Model`，先做真实权重加载，再启动一个 policy server 和一个 bounded environment client episode。官方 `eval_success`、VLA-Diag independent checker 和 replay 分开保存。
+- **判据**：映射前缀只能是 `model.mot.` 与 `model.proprio_encoder.`；任一缺失/多余权重、动作维度不为 14、服务握手失败或环境资产不完整立即停止。兼容层通过不等于 policy success；在 independent checker/replay 通过前不进入 VLA-Diag leaderboard。
