@@ -3,13 +3,19 @@
   "experiment": "codex-064-rua-aspire-evidence-gate",
   "source_document": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
   "official_upstream": {"repository": "NVlabs/ASPIRE", "revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7", "entrypoint": "policy.py:Policy(BasePolicy)"},
+  "protocols": {
+    "zero-shot": {"practice": false, "exam_input": "baseline", "manifest_required": false},
+    "direct": {"practice": true, "exam_input": "same-task-playground", "manifest_required": true},
+    "transfer": {"practice": true, "exam_input": "frozen-dag-ancestors", "manifest_required": true}
+  },
   "lifecycle": {
     "playground": {"reset_allowed": true, "skill_write_allowed": true, "score_eligible": false},
-    "exam": {"reset_allowed": false, "skill_write_allowed": false, "frozen_manifest_required": true, "downstream_skill_read_required": true, "score_eligible": true}
+    "exam": {"reset_allowed": false, "skill_write_allowed": false, "frozen_manifest_required": "direct/transfer", "downstream_skill_read_required": "direct/transfer", "zero_shot_baseline_manifest_optional": true, "score_eligible": true}
   },
   "evidence": {
     "required_files": ["plan.json", "model-usage.json", "ports.json", "service-health.json", "run-receipt.json"],
     "exam_required_files": ["behavior/frozen-manifest.sha256"],
+    "zero_shot_exam_required_files": [],
     "model_usage_sources": {"gateway": ["api.model.open", "api.model.coding"], "policy": ["api.model.request", "api.model.request.attempt", "api.model.report"]},
     "services": ["sam3", "contact_graspnet"],
     "distinct_service_ports": true

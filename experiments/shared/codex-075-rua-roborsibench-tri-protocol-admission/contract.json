@@ -1,0 +1,33 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-tri-protocol-admission-v1",
+  "experiment": "codex-075-rua-roborsibench-tri-protocol-admission",
+  "purpose": "Compile a matched, score-free Zero-shot/Direct/Transfer RUA admission plan.",
+  "protocols": {
+    "zero-shot": {"phase": "exam", "input_version": "baseline", "practice": false},
+    "direct": {"practice": true, "input_version": "same-task-playground"},
+    "transfer": {"practice": true, "input_version": "frozen-dag-ancestors"}
+  },
+  "row_invariants": [
+    "Every perturbed Exam row has a same-protocol/task/seed clean pair.",
+    "Perturbation labels are host-owned and hidden from the policy.",
+    "Zero-shot has no Playground source.",
+    "Direct has exactly one same-task Playground source.",
+    "Transfer has one Playground source per declared ancestor.",
+    "Playground rows are never score eligible.",
+    "libero_object tasks 7-9 are fail-closed."
+  ],
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  },
+  "next_gate": [
+    "real RoboRSIBench policy bundle",
+    "Codex 049 preflight",
+    "RoboRSIBench plan/run/inspect",
+    "Codex 064 evidence gate",
+    "independent VLA-Diag checker",
+    "CPU/no-render replay"
+  ]
+}

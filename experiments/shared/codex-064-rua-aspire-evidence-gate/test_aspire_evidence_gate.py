@@ -98,6 +98,21 @@ class AspireEvidenceGateTests(unittest.TestCase):
         self.assertFalse(receipt["admission"]["official_score_imported"])
         self.assertTrue(gate.validate_receipt(receipt))
 
+    def test_zero_shot_exam_uses_baseline_without_skill_manifest(self):
+        plan = copy.deepcopy(self._fixture(protocol="zero-shot")[4])
+        plan.pop("playground_ref", None)
+        plan.pop("depends_on", None)
+        plan["input_version"] = "baseline"
+        run = copy.deepcopy(self._fixture(protocol="zero-shot")[9])
+        run["skill_provenance"] = {"downstream_reads": []}
+        receipt = self._build(protocol="zero-shot", plan=plan, manifest=None, run=run)
+        self.assertEqual(receipt["status"], "ready_for_independent_checker")
+        self.assertTrue(receipt["phase"]["score_eligible"])
+        self.assertEqual(receipt["phase"]["official_declaration"], "done")
+        self.assertEqual(receipt["checks"]["skill_provenance"]["experience_source"], "baseline")
+        self.assertFalse(receipt["checks"]["skill_provenance"]["skill_read_required"])
+        self.assertTrue(gate.validate_receipt(receipt))
+
     def test_playground_without_manifest_is_ready_but_not_score_eligible(self):
         run = self._fixture(phase="playground")[9]
         run = copy.deepcopy(run)

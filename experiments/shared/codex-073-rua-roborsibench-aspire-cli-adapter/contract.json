@@ -1,16 +1,16 @@
 {
   "protocol": "vla-diag-rua-roborsibench-aspire-cli-adapter-v1",
   "experiment": "codex-073-rua-roborsibench-aspire-cli-adapter",
-  "adapter_revision": "c073000",
+  "adapter_revision": "c073001",
   "purpose": "Use the documented RoboRSIBench ASPIRE plan/run/inspect lifecycle as a score-free execution boundary for VLA-Diag RUA.",
   "documented_commands": {
-    "plan": "roborsibench plan --protocol {direct|transfer} --scene SCENE --target TARGET",
-    "run": "roborsibench run --protocol {direct|transfer} --scene SCENE --target TARGET --policy POLICY_ROOT --runtime-launcher LAUNCHER --output OUTPUT_ROOT",
+    "plan": "roborsibench plan --protocol {zero-shot|direct|transfer} --scene SCENE --target TARGET",
+    "run": "roborsibench run --protocol {zero-shot|direct|transfer} --scene SCENE --target TARGET --policy POLICY_ROOT --runtime-launcher LAUNCHER --output OUTPUT_ROOT",
     "inspect": "roborsibench inspect RUN_OUTPUT"
   },
   "owned_by_roborsibench": [
     "policy lifecycle and Worker process",
-    "Playground/Direct/Transfer scheduling",
+    "Playground/Zero-shot/Direct/Transfer scheduling",
     "skill or lesson workspace freeze",
     "model usage accounting",
     "official declaration and run inspection"

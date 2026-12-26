@@ -43,6 +43,17 @@ class RoboRsiAspireCliAdapterTest(unittest.TestCase):
                 self.assertIsInstance(command, list)
                 self.assertNotIn(";", " ".join(command))
 
+    def test_zero_shot_is_a_documented_shell_free_protocol(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            spec = self._spec(root, protocol="zero-shot")
+            plan = module.build_plan_command(spec)
+            run = module.build_run_command(spec)
+            inspect = module.build_inspect_command(spec)
+            self.assertIn("zero-shot", plan)
+            self.assertIn("zero-shot", run)
+            self.assertEqual(inspect[:2], ["roborsibench", "inspect"])
+
     def test_sealed_libero_object_tasks_are_rejected_before_cli(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

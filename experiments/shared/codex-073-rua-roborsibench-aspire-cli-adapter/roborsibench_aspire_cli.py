@@ -1,7 +1,7 @@
 """Score-free RoboRSIBench/ASPIRE CLI bridge for VLA-Diag RUA runs.
 
 The RoboRSIBench documentation exposes a useful, reproducible outer protocol:
-``plan -> run -> inspect`` with Direct/Transfer scheduling, a Policy directory,
+``plan -> run -> inspect`` with Zero-shot/Direct/Transfer scheduling, a Policy directory,
 and a run output tree.  This adapter uses that protocol as an *execution
 boundary* only.  It never imports an official RoboRSIBench/ASPIRE score and it
 does not replace the VLA-Diag physical checker, strict/strict20/relaxed/weak
@@ -33,10 +33,10 @@ import aspire_policy_preflight as preflight  # noqa: E402
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-cli-adapter-v1"
 EXPERIMENT = "codex-073-rua-roborsibench-aspire-cli-adapter"
-ADAPTER_REVISION = "c073000"
+ADAPTER_REVISION = "c073001"
 DOC_URL = "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
 EXPECTED_UPSTREAM = "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
-SUPPORTED_PROTOCOLS = ("direct", "transfer")
+SUPPORTED_PROTOCOLS = ("zero-shot", "direct", "transfer")
 SEALED_LIBERO_OBJECT_TASKS = frozenset({7, 8, 9})
 SCORE_BOUNDARY = {
     "physical_trials": 0,
@@ -63,7 +63,7 @@ class CliAdapterError(ValueError):
 class RunSpec:
     """A single scheduled RoboRSIBench protocol invocation.
 
-    ``protocol`` is the RoboRSIBench schedule (Direct or Transfer), not a
+    ``protocol`` is the RoboRSIBench schedule (Zero-shot, Direct, or Transfer), not a
     VLA-Diag score.  RoboRSIBench may schedule Playground and Exam nodes under
     that protocol; the output tree remains the source of truth for later
     phase-specific evidence gating.

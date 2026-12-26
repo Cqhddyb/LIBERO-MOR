@@ -8,8 +8,8 @@ lifecycle:
 roborsibench plan -> roborsibench run -> roborsibench inspect
 ```
 
-and supports the two RUA protocols already admitted by Codex 070–072:
-`direct` and `transfer`.
+and supports the three RoboRSIBench RUA protocols:
+`zero-shot`, `direct`, and `transfer`.
 
 ## What this gives us
 
@@ -31,7 +31,7 @@ containing `policy.py`, `upstream/`, `aspire_runtime/`, `prompts/` and
 
 ```powershell
 python experiments/shared/codex-073-rua-roborsibench-aspire-cli-adapter/roborsibench_aspire_cli.py `
-  --protocol direct `
+  --protocol zero-shot `
   --scene supermarket `
   --target A1 `
   --policy-root C:\path\to\policy\aspire `

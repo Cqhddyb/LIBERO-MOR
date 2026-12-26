@@ -29,6 +29,7 @@ EXPERIMENT = "codex-064-rua-aspire-evidence-gate"
 EXPECTED_UPSTREAM = "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
 EXPECTED_ENTRYPOINT = "policy.py:Policy(BasePolicy)"
 PHASES = ("playground", "exam")
+SUPPORTED_PROTOCOLS = ("zero-shot", "direct", "transfer")
 RUN_DECLARATIONS = ("done", "give_up", "timeout", "crash")
 EXAM_FORBIDDEN_OPS = {"reset", "skill_write", "skill_create", "submit", "finish", "coordinator"}
 VALID_SERVICE_STATES = {"healthy", "ready", "ok", "running"}
@@ -117,7 +118,15 @@ def _validate_plan(plan: Mapping[str, Any], request: Mapping[str, Any], phase: s
         _need(plan["upstream_commit"] == EXPECTED_UPSTREAM, "plan upstream commit drift")
     if "policy_entrypoint" in plan:
         _need(plan["policy_entrypoint"] == EXPECTED_ENTRYPOINT, "plan policy entrypoint drift")
-    if phase == "exam":
+    if request["protocol"] == "zero-shot":
+        _need(phase == "exam", "zero-shot only supports an exam phase")
+        _need(
+            plan.get("input_version") in {"baseline", "initial", "baseline_policy"}
+            or plan.get("baseline_ref")
+            or plan.get("baseline") is True,
+            "zero-shot plan lacks an explicit baseline input reference",
+        )
+    elif phase == "exam":
         _need(plan.get("playground_ref") or plan.get("frozen_from") or plan.get("skill_manifest_sha256"),
               "exam plan lacks a frozen Playground/source reference")
     if request["protocol"] == "transfer":
@@ -228,7 +237,7 @@ def _validate_services(ports: Mapping[str, Any], health: Mapping[str, Any]) -> d
     return normalized
 
 
-def _validate_skill_provenance(run: Mapping[str, Any], manifest_digest: str | None, phase: str) -> dict[str, Any]:
+def _validate_skill_provenance(run: Mapping[str, Any], manifest_digest: str | None, phase: str, protocol: str) -> dict[str, Any]:
     provenance = run.get("skill_provenance", {})
     _need(isinstance(provenance, Mapping), "run.skill_provenance must be an object")
     reads = provenance.get("downstream_reads", provenance.get("reads", []))
@@ -244,7 +253,7 @@ def _validate_skill_provenance(run: Mapping[str, Any], manifest_digest: str | No
     declared = provenance.get("manifest_sha256")
     if manifest_digest is not None and declared is not None:
         _need(declared == manifest_digest, "skill provenance manifest digest mismatch")
-    if phase == "exam":
+    if phase == "exam" and protocol != "zero-shot":
         _need(manifest_digest is not None, "exam requires behavior/frozen-manifest.sha256")
         _need(bool(matched), "exam requires a downstream skill read matched to the frozen manifest")
     return {
@@ -252,6 +261,8 @@ def _validate_skill_provenance(run: Mapping[str, Any], manifest_digest: str | No
         "manifest_sha256": manifest_digest,
         "downstream_read_count": len(reads),
         "matched_downstream_read_count": len(matched),
+        "experience_source": "baseline" if protocol == "zero-shot" else "frozen_playground",
+        "skill_read_required": phase == "exam" and protocol != "zero-shot",
     }
 
 
@@ -264,7 +275,7 @@ def build_evidence_receipt(*, request: Mapping[str, Any], policy_root: Path,
           "request fields must be protocol/phase/scene/target/seed")
     protocol = _token(request["protocol"], "request.protocol")
     phase = _token(request["phase"], "request.phase")
-    _need(protocol in {"direct", "transfer"}, "request.protocol must be direct or transfer")
+    _need(protocol in SUPPORTED_PROTOCOLS, "request.protocol must be zero-shot, direct, or transfer")
     _need(phase in PHASES, "request.phase must be playground or exam")
     _token(request["scene"], "request.scene")
     _token(request["target"], "request.target")
@@ -282,7 +293,7 @@ def build_evidence_receipt(*, request: Mapping[str, Any], policy_root: Path,
     usage_summary = _validate_model_usage(model_usage)
     run_summary = _validate_run(run, phase)
     service_summary = _validate_services(ports, service_health)
-    skill_summary = _validate_skill_provenance(run, manifest_digest, phase)
+    skill_summary = _validate_skill_provenance(run, manifest_digest, phase, protocol)
     official = preflight_obj.get("official_upstream", {})
     observed_commit = official.get("observed_commit", EXPECTED_UPSTREAM) if isinstance(official, Mapping) else EXPECTED_UPSTREAM
     _need(observed_commit == EXPECTED_UPSTREAM, "official ASPIRE upstream commit drift")
@@ -379,7 +390,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--service-health", type=Path, required=True)
     parser.add_argument("--run-receipt", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)
-    parser.add_argument("--protocol", choices=("direct", "transfer"), required=True)
+    parser.add_argument("--protocol", choices=SUPPORTED_PROTOCOLS, required=True)
     parser.add_argument("--phase", choices=PHASES, required=True)
     parser.add_argument("--scene", required=True)
     parser.add_argument("--target", required=True)
