@@ -1,0 +1,45 @@
+{
+  "protocol": "vla-diag-rua-aspire-worker-adapter-v1",
+  "experiment": "codex-051-rua-aspire-worker-adapter",
+  "adapter_revision": "c051000",
+  "official_upstream": {
+    "format": "RoboRSIBench ASPIRE",
+    "required_entrypoint": "policy.py",
+    "required_class": "Policy(BasePolicy)",
+    "upstream_revision": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
+  },
+  "reused_surface": [
+    "Response.result / Response.attachments",
+    "api.read with atomic policy_available_keys permission",
+    "api.robot.plan_ee / plan_motion / get_state / move_joints",
+    "api.action and request.status receipts",
+    "Playground-only reset and finish",
+    "agent done/give_up declaration",
+    "gateway/policy model usage ledger"
+  ],
+  "score_owner": {
+    "observations": "VLA-Diag host",
+    "actions": "VLA-Diag host",
+    "independent_check": "VLA-Diag checker",
+    "strict_and_strict20": "VLA-Diag checker/replay",
+    "denominator": "VLA-Diag",
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0,
+    "model_scores": 0
+  },
+  "execution_boundary": {
+    "third_party_policy_imported_by_tests": false,
+    "services_started": false,
+    "simulator_started": false,
+    "sealed_tasks_touched": false,
+    "real_worker_ipc_completed": false
+  },
+  "next_gate": [
+    "trusted RoboRSIBench checkout and run_policy connection adapter",
+    "manual SAM3 and Contact-GraspNet health receipts",
+    "real Playground then frozen-manifest Exam",
+    "independent physical check and strict20 continuation",
+    "CPU/no-render replay"
+  ]
+}
