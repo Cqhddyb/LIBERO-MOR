@@ -1,0 +1,49 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-cli-adapter-v1",
+  "experiment": "codex-073-rua-roborsibench-aspire-cli-adapter",
+  "adapter_revision": "c073000",
+  "purpose": "Use the documented RoboRSIBench ASPIRE plan/run/inspect lifecycle as a score-free execution boundary for VLA-Diag RUA.",
+  "documented_commands": {
+    "plan": "roborsibench plan --protocol {direct|transfer} --scene SCENE --target TARGET",
+    "run": "roborsibench run --protocol {direct|transfer} --scene SCENE --target TARGET --policy POLICY_ROOT --runtime-launcher LAUNCHER --output OUTPUT_ROOT",
+    "inspect": "roborsibench inspect RUN_OUTPUT"
+  },
+  "owned_by_roborsibench": [
+    "policy lifecycle and Worker process",
+    "Playground/Direct/Transfer scheduling",
+    "skill or lesson workspace freeze",
+    "model usage accounting",
+    "official declaration and run inspection"
+  ],
+  "owned_by_vla_diag": [
+    "host-owned perturbation injection",
+    "physical state and contact checker",
+    "strict/strict20/relaxed/weak labels",
+    "real-clock and simulation-clock timing",
+    "CPU/no-render replay",
+    "final denominator and Diagnostic Card"
+  ],
+  "hard_boundaries": {
+    "official_score_imported": false,
+    "native_vla_leaderboard": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "sealed_libero_object_tasks": [7, 8, 9]
+  },
+  "artifact_contract": {
+    "plan": "plan.json",
+    "model_usage": "model-usage.json",
+    "frozen_manifest": "frozen-manifest.sha256",
+    "run_trace": ["run.json", "receipt.json", "events.json", "trace.json"],
+    "score_free_inventory": true
+  },
+  "next_gate": [
+    "real RoboRSIBench policy bundle",
+    "Codex 049 preflight passed",
+    "manual SAM3 and Contact-GraspNet health receipt",
+    "host-owned condition profile",
+    "Codex 064 evidence gate",
+    "independent VLA-Diag checker",
+    "CPU/no-render replay"
+  ]
+}
