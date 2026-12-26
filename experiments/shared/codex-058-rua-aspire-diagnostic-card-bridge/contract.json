@@ -1,0 +1,24 @@
+{
+  "protocol": "vla-diag-rua-aspire-diagnostic-card-bridge-v1",
+  "experiment": "codex-058-rua-aspire-diagnostic-card-bridge",
+  "inputs": {
+    "host_receipt": ["trace_sha256", "manifest_sha256", "task", "trace"],
+    "checker_receipt": ["admitted", "strict", "strict20", "relaxed", "weak_success", "weak_success_reasons", "events", "timing", "checker_sha256", "replay_sha256"],
+    "identity": ["episode_id", "suite", "task_id", "split", "condition", "ood"]
+  },
+  "admission": {
+    "official_success_is_ignored": true,
+    "done_declaration_is_not_score": true,
+    "checker_is_independent": true,
+    "replay_required_for_scored": true,
+    "missing_replay_emits_not_run": true,
+    "nc_not_run_invalid_are_not_zero": true
+  },
+  "output_schema": "vla-diag-full-process-card-v1",
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_score_imported": false,
+    "native_vla_leaderboard": false
+  }
+}
