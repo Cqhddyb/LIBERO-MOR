@@ -1,0 +1,36 @@
+{
+  "protocol": "vla-diag-robotwin-fastwam-independent-check-v1",
+  "experiment": "codex-052-robotwin-fastwam-independent-check",
+  "adapter_revision": "c052000",
+  "task_geometry": "lift_pot",
+  "independent_fields": [
+    "pot_pose",
+    "left/right TCP position",
+    "left/right pot contact-point position",
+    "pot height",
+    "pot up alignment",
+    "scene contact count",
+    "physical-frame state trace"
+  ],
+  "thresholds": {
+    "strict": {"pot_height_m_gt": 0.82, "tcp_contact_distance_m_lt": 0.03, "pot_up_alignment_gt": 0.8},
+    "relaxed": {"pot_height_m_gt": 0.80, "tcp_contact_distance_m_lt": 0.05, "pot_up_alignment_gt": 0.7},
+    "weak": {"pot_height_m_gt": 0.75, "tcp_contact_distance_m_lt": 0.10, "pot_up_alignment_gt": 0.5}
+  },
+  "terminal_hold": {
+    "required_physical_frames": 20,
+    "continuation_action": "repeat_last_policy_action",
+    "score_rule": "strict20 requires all 20 observed terminal-hold physical frames to satisfy strict"
+  },
+  "score_boundary": {
+    "official_eval_success_imported": false,
+    "native_vla_leaderboard": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "cpu_no_render_replay_required": true
+  },
+  "sealed_tasks": {
+    "libero_object_7_9": "not applicable; RoboTwin task only",
+    "touched": false
+  }
+}

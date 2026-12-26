@@ -1,0 +1,144 @@
+{
+  "adapter_revision": "c052000",
+  "canonical_run": {
+    "action_dimension": 14,
+    "action_type": "joint",
+    "canonical": true,
+    "canonical_trace_sha256": "cc90f7e9e5da5fc25548acaeec7e3ba0a8e4f8cbd77b8f77ce4913d1cfc6a06e",
+    "event_counts": {
+      "executed_action": 131,
+      "observation": 132,
+      "physical_state": 8058,
+      "policy_rpc": 119
+    },
+    "expert_check": true,
+    "independent_check": {
+      "all_observed_strict": true,
+      "first_strict_frame": 8038,
+      "last_state": {
+        "components": {
+          "relaxed": true,
+          "strict": true,
+          "weak": true
+        },
+        "left_tcp_contact_distance_m": 0.0018969297490134594,
+        "phase": "terminal_hold",
+        "physical_frame": 8058,
+        "pot_height_m": 0.8205243349075317,
+        "pot_up_alignment": 0.9988468799542919,
+        "right_tcp_contact_distance_m": 0.002986536575821521
+      },
+      "observed_hold_frames": 20,
+      "relaxed": true,
+      "required_hold_frames": 20,
+      "strict": true,
+      "strict20": true,
+      "weak": true
+    },
+    "instruction_type": "seen",
+    "official_evaluator": {
+      "official_eval_success": true,
+      "official_result_path": "/data/chenqihang/robotwin-vla-diag-run/eval_result/lift_pot/FastWAM/demo_clean/fastwam-robotwin/2026-12-26_14-44-14_711643/_result.txt",
+      "official_score_imported": false,
+      "official_steps": 131,
+      "official_success_d": 1,
+      "official_success_n": 1
+    },
+    "policy_server": {
+      "gpu": 7,
+      "host": "127.0.0.1",
+      "port": 18768,
+      "protocol": "ws"
+    },
+    "run_id": "canonical_expert_check",
+    "runner_seed": 100000,
+    "seed": 0,
+    "simulator_gpu": 2,
+    "task_config": "demo_clean",
+    "task_name": "lift_pot",
+    "test_num": 1,
+    "trace_artifact": "trace_lift_pot_seed0_expertcheck_20261226.json",
+    "trace_file_sha256": "b711fc43dc7162f04b989285f32da453d3f3bfd65112eecbd929ecd3d865c567"
+  },
+  "experiment": "codex-052-robotwin-fastwam-independent-check",
+  "protocol": "vla-diag-robotwin-fastwam-independent-check-provenance-v1",
+  "provenance_sha256": "568dbb8ac7dbbcbb32cbe8c238e079e796ef444e25997c65a58b1e3a23258db0",
+  "score_boundary": {
+    "admitted_physical_trials": 0,
+    "cpu_no_render_replay_attached": false,
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_evidence_trials": 2,
+    "reason": "live independent geometry and 20-frame hold are present; final admission waits for CPU/no-render replay digest"
+  },
+  "secondary_audit_run": {
+    "action_dimension": 14,
+    "action_type": "joint",
+    "canonical": false,
+    "canonical_trace_sha256": "5666606106457c1df44d8e2ac585df61fda98113f844eefcd3d40c734cabf9fe",
+    "event_counts": {
+      "executed_action": 133,
+      "observation": 134,
+      "physical_state": 8332,
+      "policy_rpc": 121
+    },
+    "expert_check": false,
+    "independent_check": {
+      "all_observed_strict": true,
+      "first_strict_frame": 8312,
+      "last_state": {
+        "components": {
+          "relaxed": true,
+          "strict": true,
+          "weak": true
+        },
+        "left_tcp_contact_distance_m": 0.00638770889226277,
+        "phase": "terminal_hold",
+        "physical_frame": 8332,
+        "pot_height_m": 0.820783257484436,
+        "pot_up_alignment": 0.9998150874114824,
+        "right_tcp_contact_distance_m": 0.006998041255514772
+      },
+      "observed_hold_frames": 20,
+      "relaxed": true,
+      "required_hold_frames": 20,
+      "strict": true,
+      "strict20": true,
+      "weak": true
+    },
+    "instruction_type": "seen",
+    "official_evaluator": {
+      "official_eval_success": true,
+      "official_result_path": "/data/chenqihang/robotwin-vla-diag-run/eval_result/lift_pot/FastWAM/demo_clean/fastwam-robotwin/2026-12-26_14-33-13_637217/_result.txt",
+      "official_score_imported": false,
+      "official_steps": 133,
+      "official_success_d": 1,
+      "official_success_n": 1
+    },
+    "policy_server": {
+      "gpu": 1,
+      "host": "127.0.0.1",
+      "port": 18766,
+      "protocol": "ws"
+    },
+    "run_id": "secondary_no_expert_check",
+    "runner_seed": 100000,
+    "seed": 0,
+    "simulator_gpu": 0,
+    "task_config": "demo_clean",
+    "task_name": "lift_pot",
+    "test_num": 1,
+    "trace_artifact": "trace_lift_pot_seed0_20261226.json",
+    "trace_file_sha256": "b9e37081506df042f5cbd4ac82d44e925d3744394323027e6f31d1311be8ae67"
+  },
+  "source": {
+    "checkpoint_path": "/data/chenqihang/robotwin-vla-diag-run/checkpoints/fastwam-robotwin/model.safetensors",
+    "checkpoint_sha256": "4bde52ed3e7091e33459ce6b0a0e3c26a5c70332bc7b17fce6869a09e22cf8f6",
+    "dataset_stats_path": "/data/chenqihang/robotwin-vla-diag-run/checkpoints/fastwam-robotwin/robotwin_uncond_3cam_384_dataset_stats.json",
+    "dataset_stats_sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+    "robotwin_revision": "11702113eb0ef07d57222e2de88770d020b925c5",
+    "xpolicylab_revision": "e17e8b0934d193374a1aa16d90c9f0c64ca46d2e"
+  },
+  "status": "physical_evidence_not_replay_admitted"
+}
