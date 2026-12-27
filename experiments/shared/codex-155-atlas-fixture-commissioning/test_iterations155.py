@@ -1,4 +1,3 @@
-from copy import deepcopy
 import unittest
 
 import numpy as np
@@ -12,6 +11,12 @@ class Iterations(unittest.TestCase):
         self.assertEqual([i for i, s in enumerate(r.verify(rows, 'v1')) if s['witness']], [0, 3, 6, 7])
         with self.assertRaises(ValueError):
             r.verify([rows[i] for i in (1, 2, 4, 5)], 'v2')
+
+    def test_second_version(self):
+        rows = r.read(r.HERE/'v2.json')
+        self.assertEqual(r.sha(r.encode(rows)), 'de42e19829d6c78b3e660d94a311447f079a9b1e5cb3a5b715af72a389fefe1d')
+        self.assertEqual([row['identity']['index'] for row, s in zip(rows, r.verify(rows, 'v2'))
+                          if s['witness']], [4])
 
     def test_only_changed_controls(self):
         for version, (module, indices) in r.CASES.items():

@@ -11,14 +11,15 @@ import numpy as np
 import dev155 as dev
 from dev155 import HERE, art, encode, g, geom, need, read, save, sha, tcp
 import motion155 as motion
+import side155
+import oblique155
 sys.path.insert(0, str(HERE.parent/'codex-145-atlas-ordered-policy'))
 from run145 import Observer, metrics, native_truth
 
 RESETS = 'b4635752e606f736a3ce1aedfa042f8324b22e6e442c54ddaff44f2b04802752'
-import side155
-
-VERSION = 'v2'
-CASES = {'v1': (motion, tuple(range(8))), 'v2': (side155, (1, 2, 4, 5))}
+VERSION = 'v3'
+CASES = {'v1': (motion, tuple(range(8))), 'v2': (side155, (1, 2, 4, 5)),
+         'v3': (oblique155, (1, 2, 5))}
 INDEX = CASES[VERSION][1]
 
 
@@ -86,7 +87,10 @@ def trace(env, s, pair, ops, row, n, choose, *, debug=None):
         clear.append('0' if hit else '1')
         if debug is not None and (t+1) % 5 == 0:
             p, r = tcp(env)
-            debug.append([t+1, p.tolist(), r.tolist(), q, contacts[-1], ob.d.qpos[:9].tolist()])
+            hit_names = sorted({(ob.m.geom(int(a)).name, ob.m.body(int(ob.m.geom_bodyid[b])).name)
+                                for edge in ob.d.contact.geom[:ob.d.ncon] for a, b in (edge, edge[::-1])
+                                if ob.robot[ob.m.geom_bodyid[a]] == 'robot' and ob.robot[ob.m.geom_bodyid[b]] != 'robot'})
+            debug.append([t+1, p.tolist(), r.tolist(), q, contacts[-1], ob.d.qpos[:9].tolist(), hit_names])
     path = np.stack(commands)
     task = art.score(s, ops, row['state']['q30'], qs, horizon=n)
     events = dict(truth=''.join(truth), contact=''.join(contacts), unrequested=task['unrequested_excursions'],
