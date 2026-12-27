@@ -276,6 +276,10 @@ def main():
     import card136
     card136.display(card136.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-137-rua-tree-real-worker'))
+    import card137
+    card137.display(card137.checked())
+
 
 if __name__ == '__main__':
     main()

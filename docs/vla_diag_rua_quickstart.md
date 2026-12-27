@@ -18,6 +18,9 @@ a normal or interrupted release and a final declaration. It uses a complete
 not fresh live rollouts. A fixed retry and an opening-dependent rule both
 achieve 32/32 strict on transfer, but make the appropriate choice on **both**
 sides of 0/16 and 16/16 pairs respectively. Neither rule uses vision.
+For a [real-weight example](../experiments/shared/codex-137-rua-tree-real-worker/README.md)
+recount the 2B worker using `python experiments/shared/codex-137-rua-tree-real-worker/card137.py`.
+No inference or image files are needed to check its submitted decisions.
 
 ## Run one selector on the hand-back panel
 

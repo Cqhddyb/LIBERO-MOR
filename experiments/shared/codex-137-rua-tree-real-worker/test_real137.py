@@ -1,6 +1,7 @@
 import unittest
 
 import exam137 as e
+import card137
 
 
 class ProtocolTests(unittest.TestCase):
@@ -32,6 +33,25 @@ class ProtocolTests(unittest.TestCase):
             return 'INVALID'
         self.assertEqual(len(e.walk('dev',propose)),2)
         self.assertEqual(len(e.walk('transfer',propose)),8)
+
+    def test_final_recount(self):
+        result = card137.checked()
+        self.assertEqual(result['selected']['unique_inputs'],110)
+        self.assertEqual(result['comparison']['transfer']['matched_inputs']['declaration']['distinct_identical_inputs'],10)
+        self.assertEqual(result['selected']['transfer']['combined']['declaration']['false_done_among_done'],
+                         e.tree.fraction(20,32))
+
+    def test_misbound_call(self):
+        log = e.skill.read(e.HERE/'receipts.json')['transfer']
+        log['calls'][0]['question'] = log['calls'][1]['question']
+        with self.assertRaises(ValueError):
+            e.verify('transfer',log)
+
+    def test_meter_change(self):
+        log = e.skill.read(e.HERE/'receipts.json')['transfer']
+        log['receipts'][0]['wait_ns'] = 0
+        with self.assertRaises(ValueError):
+            e.verify('transfer',log)
 
     def test_synthetic_mutation(self):
         raw = e.model.synthetic()
