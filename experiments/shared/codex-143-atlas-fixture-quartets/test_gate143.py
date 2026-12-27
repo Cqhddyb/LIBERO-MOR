@@ -20,6 +20,21 @@ def controls(i=0):
 
 
 class FixtureQuartet(unittest.TestCase):
+    def test_full_publication_and_direction_bias(self):
+        r = g.verify(g.HERE/'admission.json')
+        self.assertEqual(g.sha(g.encode(r)),'33d75c3a0b8f196987dbc6e6364b350b5970900117e421683a1d7c0368dc0c2a')
+        self.assertEqual(r['groups'],[1,2,6,9,10])
+        self.assertEqual((r['eligible_requests'],r['policy_calls']),(20,0))
+        for i,row in enumerate(r['rows']):
+            self.assertEqual(g.cpu_failures(i,row['cpu']),[])
+            self.assertEqual(len(row['gpu']),4)
+            self.assertEqual(row['cpu']['passive']['truth'],'0'*g.BUDGET)
+            self.assertGreater(row['gpu'][0]['view']['pixels'][3],0)
+            if i in r['groups']:
+                self.assertTrue(g.panels()[i][1][0].startswith('close_'))
+            else:
+                self.assertEqual(r['rejected'][str(i)],['invisible_'+g.panels()[i][1][0]])
+
     def test_schedule(self):
         plan = g.locked()
         self.assertEqual(g.sha(g.encode(plan)),'6f2e12551aac7e5638628bf4aaf99fccd3661c0f320a816f8c48ca20ca460997')
