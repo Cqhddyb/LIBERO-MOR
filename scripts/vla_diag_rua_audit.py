@@ -218,6 +218,10 @@ def main():
     import card116
     card116.display(card116.checked_data()[0])
 
+    sys.path.insert(0, str(SHARED / 'codex-117-rua-takeover-rescue'))
+    import card117
+    card117.display(card117.check())
+
 
 if __name__ == '__main__':
     main()

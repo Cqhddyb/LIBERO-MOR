@@ -33,6 +33,7 @@ is `NA`, not 0%.
 | Does the placement status change recovery or the final claim? | Change only one word in a verified historical motion receipt. Compare recovery, unnecessary retries and declaration changes for the same physical end. | [114: hand-back language](../experiments/shared/codex-114-rua-handoff-wording/README.md) |
 | Can a controller resume after a failed delegation? | Four overlapping simulator processes. Reject double writes and stale grants, inject an early return and an over-budget final block, then prove actual resumption with unchanged physics. | [115: concurrency control](../experiments/shared/codex-115-rua-concurrent-handback/README.md) |
 | Does the agent choose when to take over? | From pickup, compare a short alias and an explicit 7D vector for the same single direct override versus delegated retreat. Report actual writes, physical outcomes and claims separately. | [116: live takeover](../experiments/shared/codex-116-rua-live-takeover/README.md) and [command contract](../scripts/vla_diag_rua_takeover.py) |
+| Would the other action have rescued the failure? | Check both final actions on the same physical prefix. Report fixed choices and missed rescues, not a new agent score. | [117: alternative outcomes](../experiments/shared/codex-117-rua-takeover-rescue/README.md) and [scorer](../scripts/vla_diag_rua_rescue.py) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.
@@ -54,6 +55,21 @@ compatible trusted host, import `self_test` and pass your own factory with
 the [same interface](../experiments/shared/codex-112-rua-hybrid-parity/README.md).
 Keep leases and callbacks out of the worker. Validate the physical stream and
 separate sensor, skill and practice permissions before comparing real agents.
+
+### Measure the decision to take over
+
+1. Log the executed interval, tick count and owner at return. Keep
+   `outcome=unverified` until the independent terminal check. Do not use a
+   controller status string, or a model's `done()`, as the physical label.
+2. Publish the exact command syntax, admitted values and token budgets.
+   Count attempts, rejected vectors and actual direct writes separately.
+   A valid delegation is not a failed attempt at sending a vector.
+3. Pair a normal release with an interrupted one. Count an opportunity only
+   if the earlier routing and common prefix are verified and the target is
+   actually held on the interrupted side. Keep every trial in overall SR.
+4. Compare both constant choices to the agent. Report successes **and**
+   whether the agent avoided unnecessary intervention on normal releases.
+   Alternate actions are conditional diagnostics, not additional episodes.
 
 ## Try or implement a policy
 

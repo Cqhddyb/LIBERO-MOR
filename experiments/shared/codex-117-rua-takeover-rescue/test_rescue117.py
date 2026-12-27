@@ -48,3 +48,35 @@ class Semantics(unittest.TestCase):
         self.assertNotEqual(h,card.run.key(dict(row,fault=False),'direct'))
         self.assertNotEqual(h,card.run.key(row,'delegate'))
         self.assertNotEqual(h,card.run.key(dict(row,tools=['CHEESE','BASKET']),'direct'))
+
+
+class Published(unittest.TestCase):
+    def test_coverage_and_deduplication(self):
+        r = card.check()
+        self.assertEqual((r['conditions'],r['cells'],r['unique_motions']),(16,32,24))
+        self.assertEqual((r['new_motions'],r['rejudged_known_motions'],r['independent_replays']),(8,1,9))
+        self.assertEqual((r['model_calls'],r['new_autonomous_episodes']),(0,0))
+        for mode,profile in r['profiles'].items():
+            self.assertEqual(profile['eligible']['d'],8)
+            self.assertEqual(sum(profile['scheduled']['all']['outcome_types'].values()),16)
+
+    def test_private_boundary_drift(self):
+        import gzip
+        import json
+        job = json.loads((card.HERE/'freeze.json').read_bytes())['jobs'][0]
+        data = gzip.decompress((card.HERE/'branches.json.gz').read_bytes())
+        for change in ('prefix','gripper','missing','stream','replay'):
+            item = json.loads(data)['branches'][0]
+            r = item['primary']
+            if change=='prefix':
+                r['requested_prefix'] = 'a'*64
+            elif change=='gripper':
+                r['first_tail_block'] = 'b'*64
+            elif change=='missing':
+                del r['outcomes']['br']
+            elif change=='stream':
+                r['outcomes']['ar']['commands'] = 'c'*64
+            else:
+                r['outcomes']['ar']['prefixes']['240'][0] = 'd'*64
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                card.run.verify(job,r)
