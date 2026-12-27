@@ -1,0 +1,27 @@
+{
+  "experiment": "codex-092-rua-aspire-api-ledger",
+  "protocol": "vla-diag-rua-roborsibench-aspire-api-ledger-v1",
+  "purpose": "Expose explicit ASPIRE API method usage without double-counting or emitting scores.",
+  "inputs": ["Codex-090 normalized receipt", "optional ASPIRE run tree"],
+  "method_sources": ["trace/events.jsonl", "trace/calls/*", "trace/model/turns.jsonl", "model-usage.json"],
+  "known_methods": [
+    "api.read", "api.action", "api.robot.plan_ee", "api.robot.plan_motion",
+    "api.model.open", "api.model.coding", "api.model.call", "api.model.request",
+    "api.model.request.attempt", "api.policy.record", "api.request.status",
+    "api.done", "api.give_up", "api.reset", "api.finish", "api.submit"
+  ],
+  "scores": {
+    "strict": null,
+    "strict20": null,
+    "relaxed": null,
+    "weak": null,
+    "owner": "independent VLA-Diag physical checker and CPU/no-render replay"
+  },
+  "boundaries": {
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "sealed_libero_object_7_9": "fail closed"
+  }
+}
