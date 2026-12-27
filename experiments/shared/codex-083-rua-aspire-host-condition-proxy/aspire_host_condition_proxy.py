@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - the runtime dependency is declared by 
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-host-condition-proxy-v1"
 EXPERIMENT = "codex-083-rua-aspire-host-condition-proxy"
-ADAPTER_REVISION = "c083003"
+ADAPTER_REVISION = "c083004"
 DOC_URL = "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
 SUPPORTED_CONDITIONS = frozenset({
     "clean",
@@ -325,7 +325,7 @@ class ConditionConfig:
     def validate(self) -> "ConditionConfig":
         _need(self.condition_id in SUPPORTED_CONDITIONS or self.condition_id in ALIASES,
               f"unsupported host proxy condition: {self.condition_id}")
-        _need(isinstance(self.seed, int) and self.seed >= 0, "seed must be non-negative")
+        _need(type(self.seed) is int and self.seed >= 0, "seed must be non-negative")
         _need(bool(self.paired_clean_id.strip()), "paired_clean_id must be non-empty")
         _need(self.condition_id == "clean" or self.hidden_from_policy is True,
               "non-clean condition labels must be hidden from policy")
@@ -466,8 +466,7 @@ class _RobotProxy:
 
     def get_state(self, *args: Any, **kwargs: Any) -> Any:
         raw = self._robot.get_state(*args, **kwargs)
-        self._owner._recorder.record("robot.get_state", before=raw, after=raw)
-        return raw
+        return self._owner._read_state(raw, "robot.get_state")
 
     def move_joints(self, *args: Any, **kwargs: Any) -> Any:
         return self._owner._call_action(
@@ -491,6 +490,7 @@ class AspireConditionProxy:
         self._recorder = recorder
         self._sleep = sleep
         self._last_action: Any = None
+        self._last_method: str | None = None
         self._stale_remaining = 0
         self._observation_count = 0
         self._action_count = 0
@@ -503,7 +503,17 @@ class AspireConditionProxy:
         return getattr(self._api, name)
 
     def get_observation(self, *args: Any, **kwargs: Any) -> Any:
-        raw = self._api.get_observation(*args, **kwargs)
+        return self._observe(self._api.get_observation(*args, **kwargs), "get_observation")
+
+    def get_robot_state(self, *args: Any, **kwargs: Any) -> Any:
+        return self._read_state(self._api.get_robot_state(*args, **kwargs), "get_robot_state")
+
+    def _read_state(self, raw: Any, name: str) -> Any:
+        state = self._state(raw)
+        self._recorder.record(name, before=raw, after=state)
+        return state
+
+    def _observe(self, raw: Any, source: str) -> Any:
         transformed = raw
         condition = self._config.canonical_condition
         if condition == "vision_occlusion":
@@ -511,8 +521,12 @@ class AspireConditionProxy:
         elif condition in {"vision_gaussian_noise", "vision_brightness", "vision_compression"}:
             transformed = self._transform_vision(raw)
         elif condition in {"proprio_joint_state_noise", "proprio_missing"}:
-            transformed = self._transform_proprio(raw)
+            transformed = _copy_with(raw, robot_state=self._state(raw.robot_state))
+        elif condition.startswith("language_") and getattr(raw, "task_context", None) is not None:
+            transformed = _copy_with(raw, task_context=_copy_with(
+                raw.task_context, language=self._config.language_override))
         self._recorder.record("observation", before=raw, after=transformed, details={
+            "source": source,
             "observation_index": self._observation_count,
             "canonical_condition": condition,
         })
@@ -537,6 +551,14 @@ class AspireConditionProxy:
         _need(callable(underlying), "wrapped API does not expose callable step")
         return self._call_action("step", underlying, *args, **kwargs)
 
+    def execute_trajectory(self, *args: Any, **kwargs: Any) -> Any:
+        # A batched trajectory is not a single control tick. Never silently
+        # bypass an action intervention or perturb a trajectory as one command.
+        if self._config.canonical_condition in {"action_delay", "output_stale_action",
+                                                "execution_action_noise", "execution_action_dropout"}:
+            raise ProxyError("trajectory intervention needs a per-tick simulator hook")
+        return self._call_action("execute_trajectory", self._api.execute_trajectory, *args, **kwargs)
+
     def _call_action(self, name: str, fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         before = {"args": args, "kwargs": kwargs}
         forwarded_args = args
@@ -544,11 +566,13 @@ class AspireConditionProxy:
         condition = self._config.canonical_condition
         self._action_count += 1
         dropped = False
+        reused = False
         if condition == "action_delay" and self._config.action_delay_s > 0.0:
             self._sleep(self._config.action_delay_s)
         if condition in {"action_delay", "output_stale_action"} and self._config.stale_action_steps > 0:
             if self._stale_remaining > 0 and self._last_action is not None:
                 forwarded_args, forwarded_kwargs = self._last_action
+                reused = True
                 self._stale_remaining -= 1
             else:
                 self._last_action = (args, dict(kwargs))
@@ -564,21 +588,29 @@ class AspireConditionProxy:
         elif condition == "execution_action_dropout":
             if self._action_count % self._config.action_dropout_every == 0 and self._last_action is not None:
                 forwarded_args, forwarded_kwargs = self._last_action
-                dropped = True
+                reused = dropped = True
+        if reused and self._last_method != name:
+            raise ProxyError("cannot hold an action across incompatible API methods")
+        forwarded = {"args": forwarded_args, "kwargs": forwarded_kwargs}
         result = fn(*forwarded_args, **forwarded_kwargs)
+        self._last_method = name
         self._last_action = (forwarded_args, dict(forwarded_kwargs))
         self._recorder.record(
             name,
             before=before,
-            after=result,
+            after=forwarded,
             details={
                 "delay_s": self._config.action_delay_s,
                 "stale_remaining": self._stale_remaining,
-                "forwarded_previous_action": forwarded_args is not args or forwarded_kwargs is not kwargs,
+                "forwarded_previous_action": reused,
                 "dropped": dropped,
                 "action_count": self._action_count,
             },
         )
+        for field in ("observation", "final_observation"):
+            observation = getattr(result, field, None)
+            if observation is not None:
+                result = _copy_with(result, **{field: self._observe(observation, name + "." + field)})
         return result
 
     def _transform_vision(self, observation: Any) -> Any:
@@ -594,8 +626,9 @@ class AspireConditionProxy:
             )
         return _copy_with(observation, cameras=transformed_cameras)
 
-    def _transform_proprio(self, observation: Any) -> Any:
-        state = getattr(observation, "robot_state", None)
+    def _state(self, state: Any) -> Any:
+        if self._config.canonical_condition not in {"proprio_missing", "proprio_joint_state_noise"}:
+            return state
         _need(state is not None, "observation has no robot_state for proprioception condition")
         updates: dict[str, Any] = {}
         rng = np.random.default_rng(self._config.seed * 1000003 + self._observation_count + 211) if np is not None else None
@@ -606,7 +639,7 @@ class AspireConditionProxy:
         else:
             for channel in self._config.missing_channels:
                 updates[channel] = _zero_fill(getattr(state, channel))
-        return _copy_with(observation, robot_state=_copy_with(state, **updates))
+        return _copy_with(state, **updates)
 
     def _occlude_observation(self, observation: Any) -> Any:
         cameras = getattr(observation, "cameras", None)
@@ -623,7 +656,9 @@ class AspireConditionProxy:
 
 
 def wrap_api(api: Any, config: ConditionConfig, receipt_dir: Path) -> tuple[AspireConditionProxy, ConditionRecorder]:
-    """Wrap an ASPIRE API instance and create its host-side recorder."""
+    """Wrap a leaf API or the adapter BEFORE constructing an upstream CapApi."""
+    _need(not any(c.__module__ == "cap_harness.api" and c.__name__ == "CapApi" for c in type(api).__mro__),
+          "wrap the EnvironmentAdapter before CapApi; composed tools otherwise read pristine inputs")
     recorder = ConditionRecorder(config, receipt_dir=receipt_dir)
     return AspireConditionProxy(api, config, recorder), recorder
 

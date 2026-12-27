@@ -8,7 +8,7 @@ import aspire_diagnostic_card as card
 
 class AspireDiagnosticCardTests(unittest.TestCase):
     def _receipt(self, *, protocol="transfer", phase="exam", condition=True, status="ready_for_vla_diag_scoring"):
-        return {
+        receipt = {
             "protocol": "vla-diag-rua-roborsibench-aspire-run-evidence-normalizer-v1",
             "experiment": "codex-090-rua-aspire-run-evidence-normalizer",
             "run_identity": {
@@ -41,8 +41,9 @@ class AspireDiagnosticCardTests(unittest.TestCase):
             "physical_trials": 0,
             "model_scores": 0,
             "sealed_holdout_touched": False,
-            "receipt_sha256": "receipt-sha",
         }
+        receipt["receipt_sha256"] = card.digest(receipt)
+        return receipt
 
     def test_process_observations_and_exposure_are_standardized_without_scores(self):
         receipt = self._receipt()
@@ -138,6 +139,18 @@ class AspireDiagnosticCardTests(unittest.TestCase):
         self.assertFalse(out["condition"]["receipt_present"])
         self.assertTrue(any("trace" in item for item in out["errors"]))
         self.assertTrue(any("condition" in item for item in out["errors"]))
+
+    def test_transfer_is_not_itself_an_exam_and_skill_text_is_not_reuse(self):
+        for phase, level in (("playground", "playground"), (None, "unknown")):
+            out = card.build_card(self._receipt(phase=phase), [{"event": "frozen_manifest", "skill_id": "pick"}])
+            self.assertEqual(out["identity"]["exposure_level"], level)
+            self.assertFalse(out["evidence_gates"]["candidate_score_eligible"])
+            self.assertEqual(out["process_observations"]["declared_reused_skill_ids"], [])
+            self.assertIsNone(out["process_observations"]["frozen_skill_execution_verified"])
+        bad = self._receipt()
+        bad["run_identity"]["seed"] = 1
+        with self.assertRaises(card.CardError):
+            card.build_card(bad)
 
     def test_mutation_is_detected(self):
         out = card.build_card(self._receipt(), [])

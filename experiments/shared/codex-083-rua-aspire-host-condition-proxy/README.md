@@ -1,4 +1,4 @@
-# Codex 083 · ASPIRE host condition proxy
+# Codex 083 路 ASPIRE host condition proxy
 
 This package turns the host-owned condition contract into an executable seam for
 RoboRSIBench/ASPIRE. It is intentionally independent of the private
@@ -40,8 +40,10 @@ config = ConditionConfig(
     seed=0,
     paired_clean_id="aspire-transfer-supermarket-B1-seed0-clean",
 )
-wrapped_api, recorder = wrap_api(api, config, receipt_dir=run_dir / "vla_diag")
-# Pass wrapped_api to the Worker/runtime boundary, not the original api.
+# Intercept the environment adapter BEFORE CapApi composes higher-level tools.
+wrapped, recorder = wrap_api(env_adapter, config, receipt_dir=run_dir / "vla_diag")
+worker_api = CapApi(wrapped, segmentation_provider=segmentation_provider)
+# Keep adapter and recorder on the host. Only expose allowed RPCs to the Worker.
 # After the run:
 receipt_path, events_path = recorder.write(run_dir / "vla_diag")
 ```
@@ -65,3 +67,10 @@ python experiments/shared/codex-083-rua-aspire-host-condition-proxy/aspire_host_
   --condition-id vision_occlusion --seed 0 `
   --paired-clean-id aspire-transfer-supermarket-B1-seed0-clean
 ```
+
+See Codex 097 for the regression with the pinned `cap_harness.api.CapApi`.
+Wrapping a constructed `CapApi` is refused: its composed tool calls can still
+see unmodified pixels. `c083004` hashes the requested and *forwarded* command,
+not the simulator response. Batched `execute_trajectory` under action faults
+requires a per-tick host hook; it is refused, not passed through as perturbed.
+This wrapper is not an isolation sandbox; keep the host object out of policy code.

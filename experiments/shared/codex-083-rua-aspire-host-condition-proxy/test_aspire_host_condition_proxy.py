@@ -107,6 +107,25 @@ class HostConditionProxyTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def test_observation_returned_by_step_and_trajectory_is_transformed(self):
+        @dataclass(frozen=True)
+        class Response:
+            observation: object = None
+            final_observation: object = None
+        api = FakeApi()
+        api.step = lambda cmd: Response(observation=api.get_observation())
+        api.execute_trajectory = lambda path: Response(final_observation=api.get_observation())
+        config = proxy.ConditionConfig("vision_occlusion", 0, "clean-0")
+        wrapped, recorder = proxy.wrap_api(api, config, self.out)
+        for result in [wrapped.step(1).observation, wrapped.execute_trajectory(2).final_observation]:
+            self.assertTrue((result.cameras["agentview"].rgb == 0).any())
+        for event in recorder.events[::2]:
+            self.assertFalse(event["details"]["forwarded_previous_action"])
+            self.assertEqual(event["before_sha256"], event["after_sha256"])
+        wrapped, _ = proxy.wrap_api(api, proxy.ConditionConfig("execution_action_noise", 0, "clean-0"), self.out)
+        with self.assertRaises(proxy.ProxyError):
+            wrapped.execute_trajectory(2)
+
     def test_vision_occlusion_changes_rgb_only_and_records_event(self):
         api = FakeApi()
         config = proxy.ConditionConfig(

@@ -25,20 +25,15 @@ class AspireRunEvidenceNormalizerTests(unittest.TestCase):
             encoding="utf-8",
         )
         (root / "behavior" / "frozen-manifest.sha256").write_text("abc  skill.py\n", encoding="utf-8")
-        condition = root.parent / "condition.json"
-        condition.write_text(
-            json.dumps({
-                "condition_id": "clean",
-                "seed": 0,
-                "paired_clean_id": "clean-seed-0",
-                "hidden_from_policy": True,
-            }),
-            encoding="utf-8",
-        )
+        recorder = n.host.ConditionRecorder(n.host.ConditionConfig("clean", 0, "clean-seed-0"))
+        recorder.record("observation", before="rgb", after="rgb")
+        condition, _ = recorder.write(root.parent)
+        binding = n.normalize_run(root, condition_receipt=condition)["episode_binding_sha256"]
         checker = root.parent / "checker.json"
-        checker.write_text(json.dumps({"status": "passed"}), encoding="utf-8")
         replay = root.parent / "replay.json"
-        replay.write_text(json.dumps({"status": "passed"}), encoding="utf-8")
+        for file, gate in [(checker, "independent_physical_checker"), (replay, "cpu_no_render_replay")]:
+            file.write_text(json.dumps({"gate": gate, "status": "passed", "episode_binding_sha256": binding,
+                                        "trace_sha256": "a" * 64}), encoding="utf-8")
         return condition, checker, replay, root
 
     def test_aspire_artifacts_are_normalized_without_importing_official_score(self):
@@ -70,13 +65,9 @@ class AspireRunEvidenceNormalizerTests(unittest.TestCase):
             receipt = n.normalize_run(run)
             self.assertEqual(receipt["status"], "evidence_incomplete")
             self.assertIn("host condition receipt missing", receipt["errors"])
-            condition = Path(tmp) / "condition.json"
-            condition.write_text(json.dumps({
-                "condition_id": "vision_occlusion",
-                "seed": 0,
-                "paired_clean_id": "clean-seed-0",
-                "hidden_from_policy": True,
-            }), encoding="utf-8")
+            recorder = n.host.ConditionRecorder(n.host.ConditionConfig("vision_occlusion", 0, "clean-seed-0"))
+            recorder.record("observation", before="rgb", after="masked")
+            condition, _ = recorder.write(Path(tmp))
             receipt = n.normalize_run(run, condition_receipt=condition)
             self.assertEqual(receipt["status"], "ready_for_independent_checker")
             self.assertFalse(receipt["independent_gates"]["candidate_score_eligible"])
@@ -89,6 +80,42 @@ class AspireRunEvidenceNormalizerTests(unittest.TestCase):
             self.assertTrue(receipt["sealed_holdout_touched"])
             self.assertTrue(receipt["sealed_holdout_hits"])
             self.assertFalse(receipt["independent_gates"]["candidate_score_eligible"])
+
+    def test_playground_seed_swap_empty_events_and_no_op_cannot_enter_exam(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            condition, checker, replay, run = self._write_run(Path(tmp) / "run")
+            def check():
+                result = n.normalize_run(run, condition_receipt=condition, checker_receipt=checker, replay_receipt=replay)
+                n.validate_receipt(result)
+                self.assertFalse(result["independent_gates"]["candidate_score_eligible"])
+                return result["status"]
+            plan = json.loads((run / "plan.json").read_bytes())
+            for change, status in [({"phase":"playground"}, "exposure_only"), ({"seed":1}, "evidence_incomplete"),
+                                   ({"phase":None}, "evidence_incomplete"), ({"extra":[{"seed":1}]}, "evidence_incomplete")]:
+                (run / "plan.json").write_text(json.dumps({**plan, **change}))
+                self.assertEqual(check(), status)
+            (run / "plan.json").write_text(json.dumps(plan))
+            r = n.host.ConditionRecorder(n.host.ConditionConfig("vision_occlusion", 0, "clean-seed-0"))
+            r.write(Path(tmp))
+            self.assertEqual(check(), "evidence_incomplete")
+            r.record("observation", before="black", after="black")
+            r.write(Path(tmp))
+            self.assertEqual(check(), "evidence_incomplete")
+            r.record("observation", before="rgb", after="black")
+            _, log = r.write(Path(tmp))
+            self.assertEqual(check(), "ready_for_independent_checker")  # stale checker binding
+            log.write_text("[]")
+            self.assertEqual(check(), "evidence_incomplete")
+
+    def test_independent_receipts_cannot_be_swapped_or_rebound_to_another_trace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cond, checker, replay, run = self._write_run(Path(tmp) / "run")
+            swapped = n.normalize_run(run, condition_receipt=cond, checker_receipt=checker, replay_receipt=checker)
+            self.assertFalse(swapped["independent_gates"]["candidate_score_eligible"])
+            raw = json.loads(replay.read_bytes())
+            replay.write_text(json.dumps(dict(raw, trace_sha256="b"*64)))
+            result = n.normalize_run(run, condition_receipt=cond, checker_receipt=checker, replay_receipt=replay)
+            self.assertEqual(result["status"], "rejected")
 
     def test_digest_detects_mutation(self):
         with tempfile.TemporaryDirectory() as tmp:

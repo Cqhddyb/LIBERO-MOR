@@ -230,7 +230,12 @@ def _trace_summary(trace: Any) -> dict[str, Any]:
         "action_events_observed": max(action_events, len(steps)),
         "verification_events_observed": verification_events,
         "recovery_events_observed": recovery_events,
-        "skill_events_observed": skill_events,
+        "skill_events_observed": skill_events if events else None,
+        # A manifest, a prompt or the word 'skill' is not evidence of invocation.
+        "declared_reused_skill_ids": sorted({e["skill_id"] for e in events
+            if e.get("kind", e.get("event")) == "skill_reuse" and isinstance(e.get("skill_id"), str)
+            and e["skill_id"].strip()}) if events else None,
+        "frozen_skill_execution_verified": None,
         "completion_events_observed": completion_events,
         "explicit_stage_tags": explicit_stage_tags,
         "run_status": run.get("status"),
@@ -248,12 +253,10 @@ def _trace_summary(trace: Any) -> dict[str, Any]:
 def _derive_exposure_level(identity: Mapping[str, Any]) -> str:
     protocol = _string(identity.get("protocol"))
     phase = _string(identity.get("phase"))
-    if protocol == "transfer" or "transfer" in phase:
-        return "transfer_exam"
     if phase == "playground" or "practice" in phase:
         return "playground"
-    if phase == "exam":
-        return "exam"
+    if phase == "exam" and protocol in {"direct", "zero-shot", "transfer"}:
+        return "transfer_exam" if protocol == "transfer" else "exam"
     return "unknown"
 
 
@@ -264,7 +267,7 @@ def _condition_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
         "paired_clean_id": condition.get("paired_clean_id"),
         "seed": condition.get("seed"),
         "hidden_from_policy": condition.get("hidden_from_policy"),
-        "receipt_present": bool(condition),
+        "receipt_present": condition.get("present", bool(condition)) is True,
     }
 
 
@@ -272,11 +275,14 @@ def _gate_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
     gates = _mapping(receipt.get("independent_gates"))
     checker = _mapping(gates.get("physical_checker"))
     replay = _mapping(gates.get("cpu_no_render_replay"))
-    candidate = bool(gates.get("candidate_score_eligible"))
+    candidate = (gates.get("candidate_score_eligible") is True and checker.get("passed") is True
+                 and replay.get("passed") is True and checker.get("trace_sha256") is not None
+                 and checker.get("trace_sha256") == replay.get("trace_sha256")
+                 and _mapping(receipt.get("condition")).get("valid") is True)
     status = _string(receipt.get("status"))
     return {
         "normalizer_status": receipt.get("status"),
-        "condition_receipt_present": bool(receipt.get("condition")),
+        "condition_receipt_present": _condition_summary(receipt)["receipt_present"],
         "physical_checker_passed": checker.get("passed") is True,
         "cpu_no_render_replay_passed": replay.get("passed") is True,
         "candidate_score_eligible": candidate and status == "ready_for_vla_diag_scoring",
@@ -285,6 +291,8 @@ def _gate_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def build_card(receipt: Mapping[str, Any], trace: Any | None = None, run_root: str | Path | None = None) -> dict[str, Any]:
+    _need(receipt.get("receipt_sha256") == digest({k: v for k, v in receipt.items() if k != "receipt_sha256"}),
+          "normalized receipt digest drift")
     _need(receipt.get("protocol") == NORMALIZER_PROTOCOL, "input is not a Codex-090 ASPIRE receipt")
     _need(receipt.get("score_boundary") == SCORE_BOUNDARY, "input score boundary drift")
     _need(receipt.get("physical_trials") == 0, "input receipt already emitted physical trials")
@@ -355,6 +363,9 @@ def build_card(receipt: Mapping[str, Any], trace: Any | None = None, run_root: s
         "errors": [],
     }
 
+    if exposure_level == "unknown":
+        card["evidence_gates"]["candidate_score_eligible"] = False
+        card["errors"].append("explicit Exam required")
     if exposure_level == "playground":
         card["evidence_gates"]["candidate_score_eligible"] = False
         card["errors"].append("Playground is exposure evidence, never a score-eligible exam")

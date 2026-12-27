@@ -1,0 +1,43 @@
+{
+  "adapter_level_checks": [
+    {
+      "candidate_score_eligible": false,
+      "changes": 0,
+      "condition": "clean",
+      "host_events": 10
+    },
+    {
+      "candidate_score_eligible": false,
+      "changes": 4,
+      "condition": "vision_occlusion",
+      "host_events": 10
+    },
+    {
+      "candidate_score_eligible": false,
+      "changes": 7,
+      "condition": "proprio_missing",
+      "host_events": 10
+    },
+    {
+      "candidate_score_eligible": false,
+      "changes": 5,
+      "condition": "language_paraphrase",
+      "host_events": 10
+    },
+    {
+      "candidate_score_eligible": false,
+      "changes": 1,
+      "condition": "execution_action_noise",
+      "host_events": 7
+    }
+  ],
+  "experiment": "codex-097-rua-aspire-cap-boundary",
+  "inputs": "synthetic; pinned CapApi / contracts; fixture environment and segmentation provider",
+  "model_calls": 0,
+  "model_scores": 0,
+  "outer_wrapper_leaked_rgb": true,
+  "physical_trials": 0,
+  "real_worker_tested": false,
+  "upstream": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+  "upstream_tree": "bb6d73d5ff854b6bf809e0b035a138a00362eb3b"
+}

@@ -15,7 +15,11 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import sys
 from typing import Any, Iterable, Mapping, Sequence
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codex-083-rua-aspire-host-condition-proxy"))
+import aspire_host_condition_proxy as host
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-run-evidence-normalizer-v1"
 EXPERIMENT = "codex-090-rua-aspire-run-evidence-normalizer"
@@ -70,9 +74,6 @@ def _relative(path: Path, root: Path) -> str:
 
 
 def _find_unique(root: Path, name: str) -> tuple[Path | None, list[str]]:
-    direct = root / name
-    if direct.is_file():
-        return direct, []
     candidates = sorted(p for p in root.rglob(name) if p.is_file())
     if not candidates:
         return None, []
@@ -82,9 +83,6 @@ def _find_unique(root: Path, name: str) -> tuple[Path | None, list[str]]:
 
 
 def _find_manifest(root: Path) -> tuple[Path | None, list[str]]:
-    direct = root / MANIFEST_RELATIVE
-    if direct.is_file():
-        return direct, []
     candidates = sorted(p for p in root.rglob("frozen-manifest.sha256") if p.is_file())
     if not candidates:
         return None, []
@@ -165,6 +163,16 @@ def extract_run_identity(plan: Mapping[str, Any], *, expected: Mapping[str, Any]
         "target": target,
         "seed": seed,
     }
+    _need(protocol in ("transfer", "direct", "zero-shot"), "unknown protocol")
+    _need(identity["phase"] in ("playground", "exam"), "explicit phase required")
+    _need(all(isinstance(x, str) and x.strip() for x in (scene, target)), "scene/target missing")
+    _need(type(seed) is int and seed >= 0, "explicit episode seed required")
+    # A multi-episode plan is not the plan of its first listed trial.
+    for _, node in _walk_mappings(plan):
+        for field in ("phase", "protocol", "target", "seed", "scene"):
+            if field in node:
+                found = _normalize_protocol(node[field]) if field == "protocol" else str(node[field]).lower()
+                _need(found == str(identity[field]).lower(), f"conflicting {field} in plan; export one episode")
     if expected:
         for key, expected_value in expected.items():
             if expected_value is None:
@@ -220,36 +228,81 @@ def _condition_receipt(path: Path | None) -> dict[str, Any]:
     condition_id = raw.get("condition_id", raw.get("condition"))
     if not isinstance(condition_id, str) or not condition_id:
         errors.append("condition_id missing")
-    if not isinstance(raw.get("seed"), int):
+    if type(raw.get("seed")) is not int:
         errors.append("seed must be an integer")
     if not isinstance(raw.get("paired_clean_id"), str) or not raw.get("paired_clean_id"):
         errors.append("paired_clean_id missing")
-    if raw.get("hidden_from_policy") is not True and raw.get("condition_labels_hidden_from_policy") is not True:
+    hidden = raw.get("condition_hidden_from_policy") is True
+    if not hidden or any(raw.get(k, True) is not True for k in ("hidden_from_policy", "condition_labels_hidden_from_policy")):
         errors.append("condition label is not explicitly hidden from policy")
+    changed = None
+    try:
+        host.validate_receipt(raw)
+        _need(raw.get("adapter_revision") == host.ADAPTER_REVISION, "unsupported action evidence format")
+        _need(raw.get("event_log") == "condition-events.json", "expected sibling event log")
+        events = _load_json(path.with_name("condition-events.json"))
+        _need(isinstance(events, list) and events and len(events) == raw.get("event_count") and
+              host.digest(events) == raw.get("events_sha256"), "empty or changed host event log")
+        _need(all(isinstance(e, Mapping) and e.get("event_index") == i for i, e in enumerate(events)),
+              "host event sequence mismatch")
+        cond = raw.get("canonical_condition")
+        _need(cond in host.PROXY_IMPLEMENTED and host.ALIASES.get(condition_id, condition_id) == cond,
+              "condition mismatch")
+        _need(all(isinstance(e.get("details"), Mapping) and
+                  all(re.fullmatch(r"[0-9a-f]{64}", str(e.get(k))) for k in ("before_sha256", "after_sha256"))
+                  for e in events), "invalid host event evidence")
+
+        def differs(e):
+            return e["before_sha256"] != e["after_sha256"]
+
+        if cond == "clean":
+            _need(any(e["event"] == "observation" for e in events) and not any(map(differs, events)),
+                  "clean observation missing or modified")
+            changed = 0
+        else:
+            if cond.startswith("vision_"):
+                sources = {"observation"}
+            elif cond.startswith("language_"):
+                sources = {"task_context", "observation"}
+            elif cond.startswith("proprio_"):
+                sources = {"get_robot_state", "robot.get_state", "observation"}
+            else:
+                sources = {"action", "step", "robot.move_joints"}
+            changed = sum(1 for e in events if e["event"] in sources and differs(e))
+            delayed = cond == "action_delay" and any(e["event"] in sources and
+                       e["details"].get("delay_s", 0) > 0 for e in events)
+            _need(changed or delayed, "intervention not observed (no-op)")
+    except (host.ProxyError, NormalizationError, KeyError, TypeError, ValueError) as exc:
+        errors.append(str(exc))
     return {
         "present": True,
         "valid": not errors,
         "condition_id": condition_id,
         "seed": raw.get("seed"),
         "paired_clean_id": raw.get("paired_clean_id"),
-        "hidden_from_policy": raw.get("hidden_from_policy", raw.get("condition_labels_hidden_from_policy")),
+        "hidden_from_policy": hidden,
+        "events_sha256": raw.get("events_sha256"),
+        "changed_events": changed,
         "receipt_sha256": file_digest(path),
         "relative_path": str(path),
         "errors": errors,
     }
 
 
-def _gate_receipt(path: Path | None, *, gate: str) -> dict[str, Any]:
+def _gate_receipt(path: Path | None, *, gate: str, binding: str) -> dict[str, Any]:
     if path is None:
         return {"present": False, "passed": False, "gate": gate, "errors": [f"{gate} receipt missing"]}
     raw = _load_json(path)
     if not isinstance(raw, Mapping):
         return {"present": True, "passed": False, "gate": gate, "errors": [f"{gate} receipt must be an object"]}
     status = str(raw.get("status", raw.get("result", ""))).lower()
-    passed = status in {"pass", "passed", "ok", "valid", "success", "complete", "completed"} or raw.get("passed") is True
+    passed = (status == "passed" and raw.get("passed", True) is True and raw.get("gate") == gate
+              and raw.get("episode_binding_sha256") == binding
+              and bool(re.fullmatch(r"[0-9a-f]{64}", str(raw.get("trace_sha256")))))
     return {
         "present": True,
         "passed": passed,
+        "trace_sha256": raw.get("trace_sha256"),
         "gate": gate,
         "status": raw.get("status", raw.get("result")),
         "receipt_sha256": file_digest(path),
@@ -288,8 +341,6 @@ def normalize_run(
     for name in REQUIRED_ARTIFACTS:
         if artifacts[name] is None:
             errors.append(f"required artifact missing: {name}")
-    if artifacts[MANIFEST_RELATIVE] is None:
-        errors.append(f"required artifact missing: {MANIFEST_RELATIVE}")
 
     loaded: dict[str, Any] = {}
     for name in REQUIRED_ARTIFACTS:
@@ -328,17 +379,29 @@ def normalize_run(
     if not condition_receipt:
         errors.append("host condition receipt missing")
 
+    if condition_receipt and condition.get("seed") != identity["seed"]:
+        errors.append("host and plan seeds differ")
+    if identity["phase"] == "exam" and identity["protocol"] in ("direct", "transfer"):
+        if manifest is None or not manifest.read_bytes().strip():
+            errors.append(f"required artifact missing or empty: {MANIFEST_RELATIVE}")
+    binding = digest({"identity": identity, "host_receipt": condition.get("receipt_sha256"),
+                      "artifacts": {k: file_digest(v) for k, v in artifacts.items() if v is not None}})
     official = _official_declarations(loaded.get("report.json", {}))
     usage = _model_usage_summary(loaded.get("model-usage.json", {}))
-    checker = _gate_receipt(Path(checker_receipt).expanduser().resolve() if checker_receipt else None, gate="independent_physical_checker")
-    replay = _gate_receipt(Path(replay_receipt).expanduser().resolve() if replay_receipt else None, gate="cpu_no_render_replay")
+    checker = _gate_receipt(Path(checker_receipt).expanduser().resolve() if checker_receipt else None, gate="independent_physical_checker", binding=binding)
+    replay = _gate_receipt(Path(replay_receipt).expanduser().resolve() if replay_receipt else None, gate="cpu_no_render_replay", binding=binding)
 
     if sealed_hits:
         status = "rejected"
     elif errors:
         status = "evidence_incomplete"
+    elif identity["phase"] != "exam":
+        status = "exposure_only"
     elif not (checker["passed"] and replay["passed"]):
         status = "ready_for_independent_checker"
+    elif checker["trace_sha256"] != replay["trace_sha256"]:
+        errors.append("checker and replay refer to different traces")
+        status = "rejected"
     else:
         status = "ready_for_vla_diag_scoring"
 
@@ -359,6 +422,7 @@ def normalize_run(
         "run_root": str(root),
         "status": status,
         "run_identity": identity,
+        "episode_binding_sha256": binding,
         "artifact_inventory": inventory,
         "condition": condition,
         "official_evidence": {
@@ -394,7 +458,7 @@ def validate_receipt(receipt: Mapping[str, Any]) -> bool:
     _need(isinstance(observed, str), "receipt_sha256 missing")
     expected = digest({key: value for key, value in receipt.items() if key != "receipt_sha256"})
     _need(observed == expected, "receipt digest drift")
-    _need(receipt.get("status") in {"rejected", "evidence_incomplete", "ready_for_independent_checker", "ready_for_vla_diag_scoring"}, "invalid status")
+    _need(receipt.get("status") in {"rejected", "exposure_only", "evidence_incomplete", "ready_for_independent_checker", "ready_for_vla_diag_scoring"}, "invalid status")
     return True
 
 

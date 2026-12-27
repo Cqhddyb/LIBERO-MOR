@@ -89,3 +89,20 @@ python -m unittest discover `
   -s experiments/shared/codex-090-rua-aspire-run-evidence-normalizer `
   -p "test_*.py" -v
 ```
+## Codex 097 hardening
+
+Pass the unedited Codex 083 `c083004` receipt alongside its sibling
+`condition-events.json`. A bare condition name, empty events, a mismatched
+seed, stale hashes or a no-op are not evidence of delivery. Use one episode
+per directory, not a root containing several seeds/phases. A Transfer
+Playground is exposure only. A frozen manifest is required for Direct and
+Transfer Exams; its presence is **not** proof a skill ran.
+
+Run first without checker/replay to obtain `episode_binding_sha256` over the
+identity, host receipt and official artifact digests. Both independent VLA-Diag
+sidecars must then include this binding, a matching `trace_sha256` (the actual
+trajectory they checked), `status: passed` and distinct `gate` values
+`independent_physical_checker` and `cpu_no_render_replay`. These are **our**
+fields, not a claim about the private plugin schema. They bind receipts, not
+proof of true execution: separately require the live worker, service health,
+trace verification and matched pairs before reporting results.
