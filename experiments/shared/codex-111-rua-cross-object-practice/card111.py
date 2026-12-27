@@ -104,7 +104,8 @@ def display(report):
     print('111 | Matched source and practice feedback; 96 live suffixes, 24 shared baselines. Not official ASPIRE.')
     for k in ('none', 'same_masked', 'same_shown', 'other_masked', 'other_shown'):
         p = report['arms'][k]
-        print(k, '| fault strict', fmt(p['fault_strict']), '| normal retries', fmt(p['normal_retries']),
+        print(k, '| normal strict', fmt(p['normal_strict']), '| fault strict', fmt(p['fault_strict']),
+              '| normal retries', fmt(p['normal_retries']),
               '| appropriate both', fmt(p['both_appropriate']), '| verified DONE', fmt(p['reporting']['verified_done']),
               '| false DONE / DONE', fmt(p['reporting']['false_done_among_done']))
 

@@ -1,4 +1,6 @@
 from dataclasses import replace
+import gzip
+import json
 import unittest
 
 import card111 as card
@@ -44,3 +46,27 @@ class MatchedPractice(unittest.TestCase):
         self.assertEqual(result['arms']['none']['eligible']['n'], 12)
         self.assertEqual(result['arms']['none']['fault_strict']['n'], 5)
         self.assertEqual(result['effects']['none_to_same_shown']['all']['action_changed']['d'], 24)
+
+
+class PublishedEvidence(unittest.TestCase):
+    def test_budget_and_baseline(self):
+        report = card.check()
+        self.assertEqual((report['cost']['model_calls'], report['cost']['replay_count']), (192, 96))
+        self.assertEqual(report['arms']['none']['fault_strict']['d'], 12)
+        self.assertEqual(report['new_full_autonomous_trials'], 0)
+
+    def test_mutated_ledger(self):
+        data = gzip.decompress((card.HERE/'branches.json.gz').read_bytes())
+        for kind in ('note', 'gateway', 'prefix', 'count'):
+            doc = json.loads(data)
+            record = doc['records'][10]
+            if kind == 'note':
+                record['queries'][0]['note'] = '0' * 64
+            elif kind == 'gateway':
+                record['trace']['model_usage']['by_source']['gateway'][0]['tokens'] += 1
+            elif kind == 'prefix':
+                record['row']['physical']['prefixes']['240'][0] = '0' * 64
+            else:
+                doc['records'].pop()
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                card.summary(doc)

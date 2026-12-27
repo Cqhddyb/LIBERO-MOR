@@ -193,6 +193,10 @@ def main():
     import card107
     card107.display(card107.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-111-rua-cross-object-practice'))
+    import card111
+    card111.display(card111.check())
+
 
 if __name__ == '__main__':
     main()
