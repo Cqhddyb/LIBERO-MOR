@@ -1,0 +1,10 @@
+{
+  "experiment": "codex-095-pi05-language-independent-checker",
+  "protocol": "first-hit-right-censoring-audit-v1",
+  "batches": ["063", "068"],
+  "fixed_horizon": "trace_steps == episode_length == source.max_steps",
+  "censored_outcomes": null,
+  "new_model_scores": 0,
+  "native_vla_leaderboard": false,
+  "official_score_imported": false
+}

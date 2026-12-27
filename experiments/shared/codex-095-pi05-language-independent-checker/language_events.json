@@ -1,0 +1,483 @@
+{
+  "results_sha256": "0937a46bb12adf9eda8bbf32c8c9f8985409d70dc3595e1539447d6c3727f71c",
+  "rows": [
+    {
+      "bddl_sha256": "491835cc2eb6956f7ce3d1ee4e266377116168fe453e6529fe105e3b0333635d",
+      "condition": "clean",
+      "goal_first": 249,
+      "goal_predicates": [
+        [
+          "turnon",
+          "flat_stove_1"
+        ],
+        [
+          "on",
+          "moka_pot_1",
+          "flat_stove_1_cook_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "35356e3e2d795054d8fbf5414aac5beec8c1adfe549adb61ced5bccd0316034e",
+      "trace_steps": 249,
+      "variant_id": "clean:vd2_dda64d0bda9eb1382206"
+    },
+    {
+      "bddl_sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8",
+      "condition": "clean",
+      "goal_first": 211,
+      "goal_predicates": [
+        [
+          "close",
+          "white_cabinet_1_bottom_region"
+        ],
+        [
+          "in",
+          "akita_black_bowl_1",
+          "white_cabinet_1_bottom_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "478560ed2d7a2a07cfde95fe44a24ea01f01ea62a51f3233d2dc2ae8f5ded4b8",
+      "trace_steps": 211,
+      "variant_id": "clean:vd2_f178e3fbb686f886b4cc"
+    },
+    {
+      "bddl_sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+      "condition": "clean",
+      "goal_first": 365,
+      "goal_predicates": [
+        [
+          "in",
+          "white_yellow_mug_1",
+          "microwave_1_heating_region"
+        ],
+        [
+          "close",
+          "microwave_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "e1c7e83231ac9c60d42a4e04d6ee54055e32c92cbc6b316f454709f642c36d03",
+      "trace_steps": 365,
+      "variant_id": "clean:vd2_7f86aa7aece2b38b4db4"
+    },
+    {
+      "bddl_sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b",
+      "condition": "clean",
+      "goal_first": 124,
+      "goal_predicates": [
+        [
+          "open",
+          "wooden_cabinet_1_middle_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "6f7e8b4dccc48b2bac6b01e144eac3fc5b585f58fa84c307c07392a4505079dc",
+      "trace_steps": 124,
+      "variant_id": "clean:vd2_88026de38bd59cf13349"
+    },
+    {
+      "bddl_sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+      "condition": "clean",
+      "goal_first": 176,
+      "goal_predicates": [
+        [
+          "in",
+          "akita_black_bowl_1",
+          "wooden_cabinet_1_top_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "b04544ac8e6b93e4e3050117de97af209ce6a6ccfd25da453a0c6b7c0a625c47",
+      "trace_steps": 176,
+      "variant_id": "clean:vd2_4f6e406b6a143509e82b"
+    },
+    {
+      "bddl_sha256": "26f22f8ad39a4b2b344b049115c45661a877fa0b4821fb78246725e7e87d8c0b",
+      "condition": "clean",
+      "goal_first": 125,
+      "goal_predicates": [
+        [
+          "on",
+          "plate_1",
+          "main_table_stove_front_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "c2a5e3f7e487650e3d24cdee565eb99ea504fc2d571f4ccc18e25701f0697697",
+      "trace_steps": 125,
+      "variant_id": "clean:vd2_8027a5bc59069303af5c"
+    },
+    {
+      "bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+      "condition": "clean",
+      "goal_first": 142,
+      "goal_predicates": [
+        [
+          "in",
+          "alphabet_soup_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "74a2ee8949c5717258db32d4ff46dd5e614c49b844002762fc06b0b2c38f92ef",
+      "trace_steps": 142,
+      "variant_id": "clean:vd2_f66a3c503a572f717550"
+    },
+    {
+      "bddl_sha256": "8a7e37b76fce5621e649e260dbcfcec7ce2f9a055ca09a4f1ebaf5ca74a739c2",
+      "condition": "clean",
+      "goal_first": 166,
+      "goal_predicates": [
+        [
+          "in",
+          "bbq_sauce_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "98a82ecf12cadf952c14d53b36d39de5cd933ba9d55aeb9fe167d9cd8c6574d1",
+      "trace_steps": 166,
+      "variant_id": "clean:vd2_3e19eb6bad87e2df6608"
+    },
+    {
+      "bddl_sha256": "5d8053b40ff33246fdbcc38548db84032c6bb647b4b88b6646d9cf6b73a5006c",
+      "condition": "clean",
+      "goal_first": 189,
+      "goal_predicates": [
+        [
+          "in",
+          "butter_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "bdc5b901f2badf930b421cc20cbd81d7f0006f65950b5cce0b2f0a1f15462773",
+      "trace_steps": 189,
+      "variant_id": "clean:vd2_3488f0b926f74ed4e0a2"
+    },
+    {
+      "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+      "condition": "clean",
+      "goal_first": 74,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "fad2d84294eb21d7c767f3b104bb65015af9b840cc089d2ef7ebea4b5add423c",
+      "trace_steps": 74,
+      "variant_id": "clean:vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "bddl_sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5",
+      "condition": "clean",
+      "goal_first": 90,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "0178bc91eb80dca0e1200fa3a7e6541207a33c28ea9a2c78b59bd773c2178760",
+      "trace_steps": 90,
+      "variant_id": "clean:vd2_e7172a67b66d033dd9d8"
+    },
+    {
+      "bddl_sha256": "4371189e11d9fd29bb548ab9a8adcd741bb0ce41bb66c612672d0e8cb29a52a9",
+      "condition": "clean",
+      "goal_first": 133,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "45e4652b936a8508fb54889ac24aaa22be82ef1953858015ec0736c9168ca402",
+      "trace_steps": 133,
+      "variant_id": "clean:vd2_e1804c7369fb8df7d618"
+    },
+    {
+      "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+      "condition": "perturbed",
+      "goal_first": 76,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "4e753e2619fb11d53ebebef27b482f516aa6b129e90398592bce2b98bba59969",
+      "trace_steps": 76,
+      "variant_id": "vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "bddl_sha256": "5d8053b40ff33246fdbcc38548db84032c6bb647b4b88b6646d9cf6b73a5006c",
+      "condition": "perturbed",
+      "goal_first": 171,
+      "goal_predicates": [
+        [
+          "in",
+          "butter_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "1094cb80fad9cb16ce1c178287aa92fd0ba2ef84f2b56bdacb09296d680c721b",
+      "trace_steps": 171,
+      "variant_id": "vd2_3488f0b926f74ed4e0a2"
+    },
+    {
+      "bddl_sha256": "8a7e37b76fce5621e649e260dbcfcec7ce2f9a055ca09a4f1ebaf5ca74a739c2",
+      "condition": "perturbed",
+      "goal_first": 132,
+      "goal_predicates": [
+        [
+          "in",
+          "bbq_sauce_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "d59aab01348642e9a604b18f1e750f5c71a249a1b969785e7a3d177bcb51d560",
+      "trace_steps": 132,
+      "variant_id": "vd2_3e19eb6bad87e2df6608"
+    },
+    {
+      "bddl_sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+      "condition": "perturbed",
+      "goal_first": 172,
+      "goal_predicates": [
+        [
+          "in",
+          "akita_black_bowl_1",
+          "wooden_cabinet_1_top_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "55702218b37f51648108991b1d91f460c0a494748c61e5ebe3c22ca2ca030eed",
+      "trace_steps": 172,
+      "variant_id": "vd2_4f6e406b6a143509e82b"
+    },
+    {
+      "bddl_sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+      "condition": "perturbed",
+      "goal_first": 285,
+      "goal_predicates": [
+        [
+          "in",
+          "white_yellow_mug_1",
+          "microwave_1_heating_region"
+        ],
+        [
+          "close",
+          "microwave_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "a5910025bf7798e4556d6fc65b6f4d2ddbecb397b5dfd959d9325fd3377a6abf",
+      "trace_steps": 285,
+      "variant_id": "vd2_7f86aa7aece2b38b4db4"
+    },
+    {
+      "bddl_sha256": "26f22f8ad39a4b2b344b049115c45661a877fa0b4821fb78246725e7e87d8c0b",
+      "condition": "perturbed",
+      "goal_first": 128,
+      "goal_predicates": [
+        [
+          "on",
+          "plate_1",
+          "main_table_stove_front_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "1db2b615afb0ab869e7e35512fd4c744f097c3587e8678b273159d1bacc5c942",
+      "trace_steps": 128,
+      "variant_id": "vd2_8027a5bc59069303af5c"
+    },
+    {
+      "bddl_sha256": "832ab48ec476807c767e8985666e295700f92d1f8daeae1c34eee1e75293769b",
+      "condition": "perturbed",
+      "goal_first": 125,
+      "goal_predicates": [
+        [
+          "open",
+          "wooden_cabinet_1_middle_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_goal",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "f56cddbe976512819f3230db40898d7100526b88af8f593579368abc3fa3ed11",
+      "trace_steps": 125,
+      "variant_id": "vd2_88026de38bd59cf13349"
+    },
+    {
+      "bddl_sha256": "491835cc2eb6956f7ce3d1ee4e266377116168fe453e6529fe105e3b0333635d",
+      "condition": "perturbed",
+      "goal_first": 234,
+      "goal_predicates": [
+        [
+          "turnon",
+          "flat_stove_1"
+        ],
+        [
+          "on",
+          "moka_pot_1",
+          "flat_stove_1_cook_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "1d1e050d5b87597494487520e72af6d43ace71265590e7102f3580fa578c2922",
+      "trace_steps": 234,
+      "variant_id": "vd2_dda64d0bda9eb1382206"
+    },
+    {
+      "bddl_sha256": "4371189e11d9fd29bb548ab9a8adcd741bb0ce41bb66c612672d0e8cb29a52a9",
+      "condition": "perturbed",
+      "goal_first": 134,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 2,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "302d2254130b6f919e660b83374e96b381153a9533990cd9378310e1ff9021c2",
+      "trace_steps": 134,
+      "variant_id": "vd2_e1804c7369fb8df7d618"
+    },
+    {
+      "bddl_sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5",
+      "condition": "perturbed",
+      "goal_first": 86,
+      "goal_predicates": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_spatial",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "ad71ff9d34968120f63333cded5a1a56d2661be83e0b15544dcd6df44f351dc7",
+      "trace_steps": 86,
+      "variant_id": "vd2_e7172a67b66d033dd9d8"
+    },
+    {
+      "bddl_sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8",
+      "condition": "perturbed",
+      "goal_first": 225,
+      "goal_predicates": [
+        [
+          "close",
+          "white_cabinet_1_bottom_region"
+        ],
+        [
+          "in",
+          "akita_black_bowl_1",
+          "white_cabinet_1_bottom_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_10",
+      "task_id": 1,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "5f2cbf4c9272ce42883c460846f3297d9abd8ae8ee757a3ed8be0499fbd396ec",
+      "trace_steps": 225,
+      "variant_id": "vd2_f178e3fbb686f886b4cc"
+    },
+    {
+      "bddl_sha256": "df088984da13131f8332ee0f13a7896c6a97afd02ee5007a42e8fc5e0893571e",
+      "condition": "perturbed",
+      "goal_first": 177,
+      "goal_predicates": [
+        [
+          "in",
+          "alphabet_soup_1",
+          "basket_1_contain_region"
+        ]
+      ],
+      "goal_true_frames": 1,
+      "suite": "libero_object",
+      "task_id": 0,
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "3f31966c8ce8b91e4b5c5fd381bb3f6a03310aaddbf517a06d46e0490fbbdfbb",
+      "trace_steps": 177,
+      "variant_id": "vd2_f66a3c503a572f717550"
+    }
+  ]
+}

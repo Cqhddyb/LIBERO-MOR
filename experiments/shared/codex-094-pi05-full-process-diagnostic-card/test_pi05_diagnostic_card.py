@@ -16,8 +16,8 @@ class Pi05DiagnosticCardTests(unittest.TestCase):
             "sealed_holdout_touched": False,
             "terminal_state_exact_rows": 2,
             "rows": [
-                {"variant_id": "a", "paired_variant_id": "a", "suite": "libero_object", "condition": "clean", "task_name": "x", "goal_first": 3, "first_grasp": {}, "terminal_state_exact": True, "semantics": {}, "score": {"strict": False, "strict20": None, "relaxed": False, "weak": True}},
-                {"variant_id": "b", "paired_variant_id": "b", "suite": "libero_object", "condition": "perturbed", "task_name": "x", "goal_first": 4, "first_grasp": {}, "terminal_state_exact": True, "semantics": {}, "score": {"strict": True, "strict20": True, "relaxed": True, "weak": True}},
+                {"variant_id": "a", "paired_variant_id": "a", "suite": "libero_object", "condition": "clean", "task_name": "x", "goal_first": 3, "first_grasp": {}, "terminal_state_exact": True, "max_steps": 40, "trace_steps": 40, "semantics": {}, "score": {"strict": False, "strict20": None, "relaxed": False, "weak": True}},
+                {"variant_id": "b", "paired_variant_id": "b", "suite": "libero_object", "condition": "perturbed", "task_name": "x", "goal_first": 4, "first_grasp": {}, "terminal_state_exact": True, "max_steps": 40, "trace_steps": 40, "semantics": {}, "score": {"strict": True, "strict20": True, "relaxed": True, "weak": True}},
             ],
         }
 
@@ -29,6 +29,12 @@ class Pi05DiagnosticCardTests(unittest.TestCase):
         self.assertEqual(out["official_evidence"]["observed_success"]["rate"], 1.0)
         self.assertFalse(out["independent_gates"]["candidate_score_eligible"])
         self.assertEqual(out["physical_trials"], 0)
+
+    def test_right_censoring_does_not_become_failure(self):
+        bad = self._checker()
+        bad["rows"][0]["trace_steps"] -= 1
+        with self.assertRaises(card.CardError):
+            card.build_card(bad)
 
     def test_terminal_parity_is_required(self):
         bad = self._checker()

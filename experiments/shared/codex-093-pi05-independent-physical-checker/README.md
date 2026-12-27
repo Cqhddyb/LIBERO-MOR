@@ -1,5 +1,11 @@
 # Codex 093 · Pi0.5 independent physical checker
 
+> **Correction (Codex 095):** the archived 063/068 rollouts stopped at
+> first goal. Their fixed-horizon outcomes are **unobserved**, not failures
+> or weak successes. The historical commands below do not produce admissible
+> fixed-horizon scores. See [the paired audit](../codex-095-pi05-language-independent-checker/README.md).
+
+
 This experiment upgrades the Codex-063 Pi0.5 full-process extension from
 `execution + exact replay admitted` to an independent physical diagnostic
 checker candidate. It replays every recorded action on headless LIBERO physics,

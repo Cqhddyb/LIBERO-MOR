@@ -254,6 +254,7 @@ def check_row(
     suite = str(row["suite"])
     task_id = int(row["task_id"])
     _need(not (suite == "libero_object" and task_id in SEALED_LIBERO_OBJECT_TASKS), "sealed LIBERO object task")
+    _need(_entry_key(row) == _entry_key(entry), "source task or init mismatch")
     semantics = parse_bddl_semantics(libero_root / "bddl_files" / str(entry["bddl_file"]))
     trace = _read_trace(trace_path)
     condition = str(row["condition"])
@@ -295,12 +296,17 @@ def check_row(
             primary_targets=semantics["primary_targets"],
             allowed_receivers=semantics["allowed_receivers"],
         )
-        # Weak success is deliberately the least demanding independent event:
-        # the formal conjunction was reached at least once, even if the task
-        # was not held cleanly through the terminal window. It is not an
-        # official success import and it does not excuse a missing goal trace.
-        score["weak"] = bool(any(goals))
-        score["weak_reason"] = "formal_goal_conjunction_reached_at_least_once"
+        # First-hit traces cannot answer endpoint or follow-up questions. Never
+        # promote a single true frame to weak success, even on full horizons.
+        _need(len(trace) == row["episode_length"] <= entry["max_steps"], "trace length drift")
+        complete = len(trace) == entry["max_steps"]
+        if not complete:
+            for key in ("strict", "relaxed", "relaxed_only", "strict20", "goal_maintained",
+                        "endpoint_strict_loss", "goal20", "relaxed20"):
+                score[key] = None
+            score["followed"] = False
+        score["weak"] = None
+        score["weak_reason"] = "motion_audit_required" if complete else "censored_at_first_hit"
         terminal = terminal_state_receipt(env)
         recorded_terminal = row.get("terminal_state")
         terminal_match = terminal == recorded_terminal
@@ -314,6 +320,7 @@ def check_row(
             "perturbation": row.get("perturbation"),
             "trace_path": str(trace_path),
             "trace_steps": len(trace),
+            "max_steps": entry["max_steps"],
             "semantics": semantics,
             "goal_true_frames": sum(goals),
             "goal_first": next((index + 1 for index, flag in enumerate(goals) if flag), None),

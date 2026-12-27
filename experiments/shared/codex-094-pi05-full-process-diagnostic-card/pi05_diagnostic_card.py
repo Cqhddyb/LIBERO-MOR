@@ -84,6 +84,11 @@ def build_card(checker: Mapping[str, Any], admission: Mapping[str, Any] | None =
     row_maps = [row for row in rows if isinstance(row, Mapping)]
     _need(len(row_maps) == len(rows), "checker row is not an object")
     _need(all(bool(row.get("terminal_state_exact")) for row in row_maps), "terminal parity is incomplete")
+    # Reject archived first-hit receipts even if their final simulated state
+    # was reproduced bit-for-bit. Parity is not proof of horizon coverage.
+    for row in row_maps:
+        _need(type(row.get("max_steps")) is int and row["max_steps"] >= 10 and
+              row.get("trace_steps") == row["max_steps"], "missing fixed horizon (Codex 095)")
     official = _mapping(admission).get("observed_success") if admission else None
     card = {
         "protocol": PROTOCOL,

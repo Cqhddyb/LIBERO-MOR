@@ -1,5 +1,11 @@
 # Codex 094 · Pi0.5 full-process Diagnostic Card
 
+> **Correction (Codex 095):** the archived 063/068 rollouts stopped at
+> first goal. Their fixed-horizon outcomes are **unobserved**, not failures
+> or weak successes. The historical commands below do not produce admissible
+> fixed-horizon scores. See [the paired audit](../codex-095-pi05-language-independent-checker/README.md).
+
+
 This experiment converts the Codex-093 independent checker into the standard
 four-field Diagnostic Card while keeping the result **pending common
 admission**. It deliberately exposes the difference between the old observed

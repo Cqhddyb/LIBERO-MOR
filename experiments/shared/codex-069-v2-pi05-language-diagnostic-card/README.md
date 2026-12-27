@@ -1,5 +1,11 @@
 # Codex 069 · Pi0.5 language Diagnostic Card
 
+> **Correction (Codex 095):** the archived 063/068 rollouts stopped at
+> first goal. Their fixed-horizon outcomes are **unobserved**, not failures
+> or weak successes. The historical commands below do not produce admissible
+> fixed-horizon scores. See [the paired audit](../codex-095-pi05-language-independent-checker/README.md).
+
+
 ## Purpose
 
 Codex 068 produced 24 admitted real-weight traces (12 clean and 12

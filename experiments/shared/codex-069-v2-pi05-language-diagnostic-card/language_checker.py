@@ -214,6 +214,8 @@ def manifest_entry_for(row: Mapping[str, Any], entries: Mapping[str, Mapping[str
          f"pairing key mismatch for {variant}")
     need(not (entry["suite"] == "libero_object" and int(entry["task_id"]) in SEALED_TASKS),
          "sealed libero_object task entered checker")
+    need(row.get("episode_length") == row.get("max_steps") == entry["max_steps"],
+         "first-hit/censored trace: no fixed-horizon score (see Codex 095)")
     return entry
 
 
@@ -325,6 +327,7 @@ def run_one(
     trace_path = trace_root / trace_dir_name / "trace.jsonl"
     need(trace_path.is_file(), f"missing trace {trace_path}")
     actions, trace_sha = read_actions(trace_path)
+    need(len(actions) == source_entry["max_steps"], "trace does not cover the fixed horizon")
     replay = replay_rows.get(variant if str(row["condition"]) == "perturbed" else f"clean:{variant}")
     if replay is None:
         replay = replay_rows.get(str(row.get("variant_id")))
@@ -480,7 +483,6 @@ def run_checker(
     need(sum(str(r["condition"]) == "clean" for r in results) == 12, "clean denominator drift")
     need(sum(str(r["condition"]) == "perturbed" for r in results) == 12, "perturbed denominator drift")
 
-    out_dir.mkdir(parents=True, exist_ok=False)
     run_seed = int(manifest.get("seed", manifest.get("benchmark", {}).get("seed", 0)))
     prepared: list[tuple[dict[str, Any], dict[str, Any], int]] = []
     for index, row in enumerate(results, 1):
@@ -488,6 +490,7 @@ def run_checker(
         source_entry = manifest_entry_for(row, entries)
         prepared.append((dict(row), source_entry, index))
 
+    out_dir.mkdir(parents=True, exist_ok=False)
     # Match the production/CPU replay lifecycle: one ControlEnv per
     # (condition, BDDL, init-state file, distractor pool) group.  This matters
     # because controller qpos/ctrl/act state is not stored in a pruned init file.
