@@ -85,5 +85,26 @@ class Forks(unittest.TestCase):
         self.assertEqual(run.key(src,'delegate'),run.key(same,'delegate'))
 
 
+class Evidence(unittest.TestCase):
+    def test_physical_joins(self):
+        card = c.check()
+        self.assertEqual((card['cells'],card['new_suffixes'],card['rejudged_tapes'],card['replays']), (40,10,8,18))
+        self.assertEqual(card['new_autonomous_episodes'],0)
+        rows = card['panels']['transfer']['cases']
+        self.assertEqual(sum(not r['observed'] and r['direct'] for r in rows),5)
+        missed = [r for r in rows if not (r['direct'] or r['delegate'])]
+        self.assertEqual(len(missed),6)
+        self.assertTrue(all(r['first_two'][0]!=run.live.wire.OPTIONS[0]['ab'.index(r['goal'][0])] for r in missed))
+
+    def test_pilot_cannot_change_target_state(self):
+        spec,_ = frozen.checked()
+        item = c.json.loads(c.gzip.decompress((c.HERE/'branches.json.gz').read_bytes()))['branches'][0]
+        self.assertEqual(c.sha(c.encode(item)+b'\n'),'4ce67722fd1fccb5a54f17231e17ce64471a78e260bc9568a73c00c295f42a47')
+        item['primary']['outcomes']['ap']['target_mask'] = 0
+        item['replay'] = c.sha(c.encode(item['primary']))
+        with self.assertRaisesRegex(ValueError,'different opportunity'):
+            c.verify_item(spec['jobs'][0],item)
+
+
 if __name__=='__main__':
     unittest.main()

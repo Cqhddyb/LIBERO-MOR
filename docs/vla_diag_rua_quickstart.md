@@ -35,6 +35,8 @@ with the same skills under autonomous selection. The
 executed the selected pickup, even if it was the wrong one. The independent judge
 still checks the requested goal. Do not count tool abstentions as failed rollouts,
 and do not use clean skill success as evidence of recovery under an intervention.
+For that question use the [same-prefix interrupted trials](../experiments/shared/codex-132-rua-interrupted-rescue/README.md):
+change only the final 40 ticks and keep wrong-package trials in the denominator.
 
 ## Recount published results locally
 

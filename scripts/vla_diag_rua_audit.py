@@ -260,6 +260,10 @@ def main():
     import card131
     card131.display(card131.checked_data()[0])
 
+    sys.path.insert(0, str(SHARED / 'codex-132-rua-interrupted-rescue'))
+    import card132
+    card132.display(card132.check())
+
 
 if __name__ == '__main__':
     main()
