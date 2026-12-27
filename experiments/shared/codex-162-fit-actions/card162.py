@@ -86,3 +86,30 @@ def show(report):
             s=arm[key]; z=s['all']
             print(key,'xyz/rot',round(z['xyz_mae'],6),round(z['rot_mae'],6),
                   'sign',z['sign_ok'],z['ticks'],'edges',s['close8'],s['open8'],s['both'],'old',s['old_closed_loop'])
+
+
+PINS = ['5b663f75fe23586d8e7eac063185d509f0b9170a59dcd40420ad67e684b43ccf',
+        '474b4ee6dd37cac7296f41fbdd86f016bfcdbec816638d8db51255ace7835348']
+
+
+def boundaries(records):
+    def split(h,ids):
+        rows=[records[h,i] for i in ids]
+        return [[sum(r['edges'][j][k] for r in rows) for k in ('before','after')] for j in range(2)]
+    return {p.DEV[h]:dict(base=split(-1,d.ids(h)),adapted=split(h,d.ids(h))) for h in range(3)}
+
+
+def archived():
+    pilot = p.read(d.HERE/'pilot.json')
+    raw = gzip.decompress((d.HERE/'rest.json.gz').read_bytes())
+    remaining = json.loads(raw)
+    require(raw==d.encode(remaining)+b'\n' and [digest(pilot),digest(remaining)]==PINS, 'receipt drift')
+    result = build(pilot,remaining)
+    require(d.encode(result)==d.encode(p.read(d.HERE/'card.json')),'summary changed')
+    return result,boundaries(d.join(pilot,remaining))
+
+
+if __name__ == '__main__':
+    report, edges = archived()
+    show(report)
+    print('Matched signs for four ticks [before, after] each of close and open:',edges)
