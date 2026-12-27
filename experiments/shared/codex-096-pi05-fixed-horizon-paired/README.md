@@ -52,3 +52,15 @@ Repeat for `libero_object`, `libero_goal`, `libero_10` on separate free devices
 with the same OUT. The runner refuses to overwrite any shard. It hashes all
 16 weight files and verifies the OpenPI revision; see `run_shard.sh` for paths.
 A completed rollout by itself is not an admitted score.
+
+## Interrupted workers
+
+After verifying the original process exited, use the same command with
+`--resume` after the suite name. A per-suite lock protects new workers. The
+runner reuses only complete files with matching plan, runtime, row and tick
+sequence. New attempts write a separate runtime record; the replay gate still
+checks the actual states. `*.partial` is never treated as evidence.
+
+On H20-96-3 the first spatial and goal processes disappeared after 1 and 0
+finalized rows, respectively (no Python traceback). Retain the spatial clean
+trace; no change to pairing, policy, action, horizon or score.

@@ -138,16 +138,45 @@ def rollout(policy, row, entry):
         env.close()
 
 
+def completed(run_dir, doc, suite):
+    """Resume only finalized, whole, compatible episodes; never splice a trace."""
+    expected = {r['id']:r for r in doc['rows'] if r['suite']==suite and r['status']=='planned'}
+    runtimes = {}
+    for f in run_dir.glob('runtime*.json'):
+        runtime = json.loads(f.read_bytes())
+        require(runtime['checkpoint_digest'] == CHECKPOINT and runtime['openpi_revision'] == OPENPI and
+                runtime['suite'] == suite and runtime['plan_sha256'] == digest(doc), 'resume runtime drift')
+        runtimes[digest(runtime)] = runtime
+    found = set()
+    for f in run_dir.glob('*.json.gz'):
+        trial = json.loads(gzip.decompress(f.read_bytes()))
+        key = f.name.removesuffix('.json.gz')
+        require(key in expected and trial['row'] == expected[key] and trial['runtime_sha256'] in runtimes and
+                trial['plan_sha256'] == digest(doc), 'unrecognized prior trial')
+        require([t['step'] for t in trial['frames']] == list(range(expected[key]['horizon'])), 'partial trial')
+        found.add(key)
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--suite', choices=SUITES, required=True)
     parser.add_argument('--openpi', type=Path, required=True)
     parser.add_argument('--checkpoint', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
     doc, entries = load()
     run_dir = args.output / args.suite
-    run_dir.mkdir(parents=True, exist_ok=False)
+    import fcntl
+    run_dir.mkdir(parents=True, exist_ok=args.resume)
+    lock = (run_dir / '.rollout.lock').open('a')
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    found = completed(run_dir, doc, args.suite)
+    todo = [r for r in doc['rows'] if r['suite'] == args.suite and r['status'] == 'planned' and r['id'] not in found]
+    print('finalized', len(found), 'pending', len(todo), flush=True)
+    if not todo:
+        return
     import record_provenance
     prov = record_provenance.build(checkpoint=args.checkpoint, openpi_repo=args.openpi, config_name='pi05_libero')
     require(prov['checkpoint_digest'] == CHECKPOINT and prov['openpi_revision'] == OPENPI, 'weights or revision drift')
@@ -170,15 +199,18 @@ def main():
                        backend=backend.last_diagnostics, device=jax.devices()[0].device_kind,
                        cuda_visible=os.environ.get('CUDA_VISIBLE_DEVICES'), warmup_ns=time.perf_counter_ns()-before,
                        runner_sha256=text_hash(Path(__file__)), jax=jax.__version__)
-        (run_dir/'runtime.json').write_bytes(encode(receipt)+b'\n')
-        for row in doc['rows']:
-            if row['suite'] != args.suite or row['status'] != 'planned':
-                continue
+        with (run_dir / ('runtime-' + digest(receipt) + '.json')).open('xb') as f:
+            f.write(encode(receipt) + b'\n')
+        for row in todo:
+            print('start', row['id'], flush=True)
             output = run_dir / (row['id'] + '.json.gz')
             trace = rollout(policy, row, entries[row['variant_id']])
             trace.update(row=row, plan_sha256=digest(doc), runtime_sha256=digest(receipt))
-            with output.open('xb') as f:
+            partial = output.with_suffix('.' + digest(receipt) + '.partial')
+            with partial.open('xb') as f:
                 f.write(gzip.compress(encode(trace), compresslevel=6, mtime=0))
+            os.link(partial, output)  # atomic, will not replace a completed episode
+            partial.unlink()
             print(row['id'], len(trace['frames']), trace['frames'][-1]['sim_s'], flush=True)
     finally:
         policy.close()
