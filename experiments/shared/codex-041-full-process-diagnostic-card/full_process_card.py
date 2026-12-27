@@ -235,7 +235,9 @@ def validate_episode(row: Mapping[str, Any], *, index: int | None = None) -> dic
         f"{prefix}.provenance fields drift",
     )
     for name in provenance:
-        _sha(provenance[name], f"{prefix}.provenance.{name}", allow_none=name == "replay_sha256")
+        # NC / not_run slots have no physical trajectory. Do not invent hashes.
+        absent = out["status"] in {"NC", "not_run"} and name in {"trajectory_sha256", "checker_sha256"}
+        _sha(provenance[name], f"{prefix}.provenance.{name}", allow_none=absent or name == "replay_sha256")
     return out
 
 
@@ -286,17 +288,19 @@ def _timing(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     return result
 
 
-def _events(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def _events(rows: Sequence[dict[str, Any]], eligible_ids: Mapping[str, set[str]]) -> dict[str, Any]:
     scored = [row for row in rows if row["status"] == "scored"]
     out = {}
     for event in EVENTS:
-        reached = sum(row["events"][event] is not None for row in scored)
-        out[event] = _rate(reached, len(scored))
+        observed = [r for r in scored if r["episode_id"] in eligible_ids[event]]
+        reached = sum(row["events"][event] is not None for row in observed)
+        out[event] = _rate(reached, len(observed))
     # Conditional rates preserve the process order rather than pretending that
     # an event has the same denominator as terminal success.
     chain = ("route", "first_grasp", "transport", "release", "terminal_hold")
     for previous, current in zip(chain, chain[1:]):
-        eligible = [row for row in scored if row["events"][previous] is not None]
+        eligible = [row for row in scored if row["events"][previous] is not None
+                    and row["episode_id"] in eligible_ids[current]]
         out[f"{current}_given_{previous}"] = _rate(
             sum(row["events"][current] is not None for row in eligible), len(eligible)
         )
@@ -332,6 +336,7 @@ def build_card(
     source_artifacts: Sequence[Mapping[str, Any]] = (),
     manifest_task_keys: Sequence[str] | None = None,
     evidence: Mapping[str, Any] | None = None,
+    event_eligibility: Mapping[str, Sequence[str]] | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic canonical card from audited episode rows."""
     rows = [validate_episode(row, index=i) for i, row in enumerate(episodes)]
@@ -364,6 +369,17 @@ def build_card(
         _need(len(task_keys) == len(set(task_keys)) and all(isinstance(x, str) and x for x in task_keys),
               "manifest_task_keys invalid")
     scored = [row for row in rows if row["status"] == "scored"]
+    scored_ids = {r["episode_id"] for r in scored}
+    eligible_ids = dict.fromkeys(EVENTS, scored_ids)
+    if event_eligibility is not None:
+        _need(set(event_eligibility) == set(EVENTS), "incomplete event eligibility")
+        _need(len({r["episode_id"] for r in rows}) == len(rows), "duplicate episode ids")
+        for event, values in event_eligibility.items():
+            ids = set(values)
+            _need(ids <= scored_ids and len(ids) == len(values), "invalid event eligibility")
+            _need(all(r["episode_id"] in ids or r["events"][event] is None for r in rows),
+                  "event outside eligibility")
+            eligible_ids[event] = ids
     card = {
         "schema_version": SCHEMA_VERSION,
         "protocol": PROTOCOL,
@@ -386,13 +402,15 @@ def build_card(
             "relaxed": _outcome_rate(rows, "relaxed"),
             "weak_success": _outcome_rate(rows, "weak_success"),
         },
-        "process_events": _events(rows),
+        "process_events": _events(rows, eligible_ids),
         "timing": _timing(rows),
         "ood": _ood(rows),
         "by_condition": _group_rates(rows, lambda row: f"{row['split']}::{row['condition']}"),
         "source_artifacts": artifacts,
         "evidence": dict(evidence or {}),
     }
+    if event_eligibility is not None:
+        card["event_eligibility"] = {k: sorted(v) for k, v in eligible_ids.items()}
     card["card_sha256"] = digest(card)
     return card
 

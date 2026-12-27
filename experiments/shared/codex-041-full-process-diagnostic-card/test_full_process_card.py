@@ -97,6 +97,21 @@ class FullProcessCardTest(unittest.TestCase):
             bad["strict"] = False
             c.validate_episode(bad)
 
+    def test_unobserved_events_and_absent_nc_hashes(self):
+        nc = episode(episode_id="nc", status="NC", timing_available=False)
+        nc["provenance"].update(trajectory_sha256=None, checker_sha256=None)
+        e = episode(episode_id="a")
+        eligible = {name: ["a"] for name in c.EVENTS}
+        eligible["drop"] = []
+        card = c.build_card([e, nc], identity=self.identity(), event_eligibility=eligible)
+        self.assertIsNone(card["process_events"]["drop"]["rate"])
+        self.assertEqual(card["process_events"]["regrasp"]["rate"], 0)
+        eligible["release"] = []
+        with self.assertRaises(c.CardError):
+            c.build_card([e], identity=self.identity(), event_eligibility=eligible)
+        with self.assertRaises(c.CardError):
+            c.validate_episode(dict(e, provenance=nc["provenance"]))
+
     def test_missing_timing_is_explicit_not_imputed(self):
         row = episode(episode_id="e0", timing_available=False)
         card = c.build_card([row], identity=self.identity())

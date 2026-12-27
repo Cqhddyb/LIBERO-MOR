@@ -33,3 +33,12 @@ to the frozen `EXPERIMENT_PLAN.md`. It does not read sealed `libero_object` task
 python -m unittest discover -s experiments/shared/codex-041-full-process-diagnostic-card -p "test_*.py" -v
 python scripts/vla_diag_full_process_card.py --contract
 ```
+## Optional availability information (Codex 096)
+
+For NC/not-run rows, `trajectory_sha256` and `checker_sha256` may be null;
+`manifest_sha256` remains mandatory. No synthetic receipt is needed.
+`build_card(..., event_eligibility={name: [episode_id, ...], ...})` can limit
+an event to applicable, instrumented, scored episodes. Include every event
+name. An empty list yields 0/0 (null rate); event values outside the listed
+set must be null. Conditional rates use the intersection with the preceding
+event. No eligibility argument leaves the original denominators unchanged.

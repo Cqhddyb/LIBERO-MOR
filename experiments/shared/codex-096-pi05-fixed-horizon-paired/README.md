@@ -110,3 +110,36 @@ original runtime digests requires the private archive. The **public** index has
 its own pinned digest. A local default audit checks the saved receipts; it
 does not rerun simulation. `--physical` checks fresh replay against each saved
 receipt, using the installed CPU physics stack. No checkpoint download needed.
+## Outcome and process cards
+
+`python experiments/shared/codex-096-pi05-fixed-horizon-paired/diagnose_fixed.py`
+regenerates and checks [metrics](metrics.md) and [full cards](diagnostics.json)
+from the public evidence, without model access. `--write` is for a fresh
+output only. Every condition has its own card (including an NC-only card);
+matched deltas use only rows with **both** outcomes observed. No pooled SR.
+
+- Clean: 11/11 reached the goal and a first strict streak, but only 9/11
+  remained strict at the end. In `libero_10-00-i29` the conjunction was lost;
+  in `libero_10-01-i05` the goal remained true but the fingers were on the
+  cabinet in all ten terminal frames. The same binary endpoint failure can
+  therefore involve different behaviors. These are pilot examples, not evidence
+  about architecture, or that an agent should keep acting after success.
+- The 8 eligible ambiguity pairs went from 6/8 to 4/8 strict. This is a small
+  within-task contrast, not a test that alternative interpretations are wrong.
+  For blur, delay and action noise, one strict result per condition violated
+  the unrelated-object motion limit. Do not advertise weak as an upper bound.
+- Ticks are 1-based. `terminal_hold` is the start of the final strict window.
+  `recovery` is the first goal tick after the last lapse when an earlier goal
+  was lost and the final goal window is held. It does not imply intent. For
+  movable pick/place targets only, `first_grasp` requires three consecutive
+  bilateral ticks on the same object. `transport` requires 2 cm motion from
+  that grasp pose, still bilateral and before full separation. `release` is
+  the first zero-contact tick after a grasp, `regrasp` a new bilateral streak
+  after release. These are exploratory contact proxies. No route or accidental
+  drop labels are inferred. Their denominators are empty, not failed attempts.
+- The weak rule uses root-body pose extrema at control ticks, not all physics
+  substeps. It does not bound motion of fixtures or prove absence of damage.
+  Wall time covers the control loop after settling and warmup. `policy_wait_s`
+  is synchronous prediction time incl. queue reads. The clock table reports
+  medians of within-episode quantities, not ratios of medians. Full-run and
+  first-goal clocks remain separate. Timing is hardware/load dependent.
