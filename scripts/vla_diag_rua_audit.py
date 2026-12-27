@@ -240,6 +240,10 @@ def main():
     import card123
     card123.display(card123.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-124-rua-choice-readout'))
+    import card124
+    card124.display(card124.check())
+
 
 if __name__ == '__main__':
     main()

@@ -38,6 +38,7 @@ is `NA`, not 0%.
 | Does the planner still choose the right action when the button order flips? | Require both orders correct for the **same state and intention**. Count invalid pairs separately. [Score your own JSON](../experiments/shared/codex-119-rua-paired-planners/README.md). | [119: identical requests, two planners](../experiments/shared/codex-119-rua-paired-planners/card.json) |
 | Can I generate the exact questions without old sensor or motion files? | Rebuild six Hybrid handovers from standard assets. Export only text and RGB; score complete, input-bound answers. A task-specific text rule gets 24/24, so do not report this as visual grounding. | [122: run a selector from scratch](../experiments/shared/codex-122-rua-rebuild-interface/README.md) |
 | Can I change only the images and require a different action? | Same prompt, opposite release outcomes. Separate action bias, image and instruction switches, output validity, blank images and a privileged preview. | [123: visual switches and third-party scoring](../experiments/shared/codex-123-rua-visual-switch/README.md) |
+| Did a malformed answer hide a useful choice? | Optional white-box diagnostic, not a repair to the free-generation score. On identical inputs compare next-token A/B scores and button-balanced action margins. | [124: fixed button versus fixed action](../experiments/shared/codex-124-rua-choice-readout/README.md) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.

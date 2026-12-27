@@ -35,3 +35,15 @@ class Readout(unittest.TestCase):
         for key,val in [('query','wrong'),('a',float('nan')),('input_tokens',0),('top_in_ab',None),('button','B')]:
             with self.assertRaises(ValueError):
                 e.check_reply(j,dict(row,**{key:val}))
+
+    def test_paired_receipts_no_native_score_replacement(self):
+        import card124
+        report = card124.check()
+        self.assertEqual((report['new_episodes'],report['new_generations'],report['new_forwards']),(0,0,96))
+        small,large = [report['scores'][size] for size in ('2b','8b')]
+        self.assertIsNone(small['visual_native_valid_agreement']['rate'])
+        self.assertEqual(small['restricted']['visual']['buttons']['A'],24)
+        self.assertEqual(large['restricted']['visual']['actions']['keep'],24)
+        for model in (small,large):
+            self.assertEqual(model['visual_score_order'],dict(correct=3,reversed=3,tied=0,n=6))
+            self.assertEqual(model['restricted']['visual']['same_text_switch_image']['both_correct'],0)
