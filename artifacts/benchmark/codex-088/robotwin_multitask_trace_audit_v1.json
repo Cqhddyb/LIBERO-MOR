@@ -1,0 +1,364 @@
+{
+  "audit_sha256": "13414aca2539417a7aeb64589bc0dea0bda20f84895ddaa66ac9cc0a77f671d3",
+  "auxiliary_diagnostics": {
+    "diagnostic_first25_matches": 12,
+    "max_fk_error_m": 0.0,
+    "record_count": 12,
+    "work_order": "WO43-C"
+  },
+  "coverage": {
+    "episode_count": 12,
+    "object_exposure_ledger_present": false,
+    "ood_unseen_object_claim_admitted": false,
+    "seeds": [
+      51,
+      52,
+      53
+    ],
+    "split": "heldout_seeds_51_53",
+    "suite": "RoboTwin 2.0",
+    "task_count": 4,
+    "tasks": [
+      "stack_blocks_two",
+      "blocks_ranking_rgb",
+      "stack_blocks_three",
+      "blocks_ranking_size"
+    ]
+  },
+  "episodes": [
+    {
+      "actions_executed": 800,
+      "chunk_samples": 32,
+      "effective_control_hz": 29.998498650144022,
+      "episode_wall_s": 40.40021669794805,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 337.5566265625,
+      "inference_p50_ms": 355.10861,
+      "inference_p95_ms": 362.2613041,
+      "official_success": false,
+      "physics_ticks": 6667,
+      "real_to_sim_ratio": 1.5149323075986507,
+      "seed": 51,
+      "simulated_s": 26.66800126666203,
+      "task": "stack_blocks_two",
+      "wall_minus_sim_proxy_s": 13.732215431286022
+    },
+    {
+      "actions_executed": 800,
+      "chunk_samples": 32,
+      "effective_control_hz": 29.998498650144022,
+      "episode_wall_s": 17.783585146069527,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 356.12708125,
+      "inference_p50_ms": 357.4796665,
+      "inference_p95_ms": 361.549438,
+      "official_success": false,
+      "physics_ticks": 6667,
+      "real_to_sim_ratio": 0.6668510687488599,
+      "seed": 52,
+      "simulated_s": 26.66800126666203,
+      "task": "stack_blocks_two",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 800,
+      "chunk_samples": 32,
+      "effective_control_hz": 29.998498650144022,
+      "episode_wall_s": 18.060901602962986,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 355.65553434375,
+      "inference_p50_ms": 357.6787585,
+      "inference_p95_ms": 360.0383151,
+      "official_success": false,
+      "physics_ticks": 6667,
+      "real_to_sim_ratio": 0.6772499154460864,
+      "seed": 53,
+      "simulated_s": 26.66800126666203,
+      "task": "stack_blocks_two",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 42.477349440800026,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 343.32657825,
+      "inference_p50_ms": 357.583669,
+      "inference_p95_ms": 362.21787475,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 1.0619336855808572,
+      "seed": 51,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_rgb",
+      "wall_minus_sim_proxy_s": 2.477347540901974
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 25.637124388013035,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 338.93428239583335,
+      "inference_p50_ms": 353.644382,
+      "inference_p95_ms": 360.13608635,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.6409280792578756,
+      "seed": 52,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_rgb",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 25.361329884035513,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 333.1977025208333,
+      "inference_p50_ms": 320.2838485,
+      "inference_p95_ms": 358.9897876,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.634033216985926,
+      "seed": 53,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_rgb",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 39.20780555694364,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 314.5250550416667,
+      "inference_p50_ms": 315.145145,
+      "inference_p95_ms": 319.7960837,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.9801950923668223,
+      "seed": 51,
+      "simulated_s": 40.00000189989805,
+      "task": "stack_blocks_three",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 25.898248571902514,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 341.9529474375,
+      "inference_p50_ms": 356.10437,
+      "inference_p95_ms": 360.4123192,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.6474561835450443,
+      "seed": 52,
+      "simulated_s": 40.00000189989805,
+      "task": "stack_blocks_three",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 24.452097731176764,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 315.39558127083336,
+      "inference_p50_ms": 317.0581465,
+      "inference_p95_ms": 320.2922666,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.6113024142441125,
+      "seed": 53,
+      "simulated_s": 40.00000189989805,
+      "task": "stack_blocks_three",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 40.02813145215623,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 315.38418397916666,
+      "inference_p50_ms": 317.255852,
+      "inference_p95_ms": 320.16000845,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 1.0007032387730523,
+      "seed": 51,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_size",
+      "wall_minus_sim_proxy_s": 0.02812955225817859
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 25.931725414004177,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 340.8838987916667,
+      "inference_p50_ms": 355.3914215,
+      "inference_p95_ms": 361.55626295,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.6482931045578343,
+      "seed": 52,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_size",
+      "wall_minus_sim_proxy_s": 0.0
+    },
+    {
+      "actions_executed": 1200,
+      "chunk_samples": 48,
+      "effective_control_hz": 29.99999857507653,
+      "episode_wall_s": 24.591024713823572,
+      "failure_mode_evidence_only": "action limit reached",
+      "failure_stage_evidence_only": "budget_exhaustion",
+      "ik_unsolved_targets": 0,
+      "inference_mean_ms": 316.04228210416665,
+      "inference_p50_ms": 317.3062145,
+      "inference_p95_ms": 322.038471,
+      "official_success": false,
+      "physics_ticks": 10000,
+      "real_to_sim_ratio": 0.6147755886453157,
+      "seed": 53,
+      "simulated_s": 40.00000189989805,
+      "task": "blocks_ranking_size",
+      "wall_minus_sim_proxy_s": 0.0
+    }
+  ],
+  "experiment": "codex-088-robotwin-multitask-trace-audit",
+  "gates": {
+    "cpu_no_render_replay_verified": false,
+    "independent_checker_verified": false,
+    "perturbation_replay_verified": false,
+    "score_eligible": false,
+    "source_trace_verified": true,
+    "strict_relaxed_weak_success_verified": false
+  },
+  "notes": [
+    "This is a copied trace audit from an existing remote run, not a new physical trial.",
+    "The official success field is retained as evidence only and cannot populate model_scores.",
+    "No independent checker, perturbation replay or CPU/no-render replay is present.",
+    "Without an exposure ledger, held-out seeds do not establish unseen-object OOD or an architecture-level defect."
+  ],
+  "object_intent_diagnostics": {
+    "limitations": [
+      "The 16-step prefix is analyzed without using the unexecuted VLA tail.",
+      "The 50-step proposal is a diagnostic upper bound, not a closed-loop intervention.",
+      "Object identity is selected from FK trajectory-to-center distance; no detector or learned labeler is used."
+    ],
+    "method": "frozen VLA geometric object-intent diagnostic",
+    "record_count": 12,
+    "seed_set": [
+      48,
+      49,
+      50
+    ],
+    "work_order": "WO43-A"
+  },
+  "official_evidence": {
+    "official_success_evidence_count": 0,
+    "official_success_is_not_a_vla_diag_score": true,
+    "wrapper_status": "PASS"
+  },
+  "per_task": {
+    "blocks_ranking_rgb": {
+      "action_budget_exhaustion_count": 3,
+      "episode_count": 3,
+      "mean_real_to_sim_ratio": 0.7789649939415529,
+      "official_success_evidence_count": 0,
+      "p95_inference_ms_max": 362.21787475
+    },
+    "blocks_ranking_size": {
+      "action_budget_exhaustion_count": 3,
+      "episode_count": 3,
+      "mean_real_to_sim_ratio": 0.7545906439920674,
+      "official_success_evidence_count": 0,
+      "p95_inference_ms_max": 361.55626295
+    },
+    "stack_blocks_three": {
+      "action_budget_exhaustion_count": 3,
+      "episode_count": 3,
+      "mean_real_to_sim_ratio": 0.7463178967186597,
+      "official_success_evidence_count": 0,
+      "p95_inference_ms_max": 360.4123192
+    },
+    "stack_blocks_two": {
+      "action_budget_exhaustion_count": 3,
+      "episode_count": 3,
+      "mean_real_to_sim_ratio": 0.9530110972645324,
+      "official_success_evidence_count": 0,
+      "p95_inference_ms_max": 362.2613041
+    }
+  },
+  "protocol": "vla-diag-robotwin-multitask-trace-audit-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "ood_claim_admitted": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "source": {
+    "host": "5090-15",
+    "mode_tag": "[EXCLUSIVE]",
+    "model": "LingBot-VLA / matrix-vla",
+    "remote_root": "/data/chenqihang/vla-wam/reports/wo43",
+    "work_order": "WO43-C"
+  },
+  "source_artifacts": [
+    {
+      "name": "heldout-vla-trace.json",
+      "path": "shared/codex-088-robotwin-multitask-trace-audit/evidence/heldout-vla-trace.json",
+      "sha256": "1d5c1da3972fbc13d2ad5578915e083b23e88442f8a3167afd3a9987c607ea2e"
+    },
+    {
+      "name": "auxiliary_diagnostics.json",
+      "path": "shared/codex-088-robotwin-multitask-trace-audit/evidence/auxiliary_diagnostics.json",
+      "sha256": "03467e026435b78bd35ebd5f610a9087962f8da1af0c2dc5978deb349dc0fc92"
+    },
+    {
+      "name": "object-intent-a.json",
+      "path": "shared/codex-088-robotwin-multitask-trace-audit/evidence/object-intent-a.json",
+      "sha256": "e5a03e60dc55de8a39f2d161b18c415d37e86abd9e0e92a8f92c62e807af2693"
+    }
+  ],
+  "status": "trace_only_not_score_eligible",
+  "timing": {
+    "interpretation": "wall_minus_sim is a non-negative proxy, not a causal decomposition of wait time",
+    "max_inference_p95_ms": 362.2613041,
+    "max_real_to_sim_ratio": 1.5149323075986507,
+    "mean_real_to_sim_ratio": 0.8082211579792031,
+    "mean_wall_minus_sim_proxy_s": 1.3531410437038478
+  }
+}

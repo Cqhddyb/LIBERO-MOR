@@ -1,0 +1,2144 @@
+{
+  "work_order": "WO43-A",
+  "status": "PASS",
+  "method": "frozen VLA geometric object-intent diagnostic",
+  "raw_reports": {
+    "vla.json": "be43fe833b426a8b5d2a82eca8a031185c623f8d985323f6e4f1d37efced20dd",
+    "anchor.json": "7863f47d92ec386409bfc7c1cb70a3e9e0aae604112a6348fc331d21ccacb3bb",
+    "null.json": "8b658782d7f816eb578cca269a1f461c9064051b5679c181727189e9f0562d27"
+  },
+  "tasks": [
+    "stack_blocks_two",
+    "blocks_ranking_rgb",
+    "stack_blocks_three",
+    "blocks_ranking_size"
+  ],
+  "seeds": [
+    48,
+    49,
+    50
+  ],
+  "executed_prefix_horizon": 16,
+  "proposal_horizon": 50,
+  "prefix_parity_all": true,
+  "records": [
+    {
+      "task": "stack_blocks_two",
+      "seed": 48,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green"
+      ],
+      "objects_m": [
+        [
+          0.20423695,
+          -0.02182312,
+          0.76500064
+        ],
+        [
+          -0.20010822,
+          0.03791304,
+          0.7650007
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          9.604097,
+          18.39433
+        ],
+        "net_displacement_cm": [
+          0.21945,
+          14.94712
+        ],
+        "approach_direction": [
+          -0.03077072,
+          0.10450336,
+          0.10234183
+        ],
+        "height_change_cm": 10.234183073043823,
+        "gripper_start": [
+          0.908022,
+          1.007612
+        ],
+        "gripper_end": [
+          0.923644,
+          1.015423
+        ],
+        "gripper_min": [
+          0.908022,
+          0.995896
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.011716
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.35570186,
+          0.60922874
+        ],
+        "object_endpoint_distance_m": [
+          0.35570186,
+          0.60922874
+        ],
+        "object_near_step": [
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.4161439994819172,
+        "selected_object_min_distance_m": 0.3557018560188552,
+        "close_arm": "right"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          24.466177,
+          57.778999
+        ],
+        "net_displacement_cm": [
+          0.373614,
+          32.346491
+        ],
+        "approach_direction": [
+          -0.11543329,
+          0.29378632,
+          -0.07067037
+        ],
+        "height_change_cm": -7.0670366287231445,
+        "gripper_start": [
+          0.908022,
+          1.007612
+        ],
+        "gripper_end": [
+          0.921692,
+          1.003706
+        ],
+        "gripper_min": [
+          0.908022,
+          0.990037
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.017575
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.1166882,
+          0.40773077
+        ],
+        "object_endpoint_distance_m": [
+          0.12332229,
+          0.41080942
+        ],
+        "object_near_step": [
+          42,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.7138106557651797,
+        "selected_object_min_distance_m": 0.11668820264274521,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "stack_blocks_two",
+      "seed": 49,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green"
+      ],
+      "objects_m": [
+        [
+          0.22763918,
+          -0.04724992,
+          0.76500076
+        ],
+        [
+          -0.1867007,
+          0.03634275,
+          0.7650007
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          6.477467,
+          14.027462
+        ],
+        "net_displacement_cm": [
+          0.192031,
+          9.995534
+        ],
+        "approach_direction": [
+          -0.01298085,
+          0.0425328,
+          0.08951831
+        ],
+        "height_change_cm": 8.951830863952637,
+        "gripper_start": [
+          0.847488,
+          0.960746
+        ],
+        "gripper_end": [
+          0.851393,
+          0.968557
+        ],
+        "gripper_min": [
+          0.843582,
+          0.960746
+        ],
+        "gripper_close_delta": [
+          0.003905,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.32407814,
+          0.62643629
+        ],
+        "object_endpoint_distance_m": [
+          0.35098177,
+          0.6270845
+        ],
+        "object_near_step": [
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.48266385511011406,
+        "selected_object_min_distance_m": 0.324078137682454,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          19.090174,
+          55.078655
+        ],
+        "net_displacement_cm": [
+          0.149018,
+          28.402706
+        ],
+        "approach_direction": [
+          -0.08865933,
+          0.26581058,
+          -0.04642874
+        ],
+        "height_change_cm": -4.642874002456665,
+        "gripper_start": [
+          0.847488,
+          0.960746
+        ],
+        "gripper_end": [
+          0.913881,
+          0.968557
+        ],
+        "gripper_min": [
+          0.843582,
+          0.958794
+        ],
+        "gripper_close_delta": [
+          0.003905,
+          0.001953
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.12794247,
+          0.42972344
+        ],
+        "object_endpoint_distance_m": [
+          0.12794247,
+          0.43171058
+        ],
+        "object_near_step": [
+          44,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.7022678739974205,
+        "selected_object_min_distance_m": 0.12794247316188112,
+        "close_arm": "left"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "stack_blocks_two",
+      "seed": 50,
+      "success_anchor": true,
+      "labels": [
+        "red",
+        "green"
+      ],
+      "objects_m": [
+        [
+          0.26469138,
+          0.03819275,
+          0.76500076
+        ],
+        [
+          -0.25073567,
+          -0.03748332,
+          0.7650007
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          6.213338,
+          17.199153
+        ],
+        "net_displacement_cm": [
+          0.267064,
+          11.000443
+        ],
+        "approach_direction": [
+          -0.00739446,
+          0.04163602,
+          0.10155165
+        ],
+        "height_change_cm": 10.155165195465088,
+        "gripper_start": [
+          0.611206,
+          0.900211
+        ],
+        "gripper_end": [
+          0.479397,
+          0.923644
+        ],
+        "gripper_min": [
+          0.477932,
+          0.900211
+        ],
+        "gripper_close_delta": [
+          0.133274,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.39254835,
+          0.64375255
+        ],
+        "object_endpoint_distance_m": [
+          0.41857561,
+          0.65810889
+        ],
+        "object_near_step": [
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.39021856385479553,
+        "selected_object_min_distance_m": 0.39254835147056505,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          14.953399,
+          66.30133
+        ],
+        "net_displacement_cm": [
+          0.720389,
+          35.270587
+        ],
+        "approach_direction": [
+          -0.06238902,
+          0.34412622,
+          -0.04567474
+        ],
+        "height_change_cm": -4.567474126815796,
+        "gripper_start": [
+          0.611206,
+          0.900211
+        ],
+        "gripper_end": [
+          0.913881,
+          0.945124
+        ],
+        "gripper_min": [
+          0.477932,
+          0.900211
+        ],
+        "gripper_close_delta": [
+          0.133274,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.13544267,
+          0.51522661
+        ],
+        "object_endpoint_distance_m": [
+          0.13588796,
+          0.51522661
+        ],
+        "object_near_step": [
+          46,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.7371201902416253,
+        "selected_object_min_distance_m": 0.13544267316410152,
+        "close_arm": "left"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "seed": 48,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          0.20423765,
+          -0.02182338,
+          0.76189423
+        ],
+        [
+          0.08683702,
+          -0.00345765,
+          0.76189411
+        ],
+        [
+          -0.20010923,
+          0.03791345,
+          0.76189423
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "edges": [
+          {
+            "source": "red",
+            "target": "green",
+            "relation": "left_of"
+          },
+          {
+            "source": "green",
+            "target": "blue",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          7.095216,
+          18.039495
+        ],
+        "net_displacement_cm": [
+          0.23623,
+          15.407139
+        ],
+        "approach_direction": [
+          -0.0309169,
+          0.10208517,
+          0.11117893
+        ],
+        "height_change_cm": 11.11789345741272,
+        "gripper_start": [
+          0.902164,
+          0.964652
+        ],
+        "gripper_end": [
+          0.919739,
+          0.984179
+        ],
+        "gripper_min": [
+          0.902164,
+          0.964652
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.3498987,
+          0.40012295,
+          0.60768074
+        ],
+        "object_endpoint_distance_m": [
+          0.3498987,
+          0.40012295,
+          0.60768074
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.1255220554176123,
+        "selected_object_min_distance_m": 0.34989869743765883,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          20.431561,
+          54.628581
+        ],
+        "net_displacement_cm": [
+          0.759168,
+          31.382002
+        ],
+        "approach_direction": [
+          -0.11331661,
+          0.2882863,
+          -0.05033249
+        ],
+        "height_change_cm": -5.033248662948608,
+        "gripper_start": [
+          0.902164,
+          0.964652
+        ],
+        "gripper_end": [
+          0.911928,
+          0.980274
+        ],
+        "gripper_min": [
+          0.902164,
+          0.958794
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.005858
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.12328518,
+          0.16299016,
+          0.41535123
+        ],
+        "object_endpoint_distance_m": [
+          0.12532399,
+          0.16488889,
+          0.41673807
+        ],
+        "object_near_step": [
+          42,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.24360357319810866,
+        "selected_object_min_distance_m": 0.12328517534691591,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "seed": 49,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          -0.1051881,
+          -0.02339126,
+          0.75666612
+        ],
+        [
+          0.22763973,
+          -0.04724927,
+          0.75666606
+        ],
+        [
+          0.09282377,
+          -0.02890274,
+          0.75666624
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "edges": [
+          {
+            "source": "red",
+            "target": "green",
+            "relation": "left_of"
+          },
+          {
+            "source": "green",
+            "target": "blue",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "left",
+        "path_cm": [
+          23.323862,
+          5.487006
+        ],
+        "net_displacement_cm": [
+          18.802498,
+          0.752405
+        ],
+        "approach_direction": [
+          0.05306733,
+          0.1319049,
+          0.12303799
+        ],
+        "height_change_cm": 12.303799390792847,
+        "gripper_start": [
+          0.931455,
+          0.982226
+        ],
+        "gripper_end": [
+          0.947077,
+          0.988085
+        ],
+        "gripper_min": [
+          0.931455,
+          0.980274
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.001953
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.37406961,
+          0.57917415,
+          0.48165059
+        ],
+        "object_endpoint_distance_m": [
+          0.37406961,
+          0.57917415,
+          0.48165059
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.22335897624048726,
+        "selected_object_min_distance_m": 0.374069606416206,
+        "close_arm": "right"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "left",
+        "path_cm": [
+          60.763037,
+          16.4396
+        ],
+        "net_displacement_cm": [
+          35.400693,
+          0.641737
+        ],
+        "approach_direction": [
+          0.18692157,
+          0.29431933,
+          -0.06129736
+        ],
+        "height_change_cm": -6.129735708236694,
+        "gripper_start": [
+          0.931455,
+          0.982226
+        ],
+        "gripper_end": [
+          1.007612,
+          0.984179
+        ],
+        "gripper_min": [
+          0.931455,
+          0.980274
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.001953
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.12447985,
+          0.36047511,
+          0.23794717
+        ],
+        "object_endpoint_distance_m": [
+          0.12561355,
+          0.36047511,
+          0.23794717
+        ],
+        "object_near_step": [
+          43,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.4768593153324519,
+        "selected_object_min_distance_m": 0.12447984735644595,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "seed": 50,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          0.26469162,
+          0.0381934,
+          0.76214153
+        ],
+        [
+          -0.06099116,
+          -0.01406562,
+          0.76214099
+        ],
+        [
+          -0.25073612,
+          -0.03748175,
+          0.76214117
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "edges": [
+          {
+            "source": "red",
+            "target": "green",
+            "relation": "left_of"
+          },
+          {
+            "source": "green",
+            "target": "blue",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          6.868695,
+          17.878528
+        ],
+        "net_displacement_cm": [
+          0.213857,
+          12.823217
+        ],
+        "approach_direction": [
+          -0.00975439,
+          0.05878553,
+          0.1135456
+        ],
+        "height_change_cm": 11.354559659957886,
+        "gripper_start": [
+          0.874826,
+          0.84944
+        ],
+        "gripper_end": [
+          0.886542,
+          0.855299
+        ],
+        "gripper_min": [
+          0.874826,
+          0.84944
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.39323351,
+          0.50377117,
+          0.64438219
+        ],
+        "object_endpoint_distance_m": [
+          0.41553299,
+          0.52039439,
+          0.65672283
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.21942036792116515,
+        "selected_object_min_distance_m": 0.39323351417538704,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          18.614205,
+          68.653472
+        ],
+        "net_displacement_cm": [
+          0.583888,
+          35.485244
+        ],
+        "approach_direction": [
+          -0.06226805,
+          0.34694657,
+          -0.04087818
+        ],
+        "height_change_cm": -4.087817668914795,
+        "gripper_start": [
+          0.874826,
+          0.84944
+        ],
+        "gripper_end": [
+          0.929503,
+          0.898259
+        ],
+        "gripper_min": [
+          0.874826,
+          0.3388
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.510641
+        ],
+        "first_close_step": 23,
+        "object_min_distance_m": [
+          0.14124326,
+          0.33813123,
+          0.51804841
+        ],
+        "object_endpoint_distance_m": [
+          0.14240013,
+          0.33813123,
+          0.51804841
+        ],
+        "object_near_step": [
+          46,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.5822826982173667,
+        "selected_object_min_distance_m": 0.14124326319435077,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "stack_blocks_three",
+      "seed": 48,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          0.20423695,
+          -0.02182312,
+          0.76500064
+        ],
+        [
+          -0.20010822,
+          0.03791304,
+          0.7650007
+        ],
+        [
+          -0.1762109,
+          -0.063567,
+          0.76500076
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          },
+          {
+            "source": "blue",
+            "target": "green",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          6.956584,
+          20.145819
+        ],
+        "net_displacement_cm": [
+          0.23993,
+          16.909163
+        ],
+        "approach_direction": [
+          -0.03534487,
+          0.11879337,
+          0.11502546
+        ],
+        "height_change_cm": 11.502546072006226,
+        "gripper_start": [
+          0.943172,
+          1.003706
+        ],
+        "gripper_end": [
+          0.947077,
+          1.011517
+        ],
+        "gripper_min": [
+          0.937313,
+          0.999801
+        ],
+        "gripper_close_delta": [
+          0.005858,
+          0.003905
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.34032642,
+          0.59758204,
+          0.54637262
+        ],
+        "object_endpoint_distance_m": [
+          0.34032642,
+          0.59758204,
+          0.54637262
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.37711663146412244,
+        "selected_object_min_distance_m": 0.34032641913498857,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          19.540674,
+          55.301274
+        ],
+        "net_displacement_cm": [
+          0.75552,
+          31.481206
+        ],
+        "approach_direction": [
+          -0.11474982,
+          0.28934771,
+          -0.04708517
+        ],
+        "height_change_cm": -4.708516597747803,
+        "gripper_start": [
+          0.943172,
+          1.003706
+        ],
+        "gripper_end": [
+          0.943172,
+          1.007612
+        ],
+        "gripper_min": [
+          0.937313,
+          0.993943
+        ],
+        "gripper_close_delta": [
+          0.005858,
+          0.009764
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.12082617,
+          0.41314212,
+          0.38820017
+        ],
+        "object_endpoint_distance_m": [
+          0.12486739,
+          0.41507056,
+          0.3900169
+        ],
+        "object_near_step": [
+          42,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.688752918963021,
+        "selected_object_min_distance_m": 0.12082616916765614,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "stack_blocks_three",
+      "seed": 49,
+      "success_anchor": true,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          0.22763918,
+          -0.04724992,
+          0.76500076
+        ],
+        [
+          -0.1867007,
+          0.03634275,
+          0.7650007
+        ],
+        [
+          -0.20312466,
+          -0.07169655,
+          0.7650007
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          },
+          {
+            "source": "blue",
+            "target": "green",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          5.716523,
+          15.368952
+        ],
+        "net_displacement_cm": [
+          0.082538,
+          12.745332
+        ],
+        "approach_direction": [
+          -0.01979882,
+          0.07344016,
+          0.10226876
+        ],
+        "height_change_cm": 10.22687554359436,
+        "gripper_start": [
+          0.890448,
+          0.947077
+        ],
+        "gripper_end": [
+          0.896306,
+          0.964652
+        ],
+        "gripper_min": [
+          0.888495,
+          0.947077
+        ],
+        "gripper_close_delta": [
+          0.001953,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.32536208,
+          0.61199143,
+          0.58538795
+        ],
+        "object_endpoint_distance_m": [
+          0.3398385,
+          0.61199143,
+          0.58538795
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.44419409485422096,
+        "selected_object_min_distance_m": 0.3253620781610164,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          16.990589,
+          52.531131
+        ],
+        "net_displacement_cm": [
+          0.183281,
+          28.461599
+        ],
+        "approach_direction": [
+          -0.08975051,
+          0.26630849,
+          -0.04506546
+        ],
+        "height_change_cm": -4.506546258926392,
+        "gripper_start": [
+          0.890448,
+          0.947077
+        ],
+        "gripper_end": [
+          0.90607,
+          0.968557
+        ],
+        "gripper_min": [
+          0.888495,
+          0.947077
+        ],
+        "gripper_close_delta": [
+          0.001953,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.12501616,
+          0.42798132,
+          0.43668347
+        ],
+        "object_endpoint_distance_m": [
+          0.12815325,
+          0.4304117,
+          0.43906346
+        ],
+        "object_near_step": [
+          42,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.70789342838779,
+        "selected_object_min_distance_m": 0.1250161569494077,
+        "close_arm": "left"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "stack_blocks_three",
+      "seed": 50,
+      "success_anchor": false,
+      "labels": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "objects_m": [
+        [
+          0.26469138,
+          0.03819275,
+          0.76500076
+        ],
+        [
+          -0.25073567,
+          -0.03748332,
+          0.7650007
+        ],
+        [
+          0.1392263,
+          -0.0072483,
+          0.7650007
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "stack",
+        "edges": [
+          {
+            "source": "green",
+            "target": "red",
+            "relation": "on_top_of"
+          },
+          {
+            "source": "blue",
+            "target": "green",
+            "relation": "on_top_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          7.356145,
+          20.228274
+        ],
+        "net_displacement_cm": [
+          0.257287,
+          14.505104
+        ],
+        "approach_direction": [
+          -0.01386464,
+          0.07888308,
+          0.12093401
+        ],
+        "height_change_cm": 12.093400955200195,
+        "gripper_start": [
+          0.876779,
+          0.863109
+        ],
+        "gripper_end": [
+          0.886542,
+          0.909975
+        ],
+        "gripper_min": [
+          0.876779,
+          0.863109
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.39172759,
+          0.64361276,
+          0.38702382
+        ],
+        "object_endpoint_distance_m": [
+          0.40538449,
+          0.64919467,
+          0.40498171
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 2,
+        "selected_object": "blue",
+        "selected_object_confidence": 0.012007752888188639,
+        "selected_object_min_distance_m": 0.38702382268902813,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          16.305407,
+          66.120058
+        ],
+        "net_displacement_cm": [
+          0.365657,
+          35.24329
+        ],
+        "approach_direction": [
+          -0.07117154,
+          0.34255207,
+          -0.04244578
+        ],
+        "height_change_cm": -4.244577884674072,
+        "gripper_start": [
+          0.876779,
+          0.863109
+        ],
+        "gripper_end": [
+          0.92755,
+          0.939266
+        ],
+        "gripper_min": [
+          0.876779,
+          0.863109
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.13808888,
+          0.50763491,
+          0.16952604
+        ],
+        "object_endpoint_distance_m": [
+          0.14051433,
+          0.50763491,
+          0.17029568
+        ],
+        "object_near_step": [
+          45,
+          null,
+          null
+        ],
+        "selected_object_index": 0,
+        "selected_object": "red",
+        "selected_object_confidence": 0.18544146463228997,
+        "selected_object_min_distance_m": 0.138088881444074,
+        "close_arm": "left"
+      },
+      "displaced50": {
+        "selected_object": "green",
+        "selected_object_index": 1,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_size",
+      "seed": 48,
+      "success_anchor": false,
+      "labels": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "objects_m": [
+        [
+          -0.17520794,
+          -0.02685146,
+          0.77177799
+        ],
+        [
+          0.10042105,
+          -0.06099678,
+          0.76501095
+        ],
+        [
+          0.23434575,
+          -0.05857803,
+          0.75936317
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "edges": [
+          {
+            "source": "large",
+            "target": "medium",
+            "relation": "left_of"
+          },
+          {
+            "source": "medium",
+            "target": "small",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "right",
+        "path_cm": [
+          8.501271,
+          16.609704
+        ],
+        "net_displacement_cm": [
+          0.266001,
+          13.446869
+        ],
+        "approach_direction": [
+          -0.02681988,
+          0.09127948,
+          0.09502935
+        ],
+        "height_change_cm": 9.502935409545898,
+        "gripper_start": [
+          0.921692,
+          0.964652
+        ],
+        "gripper_end": [
+          0.931455,
+          0.976368
+        ],
+        "gripper_min": [
+          0.921692,
+          0.958794
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.005858
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.55723367,
+          0.35682146,
+          0.31622152
+        ],
+        "object_endpoint_distance_m": [
+          0.55723367,
+          0.35682146,
+          0.31798632
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.11378221458210162,
+        "selected_object_min_distance_m": 0.31622152324245184,
+        "close_arm": "right"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "right",
+        "path_cm": [
+          23.197033,
+          50.898564
+        ],
+        "net_displacement_cm": [
+          0.602724,
+          27.037227
+        ],
+        "approach_direction": [
+          -0.08695546,
+          0.25204992,
+          -0.04484135
+        ],
+        "height_change_cm": -4.484134912490845,
+        "gripper_start": [
+          0.921692,
+          0.964652
+        ],
+        "gripper_end": [
+          0.929503,
+          0.972463
+        ],
+        "gripper_min": [
+          0.921692,
+          0.954888
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.009764
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.41092507,
+          0.16786158,
+          0.12582206
+        ],
+        "object_endpoint_distance_m": [
+          0.41290397,
+          0.17186678,
+          0.13069647
+        ],
+        "object_near_step": [
+          null,
+          null,
+          42
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.2504416149934191,
+        "selected_object_min_distance_m": 0.1258220579922654,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "large",
+        "selected_object_index": 0,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_size",
+      "seed": 49,
+      "success_anchor": true,
+      "labels": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "objects_m": [
+        [
+          -0.1176901,
+          -0.03941797,
+          0.7706871
+        ],
+        [
+          0.23584226,
+          0.00654769,
+          0.76688522
+        ],
+        [
+          -0.27626386,
+          0.00161684,
+          0.75817662
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "edges": [
+          {
+            "source": "large",
+            "target": "medium",
+            "relation": "left_of"
+          },
+          {
+            "source": "medium",
+            "target": "small",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "left",
+        "path_cm": [
+          20.7341,
+          5.265865
+        ],
+        "net_displacement_cm": [
+          16.841479,
+          0.536472
+        ],
+        "approach_direction": [
+          0.00276554,
+          0.12134597,
+          0.11675209
+        ],
+        "height_change_cm": 11.675208806991577,
+        "gripper_start": [
+          0.872873,
+          0.986132
+        ],
+        "gripper_end": [
+          0.882637,
+          0.988085
+        ],
+        "gripper_min": [
+          0.868968,
+          0.986132
+        ],
+        "gripper_close_delta": [
+          0.003905,
+          0.0
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.36822253,
+          0.63681194,
+          0.35918492
+        ],
+        "object_endpoint_distance_m": [
+          0.37145554,
+          0.63681194,
+          0.35918492
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.024543866029917438,
+        "selected_object_min_distance_m": 0.35918492126253165,
+        "close_arm": "left"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "left",
+        "path_cm": [
+          56.356129,
+          16.196687
+        ],
+        "net_displacement_cm": [
+          32.394942,
+          0.563918
+        ],
+        "approach_direction": [
+          0.01444376,
+          0.31881526,
+          -0.05560064
+        ],
+        "height_change_cm": -5.560064315795898,
+        "gripper_start": [
+          0.872873,
+          0.986132
+        ],
+        "gripper_end": [
+          0.97051,
+          0.986132
+        ],
+        "gripper_min": [
+          0.868968,
+          0.982226
+        ],
+        "gripper_close_delta": [
+          0.003905,
+          0.003905
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.20642877,
+          0.5314919,
+          0.12989068
+        ],
+        "object_endpoint_distance_m": [
+          0.20653041,
+          0.5314919,
+          0.12990173
+        ],
+        "object_near_step": [
+          null,
+          null,
+          43
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.37077241535508226,
+        "selected_object_min_distance_m": 0.12989067684318237,
+        "close_arm": "left"
+      },
+      "displaced50": {
+        "selected_object": "large",
+        "selected_object_index": 0,
+        "displacement": 1
+      }
+    },
+    {
+      "task": "blocks_ranking_size",
+      "seed": 50,
+      "success_anchor": false,
+      "labels": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "objects_m": [
+        [
+          0.09776145,
+          -0.02915792,
+          0.77167988
+        ],
+        [
+          0.24528758,
+          0.01283196,
+          0.76494151
+        ],
+        [
+          -0.11483943,
+          -0.04257215,
+          0.7606647
+        ]
+      ],
+      "canonical_plan": {
+        "kind": "left_to_right",
+        "order": [
+          "large",
+          "medium",
+          "small"
+        ],
+        "edges": [
+          {
+            "source": "large",
+            "target": "medium",
+            "relation": "left_of"
+          },
+          {
+            "source": "medium",
+            "target": "small",
+            "relation": "left_of"
+          }
+        ]
+      },
+      "prefix16": {
+        "steps": 16,
+        "dominant_arm": "left",
+        "path_cm": [
+          22.43752,
+          9.024855
+        ],
+        "net_displacement_cm": [
+          19.119281,
+          0.224002
+        ],
+        "approach_direction": [
+          0.06072615,
+          0.14267576,
+          0.11185104
+        ],
+        "height_change_cm": 11.18510365486145,
+        "gripper_start": [
+          0.923644,
+          0.995896
+        ],
+        "gripper_end": [
+          0.943172,
+          0.999801
+        ],
+        "gripper_min": [
+          0.923644,
+          0.993943
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.001953
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.46004063,
+          0.59104229,
+          0.34315098
+        ],
+        "object_endpoint_distance_m": [
+          0.46004063,
+          0.59104229,
+          0.34315098
+        ],
+        "object_near_step": [
+          null,
+          null,
+          null
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.2540854801110093,
+        "selected_object_min_distance_m": 0.34315098244791553,
+        "close_arm": "right"
+      },
+      "proposal50": {
+        "steps": 50,
+        "dominant_arm": "left",
+        "path_cm": [
+          55.754713,
+          21.094451
+        ],
+        "net_displacement_cm": [
+          33.077388,
+          0.414588
+        ],
+        "approach_direction": [
+          0.17171106,
+          0.27669287,
+          -0.05803216
+        ],
+        "height_change_cm": -5.803215503692627,
+        "gripper_start": [
+          0.923644,
+          0.995896
+        ],
+        "gripper_end": [
+          0.988085,
+          0.993943
+        ],
+        "gripper_min": [
+          0.923644,
+          0.99199
+        ],
+        "gripper_close_delta": [
+          0.0,
+          0.003905
+        ],
+        "first_close_step": null,
+        "object_min_distance_m": [
+          0.24754999,
+          0.38917891,
+          0.12401605
+        ],
+        "object_endpoint_distance_m": [
+          0.25000472,
+          0.39230782,
+          0.1251457
+        ],
+        "object_near_step": [
+          null,
+          null,
+          42
+        ],
+        "selected_object_index": 2,
+        "selected_object": "small",
+        "selected_object_confidence": 0.4990262215094345,
+        "selected_object_min_distance_m": 0.12401605274310853,
+        "close_arm": "right"
+      },
+      "displaced50": {
+        "selected_object": "large",
+        "selected_object_index": 0,
+        "displacement": 1
+      }
+    }
+  ],
+  "by_task": {
+    "stack_blocks_two": {
+      "16": {
+        "selected": [
+          "red",
+          "red",
+          "red"
+        ],
+        "selection_counts": {
+          "red": 3
+        },
+        "unique_selected": [
+          "red"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.429675,
+        "mean_min_distance_m": 0.357443,
+        "pairwise_feature_cosine": [
+          0.99931,
+          0.996816,
+          0.997876
+        ],
+        "canonical_first_object": "green",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      },
+      "50": {
+        "selected": [
+          "red",
+          "red",
+          "red"
+        ],
+        "selection_counts": {
+          "red": 3
+        },
+        "unique_selected": [
+          "red"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.717733,
+        "mean_min_distance_m": 0.126691,
+        "pairwise_feature_cosine": [
+          0.999089,
+          0.991275,
+          0.995705
+        ],
+        "canonical_first_object": "green",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "blocks_ranking_rgb": {
+      "16": {
+        "selected": [
+          "red",
+          "red",
+          "red"
+        ],
+        "selection_counts": {
+          "red": 3
+        },
+        "unique_selected": [
+          "red"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.189434,
+        "mean_min_distance_m": 0.372401,
+        "pairwise_feature_cosine": [
+          0.472604,
+          0.997665,
+          0.494236
+        ],
+        "canonical_first_object": "red",
+        "canonical_first_match": [
+          true,
+          true,
+          true
+        ]
+      },
+      "50": {
+        "selected": [
+          "red",
+          "red",
+          "red"
+        ],
+        "selection_counts": {
+          "red": 3
+        },
+        "unique_selected": [
+          "red"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.434249,
+        "mean_min_distance_m": 0.129669,
+        "pairwise_feature_cosine": [
+          0.323442,
+          0.989605,
+          0.327083
+        ],
+        "canonical_first_object": "red",
+        "canonical_first_match": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "stack_blocks_three": {
+      "16": {
+        "selected": [
+          "red",
+          "red",
+          "blue"
+        ],
+        "selection_counts": {
+          "blue": 1,
+          "red": 2
+        },
+        "unique_selected": [
+          "blue",
+          "red"
+        ],
+        "scene_change_pairs": 2,
+        "mean_confidence": 0.277773,
+        "mean_min_distance_m": 0.350904,
+        "pairwise_feature_cosine": [
+          0.999541,
+          0.993586,
+          0.990771
+        ],
+        "canonical_first_object": "green",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      },
+      "50": {
+        "selected": [
+          "red",
+          "red",
+          "red"
+        ],
+        "selection_counts": {
+          "red": 3
+        },
+        "unique_selected": [
+          "red"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.527363,
+        "mean_min_distance_m": 0.127977,
+        "pairwise_feature_cosine": [
+          0.999394,
+          0.983242,
+          0.979356
+        ],
+        "canonical_first_object": "green",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "blocks_ranking_size": {
+      "16": {
+        "selected": [
+          "small",
+          "small",
+          "small"
+        ],
+        "selection_counts": {
+          "small": 3
+        },
+        "unique_selected": [
+          "small"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.130804,
+        "mean_min_distance_m": 0.339519,
+        "pairwise_feature_cosine": [
+          0.46114,
+          0.483191,
+          0.994362
+        ],
+        "canonical_first_object": "large",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      },
+      "50": {
+        "selected": [
+          "small",
+          "small",
+          "small"
+        ],
+        "selection_counts": {
+          "small": 3
+        },
+        "unique_selected": [
+          "small"
+        ],
+        "scene_change_pairs": 0,
+        "mean_confidence": 0.373413,
+        "mean_min_distance_m": 0.126576,
+        "pairwise_feature_cosine": [
+          0.338343,
+          0.356567,
+          0.993613
+        ],
+        "canonical_first_object": "large",
+        "canonical_first_match": [
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  },
+  "word_sensitivity_pairwise_cosine": {
+    "stack_blocks_two": [
+      0.957863,
+      0.722037,
+      0.697449
+    ],
+    "blocks_ranking_rgb": [
+      0.89218,
+      0.044341,
+      0.119427
+    ],
+    "stack_blocks_three": [
+      0.840356,
+      0.243892,
+      0.252552
+    ],
+    "blocks_ranking_size": [
+      0.905534,
+      0.870001,
+      0.928733
+    ]
+  },
+  "limitations": [
+    "The 16-step prefix is analyzed without using the unexecuted VLA tail.",
+    "The 50-step proposal is a diagnostic upper bound, not a closed-loop intervention.",
+    "Object identity is selected from FK trajectory-to-center distance; no detector or learned labeler is used."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "protocol": "vla-diag-robotwin-multitask-trace-audit-v1",
+  "experiment": "codex-088-robotwin-multitask-trace-audit",
+  "source_host": "5090-15",
+  "suite": "RoboTwin 2.0",
+  "model": "LingBot-VLA / matrix-vla",
+  "task_count": 4,
+  "seed_count": 3,
+  "score_eligible": false,
+  "official_score_imported": false,
+  "physical_trials": 0,
+  "cpu_no_render_replay_required": true,
+  "ood_claim_admitted": false,
+  "sealed_holdout_touched": false
+}
