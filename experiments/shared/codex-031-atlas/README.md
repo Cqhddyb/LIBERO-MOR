@@ -211,3 +211,9 @@ python "$d/native_table.py" --verify "$d/native_table.json"
 Each of pudding→plate, pudding→basket and cream-cheese→plate succeeded at one of five starts; cream-cheese→basket at none. Each layout yielded target contact on only one package's two requests. This is a target-contact pattern, not evidence that a particular strategy or training deficit caused it. The 20 trials used 480 policy calls over 280 simulated seconds. Their measured episode clocks total 245.599 s wall time including 138.686 s waiting. This excludes startup, warmup, reset and independent replay; it does **not** imply meeting a real-time deadline.
 
 The first reducer rejected the 40-character Hub revision after all 21 independent CPU replays had finished. The recount preserves the original row bytes and requires a separate, preregistered SHA-256 commitment to the full policy identity. It does not resubmit any requests. Public verification checks recorded evidence; it is not a rerun of the private action streams.
+
+## AT07 · Which training exposure was actually checked?
+
+[Snapshot-bound supervision audit](../codex-146-supervision-exposure/README.md)
+checks sampled fine-tuning targets, layouts and starts separately. A held-out
+start or a new arrangement of familiar targets is not an unseen-object test.
