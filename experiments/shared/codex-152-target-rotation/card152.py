@@ -12,6 +12,7 @@ import factor_statistics as stats
 import vla_diag_target_rotation as rotation
 
 PILOT = 'ef7f4661e239f1b18f5dfd10b5ae6f5134822ca7d9984f0b30c56b08ff195480'
+REST = '6448fd05235a514935edd32dc33abce60cd320122edb751659db5521cd14e979'
 ROLES = '180fe4c62a80da92fffa9936e598190c4b1374d625c53b5206fa8aa9d1a1377a'
 BASELINE = 'e3e24b98fb38a8c8416d8e1b7b0acb1f6248757fa0f549f5547a47b55e7baa6a'
 
@@ -65,7 +66,7 @@ def load():
 
 
 def build(pilot,rest):
-    require(e.pilots(pilot)==PILOT and len(rest)==6,'missing or changed shard')
+    require(e.pilots(pilot)==PILOT and len(rest)==6 and digest(rest)==REST,'missing or changed shard')
     exposure = studies()
     base = reference()
     state_ids,results,fit,arms,seen = {},{},[],[],set()
@@ -95,7 +96,16 @@ def build(pilot,rest):
     report = rotation.report(exposure,results,reference=base)
     require(report['assignment']==ROLES and report['requests']==120 and report['adapted_trials']==360,
             'incomplete role matrix')
-    return dict(schema='smol-stage-rotation-card-v1',pilot=PILOT,rest=digest(rest),eligibility=e.ELIGIBILITY,
+    def observed(is_fit):
+        scores = [v['score'] for run in pilot+rest for v in run['rows'] if (v['key'][1]<40)==is_fit]
+        return dict(n=len(scores),**{name:sum(r[name+'_first'] is not None for r in scores)
+                    for name in ('near','touch','grasp','inside','strict')},
+                    relaxed_terminal=sum(r['relaxed'] for r in scores))
+    boundary = dict(fit_sufficient=all(r['passed'] for r in fit),
+                    stage_contrast='descriptive_only' if all(r['passed'] for r in fit) else 'insufficient_in_sample_fit',
+                    object_zero_shot_sr=None,architecture_effect=None)
+    return dict(boundary=boundary,ever_validation=observed(False),ever_fit=observed(True),
+                schema='smol-stage-rotation-card-v1',pilot=PILOT,rest=digest(rest),eligibility=e.ELIGIBILITY,
                 projection=BASELINE,new_episodes=len(seen),replayed=len(seen),new_ticks=235*len(seen),
                 calls=24*len(seen),fit=fit,fit_passed=sum(v['passed'] for v in fit),by_snapshot=arms,rotation=report)
 
