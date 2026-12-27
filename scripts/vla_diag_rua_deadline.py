@@ -24,6 +24,10 @@ def require(ok,message):
         raise ValueError(message)
 
 
+class WallDeadline(ValueError):
+    """A host deadline, not a missing frame, invalid command or simulator fault."""
+
+
 class CommandWindow:
     """One evaluator-controlled episode. Time is checked at each single-tick admission."""
     def __init__(self,instruction,initial,step,*,budget,wall_ns,frames=None,clock=monotonic_ns):
@@ -35,6 +39,7 @@ class CommandWindow:
         self._host = Hybrid(instruction,initial,step,budget=budget,frames=frames)
         self._mutex = Lock()
         self._closed = False
+        self._terminal = False
         self._records = {}
         self._pending = None
 
@@ -66,6 +71,7 @@ class CommandWindow:
             require(type(now) is int and now>=self._last,'non-monotonic host clock')
         except BaseException:
             self._closed = True
+            self._terminal = False
             if self._pending is not None:
                 self._records[self._pending].update(status='clock_error',executed=0)
                 self._pending = None
@@ -83,13 +89,32 @@ class CommandWindow:
                         can_submit=writable and self._pending is not None)
 
     def _open(self):
-        require(not self._closed and self._host.owner=='direct' and not self._expired(),'episode not writable')
+        require(not self._closed and self._host.owner=='direct','episode not writable')
+        if self._expired():
+            raise WallDeadline('episode not writable')
 
     def read(self,camera,*,frame,profile):
         with self._exclusive():
             self._open()
             value = self._host.read(camera,frame=frame,profile=profile)
-            require(not self._expired(),'sensor reply outside wall budget')
+            if self._expired():
+                raise WallDeadline('sensor reply outside wall budget')
+            return value
+
+    def read_final(self,camera,*,frame,profile):
+        """Read-only terminal sensor for an independent declaration, on the original clock.
+
+        Opt in only after every physical tick has returned successfully. No new
+        grant, sensor profile or deadline is created. Ordinary read stays closed.
+        """
+        with self._exclusive():
+            require(self._terminal and self._closed and self._host.owner=='closed',
+                    'no confirmed terminal observation')
+            if self._expired():
+                raise WallDeadline('terminal observation outside wall budget')
+            value = self._host.read(camera,frame=frame,profile=profile)
+            if self._expired():
+                raise WallDeadline('terminal reply outside wall budget')
             return value
 
     def issue(self,writer,count,*,frame):
@@ -160,10 +185,12 @@ class CommandWindow:
                 count = self.tick-start
                 reached = self._expired()
                 self._closed = reached or not self._host.remaining
+                self._terminal = not self._host.remaining and count==n
                 r.update(status='completed' if count==n else 'expired',acknowledged=count,executed=count,
                          wall_reached=reached)
             except BaseException:
                 # In particular, a backend may have moved before raising. Never infer a final count.
+                self._terminal = False
                 self._closed = True
                 r.update(status='unknown',acknowledged=self.tick-start,executed=None)
                 raise
