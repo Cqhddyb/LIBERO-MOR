@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the sixteen panels relevant to a Hybrid fairness check.
+# Recount only the seventeen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -60,6 +60,14 @@ when both destination variants share a verified pickup prefix. Keep all
 physical outcomes in the absolute table. Condition the declaration contrast
 on two correct routes and two verified successes, retain invalid answers, and
 report the size of that subset. An empty opportunity is not a zero score.
+
+To separate motion from the wording of the goal, ask both questions about
+**each identical endpoint**. In the [same-endpoint check](../experiments/shared/codex-178-rua-equivalent-update/README.md),
+23/45 successes were recognized with a keep instruction and 0/45 with an
+equivalent correction. A constant `FAILED` reply matched the observed 19/64
+all-four-correct score. Use the [four-question scorer](../scripts/vla_diag_rua_equivalent_update.py)
+to report positive recognition and both-correct rates on true goal changes;
+never count the extra questions as new physical episodes.
 
 ## What to put on a diagnostic card
 

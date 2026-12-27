@@ -200,6 +200,10 @@ def fairness():
     import card176
     card176.display(card176.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
+    import card178
+    card178.display(card178.recount())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

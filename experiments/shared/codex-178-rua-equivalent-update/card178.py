@@ -12,7 +12,7 @@ from freeze178 import HERE, PLAN, SOURCE, encode, evidence, label, locked, need,
 import vla_diag_rua_equivalent_update as metric
 
 PILOT = '138c1a439ffda3123193be21c70514db8b745ed22bca1a5058fd89d5d7bfc4c2'
-REST = 'PENDING'
+REST = '01ae8f75d0f94c43559f7a6866e18210add3544769678863ef1bc6c8dece9780'
 
 
 def sessions(plan,catalog):
