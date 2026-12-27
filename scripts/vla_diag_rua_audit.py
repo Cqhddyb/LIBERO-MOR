@@ -206,6 +206,10 @@ def main():
     tracks = tracks113.check()
     print('113 |', tracks['scopes'], '| policy latency pairs', tracks['policy_latency_pairs'])
 
+    sys.path.insert(0, str(SHARED / 'codex-115-rua-concurrent-handback'))
+    import card115
+    card115.display(card115.check())
+
 
 if __name__ == '__main__':
     main()

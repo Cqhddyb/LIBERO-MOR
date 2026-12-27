@@ -45,3 +45,31 @@ class HandoffStress(unittest.TestCase):
             a,b = s.expected_images(other,r)
             self.assertEqual(raw,a)
             self.assertNotEqual(public,b)
+
+class Published(unittest.TestCase):
+    def test_count_only_stress_replays(self):
+        import card115
+        report = card115.check()
+        self.assertEqual(report['new_model_trials'], 0)
+        self.assertEqual(report['concurrent_waves'], 8)
+        self.assertEqual(report['totals']['direct_resumes'], 64)
+        self.assertEqual(report['totals']['rejected'], 128)
+
+    def test_stale_token_public_image_and_receipt_drift(self):
+        import card115
+        raw = s.gzip.decompress((s.HERE/'replays.jsonl.gz').read_bytes())
+        for field in ('state','sensor','return','interval','duplicate'):
+            items = [s.json.loads(line) for line in raw.splitlines()]
+            r = items[-1]
+            if field == 'state':
+                r['states'] = '0'*64
+            elif field == 'sensor':
+                r['public'] = r['raw']
+            elif field == 'return':
+                r['events'][0]['returned'] = False
+            elif field == 'interval':
+                r['sync'][0:2] = [1,2]
+            else:
+                items[-1] = items[-2]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                card115.summary(items)
