@@ -80,3 +80,41 @@ class Takeover(unittest.TestCase):
             self.assertEqual(result['trace']['timing']['simulation_steps'],280)
             self.assertEqual(result['trace']['declaration'],'give_up')
             self.assertFalse(result['trace']['autonomous_success'])
+
+
+class LiveEvidence(unittest.TestCase):
+    def test_complete(self):
+        import card116 as card
+        r,records = card.checked_data()
+        self.assertEqual((r['episodes'],r['cost']['replay_count'],r['cost']['model_calls']),(32,32,128))
+        self.assertEqual((r['grants'],r['returned'],r['actionable_returns']),(96,96,64))
+        self.assertEqual(r['alias_to_literal']['all']['matched'],16)
+        for profile in r['profiles'].values():
+            self.assertEqual(profile['normal']['strict']['d'],8)
+            self.assertEqual(profile['fault']['strict']['d'],8)
+            self.assertEqual(profile['correctly_routed_release_pairs']['eligible']['d'],8)
+        self.assertEqual(len({i['row']['key'] for i in records}),32)
+
+    def test_bad_proof(self):
+        import card116 as card
+        import gzip
+        raw = gzip.decompress((app.HERE/'episodes.json.gz').read_bytes())
+        for reason in ('missing','handoff','pretend_done','usage','false_writer','wrong_motion','stale'):
+            doc = json.loads(raw)
+            item = next(r for r in doc['records'][4:] if r['control']['direct'] is not None)
+            if reason=='missing':
+                doc['records'].pop()
+            elif reason=='handoff':
+                item['control']['grants'][1]['end'] -= 1
+            elif reason=='pretend_done':
+                item['control']['log']['outcome'] = 'success'
+            elif reason=='usage':
+                item['queries'][2]['input_tokens'] += 1
+            elif reason=='false_writer':
+                item['control']['direct']['writer'] = 'skill'
+            elif reason=='wrong_motion':
+                item['control']['direct']['applied'] = '0'*64
+            else:
+                item['row']['online']['decisions'][2]['reused'] = True
+            with self.subTest(reason=reason), self.assertRaises(ValueError):
+                card.summary(doc)

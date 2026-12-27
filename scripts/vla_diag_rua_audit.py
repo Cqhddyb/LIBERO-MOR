@@ -214,6 +214,10 @@ def main():
     import card115
     card115.display(card115.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-116-rua-live-takeover'))
+    import card116
+    card116.display(card116.checked_data()[0])
+
 
 if __name__ == '__main__':
     main()

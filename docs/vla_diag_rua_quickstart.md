@@ -32,6 +32,7 @@ is `NA`, not 0%.
 | Can these two groups be compared? | Check task IDs, observation and skill privileges, authority, practice, decision windows and timing evidence before computing a difference. | [113: 12 evidence groups](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and [profile comparator](../scripts/vla_diag_rua_tracks.py) |
 | Does the placement status change recovery or the final claim? | Change only one word in a verified historical motion receipt. Compare recovery, unnecessary retries and declaration changes for the same physical end. | [114: hand-back language](../experiments/shared/codex-114-rua-handoff-wording/README.md) |
 | Can a controller resume after a failed delegation? | Four overlapping simulator processes. Reject double writes and stale grants, inject an early return and an over-budget final block, then prove actual resumption with unchanged physics. | [115: concurrency control](../experiments/shared/codex-115-rua-concurrent-handback/README.md) |
+| Does the agent choose when to take over? | From pickup, compare a short alias and an explicit 7D vector for the same single direct override versus delegated retreat. Report actual writes, physical outcomes and claims separately. | [116: live takeover](../experiments/shared/codex-116-rua-live-takeover/README.md) and [command contract](../scripts/vla_diag_rua_takeover.py) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.
