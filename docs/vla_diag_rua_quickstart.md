@@ -5,6 +5,9 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
+to separate action transport, sensor access, clock coverage and the independent judge.
+
 ## Connect one worker to both panels
 
 ```sh
@@ -139,6 +142,13 @@ For a **new** physical comparison, [screen initial geometry](../experiments/shar
 before dispatch. Matching seeds and initial joint values did not match the
 robot-relative goal locations across work surfaces. None of the eight new
 triples passed the stricter signed-contact test. No policy failure follows.
+
+If the intended change of writer cuts through an action block, use
+`python scripts/vla_diag_rua_midchunk.py --self-check`. The [dual-object
+replay control](../experiments/shared/codex-160-rua-midchunk-handoff/README.md)
+splits a 12-command output into four ticks before hand-back and eight after.
+The new writer needs **its own authority and its own commands**. Only in this
+fixed-command audit do both writers receive slices of the same recording.
 
 ## Recount published results locally
 

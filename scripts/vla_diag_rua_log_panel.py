@@ -86,6 +86,12 @@ def display(report):
     print('transfer | conditions', t['conditions'], '| all correct', t['all_correct'],
           '| invariant', t['invariant'], '| invalid in any cell', t['any_invalid'],
           '| switches', {k:v['switched'] for k,v in t['field_switches'].items()})
+    for arm,cell in t['by_display'].items():
+        misses = cell['failed_if_positive']
+        false = cell['done_if_negative']
+        print(' ', arm, '| missed successes', misses['n'], '/', misses['d'],
+              '| false DONE among negatives', false['n'], '/', false['d'],
+              '| invalid', cell['invalid_positive']+cell['invalid_negative'])
 
 
 if __name__ == '__main__':

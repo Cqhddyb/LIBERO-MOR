@@ -1,0 +1,43 @@
+# Hybrid control: compare like with like
+
+A tool request is not a movement. Returning control is not success. A `DONE` message is a claim that the evaluator must check. Use separate denominators for **scheduled trials**, **completed motions**, **accepted declarations** and **issued grants**.
+
+## Start with a reproducible control
+
+From the repository root on Python 3.10+ with NumPy and Pillow:
+
+```sh
+# Recount only the six panels relevant to a Hybrid fairness check.
+python scripts/vla_diag_rua_audit.py --fairness
+# Can both writers send the same continuous commands, including a change inside a chunk?
+python scripts/vla_diag_rua_midchunk.py --self-check
+# Can the published physical control and simulator-independent receipts be recounted?
+python experiments/shared/codex-160-rua-midchunk-handoff/card160.py
+# What happens when an observer trusts a displayed request instead of the outcome?
+python scripts/vla_diag_rua_log_panel.py self-check
+# Check a real bounded agent separately from the controls.
+python experiments/shared/codex-131-rua-living-hybrid/card131.py
+```
+
+These commands need no checkpoints, simulator or paid service. They test the local transport or recount published evidence, **not your model**. To run a new deterministic decision worker start with the [joint evaluator](../experiments/shared/codex-141-rua-joint-interface/README.md). For an online policy with its own memory, command stream or deadline, use the [live host integration guide](vla_diag_rua_quickstart.md) instead of an offline branch score.
+
+## Before comparing policies
+
+| Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |
+|---|---|---|
+| Scene and initial state | Bind the task, seed, initial state and observations. For fixtures check [joint margins, contact and robot-relative positions](../experiments/shared/codex-159-atlas-workspace-geometry/README.md). | Keep exclusions in the roster. Do not call a changed reach distance a background-only test. |
+| Action representation | Log the requested, transmitted and applied commands separately, including rotation convention, normalization and gripper sign. [Compare aligned actions](../experiments/shared/codex-142-rua-command-fidelity/README.md) before attributing a difference to planning. | Changed commands mean a different execution condition, even if the score ties. |
+| Writer and budget | Enforce a single physical horizon and wall timer. [Split the block](../experiments/shared/codex-160-rua-midchunk-handoff/README.md) at the exact ownership boundary. Inspect the previous receipt before issuing a new ticket. | Never resubmit uncertain actions. Record unknown execution separately from confirmed failure. |
+| Actual information | List the planner's observations and the union of inputs used by its tools. Apply masks before nested services. Keep contact labels, state and evaluator identities private. | Separate the tracks. A planner that receives RGB while its tools use depth is not an RGB-only system. |
+| Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
+| Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
+
+## What to put on a diagnostic card
+
+1. **Did the robot succeed?** Report independent strict and tolerant outcomes on verified complete trajectories, unknown outcomes, extra attempts and collateral contact. Use the original scheduled denominator for coverage. A missing trajectory is not a scored negative.
+2. **Did the planner choose a working action?** Test a fixed skill on the same start, then check the selected route against the user's updated goal. Compare normal and interrupted release on eligible matched pairs. In one [online transfer panel](../experiments/shared/codex-131-rua-living-hybrid/README.md), 16/16 clean forced controls passed, while 10/16 normal agent trials passed. The other six selected the wrong package.
+3. **Did control actually return?** Report grants returned over issued, returns with physical ticks remaining, and which were still within the wall deadline. A valid hand-back at tick 560 cannot authorize tick 561. Do not use the number of grants as a trial count.
+4. **Could the agent answer in time?** Use the [timed report](../scripts/vla_diag_rua_timed.py) for verified rows. In the [live clock control](../experiments/shared/codex-150-rua-live-budget/README.md), camera caching changed timely responses from 2/8 to 8/8 without changing any of the eight recovery choices. Two truncated controls had unknown physical outcomes.
+5. **Was the answer correct?** Report true and false `DONE`, missed successes, invalid or late responses, and jointly verified timely success. The [crossed history test](../experiments/shared/codex-158-rua-terminal-tool-log/README.md) checks whether a changed display can change the answer at the same endpoint. A consistently wrong response is still wrong.
+
+The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.

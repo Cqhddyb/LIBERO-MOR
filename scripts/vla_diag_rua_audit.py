@@ -133,10 +133,43 @@ def display(x):
     return f"{x['n']}/{x['d']}" if x['d'] else 'NA (0/0)'
 
 
+def fairness():
+    """Verify each evidence type separately. Some panels share physical trajectories."""
+    print('Hybrid fairness | public evidence only; do not add counts or rank agents across panels')
+    sys.path.insert(0, str(SHARED / 'codex-131-rua-living-hybrid'))
+    import card131
+    card131.display(card131.checked_data()[0])
+
+    sys.path.insert(0, str(SHARED / 'codex-142-rua-command-fidelity'))
+    import card142
+    card142.display(card142.check())
+
+    sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
+    import card150
+    card150.display(card150.check())
+
+    sys.path.insert(0, str(SHARED / 'codex-158-rua-terminal-tool-log'))
+    import card158
+    card158.display(card158.check())
+
+    sys.path.insert(0, str(SHARED / 'codex-159-atlas-workspace-geometry'))
+    import card159
+    card159.display(card159.check())
+
+    sys.path.insert(0, str(SHARED / 'codex-160-rua-midchunk-handoff'))
+    import card160
+    card160.display(card160.check())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='create a missing 101 report; never overwrite')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--fairness', action='store_true', help='only Hybrid decisions, controls, timing and declarations')
+    mode.add_argument('--write', action='store_true', help='create a missing 101 report; never overwrite')
     args = parser.parse_args()
+    if args.fairness:
+        fairness()
+        return
     report, fixed, actual = recount()
     path = HERE/'overlap.json'
     if args.write:
@@ -256,10 +289,6 @@ def main():
     import card128
     card128.display(card128.check())
 
-    sys.path.insert(0, str(SHARED / 'codex-131-rua-living-hybrid'))
-    import card131
-    card131.display(card131.checked_data()[0])
-
     sys.path.insert(0, str(SHARED / 'codex-132-rua-interrupted-rescue'))
     import card132
     card132.display(card132.check())
@@ -295,10 +324,6 @@ def main():
     for name,report in check141.audited().items():
         print('141 |',name,'| transport fixture or rule, no new inference |',report['accounting'])
 
-    sys.path.insert(0, str(SHARED / 'codex-142-rua-command-fidelity'))
-    import card142
-    card142.display(card142.check())
-
     sys.path.insert(0, str(SHARED / 'codex-147-rua-camera-budget'))
     import card147
     card147.display(card147.check())
@@ -306,10 +331,6 @@ def main():
     sys.path.insert(0, str(SHARED / 'codex-149-rua-declaration-clock'))
     import card149
     card149.display(card149.check())
-
-    sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
-    import card150
-    card150.display(card150.check())
 
     sys.path.insert(0, str(SHARED / 'codex-153-rua-terminal-cross'))
     import card153
@@ -324,9 +345,7 @@ def main():
     print('157 | synthetic 560-tick command paths', len(checks), '| grants returned',
           sum(x['returned'] for x in checks), '| no model or physics')
 
-    sys.path.insert(0, str(SHARED / 'codex-158-rua-terminal-tool-log'))
-    import card158
-    card158.display(card158.check())
+    fairness()
 
 
 if __name__ == '__main__':
