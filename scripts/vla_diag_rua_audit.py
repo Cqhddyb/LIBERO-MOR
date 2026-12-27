@@ -256,6 +256,10 @@ def main():
     import card128
     card128.display(card128.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-131-rua-living-hybrid'))
+    import card131
+    card131.display(card131.checked_data()[0])
+
 
 if __name__ == '__main__':
     main()

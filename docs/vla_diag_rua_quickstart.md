@@ -21,6 +21,21 @@ checks that each view contains useful cues. It has access to examples from
 the other layout; it is **not** a matched zero-shot policy comparison.
 For continuous commands, use the separate host checks below.
 
+## Separate the agent from its tools
+
+```sh
+python experiments/shared/codex-131-rua-living-hybrid/card131.py
+```
+
+[Living-room Hybrid](../experiments/shared/codex-131-rua-living-hybrid/README.md)
+recounts 40 real agent episodes on a second workspace. Compare the
+[forced skills](../experiments/shared/codex-130-rua-stereo-transfer/README.md)
+with the same skills under autonomous selection. The
+[reference join](../scripts/vla_diag_rua_skill_join.py) checks whether the robot
+executed the selected pickup, even if it was the wrong one. The independent judge
+still checks the requested goal. Do not count tool abstentions as failed rollouts,
+and do not use clean skill success as evidence of recovery under an intervention.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:

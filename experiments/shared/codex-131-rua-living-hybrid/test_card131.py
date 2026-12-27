@@ -62,5 +62,22 @@ class Join(unittest.TestCase):
             c.summary(dict(protocol=c.room.PROTOCOL,frozen=c.FROZEN,records=[],gates={}))
 
 
+class Evidence(unittest.TestCase):
+    def test_card_and_ledger(self):
+        card,items = c.checked_data()
+        self.assertEqual((len(items),card['agent_calls'],card['unique_fixed_controls']), (40,160,20))
+        for split,n in [('dev',8),('transfer',32)]:
+            p = card[split]
+            self.assertEqual((p['grants'],p['returned'],p['actionable_returns']), (3*n,3*n,2*n))
+            self.assertEqual(p['agent']['update_pairs']['matched'],n//2)
+            self.assertEqual(p['agent']['release_pairs']['matched'],n//2)
+
+    def test_earlier_tool_image_cannot_replace_current_image(self):
+        item = c.json.loads(c.gzip.decompress((c.HERE/'episodes.json.gz').read_bytes()))['records'][0]
+        item['row']['online']['decisions'][0]['rgb'][0] = 'a'*64
+        with self.assertRaisesRegex(ValueError,'wrong initial'):
+            c.host.validate(0,item)
+
+
 if __name__ == '__main__':
     unittest.main()
