@@ -11,3 +11,7 @@
 
 - `7100acf` 对应[补集](codex-177-atlas-workspace-complement/plan.json)规范 SHA-256 `fb96564ada0f5c6f87ba86cb8e4639564fccf0fb5c7ed12a60b9fcec4ec4d631`。主桌 22、厨房 22、客厅 21、书房 13。与另一工作区的 121 双方向任务逐字一致；68 组布局号相同（其中 1 组原侧未过相机门禁）、10 组不同。468 个候选键减去查明的 32 个历史单项，至多 436 个新请求。旧的 90 图均排除；两个未覆盖的语义目标有另一张图的候选，不提前判为已覆盖。
 - Python 3.10 / 3.14 [4 项测试](codex-177-atlas-workspace-complement/test_gate177.py)分别通过。同步后仅允许运行[门禁](codex-177-atlas-workspace-complement/gate177.py)首图 0 `kitchen--akita_black_bowl--red_coffee_mug`（尚无原生单项），单线程、CPU 无渲染，复位两方向，验运行栈和 124 个资产。首图判断技术完整性，不按通过与否改表；GPU 暂不放行。
+
+## 2026-12-28T07:14:26+08:00 | Codex | 03 · 首图双方向 CPU 核验完成
+
+- `89f3719` 的 124 个资产、运行栈和远端四项离线测试通过。[首图 CPU](codex-177-atlas-workspace-complement/cpu_pilot.json)规范摘要 `099db6ce0e29c663bd9fd733d2d805f417d3f1bd5d3c96e58df05943bd07da75`，双方向复位与几何通过，独立双版本读取相同，进程正常退出。没有策略调用、无相机判定。复用此先导，仍仅放行 CPU 的 1–77 图；不重置 0 图。
