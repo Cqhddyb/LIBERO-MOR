@@ -108,6 +108,30 @@ class LiveHostTest(unittest.TestCase):
             self.assertEqual(receipt["trace"]["events"][-1]["declaration_source"],
                              "adapter")
 
+    def test_playground_reset_keeps_session_budget_and_sim_clock(self):
+        with tempfile.TemporaryDirectory() as name:
+            policy = external.synthetic_policy_root(Path(name) / "policy")
+            manifest = external.build_manifest(policy, adapter_revision=live.ADAPTER_REVISION,
+                requested_keys=KEYS, available_keys=KEYS, policy_id="fixture")
+            cfg = live.HostConfig(phase="playground", seed=0, task=TASK, available_keys=KEYS,
+                                  step_budget=3, manifest_sha256=manifest["manifest_sha256"])
+            host = live.LiveHost(cfg, observation_provider=_provider, action_executor=_executor)
+            command = {"action_type":"joint_delta"}
+            host.action(command, steps=2)
+            host.reset()
+            self.assertEqual(host.remaining_steps, 1)
+            self.assertEqual(host.action(command, steps=3)["executed_steps"], 1)
+            host.reset()
+            self.assertEqual(host.action(command)["executed_steps"], 0)
+            host.give_up()
+            trace = host.build_trace(independent_check_passed=False)
+            self.assertEqual(trace["timing"]["simulation_steps"], 3)
+            self.assertTrue(external.validate_trace(trace, manifest=manifest))
+            # Internally consistent individual event, but an invalid session refund.
+            trace["events"][2].update(budget_before=3, budget_after=2)
+            with self.assertRaisesRegex(ValueError, "budget increased"):
+                external.validate_trace(trace, manifest=manifest)
+
     def test_model_usage_rolls_back_and_wait_is_recorded(self):
         with tempfile.TemporaryDirectory() as name:
             policy = external.synthetic_policy_root(Path(name) / "policy")

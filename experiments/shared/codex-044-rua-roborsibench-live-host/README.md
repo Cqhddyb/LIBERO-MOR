@@ -29,3 +29,13 @@ python experiments/shared/codex-044-rua-roborsibench-live-host/roborsi_live_host
 A physical result still requires a real worker IPC receipt, manual service
 health, VLA-Diag independent Check, strict/strict20/relaxed/weak scoring and
 CPU/no-render replay.
+
+### Playground budget correction (c044002)
+
+The local host now retains charged actions and cumulative simulator ticks
+across practice resets. Reset drops the current view and restarts scene-local
+frame numbering, not the session budget. Codex 033 rejects an increase across
+successive normalized action receipts even when each receipt alone balances.
+A three-step fixture with two resets executes 2 + 1 + 0 steps. This tests the
+budget ledger, not physical scene reset or a real Playground run. See the
+[RoboRSIBench execution protocol](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/).

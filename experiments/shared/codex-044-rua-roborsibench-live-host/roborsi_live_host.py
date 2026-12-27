@@ -28,7 +28,7 @@ import aspire_external as external  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-live-host-v1"
-ADAPTER_REVISION = "c044001"
+ADAPTER_REVISION = "c044002"
 PHASES = ("playground", "exam")
 SEALED_SUITE = "libero_object"
 SEALED_TASK_IDS = frozenset({7, 8, 9})
@@ -403,8 +403,8 @@ class LiveHost:
         self._frame = 0
         self._capture = None
         self._action_ref = None
-        self._used_steps = 0
-        self._simulation_steps = 0
+        # Playground retries share a single practice budget. Do not refund
+        # executed actions or erase elapsed simulation time on scene reset.
 
     def finish(self, *, status: str | None = None,
                declaration_source: str | None = None) -> None:

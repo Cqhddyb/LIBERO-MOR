@@ -397,8 +397,13 @@ def validate_trace(trace, *, manifest):
     available = _list_of_strings(trace["available_keys"], "trace available keys")
     need(set(available) <= set(OBSERVATION_KEYS), "trace key outside host namespace")
     need(type(trace["events"]) is list and trace["events"], "empty trace")
+    remaining = None
     for event in trace["events"]:
         validate_event(event, phase=phase, available_keys=available)
+        if event["op"] in ("action", "robot.move_joints"):
+            need(remaining is None or event["budget_before"] <= remaining,
+                 "action budget increased within a session")
+            remaining = event["budget_after"]
     need(trace["declaration"] in ("done", "give_up"), "invalid declaration")
     need(trace["events"][-1].get("op") == trace["declaration"],
          "declaration is not the final event")
