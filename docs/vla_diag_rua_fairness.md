@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the fourteen panels relevant to a Hybrid fairness check.
+# Recount only the fifteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -35,6 +35,16 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Tool interface | Fix names, descriptions, menu order and response grammar. Score invalid replies before mapping a legal choice to a tool. | Never silently repair one model or count an invalid reply as an executed physical failure. |
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
+
+## When all the trials you ran succeeded
+
+A fixed skill can pass every attempted trial while ignoring half of the requests. In the
+[kitchen and study control](../experiments/shared/codex-175-rua-tray-transfer/README.md),
+the initial detector enabled 16 of 32 transfer routes. All 16 succeeded. The additional
+thin-package detector enabled the other 16, which also succeeded. There was no
+measured improvement to the original motions. Report availability and confirmed
+success among executed routes separately. The [route counter](../scripts/vla_diag_rua_skill_coverage.py)
+requires one entry per registered route, including unavailable and unverified entries.
 
 ## What to put on a diagnostic card
 
