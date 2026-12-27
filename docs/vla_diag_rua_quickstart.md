@@ -275,6 +275,9 @@ Check sensor age independently of speed. `python scripts/vla_diag_rua_sensor_age
 uses a worker that only reads the displayed opening. The [sensor-age guide](../experiments/shared/codex-171-rua-handoff-freshness/README.md)
 shows how to reject stale deliveries, use a registered delay for one channel,
 and score your own worker with and without a current view of the release.
+To also test disclosure of the actual capture tick, run the [combined sensor
+audit](../experiments/shared/codex-173-rua-opening-timestamp/README.md) **instead**.
+It shares 60 inputs across both panels and reports two separate results.
 
 For deadline-limited tests, create a [CommandWindow](../scripts/vla_diag_rua_deadline.py)
 before the first read, issue one ticket per action block and recover missing
