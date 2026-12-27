@@ -182,3 +182,17 @@ class Published(unittest.TestCase):
                      rows[:-1]+[dict(rows[-1], hits=100)], rows[:-1]+[dict(rows[-1], grants=[])]]:
             with self.assertRaises(ValueError):
                 card112.summarize(edit)
+
+class ExternalSmoke(unittest.TestCase):
+    def test_smoke_and_wrong_grip(self):
+        from vla_diag_rua_hybrid import self_test
+        self.assertEqual(self_test()['physical_trials'], 0)
+
+        def faulty(text, obs, apply, **kw):
+            def flipped(u):
+                u[-1] *= -1
+                return apply(u)
+            return Hybrid(text, obs, flipped, **kw)
+
+        with self.assertRaisesRegex(ValueError, 'transport changed'):
+            self_test(faulty)

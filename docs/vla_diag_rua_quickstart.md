@@ -37,6 +37,22 @@ The live policy selects bounded tools; it is not running generated programs.
 The robot executes fixed-length chunks. The simulator pauses for inference,
 so the recorded waiting times are not a real-time deployment score.
 
+## Check direct control, delegation and hand-back
+
+From the repository root, try a synthetic transport check (NumPy only):
+
+```sh
+python -m scripts.vla_diag_rua_hybrid self-test
+```
+
+It checks the 7D OSC stream byte for byte, including a two-tick tail,
+revoked authority, masking, same-frame copy isolation and a new observation
+at the final tick. This is **not** a simulator or policy score. To test a
+compatible trusted host, import `self_test` and pass your own factory with
+the [same interface](../experiments/shared/codex-112-rua-hybrid-parity/README.md).
+Keep leases and callbacks out of the worker. Validate the physical stream and
+separate sensor, skill and practice permissions before comparing real agents.
+
 ## Try or implement a policy
 
 **Practice, history and route choices without a simulator.** Run the

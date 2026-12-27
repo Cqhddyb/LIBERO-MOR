@@ -48,6 +48,12 @@ the evaluator. Pass only approved data through an external worker boundary.
 The consumer cannot choose its own permissions or intervention version.
 
 ```python
+from scripts.vla_diag_rua_hybrid import Frames, Hybrid, self_test
+
+# First check the trusted host in isolation; no model weights needed.
+self_test(Hybrid)
+
+# With evaluator-owned sensor and step callbacks:
 frames = Frames(capture, publish, version=mask_revision,
                 permissions={'public': ('agentview', 'robot0_eye_in_hand')})
 host = Hybrid(instruction, initial_obs, step, budget=280, frames=frames)

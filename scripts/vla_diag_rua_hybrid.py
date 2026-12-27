@@ -12,7 +12,10 @@ from time import perf_counter_ns
 
 import numpy as np
 
-from vla_diag_atlas_rua import Bridge, INPUTS, MAX_BLOCK, _shift
+if __package__:
+    from .vla_diag_atlas_rua import Bridge, INPUTS, MAX_BLOCK, _shift
+else:
+    from vla_diag_atlas_rua import Bridge, INPUTS, MAX_BLOCK, _shift
 
 PROFILE = 'atlas-osc-7-f32-v1'
 OUTCOMES = ('completed', 'failed', 'interrupted', 'timeout', 'cancelled')
@@ -200,3 +203,50 @@ class Frames:
             return image.copy()
         finally:
             self.wait_ns += perf_counter_ns()-start
+
+
+def self_test(factory=Hybrid):
+    """An adapter smoke check with distinct axis values and a short final block. No simulator."""
+    obs = dict(zip(INPUTS[2:], (np.zeros(3), np.array([0.,0.,0.,1.]), np.zeros(2))))
+    commands = np.linspace(-1, 1, 23*7, dtype=np.float32).reshape(23,7)
+    commands[:, -1] = np.where(np.arange(23) % 2, 1., -1.)
+    actual = []
+
+    def step(command):
+        actual.append(command.copy())
+        return obs
+
+    def censor(tick, camera, profile, pixels):
+        return pixels if tick else np.zeros_like(pixels)
+
+    frames = Frames(lambda _: np.full((256,256,3), 17, np.uint8), censor,
+                    version='synthetic-v1', permissions={'public': ('front',)})
+    host = factory('synthetic transport check', obs, step, budget=23, frames=frames)
+    host.read('front', frame=0, profile='public').fill(99)
+    _require(not host.read('front', frame=0, profile='public').any() and host.tick == 0, 'raw or stale image')
+    host.submit(commands[:1].tolist(), frame=0)
+    with host.delegate(20, frame=1) as token:
+        host.submit(commands[1:21].tolist(), frame=1, lease=token)
+    _require(host.owner == 'direct' and host.remaining == 2, 'missing hand-back')
+    try:
+        host.submit(commands[21:].tolist(), frame=21, lease=token)
+    except ValueError:
+        _require(host.remaining == 2, 'stale writer advanced physics')
+    else:
+        raise ValueError('retired lease accepted')
+    host.submit(commands[21:].tolist(), frame=21)
+    _require(np.all(host.read('front', frame=23, profile='public') == 17), 'old image after tick')
+    _require(host.owner == 'closed' and host.tick == 23 and np.stack(actual).tobytes() == commands.tobytes(),
+             'OSC transport changed shape, order, dtype or values')
+    _require((frames.requests, frames.captures, frames.hits) == (3, 2, 1), 'unexpected capture accounting')
+    return dict(profile=PROFILE, synthetic_ticks=host.tick, captures=frames.captures, hits=frames.hits,
+                stale_write_rejected=True, physical_trials=0, policy_scores=0)
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('self-test',))
+    parser.parse_args()
+    print(json.dumps(self_test(), sort_keys=True))
