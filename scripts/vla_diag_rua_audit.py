@@ -168,6 +168,16 @@ def main():
               '| both choices reproduced', display(r['both_choices_agree']),
               '| reached, retried and strict / isolated retry', display(r['reached_retried_strict']))
 
+    sys.path.insert(0, str(SHARED / 'codex-102-rua-equivalent-history'))
+    from history_card import check
+    history = check()
+    p = history['panels']['combined']
+    print('102 | equivalent final intent, same physical context;',history['fresh_calls'],'new decisions, no rollouts')
+    for arm in ('keep','correction'):
+        print(arm,'| normal retries',display(online.rate(p[arm]['normal'].get('RETRY',0),p['pairs'])),
+              '| fault retries',display(online.rate(p[arm]['fault'].get('RETRY',0),p['pairs'])),
+              '| appropriate both',display(p[arm]['both_correct']))
+
 
 if __name__ == '__main__':
     main()

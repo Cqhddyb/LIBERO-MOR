@@ -24,6 +24,7 @@ is `NA`, not 0%.
 | Does it respond to an observed failure without needless retries? | Matched normal / interrupted releases under 2B prefixes. Intact, gripper-value swap and RGB masking are **inference only**. | [099: fixed decisions](../experiments/shared/codex-099-rua-atlas-release-feedback/README.md) |
 | Does it reach and recover from the failure itself? | Every scheduled trial in each condition. Report correct pick and routing, actual intervention, target held, retries, physical outcomes and declaration errors separately. | [100: online execution](../experiments/shared/codex-100-rua-atlas-8b-live/README.md) and [031: reference](../experiments/shared/codex-031-atlas/rua_card.md) |
 | Can the isolated result actually be compared to that trial? | Join by condition, then require both opportunities, identical action and state prefixes, views, opening, prompt and request. Report losses of coverage before agreement. | [101: matched audit](../experiments/shared/codex-101-rua-release-overlap/README.md) |
+| Does an equivalent language history change recovery? | Same current goal, actual tools, opening and views. Compare the original and corrected instruction histories without replaying the robot. | [102: history contrast](../experiments/shared/codex-102-rua-equivalent-history/README.md) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.
