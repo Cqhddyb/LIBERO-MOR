@@ -1,0 +1,118 @@
+{
+  "audit_date": "2026-12-27",
+  "gates": {
+    "base_checkpoint_present": false,
+    "formal_gate_passed": false,
+    "holdout_isolation_verified": true,
+    "pool_payloads_present": false,
+    "simulator_runtime_present": false
+  },
+  "gpu_all_idle": false,
+  "gpu_snapshot": [
+    {
+      "index": 0,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31415,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 1,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31414,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 2,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 32048,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 66
+    },
+    {
+      "index": 3,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 32044,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 4,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31409,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 5,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31990,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 6,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31409,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    },
+    {
+      "index": 7,
+      "memory_total_mib": 32607,
+      "memory_used_mib": 31185,
+      "name": "NVIDIA GeForce RTX 5090",
+      "utilization_gpu_percent": 100
+    }
+  ],
+  "hostname": "jz0ai7yj9aigle",
+  "inventory_sha256": "6bf9af623ab4424581a87dacca55f6409fbc32b2ea9f62240dc6326ea5411400",
+  "node": "5090-15",
+  "schema": "stage8b-host-inventory-v1",
+  "sealed_holdout_touched": false,
+  "search_results": {
+    "base_checkpoint_candidates": [],
+    "note": "Only public receipts/scripts were found in the searched work tree; no actual Stage 8B payload, checkpoint or runtime was authorized for use.",
+    "pool_payload_candidates": [],
+    "simulator_runtime_candidates": []
+  },
+  "search_scope": [
+    "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8-smolvla-onmanifold-bootstrap",
+    "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete",
+    "/data/chenqihang/vla-diag-work"
+  ],
+  "source_files": [
+    {
+      "bytes": 1848,
+      "label": "inputs",
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/inputs_2026-12-24.json",
+      "sha256": "3f1ff83db3b6bd6499f69e40e5368272900722e30446b842003f2ecd24dc04a4"
+    },
+    {
+      "bytes": 18830,
+      "label": "training",
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/training_2026-12-24.json",
+      "sha256": "41fbdd6ee0d2c032b320a947e493a49f2538daeba195cbde4243a2b0b9eafab6"
+    },
+    {
+      "bytes": 13170,
+      "label": "sensitivity",
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/sensitivity.json",
+      "sha256": "83ed1dbddee606a63b9178927be759a6093ce74f6871030e2c94fe5da4a937c1"
+    },
+    {
+      "bytes": 7858,
+      "label": "partial_replay",
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/partial_replay.json",
+      "sha256": "9b11e4f99c6d7ddfef864bc6b286a2ac452b0bed86bc88734569df1e97cb2e9c"
+    },
+    {
+      "bytes": 9688,
+      "label": "collection",
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8-smolvla-onmanifold-bootstrap/bootstrap_collection_summary.json",
+      "sha256": "f9e5f99321a8491f807833eb7ac8714e6e84d34605d593f84f6c67eafcbb274a"
+    }
+  ],
+  "substitute_inputs_used": false
+}

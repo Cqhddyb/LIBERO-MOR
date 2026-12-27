@@ -1,0 +1,122 @@
+{
+  "audit_date": "2026-12-27",
+  "errors": [
+    "same-provenance unlock missing: pool_payloads_present",
+    "same-provenance unlock missing: base_checkpoint_present",
+    "same-provenance unlock missing: simulator_runtime_present",
+    "same-provenance unlock missing: formal_gate_passed"
+  ],
+  "experiment": "codex-089-stage8b-same-provenance-recheck",
+  "formal_gate": null,
+  "host_inventory": {
+    "gpu_all_idle": false,
+    "hostname": "jz0ai7yj9aigle",
+    "node": "5090-15",
+    "source_inventory_sha256": "6bf9af623ab4424581a87dacca55f6409fbc32b2ea9f62240dc6326ea5411400"
+  },
+  "missing_unlocks": [
+    "pool_payloads_present",
+    "base_checkpoint_present",
+    "simulator_runtime_present",
+    "formal_gate_passed"
+  ],
+  "payload_gate": {
+    "base_checkpoint_present": false,
+    "formal_gate_passed": false,
+    "holdout_isolation_verified": true,
+    "pool_payloads_present": false,
+    "raw": {
+      "base_checkpoint_present": false,
+      "formal_gate_passed": false,
+      "holdout_isolation_verified": true,
+      "pool_payloads_present": false,
+      "simulator_runtime_present": false
+    },
+    "simulator_runtime_present": false
+  },
+  "pinned_receipts": {
+    "collection": {
+      "bytes": 9688,
+      "expected_sha256": "f9e5f99321a8491f807833eb7ac8714e6e84d34605d593f84f6c67eafcbb274a",
+      "label": "collection",
+      "matches": true,
+      "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8-smolvla-onmanifold-bootstrap\\bootstrap_collection_summary.json",
+      "sha256": "f9e5f99321a8491f807833eb7ac8714e6e84d34605d593f84f6c67eafcbb274a"
+    },
+    "inputs": {
+      "bytes": 1848,
+      "expected_sha256": "3f1ff83db3b6bd6499f69e40e5368272900722e30446b842003f2ecd24dc04a4",
+      "label": "inputs",
+      "matches": true,
+      "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\inputs_2026-12-24.json",
+      "sha256": "3f1ff83db3b6bd6499f69e40e5368272900722e30446b842003f2ecd24dc04a4"
+    },
+    "partial_replay": {
+      "bytes": 7858,
+      "expected_sha256": "9b11e4f99c6d7ddfef864bc6b286a2ac452b0bed86bc88734569df1e97cb2e9c",
+      "label": "partial_replay",
+      "matches": true,
+      "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\partial_replay.json",
+      "sha256": "9b11e4f99c6d7ddfef864bc6b286a2ac452b0bed86bc88734569df1e97cb2e9c"
+    },
+    "sensitivity": {
+      "bytes": 13170,
+      "expected_sha256": "83ed1dbddee606a63b9178927be759a6093ce74f6871030e2c94fe5da4a937c1",
+      "label": "sensitivity",
+      "matches": true,
+      "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\sensitivity.json",
+      "sha256": "83ed1dbddee606a63b9178927be759a6093ce74f6871030e2c94fe5da4a937c1"
+    },
+    "training": {
+      "bytes": 18830,
+      "expected_sha256": "41fbdd6ee0d2c032b320a947e493a49f2538daeba195cbde4243a2b0b9eafab6",
+      "label": "training",
+      "matches": true,
+      "path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\training_2026-12-24.json",
+      "sha256": "41fbdd6ee0d2c032b320a947e493a49f2538daeba195cbde4243a2b0b9eafab6"
+    }
+  },
+  "protocol": "vla-diag-stage8b-same-provenance-recheck-v1",
+  "receipt_sha256": "8d920bd37e4dc2549e0f9558e1222b26981ebda3a1def6f44490c238c6411bf7",
+  "remote_local_comparisons": {
+    "collection": {
+      "local_path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8-smolvla-onmanifold-bootstrap\\bootstrap_collection_summary.json",
+      "local_sha256": "f9e5f99321a8491f807833eb7ac8714e6e84d34605d593f84f6c67eafcbb274a",
+      "matches": true,
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8-smolvla-onmanifold-bootstrap/bootstrap_collection_summary.json",
+      "remote_sha256": "f9e5f99321a8491f807833eb7ac8714e6e84d34605d593f84f6c67eafcbb274a"
+    },
+    "inputs": {
+      "local_path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\inputs_2026-12-24.json",
+      "local_sha256": "3f1ff83db3b6bd6499f69e40e5368272900722e30446b842003f2ecd24dc04a4",
+      "matches": true,
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/inputs_2026-12-24.json",
+      "remote_sha256": "3f1ff83db3b6bd6499f69e40e5368272900722e30446b842003f2ecd24dc04a4"
+    },
+    "partial_replay": {
+      "local_path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\partial_replay.json",
+      "local_sha256": "9b11e4f99c6d7ddfef864bc6b286a2ac452b0bed86bc88734569df1e97cb2e9c",
+      "matches": true,
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/partial_replay.json",
+      "remote_sha256": "9b11e4f99c6d7ddfef864bc6b286a2ac452b0bed86bc88734569df1e97cb2e9c"
+    },
+    "sensitivity": {
+      "local_path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\sensitivity.json",
+      "local_sha256": "83ed1dbddee606a63b9178927be759a6093ce74f6871030e2c94fe5da4a937c1",
+      "matches": true,
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/sensitivity.json",
+      "remote_sha256": "83ed1dbddee606a63b9178927be759a6093ce74f6871030e2c94fe5da4a937c1"
+    },
+    "training": {
+      "local_path": "C:\\Users\\13181\\Documents\\ChatGPT\\Libero-MOR 2\\experiments\\shared\\stage8b-prefix-complete\\training_2026-12-24.json",
+      "local_sha256": "41fbdd6ee0d2c032b320a947e493a49f2538daeba195cbde4243a2b0b9eafab6",
+      "matches": true,
+      "remote_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/experiments/shared/stage8b-prefix-complete/training_2026-12-24.json",
+      "remote_sha256": "41fbdd6ee0d2c032b320a947e493a49f2538daeba195cbde4243a2b0b9eafab6"
+    }
+  },
+  "run_authorized": false,
+  "sealed_holdout_touched": false,
+  "status": "blocked_same_provenance_inputs",
+  "substitute_inputs_used": false
+}

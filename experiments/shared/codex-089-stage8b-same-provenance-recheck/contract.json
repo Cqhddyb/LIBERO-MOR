@@ -1,0 +1,16 @@
+{
+  "experiment": "codex-089-stage8b-same-provenance-recheck",
+  "protocol": "vla-diag-stage8b-same-provenance-recheck-v1",
+  "purpose": "Freshly compare host inventory and pinned Stage 8B receipts before authorizing a run.",
+  "required_gates": [
+    "matching pinned manifest hashes",
+    "actual P_onmanifold_swap_e1 payload",
+    "actual P_onmanifold_drop_recov payload",
+    "base checkpoint hash",
+    "simulator/runtime revision",
+    "holdout isolation",
+    "formal gate"
+  ],
+  "fail_closed": true,
+  "sealed_tasks": [7, 8, 9]
+}
