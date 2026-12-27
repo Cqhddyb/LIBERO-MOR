@@ -319,6 +319,11 @@ def main():
     import align154
     align154.display(align154.check())
 
+    import vla_diag_rua_fixture as fixture
+    checks = fixture.self_check()
+    print('157 | synthetic 560-tick command paths', len(checks), '| grants returned',
+          sum(x['returned'] for x in checks), '| no model or physics')
+
 
 if __name__ == '__main__':
     main()

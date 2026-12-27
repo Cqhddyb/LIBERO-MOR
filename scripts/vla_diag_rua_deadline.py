@@ -30,6 +30,8 @@ class WallDeadline(ValueError):
 
 class CommandWindow:
     """One evaluator-controlled episode. Time is checked at each single-tick admission."""
+    _host_type = Hybrid
+
     def __init__(self,instruction,initial,step,*,budget,wall_ns,frames=None,clock=monotonic_ns):
         require(type(wall_ns) is int and wall_ns>0 and callable(clock),'invalid wall budget')
         self._clock = clock
@@ -38,7 +40,7 @@ class CommandWindow:
         self._started = self._last
         self._physical_end = None
         self._cut = self._last+wall_ns
-        self._host = Hybrid(instruction,initial,step,budget=budget,frames=frames)
+        self._host = self._host_type(instruction,initial,step,budget=budget,frames=frames)
         self._mutex = Lock()
         self._closed = False
         self._terminal = False

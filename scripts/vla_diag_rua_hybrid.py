@@ -32,6 +32,8 @@ class Hybrid:
     An uncertain backend result closes the episode even if some ticks were
     acknowledged. Never retry such an action or infer success from a return.
     """
+    _meter = Bridge
+
     def __init__(self, instruction, initial, step, *, budget=280, frames=None):
         self._mutex = Lock()
         self._active = None
@@ -39,7 +41,7 @@ class Hybrid:
         self._step = step
         self._frames = frames
         self._events = []
-        self._bridge = Bridge(instruction, _shift(initial, False), self._advance, budget)
+        self._bridge = self._meter(instruction, _shift(initial, False), self._advance, budget)
         if frames is not None:
             frames.bind()
 

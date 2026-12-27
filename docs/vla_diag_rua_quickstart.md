@@ -112,6 +112,21 @@ Only the initial planner view is changed. Keep the skill and subsequent views
 intact. Count a shared path once, and do **not** cache across agents that also
 carry memory, observation history, stochastic state or an active wall budget.
 
+## Check long direct and delegated execution before running an agent
+
+```sh
+python scripts/vla_diag_rua_fixture.py --self-check
+```
+
+For **560-tick fixture tasks only**, the [opt-in continuous host](../experiments/shared/codex-157-rua-long-handoff/README.md)
+keeps one clock, command budget and sensor cache across the hand-back at 280.
+It tests direct/direct, direct/skill, skill/direct and skill/skill paths on
+synthetic data. A returned grant is not a completed skill. The ordinary 280-tick
+host still refuses a 560-tick request. Never restart it to get a second budget.
+The [physical qualification](../experiments/shared/codex-156-atlas-actuated-quartets/README.md)
+stopped on a simulator warning. The synthetic check makes **no claim** about
+transport of real fixture tapes, long-task success or inference speed.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:
