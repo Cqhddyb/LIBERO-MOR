@@ -10,6 +10,10 @@
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
 
+**Audit measured task coverage:** [Atlas native inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) - separate 274 measured requests from 5,400 parsed candidates and inspect [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
+
+**Run a complete tool-agent sequence:** [Tree-40](experiments/shared/codex-136-rua-interactive-tree/README.md) - connect a stateless worker, [rebuild the cameras from assets](experiments/shared/codex-139-rua-clean-rebuild/README.md), and distinguish [selective recovery from always retrying](experiments/shared/codex-138-rua-missing-aperture/README.md).
+
 **Test a hand-back decision:** [RUA Hand-back 136](experiments/shared/codex-127-rua-handback-suite/README.md) - run `python scripts/vla_diag_rua_selector.py self-check`, then compare a new selector against fixed-action and log-only controls.
 
 **Evaluate a tool agent:** [RUA quickstart](docs/vla_diag_rua_quickstart.md) - recount matched feedback and live physical trials, try a bounded worker, or preflight the separate RoboRSIBench/ASPIRE plugin.
