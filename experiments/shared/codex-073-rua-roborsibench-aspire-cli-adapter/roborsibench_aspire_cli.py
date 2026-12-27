@@ -48,8 +48,12 @@ SCORE_BOUNDARY = {
 # These names are stable in the public RoboRSIBench/ASPIRE evidence contract.
 # We only hash/inventory them; we never parse success/reward/score fields.
 ARTIFACT_NAMES = {
+    # RoboRSIBench documents plan.json + report.json as the canonical per-run
+    # evidence.  The older aliases remain accepted for compatibility with
+    # prior local smoke outputs, but are never parsed for score fields.
     "plan": ("plan.json",),
-    "model_usage": ("model-usage.json",),
+    "report": ("report.json",),
+    "model_usage": ("model-usage.json", "model_usage.json"),
     "frozen_manifest": ("frozen-manifest.sha256",),
     "run_trace": ("run.json", "receipt.json", "events.json", "trace.json"),
 }
@@ -239,8 +243,16 @@ def inventory_artifacts(output_root: Path) -> dict[str, Any]:
     artifacts = {
         key: _find_named(root, names) for key, names in ARTIFACT_NAMES.items()
     }
-    required = {"plan", "model_usage"}
-    ready = all(artifacts[name]["status"] == "found" for name in required)
+    # The documented lifecycle emits plan.json and report.json.  Keep the
+    # legacy model-usage fallback so previously archived score-free fixtures
+    # remain inspectable; Codex 082 applies the stricter phase-aware gate.
+    ready = (
+        artifacts["plan"]["status"] == "found"
+        and (
+            artifacts["report"]["status"] == "found"
+            or artifacts["model_usage"]["status"] == "found"
+        )
+    )
     return {
         "root": str(root),
         "artifacts": artifacts,

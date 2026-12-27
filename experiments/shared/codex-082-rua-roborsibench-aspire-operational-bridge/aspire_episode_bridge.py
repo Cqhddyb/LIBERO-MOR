@@ -21,15 +21,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CLI_DIR = ROOT / "codex-073-rua-roborsibench-aspire-cli-adapter"
 PREFLIGHT_DIR = ROOT / "codex-049-rua-aspire-policy-preflight"
-for path in (CLI_DIR, PREFLIGHT_DIR):
+DOCS_CONFORMANCE_DIR = ROOT / "codex-086-rua-roborsibench-aspire-docs-conformance"
+for path in (CLI_DIR, PREFLIGHT_DIR, DOCS_CONFORMANCE_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 import roborsibench_aspire_cli as cli  # noqa: E402
 import aspire_policy_preflight as preflight  # noqa: E402
+import roborsibench_aspire_docs_conformance as docs_conformance  # noqa: E402
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-operational-bridge-v1"
 EXPERIMENT = "codex-082-rua-roborsibench-aspire-operational-bridge"
-ADAPTER_REVISION = "c082001"
+ADAPTER_REVISION = "c082002"
 DOC_URL = "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
 SUPPORTED_PROTOCOLS = ("zero-shot", "direct", "transfer")
 PHASES = ("playground", "exam")
@@ -290,10 +292,44 @@ def _condition_summary(spec: EpisodeSpec, receipt: Mapping[str, Any] | None) -> 
 
 
 def _official_requirements(spec: EpisodeSpec) -> tuple[str, ...]:
-    required = ["plan", "model_usage"]
+    # The ASPIRE guide documents plan.json and report.json as the per-run
+    # evidence pair.  report.json is required for Direct/Transfer Exam rows;
+    # model-usage and frozen-manifest files remain optional inventory fields.
+    required = ["plan"]
     if spec.phase == "exam" and spec.protocol in {"direct", "transfer"}:
-        required.append("frozen_manifest")
+        required.append("report")
     return tuple(required)
+
+
+def _docs_conformance_summary(receipt: Mapping[str, Any] | None) -> dict[str, Any]:
+    if not isinstance(receipt, Mapping):
+        return {
+            "verified": False,
+            "status": "missing",
+            "receipt_sha256": None,
+            "errors": ["Codex 086 ASPIRE documentation conformance receipt is missing"],
+        }
+    try:
+        docs_conformance.validate_receipt(receipt)
+    except (docs_conformance.ConformanceError, TypeError) as exc:
+        return {
+            "verified": False,
+            "status": receipt.get("status"),
+            "receipt_sha256": receipt.get("receipt_sha256"),
+            "errors": [f"Codex 086 receipt invalid: {exc}"],
+        }
+    verified = (
+        receipt.get("status") == "passed"
+        and receipt.get("sealed_holdout_touched") is False
+        and receipt.get("score_boundary", {}).get("physical_trials") == 0
+        and receipt.get("score_boundary", {}).get("official_score_imported") is False
+    )
+    return {
+        "verified": verified,
+        "status": receipt.get("status"),
+        "receipt_sha256": receipt.get("receipt_sha256"),
+        "errors": [] if verified else ["Codex 086 documentation conformance is not passed"],
+    }
 
 
 def build_episode_receipt(
@@ -307,6 +343,7 @@ def build_episode_receipt(
     replay: Path | None = None,
     preflight_receipt: Mapping[str, Any] | None = None,
     service_health_receipt: Mapping[str, Any] | None = None,
+    docs_conformance_receipt: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a score-free admission receipt for one ASPIRE episode.
 
@@ -337,6 +374,7 @@ def build_episode_receipt(
     condition = _condition_summary(spec, condition_data)
     preflight_info = _preflight_summary(preflight_receipt)
     service_info = _service_summary(service_health_receipt)
+    docs_info = _docs_conformance_summary(docs_conformance_receipt)
 
     blocking: list[str] = []
     bridge_contract = CONDITION_ADMISSION.get(spec.condition_id)
@@ -350,6 +388,8 @@ def build_episode_receipt(
         blocking.append("host-owned condition receipt is missing or mismatched")
     if not preflight_info["verified"]:
         blocking.append("Codex 049 ASPIRE policy preflight is not verified")
+    if not docs_info["verified"]:
+        blocking.append("Codex 086 ASPIRE documentation conformance is not verified")
     if not service_info["healthy"]:
         blocking.append("SAM3 and Contact-GraspNet service health is not verified")
     if spec.phase != "exam":
@@ -392,6 +432,7 @@ def build_episode_receipt(
             "labels_parsed": False,
         },
         "preflight": preflight_info,
+        "docs_conformance": docs_info,
         "service_health": service_info,
         "admission": {
             "ready_for_independent_checker": ready,
@@ -416,6 +457,8 @@ def validate_receipt(receipt: Mapping[str, Any]) -> bool:
     _need(receipt.get("score_boundary") == SCORE_BOUNDARY, "score boundary drift")
     _need(receipt.get("sealed_holdout_touched") is False, "sealed holdout touched")
     _need(receipt.get("admission", {}).get("official_score_imported") is False, "official score imported")
+    _need(isinstance(receipt.get("docs_conformance"), Mapping),
+          "docs conformance field missing")
     observed = receipt.get("receipt_sha256")
     _need(isinstance(observed, str), "receipt_sha256 missing")
     expected = digest({key: value for key, value in receipt.items() if key != "receipt_sha256"})
@@ -474,6 +517,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--preflight-receipt", type=Path)
+    parser.add_argument("--docs-conformance-receipt", type=Path)
     parser.add_argument("--service-health", type=Path)
     parser.add_argument("--support-matrix", type=Path)
     parser.add_argument("--out", type=Path)
@@ -510,6 +554,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         manifest=args.manifest,
         replay=args.replay,
         preflight_receipt=_read_optional_json(args.preflight_receipt),
+        docs_conformance_receipt=_read_optional_json(args.docs_conformance_receipt),
         service_health_receipt=_read_optional_json(args.service_health),
     )
     validate_receipt(receipt)

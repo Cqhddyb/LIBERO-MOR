@@ -109,6 +109,24 @@ class RoboRsiAspireCliAdapterTest(unittest.TestCase):
             self.assertNotIn("0.99", receipt_text)
             self.assertNotIn("success", receipt_text)
 
+
+    def test_documented_report_json_is_inventory_evidence_only(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            output = root / "runs" / "direct" / "supermarket"
+            output.mkdir(parents=True)
+            (output / "plan.json").write_text("{\"success\":true}\n", encoding="utf-8")
+            (output / "report.json").write_text(
+                "{\"exam_scoring\":{\"success\":true,\"score\":1.0}}\n",
+                encoding="utf-8",
+            )
+            inventory = module.inventory_artifacts(root / "runs")
+            self.assertEqual(inventory["artifacts"]["report"]["status"], "found")
+            self.assertTrue(inventory["ready_for_evidence_gate"])
+            self.assertFalse(inventory["score_fields_parsed"])
+            self.assertNotIn("1.0", str(inventory))
+            self.assertNotIn("success", str(inventory))
+
     def test_ambiguous_artifacts_fail_closed(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -124,4 +142,3 @@ class RoboRsiAspireCliAdapterTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

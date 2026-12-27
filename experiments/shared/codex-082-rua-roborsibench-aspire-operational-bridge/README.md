@@ -57,13 +57,19 @@ the registry is not automatically executable.
 
 ## Receipt and execution sequence
 
+The documented policy tree is first checked by
+`codex-086-rua-roborsibench-aspire-docs-conformance`.  This is a mandatory
+input to the bridge; it verifies the `services/` scripts and the documented
+`plan.json` + `report.json` evidence pair without importing the policy.
+
 With a trusted private `policy/aspire` bundle containing `policy.py`, `upstream/`, `aspire_runtime/`, `prompts/`, `services/`, and `ports.json`:
 
-1. Run Codex 049 static policy preflight; do not import or execute `policy.py`
-   during preflight.
+1. Run Codex 049 static policy preflight and Codex 086 documentation
+   conformance; do not import or execute `policy.py` during either gate.
 2. Start SAM3 and Contact-GraspNet on the ports in the same `ports.json`, then
    save an independent service-health receipt.
-3. Run the official `roborsibench plan`, `run`, and `inspect` lifecycle.
+3. Run the official `roborsibench plan`, `run`, and `inspect` lifecycle; for
+   Direct/Transfer Exam rows, `plan.json` and `report.json` are required.
 4. Keep the host perturbation hidden from the policy and save a condition
    receipt containing `condition_id`, `seed`, `paired_clean_id`, and the hidden
    flag.

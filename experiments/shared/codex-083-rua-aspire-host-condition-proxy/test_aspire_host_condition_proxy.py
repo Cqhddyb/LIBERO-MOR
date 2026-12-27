@@ -175,6 +175,7 @@ class HostConditionProxyTests(unittest.TestCase):
         run_root.mkdir()
         for name, contents in {
             "plan.json": "{}",
+            "report.json": "{}",
             "model-usage.json": "{}",
             "frozen-manifest.sha256": "fixture",
             "run.json": "{}",
@@ -203,6 +204,20 @@ class HostConditionProxyTests(unittest.TestCase):
             "receipt_sha256": "fixture",
         }
         health = {"status": "healthy", "health_check_performed": True, "receipt_sha256": "fixture"}
+        docs = {
+            "protocol": bridge.docs_conformance.PROTOCOL,
+            "experiment": bridge.docs_conformance.EXPERIMENT,
+            "adapter_revision": bridge.docs_conformance.ADAPTER_REVISION,
+            "documentation": bridge.docs_conformance.DOC_URL,
+            "policy_root": str(self.out / "policy"),
+            "official_upstream": {"observed_commit": bridge.EXPECTED_UPSTREAM},
+            "preflight": {}, "layout": {}, "ports": {},
+            "service_boundary": {}, "lifecycle": {}, "bundle_manifest": {},
+            "score_boundary": dict(bridge.docs_conformance.SCORE_BOUNDARY),
+            "sealed_holdout_touched": False, "status": "passed",
+            "errors": [], "warnings": [],
+        }
+        docs["receipt_sha256"] = bridge.docs_conformance.digest(docs)
         receipt = bridge.build_episode_receipt(
             spec,
             run_root=run_root,
@@ -213,6 +228,7 @@ class HostConditionProxyTests(unittest.TestCase):
             replay=host / "replay.json",
             preflight_receipt=preflight,
             service_health_receipt=health,
+            docs_conformance_receipt=docs,
         )
         self.assertEqual(receipt["status"], "ready_for_independent_checker")
         self.assertTrue(receipt["condition_bridge"]["host_receipt_verified"])

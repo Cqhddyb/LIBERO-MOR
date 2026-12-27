@@ -1,0 +1,13 @@
+{
+  "protocol": "vla-diag-rua-roborsibench-aspire-docs-conformance-v1",
+  "experiment": "codex-086-rua-roborsibench-aspire-docs-conformance",
+  "adapter_revision": "c086001",
+  "documentation": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
+  "status": "contract-only",
+  "score_boundary": {
+    "official_score_imported": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "native_vla_leaderboard": false
+  }
+}

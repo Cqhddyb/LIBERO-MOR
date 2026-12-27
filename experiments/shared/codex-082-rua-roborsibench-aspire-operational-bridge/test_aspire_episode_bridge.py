@@ -18,6 +18,7 @@ class OperationalBridgeTests(unittest.TestCase):
         self.root = Path(self.tmp.name) / "run"
         self.root.mkdir()
         (self.root / "plan.json").write_text("{}\n", encoding="utf-8")
+        (self.root / "report.json").write_text("{}\n", encoding="utf-8")
         (self.root / "model-usage.json").write_text("{}\n", encoding="utf-8")
         (self.root / "frozen-manifest.sha256").write_text("fixture\n", encoding="utf-8")
         (self.root / "run.json").write_text("{}\n", encoding="utf-8")
@@ -63,6 +64,29 @@ class OperationalBridgeTests(unittest.TestCase):
             "receipt_sha256": "health-fixture",
         }
 
+    def _docs_conformance(self) -> dict:
+        body = {
+            "protocol": bridge.docs_conformance.PROTOCOL,
+            "experiment": bridge.docs_conformance.EXPERIMENT,
+            "adapter_revision": bridge.docs_conformance.ADAPTER_REVISION,
+            "documentation": bridge.docs_conformance.DOC_URL,
+            "policy_root": str(self.policy_root),
+            "official_upstream": {"observed_commit": bridge.EXPECTED_UPSTREAM},
+            "preflight": {},
+            "layout": {},
+            "ports": {},
+            "service_boundary": {},
+            "lifecycle": {},
+            "bundle_manifest": {},
+            "score_boundary": dict(bridge.docs_conformance.SCORE_BOUNDARY),
+            "sealed_holdout_touched": False,
+            "status": "passed",
+            "errors": [],
+            "warnings": [],
+        }
+        body["receipt_sha256"] = bridge.docs_conformance.digest(body)
+        return body
+
     def _build(self, *, condition_id: str = "clean", hidden: bool = False, phase: str = "exam") -> dict:
         condition = self._condition(condition_id, hidden=hidden)
         spec = bridge.EpisodeSpec(
@@ -85,7 +109,31 @@ class OperationalBridgeTests(unittest.TestCase):
             replay=self.host / "replay.json",
             preflight_receipt=self._preflight(),
             service_health_receipt=self._health(),
+            docs_conformance_receipt=self._docs_conformance(),
         )
+
+
+    def test_missing_docs_conformance_receipt_blocks_closed(self):
+        condition = self._condition("clean", hidden=False)
+        spec = bridge.EpisodeSpec(
+            protocol="direct", phase="exam", scene="supermarket", target="A1",
+            seed=0, condition_id="clean", condition_hidden_from_policy=False,
+            paired_clean_id="pair-0",
+        )
+        receipt = bridge.build_episode_receipt(
+            spec,
+            run_root=self.root,
+            condition_receipt=condition,
+            trajectory=self.host / "trajectory.bin",
+            checker=self.host / "checker.json",
+            manifest=self.host / "manifest.json",
+            replay=self.host / "replay.json",
+            preflight_receipt=self._preflight(),
+            service_health_receipt=self._health(),
+        )
+        self.assertEqual(receipt["status"], "blocked")
+        self.assertIn("Codex 086", " ".join(receipt["blocking_reasons"]))
+        self.assertTrue(bridge.validate_receipt(receipt))
 
     def test_clean_exam_is_ready_without_importing_official_score(self):
         receipt = self._build()
