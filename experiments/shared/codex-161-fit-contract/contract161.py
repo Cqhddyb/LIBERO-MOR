@@ -11,7 +11,8 @@ import receipts152
 from protocol152 import digest, encode, require
 from rebuild151 import evidence
 
-VERSION = 'fit-contract-v1'
+VERSION = 'fit-contract-v2'
+CONVERTER = '2b97131f34c4881e93e7b864091637fac8ce1642a6620ed9330e84372e113640'
 TRAINING = '8d9907914dbb9bdd2dca181a5faa73cc253d1f10a6fbf6b9cb2074dd68958050'
 NORM = '5b610f5be7d3bcf371d52e3ccca433846c9ef49adca84ba5ef3c54ad8809338e'
 # codex-004/oracle.py; no simulator imports.
@@ -63,7 +64,7 @@ def ids(lane):
 
 
 def plan(lane):
-    return dict(version=VERSION, parent=TRAINING, norm=NORM, base=digest(p.net.BACKBONE),
+    return dict(version=VERSION, parent=TRAINING, norm=NORM, converter=CONVERTER, base=digest(p.net.BACKBONE),
                 code=digest(p.net.IMPLEMENTATION), ids=ids(lane),
                 sources=[digest(inputs()[i]) for i in ids(lane)], window=W, execute=K, ticks=N)
 

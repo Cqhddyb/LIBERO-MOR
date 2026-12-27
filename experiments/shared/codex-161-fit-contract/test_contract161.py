@@ -36,6 +36,13 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_chunk(**self.args)
 
+    def test_no_action(self):
+        from probe161 import no_target
+        no_target({'action':None})
+        for bad in [{}, {'action':0.}, {'action':np.zeros(7)}, {'action':None,'actions_id_pad':False}]:
+            with self.assertRaises(ValueError):
+                no_target(bad)
+
     def test_coverage(self):
         self.assertEqual(c.ids(0)+c.ids(1),list(range(len(c.inputs()))))
         w = c.weights()

@@ -38,6 +38,12 @@ def single(data, t):
             'observation.state':torch.from_numpy(state[t].copy()), 'task':text}
 
 
+def no_target(query):
+    # transition_to_batch always emits a canonical ACTION key (None without supervision).
+    require('action' in query and query['action'] is None and 'actions_id_pad' not in query,
+            'unexpected label or query schema')
+
+
 def check_loss(policy, batch):
     """Real outer loss wrapper, synthetic constant inner losses; no predictions."""
     import torch
@@ -79,7 +85,7 @@ def audit(root, i, policy, pre, post, stats):
         for j,t in enumerate(times):
             query = pre(single(data,t))
             fields = (*p.CAMERAS,'observation.state',sm.OBS_LANGUAGE_TOKENS,sm.OBS_LANGUAGE_ATTENTION_MASK)
-            require(not {'action','actions_id_pad'}.intersection(query),'label leaked to single input')
+            no_target(query)
             for name in fields:
                 src, other = batch[name][j:j+1], query[name]
                 require(src.dtype == other.dtype and torch.equal(src,other), 'train/query difference: '+name)
@@ -114,7 +120,8 @@ def audit(root, i, policy, pre, post, stats):
 def run(a):
     import torch
     from safetensors.torch import load_file
-    from lerobot.processor import normalize_processor as norm
+    from lerobot.processor import converters, normalize_processor as norm
+    require(digest_file(Path(converters.__file__)) == c.CONVERTER, 'converter drift')
     require(__debug__ and digest_file(Path(norm.__file__)) == c.NORM,'changed normalization')
     lane = int(a.pin is not None)
     if lane:
