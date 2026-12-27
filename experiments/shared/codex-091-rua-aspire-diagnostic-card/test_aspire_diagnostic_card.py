@@ -69,6 +69,54 @@ class AspireDiagnosticCardTests(unittest.TestCase):
         self.assertIsNone(out["scores"]["strict"])
         self.assertFalse(out["score_boundary"]["official_score_imported"])
 
+    def test_public_aspire_run_tree_supplies_process_and_timing_observations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "run"
+            (root / "trace" / "calls" / "call-000001-api_action").mkdir(parents=True)
+            (root / "trace" / "model").mkdir(parents=True)
+            (root / "episode").mkdir(parents=True)
+            (root / "evaluation").mkdir(parents=True)
+            (root / "source").mkdir(parents=True)
+            (root / "trace" / "events.jsonl").write_text(
+                json.dumps({"event": "span_start", "name": "api.action", "category": "action"})
+                + "\n"
+                + json.dumps({"event": "span_end", "name": "api.action", "category": "action"})
+                + "\n",
+                encoding="utf-8",
+            )
+            (root / "episode" / "steps.jsonl").write_text(
+                json.dumps({"step_index": 1, "simulator_time_s": 0.05}) + "\n", encoding="utf-8"
+            )
+            (root / "trace" / "model" / "turns.jsonl").write_text(
+                json.dumps({"role": "assistant", "request_id": "r0"}) + "\n", encoding="utf-8"
+            )
+            (root / "run.json").write_text(json.dumps({"status": "finalized"}), encoding="utf-8")
+            (root / "outcome.json").write_text(
+                json.dumps({
+                    "program_ok": True,
+                    "task_success": True,
+                    "protocol_success": True,
+                    "steps_executed": 1,
+                    "simulator_duration_s": 0.05,
+                    "wall_duration_s": 1.5,
+                    "termination_reason": "task_succeeded",
+                    "timing": {"wall_s": 1.5, "buckets": {"adapter_step": {"seconds": 0.2}}},
+                }),
+                encoding="utf-8",
+            )
+            out = card.build_card(self._receipt(), run_root=root)
+            card.validate_card(out)
+            obs = out["process_observations"]
+            self.assertEqual(obs["trace_span_count"], 1)
+            self.assertEqual(obs["episode_steps_observed"], 1)
+            self.assertEqual(obs["model_turns_observed"], 1)
+            self.assertEqual(obs["wall_clock_ms"], 1500)
+            self.assertEqual(obs["sim_clock_ms"], 50)
+            self.assertEqual(obs["termination_reason"], "task_succeeded")
+            self.assertEqual(obs["steps_executed"], 1)
+            self.assertTrue(out["source_receipt"]["run_root_attached"])
+            self.assertIsNone(out["scores"]["strict"])
+
     def test_official_success_never_becomes_strict(self):
         out = card.build_card(self._receipt(), {"events": [{"kind": "done", "success": True}]})
         self.assertTrue(out["official_evidence"]["official_success_declared"])

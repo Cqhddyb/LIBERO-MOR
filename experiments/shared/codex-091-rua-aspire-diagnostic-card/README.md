@@ -35,8 +35,13 @@ python experiments/shared/codex-091-rua-aspire-diagnostic-card/aspire_diagnostic
   --out artifacts/rua/codex-091/aspire-b1-seed0-card.json
 ```
 
-`--trace` is optional.  Without it the card remains valid but marks process
-metrics as unobserved and remains score-free.
+`--trace` is optional. Without it the card remains valid but marks process
+metrics as unobserved and remains score-free. For the public ASPIRE/CaP artifact
+tree, prefer `--run-root`: the adapter reads `run.json`, `outcome.json`,
+`evaluation/protocol.json`, `trace/events.jsonl`, `trace/calls/`,
+`trace/model/turns.jsonl` and `episode/steps.jsonl` without importing policy code.
+The `outcome.json` success fields remain evidence-only; timing buckets are
+reported as process observations.
 
 ## Verification
 

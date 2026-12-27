@@ -73,6 +73,59 @@ def _walk(value: Any) -> Iterable[Mapping[str, Any]]:
             yield from _walk(child)
 
 
+def _read_json(path: Path) -> Any:
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        raise CardError(f"invalid JSON artifact: {path}") from exc
+
+
+def _read_jsonl(path: Path) -> list[Mapping[str, Any]]:
+    if not path.is_file():
+        return []
+    records: list[Mapping[str, Any]] = []
+    for line_number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise CardError(f"invalid JSONL artifact {path}:{line_number}") from exc
+        if isinstance(item, Mapping):
+            records.append(item)
+    return records
+
+
+def load_run_artifacts(run_root: str | Path) -> dict[str, Any]:
+    """Load the public ASPIRE/CaP run tree without importing policy code."""
+    root = Path(run_root).expanduser().resolve()
+    _need(root.is_dir(), f"ASPIRE run root missing: {root}")
+    calls: list[dict[str, Any]] = []
+    calls_root = root / "trace" / "calls"
+    if calls_root.is_dir():
+        for directory in sorted(item for item in calls_root.iterdir() if item.is_dir()):
+            calls.append({
+                "name": directory.name,
+                "input_present": (directory / "input.json").is_file(),
+                "output_present": (directory / "output.json").is_file(),
+                "error_present": (directory / "error.json").is_file(),
+            })
+    return {
+        "run_root": str(root),
+        "events": _read_jsonl(root / "trace" / "events.jsonl"),
+        "steps": _read_jsonl(root / "episode" / "steps.jsonl"),
+        "model_turns": _read_jsonl(root / "trace" / "model" / "turns.jsonl"),
+        "call_records": calls,
+        "run": _read_json(root / "run.json") or {},
+        "outcome": _read_json(root / "outcome.json") or {},
+        "protocol_evidence": _read_json(root / "evaluation" / "protocol.json") or {},
+        "program_result": _read_json(root / "source" / "program-result.json") or {},
+        "manifest": _read_json(root / "manifest.json") or {},
+    }
+
+
 def _extract_events(trace: Any) -> list[Mapping[str, Any]]:
     if isinstance(trace, list):
         return [item for item in trace if isinstance(item, Mapping)]
@@ -92,14 +145,6 @@ def _event_text(event: Mapping[str, Any]) -> str:
         if isinstance(value, (str, int, float, bool)):
             parts.append(str(value).lower())
     return " ".join(parts)
-
-
-def _event_kind(event: Mapping[str, Any]) -> str:
-    for key in ("kind", "type", "event", "stage", "name"):
-        value = event.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip().lower()
-    return ""
 
 
 def _count_events(events: Sequence[Mapping[str, Any]], needles: Sequence[str]) -> int:
@@ -129,13 +174,31 @@ def _first_numeric(value: Any, keys: Sequence[str]) -> float | int | None:
     return None
 
 
+def _milliseconds(value: Any) -> float | int | None:
+    if isinstance(value, bool):
+        return None
+    return value * 1000 if isinstance(value, (int, float)) else None
+
+
 def _trace_summary(trace: Any) -> dict[str, Any]:
     events = _extract_events(trace)
+    container = _mapping(trace)
+    calls = container.get("call_records") if isinstance(container.get("call_records"), list) else []
+    steps = container.get("steps") if isinstance(container.get("steps"), list) else []
+    model_turns = container.get("model_turns") if isinstance(container.get("model_turns"), list) else []
+    outcome = _mapping(container.get("outcome"))
+    run = _mapping(container.get("run"))
+    timing = _mapping(outcome.get("timing"))
+
     explicit_stage_tags = _unique_values(events, ("failure_stage", "stage_tag", "diagnostic_stage"))
-    stage_values = _unique_values(events, ("stage",))
-    for value in stage_values:
+    for value in _unique_values(events, ("stage",)):
         if value not in explicit_stage_tags:
             explicit_stage_tags.append(value)
+    termination = outcome.get("termination_reason")
+    if isinstance(termination, str) and termination.strip():
+        tag = f"termination:{termination.strip()}"
+        if tag not in explicit_stage_tags:
+            explicit_stage_tags.append(tag)
 
     attempt_ids = _unique_values(events, ("attempt_id", "program_attempt_id", "try_id"))
     program_events = _count_events(events, ("program", "attempt", "worker_edit"))
@@ -145,23 +208,42 @@ def _trace_summary(trace: Any) -> dict[str, Any]:
     recovery_events = _count_events(events, ("recovery", "recover", "retry", "replan", "fallback"))
     skill_events = _count_events(events, ("skill", "frozen_manifest", "skill_reuse"))
     completion_events = _count_events(events, ("done", "submit", "complete", "completion"))
+    trace_present = bool(events or calls or steps or model_turns or run or outcome)
+
+    wall_ms = _milliseconds(timing.get("wall_s"))
+    if wall_ms is None:
+        wall_ms = _milliseconds(outcome.get("wall_duration_s"))
+    sim_ms = _milliseconds(outcome.get("simulator_duration_s"))
+    if wall_ms is None:
+        wall_ms = _first_numeric(trace, ("wall_clock_ms", "elapsed_ms", "duration_ms", "runtime_ms"))
+    if sim_ms is None:
+        sim_ms = _first_numeric(trace, ("sim_clock_ms", "simulation_clock_ms"))
 
     return {
-        "trace_present": bool(events),
+        "trace_present": trace_present,
         "trace_event_count": len(events),
+        "trace_span_count": len(calls),
+        "episode_steps_observed": len(steps),
+        "model_turns_observed": len(model_turns),
         "program_attempts_observed": len(attempt_ids) if attempt_ids else program_events,
-        "tool_events_observed": tool_events,
-        "action_events_observed": action_events,
+        "tool_events_observed": max(tool_events, len(calls)),
+        "action_events_observed": max(action_events, len(steps)),
         "verification_events_observed": verification_events,
         "recovery_events_observed": recovery_events,
         "skill_events_observed": skill_events,
         "completion_events_observed": completion_events,
         "explicit_stage_tags": explicit_stage_tags,
-        "wall_clock_ms": _first_numeric(trace, ("wall_clock_ms", "elapsed_ms", "duration_ms", "runtime_ms")),
-        "sim_clock_ms": _first_numeric(trace, ("sim_clock_ms", "simulation_clock_ms")),
+        "run_status": run.get("status"),
+        "termination_reason": outcome.get("termination_reason"),
+        "program_ok_declared": outcome.get("program_ok"),
+        "task_success_declared": outcome.get("task_success"),
+        "protocol_success_declared": outcome.get("protocol_success"),
+        "steps_executed": outcome.get("steps_executed"),
+        "wall_clock_ms": wall_ms,
+        "sim_clock_ms": sim_ms,
         "policy_wait_ms": _first_numeric(trace, ("policy_wait_ms", "inference_wait_ms", "queue_wait_ms")),
+        "timing_buckets": timing.get("buckets") if isinstance(timing.get("buckets"), Mapping) else {},
     }
-
 
 def _derive_exposure_level(identity: Mapping[str, Any]) -> str:
     protocol = _string(identity.get("protocol"))
@@ -202,7 +284,7 @@ def _gate_summary(receipt: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_card(receipt: Mapping[str, Any], trace: Any | None = None) -> dict[str, Any]:
+def build_card(receipt: Mapping[str, Any], trace: Any | None = None, run_root: str | Path | None = None) -> dict[str, Any]:
     _need(receipt.get("protocol") == NORMALIZER_PROTOCOL, "input is not a Codex-090 ASPIRE receipt")
     _need(receipt.get("score_boundary") == SCORE_BOUNDARY, "input score boundary drift")
     _need(receipt.get("physical_trials") == 0, "input receipt already emitted physical trials")
@@ -216,6 +298,12 @@ def build_card(receipt: Mapping[str, Any], trace: Any | None = None) -> dict[str
     official = _mapping(receipt.get("official_evidence"))
     declarations = _mapping(official.get("official_declarations"))
     usage = _mapping(official.get("model_usage"))
+    if run_root is not None:
+        run_artifacts = load_run_artifacts(run_root)
+        if trace is None:
+            trace = run_artifacts
+        else:
+            trace = {**run_artifacts, "external_trace": trace}
     trace_summary = _trace_summary(trace)
     condition = _condition_summary(receipt)
     gates = _gate_summary(receipt)
@@ -228,6 +316,7 @@ def build_card(receipt: Mapping[str, Any], trace: Any | None = None) -> dict[str
         "source_receipt": {
             "receipt_sha256": receipt.get("receipt_sha256"),
             "normalizer_status": receipt.get("status"),
+            "run_root_attached": run_root is not None,
         },
         "identity": {
             "protocol": identity.get("protocol"),
@@ -303,12 +392,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--trace", type=Path)
+    parser.add_argument("--run-root", type=Path, help="ASPIRE/CaP run artifact root")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
 
     receipt = load_json(args.receipt)
     trace = load_json(args.trace) if args.trace else None
-    card = build_card(receipt, trace)
+    card = build_card(receipt, trace, run_root=args.run_root)
     validate_card(card)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(card, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
