@@ -14,6 +14,13 @@ def run(doc):
 
 
 class PairTests(unittest.TestCase):
+    def test_target_screen_reproduces(self):
+        import screen148
+        x = screen148.recount()
+        self.assertEqual(digest(x),'86a65fa276b4802e65a9568850668012c7ee9aa5ec6283b4d25f44b92b1179d0')
+        self.assertEqual(json.loads((HERE/'screen.json').read_bytes()),x)
+        self.assertEqual((x['screened_pairs'],x['passed_target_screen'],x['unseen_target_sr']),(1440,0,None))
+
     def test_positive_is_stage_only(self):
         data = json.loads((HERE/'synthetic.json').read_bytes(),object_pairs_hook=gate.strict_object)
         self.assertEqual(data,demo())

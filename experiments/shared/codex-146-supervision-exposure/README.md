@@ -72,3 +72,6 @@ Only an audited complete sampler can yield `absent_in_stage`. Authenticate
 its completeness and the checkpoint independently. The index does not
 establish absence across stages, prove that the model saw a particular
 pixel, or certify object-level zero-shot generalization on its own.
+
+For the complementary contrast (fixed layout, different requested targets),
+see the [target-pair gate and 1,440 checks](../codex-148-target-pair-gate/README.md).

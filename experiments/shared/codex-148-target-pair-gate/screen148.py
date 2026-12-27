@@ -32,7 +32,7 @@ def recount():
             c.need(status==['observed','observed'],'changed evidence; do not infer eligibility')
             cells[l] += 1
         c.need(cells=={'original':30,'swapped':30},'unpaired validations')
-        groups.append(dict(key=key,stage=index.pin,both_targets_supervised=dict(cells)))
+        groups.append(dict(key=list(key),stage=index.pin,both_targets_supervised=dict(cells)))
     return dict(source=PRIOR,blocks=groups,screened_pairs=sum(sum(g['both_targets_supervised'].values())
              for g in groups),passed_target_screen=0,geometry_tested=False,unseen_target_sr=None,
              full_history='unknown',new_rollouts=0)
