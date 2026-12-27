@@ -63,3 +63,6 @@ python "$G" --run "$R" --pin "$PIN" --gpu "$GPU"
 python "$G" --verify "$R/admission.json"
 python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))' "$D/admission.json" "$R/admission.json"
 ```
+
+**Active-control follow-up:** the [native panel stopped on numerical warnings](../codex-145-atlas-ordered-policy/README.md).
+The passive gate above does not certify stability under model commands.
