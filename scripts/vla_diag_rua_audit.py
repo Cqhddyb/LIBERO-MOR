@@ -189,6 +189,10 @@ def main():
     print('normal vs interrupted | same requested tools', display(p['same_tool_history']),
           '| both correct / flipped checks',display(p['normal_vs_interrupted']['flipped']['both_correct']))
 
+    sys.path.insert(0, str(SHARED / 'codex-107-rua-frozen-feedback-recovery'))
+    import card107
+    card107.display(card107.check())
+
 
 if __name__ == '__main__':
     main()

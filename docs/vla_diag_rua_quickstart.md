@@ -26,6 +26,7 @@ is `NA`, not 0%.
 | Can the isolated result actually be compared to that trial? | Join by condition, then require both opportunities, identical action and state prefixes, views, opening, prompt and request. Report losses of coverage before agreement. | [101: matched audit](../experiments/shared/codex-101-rua-release-overlap/README.md) |
 | Does an equivalent language history change recovery? | Same current goal, actual tools, opening and views. Compare the original and corrected instruction histories without replaying the robot. | [102: history contrast](../experiments/shared/codex-102-rua-equivalent-history/README.md) |
 | Can it verify completion when the goal or the outcome changes? | Keep the evidence fixed and change the request, or keep the requested tools fixed and compare outcomes. Report both answers correct only on actual label flips, with unchanged labels separate. | [104: terminal contrasts](../experiments/shared/codex-104-rua-terminal-goal-check/README.md) and [policy-independent metrics](../scripts/vla_diag_rua_completion.py) |
+| Does a frozen practice note improve action selection or just reporting? | Replay matched pickup and placement requests. Compare outcomes shown, outcomes masked and no note. Count declaration changes separately at identical physical ends. | [107: live release forks](../experiments/shared/codex-107-rua-frozen-feedback-recovery/README.md) and [paired scorer](../scripts/vla_diag_rua_recovery.py) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.
@@ -68,6 +69,32 @@ python -m unittest discover -s experiments/shared/codex-100-rua-atlas-8b-live -p
    policy, register a new identity, model gate, schedule and output directory;
    the 100 runner intentionally rejects a changed worker or checkpoint. Never
    relabel an old trial or run an untrusted program with the evaluator's access.
+
+### Separate reading a skill from using it
+
+Log the inherited version and recheck the content digest on every read. Bind
+the note to the actual request, not just the task manifest. Freeze on data
+disjoint from the exam starts, include failed attempts and give the worker
+no exam outcome. Compare against both no note and the same note without
+feedback. Keep the two questions separate:
+
+* With identical physical prefixes and public inputs, did the action change?
+  If so, did that recover an actual failure or cause a needless retry?
+* With the same legal action, final state, views and tool history, did the
+  completion answer change? Report both helped and harmed cases.
+
+`Recovery` and `compare` in the [paired scorer](../scripts/vla_diag_rua_recovery.py)
+work on your own checked episodes. See the [example binding](../experiments/shared/codex-107-rua-frozen-feedback-recovery/card107.py).
+Condition keys and state digests are evaluator-only data. A matched suffix
+experiment is not a complete autonomous episode or a new scene.
+
+In the [matched 8B example](../experiments/shared/codex-107-rua-frozen-feedback-recovery/README.md),
+showing the eight practice outcomes instead of masking them increased verified
+DONE from 4 to 8 of 32 **without changing a single strict result**. Of ten
+changed declarations at identical ends, four corrected misses and six became
+false positives. Always show physical success and false declarations next to
+verified DONE. The original no-note agent had seven successful recoveries;
+neither note arm retained them. Practice contained no successful retry example.
 
 ## Connect the official plugin separately
 

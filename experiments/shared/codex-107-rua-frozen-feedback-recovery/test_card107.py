@@ -44,3 +44,33 @@ class Pairing(unittest.TestCase):
         self.assertEqual(comparison['appropriate_both']['pairs'],16)
         self.assertEqual(comparison['all']['same_action_and_end']['pairs'],32)
         self.assertEqual(comparison['all']['action_changed']['n'],0)
+
+class CheckedEvidence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        import json
+        cls.ledger = json.loads(gzip.decompress((card.HERE/'branches.json.gz').read_bytes()))
+        _,cls.exam = card.frozen.checked()
+
+    def test_reconstruction(self):
+        r = card.check()
+        self.assertEqual(r['cost']['model_calls'],128)
+        self.assertEqual(r['cost']['live_continuation_ticks'],2560)
+        self.assertEqual(r['new_full_autonomous_trials'],0)
+        self.assertEqual(r['cost']['replay_count'],64)
+
+    def test_relabel_or_forged_receipt(self):
+        from copy import deepcopy
+        for kind in ('version','request','meter','state','reused'):
+            row = deepcopy(self.ledger['records'][0])
+            if kind in ('version','request'):
+                row['queries'][0]['note' if kind=='version' else 'request'] = '0'*64
+            elif kind=='meter':
+                row['trace']['model_usage']['by_source']['gateway'][0]['tokens'] += 1
+            elif kind=='state':
+                row['row']['physical']['prefixes']['240'][0] = '0'*64
+            else:
+                row['row']['online']['decisions'][0]['reused'] = False
+            with self.assertRaises(ValueError):
+                card.validate(0,row,self.exam[0])
