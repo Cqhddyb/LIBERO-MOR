@@ -97,6 +97,11 @@ def gate(info):
 
 def run(folder,out,command,stop):
     spec,pin = checked()
+    run_panel(spec, pin, gate, folder, out, command, stop)
+
+
+def run_panel(spec, pin, gate, folder, out, command, stop):
+    """Share transport and idempotency, never share a model-specific acceptance gate."""
     jobs = spec['jobs']
     need(stop in (4,len(jobs)) and len(jobs)>=4 and type(command) is list and command,'invalid panel')
     out.mkdir(exist_ok=True,parents=True)

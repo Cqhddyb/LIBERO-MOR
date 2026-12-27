@@ -45,3 +45,19 @@ def grade(table, responses):
         result[first] = {intent:(button!='INVALID' and table[order['AB'.index(button)]][intent])
                          for intent,button in answers.items()}
     return result
+
+
+def reversal_profile(table, responses):
+    """Classify each intention twice: same action in a new slot vs same slot, different action."""
+    scored = grade(table, responses)
+    result = {}
+    for intent in INTENTS:
+        left, right = (responses[first][intent] for first in ACTIONS)
+        a, b = (scored[first][intent] for first in ACTIONS)
+        if 'INVALID' in (left, right):
+            result[intent] = 'invalid_pair'
+        elif left == right:
+            result[intent] = 'direct_first_only' if a else 'delegate_first_only'
+        else:
+            result[intent] = 'both_correct' if a and b else 'both_wrong'
+    return result
