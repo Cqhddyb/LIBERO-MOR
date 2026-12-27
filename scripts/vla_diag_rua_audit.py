@@ -272,6 +272,10 @@ def main():
     import card134
     card134.display(card134.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-136-rua-interactive-tree'))
+    import card136
+    card136.display(card136.check())
+
 
 if __name__ == '__main__':
     main()

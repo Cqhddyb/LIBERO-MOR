@@ -6,6 +6,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'scripts'))
 import vla_diag_rua_tree as t
 import worker136
+import card136
 
 
 class Tests(unittest.TestCase):
@@ -71,6 +72,22 @@ class Tests(unittest.TestCase):
             t.parse_reply(reply,'wrong')
         with self.assertRaises(ValueError):
             t.parse_reply(b'{"question":"x","answer":"foo","answer":"bar"}\n','x')
+
+    def test_equal_success_different_reactions(self):
+        d = card136.check()['controls']
+        x,y = [d[n]['transfer'] for n in ('direct','opening')]
+        self.assertEqual(x['combined']['strict_given_terminal'],y['combined']['strict_given_terminal'])
+        self.assertEqual(x['appropriate_both'],t.fraction(0,16))
+        self.assertEqual(y['appropriate_both'],t.fraction(16,16))
+
+    def test_declaration_does_not_change_physics(self):
+        data = t.skill.read(card136.HERE/'controls.json')['direct']['submission']
+        for a in data['answers']:
+            if a['answer']=='DONE':
+                a['answer']='INVALID'
+        g = self.tree.score(data)['transfer']['combined']
+        self.assertEqual(g['verified_strict_per_registered'],t.fraction(32,32))
+        self.assertEqual(g['declaration']['invalid_positive'],32)
 
     def test_corrupt_image(self):
         with self.assertRaises(ValueError):

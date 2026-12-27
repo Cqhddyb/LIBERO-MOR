@@ -5,6 +5,20 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+## Run a full sequence of decisions
+
+```sh
+python scripts/vla_diag_rua_tree.py self-check
+```
+
+[Tree-40: connect a JSONL worker](../experiments/shared/codex-136-rua-interactive-tree/README.md)
+starts before pickup and follows the choices through a destination update,
+a normal or interrupted release and a final declaration. It uses a complete
+[physical branch bank](../experiments/shared/codex-135-rua-physical-action-tree/README.md),
+not fresh live rollouts. A fixed retry and an opening-dependent rule both
+achieve 32/32 strict on transfer, but make the appropriate choice on **both**
+sides of 0/16 and 16/16 pairs respectively. Neither rule uses vision.
+
 ## Run one selector on the hand-back panel
 
 ```sh
