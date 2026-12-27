@@ -17,6 +17,19 @@ import audit as events
 ARCHIVE = 'd04a1b930b3fdfce0635bdec5faa3c291889cf2ac10bc9d5213c27f66b135b3e'
 
 
+PROFILES = {
+    'reference': '3eaf19a0626654b8828d4c24053db78e64c9e639edb8b5259f2c5afe10c0d181',
+    'alternate': '6f821188b9040c96da5a93ddc4361d983d0bb4b205f99affe7e3f2c8c8d166b2',
+}
+LIVING = '24eb6dfa8c20bce3c0946788281c3f4ed8b52eedb51350dd7b01b210c25163c6'
+
+
+def check_bindings(proof):
+    need(read(HERE/'living_equivalence.json', LIVING) == [sha(encode(r)) for r in proof['rows'][10:15]],
+         'five independent living-room proofs do not match')
+    need(validate_profile(read(base.HERE/'tbd_native_gate.json')) == PROFILES['reference'], 'original policy drift')
+
+
 def inherited(plan, proof):
     old = read(base.HERE/'native_table.json', ARCHIVE)
     need(base.recover(b''.join(encode(r)+b'\n' for r in old['rows'])) == old, 'source rows changed')
@@ -46,6 +59,7 @@ def validated(plan, proof, layer, doc):
     slots = split(plan, proof)[layer]
     need(set(doc) == {'profile', 'rows', 'metadata'} and len(doc['rows']) == len(slots), 'incomplete layer')
     profile = validate_profile(doc['profile'])
+    need(profile == PROFILES[layer], 'wrong device response binding')
     result = {}
     for i, row, meta in zip(slots, doc['rows'], doc['metadata'], strict=True):
         need(type(meta.get('exclusive_at_end')) is bool and
@@ -132,6 +146,7 @@ def combine(plan, proof, rows, sources):
 
 def summary(docs):
     plan, proof = dispatch()
+    check_bindings(proof)
     rows = inherited(plan, proof)
     sources = {k: ('shared_first' if k == 0 else 'AT08s') for k in rows}
     registered = split(plan, proof)

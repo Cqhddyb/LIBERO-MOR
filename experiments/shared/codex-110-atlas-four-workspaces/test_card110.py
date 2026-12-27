@@ -49,3 +49,19 @@ class WorkspaceCard(unittest.TestCase):
         bad['rows'][1]['chunk'] = '1'*64
         with self.assertRaises(ValueError):
             card.validate_profile(bad)
+
+    def test_secondary_profile_and_independent_render_pins(self):
+        import gzip
+        import json
+        doc = json.loads(gzip.decompress((card.HERE/'alternate.json.gz').read_bytes()))
+        self.assertEqual(card.validate_profile(doc['profile']), card.PROFILES['alternate'])
+        bad = deepcopy(self.proof)
+        bad['rows'][10]['gpu'][0]['rgb']['agentview'] = '1'*64
+        with self.assertRaises(ValueError):
+            card.check_bindings(bad)
+        # Valid synthetic responses, but on the wrong device stratum.
+        doc['profile'] = card.read(card.base.HERE/'tbd_native_gate.json')
+        for m in doc['metadata']:
+            m['profile'] = card.PROFILES['reference']
+        with self.assertRaisesRegex(ValueError, 'device response'):
+            card.validated(self.plan, self.proof, 'alternate', doc)
