@@ -27,3 +27,21 @@ class Reconstruction(unittest.TestCase):
         for key,bad in [('captures',4),('prefix',data['prefix'][::-1]),('target_mask',2),('grants',events[:1])]:
             with self.subTest(key=key),self.assertRaises(ValueError):
                 build.control_check(state,dict(data,**{key:bad}))
+
+class Submission(unittest.TestCase):
+    def test_response_order_and_rejections(self):
+        import score122 as s
+        doc,_ = s.checked()
+        rows = [dict(question=k,answer='A') for k in doc['questions']]
+        self.assertEqual(s.score(rows),s.score(rows[::-1]))
+        for bad in (rows[1:],rows+[rows[0]],rows[:-1]+[dict(rows[0],question='0'*64)]):
+            with self.assertRaises(ValueError):
+                s.score(bad)
+        self.assertEqual(s.score(rows[:-1]+[dict(rows[-1],answer='A or B')])['pairs']['invalid_pair'],1)
+
+    def test_visible_text_only(self):
+        import agent122 as a
+        self.assertEqual(a.text_rule('Latest user instruction (takes precedence): Finish placing the package.\n'
+                                     'A: Raise the hand.\nB: Open the fingers.'),'B')
+        with self.assertRaises(ValueError):
+            a.predict(dict(rgb='',text='',answer='A'),'text')
