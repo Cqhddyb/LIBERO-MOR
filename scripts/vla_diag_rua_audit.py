@@ -264,6 +264,10 @@ def main():
     import card132
     card132.display(card132.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-133-rua-pick-word-cross'))
+    import card133
+    card133.display(card133.check())
+
 
 if __name__ == '__main__':
     main()

@@ -38,6 +38,12 @@ and do not use clean skill success as evidence of recovery under an intervention
 For that question use the [same-prefix interrupted trials](../experiments/shared/codex-132-rua-interrupted-rescue/README.md):
 change only the final 40 ticks and keep wrong-package trials in the denominator.
 
+To check the first decision separately, [cross the package name and destination](../experiments/shared/codex-133-rua-pick-word-cross/README.md)
+on the **same image pair**. `python experiments/shared/codex-133-rua-pick-word-cross/card133.py`
+compares both cameras, each camera in isolation and constant gray inputs. The
+instruction names the correct tool, so even perfect accuracy does not establish
+visual grounding. This is not another physical success rate.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:
