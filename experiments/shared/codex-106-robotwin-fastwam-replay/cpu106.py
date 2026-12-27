@@ -79,7 +79,10 @@ def build(root):
     cpu_planner(root)
     from envs.lift_pot import lift_pot
     from envs.camera import Camera
-    from envs.utils import create_actor
+    # envs.utils also exports a function called create_actor. Bind the module.
+    create_actor=importlib.import_module('envs.utils.create_actor')
+    from envs import _base_task
+    need(_base_task.create_box is create_actor.create_box, 'wall builder drift')
     from scripts.eval_policy_xpolicylab import load_task_args
 
     def static_box(scene,pose,half_size,**kw):

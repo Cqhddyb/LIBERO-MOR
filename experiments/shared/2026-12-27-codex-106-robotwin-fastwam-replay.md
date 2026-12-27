@@ -16,3 +16,8 @@
 
 - `2bc5316` 的原环境预检已在空 CUDA 掩码、无显示、禁 Vulkan 驱动下构造 PhysX CPU scene；导入 `envs.lift_pot` 时可选 cuRobo 在类默认参数创建 CUDA Tensor，抛 `No CUDA GPUs are available`，继而上游 `robot.py` 无法导入 `CuroboPlanner`。未创建任务、未执行任何 action。
 - [独立进程预检](codex-106-robotwin-fastwam-replay/cpu106.py)：仅在已核对源码和版本的受信环境对可选规划器禁导入；重置仅调上游 MPLib 自带相同 200 步线性夹爪序列，不替代原双臂关节 TOPP。无渲染场景不建 visual，保留原有碰撞、相机 RNG 与初始化时物理步。仅运行名义种子初始化、记录动作前摘要，不以任何存档位姿或结果驱动，不初始化模型。此步不做策略回放；预检通过以后另行固定重放程序。
+
+## 2026-12-27T15:09:07+08:00 | Codex | 02b · 修正无渲染墙体入口绑定
+
+- `18fc2ba` 的 CPU 规划隔离已通过，`pytorch3d` 缺失提示仍在，当前纯关节路径不需要点云。创建静态墙时原 `RenderMaterial` 调用在已禁用的设备上报 `failed to find a rendering device`。静态确认上游 `envs.utils` 同时导出了 `create_actor` 同名函数，并非预期子模块；上次替换未作用于原调用。没有执行策略命令、没有运行官方专家。
+- 后续以 `importlib.import_module` 显式选取该模块并断言与原装墙函数身份一致。保留禁渲染、原碰撞和原名义种子，重试仅为 CPU 初始化预检，新目录，未通过不做动作回放。
