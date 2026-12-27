@@ -1,4 +1,4 @@
-"""Recount 031 -> 099 -> 100 and compare exact release contexts. No simulation or inference."""
+"""Recount Atlas tool-agent decisions, matched physical episodes and goal verification. No simulation or inference."""
 from __future__ import annotations
 
 import argparse
@@ -177,6 +177,17 @@ def main():
         print(arm,'| normal retries',display(online.rate(p[arm]['normal'].get('RETRY',0),p['pairs'])),
               '| fault retries',display(online.rate(p[arm]['fault'].get('RETRY',0),p['pairs'])),
               '| appropriate both',display(p[arm]['both_correct']))
+
+    sys.path.insert(0, str(SHARED / 'codex-104-rua-terminal-goal-check'))
+    import terminal_card
+    result = terminal_card.check()
+    p = result['panels']['combined']
+    print('104 | same terminal evidence, different goals;', result['fresh_calls'], 'new questions, no rollouts')
+    for name, rows in p['goal_contrasts'].items():
+        print(name, '| both correct / flipped checks',display(rows['flipped']['both_correct']),
+              '| both correct / unchanged checks',display(rows['unchanged']['both_correct']))
+    print('normal vs interrupted | same requested tools', display(p['same_tool_history']),
+          '| both correct / flipped checks',display(p['normal_vs_interrupted']['flipped']['both_correct']))
 
 
 if __name__ == '__main__':
