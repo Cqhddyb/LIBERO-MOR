@@ -1,2 +1,3 @@
 # Evidence files carry external SHA-256 receipts; keep checkout bytes stable.
 experiments/shared/codex-057-v2-pi05-real-paired-pilot/evidence/** text eol=lf
+experiments/shared/codex-096-pi05-fixed-horizon-paired/** text=auto eol=lf
