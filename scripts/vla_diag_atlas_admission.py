@@ -39,11 +39,16 @@ def task_file(scene, i, goal, folder, *, existing=False):
     return path, meta['seed']
 
 
-def measure_cpu(scene, i, folder):
+def paired_goals(goals):
+    need(goals in (camera.GOALS, ('ap-br','ar-bp')), 'unknown handover pair')
+    return goals
+
+
+def measure_cpu(scene, i, folder, *, goals=camera.GOALS):
     # Different placements must have the *same* reset trajectory. Measure the
     # second one geometrically rather than inferring visibility from the first.
     result = []
-    for goal in camera.GOALS:
+    for goal in paired_goals(goals):
         branch = folder / goal
         branch.mkdir(parents=True)
         path, seed = task_file(scene, i, goal, branch)
@@ -69,9 +74,9 @@ def pictures(env):
     return images
 
 
-def measure_gpu(scene, i, folder, egl):
+def measure_gpu(scene, i, folder, egl, *, goals=camera.GOALS):
     result = []
-    for goal in camera.GOALS:
+    for goal in paired_goals(goals):
         branch = folder / goal
         branch.mkdir(parents=True)
         path, seed = task_file(scene, i, goal, branch)

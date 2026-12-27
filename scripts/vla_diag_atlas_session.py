@@ -1,4 +1,4 @@
-"""Atlas single-goal lockstep evaluation. Keep the simulator and trusted policy in separate processes."""
+"""Atlas lockstep evaluation. Keep the simulator and trusted policy in separate processes."""
 from __future__ import annotations
 
 from contextlib import contextmanager, nullcontext
@@ -47,9 +47,12 @@ class Trial:
 
     def key(self, *, policy, adapter, budget, reset_seed):
         # No path, hostname, sharding, time, or experiment nickname in the request identity.
-        need(self.goal in ATOMS and type(budget) is int and budget>=20, 'one transfer and complete fault window required')
+        dual = self.goal in ('ap-br','ar-bp')
+        need((self.goal in ATOMS or (dual and self.condition=='clean')) and type(budget) is int and budget>=20,
+             'unknown goal, unsupported dual intervention or missing evaluation window')
+        protocol = 'atlas-dual-lockstep-v1' if dual else PROTOCOL
         meta = self.scene.compile(self.init,self.goal)[0]
-        return bank.sha(bank.canonical(dict(protocol=PROTOCOL, bddl=meta['bddl_sha256'],
+        return bank.sha(bank.canonical(dict(protocol=protocol, bddl=meta['bddl_sha256'],
             start=meta['start_id'], seed=meta['seed'], condition=self.condition, prompt=self.prompt,
             policy=policy, adapter=adapter, budget=budget, reset_seed=reset_seed, control_hz=20)))
 
@@ -126,6 +129,7 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
         need(replay.shape==(horizon,7) and replay.dtype==np.float32 and np.isfinite(replay).all()
              and np.max(abs(replay))<=1,'invalid replay')
     e, scene, mode, lang = env.env, trial.scene, trial.condition, trial.language
+    need(trial.goal in ATOMS or mode=='clean', 'dual trials are clean only')
     target = bank.inst(scene.assignments(trial.goal)[0][0])
     bid = e.obj_body_id[target]
     j2 = int(e.robots[0]._ref_joint_pos_indexes[1])
@@ -178,10 +182,13 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
     result = rec.finish()
     times = result.pop('clock')
     endpoint = terminal_readout(window,lang)
-    need(result['terminal']['goal_maintained']==endpoint['predicates'][trial.goal], 'predicate disagreement')
+    expected = all(endpoint['predicates'][atom] for atom in trial.goal.split('-'))
+    need(result['terminal']['goal_maintained']==expected, 'predicate disagreement')
     before = dict(touched=any(target in tick for tick in rec.robot_touch[:10]),
                   grasped=any(t<=10 for t in result['stable_grips'][target]),
                   lifted_30mm=bool(max(p[2]-z0 for p in positions[:10])>=.03))
+    if trial.goal not in ATOMS:
+        before = None  # pretrigger features describe only a single, perturbed target
     if lang is not None and lang.ambiguous:
         # The anchor only selects an equivalent BDDL prefix, not a preferred goal or target.
         result = None
