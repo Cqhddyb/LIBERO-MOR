@@ -42,3 +42,21 @@ class Admission(unittest.TestCase):
         bad['cpu'][1]['trace'] = '1'*64
         with self.assertRaises(ValueError):
             admission.reasons(self.scene, 0, bad)
+
+class Dispatch(unittest.TestCase):
+    def test_disjoint_dispatch(self):
+        from run110 import dispatch, branch, SHARDS
+        plan, proof = dispatch()
+        self.assertEqual(len(proof['new_slots']), 76)
+        self.assertEqual(proof['reused_slots'], [4, 5, 6, 7])
+        new = set()
+        for shard in range(SHARDS):
+            for i in proof['new_slots'][shard::SHARDS]:
+                trial, key, pair = branch(plan, proof, i)
+                self.assertFalse(admission.reasons(trial.scene, trial.init, pair))
+                self.assertNotIn(key, new)
+                new.add(key)
+        self.assertEqual(len(new), 76)
+        for k in [-1, 4, 5, 6, 7, 80, True]:
+            with self.assertRaises(ValueError):
+                branch(plan, proof, k)

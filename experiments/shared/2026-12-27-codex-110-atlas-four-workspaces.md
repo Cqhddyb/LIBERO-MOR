@@ -11,3 +11,8 @@
 
 - `b2df6de` 后校验 031 的 900 起点筛表与相邻目标对。锁定 [plan](codex-110-atlas-four-workspaces/plan.json) 规范无尾 LF SHA-256 `9e31780ebea267b18a5bbc8fe0bf3c1d41cc99cf7e42ecec2454dbd32a4e8e3f`，4–7 号旧键和对应 CPU/EGL 证据只读引用，绝不派发。新增图均先验 Linux 两对分支，不借用 AT02d 的物理哈希。
 - 旧运行层仅 27 个资产，主桌 XML 比本地版本多额外相机，保持全部原字节并从通用本地资产白名单补入其他 97 项。隔离目录 124 个文件逐一核对一致（[资产指纹](codex-110-atlas-four-workspaces/assets.json)，无文件内容）。[通用准入](../../scripts/vla_diag_atlas_admission.py) 与[登记器](codex-110-atlas-four-workspaces/gate110.py) 错位、筛查、物理、相机篡改及重叠测试两版 Python 各 4/4。先 CPU 后 EGL，不启动策略。
+
+## 2026-12-27T16:07:14+08:00 | Codex | 01b · 20 图全部准入，派发 76 条新键
+
+- `fd5bd59` 实测新增 19 图 × ap/br 分支共 38 个无渲染与 38 个 EGL 环境；另 1 图沿用原平台同一起点的四个环境证据。20/20 通过成对状态、几何漂移、射线可见、双目 RGB、分割和采样数检查；无替换。CPU 和 EGL 两进程退出码 0。[准入证据](codex-110-atlas-four-workspaces/admission.json) 规范无尾 LF SHA-256 `a85c13c53e26481c5bd0d9a9c44b195f89094fec149619b6f5f50322930ec1f1`。此阶段无模型请求。
+- [派发器](codex-110-atlas-four-workspaces/run110.py) 仅按 76 个新增键的顺序切成互斥三片 26/25/25，先启动第 0 片核验请求和回放再放其余；目录独占，按键保留动作和逐步状态，核对冻结策略后才推理。双版本测试各 5/5。111 另用独立的工具代理环境和 CPU，不占用本节点。
