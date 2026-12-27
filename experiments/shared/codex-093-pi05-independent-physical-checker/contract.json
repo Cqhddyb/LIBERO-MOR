@@ -1,0 +1,15 @@
+{
+  "experiment": "codex-093-pi05-independent-physical-checker",
+  "protocol": "vla-diag-pi05-independent-physical-checker-v1",
+  "purpose": "Replay Codex-063 Pi0.5 actions and independently score formal goals plus contact hygiene.",
+  "score_owner": "BDDL goal parser + FourSuiteFingerMonitor + score_episode_events",
+  "official_success_role": "parity evidence only",
+  "scores": ["strict", "strict20", "relaxed", "weak"],
+  "boundaries": {
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "sealed_libero_object_7_9": "fail closed"
+  }
+}

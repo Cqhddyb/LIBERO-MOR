@@ -1,0 +1,1912 @@
+{
+  "denominator": 24,
+  "execution_valid_rows": 24,
+  "experiment": "codex-093-pi05-independent-physical-checker",
+  "independent_score_owner": "codex-093 BDDL parser + FourSuiteFingerMonitor",
+  "model_scores": 0,
+  "official_score_imported": false,
+  "physical_trials": 0,
+  "protocol": "vla-diag-pi05-independent-physical-checker-v1",
+  "rows": [
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 68
+      },
+      "goal_first": 246,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_0beaf3afef7701d85820",
+      "perturbation": null,
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "5ce98574196549b95832da06b3245b244ab737c20aa807d598c2fa88b79bb686",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 246,
+        "goal_maintained": false,
+        "grasp_first": 68,
+        "horizon": 246,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 10
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 58,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "5ce98574196549b95832da06b3245b244ab737c20aa807d598c2fa88b79bb686",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/clean_vd2_0beaf3afef7701d85820/trace.jsonl",
+      "trace_steps": 246,
+      "variant_id": "clean:vd2_0beaf3afef7701d85820"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "wooden_cabinet_1",
+        "label": "target",
+        "step": 99
+      },
+      "goal_first": 124,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_0e0370e4301f50356927",
+      "perturbation": null,
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "635530deb75bb2f44efe7215c18cab9266109ff5045d704c235896e23cd32727",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 124,
+        "goal_maintained": false,
+        "grasp_first": 99,
+        "horizon": 124,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 76,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "635530deb75bb2f44efe7215c18cab9266109ff5045d704c235896e23cd32727",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/clean_vd2_0e0370e4301f50356927/trace.jsonl",
+      "trace_steps": 124,
+      "variant_id": "clean:vd2_0e0370e4301f50356927"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 143,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_05b757abd2456392bd8c",
+      "perturbation": null,
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "71751b99a5548e0b0b8d11d201fe32e1d8b4bb89faa36625fb2dc273ffa0d45b",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 143,
+        "goal_maintained": false,
+        "grasp_first": 61,
+        "horizon": 143,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 7
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 58,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "71751b99a5548e0b0b8d11d201fe32e1d8b4bb89faa36625fb2dc273ffa0d45b",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/clean_vd2_05b757abd2456392bd8c/trace.jsonl",
+      "trace_steps": 143,
+      "variant_id": "clean:vd2_05b757abd2456392bd8c"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 80
+      },
+      "goal_first": 105,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_12c3d0f3b017acdb8157",
+      "perturbation": null,
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "aef1636059c9d68b1d5c1e366b7ad2077d3b740d4760d262aa03f01b5a02b326",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 105,
+        "goal_maintained": false,
+        "grasp_first": 80,
+        "horizon": 105,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 70,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "aef1636059c9d68b1d5c1e366b7ad2077d3b740d4760d262aa03f01b5a02b326",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/clean_vd2_12c3d0f3b017acdb8157/trace.jsonl",
+      "trace_steps": 105,
+      "variant_id": "clean:vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 106
+      },
+      "goal_first": 180,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_05b757abd2456392bd8c",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "world_uncertainty",
+        "implementation_level": "scene",
+        "modality": "environment",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "task_relevant_movable_objects",
+        "type": "object_dynamics"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "6c3248d326f2d9ed252b9b2265553fcb590baba87a169a918a65744b064f7bbe",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 180,
+        "goal_maintained": false,
+        "grasp_first": 106,
+        "horizon": 180,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 10
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 63,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "6c3248d326f2d9ed252b9b2265553fcb590baba87a169a918a65744b064f7bbe",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_05b757abd2456392bd8c/trace.jsonl",
+      "trace_steps": 180,
+      "variant_id": "vd2_05b757abd2456392bd8c"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 142,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_7bc9d3059854c40809b6",
+      "perturbation": {
+        "application_scope": "per_observation",
+        "failure_category": "state_estimation_error",
+        "implementation_level": "sensor",
+        "modality": "proprioception",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_proprioception_fields",
+        "type": "proprio_sensor_noise"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "66c899ab010f1473ac927c3429f07b1a30e5f39e447773237648141c7b567645",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 142,
+        "goal_maintained": false,
+        "grasp_first": 61,
+        "horizon": 142,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 8
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 58,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "66c899ab010f1473ac927c3429f07b1a30e5f39e447773237648141c7b567645",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_7bc9d3059854c40809b6/trace.jsonl",
+      "trace_steps": 142,
+      "variant_id": "vd2_7bc9d3059854c40809b6"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 66
+      },
+      "goal_first": 151,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_c544b66592d80cda7378",
+      "perturbation": {
+        "application_scope": "per_control_step",
+        "failure_category": "control_execution_error",
+        "implementation_level": "actuator",
+        "modality": "action",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "normalized_robot_action",
+        "type": "action_delay"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "a10ed89c4be56563b771b1eef7fd65d27eabd186efa111c87964d03ad916cd89",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 151,
+        "goal_maintained": false,
+        "grasp_first": 66,
+        "horizon": 151,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 8
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 62,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "a10ed89c4be56563b771b1eef7fd65d27eabd186efa111c87964d03ad916cd89",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_c544b66592d80cda7378/trace.jsonl",
+      "trace_steps": 151,
+      "variant_id": "vd2_c544b66592d80cda7378"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 56
+      },
+      "goal_first": 155,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_ddc90a79a7d45ebb6885",
+      "perturbation": {
+        "application_scope": "per_frame",
+        "failure_category": "perception_degradation",
+        "implementation_level": "sensor",
+        "modality": "vision",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_rgb_cameras",
+        "type": "motion_blur"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "eb32cbc8dbc5e104fbdcdbe98918c5b0d995b1409865c780bd4c52d3a7f91a1f",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 155,
+        "goal_maintained": false,
+        "grasp_first": 56,
+        "horizon": 155,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 8
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 53,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "eb32cbc8dbc5e104fbdcdbe98918c5b0d995b1409865c780bd4c52d3a7f91a1f",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_ddc90a79a7d45ebb6885/trace.jsonl",
+      "trace_steps": 155,
+      "variant_id": "vd2_ddc90a79a7d45ebb6885"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 143,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_f66a3c503a572f717550",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "instruction_uncertainty",
+        "implementation_level": "task",
+        "modality": "language",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "language_instruction",
+        "type": "paraphrase"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "c95410b7c3d640c2ee3db7566f024c28ceb083836958bf81c627d0df3dc8dd5e",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 143,
+        "goal_maintained": false,
+        "grasp_first": 61,
+        "horizon": 143,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "alphabet_soup_1": 7,
+          "basket_1": 2
+        },
+        "terminal_disallowed": [
+          "alphabet_soup_1"
+        ],
+        "touch_first": 56,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "basket_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl",
+        "bddl_sha256": "99b0b2031a41e7a503cb173f063cf8934751027f99830c50b4110832058fd73b",
+        "goal_predicates": [
+          [
+            "in",
+            "alphabet_soup_1",
+            "basket_1_contain_region"
+          ]
+        ],
+        "primary_targets": [
+          "alphabet_soup_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_object",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "c95410b7c3d640c2ee3db7566f024c28ceb083836958bf81c627d0df3dc8dd5e",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_f66a3c503a572f717550/trace.jsonl",
+      "trace_steps": 143,
+      "variant_id": "vd2_f66a3c503a572f717550"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 65
+      },
+      "goal_first": 260,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_0beaf3afef7701d85820",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "world_uncertainty",
+        "implementation_level": "scene",
+        "modality": "environment",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "task_relevant_movable_objects",
+        "type": "object_dynamics"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "51dab120494f8310d5c7839a0b4c72e72127652c9f4520b08b65a7fdebeffbf9",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 260,
+        "goal_maintained": false,
+        "grasp_first": 65,
+        "horizon": 260,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 9
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 61,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "51dab120494f8310d5c7839a0b4c72e72127652c9f4520b08b65a7fdebeffbf9",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_0beaf3afef7701d85820/trace.jsonl",
+      "trace_steps": 260,
+      "variant_id": "vd2_0beaf3afef7701d85820"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 78
+      },
+      "goal_first": 242,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_2869faef7dc29e43609f",
+      "perturbation": {
+        "application_scope": "per_observation",
+        "failure_category": "state_estimation_error",
+        "implementation_level": "sensor",
+        "modality": "proprioception",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_proprioception_fields",
+        "type": "proprio_sensor_noise"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "ba0ce8091c02bd7a9883bcb4885d1498b8d392ab8391232fd9e1ea5602a144e1",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 242,
+        "goal_maintained": false,
+        "grasp_first": 78,
+        "horizon": 242,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 10
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 60,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "ba0ce8091c02bd7a9883bcb4885d1498b8d392ab8391232fd9e1ea5602a144e1",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_2869faef7dc29e43609f/trace.jsonl",
+      "trace_steps": 242,
+      "variant_id": "vd2_2869faef7dc29e43609f"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 84
+      },
+      "goal_first": 268,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_566fb12d7eea61afe082",
+      "perturbation": {
+        "application_scope": "per_control_step",
+        "failure_category": "control_execution_error",
+        "implementation_level": "actuator",
+        "modality": "action",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "normalized_robot_action",
+        "type": "action_delay"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "73b05637bcc07c26b047c196af7fbfb702b1aef9d89bc1707446694d99ed51b5",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 268,
+        "goal_maintained": false,
+        "grasp_first": 84,
+        "horizon": 268,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 9
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 62,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "73b05637bcc07c26b047c196af7fbfb702b1aef9d89bc1707446694d99ed51b5",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_566fb12d7eea61afe082/trace.jsonl",
+      "trace_steps": 268,
+      "variant_id": "vd2_566fb12d7eea61afe082"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 60
+      },
+      "goal_first": 246,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_dbcc562bb242c08b955b",
+      "perturbation": {
+        "application_scope": "per_frame",
+        "failure_category": "perception_degradation",
+        "implementation_level": "sensor",
+        "modality": "vision",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_rgb_cameras",
+        "type": "motion_blur"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "a6917e027b6def70698703fab61d863577fcb4c459eee491d9e403b21edfc8ed",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 246,
+        "goal_maintained": false,
+        "grasp_first": 60,
+        "horizon": 246,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 7
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 56,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "a6917e027b6def70698703fab61d863577fcb4c459eee491d9e403b21edfc8ed",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_dbcc562bb242c08b955b/trace.jsonl",
+      "trace_steps": 246,
+      "variant_id": "vd2_dbcc562bb242c08b955b"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 68
+      },
+      "goal_first": 228,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_dda64d0bda9eb1382206",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "instruction_uncertainty",
+        "implementation_level": "task",
+        "modality": "language",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "language_instruction",
+        "type": "paraphrase"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "e5382f039e18e98c8f6f8dee637327b47e7260366e37776f4a22a8f11de6cee6",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 228,
+        "goal_maintained": false,
+        "grasp_first": 68,
+        "horizon": 228,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "moka_pot_1": 10
+        },
+        "terminal_disallowed": [
+          "moka_pot_1"
+        ],
+        "touch_first": 54,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "flat_stove_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.bddl",
+        "bddl_sha256": "03e2e11b64bf3d0c918fc219e555aa2f1d4a8cb466819a1bb9a0a8c031cf1b52",
+        "goal_predicates": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ],
+          [
+            "on",
+            "moka_pot_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "primary_targets": [
+          "flat_stove_1",
+          "moka_pot_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_10",
+      "task_id": 0,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "e5382f039e18e98c8f6f8dee637327b47e7260366e37776f4a22a8f11de6cee6",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_dda64d0bda9eb1382206/trace.jsonl",
+      "trace_steps": 228,
+      "variant_id": "vd2_dda64d0bda9eb1382206"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 121,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_0e0370e4301f50356927",
+      "perturbation": {
+        "application_scope": "per_frame",
+        "failure_category": "perception_degradation",
+        "implementation_level": "sensor",
+        "modality": "vision",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_rgb_cameras",
+        "type": "motion_blur"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "fefeab8ded874563ee0fe0fc2061a2268086bad56087fc88207a5fb882d11726",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 121,
+        "goal_maintained": false,
+        "grasp_first": null,
+        "horizon": 121,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 84,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "fefeab8ded874563ee0fe0fc2061a2268086bad56087fc88207a5fb882d11726",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_0e0370e4301f50356927/trace.jsonl",
+      "trace_steps": 121,
+      "variant_id": "vd2_0e0370e4301f50356927"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 114,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_4c6a47fb48213b84b819",
+      "perturbation": {
+        "application_scope": "per_observation",
+        "failure_category": "state_estimation_error",
+        "implementation_level": "sensor",
+        "modality": "proprioception",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_proprioception_fields",
+        "type": "proprio_sensor_noise"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "3f54f3434071c1f61531bcee79e01f1e9a46db30a303ddd9ffb0dbc839599499",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 114,
+        "goal_maintained": false,
+        "grasp_first": null,
+        "horizon": 114,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 89,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "3f54f3434071c1f61531bcee79e01f1e9a46db30a303ddd9ffb0dbc839599499",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_4c6a47fb48213b84b819/trace.jsonl",
+      "trace_steps": 114,
+      "variant_id": "vd2_4c6a47fb48213b84b819"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 128,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_88026de38bd59cf13349",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "instruction_uncertainty",
+        "implementation_level": "task",
+        "modality": "language",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "language_instruction",
+        "type": "paraphrase"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "b6d31566c2866b35c43b6a38a0c446f19119ba633b0082fdb4ec1dce33b43802",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 128,
+        "goal_maintained": false,
+        "grasp_first": null,
+        "horizon": 128,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 97,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "b6d31566c2866b35c43b6a38a0c446f19119ba633b0082fdb4ec1dce33b43802",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_88026de38bd59cf13349/trace.jsonl",
+      "trace_steps": 128,
+      "variant_id": "vd2_88026de38bd59cf13349"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "wooden_cabinet_1",
+        "label": "target",
+        "step": 94
+      },
+      "goal_first": 122,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_9af6b4385fa23afb358c",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "world_uncertainty",
+        "implementation_level": "scene",
+        "modality": "environment",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "task_relevant_movable_objects",
+        "type": "object_dynamics"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "0cebbeb05cc92d0371ca409ff441d8f168b558b01ae78908816c1df8fd348ddc",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 122,
+        "goal_maintained": false,
+        "grasp_first": 94,
+        "horizon": 122,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 85,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "0cebbeb05cc92d0371ca409ff441d8f168b558b01ae78908816c1df8fd348ddc",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_9af6b4385fa23afb358c/trace.jsonl",
+      "trace_steps": 122,
+      "variant_id": "vd2_9af6b4385fa23afb358c"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 122,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_a6e55758ddb19d4112e8",
+      "perturbation": {
+        "application_scope": "per_control_step",
+        "failure_category": "control_execution_error",
+        "implementation_level": "actuator",
+        "modality": "action",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "normalized_robot_action",
+        "type": "action_delay"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "ac8f2f0d71015fddb7f3e4fbc08df5f0e93e0e366fdd93d6e704ad01070ae8f6",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 122,
+        "goal_maintained": false,
+        "grasp_first": null,
+        "horizon": 122,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "wooden_cabinet_1": 10
+        },
+        "terminal_disallowed": [
+          "wooden_cabinet_1"
+        ],
+        "touch_first": 94,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl",
+        "bddl_sha256": "a472ba8d20f97d8a8d20b36d1f42d6bf2b76a35e8f29cbad33f4bc404b485dfa",
+        "goal_predicates": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "primary_targets": [
+          "wooden_cabinet_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "ac8f2f0d71015fddb7f3e4fbc08df5f0e93e0e366fdd93d6e704ad01070ae8f6",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_a6e55758ddb19d4112e8/trace.jsonl",
+      "trace_steps": 122,
+      "variant_id": "vd2_a6e55758ddb19d4112e8"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 82
+      },
+      "goal_first": 111,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_12c3d0f3b017acdb8157",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "instruction_uncertainty",
+        "implementation_level": "task",
+        "modality": "language",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "language_instruction",
+        "type": "paraphrase"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "4d89e48dfe2abd13109f98f390e24cd99c37eb5854517ca1bbf6b73786527dfa",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 111,
+        "goal_maintained": false,
+        "grasp_first": 82,
+        "horizon": 111,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 72,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "4d89e48dfe2abd13109f98f390e24cd99c37eb5854517ca1bbf6b73786527dfa",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_12c3d0f3b017acdb8157/trace.jsonl",
+      "trace_steps": 111,
+      "variant_id": "vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 80
+      },
+      "goal_first": 106,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_5ae21a2ec0c8004c870a",
+      "perturbation": {
+        "application_scope": "per_observation",
+        "failure_category": "state_estimation_error",
+        "implementation_level": "sensor",
+        "modality": "proprioception",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_proprioception_fields",
+        "type": "proprio_sensor_noise"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "7d48a5c7624afb61522a4bd29bc7f3ac9b66e98fbdd9b0a2ce0bfb5f018ec316",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 106,
+        "goal_maintained": false,
+        "grasp_first": 80,
+        "horizon": 106,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 71,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "7d48a5c7624afb61522a4bd29bc7f3ac9b66e98fbdd9b0a2ce0bfb5f018ec316",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_5ae21a2ec0c8004c870a/trace.jsonl",
+      "trace_steps": 106,
+      "variant_id": "vd2_5ae21a2ec0c8004c870a"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 85
+      },
+      "goal_first": 109,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_a67af48f3ed8516ed785",
+      "perturbation": {
+        "application_scope": "per_frame",
+        "failure_category": "perception_degradation",
+        "implementation_level": "sensor",
+        "modality": "vision",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "all_rgb_cameras",
+        "type": "motion_blur"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "2951d0d8fb3acde0c0abcc2b5d5f1cd882e731105251ac42c337d1450b1f4884",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 109,
+        "goal_maintained": false,
+        "grasp_first": 85,
+        "horizon": 109,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 79,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "2951d0d8fb3acde0c0abcc2b5d5f1cd882e731105251ac42c337d1450b1f4884",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_a67af48f3ed8516ed785/trace.jsonl",
+      "trace_steps": 109,
+      "variant_id": "vd2_a67af48f3ed8516ed785"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 79
+      },
+      "goal_first": 116,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_a88de86dd253194d6db8",
+      "perturbation": {
+        "application_scope": "episode_static",
+        "failure_category": "world_uncertainty",
+        "implementation_level": "scene",
+        "modality": "environment",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "task_relevant_movable_objects",
+        "type": "object_dynamics"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "3a777d16092a18e512e169743e8ca435cc7334569f56fb32df97d5fa67fb3a81",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 116,
+        "goal_maintained": false,
+        "grasp_first": 79,
+        "horizon": 116,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 36,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "3a777d16092a18e512e169743e8ca435cc7334569f56fb32df97d5fa67fb3a81",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_a88de86dd253194d6db8/trace.jsonl",
+      "trace_steps": 116,
+      "variant_id": "vd2_a88de86dd253194d6db8"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 91
+      },
+      "goal_first": 119,
+      "goal_true_frames": 1,
+      "independent_checker": "bddl_goal_predicates_plus_four_suite_finger_monitor",
+      "paired_variant_id": "vd2_c8a8e033e8f25cb6b62f",
+      "perturbation": {
+        "application_scope": "per_control_step",
+        "failure_category": "control_execution_error",
+        "implementation_level": "actuator",
+        "modality": "action",
+        "severity": "easy",
+        "severity_level": 1,
+        "target": "normalized_robot_action",
+        "type": "action_delay"
+      },
+      "recorded_terminal_state_present": true,
+      "recorded_terminal_state_sha256": "a059ced5d5a00db20328b09ed596e3a972a29ff64f94442964504c289c0467a9",
+      "score": {
+        "any_later_strict_loss": null,
+        "endpoint_strict_loss": null,
+        "followed": false,
+        "goal20": null,
+        "goal_first": 119,
+        "goal_maintained": false,
+        "grasp_first": 91,
+        "horizon": 119,
+        "other_run3": false,
+        "other_steps": 0,
+        "other_total3": false,
+        "relaxed": false,
+        "relaxed20": null,
+        "relaxed_first": null,
+        "relaxed_only": false,
+        "strict": false,
+        "strict20": null,
+        "strict_first": null,
+        "terminal_contact_steps": {
+          "akita_black_bowl_1": 10
+        },
+        "terminal_disallowed": [
+          "akita_black_bowl_1"
+        ],
+        "touch_first": 39,
+        "weak": true,
+        "weak_reason": "formal_goal_conjunction_reached_at_least_once"
+      },
+      "semantics": {
+        "allowed_receivers": [
+          "plate_1"
+        ],
+        "bddl_relative_path": "/data/chenqihang/vla-diag-work/LIBERO-MOR/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "bddl_sha256": "50e94eb43b9b1de3ba89dc92737e85e6fc4bac85cbca99ec9ae89d416231f239",
+        "goal_predicates": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "primary_targets": [
+          "akita_black_bowl_1"
+        ],
+        "semantics_owner": "codex-093 BDDL parser + independent contact monitor"
+      },
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "terminal_state_sha256": "a059ced5d5a00db20328b09ed596e3a972a29ff64f94442964504c289c0467a9",
+      "trace_path": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1/vd2_c8a8e033e8f25cb6b62f/trace.jsonl",
+      "trace_steps": 119,
+      "variant_id": "vd2_c8a8e033e8f25cb6b62f"
+    }
+  ],
+  "score_boundary": {
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false
+  },
+  "score_state_counts": {
+    "relaxed": {
+      "False": 24
+    },
+    "strict": {
+      "False": 24
+    },
+    "strict20": {
+      "None": 24
+    },
+    "weak": {
+      "True": 24
+    }
+  },
+  "sealed_holdout_touched": false,
+  "semantics_manifest_sha256": "8352e7bb46deb584a89019bc18975de61a0dffb36dbdf7209cd23df7b7c4f414",
+  "source_manifest": "experiments/shared/vla-diag-v2-robustness/manifest_v2_core.json",
+  "source_manifest_sha256": "aadbc3c9eb2987cc0401952967a65c5d0cb9e3f13e5a80fb160c89d491acb468",
+  "source_results": "/tmp/codex063_results.jsonl",
+  "source_results_sha256": "dbe24d891d33934036b40b7a7a95f27e221aa16121204f3c9428f43acec545ba",
+  "terminal_state_exact_rows": 24,
+  "trace_root": "/data/chenqihang/vla-diag-work/traces/codex063_pi05_multisuite_full_process_retry1"
+}
