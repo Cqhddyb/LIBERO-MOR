@@ -53,6 +53,13 @@ def write(path, obj):
 def run(private, out, command):
     rows, packets = inputs(private)
     need(sha(encode(rows)) == MANIFEST and len(rows)==len(packets)==90, 'input roster drift')
+    run_packets(packets, out, command)
+
+
+def run_packets(packets, out, command):
+    """Shared read-only transport. The calling protocol must first validate its own input pin."""
+    need(packets and all(isinstance(k,str) and len(k)==64 and not set(k)-set('0123456789abcdef')
+                         for k in packets), 'bad query keys')
     out.mkdir(parents=True, exist_ok=True)
     need(not list(out.glob('*.pending')), 'unacknowledged inference; investigate before resuming')
     done = {p.stem for p in out.glob('*.json')}
@@ -75,7 +82,7 @@ def run(private, out, command):
             receipt = probe(packet, call)
             write(out/(key+'.json'),dict(gate=session, **receipt))
             pending.unlink()
-            print('verified',i+1,len(rows),flush=True)
+            print('verified',i+1,len(packets),flush=True)
 
 
 if __name__ == '__main__':
