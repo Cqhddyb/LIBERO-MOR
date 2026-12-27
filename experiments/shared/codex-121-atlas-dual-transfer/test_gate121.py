@@ -36,3 +36,31 @@ class Admission(unittest.TestCase):
             g.admission.paired_goals(('ap-br','ap-br'))
         with self.assertRaises(ValueError):
             g.report(doc,[])
+
+    def test_pilot_and_shards_disjoint(self):
+        import run121 as r
+        proof = dict(pairs=[i for i in range(90) if i not in (0,6,40)])
+        partitions = [r.slots(proof,i) for i in range(-1,r.SHARDS)]
+        self.assertEqual(partitions[0],[2,3])
+        self.assertEqual(sorted(sum(partitions,[])),[i for i in range(180) if i//2 in proof['pairs']])
+        for part in partitions:
+            self.assertTrue(all(i^1 in part for i in part))
+        with self.assertRaises(ValueError):
+            r.branch({},proof,0)
+        with self.assertRaises(ValueError):
+            r.slots(proof,4)
+
+    def test_no_substitution_for_failed_visibility(self):
+        import run121 as r
+        plan,proof = r.dispatch()
+        self.assertEqual(len(proof['pairs']),89)
+        self.assertEqual(proof['rejected'],{'living--cream_cheese--popcorn':['pixels']})
+        seen = [i for k in range(-1,r.SHARDS) for i in r.slots(proof,k)]
+        self.assertEqual(sorted(seen),[i for i in range(180) if i not in (80,81)])
+        for i in (80,81):
+            with self.assertRaises(ValueError):
+                r.branch(plan,proof,i)
+        self.assertEqual(len({r.branch(plan,proof,i)[1] for i in seen}),178)
+        mutated = deepcopy(proof['rows'])
+        mutated[1]['gpu'][0]['rgb']['agentview'] = '1'*64
+        self.assertNotIn(1,g.report(plan,mutated)['pairs'])

@@ -149,6 +149,9 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
     phys = (faults.PhysicsFault(e,mode,target,start=physics_start,strength=strength)
             if mode in faults.PHYSICS else None)
     states,commands,calls,changed,ms,positions,joints,window = [],[],[],[],[],[],[],[]
+    dual = trial.goal not in ATOMS
+    trace = []
+    owners = [bank.inst(scene.assignments(g)[0][0]) for g in ATOMS] if dual else []
     rec = TransferRecorder(env,scene.id,trial.goal,horizon)
     z0 = float(rec.d.xpos[bid,2])
     for t in range(1,horizon+1):
@@ -175,9 +178,14 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
         if t<=capture_until:
             positions.append(rec.d.xpos[bid].copy().tolist())
             joints.append(float(rec.d.qpos[j2]))
-        if t>horizon-10:
-            window.append(atom_codes(env,rec,scene))
+        if dual or t>horizon-10:
+            codes = atom_codes(env,rec,scene)
+            if t>horizon-10:
+                window.append(codes)
         rec.tick(commands[-1][-1])
+        if dual:
+            # Flag target finger contact independently of any contact on the second target.
+            trace.append([code + 4*int(obj in rec.fingers[-1]) for code,obj in zip(codes,owners,strict=True)])
     c = np.stack(commands).astype('<f4')
     result = rec.finish()
     times = result.pop('clock')
@@ -198,6 +206,9 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
                     commands_sha256=hashlib.sha256(c.tobytes()).hexdigest(),
                     states_sha256=bank.sha(bank.canonical(states)),end=states[-1],
                     actuation=phys.stats() if phys else None)
+    if dual:
+        physical['dual'] = dict(atoms={k:''.join(map(str,col)) for k,col in zip(ATOMS,zip(*trace,strict=True),strict=True)},
+                                prefix12=hashlib.sha256(c[:12].tobytes()).hexdigest())
     private = dict(states=states,j2_rad=joints,xyz=positions)
     if physics_start!=11:
         private['target_touched_before_trigger'] = any(target in tick for tick in rec.robot_touch[:physics_start-1])

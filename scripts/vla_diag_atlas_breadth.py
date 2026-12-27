@@ -25,7 +25,7 @@ def valid_hash(x):
 
 
 def item(scene_id, init, goal, handover):
-    need(goal in ATOMS and scene_id in bank.SCENES and valid_hash(handover),'invalid scene, goal or state digest')
+    need(goal in bank.ASSIGNMENTS and scene_id in bank.SCENES and valid_hash(handover),'invalid scene, goal or state digest')
     m = bank.SCENES[scene_id].compile(init,goal)[0]
     return dict(scene_id=scene_id,init=init,goal=goal,handover=handover,
                 request_id=m['request_id'],task=m['scene_task_id'],semantic=m['semantic_id'])
@@ -90,12 +90,16 @@ def checked_result(meta,row,budget,identity):
     proc=physical['process']
     need(proc and proc['protocol']==PROCESS and proc['quality'] is not None, 'missing process readout')
     term,qual=proc['terminal'],proc['quality']
-    need(term['horizon']==budget and term['goal_maintained']==physical['endpoint']['predicates'][trial.goal],
+    atoms = trial.goal.split('-')
+    if trial.goal not in ATOMS:
+        from vla_diag_atlas_dual import audit_progress
+        audit_progress(physical,trial.goal,budget)
+    need(term['horizon']==budget and term['goal_maintained']==all(physical['endpoint']['predicates'][a] for a in atoms),
          'horizon or endpoint drift')
     values={k:term[k] for k in ('strict','relaxed','goal_maintained','followed','other_run3')}
     values.update({k:qual[k] for k in ('tolerant','first_pass','with_extra_close','with_regrasp','with_light_contact')})
     values.update(extra_close=proc['extra_close'],regrasp=proc['regrasp'],
-                  supported=physical['endpoint']['supported'][trial.goal])
+                  supported=all(physical['endpoint']['supported'][a] for a in atoms))
     need(all(type(v) is bool for v in values.values()),'missing flag')
     need(not term['strict'] or (term['goal_maintained'] and term['relaxed']),'strict contradiction')
     need(not values['supported'] or term['goal_maintained'],'contact contradiction')
@@ -176,6 +180,9 @@ def score(plan,pin,data,*,revision_identity_sha256=None):
               per_task={k:dict(n=n,strict=r) for k,(n,r) in counts.items()},episode_rates=rates,
               full=summarize_time([o['full'] for o in measured]),
               first_strict=summarize_time([o['first'] for o in measured if o['first'] is not None]))
+    if any(meta['goal'] not in ATOMS for meta in roster.values()):
+        from vla_diag_atlas_dual import paired_card
+        card['dual'] = paired_card(roster,{r['request_id']:r['result']['physical'] for r in data['rows']},plan['budget'])
     return dict(**status,complete=True,scores=card)
 
 
