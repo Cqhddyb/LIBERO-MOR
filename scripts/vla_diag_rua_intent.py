@@ -61,3 +61,48 @@ def reversal_profile(table, responses):
         else:
             result[intent] = 'both_correct' if a and b else 'both_wrong'
     return result
+
+
+def order_card(cases):
+    """Count independent held states, not answers. Tables come from an external physical judge."""
+    from collections import Counter
+    require(type(cases) is list and cases, 'expected a nonempty list of states')
+    seen = set()
+    by_order, buttons = Counter(), Counter()
+    eligible = complete = correct = 0
+    for case in cases:
+        require(type(case) is dict and set(case)=={'state','table','responses'}, 'unexpected state schema')
+        key = case['state']
+        require(type(key) is str and key.strip() and key not in seen, 'missing or repeated state')
+        seen.add(key)
+        table, answers = case['table'], case['responses']
+        if not discriminates(table):
+            require(answers is None, 'do not query non-discriminating states')
+            continue
+        require(type(answers) is dict and all(type(x) is dict for x in answers.values()), 'missing decisions')
+        pairs = reversal_profile(table, answers)
+        by_order.update(pairs.values())
+        buttons.update(b for row in answers.values() for b in row.values())
+        eligible += 1
+        hits = sum(sum(row.values()) for row in grade(table, answers).values())
+        correct += hits
+        complete += hits==4
+
+    def rate(n,d):
+        return {'n':n,'d':d,'rate':n/d if d else None}
+
+    return dict(eligible=rate(eligible,len(seen)), single=rate(correct,4*eligible),
+                both_orders=rate(by_order['both_correct'],2*eligible), all_four=rate(complete,eligible),
+                buttons={k:buttons[k] for k in ('A','B','INVALID')},
+                pairs={k:by_order[k] for k in ('both_correct','both_wrong','direct_first_only',
+                                               'delegate_first_only','invalid_pair')})
+
+
+if __name__=='__main__':
+    import argparse
+    import json
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description='Score independently judged release/retain decisions, not episodes.')
+    parser.add_argument('cases',type=Path,help='JSON list with state, table and responses per opportunity')
+    args = parser.parse_args()
+    print(json.dumps(order_card(json.loads(args.cases.read_bytes())),indent=2,allow_nan=False))

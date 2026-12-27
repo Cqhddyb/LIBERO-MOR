@@ -226,6 +226,10 @@ def main():
     import card118
     card118.display(card118.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-119-rua-paired-planners'))
+    import card119
+    card119.display(card119.check())
+
 
 if __name__ == '__main__':
     main()
