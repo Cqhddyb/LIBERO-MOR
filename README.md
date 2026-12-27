@@ -12,6 +12,8 @@
 
 **Audit measured task coverage:** [Atlas native inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) - separate 274 measured requests from 5,400 parsed candidates and inspect [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
 
+**Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
+
 **Test a tool agent on both panels:** [Routed and supplied decisions](experiments/shared/codex-141-rua-joint-interface/README.md) - connect a stateless worker, [rebuild the cameras from assets](experiments/shared/codex-139-rua-clean-rebuild/README.md), and distinguish [selective recovery from always retrying](experiments/shared/codex-138-rua-missing-aperture/README.md).
 
 **Test a hand-back decision:** [RUA Hand-back 136](experiments/shared/codex-127-rua-handback-suite/README.md) - run `python scripts/vla_diag_rua_selector.py self-check`, then compare a new selector against fixed-action and log-only controls.
