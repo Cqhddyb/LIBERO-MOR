@@ -4,6 +4,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import run134 as r
+import card134 as card
+import gzip
+import json
 
 
 class Tests(unittest.TestCase):
@@ -56,6 +59,30 @@ class Tests(unittest.TestCase):
         item.update(key=spec['jobs'][0]['key'],calls=[{}]*3)
         with self.assertRaisesRegex(ValueError,'first action'):
             r.validate(spec['jobs'][0],item,{})
+
+    def test_four_views_two_path_sets(self):
+        report = card.check()
+        g = report['transfer']
+        self.assertEqual(g['both']['paths'],g['front']['paths'])
+        self.assertEqual(g['wrist']['paths'],g['gray']['paths'])
+        self.assertNotEqual(g['both']['paths'],g['wrist']['paths'])
+        self.assertEqual(report['fresh_calls']+report['reused_later_calls'],36)
+        self.assertEqual(report['new_autonomous_episodes'],0)
+
+    def test_no_duplicate_inference(self):
+        records = json.loads(gzip.decompress((r.HERE/'paths.json.gz').read_bytes()))['records']
+        spec,cache = r.locked(),r.parents()[-1].copy()
+        r.validate(spec['jobs'][0],records[0],cache)
+        reused = records[1]['calls'][0]
+        reused['fresh'] = cache[reused['input']]
+        with self.assertRaisesRegex(ValueError,'reissued'):
+            r.validate(spec['jobs'][1],records[1],cache)
+
+    def test_no_relabel(self):
+        rec = json.loads(gzip.decompress((r.HERE/'paths.json.gz').read_bytes()))['records'][0]
+        rec['row']['goal'] = 'br'
+        with self.assertRaisesRegex(ValueError,'goal'):
+            r.validate(r.locked()['jobs'][0],rec,{})
 
     def test_stop_on_pending(self):
         with TemporaryDirectory() as folder:

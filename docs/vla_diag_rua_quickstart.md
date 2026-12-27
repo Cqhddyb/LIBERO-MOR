@@ -44,6 +44,12 @@ compares both cameras, each camera in isolation and constant gray inputs. The
 instruction names the correct tool, so even perfect accuracy does not establish
 visual grounding. This is not another physical success rate.
 
+To check whether a different first decision changes the final outcome, follow
+[the matched continuations](../experiments/shared/codex-134-rua-first-view-continuation/README.md).
+Only the initial planner view is changed. Keep the skill and subsequent views
+intact. Count a shared path once, and do **not** cache across agents that also
+carry memory, observation history, stochastic state or an active wall budget.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:

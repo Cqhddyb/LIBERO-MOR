@@ -268,6 +268,10 @@ def main():
     import card133
     card133.display(card133.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-134-rua-first-view-continuation'))
+    import card134
+    card134.display(card134.check())
+
 
 if __name__ == '__main__':
     main()
