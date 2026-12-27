@@ -1,0 +1,30 @@
+{
+  "experiment": "codex-090-rua-aspire-run-evidence-normalizer",
+  "protocol": "vla-diag-rua-roborsibench-aspire-run-evidence-normalizer-v1",
+  "purpose": "Normalize RoboRSIBench ASPIRE plan/run/inspect evidence without importing official scores.",
+  "inputs": [
+    "plan.json",
+    "report.json",
+    "model-usage.json",
+    "behavior/frozen-manifest.sha256",
+    "host condition receipt",
+    "independent physical checker receipt",
+    "CPU/no-render replay receipt"
+  ],
+  "statuses": [
+    "evidence_incomplete",
+    "ready_for_independent_checker",
+    "ready_for_vla_diag_scoring",
+    "rejected"
+  ],
+  "score_boundary": {
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false,
+    "native_vla_leaderboard": false
+  },
+  "sealed_tasks": {
+    "suite": "libero_object",
+    "task_ids": [7, 8, 9],
+    "policy": "fail closed"
+  }
+}
