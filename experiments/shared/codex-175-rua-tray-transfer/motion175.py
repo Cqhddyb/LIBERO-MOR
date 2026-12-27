@@ -19,11 +19,20 @@ from vla_diag_rua_hybrid import Hybrid
 from vla_diag_atlas_components import events
 
 DEV_EXTRA = 'ca6bcc20de5416a1cc384a330a36f0c24cf68e954048c8fe195ca916546f8839'
+TRANSFER = '21c0349c95087ce7d61c4f074a76e0bd79d2356501c35c24e4100e6e9b416b25'
+TRANSFER_EXTRA = '4dcc0dfff4f01ad143c8a11dc31cbe4590a69631e6a9dfdd92607e3940a654c6'
 BOUNDS = (0,140,240,280)
 
 
 def development():
     return decisions('dev',read(HERE/'dev_vision.json',DEV),read(HERE/'dev_extra.json',DEV_EXTRA))
+
+
+def transfer():
+    from transfer175 import verify_dev
+    verify_dev()
+    return decisions('transfer',read(HERE/'transfer_vision.json',TRANSFER),
+                     read(HERE/'transfer_extra.json',TRANSFER_EXTRA))
 
 
 def request(d):
@@ -189,14 +198,19 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--dev',type=Path)
+    group.add_argument('--transfer',type=Path)
     group.add_argument('--replay',type=Path)
     parser.add_argument('--slot',type=int)
     parser.add_argument('--primary',type=Path)
     parser.add_argument('--aux',type=Path)
     a = parser.parse_args()
     if a.replay:
-        dec = development()
-        need(a.slot in range(len(dec)) and dec[a.slot]['key'],'unregistered replay')
-        run_one(a.replay.resolve(strict=True),dec[a.slot])
+        need(a.slot in range(40),'unregistered slot')
+        panel = development() if a.slot<8 else transfer()
+        row = next(d for d in panel if d['job']['slot']==a.slot)
+        need(row['key'] and not row['blocked'],'unavailable replay')
+        run_one(a.replay.resolve(strict=True),row)
+    elif a.transfer:
+        run(a.transfer.resolve(),transfer(),a.primary.resolve(strict=True),a.aux.resolve(strict=True))
     else:
         run(a.dev.resolve(),development(),a.primary.resolve(strict=True),a.aux.resolve(strict=True))
