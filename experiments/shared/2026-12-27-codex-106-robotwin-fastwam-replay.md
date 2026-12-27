@@ -26,3 +26,8 @@
 
 - `7a6629d` 后 CPU 预检退出 0。名义 seed 100000，锅型号 0，动作 0。初始观测投影 SHA-256 `4c2fe5583367f2161b430660a2a482e05dea6bee20832467f8facd613e215473`，固定源码表摘要 `202713e4b706d752502a67b920442561a97af8285e5c4cc4dff03c7a35f5dc88`。SAPIEN 3.0.0b1 / MPLib 0.2.1 / NumPy 1.26.4 / TOPPRA 0.6.11；未建 CUDA 或渲染器。这不是原运行初态的证明。
 - 依据 02 计划在全新独立进程运行 [replay106.py](codex-106-robotwin-fastwam-replay/replay106.py)，用原程序的 float32 qpos、原生 TOPP、现场 `check_success` 早停，按 052 的重复指令逐次仅清除终止标志。核验逐帧与每条指令的边界，出现首个不符就拒绝，不调整名义种子。原生判据也须与实时几何判据一致；只核对已记录的投影，不填全状态或新品次分母。
+
+## 2026-12-27T15:16:35+08:00 | Codex | 02d · 原生 PhysX CPU 逐帧投影重放通过，收尾
+
+- 以 `6e19af4` 单次执行，退出 0。[全新进程回执](codex-106-robotwin-fastwam-replay/receipt.json) LF SHA-256 `91033b638b9267dd71e34ee7382ea9dedc61de67c64333b07feb1652f3099fa3`，无 CUDA、无渲染、无策略调用。111 条动作 + 20 条保持，131/131 分界、8,058/8,058 次投影检查精确相同；全序列摘要 `0980fc82cde5dbed5fa2e2bd22ce4cb64251a3ea88104022ce6073c12687a7cf`。现场首次 weak / relaxed / strict 分别在 4450 / 7817 / 8038，保持 20/20。Python 3.10 与 3.14 各 10/10 测试通过，[复算说明](codex-106-robotwin-fastwam-replay/README.md)。
+- 这是一个历史真实回合的重放，不是新样本。未恢复未记录的初态、实际 seed 元数据或全部内部动力学；不验证图像与模型再推理。未完成 043 的扰动回放及统一过程证据等门禁，准入 0 条，正式 WAM 榜未变。

@@ -67,3 +67,20 @@ class TestReplay(unittest.TestCase):
     def test_cannot_advance_after_stop(self):
         self.actions[-1]['source'] = 'policy'
         self.assertEqual(self.play()['mismatch']['reason'], 'command start')
+
+class TestSavedReceipt(unittest.TestCase):
+    def test_saved_receipt(self):
+        from archive106 import HERE, audit
+        from replay106 import FILES, SETUP, SOURCE, VERSIONS
+        a = audit()
+        self.assertEqual(sha(encode(FILES)), SOURCE)
+        expected = dict(protocol='codex-106-cpu-projection-v1', seed_attempted=100000, model_id=0,
+                        effective_seed_stored=False, setup=SETUP, versions=VERSIONS, source=SOURCE,
+                        actions_sha256=a['actions_sha256'], cuda=False, renderer=False,
+                        new_policy_calls=0, admitted_trials=0, mismatch=None, projection_match=True,
+                        completed_calls=len(a['action_substeps']), matched_checks=a['physical_checks'],
+                        matched_prefix_sha256=a['geometry_sha256'], first_geometry_pass=a['first_geometry_pass'],
+                        hold_counts=a['hold_counts'])
+        raw = (HERE/'receipt.json').read_bytes().replace(b'\r\n', b'\n')
+        self.assertEqual(raw, encode(expected)+b'\n')
+        self.assertEqual(sha(raw), '91033b638b9267dd71e34ee7382ea9dedc61de67c64333b07feb1652f3099fa3')
