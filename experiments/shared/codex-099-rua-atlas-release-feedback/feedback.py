@@ -120,10 +120,11 @@ def validate_reply(packet, result):
          result['input_tokens'] > 0, 'model did not acknowledge request')
 
 
-def probe(packet, send):
+def probe(packet, send, *, expected_stage=2):
     """The text fixture supplies only the packaging seam, never a service or a verdict."""
     stage, _, rgb = wire.unpack(packet)
-    need(stage == 2, 'wrong stage')
+    need(expected_stage in (2, 3) and stage == expected_stage, 'wrong stage')
+    label = 'release' if stage == 2 else 'terminal'
     meta = json.loads(packet)['meta']
     results = []
 
@@ -152,10 +153,10 @@ def probe(packet, send):
     with TemporaryDirectory() as tmp:
         root = ipc.external.synthetic_policy_root(Path(tmp)/'package')
         (root/'policy.py').write_bytes((HERE/'policy.py').read_bytes().replace(b'\r\n',b'\n'))
-        receipt = ipc.run_external_policy(policy_root=root, policy_id='local-atlas-release-probe', phase='exam',
+        receipt = ipc.run_external_policy(policy_root=root, policy_id=f'local-atlas-{label}-probe', phase='exam',
             seed=0, available_keys=KEYS, step_budget=0, observation_provider=read, action_executor=deny,
             model_provider=gateway, independent_check_passed=False, timeout_s=150,
-            task=dict(suite='atlas-release-decision',task_id=0,seed_index=0,init_state_id=0,sealed_holdout_touched=False))
+            task=dict(suite=f'atlas-{label}-decision',task_id=0,seed_index=0,init_state_id=0,sealed_holdout_touched=False))
     trace = receipt['trace']
     need(len(results) == 1 and [v['op'] for v in trace['events']] == ['read','give_up'] and
          trace['events'][1]['declaration_source'] == 'adapter' and trace['events'][1]['reason'] == results[0]['reply']['choice']

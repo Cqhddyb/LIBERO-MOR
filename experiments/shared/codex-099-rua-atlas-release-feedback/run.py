@@ -56,7 +56,7 @@ def run(private, out, command):
     run_packets(packets, out, command)
 
 
-def run_packets(packets, out, command):
+def run_packets(packets, out, command, *, stage=2):
     """Shared read-only transport. The calling protocol must first validate its own input pin."""
     need(packets and all(isinstance(k,str) and len(k)==64 and not set(k)-set('0123456789abcdef')
                          for k in packets), 'bad query keys')
@@ -79,7 +79,7 @@ def run_packets(packets, out, command):
                 continue
             pending = out/(key+'.pending')
             write(pending,dict(session=session,key=key))
-            receipt = probe(packet, call)
+            receipt = probe(packet, call, expected_stage=stage)
             write(out/(key+'.json'),dict(gate=session, **receipt))
             pending.unlink()
             print('verified',i+1,len(packets),flush=True)
