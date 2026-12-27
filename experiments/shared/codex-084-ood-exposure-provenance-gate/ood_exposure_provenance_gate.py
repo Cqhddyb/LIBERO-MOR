@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -76,7 +77,7 @@ def _hash_list(value: Any, field: str) -> list[str]:
 
 
 def validate_exposure_ledger(ledger: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate a model exposure ledger without accepting declarations as proof."""
+    """Check declaration syntax only. No URI is opened; no training history is certified."""
     _need(ledger.get("schema") == "vla-diag-exposure-ledger-v1", "exposure ledger schema drift")
     models = ledger.get("models")
     _need(isinstance(models, list) and models, "exposure ledger models must be non-empty")
@@ -107,7 +108,8 @@ def validate_exposure_ledger(ledger: Mapping[str, Any]) -> dict[str, Any]:
                     _token(item.get("kind"), "evidence kind")
                     _token(item.get("uri"), "evidence uri")
                     _token(item.get("sha256"), "evidence sha256")
-                    _need(len(str(item["sha256"])) == 64, "evidence sha256 must be 64 hex characters")
+                    _need(re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) and len(set(item["sha256"])) > 1,
+                          "evidence sha256 must be non-placeholder lowercase hex")
                 _need(record.get("verification") == "audited", f"{status} exposure must be audited: {key}")
             else:
                 _need(record.get("verification") in {"unknown", "not_audited"},
@@ -125,6 +127,8 @@ def validate_matched_pairs(pairs: Sequence[Mapping[str, Any]]) -> list[dict[str,
         ids.add(pair_id)
         for field in ("clean_eval_id", "ood_eval_id", "seen_entity_id", "unseen_entity_id", "action_structure_id", "geometry_hash"):
             _token(pair.get(field), field)
+        _need(re.fullmatch(r"[0-9a-f]{64}", pair["geometry_hash"]) and len(set(pair["geometry_hash"])) > 1,
+              "geometry hash must be non-placeholder lowercase hex")
         _need(pair.get("clean_eval_id") != pair.get("ood_eval_id"), "clean and OOD eval ids must differ")
         _need(pair.get("seen_entity_id") != pair.get("unseen_entity_id"), "seen and unseen entities must differ")
         _need(pair.get("same_task_geometry") is True, f"pair {pair_id} must preserve task geometry")
@@ -186,7 +190,6 @@ def build_audit(
     manifest = _read_json(manifest_path)
     summary = _manifest_summary(manifest)
     ledger_summary: dict[str, Any]
-    ledger_valid = False
     if exposure_ledger is None:
         ledger_summary = {"status": "missing", "model_count": 0, "verified_records": 0}
     else:
@@ -198,28 +201,28 @@ def build_audit(
             if record.get("status") in {"seen", "unseen"} and record.get("verification") == "audited"
         )
         ledger_summary = {
-            "status": "audited",
+            "status": "declarations_only",
             "model_count": len(checked["models"]),
-            "verified_records": verified_records,
+            "declared_records": verified_records,
+            "verified_records": 0,
             "ledger_sha256": digest(checked),
         }
-        ledger_valid = verified_records > 0
     pair_summary: dict[str, Any]
-    pairs_valid = False
     if matched_pairs is None:
         pair_summary = {"status": "missing", "pair_count": 0}
     else:
         pairs = validate_matched_pairs(matched_pairs)
-        pair_summary = {"status": "audited", "pair_count": len(pairs), "pairs_sha256": digest(pairs)}
-        pairs_valid = bool(pairs)
+        pair_summary = {"status": "declarations_only", "pair_count": len(pairs), "pairs_sha256": digest(pairs)}
 
     blockers: list[str] = []
     if summary["held_out_ood_rows"] == 0:
         blockers.append("manifest has no held_out_ood rows")
-    if not ledger_valid:
+    if exposure_ledger is None:
         blockers.append("audited model/object exposure ledger is missing")
-    if not pairs_valid:
+    if not matched_pairs:
         blockers.append("matched seen/unseen pair ledger is missing")
+    if exposure_ledger is not None or matched_pairs is not None:
+        blockers.append("v1 declarations cannot bind a checkpoint, audited samples and both evaluation requests")
     body: dict[str, Any] = {
         "protocol": PROTOCOL,
         "experiment": EXPERIMENT,
@@ -232,7 +235,7 @@ def build_audit(
         "matched_pairs": pair_summary,
         "claims": {
             "held_out_operator_claim_allowed": summary["held_out_ood_rows"] > 0,
-            "object_identity_unseen_claim_allowed": ledger_valid and pairs_valid,
+            "object_identity_unseen_claim_allowed": False,
             "architecture_vs_exposure_conclusion_allowed": False,
             "reason": "Architecture-vs-exposure requires matched equal-budget repair outcomes; this audit is specification/provenance only.",
         },
@@ -242,7 +245,7 @@ def build_audit(
         "model_scores": 0,
         "official_score_imported": False,
         "sealed_holdout_touched": False,
-        "status": "provenance_ready_but_no_architecture_claim" if not blockers else "blocked_missing_exposure_provenance",
+        "status": "blocked_missing_exposure_provenance",
     }
     body["audit_sha256"] = digest(body)
     return body
@@ -256,6 +259,17 @@ def validate_audit(audit: Mapping[str, Any]) -> bool:
     _need(audit.get("official_score_imported") is False, "official score imported")
     _need(audit.get("claims", {}).get("architecture_vs_exposure_conclusion_allowed") is False,
           "architecture claim must remain blocked at provenance stage")
+    _need(audit.get("claims", {}).get("object_identity_unseen_claim_allowed") is False,
+          "v1 has no verified target-pair evidence")
+    _need(audit.get("status") == "blocked_missing_exposure_provenance" and
+          isinstance(audit.get("blocking_reasons"), list) and audit["blocking_reasons"], "missing blockers")
+    _need(audit.get("physical_trials") == audit.get("model_scores") == 0 and
+          audit.get("exposure_ledger", {}).get("verified_records") == 0, "invented evidence or scores")
+    summary = audit.get("manifest", {}).get("summary", {})
+    held, n = summary.get("held_out_ood_rows"), summary.get("entry_count")
+    _need(type(held) is int and type(n) is int and 0 <= held <= n and
+          summary.get("sealed_libero_object_tasks_present") == [] and
+          audit["claims"].get("held_out_operator_claim_allowed") is (held > 0), "inconsistent manifest claim")
     observed = audit.get("audit_sha256")
     _need(isinstance(observed, str), "audit_sha256 missing")
     _need(observed == digest({key: value for key, value in audit.items() if key != "audit_sha256"}), "audit digest drift")

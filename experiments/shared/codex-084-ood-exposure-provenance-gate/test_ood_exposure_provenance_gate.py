@@ -38,16 +38,16 @@ class ExposureProvenanceTests(unittest.TestCase):
 
     @staticmethod
     def _ledger() -> dict:
-        zeros = "0" * 64
+        example = gate.digest("synthetic-input")
         return {
             "schema": "vla-diag-exposure-ledger-v1",
             "models": [{
                 "model_id": "fixture-model",
                 "exposures": [
                     {"scope": "object_identity", "entity_id": "apple", "status": "seen",
-                     "verification": "audited", "evidence": [{"kind": "manifest", "uri": "e://seen", "sha256": zeros}]},
+                     "verification": "audited", "evidence": [{"kind": "manifest", "uri": "e://seen", "sha256": example}]},
                     {"scope": "object_identity", "entity_id": "cup", "status": "unseen",
-                     "verification": "audited", "evidence": [{"kind": "audit", "uri": "e://unseen", "sha256": zeros}]},
+                     "verification": "audited", "evidence": [{"kind": "audit", "uri": "e://unseen", "sha256": example}]},
                 ],
             }],
         }
@@ -61,7 +61,7 @@ class ExposureProvenanceTests(unittest.TestCase):
             "seen_entity_id": "apple",
             "unseen_entity_id": "cup",
             "action_structure_id": "pick-place-v1",
-            "geometry_hash": "a" * 64,
+            "geometry_hash": gate.digest("synthetic-geometry"),
             "same_task_geometry": True,
             "same_init_seed": True,
             "same_budget": True,
@@ -76,14 +76,15 @@ class ExposureProvenanceTests(unittest.TestCase):
         self.assertFalse(audit["claims"]["architecture_vs_exposure_conclusion_allowed"])
         self.assertTrue(gate.validate_audit(audit))
 
-    def test_audited_ledger_and_matched_pairs_unlock_provenance_only(self):
+    def test_declarations_do_not_authenticate_provenance(self):
         audit = gate.build_audit(
             manifest_path=self.manifest,
             exposure_ledger=self._ledger(),
             matched_pairs=self._pairs(),
         )
-        self.assertEqual(audit["status"], "provenance_ready_but_no_architecture_claim")
-        self.assertTrue(audit["claims"]["object_identity_unseen_claim_allowed"])
+        self.assertEqual(audit["status"], "blocked_missing_exposure_provenance")
+        self.assertTrue(gate.validate_audit(audit))
+        self.assertFalse(audit["claims"]["object_identity_unseen_claim_allowed"])
         self.assertFalse(audit["claims"]["architecture_vs_exposure_conclusion_allowed"])
 
     def test_unverified_ledger_is_rejected(self):

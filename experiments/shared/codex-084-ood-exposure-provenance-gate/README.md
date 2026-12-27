@@ -5,7 +5,13 @@ means that the **operator** (for example compression or camera shake) is held
 out. It does not prove that an object identity, task template or language pool
 was unseen during a model's pretraining/finetuning.
 
-This package makes that evidence boundary executable:
+**v1 is operator-only.** This format has no verifiable checkpoint–sampler–request
+join. It cannot unlock an unseen-object claim, even if both ledgers are present.
+Use the [stage-bound pair check](../../../scripts/vla_diag_target_pairs.py) for a
+narrower supervised-target contrast. Neither tool establishes visual novelty.
+The example files contain deliberate placeholders and are not valid evidence.
+
+The legacy declaration checks are:
 
 - a model exposure ledger must distinguish `seen`, `unseen` and `unknown`;
 - every `seen`/`unseen` record needs an audited evidence URI and SHA-256;
@@ -21,7 +27,7 @@ python experiments/shared/codex-084-ood-exposure-provenance-gate/ood_exposure_pr
   --out artifacts/benchmark/codex-084/ood_exposure_provenance_audit_v1.json
 ```
 
-With an audited ledger and matched pairs:
+To check the syntax of additional declarations (still blocked):
 
 ```powershell
 python experiments/shared/codex-084-ood-exposure-provenance-gate/ood_exposure_provenance_gate.py `
@@ -31,9 +37,11 @@ python experiments/shared/codex-084-ood-exposure-provenance-gate/ood_exposure_pr
   --out artifacts/benchmark/codex-084/audit.json
 ```
 
-The current repository does not yet contain verified model training/exposure
-records, so the first command must report `blocked_missing_exposure_provenance`.
-That is an intentional audit result, not a failed benchmark run.
+Both commands report `blocked_missing_exposure_provenance` (exit 2) for valid
+input. Malformed hashes or contradictory claims are rejected. v1 does not
+read any URI or verify that its bytes exist. See the
+[finite supervised sampling audit](../codex-146-supervision-exposure/README.md)
+for evidence scoped to specific update runs.
 
 ## Test
 

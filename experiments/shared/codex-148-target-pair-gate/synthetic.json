@@ -1,0 +1,66 @@
+{
+  "pairs": [
+    {
+      "candidate": "right",
+      "candidate_target": "cup",
+      "control": "left",
+      "control_target": "apple",
+      "id": "target-switch"
+    }
+  ],
+  "requests": [
+    {
+      "condition_hidden": true,
+      "control_hz": 20,
+      "geometry_sha256": "f0dde09bfc15599f0b40fe2c87d26923cca7fa6382147121c9455ebeefaaf35a",
+      "id": "left",
+      "layout": "right",
+      "model": "synthetic-test",
+      "seed": 42,
+      "source": "kitchen",
+      "stage": "adaptation-only",
+      "start": "B",
+      "target": "apple",
+      "template": "pick",
+      "ticks": 280,
+      "weights": "796740d8a5a7ee448ffc7aa2ec18cd3f59410abd6289c29fe08eec602b8a824d"
+    },
+    {
+      "condition_hidden": true,
+      "control_hz": 20,
+      "geometry_sha256": "f0dde09bfc15599f0b40fe2c87d26923cca7fa6382147121c9455ebeefaaf35a",
+      "id": "right",
+      "layout": "right",
+      "model": "synthetic-test",
+      "seed": 42,
+      "source": "kitchen",
+      "stage": "adaptation-only",
+      "start": "B",
+      "target": "cup",
+      "template": "pick",
+      "ticks": 280,
+      "weights": "796740d8a5a7ee448ffc7aa2ec18cd3f59410abd6289c29fe08eec602b8a824d"
+    }
+  ],
+  "schema": "vla-diag-supervised-target-pairs-v2",
+  "training": {
+    "complete": true,
+    "expected": 3,
+    "model": "synthetic-test",
+    "samples": [
+      {
+        "count": 3,
+        "example": {
+          "layout": "right",
+          "source": "kitchen",
+          "start": "A",
+          "target": "apple",
+          "template": "pick"
+        }
+      }
+    ],
+    "scope": "sampled_action_targets",
+    "stage": "adaptation-only",
+    "weights": "796740d8a5a7ee448ffc7aa2ec18cd3f59410abd6289c29fe08eec602b8a824d"
+  }
+}
