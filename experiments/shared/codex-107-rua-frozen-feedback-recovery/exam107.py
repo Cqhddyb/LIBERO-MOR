@@ -41,7 +41,7 @@ def verify_gate(g):
 
 
 @contextmanager
-def peer(argv, *, inference):
+def peer(argv, *, inference, physics=physics):
     need(type(argv) is list and argv and all(type(x) is str for x in argv),'trusted argv required')
     max_bytes = 16384 if inference else 526000
     with ThreadPoolExecutor(max_workers=1) as pool, subprocess.Popen(
@@ -74,7 +74,7 @@ def peer(argv, *, inference):
                 proc.wait()
 
 
-def session(index,original,exchange,infer):
+def session(index,original,exchange,infer,*,physics=physics,frozen=frozen):
     job,case = physics.JOBS[index],physics.PLAN[index]
     need(original['key']==job['parent'], 'wrong parent')
     raw = exchange(index)
@@ -134,7 +134,7 @@ def session(index,original,exchange,infer):
     return dict(row=row,trace=receipt['trace'],manifest=receipt['manifest'],queries=queries,bases=bases)
 
 
-def validate(index,item,old):
+def validate(index,item,old,*,physics=physics,frozen=frozen):
     case,job = physics.PLAN[index],physics.JOBS[index]
     row,trace = item['row'],item['trace']
     ds = row['online']['decisions']
@@ -187,9 +187,9 @@ def identical_end(a,b):
          'same release but different physics or final observation')
 
 
-def run(out,model_cmd,sim_cmd,stop):
+def run(out,model_cmd,sim_cmd,stop,*,physics=physics,frozen=frozen,pilot=4):
     doc,exam = frozen.checked()
-    need(doc==physics.DOC, 'physical protocol disagreement')
+    need(doc==physics.DOC and pilot<=stop<=len(physics.JOBS), 'physical protocol or budget disagreement')
     out.mkdir(exist_ok=True,parents=True)
     need(not list(out.glob('*.pending')), 'unsettled attempt, inspect before continuing')
     done = sorted(out.glob('*.json'))
@@ -199,12 +199,12 @@ def run(out,model_cmd,sim_cmd,stop):
         gate = json.loads((out/(saved['gate']+'.gate')).read_bytes())
         verify_gate(gate)
         need(saved['gate']==sha(encode(gate)), 'changed gate')
-        validate(i,saved,exam[physics.JOBS[i]['index']-8])
+        validate(i,saved,exam[physics.JOBS[i]['index']-8],physics=physics,frozen=frozen)
     if len(done)>=stop:
         print('already verified',len(done))
         return
-    need(stop==4 or len(done)>=4, 'complete the first pair first')
-    with peer(model_cmd,inference=True) as (info,infer), peer(sim_cmd,inference=False) as (_,sim):
+    need(stop==pilot or len(done)>=pilot, 'complete the first pair first')
+    with peer(model_cmd,inference=True) as (info,infer), peer(sim_cmd,inference=False,physics=physics) as (_,sim):
         gate = sha(encode(info))
         write(out/(gate+'.gate'),info)
         print('ready',gate,flush=True)
@@ -213,9 +213,9 @@ def run(out,model_cmd,sim_cmd,stop):
             old = exam[job['index']-8]
             pending = out/f'{i:02d}.pending'
             write(pending,dict(key=job['key'],gate=gate))
-            item = dict(gate=gate,**session(i,old,sim,infer))
+            item = dict(gate=gate,**session(i,old,sim,infer,physics=physics,frozen=frozen))
             write(out/f'{i:02d}.json',item)
-            validate(i,item,old)
+            validate(i,item,old,physics=physics,frozen=frozen)
             pending.unlink()
             print('verified',i+1,'of',stop,flush=True)
 

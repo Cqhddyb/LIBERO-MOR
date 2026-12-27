@@ -60,7 +60,7 @@ class Decisions(live.session.Decisions):
         return super().decide(stage,packet,clock)
 
 
-def serve(args, channel):
+def serve(args, channel, *, plan, jobs, hello, runner):
     def send(raw):
         channel.write(raw+b'\n')
         channel.flush()
@@ -76,36 +76,40 @@ def serve(args, channel):
         return receive()
 
     plans = {i:live.programs(args.source/f'vision{i}.json',pin) for i,pin in live.source_pins().items()
-             if i in (0,2,3,4)}
+             if i in {case.init for case in plan}}
     root = args.run.resolve()
     root.mkdir(parents=True)
     need(live.configure(root)==live.prior()['stack'], 'different simulation stack')
     live.sensor.software_device()
-    send(encode(HELLO))
+    send(encode(hello))
     while True:
         i = receive()
         if i=='end':
             return
-        need(type(i) is int and 0<=i<len(PLAN), 'unknown case')
-        agent = Decisions(route,JOBS[i])
-        row = live.run_one(root,i,agent=agent,plans=plans[PLAN[i].init],plan=PLAN,protocol=PROTOCOL,runner=__file__)
-        need(len(agent.cache)==4 and row['physical']['prefixes']['240']==JOBS[i]['prefix'], 'fork mismatch')
+        need(type(i) is int and 0<=i<len(plan), 'unknown case')
+        agent = Decisions(route,jobs[i])
+        row = live.run_one(root,i,agent=agent,plans=plans[plan[i].init],plan=plan,protocol=hello['protocol'],runner=runner)
+        need(len(agent.cache)==4 and row['physical']['prefixes']['240']==jobs[i]['prefix'], 'fork mismatch')
         send(encode(row))
 
 
-if __name__=='__main__':
+def main(plan, jobs, hello, runner):
     ap = argparse.ArgumentParser(description=__doc__)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--run',type=Path)
     mode.add_argument('--replay',type=Path)
-    ap.add_argument('--index',type=int,choices=range(len(PLAN)))
+    ap.add_argument('--index',type=int,choices=range(len(plan)))
     ap.add_argument('--source',type=Path)
     args = ap.parse_args()
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='', 'CPU required')
     if args.replay:
         need(args.index is not None and args.source is None, 'bad replay request')
-        live.run_one(args.replay,args.index,plan=PLAN,protocol=PROTOCOL,runner=__file__)
+        live.run_one(args.replay,args.index,plan=plan,protocol=hello['protocol'],runner=runner)
     else:
         with os.fdopen(os.dup(1),'wb') as stream:
             os.dup2(2,1)
-            serve(args,stream)
+            serve(args,stream,plan=plan,jobs=jobs,hello=hello,runner=runner)
+
+
+if __name__=='__main__':
+    main(PLAN, JOBS, HELLO, __file__)
