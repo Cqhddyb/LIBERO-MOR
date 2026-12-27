@@ -93,3 +93,21 @@ class SetValued(unittest.TestCase):
         self.assertEqual(result['unique_pairs']['denominator'],2)
         with self.assertRaises(ValueError):
             choices(rows[:-1])
+
+class Receipts(unittest.TestCase):
+    def test_all_branches_recount_and_mismatched_prompt(self):
+        import card108
+        card = card108.recount()
+        self.assertEqual(card['new_cpu_replays'],80)
+        rows = lang.read(lang.HERE/'development.json.gz')
+        rows[1]['calls'][10]['prompt'] = rows[0]['calls'][10]['prompt']
+        with self.assertRaises(ValueError):
+            card108.validate('development',rows)
+
+    def test_altered_last_window(self):
+        rows = lang.read(lang.HERE/'development.json.gz')
+        r = rows[0]
+        t = lang.trial(r['job'])
+        r['physical']['endpoint']['supported']['ap'] = not r['physical']['endpoint']['supported']['ap']
+        with self.assertRaises(ValueError):
+            lang.score_endpoint(r['physical'],t)
