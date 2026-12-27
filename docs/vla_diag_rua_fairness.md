@@ -7,12 +7,14 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the six panels relevant to a Hybrid fairness check.
+# Recount only the seven panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
 # Can the published physical control and simulator-independent receipts be recounted?
 python experiments/shared/codex-160-rua-midchunk-handoff/card160.py
+# Did the worker return the requested label and follow a changed goal in either order?
+python scripts/vla_diag_rua_intent_format.py self-check
 # What happens when an observer trusts a displayed request instead of the outcome?
 python scripts/vla_diag_rua_log_panel.py self-check
 # Check a real bounded agent separately from the controls.
@@ -29,6 +31,7 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Action representation | Log the requested, transmitted and applied commands separately, including rotation convention, normalization and gripper sign. [Compare aligned actions](../experiments/shared/codex-142-rua-command-fidelity/README.md) before attributing a difference to planning. | Changed commands mean a different execution condition, even if the score ties. |
 | Writer and budget | Enforce a single physical horizon and wall timer. [Split the block](../experiments/shared/codex-160-rua-midchunk-handoff/README.md) at the exact ownership boundary. Inspect the previous receipt before issuing a new ticket. | Never resubmit uncertain actions. Record unknown execution separately from confirmed failure. |
 | Actual information | List the planner's observations and the union of inputs used by its tools. Apply masks before nested services. Keep contact labels, state and evaluator identities private. | Separate the tracks. A planner that receives RGB while its tools use depth is not an RGB-only system. |
+| Tool interface | Fix names, descriptions, menu order and response grammar. Score invalid replies before mapping a legal choice to a tool. | Never silently repair one model or count an invalid reply as an executed physical failure. |
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
 
@@ -39,5 +42,7 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 3. **Did control actually return?** Report grants returned over issued, returns with physical ticks remaining, and which were still within the wall deadline. A valid hand-back at tick 560 cannot authorize tick 561. Do not use the number of grants as a trial count.
 4. **Could the agent answer in time?** Use the [timed report](../scripts/vla_diag_rua_timed.py) for verified rows. In the [live clock control](../experiments/shared/codex-150-rua-live-budget/README.md), camera caching changed timely responses from 2/8 to 8/8 without changing any of the eight recovery choices. Two truncated controls had unknown physical outcomes.
 5. **Was the answer correct?** Report true and false `DONE`, missed successes, invalid or late responses, and jointly verified timely success. The [crossed history test](../experiments/shared/codex-158-rua-terminal-tool-log/README.md) checks whether a changed display can change the answer at the same endpoint. A consistently wrong response is still wrong.
+
+6. **Would the decision survive a change in the interface?** In the [intent and format panel](../experiments/shared/codex-164-rua-intent-format/README.md) the 8B planner answered 47/64 letter questions correctly. But it followed both goals in both orders at 0/16 supplied states. When required to give a tool name instead, it still returned a letter 61/64 times. Report format validity and order stability alongside choice accuracy. These are decisions against verified branches, not observed robot actions.
 
 The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.

@@ -67,7 +67,8 @@ def display(report):
               '| both intents in both orders',data['all_four']['n'],'/',data['all_four']['d'],
               '| invalid',data['buttons']['INVALID'])
     y=t['paired']
-    print('format | changed action',y['action_changed'],'/',y['legal_pairs'],'legal pairs',
+    changed = f"{y['action_changed']} / {y['legal_pairs']} legal pairs" if y['legal_pairs'] else 'NA (0 legal pairs)'
+    print('format | changed action',changed,
           '| any invalid',y['any_invalid'],'| all eight',y['all_eight'],'/',t['states'])
 
 

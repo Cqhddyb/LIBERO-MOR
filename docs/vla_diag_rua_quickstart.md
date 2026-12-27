@@ -20,6 +20,17 @@ route and what it would do given a correct route, with or without gripper
 feedback. Use it for new deterministic JSONL workers. To run only one panel,
 choose an interface below.
 
+## Separate a change of goal from a change of interface
+
+```sh
+python scripts/vla_diag_rua_intent_format.py self-check
+```
+
+The [intent and format panel](../experiments/shared/codex-164-rua-intent-format/README.md)
+uses the same hand-back and action descriptions for opposite user goals.
+Try the worker example there to check both menu orders and two response
+formats. An invalid tool request never becomes an executed action.
+
 ## Check a terminal observer independently
 
 ```sh

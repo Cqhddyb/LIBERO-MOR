@@ -160,6 +160,10 @@ def fairness():
     import card160
     card160.display(card160.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-164-rua-intent-format'))
+    import card164
+    card164.display(card164.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
