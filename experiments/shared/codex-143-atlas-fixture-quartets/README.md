@@ -27,6 +27,10 @@ positive drawer pixel counts range from 42 to 2,186. Every knob had at least
 An absent target in the initial external segmentation does not establish what
 a moving wrist could see. These are zero policy calls, not zero policy SR.
 
+See the [paired inward-facing geometry test](../codex-144-atlas-inward-fixtures/README.md)
+for a separate design that changes yaw on all 12 groups. It is not a repair
+or replacement of these receipts.
+
 ## Why four physical resets?
 
 The [original census](../codex-031-atlas/README.md) measured one request per
