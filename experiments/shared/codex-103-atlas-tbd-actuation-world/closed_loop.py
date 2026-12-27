@@ -41,8 +41,13 @@ def check(row,job,ref):
     verify_stream(row['actions'],body,row['detail'])
     actuation(body['actuation'],job['mode'],1)
     need(type(row['detail']['target_touched_before_trigger']) is bool and row['effect']==effect(ref,row),'effect drift')
-    o=row['online']
-    base.clock(o,12)
+    return check_timing(row)
+
+
+def check_timing(row, *, changed=()):
+    job,body,o=row['job'],row['physical'],row['online']
+    need(o['changed_queries']==o['changed_frames']==list(changed),'unexpected observation updates')
+    base.clock(dict(o,changed_queries=[],changed_frames=[]),12)
     first=body['process']['terminal']['strict_first']
     computed=clock_report(row['timebase'],TICKS,first)
     for name,interval in computed.items():
@@ -87,6 +92,13 @@ def execute(root,job,client,egl):
         env.close()
         del env
         gc.collect()
+    row=pack(job,a,physical,detail,online,locked())
+    store(folder/'primary.json.gz',row)
+    print('PHYSICAL',job['slot'],job['key'],flush=True)
+    return folder
+
+
+def pack(job,a,physical,detail,online,schedule):
     ms=online.pop('worker_ms')
     online['worker_ms_p50_p95']=np.percentile(ms,[50,95]).tolist()
     clock=detail.pop('clock')
@@ -95,18 +107,15 @@ def execute(root,job,client,egl):
     clock['wall_ns']=[x-offset for x in clock['wall_ns']]
     for k in ('requests_ns','blocked_ns'):
         clock[k]=[[a-offset,b-offset] for a,b in clock[k]]
-    row=dict(job=job,actions=a.tolist(),physical=physical,detail=detail,online=online,
-             worker_ms=ms,timebase=clock,plan=sha(encode(locked())))
-    store(folder/'primary.json.gz',row)
-    print('PHYSICAL',job['slot'],job['key'],flush=True)
-    return folder
+    return dict(job=job,actions=a.tolist(),physical=physical,detail=detail,online=online,
+                worker_ms=ms,timebase=clock,plan=sha(encode(schedule)))
 
 
-def start_replay(folder):
+def start_replay(folder, entry=__file__):
     cp=dict(os.environ,CUDA_VISIBLE_DEVICES='')
     for name in ('MUJOCO_EGL_DEVICE_ID','ATLAS_POLICY_DEVICE','ATLAS_TBD','ATLAS_QWEN','ATLAS_TBD_SOURCE'):
         cp.pop(name,None)
-    return subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--replay',str(folder)],env=cp)
+    return subprocess.Popen([sys.executable,str(Path(entry).resolve()),'--replay',str(folder)],env=cp)
 
 
 def finish(folder,controls,worker):
