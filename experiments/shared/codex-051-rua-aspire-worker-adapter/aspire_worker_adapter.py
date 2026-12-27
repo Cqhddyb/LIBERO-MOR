@@ -37,7 +37,7 @@ from roborsi_live_host import HostConfig, HostError, LiveHost  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-worker-adapter-v1"
-ADAPTER_REVISION = "c051003"
+ADAPTER_REVISION = "c051004"
 
 
 class AdapterError(ValueError):
@@ -315,6 +315,7 @@ class AspireHostApi:
         self._planner_provider = planner_provider
         self._snapshot_provider = snapshot_provider
         self._model_provider = model_provider
+        self._model_sequence = 0
         self.policy_available_keys = tuple(host.config.available_keys)
         self.phase = host.config.phase
         self.seed = host.config.seed
@@ -521,6 +522,12 @@ class AspireHostApi:
                           options: Mapping[str, Any], source: str) -> Response:
         _need(self._model_provider is not None,
               f"{method} requested but no host model provider is bound")
+        # Bind the actual ordered payload, not only the text. Two images can
+        # change without the prompt changing. Calls do not append host events.
+        _need(all(isinstance(image, bytes) for image in images), "invalid model attachment")
+        prompt_sha = digest({"options": options, "images": images}) if images else digest(options)
+        self._model_sequence += 1
+        identity = digest([method, prompt_sha, self._model_sequence])
         started = time.perf_counter()
         try:
             result = self._model_provider(method, options, images)
@@ -531,20 +538,22 @@ class AspireHostApi:
         elapsed_ms = (time.perf_counter() - started) * 1000.0
         if isinstance(result, Mapping) and "result" in result:
             value = result.get("result")
-            tokens = int(result.get("tokens", 0))
+            tokens = result.get("tokens", 0)
+            _need(type(tokens) is int and tokens >= 0, "invalid model token count")
         else:
             value, tokens = result, 0
-        call_id = f"c051:model:{digest({'method': method, 'options': options, 'time': len(self._host.events)})[:20]}"
+        call_id = f"c051:model:{identity[:20]}"
         row = {
             "call_id": call_id,
             "method": method,
             "source": source,
-            "prompt_sha256": digest(options),
+            "prompt_sha256": prompt_sha,
             "response_sha256": digest(value),
             "tokens": tokens,
             "latency_ms": elapsed_ms,
         }
         self._host.record_model_usage(row)
+        self._host.add_inference_wait(elapsed_ms)
         return Response(result=value, request_id=call_id)
 
     def record_usage(self, row: Mapping[str, Any]) -> None:

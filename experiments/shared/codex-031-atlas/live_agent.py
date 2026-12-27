@@ -356,6 +356,14 @@ def paired(rows, offset, tick):
     return dict(pairs=len(pairs), matched=matches, changed_choice=changed_choice, appropriate_both=response)
 
 
+def receipt_sum(values):
+    """Reproduce original ordered addition even on Python 3.12+ (compensated sum)."""
+    total = 0
+    for item in values:
+        total += item
+    return total
+
+
 def report(rows, gate_path, *, plan=PLAN, protocol=PROTOCOL):
     info, gate_pin = session.gate(gate_path)
     pins = source_pins()
@@ -372,9 +380,9 @@ def report(rows, gate_path, *, plan=PLAN, protocol=PROTOCOL):
     for k in range(4):
         new = [ds[k]['reply'] for ds in decisions if not ds[k]['reused']]
         stages.append(dict(tick=TICKS[k], calls=len(new), reused=len(rows)-len(new),
-                           tokens=sum(r['tokens'] for r in new), inference_ms=sum(r['ms'] for r in new),
+                           tokens=sum(r['tokens'] for r in new), inference_ms=receipt_sum(r['ms'] for r in new),
                            invalid_calls=sum(r['choice'] == 'INVALID' for r in new)))
-    clocks = {key: sum(r['online']['clock']['full'][key] for r in rows)
+    clocks = {key: receipt_sum(r['online']['clock']['full'][key] for r in rows)
               for key in ('wall_s', 'sim_s', 'blocked_s', 'wall_minus_sim_s')}
     clocks.update(post_s=sum(r['online']['post_ns'] for r in rows)/1e9,
                   declaration_wait_s=sum(ds[3]['wait_ns'] for ds in decisions)/1e9)

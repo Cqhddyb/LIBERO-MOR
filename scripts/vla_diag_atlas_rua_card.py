@@ -102,11 +102,11 @@ def section(rows, inventory):
     fresh = [d['reply'] for r in rows for d in r['online']['decisions'] if not d['reused']]
     need(len(fresh) == len({r['query'] for r in fresh}), 'duplicate inference')
     costs = dict(calls=len(fresh), reused=4*len(rows)-len(fresh), tokens=sum(r['tokens'] for r in fresh),
-                 inference_s=sum(r['ms'] for r in fresh)/1000,
+                 inference_s=live.receipt_sum(r['ms'] for r in fresh)/1000,
                  post_s=sum(r['online']['post_ns'] for r in rows)/1e9,
                  declaration_wait_s=sum(r['online']['decisions'][3]['wait_ns'] for r in rows)/1e9)
     for k in ('wall_s','sim_s','blocked_s','wall_minus_sim_s'):
-        costs[k] = sum(r['online']['clock']['full'][k] for r in rows)
+        costs[k] = live.receipt_sum(r['online']['clock']['full'][k] for r in rows)
     return dict(starts=sorted({r['init'] for r in rows}), groups=groups, routing=route, tools=tools,
                 invalid_format=ratio(sum(r['choice']=='INVALID' for r in fresh),len(fresh)),
                 declaration=terminal, release=metrics, clock=costs, destination_table=destinations(rows))
