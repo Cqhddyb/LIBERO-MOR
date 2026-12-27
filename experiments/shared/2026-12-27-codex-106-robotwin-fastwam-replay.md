@@ -21,3 +21,8 @@
 
 - `18fc2ba` 的 CPU 规划隔离已通过，`pytorch3d` 缺失提示仍在，当前纯关节路径不需要点云。创建静态墙时原 `RenderMaterial` 调用在已禁用的设备上报 `failed to find a rendering device`。静态确认上游 `envs.utils` 同时导出了 `create_actor` 同名函数，并非预期子模块；上次替换未作用于原调用。没有执行策略命令、没有运行官方专家。
 - 后续以 `importlib.import_module` 显式选取该模块并断言与原装墙函数身份一致。保留禁渲染、原碰撞和原名义种子，重试仅为 CPU 初始化预检，新目录，未通过不做动作回放。
+
+## 2026-12-27T15:14:02+08:00 | Codex | 02c · 预检通过，固定唯一名义起点实放
+
+- `7a6629d` 后 CPU 预检退出 0。名义 seed 100000，锅型号 0，动作 0。初始观测投影 SHA-256 `4c2fe5583367f2161b430660a2a482e05dea6bee20832467f8facd613e215473`，固定源码表摘要 `202713e4b706d752502a67b920442561a97af8285e5c4cc4dff03c7a35f5dc88`。SAPIEN 3.0.0b1 / MPLib 0.2.1 / NumPy 1.26.4 / TOPPRA 0.6.11；未建 CUDA 或渲染器。这不是原运行初态的证明。
+- 依据 02 计划在全新独立进程运行 [replay106.py](codex-106-robotwin-fastwam-replay/replay106.py)，用原程序的 float32 qpos、原生 TOPP、现场 `check_success` 早停，按 052 的重复指令逐次仅清除终止标志。核验逐帧与每条指令的边界，出现首个不符就拒绝，不调整名义种子。原生判据也须与实时几何判据一致；只核对已记录的投影，不填全状态或新品次分母。
