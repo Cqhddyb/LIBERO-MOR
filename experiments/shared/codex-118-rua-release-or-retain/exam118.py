@@ -100,7 +100,7 @@ def run(folder,out,command,stop):
     run_panel(spec, pin, gate, folder, out, command, stop)
 
 
-def run_panel(spec, pin, gate, folder, out, command, stop):
+def run_panel(spec, pin, gate, folder, out, command, stop, *, packet_fn=packet):
     """Share transport and idempotency, never share a model-specific acceptance gate."""
     jobs = spec['jobs']
     need(stop in (4,len(jobs)) and len(jobs)>=4 and type(command) is list and command,'invalid panel')
@@ -116,7 +116,7 @@ def run_panel(spec, pin, gate, folder, out, command, stop):
     if len(completed)>=stop:
         return
     need(stop==4 or len(completed)>=4,'pilot required first')
-    packets = [packet(j,folder) for j in jobs]
+    packets = [packet_fn(j,folder) for j in jobs]
     with ThreadPoolExecutor(max_workers=1) as pool, subprocess.Popen(
             command,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
         def read():
