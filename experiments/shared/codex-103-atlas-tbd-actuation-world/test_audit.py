@@ -49,3 +49,17 @@ class PairedAudit(unittest.TestCase):
     def test_equal_totals_can_hide_both_directions(self):
         x=audit.table([True,False,True,False],[True,True,False,False])
         self.assertEqual([x[k] for k in ('both','lost','gained','neither')],[1,1,1,1])
+
+    def test_full_cost_and_equal_tolerant_totals(self):
+        d = audit.check()
+        self.assertEqual((len(d['dispatch']),d['new_cpu_replays'],d['reused_controls']),(40,40,20))
+        self.assertEqual(d['new_lockstep_cost']['requests'],960)
+        self.assertEqual(d['new_lockstep_cost']['steps'],11200)
+        for mode in audit.MODES:
+            group=d['panels']['combined'][mode]
+            for k in ('strict','tolerant'):
+                for direction in ('both','lost','gained','neither'):
+                    self.assertEqual(group['matched'][k][direction],
+                        sum(v[k][direction] for v in group['by_goal'].values()))
+        t=d['panels']['combined']['lateral_push']['matched']['tolerant']
+        self.assertEqual((t['both'],t['lost'],t['gained'],t['neither']),(3,1,1,15))

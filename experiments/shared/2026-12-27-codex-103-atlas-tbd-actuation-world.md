@@ -22,3 +22,10 @@
 
 - `8256cd4` 的原生闭环前 8 条已各完成 280 步，独立 CPU 复放 8/8，192 次重规划，实际控制墙钟 87.501 秒、模拟 112 秒、其中阻塞 48.996 秒。[开发组回执](codex-103-atlas-tbd-actuation-world/development.json.gz) SHA-256 `37470c7dc6de01c9a0ef6927defc7093a85f96ba749c589008c2116d63f5435d`，4 条共享参考不计新增。肩部实测 20.014–26.820 mrad，侧推 21.021–21.037 mm；两组各 4/4 合格，全部第 49 步首次出现命令分歧。按预注册自动放行其余 32 条。
 - [配对卡](codex-103-atlas-tbd-actuation-world/development_card.json)：肩部 strict 0→1/4、tolerant 1→1/4；侧推 strict 0→0/4、tolerant 1→0/4。开发起点 bp 在两类扰动下均通过首次 strict 后 20 步随访，**均未保持到终局**；初版测试把无终局成功当作无随访机会，已根据原始事件修正测试，并单列此反例，不改观察器。[复算](codex-103-atlas-tbd-actuation-world/audit.py) 用 `--dev`；Python 3.10 / 3.14 各 12/12 通过。不合并为 8 个独立起点或因果结论。
+
+## 2026-12-27T14:41:47+08:00 | Codex | 01d · 全量在线与独立回放结算
+
+- `8256cd4` 启动，`6618c07` 开发组。`VERIFIED TOTAL 40`、退出 0，40/40 主轨迹和独立 CPU 无渲染复放均一致。退出时 EGL/MjRenderContext 析构各报一次忽略的 `TypeError`，不在物理回合或验真阶段，进程已退出，无重试。全量 11,200 实际控制步、960 次请求，控制墙钟 437.241 秒、模拟 560 秒、等待 245.220 秒；这是暂停物理的锁步而非真实部署的 Pace。
+- 肩部 20/20、侧推 20/20 生效，0 invalid。前 36 步状态及前 48 步动作完全配对，J2 角差 12.996–27.087 mrad、目标位移差 21.021–23.446 mm，全部第 49 步开始动作不同。仅表明重规划后命令响应，不证明主动补救。两条件各自复用同一组 20 条对照。
+- 干净 / 肩部 / 侧推：稳定首抓均 10/20；曾 strict 为 6/7/5 条，strict20 为 6/6、6/7、5/5，终局 strict 为 3/5/4 条。strict 均未丢失干净成功，新增 2/1 条，起点 2 的 ap 两臂都新增，不据此说扰动有益。tolerant 依次 4/5/4 条；侧推后表面持平，实际丢起点 1 的 br、新增起点 2 的 ap，4 次成功均多闭合，只有 1 次复抓，首遍成功从 2 变 0。旁物连碰均 13/20。独立场景数仍为 1。
+- [其余 32 条](codex-103-atlas-tbd-actuation-world/other_starts.json.gz) SHA-256 `799bc534436d6b5e944ae18f659526dc020c1cd1b3b22e9c5b9d9032336f9c64`，[总卡](codex-103-atlas-tbd-actuation-world/card.json) LF SHA-256 `f8c4defbc014933c1e4b84df1b4d45af9ad89176e4f30e850109a8a1571b8096`。[用法与边界](codex-103-atlas-tbd-actuation-world/README.md)。两版本 Python 各 13/13 通过，公开复算不冒充重跑模型或仿真。此步完成。
