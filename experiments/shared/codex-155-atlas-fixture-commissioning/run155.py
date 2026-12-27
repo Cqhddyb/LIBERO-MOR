@@ -15,8 +15,11 @@ sys.path.insert(0, str(HERE.parent/'codex-145-atlas-ordered-policy'))
 from run145 import Observer, metrics, native_truth
 
 RESETS = 'b4635752e606f736a3ce1aedfa042f8324b22e6e442c54ddaff44f2b04802752'
-VERSION = 'v1'
-INDEX = tuple(range(8))
+import side155
+
+VERSION = 'v2'
+CASES = {'v1': (motion, tuple(range(8))), 'v2': (side155, (1, 2, 4, 5))}
+INDEX = CASES[VERSION][1]
 
 
 @lru_cache(None)
@@ -26,14 +29,18 @@ def reference():
     return rows
 
 
-def controller():
-    return sha(Path(motion.__file__).read_bytes().replace(b'\r\n', b'\n'))
+def controller(version=VERSION):
+    def digest(module):
+        return sha(Path(module.__file__).read_bytes().replace(b'\r\n', b'\n'))
+    base = digest(motion)
+    return base if version == 'v1' else sha(encode([base, digest(CASES[version][0])]))
 
 
-def identify(i):
+def identify(i, version=VERSION):
+    need(i in CASES[version][1], 'not a changed control')
     request = dev.roster()[i][-1]['request_id']
-    return dict(version=VERSION, index=i, request=request, reset=sha(encode(reference()[i])),
-                controller=controller(), horizon=motion.N)
+    return dict(version=version, index=i, request=request, reset=sha(encode(reference()[i])),
+                controller=controller(version), horizon=motion.N)
 
 
 def recount(pair, ops, data, n):
@@ -90,10 +97,10 @@ def trace(env, s, pair, ops, row, n, choose, *, debug=None):
     return path, data
 
 
-def verify(rows):
+def verify(rows, version=VERSION):
     scores = []
-    for i, row in zip(INDEX, rows, strict=True):
-        need(set(row) == {'identity', 'motion'} and encode(identify(i)) == encode(row['identity']), 'wrong trial')
+    for i, row in zip(CASES[version][1], rows, strict=True):
+        need(set(row) == {'identity', 'motion'} and encode(identify(i, version)) == encode(row['identity']), 'wrong trial')
         _, pair, op, _ = dev.roster()[i]
         scores.append(recount(pair, (op,), row['motion'], motion.N))
     return scores
@@ -112,7 +119,7 @@ def measure(folder):
         debug = []
         try:
             need(encode(reference()[i]) == encode(row), 'changed reset')
-            planned = list(motion.targets(op, s.side, row, tcp(env)[0]))
+            planned = list(CASES[VERSION][0].targets(op, s.side, row, tcp(env)[0]))
             need(len(planned) == motion.N, 'wrong control budget')
             path, data = trace(env, s, pair, (op,), row, motion.N,
                                lambda t: motion.command(planned[t], tcp(env)), debug=debug)
@@ -133,9 +140,11 @@ def measure(folder):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--measure', type=Path)
+    ap.add_argument('--version', choices=CASES, default=VERSION)
     args = ap.parse_args()
-    rows = measure(args.measure.resolve()) if args.measure else read(HERE/(VERSION+'.json'))
+    need(not args.measure or args.version == VERSION, 'past controls are read-only')
+    rows = measure(args.measure.resolve()) if args.measure else read(HERE/(args.version+'.json'))
     print(sha(encode(rows)))
-    for row, score in zip(rows, verify(rows), strict=True):
+    for row, score in zip(rows, verify(rows, args.version), strict=True):
         print(row['identity']['index'], score['contact_by_onset'], score['task']['terminal'], score['withdrew'],
               score['task']['disturbed'], score['witness'])
