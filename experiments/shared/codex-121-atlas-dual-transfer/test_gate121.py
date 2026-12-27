@@ -64,3 +64,37 @@ class Admission(unittest.TestCase):
         mutated = deepcopy(proof['rows'])
         mutated[1]['gpu'][0]['rgb']['agentview'] = '1'*64
         self.assertNotIn(1,g.report(plan,mutated)['pairs'])
+
+class Platform(unittest.TestCase):
+    def test_separate_layer(self):
+        import layer121 as layer
+        import run121 as r
+        plan,original = r.dispatch()
+        _,proof = layer.reference()
+        delta = layer.changes(plan,original,proof)
+        self.assertEqual(original['pairs'],proof['pairs'])
+        self.assertEqual(original['rejected'],proof['rejected'])
+        self.assertTrue(delta)
+        self.assertNotEqual(layer.RESPONSE,layer.ORIGINAL)
+        self.assertNotEqual(layer.REFERENCE,r.ADMISSION)
+        self.assertEqual(layer.reconstruct(original,delta),proof)
+        for pair in proof['rows']:
+            self.assertEqual(pair['gpu'][0]['rgb'],pair['gpu'][1]['rgb'])
+
+    def test_reject_extra_layer_drift(self):
+        import layer121 as layer
+        import run121 as r
+        plan,base = r.dispatch()
+        for kind in ('wrist','one_side','pixels'):
+            other = deepcopy(base)
+            sides = other['rows'][0]['gpu']
+            if kind=='wrist':
+                for row in sides:
+                    row['rgb']['robot0_eye_in_hand'] = 'b'*64
+            elif kind=='pixels':
+                for row in sides:
+                    row['pixels'][0] += 1
+            else:
+                sides[1]['rgb']['agentview'] = '1'*64
+            with self.assertRaises(ValueError):
+                layer.changes(plan,base,other)

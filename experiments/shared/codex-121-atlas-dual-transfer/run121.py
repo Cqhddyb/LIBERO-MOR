@@ -62,7 +62,8 @@ def verify_row(plan,proof,i,row):
 
 
 def replay(root,i):
-    plan,proof = dispatch()
+    from layer121 import reference
+    plan,proof = reference()
     t,key,pair = branch(plan,proof,i)
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and not os.environ.get('ATLAS_POLICY_DEVICE'),'CPU only')
     folder = root/key
@@ -86,7 +87,7 @@ def execute(plan,proof,i,root,client,egl,profile):
     t,key,pair = branch(plan,proof,i)
     folder = root/key
     folder.mkdir()
-    save(folder/'attempt.json',dict(slot=i,key=key,admission=ADMISSION,profile=profile))
+    save(folder/'attempt.json',dict(slot=i,key=key,admission=sha(encode(proof)),profile=profile))
     env = admission.handover(t,folder,egl,pair)
     try:
         actions,physical,detail,online = base.sim.episode(env,t,BUDGET,client=client)
@@ -114,14 +115,16 @@ def execute(plan,proof,i,root,client,egl,profile):
 
 def read_receipt(plan,proof,i,doc,profile):
     need(set(doc)=={'slot','admission','profile','exclusive_at_end','result'} and doc['slot']==i and
-         doc['admission']==ADMISSION and doc['profile']==profile and type(doc['exclusive_at_end']) is bool,
+         doc['admission']==sha(encode(proof)) and doc['profile']==profile and type(doc['exclusive_at_end']) is bool,
          'unbound receipt')
     verify_row(plan,proof,i,doc['result'])
     return doc
 
 
 def run(a):
-    plan,proof = dispatch()
+    from layer121 import reference, RESPONSE
+    plan,proof = reference()
+    need(a.profile_only or a.pin==RESPONSE, 'only the independently qualified reference layer is open')
     root = a.run.resolve()
     root.mkdir(parents=True,exist_ok=True)
     def recorded(i):
@@ -157,7 +160,7 @@ def run(a):
             need(exclusive(client,a.gpu),'device no longer exclusive')
             row = execute(plan,proof,i,root,client,egl,a.pin)
             isolated = exclusive(client,a.gpu)
-            doc = dict(slot=i,admission=ADMISSION,profile=a.pin,exclusive_at_end=isolated,result=row)
+            doc = dict(slot=i,admission=sha(encode(proof)),profile=a.pin,exclusive_at_end=isolated,result=row)
             save(root/row['key']/'receipt.json',doc)
             print('VERIFIED',i,row['goal'],row['replay'],flush=True)
             need(isolated,'shared device; preserve this receipt and stop')
