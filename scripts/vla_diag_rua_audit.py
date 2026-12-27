@@ -201,6 +201,11 @@ def main():
     import card112
     card112.display(card112.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-113-rua-comparison-tracks'))
+    import tracks113
+    tracks = tracks113.check()
+    print('113 |', tracks['scopes'], '| policy latency pairs', tracks['policy_latency_pairs'])
+
 
 if __name__ == '__main__':
     main()
