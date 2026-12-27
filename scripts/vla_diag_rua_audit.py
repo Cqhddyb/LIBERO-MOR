@@ -284,6 +284,17 @@ def main():
     import card138
     card138.display(card138.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-139-rua-clean-rebuild'))
+    import verify139
+    rebuilt = verify139.check()
+    print('139 | reconstruction receipts only | branches',rebuilt['replays'],
+          '| distinct paired views',rebuilt['distinct_camera_pairs'])
+
+    sys.path.insert(0, str(SHARED / 'codex-141-rua-joint-interface'))
+    import check141
+    for name,report in check141.audited().items():
+        print('141 |',name,'| transport fixture or rule, no new inference |',report['accounting'])
+
 
 if __name__ == '__main__':
     main()

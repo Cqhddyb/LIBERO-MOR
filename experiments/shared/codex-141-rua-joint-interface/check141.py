@@ -62,6 +62,19 @@ def check(model):
     return card
 
 
+def example():
+    import example141
+    doc,card,_,_ = joint.panel(lambda k,t,r:example141.decide(t,b'',b''))
+    evidence = dict(worker=sha(tree.skill.raw(HERE/'example141.py')),submission=sha(encode(doc)),
+                    card=sha(encode(card)),accounting=card['accounting'])
+    need(encode(evidence)+b'\n'==tree.skill.raw(HERE/'demo.json'),'changed example decisions')
+    return card
+
+
+def audited():
+    return {'2b':check('2b'),'8b':check('8b'),'example':example()}
+
+
 def test_transport(model,archive,out):
     answers,_,_ = source(model)
     out.mkdir(parents=True)

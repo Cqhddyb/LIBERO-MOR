@@ -5,6 +5,18 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+## Connect one worker to both panels
+
+```sh
+python scripts/vla_diag_rua_joint.py self-check
+```
+
+The [joint evaluator](../experiments/shared/codex-141-rua-joint-interface/README.md)
+asks each visible question once. It reports what the planner does on its own
+route and what it would do given a correct route, with or without gripper
+feedback. Use it for new deterministic JSONL workers. To run only one panel,
+choose an interface below.
+
 ## Run a full sequence of decisions
 
 **Starting without an image cache?** [Rebuild and verify the evaluator](../experiments/shared/codex-139-rua-clean-rebuild/README.md)

@@ -67,6 +67,31 @@ class JointTests(unittest.TestCase):
         self.assertEqual(g['gray']['pair_counts']['invalid'],16)
         self.assertEqual(card['routed']['transfer']['combined']['declaration']['invalid_positive'],32)
 
+    def test_both_archives_and_example(self):
+        for model,count,shared in [('2b',168,30),('8b',170,28),('example',158,40)]:
+            card = host.example() if model=='example' else host.check(model)
+            stats = card['accounting']
+            self.assertEqual((stats['distinct'],stats['intersection']),(count,shared))
+            self.assertEqual(stats['references'],280)
+            self.assertEqual(stats['new_rollouts'],0)
+
+    def test_session_tampering(self):
+        doc,card,routed,supplied = j.panel(lambda *_:'INVALID')
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            folder = d/'receipts'
+            folder.mkdir()
+            for n,v in (('answers',doc),('card',card),('routed',routed),('supplied',supplied)):
+                j.tree.save(d/(n+'.json'),v)
+            records = [dict(question=k,packet='0'*64,wait_ns=1) for k in doc['answers']]
+            for i,r in enumerate(records):
+                j.tree.save(folder/f'{i:03d}.json',r)
+            j.tree.save(d/'finished.json',dict(submission=card['submission'],transport=j.sha(j.encode(records)),
+                                              total_wait_ns=len(records),pace=False))
+            self.assertEqual(j.verify(d),card)
+            (folder/'000.json').write_bytes(j.encode(records[1])+b'\n')
+            self.assertRaises(ValueError,j.verify,d)
+
     def test_incomplete_session_and_duplicate_key(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
