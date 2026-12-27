@@ -24,3 +24,27 @@ class Symmetry(unittest.TestCase):
         self.assertTrue(all(all(row.values()) for row in grade(table,answers).values()))
         answers['delegate']['retain'] = 'B'
         self.assertFalse(grade(table,answers)['delegate']['retain'])
+
+
+class Packets(unittest.TestCase):
+    def test_crossed_schedule(self):
+        import exam118 as e
+        doc,_ = e.checked()
+        self.assertEqual(sum(t['discriminates'] for t in doc['tables']),6)
+        self.assertEqual(len(doc['jobs']),24)
+        for index in range(6):
+            jobs = [j for j in doc['jobs'] if j['index']==index]
+            self.assertEqual(len({j['query'] for j in jobs}),1)
+            self.assertEqual(len({j['prompt'] for j in jobs}),4)
+            self.assertEqual({(j['first'],j['intent']) for j in jobs},
+                             {(first,intent) for first in e.ACTIONS for intent in e.INTENTS})
+
+    def test_newest_instruction_only(self):
+        import exam118 as e
+        sample = e.model.wire.synthetic(2)
+        a,b = [e.model.unpack(e.model.pack(sample,name,'direct')) for name in e.INTENTS]
+        self.assertEqual(a[0],b[0])
+        self.assertEqual(a[2].tobytes(),b[2].tobytes())
+        self.assertEqual(a[1].replace(e.model.REQUESTS['release'],e.model.REQUESTS['retain']),b[1])
+        self.assertNotIn('RETRY',a[1])
+        self.assertNotIn('RETRACT',a[1])
