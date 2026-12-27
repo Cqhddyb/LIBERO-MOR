@@ -109,6 +109,17 @@ class Contract(unittest.TestCase):
 
 
 class Historical(unittest.TestCase):
+    def test_published_times(self):
+        import card149
+        x = card149.check()
+        self.assertEqual(card149.sha(card149.encode(x)),
+                         '00e9b50702a32ef0b4014f7684a20cd30d809ea57b2647760bc333c19c5ea4f1')
+        self.assertFalse(x['live_deadline_identified'])
+        t = x['transfer']
+        self.assertEqual([t[k]['crossing'] for k in ('normal','interrupted','all')],[10,11,21])
+        self.assertEqual(t['all']['measured_ns'],t['all']['other_measured_ns']+t['all']['wait_ns'])
+        self.assertEqual(t['all']['crossed_by_final_segment']['verified_done'],2)
+
     def test_wait_not_added_twice(self):
         args = dict(control_ns=9,post_ns=5,waits_ns=[1,2,3,4],reference_ns=14)
         x = measured_floor(**args)

@@ -303,6 +303,10 @@ def main():
     import card147
     card147.display(card147.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-149-rua-declaration-clock'))
+    import card149
+    card149.display(card149.check())
+
 
 if __name__ == '__main__':
     main()

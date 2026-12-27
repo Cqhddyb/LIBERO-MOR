@@ -169,6 +169,15 @@ control](../experiments/shared/codex-147-rua-camera-budget/README.md), caching
 reduced the median paired wall cost by 49.0% on transfer, with **no change**
 in timeouts. This compares host workloads, not inference or model scores.
 
+If the protocol also charges the **agent’s answer**, start with a
+[DeclarationWindow](../experiments/shared/codex-149-rua-declaration-clock/README.md)
+instead. It issues at most one complete terminal camera bundle and accepts at
+most one reply on the original clock. In the archived 8B living-room transfer
+panel all 32 control intervals were shorter than the 14 simulated seconds,
+but adding the separately measured final phase took **21/32** to at least
+14 seconds. This is a lower bound from two recorded intervals, not a timeout
+rate or a deployed Pace measurement.
+
 ### Measure the decision to take over
 
 1. Log the executed interval, tick count and owner at return. Keep
