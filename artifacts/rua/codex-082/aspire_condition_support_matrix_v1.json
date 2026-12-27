@@ -1,7 +1,7 @@
 {
-  "adapter_revision": "c082001",
+  "adapter_revision": "c082003",
   "experiment": "codex-082-rua-roborsibench-aspire-operational-bridge",
-  "matrix_sha256": "00b862eb26903148fe9e40a46bbc5e17daead05cbcd7ffd5e4dd9959534c1063",
+  "matrix_sha256": "d2b189a2dded7833be22281d9c2ad58b5b09d6e21eac38af2087f19fd26b7ee3",
   "model_scores": 0,
   "official_score_imported": false,
   "physical_trials": 0,
@@ -24,6 +24,30 @@
       "status": "host_wrapper_required"
     },
     {
+      "boundary": "observation",
+      "condition_id": "vision_gaussian_noise",
+      "injection_hook": "camera.rgb.after_decode",
+      "mechanism": "deterministic RGB noise gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "observation",
+      "condition_id": "vision_brightness",
+      "injection_hook": "camera.rgb.before_policy",
+      "mechanism": "deterministic RGB gain gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "observation",
+      "condition_id": "vision_compression",
+      "injection_hook": "camera.rgb.before_policy",
+      "mechanism": "deterministic RGB quantization gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
       "boundary": "language",
       "condition_id": "language_paraphrase",
       "injection_hook": "instruction.before_policy",
@@ -32,10 +56,42 @@
       "status": "host_wrapper_required"
     },
     {
+      "boundary": "language",
+      "condition_id": "language_ambiguity",
+      "injection_hook": "instruction.before_policy",
+      "mechanism": "pre-registered ambiguous prompt variant",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "language",
+      "condition_id": "language_distractor",
+      "injection_hook": "instruction.before_policy",
+      "mechanism": "pre-registered distractor prompt variant",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "language",
+      "condition_id": "language_typo",
+      "injection_hook": "instruction.before_policy",
+      "mechanism": "pre-registered typo prompt variant",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
       "boundary": "proprioception",
       "condition_id": "proprio_missing",
       "injection_hook": "proprioception.channel.before_policy",
-      "mechanism": "observation gateway",
+      "mechanism": "explicit zero-fill observation gateway",
+      "score_eligible": false,
+      "status": "host_wrapper_required"
+    },
+    {
+      "boundary": "proprioception",
+      "condition_id": "proprio_joint_state_noise",
+      "injection_hook": "proprioception.joints.before_policy",
+      "mechanism": "deterministic joint-state noise gateway",
       "score_eligible": false,
       "status": "host_wrapper_required"
     },
@@ -48,12 +104,20 @@
       "status": "host_proxy_required"
     },
     {
-      "boundary": "world",
-      "condition_id": "world_environment_intervention",
-      "injection_hook": "world.object.pose_mid_episode",
-      "mechanism": "synchronised environment sidecar",
+      "boundary": "execution",
+      "condition_id": "execution_action_noise",
+      "injection_hook": "action.before_execute",
+      "mechanism": "deterministic numeric action proxy",
       "score_eligible": false,
-      "status": "host_sidecar_required"
+      "status": "host_proxy_required"
+    },
+    {
+      "boundary": "execution",
+      "condition_id": "execution_action_dropout",
+      "injection_hook": "action.before_execute",
+      "mechanism": "deterministic hold-previous-action proxy",
+      "score_eligible": false,
+      "status": "host_proxy_required"
     },
     {
       "boundary": "action_output",
@@ -64,12 +128,6 @@
       "status": "host_proxy_required"
     },
     {
-      "condition_id": "vision_gaussian_noise",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
       "condition_id": "vision_motion_blur",
       "mechanism": "requires an explicit ASPIRE host hook and receipt",
       "score_eligible": false,
@@ -77,18 +135,6 @@
     },
     {
       "condition_id": "vision_defocus_blur",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "vision_compression",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "vision_brightness",
       "mechanism": "requires an explicit ASPIRE host hook and receipt",
       "score_eligible": false,
       "status": "not_admitted"
@@ -118,43 +164,7 @@
       "status": "not_admitted"
     },
     {
-      "condition_id": "language_ambiguity",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "language_distractor",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "language_typo",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "proprio_joint_state_noise",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
       "condition_id": "proprio_eef_pose_noise",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "execution_action_noise",
-      "mechanism": "requires an explicit ASPIRE host hook and receipt",
-      "score_eligible": false,
-      "status": "not_admitted"
-    },
-    {
-      "condition_id": "execution_action_dropout",
       "mechanism": "requires an explicit ASPIRE host hook and receipt",
       "score_eligible": false,
       "status": "not_admitted"
@@ -167,6 +177,12 @@
     },
     {
       "condition_id": "world_distractor_object",
+      "mechanism": "requires an explicit ASPIRE host hook and receipt",
+      "score_eligible": false,
+      "status": "not_admitted"
+    },
+    {
+      "condition_id": "world_environment_intervention",
       "mechanism": "requires an explicit ASPIRE host hook and receipt",
       "score_eligible": false,
       "status": "not_admitted"

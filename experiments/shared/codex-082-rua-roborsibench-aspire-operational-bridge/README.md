@@ -42,18 +42,23 @@ Transfer, Exam, supermarket B1, seeds 0/1 (documented A1/A2 ancestors):
 ```
 
 `vision_occlusion` is admitted only with a host observation wrapper and a
-condition receipt. The following are registered but deliberately blocked until
-the matching host hook and receipt are implemented:
+condition receipt. Codex 083/087 now also has tested host seams for deterministic
+RGB noise/brightness/compression, explicit language variants, joint-state noise,
+zero-fill proprioception, action noise/dropout, action delay and stale-action
+output. These are still only **host-executable capability rows** until a real
+ASPIRE run, independent physical checker and CPU/no-render replay exist.
 
-- additional image corruptions and camera changes;
-- ambiguous/distractor/typo language;
-- joint/EFF noise;
-- action noise and dropout;
-- world distractors and unseen-object OOD;
-- early release and stale-action output perturbations.
+The following remain registered but deliberately blocked until the matching
+renderer/world/exposure gate exists:
+
+- motion/defocus blur, shadow/splash and camera pose/shake changes;
+- end-effector pose noise;
+- world dynamics, distractors and mid-episode environment intervention;
+- unseen-object OOD and early gripper release.
 
 The bridge is intentionally fail-closed: a condition that is merely named in
-the registry is not automatically executable.
+the registry is not automatically executable, and `bridge_registered` never
+means that a physical score has been admitted.
 
 ## Receipt and execution sequence
 

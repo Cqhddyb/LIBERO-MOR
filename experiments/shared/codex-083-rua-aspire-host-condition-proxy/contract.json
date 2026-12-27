@@ -1,19 +1,44 @@
 {
   "protocol": "vla-diag-rua-roborsibench-aspire-host-condition-proxy-v1",
   "experiment": "codex-083-rua-aspire-host-condition-proxy",
-  "purpose": "Make the host-owned ASPIRE perturbation seam executable without importing the private RoboRSIBench policy bundle or official score.",
+  "adapter_revision": "c083003",
+  "purpose": "Make host-owned ASPIRE perturbation seams executable without importing the private RoboRSIBench policy bundle or official score.",
   "implemented_hooks": {
     "clean": "record_only",
     "vision_occlusion": "camera.rgb.before_policy",
+    "vision_gaussian_noise": "camera.rgb.after_decode",
+    "vision_brightness": "camera.rgb.before_policy",
+    "vision_compression": "camera.rgb.before_policy",
     "language_paraphrase": "instruction.before_policy",
-    "action_delay": "action.ack.before_next_observation"
+    "language_ambiguity": "instruction.before_policy",
+    "language_distractor": "instruction.before_policy",
+    "language_typo": "instruction.before_policy",
+    "proprio_joint_state_noise": "proprioception.joints.before_policy",
+    "proprio_missing": "proprioception.channel.before_policy_zero_fill",
+    "action_delay": "action.ack.before_next_observation",
+    "execution_action_delay": "action.ack.before_next_observation",
+    "execution_action_noise": "action.before_execute",
+    "execution_action_dropout": "action.before_execute_hold_previous",
+    "output_stale_action": "action.queue.before_execute"
   },
   "explicitly_blocked_until_safe_hook": [
-    "proprio_dropout",
-    "environment_intervention",
-    "ood_unseen_object"
+    "vision_motion_blur",
+    "vision_defocus_blur",
+    "vision_shadow",
+    "vision_splash",
+    "vision_camera_shake",
+    "vision_camera_pose_shift",
+    "proprio_eef_pose_noise",
+    "world_object_dynamics",
+    "world_distractor_object",
+    "world_environment_intervention",
+    "ood_unseen_object",
+    "output_early_gripper_release"
   ],
-  "required_receipts": ["host-condition-receipt.json", "condition-events.json"],
+  "required_receipts": [
+    "host-condition-receipt.json",
+    "condition-events.json"
+  ],
   "score_boundary": {
     "physical_trials": 0,
     "model_scores": 0,

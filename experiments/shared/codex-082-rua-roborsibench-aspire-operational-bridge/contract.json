@@ -4,7 +4,7 @@
   "purpose": "Use the mature RoboRSIBench/ASPIRE lifecycle as the RUA execution front-end while keeping perturbation injection, physical checking, labels, timing and replay under VLA-Diag control.",
   "source": {
     "aspire_docs": "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/",
-    "retrieved_date": "2026-12-26",
+    "retrieved_date": "2026-12-27",
     "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"
   },
   "execution_frontend": {

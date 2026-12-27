@@ -1,0 +1,369 @@
+{
+  "conditions": [
+    {
+      "boundary": "none",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": false,
+      "condition_id": "clean",
+      "execution_note": "Paired clean reference; no perturbation is applied.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "record_only",
+      "paired_clean_required": false,
+      "registry_status": "reference"
+    },
+    {
+      "boundary": "execution",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_delay",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "action acknowledgement proxy",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "execution",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_dropout",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic hold-previous-action proxy",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "execution",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "execution_action_noise",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic numeric action proxy",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_ambiguity",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "pre-registered ambiguous prompt variant",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_distractor",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "pre-registered distractor prompt variant",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_paraphrase",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "task-prompt variant",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "language",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "language_typo",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "pre-registered typo prompt variant",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "ood_unseen_object",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "extension_planned"
+    },
+    {
+      "boundary": "action_output",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "output_early_gripper_release",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "extension_planned"
+    },
+    {
+      "boundary": "action_output",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "output_stale_action",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "action queue proxy",
+      "paired_clean_required": true,
+      "registry_status": "extension_planned"
+    },
+    {
+      "boundary": "proprioception",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_eef_pose_noise",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "proprioception",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_joint_state_noise",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic joint-state noise gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "proprioception",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "proprio_missing",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "explicit zero-fill observation gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_brightness",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic RGB gain gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_camera_pose_shift",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_camera_shake",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_compression",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic RGB quantization gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_defocus_blur",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_gaussian_noise",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "deterministic RGB noise gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_motion_blur",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": true,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_occlusion",
+      "execution_note": "Host API transform is tested; physical score still requires a real ASPIRE run and replay.",
+      "host_executable": true,
+      "host_status": "host_executable_unit_tested",
+      "mechanism": "observation gateway",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_shadow",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "observation",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "vision_splash",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_distractor_object",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    },
+    {
+      "boundary": "world",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_environment_intervention",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "extension_planned"
+    },
+    {
+      "boundary": "world",
+      "bridge_registered": false,
+      "condition_hidden_from_policy": true,
+      "condition_id": "world_object_dynamics",
+      "execution_note": "Do not substitute a named condition for a real renderer/world/exposure receipt.",
+      "host_executable": false,
+      "host_status": "blocked_until_renderer_or_world_hook",
+      "mechanism": "not_admitted",
+      "paired_clean_required": true,
+      "registry_status": "contract_specified"
+    }
+  ],
+  "experiment": "codex-087-aspire-full-process-host-conditions",
+  "matrix_sha256": "43805e8b671eaea5a38d56069149881a62d77fdf208b072f79c11b1e7de7792c",
+  "notes": [
+    "Host-executable means the transform and receipt path pass unit tests; it is not a physical RUA score.",
+    "proprio_missing uses explicit zero-fill semantics and must be described as such in any paper result.",
+    "World interventions, camera extrinsics, blur and OOD remain blocked until their independent host/exposure gates exist."
+  ],
+  "protocol": "vla-diag-rua-aspire-full-process-host-capability-matrix-v1",
+  "score_boundary": {
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0
+  },
+  "sealed_holdout_touched": false,
+  "source_artifacts": [
+    {
+      "name": "full_process_registry",
+      "path": "experiments/shared/codex-080-full-process-condition-registry/condition_registry.py",
+      "sha256": "d92643374813bf775646d9025f78ce042f09a5d3f9cb43fd01284dba01c8ef54"
+    },
+    {
+      "name": "host_proxy",
+      "path": "experiments/shared/codex-083-rua-aspire-host-condition-proxy/aspire_host_condition_proxy.py",
+      "sha256": "679bfdd9c4cabc328eeddf973379bb934d194e0e2745b9d3c84eaac6ee3e0cd0"
+    },
+    {
+      "name": "operational_bridge",
+      "path": "experiments/shared/codex-082-rua-roborsibench-aspire-operational-bridge/aspire_episode_bridge.py",
+      "sha256": "00784572fa46a4b4c29d8d349c23ae47aa89a4802736740c14c82fe84e6e8ef5"
+    }
+  ],
+  "status": "score_free_host_capability_audit",
+  "summary": {
+    "bridge_registered_count": 15,
+    "condition_count": 27,
+    "host_executable_count": 15,
+    "host_executable_unit_tested": 15,
+    "perturbation_condition_count": 26,
+    "renderer_or_world_blocked": 12
+  }
+}

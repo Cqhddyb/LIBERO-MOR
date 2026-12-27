@@ -1,0 +1,8 @@
+{
+  "protocol": "vla-diag-rua-aspire-full-process-host-capability-matrix-v1",
+  "experiment": "codex-087-aspire-full-process-host-conditions",
+  "status": "score_free_host_capability_audit",
+  "perturbation_condition_count": 26,
+  "physical_trials": 0,
+  "official_score_imported": false
+}

@@ -27,21 +27,47 @@ except ImportError:  # pragma: no cover - the runtime dependency is declared by 
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-host-condition-proxy-v1"
 EXPERIMENT = "codex-083-rua-aspire-host-condition-proxy"
-ADAPTER_REVISION = "c083001"
+ADAPTER_REVISION = "c083003"
 DOC_URL = "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
 SUPPORTED_CONDITIONS = frozenset({
     "clean",
     "vision_occlusion",
+    "vision_gaussian_noise",
+    "vision_brightness",
+    "vision_compression",
     "language_paraphrase",
+    "language_ambiguity",
+    "language_distractor",
+    "language_typo",
+    "proprio_joint_state_noise",
+    "proprio_missing",
     "action_delay",
     "execution_action_delay",
+    "execution_action_noise",
+    "execution_action_dropout",
+    "output_stale_action",
 })
 ALIASES = {
     "execution_action_delay": "action_delay",
-    "proprio_missing": "proprio_dropout",
     "world_environment_intervention": "environment_intervention",
 }
-PROXY_IMPLEMENTED = frozenset({"clean", "vision_occlusion", "language_paraphrase", "action_delay"})
+PROXY_IMPLEMENTED = frozenset({
+    "clean",
+    "vision_occlusion",
+    "vision_gaussian_noise",
+    "vision_brightness",
+    "vision_compression",
+    "language_paraphrase",
+    "language_ambiguity",
+    "language_distractor",
+    "language_typo",
+    "proprio_joint_state_noise",
+    "proprio_missing",
+    "action_delay",
+    "execution_action_noise",
+    "execution_action_dropout",
+    "output_stale_action",
+})
 SCORE_BOUNDARY = {
     "physical_trials": 0,
     "model_scores": 0,
@@ -132,6 +158,145 @@ def _mask_rgb(rgb: Any, rect: tuple[float, float, float, float], fill_value: flo
     return result
 
 
+def _unit_rgb(rgb: Any) -> tuple[Any, Any]:
+    _need(np is not None, "vision transforms require numpy")
+    array = np.asarray(rgb)
+    _need(array.ndim == 3 and array.shape[2] == 3, "camera rgb must have shape (H, W, 3)")
+    if np.issubdtype(array.dtype, np.integer):
+        return array.astype(np.float64) / 255.0, array.dtype
+    _need(np.issubdtype(array.dtype, np.floating), "camera rgb must use an integer or floating dtype")
+    return array.astype(np.float64), array.dtype
+
+
+def _restore_rgb(unit: Any, dtype: Any) -> Any:
+    _need(np is not None, "vision transforms require numpy")
+    clipped = np.clip(unit, 0.0, 1.0)
+    if np.issubdtype(dtype, np.integer):
+        return np.rint(clipped * 255.0).astype(dtype)
+    return clipped.astype(dtype)
+
+
+def _transform_rgb(rgb: Any, config: "ConditionConfig", observation_index: int) -> Any:
+    unit, dtype = _unit_rgb(rgb)
+    condition = config.canonical_condition
+    if condition == "vision_gaussian_noise":
+        rng = np.random.default_rng(config.seed * 1000003 + observation_index + 17)
+        unit = unit + rng.normal(0.0, config.vision_noise_std, size=unit.shape)
+    elif condition == "vision_brightness":
+        unit = unit * config.brightness_gain
+    elif condition == "vision_compression":
+        levels = config.compression_levels
+        unit = np.rint(unit * (levels - 1)) / (levels - 1)
+    return _restore_rgb(unit, dtype)
+
+
+def _numeric_transform(value: Any, fn: Callable[[Any], Any]) -> Any:
+    if np is not None and isinstance(value, np.ndarray):
+        return fn(value)
+    if isinstance(value, Mapping):
+        return {key: _numeric_transform(item, fn) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return tuple(_numeric_transform(item, fn) for item in value)
+    if isinstance(value, list):
+        return [_numeric_transform(item, fn) for item in value]
+    return value
+
+
+def _zero_fill(value: Any) -> Any:
+    if np is not None and isinstance(value, np.ndarray):
+        return np.zeros_like(value)
+    if isinstance(value, Mapping):
+        return {key: _zero_fill(item) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return tuple(_zero_fill(item) for item in value)
+    if isinstance(value, list):
+        return [_zero_fill(item) for item in value]
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return type(value)(0)
+    return value
+
+
+def _add_noise(value: Any, rng: Any, std: float) -> Any:
+    if np is not None and isinstance(value, np.ndarray) and np.issubdtype(value.dtype, np.number):
+        return value + rng.normal(0.0, std, size=value.shape).astype(value.dtype, copy=False)
+    if isinstance(value, Mapping):
+        return {key: _add_noise(item, rng, std) for key, item in value.items()}
+    if isinstance(value, tuple):
+        return tuple(_add_noise(item, rng, std) for item in value)
+    if isinstance(value, list):
+        return [_add_noise(item, rng, std) for item in value]
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return value + float(rng.normal(0.0, std))
+    return value
+
+
+def _action_transform(
+    value: Any,
+    config: "ConditionConfig",
+    action_index: int,
+    *,
+    recurse_mapping_values: bool = False,
+    _rng: Any = None,
+) -> Any:
+    """Add noise only to documented numeric action targets.
+
+    ASPIRE actions are object-shaped: a ``RobotAction`` can contain an
+    ``arms`` mapping whose values are ``ArmCommand`` objects with a numeric
+    ``target`` field.  We recurse through registered action containers and
+    named ``target`` fields, but deliberately leave gripper values and
+    unknown metadata untouched.
+    """
+    if np is None or config.canonical_condition != "execution_action_noise":
+        return value
+    rng = _rng if _rng is not None else np.random.default_rng(config.seed * 1000003 + action_index + 101)
+    action_fields = {
+        "target", "arms", "vector", "action", "left_arm", "right_arm",
+        "qpos", "groups", "commands",
+    }
+    if isinstance(value, np.ndarray) and np.issubdtype(value.dtype, np.number):
+        return value + rng.normal(0.0, config.action_noise_std, size=value.shape).astype(value.dtype, copy=False)
+    if is_dataclass(value):
+        updates: dict[str, Any] = {}
+        for field in fields(value):
+            if field.name in action_fields:
+                updates[field.name] = _action_transform(
+                    getattr(value, field.name),
+                    config,
+                    action_index,
+                    recurse_mapping_values=field.name in {"arms", "groups", "commands"},
+                    _rng=rng,
+                )
+        return _copy_with(value, **updates) if updates else value
+    if isinstance(value, Mapping):
+        transformed: dict[Any, Any] = {}
+        for key, item in value.items():
+            key_name = str(key)
+            if recurse_mapping_values or key_name in action_fields:
+                transformed[key] = _action_transform(
+                    item,
+                    config,
+                    action_index,
+                    recurse_mapping_values=recurse_mapping_values and key_name not in action_fields
+                    or key_name in {"arms", "groups", "commands"},
+                    _rng=rng,
+                )
+            else:
+                transformed[key] = item
+        return transformed
+    if isinstance(value, (list, tuple)):
+        if value and all(isinstance(item, (int, float)) and not isinstance(item, bool) for item in value):
+            noise = rng.normal(0.0, config.action_noise_std, size=len(value))
+            result = [float(item) + float(delta) for item, delta in zip(value, noise, strict=True)]
+            return tuple(result) if isinstance(value, tuple) else result
+        if recurse_mapping_values:
+            transformed = [
+                _action_transform(item, config, action_index, recurse_mapping_values=True, _rng=rng)
+                for item in value
+            ]
+            return tuple(transformed) if isinstance(value, tuple) else transformed
+    return value
+
+
 @dataclass(frozen=True)
 class ConditionConfig:
     """A host-only condition; no field is exposed through the wrapped API."""
@@ -145,6 +310,13 @@ class ConditionConfig:
     language_override: str | None = None
     action_delay_s: float = 0.0
     stale_action_steps: int = 0
+    vision_noise_std: float = 0.05
+    brightness_gain: float = 0.6
+    compression_levels: int = 32
+    joint_noise_std: float = 0.02
+    action_noise_std: float = 0.01
+    action_dropout_every: int = 2
+    missing_channels: tuple[str, ...] = ("joint_velocities",)
 
     @property
     def canonical_condition(self) -> str:
@@ -164,12 +336,27 @@ class ConditionConfig:
         _need(self.action_delay_s >= 0.0, "action_delay_s must be non-negative")
         _need(isinstance(self.stale_action_steps, int) and self.stale_action_steps >= 0,
               "stale_action_steps must be non-negative")
-        if self.canonical_condition == "language_paraphrase":
+        language_conditions = {"language_paraphrase", "language_ambiguity", "language_distractor", "language_typo"}
+        if self.canonical_condition in language_conditions:
             _need(bool(self.language_override and self.language_override.strip()),
-                  "language_paraphrase requires a non-empty language_override")
+                  f"{self.canonical_condition} requires a non-empty language_override")
         if self.canonical_condition == "action_delay":
             _need(self.action_delay_s > 0.0 or self.stale_action_steps > 0,
                   "action_delay requires a positive delay or stale_action_steps")
+        if self.canonical_condition == "output_stale_action":
+            _need(self.stale_action_steps > 0,
+                  "output_stale_action requires a positive stale_action_steps")
+        _need(self.vision_noise_std >= 0.0, "vision_noise_std must be non-negative")
+        _need(self.brightness_gain > 0.0, "brightness_gain must be positive")
+        _need(isinstance(self.compression_levels, int) and 2 <= self.compression_levels <= 256,
+              "compression_levels must be in [2, 256]")
+        _need(self.joint_noise_std >= 0.0, "joint_noise_std must be non-negative")
+        _need(self.action_noise_std >= 0.0, "action_noise_std must be non-negative")
+        _need(isinstance(self.action_dropout_every, int) and self.action_dropout_every >= 1,
+              "action_dropout_every must be >= 1")
+        _need(bool(self.missing_channels), "missing_channels must be non-empty")
+        _need(set(self.missing_channels) <= {"joint_positions", "joint_velocities", "gripper_positions"},
+              "missing_channels contains an unsupported RobotState channel")
         _need(self.canonical_condition in PROXY_IMPLEMENTED,
               f"condition {self.condition_id} has no implemented proxy hook yet")
         return self
@@ -216,9 +403,34 @@ class ConditionRecorder:
             "injection_hook": {
                 "clean": None,
                 "vision_occlusion": "camera.rgb.before_policy",
+                "vision_gaussian_noise": "camera.rgb.after_decode",
+                "vision_brightness": "camera.rgb.before_policy",
+                "vision_compression": "camera.rgb.before_policy",
                 "language_paraphrase": "instruction.before_policy",
+                "language_ambiguity": "instruction.before_policy",
+                "language_distractor": "instruction.before_policy",
+                "language_typo": "instruction.before_policy",
+                "proprio_joint_state_noise": "proprioception.joints.before_policy",
+                "proprio_missing": "proprioception.channel.before_policy",
                 "action_delay": "action.ack.before_next_observation",
+                "execution_action_noise": "action.before_execute",
+                "execution_action_dropout": "action.before_execute",
+                "output_stale_action": "action.queue.before_execute",
             }[self.config.canonical_condition],
+            "condition_parameters": {
+                "occlusion_rect": list(self.config.occlusion_rect),
+                "occlusion_fill": self.config.occlusion_fill,
+                "language_override": self.config.language_override,
+                "action_delay_s": self.config.action_delay_s,
+                "stale_action_steps": self.config.stale_action_steps,
+                "vision_noise_std": self.config.vision_noise_std,
+                "brightness_gain": self.config.brightness_gain,
+                "compression_levels": self.config.compression_levels,
+                "joint_noise_std": self.config.joint_noise_std,
+                "action_noise_std": self.config.action_noise_std,
+                "action_dropout_every": self.config.action_dropout_every,
+                "missing_channels": list(self.config.missing_channels),
+            },
             "event_count": len(self.events),
             "event_log": event_path,
             "events_sha256": digest(self.events),
@@ -280,6 +492,8 @@ class AspireConditionProxy:
         self._sleep = sleep
         self._last_action: Any = None
         self._stale_remaining = 0
+        self._observation_count = 0
+        self._action_count = 0
 
     @property
     def robot(self) -> Any:
@@ -291,15 +505,26 @@ class AspireConditionProxy:
     def get_observation(self, *args: Any, **kwargs: Any) -> Any:
         raw = self._api.get_observation(*args, **kwargs)
         transformed = raw
-        if self._config.canonical_condition == "vision_occlusion":
+        condition = self._config.canonical_condition
+        if condition == "vision_occlusion":
             transformed = self._occlude_observation(raw)
-        self._recorder.record("observation", before=raw, after=transformed)
+        elif condition in {"vision_gaussian_noise", "vision_brightness", "vision_compression"}:
+            transformed = self._transform_vision(raw)
+        elif condition in {"proprio_joint_state_noise", "proprio_missing"}:
+            transformed = self._transform_proprio(raw)
+        self._recorder.record("observation", before=raw, after=transformed, details={
+            "observation_index": self._observation_count,
+            "canonical_condition": condition,
+        })
+        self._observation_count += 1
         return transformed
 
     def get_task_context(self, *args: Any, **kwargs: Any) -> Any:
         raw = self._api.get_task_context(*args, **kwargs)
         transformed = raw
-        if self._config.canonical_condition == "language_paraphrase":
+        if self._config.canonical_condition in {
+            "language_paraphrase", "language_ambiguity", "language_distractor", "language_typo",
+        }:
             transformed = _copy_with(raw, language=self._config.language_override)
         self._recorder.record("task_context", before=raw, after=transformed)
         return transformed
@@ -316,16 +541,32 @@ class AspireConditionProxy:
         before = {"args": args, "kwargs": kwargs}
         forwarded_args = args
         forwarded_kwargs = dict(kwargs)
-        if self._config.canonical_condition == "action_delay" and self._config.action_delay_s > 0.0:
+        condition = self._config.canonical_condition
+        self._action_count += 1
+        dropped = False
+        if condition == "action_delay" and self._config.action_delay_s > 0.0:
             self._sleep(self._config.action_delay_s)
-        if self._config.canonical_condition == "action_delay" and self._config.stale_action_steps > 0:
+        if condition in {"action_delay", "output_stale_action"} and self._config.stale_action_steps > 0:
             if self._stale_remaining > 0 and self._last_action is not None:
                 forwarded_args, forwarded_kwargs = self._last_action
                 self._stale_remaining -= 1
             else:
                 self._last_action = (args, dict(kwargs))
                 self._stale_remaining = self._config.stale_action_steps
+        elif condition == "execution_action_noise":
+            forwarded_args = tuple(
+                _action_transform(value, self._config, self._action_count) for value in args
+            )
+            forwarded_kwargs = {
+                key: _action_transform(value, self._config, self._action_count)
+                for key, value in kwargs.items()
+            }
+        elif condition == "execution_action_dropout":
+            if self._action_count % self._config.action_dropout_every == 0 and self._last_action is not None:
+                forwarded_args, forwarded_kwargs = self._last_action
+                dropped = True
         result = fn(*forwarded_args, **forwarded_kwargs)
+        self._last_action = (forwarded_args, dict(forwarded_kwargs))
         self._recorder.record(
             name,
             before=before,
@@ -334,9 +575,38 @@ class AspireConditionProxy:
                 "delay_s": self._config.action_delay_s,
                 "stale_remaining": self._stale_remaining,
                 "forwarded_previous_action": forwarded_args is not args or forwarded_kwargs is not kwargs,
+                "dropped": dropped,
+                "action_count": self._action_count,
             },
         )
         return result
+
+    def _transform_vision(self, observation: Any) -> Any:
+        cameras = getattr(observation, "cameras", None)
+        _need(isinstance(cameras, Mapping) and cameras, "observation has no cameras to transform")
+        transformed_cameras: dict[str, Any] = {}
+        for name, camera in cameras.items():
+            rgb = getattr(camera, "rgb", None)
+            _need(rgb is not None, f"camera {name!r} has no rgb field")
+            transformed_cameras[name] = _copy_with(
+                camera,
+                rgb=_transform_rgb(rgb, self._config, self._observation_count),
+            )
+        return _copy_with(observation, cameras=transformed_cameras)
+
+    def _transform_proprio(self, observation: Any) -> Any:
+        state = getattr(observation, "robot_state", None)
+        _need(state is not None, "observation has no robot_state for proprioception condition")
+        updates: dict[str, Any] = {}
+        rng = np.random.default_rng(self._config.seed * 1000003 + self._observation_count + 211) if np is not None else None
+        if self._config.canonical_condition == "proprio_joint_state_noise":
+            _need(rng is not None, "proprioception noise requires numpy")
+            for channel in ("joint_positions", "joint_velocities"):
+                updates[channel] = _add_noise(getattr(state, channel), rng, self._config.joint_noise_std)
+        else:
+            for channel in self._config.missing_channels:
+                updates[channel] = _zero_fill(getattr(state, channel))
+        return _copy_with(observation, robot_state=_copy_with(state, **updates))
 
     def _occlude_observation(self, observation: Any) -> Any:
         cameras = getattr(observation, "cameras", None)

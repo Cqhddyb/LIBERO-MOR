@@ -16,3 +16,16 @@
 - **判据**：新增条件的 validate/transform/receipt/hash 单元测试全通过；Codex 082 admission 只接纳已实现且有 host receipt 的新条件；blocked 条件仍明确拒绝；不得出现 `physical_trials > 0` 或 `official_score_imported = true`。
 
 <!-- 执行前计划提交；结果追加在下方。 -->
+
+## 2026-12-27 结果（UTC+8） | Codex | 步骤 01 | 完成
+
+- **执行依据**：计划已在 `fe26c87` 推送；实现沿用 Codex 080/082/083 的现有协议，没有改写 `EXPERIMENT_PLAN.md`、冻结 LIBERO 分母或封存任务 7–9。
+- **结果**：Codex 083 host proxy 现支持并测试 `vision_occlusion`、`vision_gaussian_noise`、`vision_brightness`、`vision_compression`、四类语言显式替换、`proprio_joint_state_noise`、显式 zero-fill `proprio_missing`、`execution_action_delay`、`execution_action_noise`、`execution_action_dropout` 和 `output_stale_action`。Codex 082 support matrix 已接纳这些 host conditions；模糊、相机外参、世界干预和 OOD 仍保持阻塞。
+- **矩阵产物**：`artifacts/rua/codex-087/aspire_full_process_host_capability_matrix_v1.json`，包含 26 条 registry perturbations + 1 条 clean reference；`host_executable_unit_tested = 15`（含 clean）、`renderer_or_world_blocked = 12`、`bridge_registered_count = 15`、`host_executable_count = 15`。其中 `world_environment_intervention` 已从 ASPIRE bridge admission 移回 registered-but-not-yet-admitted，矩阵明确写成 `bridge_registered=false` / `host_executable=false`，不能作为可执行结果。
+  `matrix_sha256 = 43805e8b671eaea5a38d56069149881a62d77fdf208b072f79c11b1e7de7792c`。
+- **验证**：Codex 049/073/082/083/086/087 相关测试共 `44 passed`（加入真实 `RobotAction -> arms -> ArmCommand.target` smoke 与 stale-action receipt hook 测试后）；矩阵 `physical_trials = 0`、`official_score_imported = false`、`sealed_holdout_touched = false`。
+- **解释**：这一步把 ASPIRE 的全过程条件从“只登记名称”推进到一组可复用、带哈希 receipt 的宿主变换；它还不是任何真实 RUA 模型成绩。真实 RUA 仍需要可访问的 `policy/aspire` bundle、外部服务健康、RoboRSIBench run、独立 checker 和 CPU/no-render replay。
+- **下一步**：拿到 bundle 后优先跑 Transfer/Exam/supermarket/B1 的 seeds 0/1，先 clean + `vision_occlusion`，再按本矩阵逐步扩展到已实现 host conditions；不要直接跑仍标记 blocked 的 world/OOD 条件。
+
+
+Schema note: `bridge_registered` means an explicit ASPIRE bridge entry exists; `host_executable` means the host transform and receipt path are unit-tested. Neither field is a physical-trial or score-admission claim.

@@ -158,6 +158,13 @@ class OperationalBridgeTests(unittest.TestCase):
         self.assertFalse(receipt["admission"]["official_score_imported"])
         self.assertTrue(bridge.validate_receipt(receipt))
 
+    def test_world_intervention_is_not_bridge_registered_without_world_hook(self):
+        self.assertNotIn("world_environment_intervention", bridge.CONDITION_ADMISSION)
+        self.assertIn("world_environment_intervention", bridge.REGISTERED_BUT_NOT_YET_ADMITTED)
+        receipt = self._build(condition_id="world_environment_intervention", hidden=True)
+        self.assertEqual(receipt["condition_bridge"]["status"], "not_admitted")
+        self.assertEqual(receipt["status"], "blocked")
+
     def test_playground_can_never_be_score_eligible(self):
         receipt = self._build(phase="playground")
         self.assertEqual(receipt["status"], "blocked")
@@ -202,6 +209,20 @@ class OperationalBridgeTests(unittest.TestCase):
         )
         with self.assertRaises(bridge.BridgeError):
             spec.validate()
+
+    def test_codex087_host_conditions_are_admitted_but_still_score_free(self):
+        matrix = bridge.build_support_matrix()
+        rows = {row["condition_id"]: row for row in matrix["rows"]}
+        for condition_id in (
+            "vision_gaussian_noise", "vision_brightness", "vision_compression",
+            "language_ambiguity", "language_distractor", "language_typo",
+            "proprio_joint_state_noise", "execution_action_noise",
+            "execution_action_dropout",
+        ):
+            self.assertEqual(rows[condition_id]["status"], "host_wrapper_required" if condition_id.startswith(("vision_", "language_", "proprio_")) else "host_proxy_required")
+            self.assertFalse(rows[condition_id]["score_eligible"])
+        self.assertEqual(matrix["physical_trials"], 0)
+        self.assertFalse(matrix["official_score_imported"])
 
     def test_support_matrix_is_score_free_and_complete_for_admitted_rows(self):
         matrix = bridge.build_support_matrix()

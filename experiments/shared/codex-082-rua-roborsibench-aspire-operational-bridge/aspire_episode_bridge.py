@@ -31,7 +31,7 @@ import roborsibench_aspire_docs_conformance as docs_conformance  # noqa: E402
 
 PROTOCOL = "vla-diag-rua-roborsibench-aspire-operational-bridge-v1"
 EXPERIMENT = "codex-082-rua-roborsibench-aspire-operational-bridge"
-ADAPTER_REVISION = "c082002"
+ADAPTER_REVISION = "c082003"
 DOC_URL = "https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/"
 SUPPORTED_PROTOCOLS = ("zero-shot", "direct", "transfer")
 PHASES = ("playground", "exam")
@@ -61,17 +61,59 @@ CONDITION_ADMISSION: dict[str, dict[str, Any]] = {
         "status": "host_wrapper_required",
         "mechanism": "observation gateway",
     },
+    "vision_gaussian_noise": {
+        "boundary": "observation",
+        "injection_hook": "camera.rgb.after_decode",
+        "status": "host_wrapper_required",
+        "mechanism": "deterministic RGB noise gateway",
+    },
+    "vision_brightness": {
+        "boundary": "observation",
+        "injection_hook": "camera.rgb.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "deterministic RGB gain gateway",
+    },
+    "vision_compression": {
+        "boundary": "observation",
+        "injection_hook": "camera.rgb.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "deterministic RGB quantization gateway",
+    },
     "language_paraphrase": {
         "boundary": "language",
         "injection_hook": "instruction.before_policy",
         "status": "host_wrapper_required",
         "mechanism": "task-prompt variant",
     },
+    "language_ambiguity": {
+        "boundary": "language",
+        "injection_hook": "instruction.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "pre-registered ambiguous prompt variant",
+    },
+    "language_distractor": {
+        "boundary": "language",
+        "injection_hook": "instruction.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "pre-registered distractor prompt variant",
+    },
+    "language_typo": {
+        "boundary": "language",
+        "injection_hook": "instruction.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "pre-registered typo prompt variant",
+    },
     "proprio_missing": {
         "boundary": "proprioception",
         "injection_hook": "proprioception.channel.before_policy",
         "status": "host_wrapper_required",
-        "mechanism": "observation gateway",
+        "mechanism": "explicit zero-fill observation gateway",
+    },
+    "proprio_joint_state_noise": {
+        "boundary": "proprioception",
+        "injection_hook": "proprioception.joints.before_policy",
+        "status": "host_wrapper_required",
+        "mechanism": "deterministic joint-state noise gateway",
     },
     "execution_action_delay": {
         "boundary": "execution",
@@ -79,11 +121,17 @@ CONDITION_ADMISSION: dict[str, dict[str, Any]] = {
         "status": "host_proxy_required",
         "mechanism": "action acknowledgement proxy",
     },
-    "world_environment_intervention": {
-        "boundary": "world",
-        "injection_hook": "world.object.pose_mid_episode",
-        "status": "host_sidecar_required",
-        "mechanism": "synchronised environment sidecar",
+    "execution_action_noise": {
+        "boundary": "execution",
+        "injection_hook": "action.before_execute",
+        "status": "host_proxy_required",
+        "mechanism": "deterministic numeric action proxy",
+    },
+    "execution_action_dropout": {
+        "boundary": "execution",
+        "injection_hook": "action.before_execute",
+        "status": "host_proxy_required",
+        "mechanism": "deterministic hold-previous-action proxy",
     },
     "output_stale_action": {
         "boundary": "action_output",
@@ -97,24 +145,16 @@ CONDITION_ADMISSION: dict[str, dict[str, Any]] = {
 # ASPIRE needs an explicit host hook and a receipt schema before we claim that
 # its worker can see exactly the intended perturbation.
 REGISTERED_BUT_NOT_YET_ADMITTED = (
-    "vision_gaussian_noise",
     "vision_motion_blur",
     "vision_defocus_blur",
-    "vision_compression",
-    "vision_brightness",
     "vision_shadow",
     "vision_splash",
     "vision_camera_shake",
     "vision_camera_pose_shift",
-    "language_ambiguity",
-    "language_distractor",
-    "language_typo",
-    "proprio_joint_state_noise",
     "proprio_eef_pose_noise",
-    "execution_action_noise",
-    "execution_action_dropout",
     "world_object_dynamics",
     "world_distractor_object",
+    "world_environment_intervention",
     "ood_unseen_object",
     "output_early_gripper_release",
 )

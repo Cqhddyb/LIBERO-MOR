@@ -9,18 +9,26 @@ object-shaped API exposed to an ASPIRE Worker without importing policy code.
 
 - `vision_occlusion`: masks RGB only at `camera.rgb.before_policy`; depth,
   calibration and robot state are unchanged.
-- `language_paraphrase`: replaces the task-context language before the Worker
-  sees it.
-- `action_delay`: delays the host action acknowledgement and can hold the last
-  action for a pre-registered number of calls.
+- `vision_gaussian_noise`, `vision_brightness`, `vision_compression`: deterministic
+  RGB-only transforms with seed-bound parameters.
+- `language_paraphrase`, `language_ambiguity`, `language_distractor`,
+  `language_typo`: replace task-context language using an explicit,
+  pre-registered `language_override`.
+- `proprio_joint_state_noise`: deterministic joint-position/velocity noise.
+- `proprio_missing`: explicit zero-fill of named proprioception channels; the
+  receipt states the fill policy and never claims a physical sensor drop.
+- `action_delay`, `execution_action_noise`, `execution_action_dropout`: host-side
+  delay, numeric action perturbation, or deterministic hold-previous-action.
+  `output_stale_action` has its own `action.queue.before_execute` receipt hook
+  (only `execution_action_delay` is an alias of `action_delay`).
 - `clean`: records an untouched paired reference.
 
 The proxy never exposes `condition_id` through the wrapped API. The condition
 configuration and event log stay in the host-side recorder. It does not score
 an episode and does not import `done()` or an official RoboRSIBench result.
-`proprio_dropout`, `environment_intervention`, and `ood_unseen_object` remain
-explicitly rejected until their host hooks can be implemented without
-fabricating state or violating the exposure contract.
+Camera extrinsic changes, motion/defocus blur, world interventions and
+`ood_unseen_object` remain explicitly rejected until real renderer/environment
+hooks and exposure evidence exist.
 
 ## Host integration
 

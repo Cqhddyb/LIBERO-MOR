@@ -31,9 +31,37 @@ class FakeObservation:
 
 
 @dataclass(frozen=True)
+class FakeRobotState:
+    joint_positions: np.ndarray
+    joint_velocities: np.ndarray
+    gripper_positions: float = 1.0
+
+
+@dataclass(frozen=True)
+class FakeProprioObservation:
+    cameras: dict[str, FakeCamera]
+    robot_state: FakeRobotState
+    marker: str = "same-frame"
+
+
+@dataclass(frozen=True)
 class FakeTaskContext:
     language: str
     task_id: int = 1
+
+
+@dataclass(frozen=True)
+class FakeArmCommand:
+    target: np.ndarray
+    gripper: float
+    label: str = "primary"
+
+
+@dataclass(frozen=True)
+class FakeRobotAction:
+    arms: dict[str, FakeArmCommand]
+    unknown_numeric: float = 7.0
+    metadata: str = "preserve"
 
 
 class FakeRobot:
@@ -94,6 +122,118 @@ class HostConditionProxyTests(unittest.TestCase):
         self.assertTrue(np.all(original.cameras["agentview"].rgb == 255))
         self.assertEqual(len(recorder.events), 1)
         self.assertEqual(recorder.events[0]["event"], "observation")
+
+    def test_vision_brightness_and_compression_change_rgb_only(self):
+        api = FakeApi()
+        config = proxy.ConditionConfig(
+            condition_id="vision_brightness", seed=0, paired_clean_id="clean-0",
+            brightness_gain=0.5,
+        )
+        wrapped, _ = proxy.wrap_api(api, config, self.out)
+        observed = wrapped.get_observation()
+        self.assertTrue(np.all(observed.cameras["agentview"].rgb == 128))
+        self.assertTrue(np.all(observed.cameras["agentview"].depth_m == api.camera.depth_m))
+
+        compressed = proxy.ConditionConfig(
+            condition_id="vision_compression", seed=0, paired_clean_id="clean-0",
+            compression_levels=4,
+        )
+        wrapped_compressed, _ = proxy.wrap_api(api, compressed, self.out / "compressed")
+        compressed_obs = wrapped_compressed.get_observation()
+        self.assertTrue(np.all(compressed_obs.cameras["agentview"].rgb == 255))
+
+    def test_language_variants_require_and_apply_explicit_override(self):
+        api = FakeApi()
+        config = proxy.ConditionConfig(
+            condition_id="language_typo", seed=0, paired_clean_id="clean-0",
+            language_override="put the red obect in the bowl",
+        )
+        wrapped, _ = proxy.wrap_api(api, config, self.out)
+        context = wrapped.get_task_context()
+        self.assertEqual(context.language, "put the red obect in the bowl")
+
+    def test_proprio_noise_and_missing_are_host_visible_and_hashable(self):
+        api = FakeApi()
+        state = FakeRobotState(
+            joint_positions=np.zeros(7), joint_velocities=np.ones(7),
+        )
+        raw = FakeProprioObservation(cameras={"agentview": api.camera}, robot_state=state)
+        api.get_observation = lambda: raw  # type: ignore[method-assign]
+        noisy = proxy.ConditionConfig(
+            condition_id="proprio_joint_state_noise", seed=4, paired_clean_id="clean-0",
+            joint_noise_std=0.1,
+        )
+        wrapped, _ = proxy.wrap_api(api, noisy, self.out / "noisy")
+        noisy_obs = wrapped.get_observation()
+        self.assertFalse(np.array_equal(noisy_obs.robot_state.joint_positions, state.joint_positions))
+        self.assertTrue(np.array_equal(noisy_obs.cameras["agentview"].rgb, state_obs_rgb := raw.cameras["agentview"].rgb))
+
+        missing = proxy.ConditionConfig(
+            condition_id="proprio_missing", seed=4, paired_clean_id="clean-0",
+            missing_channels=("joint_velocities",),
+        )
+        wrapped_missing, _ = proxy.wrap_api(api, missing, self.out / "missing")
+        missing_obs = wrapped_missing.get_observation()
+        self.assertTrue(np.all(missing_obs.robot_state.joint_velocities == 0.0))
+        self.assertTrue(np.all(state.joint_velocities == 1.0))
+
+    def test_execution_noise_and_dropout_are_deterministic_host_actions(self):
+        api = FakeApi()
+        noisy = proxy.ConditionConfig(
+            condition_id="execution_action_noise", seed=7, paired_clean_id="clean-0",
+            action_noise_std=0.1,
+        )
+        wrapped, _ = proxy.wrap_api(api, noisy, self.out / "action-noise")
+        wrapped.action(np.zeros(3))
+        self.assertEqual(len(api.calls), 1)
+        self.assertFalse(np.array_equal(api.calls[0], np.zeros(3)))
+
+        api2 = FakeApi()
+        dropped = proxy.ConditionConfig(
+            condition_id="execution_action_dropout", seed=7, paired_clean_id="clean-0",
+            action_dropout_every=2,
+        )
+        wrapped2, _ = proxy.wrap_api(api2, dropped, self.out / "action-dropout")
+        wrapped2.action(np.array([1.0, 1.0]))
+        wrapped2.action(np.array([2.0, 2.0]))
+        self.assertTrue(np.array_equal(api2.calls[0], api2.calls[1]))
+
+    def test_robot_action_arms_target_is_noised_without_touching_gripper_or_metadata(self):
+        api = FakeApi()
+        config = proxy.ConditionConfig(
+            condition_id="execution_action_noise", seed=11, paired_clean_id="clean-0",
+            action_noise_std=0.1,
+        )
+        wrapped, _ = proxy.wrap_api(api, config, self.out / "robot-action")
+        action = FakeRobotAction(
+            arms={
+                "primary": FakeArmCommand(
+                    target=np.zeros(3, dtype=np.float32), gripper=0.25,
+                ),
+            },
+        )
+        wrapped.action(action)
+        forwarded = api.calls[0]
+        self.assertIsInstance(forwarded, FakeRobotAction)
+        self.assertFalse(np.array_equal(forwarded.arms["primary"].target, action.arms["primary"].target))
+        self.assertEqual(forwarded.arms["primary"].gripper, action.arms["primary"].gripper)
+        self.assertEqual(forwarded.arms["primary"].label, action.arms["primary"].label)
+        self.assertEqual(forwarded.unknown_numeric, action.unknown_numeric)
+        self.assertEqual(forwarded.metadata, action.metadata)
+
+    def test_output_stale_action_has_distinct_receipt_hook(self):
+        api = FakeApi()
+        config = proxy.ConditionConfig(
+            condition_id="output_stale_action", seed=0, paired_clean_id="clean-0",
+            stale_action_steps=1,
+        )
+        wrapped, recorder = proxy.wrap_api(api, config, self.out / "stale")
+        wrapped.action("first")
+        wrapped.action("second")
+        self.assertEqual(api.calls, ["first", "first"])
+        receipt = recorder.build_receipt()
+        self.assertEqual(receipt["canonical_condition"], "output_stale_action")
+        self.assertEqual(receipt["injection_hook"], "action.queue.before_execute")
 
     def test_language_paraphrase_replaces_only_task_language(self):
         api = FakeApi()
