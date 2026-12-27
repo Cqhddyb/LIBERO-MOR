@@ -17,6 +17,22 @@ route and what it would do given a correct route, with or without gripper
 feedback. Use it for new deterministic JSONL workers. To run only one panel,
 choose an interface below.
 
+## Check a terminal observer independently
+
+```sh
+python scripts/vla_diag_rua_terminal.py self-check
+```
+
+The [terminal observer panel](../experiments/shared/codex-153-rua-terminal-cross/README.md)
+asks four separate questions about the same front and wrist images. Fix the
+images and change the goal; then fix the question and change the actual route.
+Do not give the observer tool history or the simulator verdict. Always saying
+`FAILED` gets 208/256 on the transfer questions, yet cannot verify even one
+positive frame completely. Check balanced accuracy, all four answers per
+positive frame and correct rejection when none applies. This is an extra
+read-only diagnostic, not a replacement for the physical judge or an agent's
+live report.
+
 ## Run a full sequence of decisions
 
 **Starting without an image cache?** [Rebuild and verify the evaluator](../experiments/shared/codex-139-rua-clean-rebuild/README.md)

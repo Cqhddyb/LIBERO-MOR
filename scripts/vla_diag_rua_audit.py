@@ -311,6 +311,10 @@ def main():
     import card150
     card150.display(card150.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-153-rua-terminal-cross'))
+    import card153
+    card153.display(card153.check())
+
 
 if __name__ == '__main__':
     main()
