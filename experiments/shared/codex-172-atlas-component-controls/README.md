@@ -98,3 +98,66 @@ completion use `--export NEW_DIRECTORY` to reproduce the scorer input. The
 new-only event rates use `yes` over `n`; follow-up and loss use only trials
 with an opportunity. All clocks exclude startup, reset and independent replay.
 Summed control-loop wall time is not batch elapsed time or deployment Pace.
+
+## Results: only one strict opportunity, not 178
+
+[Full diagnostic card](card.json) · [Opportunity checks](test_evidence172.py)
+
+TBD-VLA did not complete any of the 178 full sentences under the strict or
+tolerant rule. But **only one** had two independent strict successes on the
+same start and response profile. In 128/162 matched sentences neither
+component succeeded strictly on its own. This panel cannot support a general
+claim that the policy knows the skills but fails to compose them.
+
+| Response profile vs. dual | Sentences | Neither strict | One strict | Both strict | Joint strict given both |
+|---|---:|---:|---:|---:|---:|
+| Both matched | 162 | 128 | 33 | 1 | 0/1 |
+| Different | 15 | 11 | 4 | 0 | NA |
+| At least one unknown | 1 | 1 | 0 | 0 | NA |
+
+The matched stratum spans 81 starts, 79 new and two historical. Under the
+tolerant rule its 0/1/2 counts are 121/40/1. Under **local placement** they
+are 120/42/0. In the sole strict case, cream cheese on a plate and a black
+bowl in a wooden tray, the bowl satisfied the native predicate throughout
+the final window but had direct support for only the last eight ticks
+(`1133333333`). Do not reinterpret a native pass as ten ticks of support.
+The local conditional rate has **no denominator**. Across 324 matched
+components, 13 finished in place in both contexts, 29 only when requested
+alone, 9 only in the full sentence and 273 in neither. These are matched
+observations, not independent trials or evidence of training exposure.
+
+### New single requests only
+
+| Workspace | Trials | Grasp | Ever strict | Terminal strict | Tolerant | First pass | Lost / ever | Strict20 / followed | Other run ≥3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Kitchen | 84 | 39 | 21 | 15 | 18 | 7 | 6/21 | 18/20 | 36 |
+| Living | 84 | 12 | 2 | 2 | 2 | 2 | 0/2 | 2/2 | 52 |
+| Main | 72 | 44 | 18 | 10 | 14 | 2 | 8/18 | 17/17 | 25 |
+| Study | 76 | 15 | 7 | 6 | 6 | 3 | 1/7 | 6/7 | 39 |
+| Total | 316 | 110 | 48 | 33 | 40 | 14 | 15/48 | 43/46 | 152 |
+
+Strict and tolerant agree on 32 successes. One passed strict only and eight
+passed tolerant only. Of the 40 tolerant successes, 23 included an extra close
+and 12 included a regrasp; these subsets overlap. A successful 20-tick
+follow-up need not last through the end. Two first strict windows occurred
+too late for follow-up. The per-trial clocks below sum 88,480 ticks and
+7,584 calls; all 316 command streams passed independent CPU replay and the
+device checks at their boundaries. These checks do not certify every instant.
+
+| Workspace | Simulated s | Control wall s | Blocked s | Extra close | Regrasp |
+|---|---:|---:|---:|---:|---:|
+| Kitchen | 1,176 | 948.96 | 519.33 | 52 | 19 |
+| Living | 1,176 | 914.40 | 516.98 | 56 | 5 |
+| Main | 1,008 | 806.77 | 443.35 | 57 | 24 |
+| Study | 1,064 | 812.32 | 467.54 | 28 | 7 |
+| Total | 4,424 | 3,482.45 | 1,947.20 | 193 | 55 |
+
+### Coverage after deduplication
+
+The earlier inventory had 274 distinct clean native requests. Adding only
+missing singles yields **590** (412 single, 178 dual), 610 model–request
+records counting the 20 shared with SmolVLA. Graph-specific tasks increased
+from 258 to **574**. Counts of workspaces (4), object graphs (99), starts
+(103) and semantic goals (208) **did not increase**. The other 4,810 parser
+requests include inadmissible starts. They are not measured failures or
+a queue of executable tests. The existing Core and sealed tasks are unchanged.

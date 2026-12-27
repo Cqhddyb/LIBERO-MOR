@@ -10,7 +10,7 @@
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
 
-**Audit measured task coverage:** [Atlas native inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) - separate 274 measured requests from 5,400 parsed candidates and inspect [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
+**Audit measured task coverage:** the [original inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) grew from 274 to [590 distinct clean native requests](experiments/shared/codex-172-atlas-component-controls/README.md#coverage-after-deduplication) out of 5,400 parsed candidates. See [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
 
 **Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
 
