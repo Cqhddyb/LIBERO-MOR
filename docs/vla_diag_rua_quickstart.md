@@ -33,6 +33,12 @@ positive frame and correct rejection when none applies. This is an extra
 read-only diagnostic, not a replacement for the physical judge or an agent's
 live report.
 
+For a [same-trajectory comparison](../experiments/shared/codex-154-rua-report-alignment/README.md),
+match the actual path and both camera hashes, then score the **requested**
+goal. The isolated 8B judgment corrected four missed successes but introduced
+three new false claims on 32 transfer conditions. Do not substitute the more
+favorable answer, or give late declarations credit after the deadline.
+
 ## Run a full sequence of decisions
 
 **Starting without an image cache?** [Rebuild and verify the evaluator](../experiments/shared/codex-139-rua-clean-rebuild/README.md)

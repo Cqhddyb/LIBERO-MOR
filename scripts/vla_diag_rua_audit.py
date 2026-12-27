@@ -315,6 +315,10 @@ def main():
     import card153
     card153.display(card153.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-154-rua-report-alignment'))
+    import align154
+    align154.display(align154.check())
+
 
 if __name__ == '__main__':
     main()
