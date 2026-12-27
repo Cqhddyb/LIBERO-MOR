@@ -68,7 +68,7 @@ def table(a, b):
                 neither=bins[False, False], clean=ratio(sum(a), len(a)), perturbed=ratio(sum(b), len(b)))
 
 
-def panel(rows):
+def panel(rows, *, effect_keys=('max_j2_mrad','max_target_mm','first_changed_after_window')):
     valid = [r for r in rows if r['effect']['status'] == 'eligible']
     refs = [references()[r['job']['reference_index']][1] for r in valid]
     comparisons = {k:table([outcome(r)[k] for r in refs], [outcome(r)[k] for r in valid])
@@ -82,7 +82,7 @@ def panel(rows):
                 reasons=dict(Counter(x for r in rows for x in r['effect']['reasons'])),
                 all_dispatch_cost=costs(rows),
                 eligible_effect={k:distribution(r['effect'][k] for r in valid)
-                                 for k in ('max_j2_mrad','max_target_mm','first_changed_after_window')},
+                                 for k in effect_keys},
                 clean=outcomes(refs), perturbed=outcomes(valid), matched=comparisons, by_goal=by_goal)
 
 
