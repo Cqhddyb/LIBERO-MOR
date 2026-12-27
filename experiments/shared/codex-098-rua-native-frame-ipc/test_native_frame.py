@@ -19,6 +19,16 @@ class NativeFrame(unittest.TestCase):
         self.assertEqual(set(masked['pixel_changes'].values()), {128**2})
         self.assertEqual(masked['host_fetches'], 1)
 
+    def test_encoded_value_and_array_attachment(self):
+        from aspire_worker_adapter import _encoded_items
+        from io import BytesIO
+        depth = np.arange(12, dtype=np.float32).reshape(3,4)
+        items, blobs = _encoded_items({'exam/frame':3, 'view/front/depth':depth})
+        self.assertEqual(items['exam/frame'], {'value':3})
+        self.assertEqual(items['view/front/depth']['index'], 0)
+        self.assertEqual(items['view/front/depth']['format'], 'npy')
+        self.assertTrue(np.array_equal(np.load(BytesIO(blobs[0]), allow_pickle=False), depth))
+
     def test_bad_dimensions_and_packet_limit(self):
         packed = ipc._pack(np.ones((2,3,3), dtype=np.uint8))
         for shape in ([3,3,3], [0,3,3], [1,3], [True,2,3]):

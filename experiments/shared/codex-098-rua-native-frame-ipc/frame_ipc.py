@@ -42,15 +42,20 @@ class Policy(BasePolicy):
         keys = ['view/front/rgb', 'view/wrist/rgb']
         first = await self.api.read(keys, capture_ref=True)
         raw, ref = first.result
-        encoded = await self.api.read(keys, ref=ref, encoded=True)
+        encoded = await self.api.read(keys, ref=ref, encoded=True, capture_ref=True)
         if first.id != ref or encoded.id != ref or encoded.result['observation_ref'] != ref:
             raise RuntimeError('frame reference drift')
         views = {}
-        for key in keys:
+        if first.attachments or len(encoded.attachments) != len(keys):
+            raise RuntimeError('wrong attachment count')
+        for i, key in enumerate(keys):
+            item = encoded.result['items'][key]
+            if item['format'] != 'png' or item['index'] != i:
+                raise RuntimeError('bad attachment descriptor')
             rgb = raw[key]
             if rgb.dtype != np.uint8 or rgb.shape != (256,256,3):
                 raise RuntimeError('wrong camera format')
-            with Image.open(BytesIO(encoded.result['items'][key])) as im:
+            with Image.open(BytesIO(encoded.attachments[item['index']])) as im:
                 if im.format != 'PNG' or not np.array_equal(np.asarray(im), rgb):
                     raise RuntimeError('decoded camera mismatch')
             views[key] = sha256(rgb.tobytes()).hexdigest()

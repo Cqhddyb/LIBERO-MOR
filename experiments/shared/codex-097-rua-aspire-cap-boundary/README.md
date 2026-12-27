@@ -38,7 +38,7 @@ reuse declarations and verified execution are distinct; the last stays unknown.
 ## Live boundary
 
 The [RoboRSIBench integration](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/)
-is a separate [access-controlled plugin](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/submission/).
+is a separate [access-controlled plugin](https://scalelab-evolve.github.io/docs/zh/docs/roboevolve/install/).
 The public upstream checkout is not the plugin. Inspect how its worker
 constructs and exposes tools before repeating this test on the real boundary,
 including any separate camera or service paths. Do not expose host state to

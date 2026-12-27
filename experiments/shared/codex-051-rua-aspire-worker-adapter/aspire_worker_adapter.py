@@ -37,7 +37,7 @@ from roborsi_live_host import HostConfig, HostError, LiveHost  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-worker-adapter-v1"
-ADAPTER_REVISION = "c051002"
+ADAPTER_REVISION = "c051003"
 
 
 class AdapterError(ValueError):
@@ -120,18 +120,32 @@ def _response_value(value: Any, *, requested: str | Sequence[str],
     return (result, ref) if capture_ref else result
 
 
-def _encoded_sensor(key: str, value: Any) -> Any:
-    # Local host representation, not a claim about the SDK's private wire codec.
-    if not key.endswith("/rgb") or isinstance(value, bytes):
-        return value
+def _encoded_items(values: Mapping[str, Any]) -> tuple[dict[str, Any], tuple[bytes, ...]]:
+    """Local frame packet following the documented value/index convention."""
     from io import BytesIO
-    import numpy as np
-    from PIL import Image
-    _need(isinstance(value, np.ndarray) and value.dtype == np.uint8 and
-          value.ndim == 3 and value.shape[2] == 3, "encoded RGB requires uint8 HWC")
-    data = BytesIO()
-    Image.fromarray(value).save(data, format="PNG")
-    return data.getvalue()
+    items = {}
+    attachments = []
+    for key, value in values.items():
+        if not key.endswith("/rgb") and not hasattr(value, "dtype"):
+            _need(not isinstance(value, bytes), "unknown binary sensor encoding")
+            items[key] = {"value": value}
+            continue
+        import numpy as np
+        data = BytesIO()
+        if key.endswith("/rgb"):
+            from PIL import Image
+            _need(isinstance(value, np.ndarray) and value.dtype == np.uint8 and
+                  value.ndim == 3 and value.shape[2] == 3, "encoded RGB requires uint8 HWC")
+            Image.fromarray(value).save(data, format="PNG")
+            fmt = "png"
+        else:
+            _need(isinstance(value, np.ndarray) and value.dtype.kind in "buif", "non-numeric sensor")
+            np.save(data, value, allow_pickle=False)
+            fmt = "npy"
+        items[key] = {"index": len(attachments), "format": fmt, "shape": list(value.shape),
+                      "dtype": str(value.dtype)}
+        attachments.append(data.getvalue())
+    return items, tuple(attachments)
 
 
 class _RobotNamespace:
@@ -340,18 +354,10 @@ class AspireHostApi:
         observation_ref = _last_ref(self._host)
         _need(observation_ref is not None, "host did not return an observation reference")
         if encoded:
-            result = {
-                "frame": self._host.frame,
-                "items": {k: _encoded_sensor(k, v) for k, v in values.items()},
-                "observation_ref": observation_ref,
-            }
-        else:
-            result = _response_value(values, requested=requested,
-                                     capture_ref=capture_ref, ref=observation_ref)
-            # ``_response_value`` already attaches the ref for capture_ref.
-            return Response(result=result, request_id=observation_ref)
-        if capture_ref:
-            result = (result, observation_ref)
+            items, blobs = _encoded_items(values)
+            packet = {"frame": self._host.frame, "items": items, "observation_ref": observation_ref}
+            return Response(result=packet, request_id=observation_ref, attachments=blobs)
+        result = _response_value(values, requested=requested, capture_ref=capture_ref, ref=observation_ref)
         return Response(result=result, request_id=observation_ref)
 
     async def action(self, action: Any = None, *, qpos: Any = None,
