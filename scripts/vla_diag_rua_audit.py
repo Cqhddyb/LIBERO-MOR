@@ -206,6 +206,10 @@ def main():
     tracks = tracks113.check()
     print('113 |', tracks['scopes'], '| policy latency pairs', tracks['policy_latency_pairs'])
 
+    sys.path.insert(0, str(SHARED / 'codex-114-rua-handoff-wording'))
+    import card114
+    card114.display(card114.check())
+
     sys.path.insert(0, str(SHARED / 'codex-115-rua-concurrent-handback'))
     import card115
     card115.display(card115.check())

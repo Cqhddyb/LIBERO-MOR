@@ -41,3 +41,33 @@ class Handoff(unittest.TestCase):
         rows[0]['online']['receipts'][11][1] -= 1
         with self.assertRaises(ValueError):
             frozen.build(rows)
+
+class PublishedHandoff(unittest.TestCase):
+    def test_complete_recount(self):
+        import card114 as card
+        report = card.check()
+        self.assertEqual(report['benchmark_practice'], 0)
+        self.assertEqual(report['new_autonomous_episodes'], 0)
+        self.assertEqual(report['cost']['replay_count'], 64)
+        self.assertEqual(report['cost']['model_calls'], 128)
+        self.assertEqual(report['returned_to_completed']['all']['matched'], 32)
+        self.assertEqual(sum(report['recovery_input_token_delta'].values()), 32)
+
+    def test_modified_log_meter_or_parent(self):
+        import card114 as card
+        data = card.gzip.decompress((card.HERE/'branches.json.gz').read_bytes())
+        for kind in ('missing', 'wrong_note', 'wrong_ticks', 'wrong_usage', 'wrong_parent'):
+            doc = card.json.loads(data)
+            item = doc['records'][6]
+            if kind == 'missing':
+                doc['records'].pop()
+            elif kind == 'wrong_note':
+                item['queries'][0]['note'] = '1'*64
+            elif kind == 'wrong_ticks':
+                item['row']['online']['receipts'][10][2] += 1
+            elif kind == 'wrong_usage':
+                item['trace']['model_usage']['by_source']['gateway'][0]['tokens'] += 1
+            else:
+                item['row']['physical']['prefixes']['240'][1] = '0'*64
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                card.summary(doc)
