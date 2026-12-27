@@ -1,5 +1,6 @@
 from pathlib import Path
 import tempfile
+from copy import deepcopy
 import unittest
 
 import numpy as np
@@ -53,6 +54,37 @@ class Tests(unittest.TestCase):
             item['tape']['sha256'] = '0'*64
             with self.assertRaises(ValueError):
                 r.read_tape(item,{'changed':[root]})
+
+    def test_no_future_information(self):
+        _,leaves = c.checked()
+        subset = deepcopy(leaves[:4])
+        subset[1]['views'][1]['rgb'][0] = '0'*64
+        with self.assertRaises(ValueError):
+            c.validate(self.spec,subset)
+
+    def test_missing_observer(self):
+        _,leaves = c.checked()
+        item = deepcopy(leaves[0])
+        del item['physical']['outcomes']['bp']
+        with self.assertRaises(ValueError):
+            c.verify(self.jobs[0],item)
+
+    def test_contact_tamper(self):
+        _,leaves = c.checked()
+        item = deepcopy(leaves[0])
+        item['physical']['outcomes']['br']['target_mask'] = 3
+        with self.assertRaises(ValueError):
+            c.verify(self.jobs[0],item)
+
+    def test_replay_and_reference(self):
+        card,leaves = c.checked()
+        self.assertEqual(card['nodes_by_depth'],[5,10,40,80])
+        self.assertEqual(card['goal_observers'],320)
+        self.assertEqual(card['prior_bindings'],90)
+        item = deepcopy(leaves[-1])
+        item['replay'] = '0'*64
+        with self.assertRaises(ValueError):
+            c.verify(self.jobs[-1],item)
 
     def test_partial_no_score(self):
         with self.assertRaises(ValueError):
