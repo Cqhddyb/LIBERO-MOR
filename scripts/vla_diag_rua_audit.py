@@ -164,6 +164,10 @@ def fairness():
     import card164
     card164.display(card164.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-166-rua-single-label'))
+    import card166
+    card166.display(card166.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

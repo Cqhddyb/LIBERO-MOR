@@ -29,7 +29,10 @@ python scripts/vla_diag_rua_intent_format.py self-check
 The [intent and format panel](../experiments/shared/codex-164-rua-intent-format/README.md)
 uses the same hand-back and action descriptions for opposite user goals.
 Try the worker example there to check both menu orders and two response
-formats. An invalid tool request never becomes an executed action.
+formats. An invalid tool request never becomes an executed action. The
+[single-label comparison](../experiments/shared/codex-166-rua-single-label/README.md)
+removes the unrequested labels. Use `--menu single` before the subcommand.
+Keep both scores even if one interface is more favorable.
 
 ## Check a terminal observer independently
 
