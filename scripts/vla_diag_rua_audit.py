@@ -197,6 +197,10 @@ def main():
     import card111
     card111.display(card111.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-112-rua-hybrid-parity'))
+    import card112
+    card112.display(card112.check())
+
 
 if __name__ == '__main__':
     main()

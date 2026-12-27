@@ -163,3 +163,22 @@ class Cameras(unittest.TestCase):
             for field in ('states', 'raw', 'public', 'commands', 'grants', 'asked', 'remaining', 'renders'):
                 with self.assertRaises(ValueError):
                     p.validate(job, row, dict(receipt, **{field: None}))
+
+class Published(unittest.TestCase):
+    def test_real_panel_and_no_extra_denominator(self):
+        import card112
+        result = card112.check()
+        self.assertEqual(result['parent_declarations']['opportunities'], 8)
+        self.assertEqual(result['totals']['steps'], 32*280)
+        self.assertEqual(result['totals']['returns'], 48)
+        self.assertIsNone(result['parent_declarations']['false_done_among_done']['rate'])
+        self.assertEqual(result['new_model_calls'], 0)
+
+    def test_no_unpaired_or_counter_drift(self):
+        import card112
+        data = p.gzip.decompress((p.HERE/'replays.jsonl.gz').read_bytes())
+        rows = [p.json.loads(line) for line in data.splitlines()]
+        for edit in [rows[:-1], rows[1:]+rows[:1], rows[:-1]+[rows[-2]],
+                     rows[:-1]+[dict(rows[-1], hits=100)], rows[:-1]+[dict(rows[-1], grants=[])]]:
+            with self.assertRaises(ValueError):
+                card112.summarize(edit)
