@@ -9,8 +9,8 @@ def decide(text,front,wrist):
     # Replace this rule with your model; front and wrist are uncompressed RGB bytes.
     if text.endswith('Answer with the button letter only.'):
         return 'A'
-    first, = [row for row in text.splitlines() if row.startswith('A | ')]
-    return first[4:].split(':',1)[0]
+    # The first action is the third line from the end in both versions.
+    return text.splitlines()[-3].split(':',1)[0].split(' | ')[-1]
 
 
 def respond(line):

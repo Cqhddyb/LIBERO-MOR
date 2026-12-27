@@ -73,8 +73,8 @@ def frozen():
     return spec,texts
 
 
-def packet(k,images):
-    spec,texts=frozen()
+def packet(k,images,roster=None):
+    spec,texts=frozen() if roster is None else roster
     row=spec['inputs'][k]
     data=images[tree.pixel_id(row['rgb'])]
     tree.validate_pixels(data,row['rgb'])
