@@ -35,6 +35,8 @@ class CommandWindow:
         self._clock = clock
         self._last = self._clock()
         require(type(self._last) is int and self._last>=0,'invalid initial clock')
+        self._started = self._last
+        self._physical_end = None
         self._cut = self._last+wall_ns
         self._host = Hybrid(instruction,initial,step,budget=budget,frames=frames)
         self._mutex = Lock()
@@ -186,6 +188,8 @@ class CommandWindow:
                 reached = self._expired()
                 self._closed = reached or not self._host.remaining
                 self._terminal = not self._host.remaining and count==n
+                if self._terminal:
+                    self._physical_end = self._last
                 r.update(status='completed' if count==n else 'expired',acknowledged=count,executed=count,
                          wall_reached=reached)
             except BaseException:
