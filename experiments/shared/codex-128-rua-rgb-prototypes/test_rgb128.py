@@ -50,6 +50,15 @@ class Prototypes(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.validate(pair,1)
 
+    def test_ledger(self):
+        card = c.check()
+        self.assertEqual((card['inputs'],card['new_model_calls'],card['new_episodes']),(6,0,0))
+        for k in c.VIEWS:
+            a,b = (card['results'][mode][k] for mode in ('actual','swapped'))
+            self.assertEqual(a['invalid'],b['invalid'])
+            self.assertEqual(a['receiver']['n']+b['receiver']['n']+a['invalid'],6)
+            self.assertEqual(sum(v['correct']['n'] for v in a['by_layout'].values()),a['receiver']['n'])
+
     def test_cross_projection(self):
         for all_correct in (True,False):
             values = {i:s['landing'] if all_correct else None for i,s in enumerate(self.spec['states'])}

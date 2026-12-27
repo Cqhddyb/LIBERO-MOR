@@ -16,6 +16,9 @@ This uses a fixed button, not a model. For your own stateless two-image worker,
 from six verified states. The scorecard separates a button preference, always
 holding the package, reliance on tool history and correct decisions when only
 the camera images change. Eight privileged preview questions are excluded.
+The [RGB demonstration control](../experiments/shared/codex-128-rua-rgb-prototypes/README.md)
+checks that each view contains useful cues. It has access to examples from
+the other layout; it is **not** a matched zero-shot policy comparison.
 For continuous commands, use the separate host checks below.
 
 ## Recount published results locally

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 from itertools import combinations
 import json
 from pathlib import Path
@@ -11,6 +10,7 @@ from prepare128 import HERE, encode, locked, need, sha, suite, worker_pin
 from vla_diag_rua_visual import answer, rate
 
 PLAN = '7e521c6db912864efaf6092fd81527173216f7c60825be86f92f9410ed221e35'
+EVIDENCE = '869c9a38886dca0fec491e4f0952582525207105c28e7227ff2846c4f41e3c1e'
 VIEWS = {'both':(0,1),'front':(0,),'wrist':(1,)}
 
 
@@ -83,7 +83,7 @@ def check(folder=None):
                 out.write(encode(x)+b'\n')
     raw = evidence.read_bytes().replace(b'\r\n',b'\n')
     result = measure(spec,rows,json.loads(raw))
-    need(sha(raw)==result['measurements'] and encode(result)+b'\n'==card.read_bytes().replace(b'\r\n',b'\n'),
+    need(EVIDENCE==sha(raw)==result['measurements'] and encode(result)+b'\n'==card.read_bytes().replace(b'\r\n',b'\n'),
          'changed evidence or results')
     return result
 

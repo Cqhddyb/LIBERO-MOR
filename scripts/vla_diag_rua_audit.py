@@ -252,6 +252,10 @@ def main():
     import card126
     card126.display(card126.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-128-rua-rgb-prototypes'))
+    import card128
+    card128.display(card128.check())
+
 
 if __name__ == '__main__':
     main()
