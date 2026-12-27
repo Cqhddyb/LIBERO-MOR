@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the eleven panels relevant to a Hybrid fairness check.
+# Recount only the twelve panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -52,5 +52,12 @@ information and keep the terminal judge independent of the planner. For a
 visual check use [the same words with different packages](../experiments/shared/codex-168-rua-held-object/README.md)
 and require both responses to be correct. The [visual cue control](../experiments/shared/codex-169-rua-object-prototypes/README.md)
 gets four labelled examples. Report it separately from unassisted choices.
+
+**Separate a correct name from a correct action.** On the eight transfer
+states where the 2B planner named the held object correctly in both orders,
+it got 15/16 release choices but only 2/16 keep choices right. The
+[same-planner comparison](../experiments/shared/codex-170-rua-name-to-action/README.md)
+also reports disagreements and coverage when a host rule acts on the two
+names. It is not a Direct versus Hybrid episode score.
 
 The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.

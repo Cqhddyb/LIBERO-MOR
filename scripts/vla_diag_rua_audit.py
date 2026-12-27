@@ -180,6 +180,10 @@ def fairness():
     import card169
     card169.display(card169.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-170-rua-name-to-action'))
+    import card170
+    card170.display(card170.checked())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

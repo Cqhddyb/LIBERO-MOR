@@ -41,6 +41,15 @@ checks whether the inputs contain usable differences, including front-only
 and wrist-only breakdowns. The example labels are extra information, so do
 not put this control on the zero-example leaderboard.
 
+After verifying the held-object run, use the [same-worker breakdown](../experiments/shared/codex-170-rua-name-to-action/README.md)
+to check whether errors remain when both naming answers are correct. Compare
+the original action answers with a fixed rule that abstains on disagreement.
+The input is the existing transcript; this does **not** invoke the worker:
+
+```sh
+python scripts/vla_diag_rua_held.py decompose "$WORK/held/answers.json" "$WORK/paired.json"
+```
+
 ## Only routing and feedback
 
 ```sh

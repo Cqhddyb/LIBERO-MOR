@@ -71,6 +71,10 @@ of the cameras rather than a representation of object identity. The
 checks whether image differences can be used at all, not whether either
 planner uses them.
 
+For action errors conditional on stable identification, see the
+[same-worker decomposition](../codex-170-rua-name-to-action/README.md).
+It needs no new answers.
+
 ## Verify and connect a new worker
 
 Python 3.10+, NumPy and Pillow. The first three commands require no images,
