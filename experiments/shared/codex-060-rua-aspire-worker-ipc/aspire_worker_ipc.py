@@ -50,7 +50,14 @@ from roborsi_live_host import HostConfig, LiveHost  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-worker-ipc-v1"
-IPC_REVISION = "c060001"
+IPC_REVISION = "c060002"
+MAX_MESSAGE = 8 * 1024 * 1024
+PUBLIC_METHODS = frozenset({
+    "read", "action", "done", "give_up", "close", "reset", "finish", "submit",
+    "robot.plan_ee", "robot.plan_motion", "robot.get_state", "robot.move_joints",
+    "navigation.map", "request.status", "policy.record", "model.call", "model.open",
+    "model.coding", "model.responses", "model.begin", "model.report",
+})
 DEFAULT_TIMEOUT_S = 120.0
 
 
@@ -89,6 +96,9 @@ def _pack(value: Any) -> Any:
         return [_pack(item) for item in value]
     if value is None or isinstance(value, (str, int, float, bool)):
         return value
+    if getattr(value, "ndim", None) == 3 and str(getattr(value, "dtype", "")) == "uint8" and value.shape[2] == 3:
+        return {"__vla_diag_type__": "rgb8", "shape": list(value.shape),
+                "base64": base64.b64encode(value.tobytes(order="C")).decode("ascii")}
     # numpy arrays and scalar-like values are common in robot policies.  The
     # host deliberately receives a plain JSON list/scalar, never a live object.
     tolist = getattr(value, "tolist", None)
@@ -107,6 +117,16 @@ def _unpack(value: Any) -> Any:
         return base64.b64decode(value["base64"].encode("ascii"), validate=True)
     if kind == "tuple":
         return tuple(_unpack(item) for item in value["items"])
+    if kind == "rgb8":
+        import numpy as np
+        dims = value.get("shape")
+        if not (isinstance(dims, list) and len(dims) == 3 and dims[-1] == 3
+                and all(type(n) is int and 0 < n <= MAX_MESSAGE for n in dims)):
+            raise IpcError("invalid RGB dimensions")
+        raw = base64.b64decode(value["base64"].encode("ascii"), validate=True)
+        if len(raw) != dims[0] * dims[1] * 3:
+            raise IpcError("RGB length mismatch")
+        return np.frombuffer(raw, dtype=np.uint8).reshape(dims).copy()
     if kind == "array":
         return _unpack(value["items"])
     if kind == "response":
@@ -126,15 +146,20 @@ async def _send(writer: asyncio.StreamWriter, message: Mapping[str, Any]) -> Non
                              sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
     except (TypeError, ValueError, IpcError) as exc:
         raise IpcError(f"cannot encode IPC message: {exc}") from exc
+    if len(payload) > MAX_MESSAGE:
+        raise IpcError("IPC message exceeds 8 MiB limit")
     writer.write(payload)
     await writer.drain()
 
 
 async def _receive(reader: asyncio.StreamReader) -> dict[str, Any]:
-    line = await reader.readline()
+    try:
+        line = await reader.readline()
+    except ValueError as exc:
+        raise IpcError("IPC stream limit exceeded") from exc
     if not line:
         raise IpcError("IPC peer closed before sending a message")
-    if len(line) > 8 * 1024 * 1024:
+    if len(line) > MAX_MESSAGE:
         raise IpcError("IPC message exceeds 8 MiB limit")
     try:
         value = json.loads(line.decode("utf-8"))
@@ -355,6 +380,8 @@ class _HostDispatcher:
 
     @staticmethod
     def _resolve(root: Any, path: str) -> Any:
+        if path not in PUBLIC_METHODS:
+            raise IpcError("method not part of worker API")
         value = root
         for component in path.split("."):
             value = getattr(value, component)
@@ -470,7 +497,7 @@ async def _serve_one(
 
 async def _worker_main(*, host: str, port: int, token: str,
                        policy_root: Path) -> int:
-    reader, writer = await asyncio.open_connection(host, port)
+    reader, writer = await asyncio.open_connection(host, port, limit=MAX_MESSAGE)
     await _send(writer, {"kind": "auth", "token": token, "protocol": PROTOCOL})
     hello = await _receive(reader)
     if hello.get("kind") != "hello":
@@ -552,13 +579,13 @@ async def _run_external_policy_async(
         await _serve_one(reader, writer, dispatcher=dispatcher, token=token,
                           hello=hello, closed=closed)
 
-    server = await asyncio.start_server(handler, host="127.0.0.1", port=0)
+    server = await asyncio.start_server(handler, host="127.0.0.1", port=0, limit=MAX_MESSAGE)
     socket = server.sockets[0]
     port = int(socket.getsockname()[1])
     executable = python_executable or sys.executable
     command = [
         executable, str(Path(__file__).resolve()), "--worker",
-        "--host", "127.0.0.1", "--port", str(port), "--token", token,
+        "--host", "127.0.0.1", "--port", str(port), f"--token={token}",
         "--policy-root", str(Path(policy_root).resolve()),
     ]
     environment = os.environ.copy()
@@ -567,17 +594,19 @@ async def _run_external_policy_async(
         *command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
         env=environment,
     )
-    stdout = b""
-    stderr = b""
+    # Drain stdout/stderr during execution. A child which exits before it
+    # connects (including an argument error) must not look like a timeout.
+    output = asyncio.create_task(process.communicate())
     try:
-        await asyncio.wait_for(connection, timeout=timeout_s)
-        await asyncio.wait_for(process.wait(), timeout=timeout_s)
-        stdout, stderr = await process.communicate()
-    except Exception:
+        done, _ = await asyncio.wait([output, connection], timeout=timeout_s,
+                                     return_when=asyncio.FIRST_COMPLETED)
+        if not done:
+            raise TimeoutError("worker connection timed out")
+        stdout, stderr = await asyncio.wait_for(asyncio.shield(output), timeout=timeout_s)
+    except BaseException:
         if process.returncode is None:
             process.kill()
-            await process.wait()
-        stdout, stderr = await process.communicate()
+        await output
         raise
     finally:
         server.close()
@@ -588,6 +617,8 @@ async def _run_external_policy_async(
             detail = stdout.decode("utf-8", errors="replace").strip()
         raise IpcError(f"external ASPIRE worker exited {process.returncode}: {detail}")
 
+    if not connection.done():
+        raise IpcError("worker exited before connecting")
     trace = host.build_trace(independent_check_passed=independent_check_passed)
     external.validate_trace(trace, manifest=manifest)
     receipt = host.build_receipt(independent_check_passed=independent_check_passed,

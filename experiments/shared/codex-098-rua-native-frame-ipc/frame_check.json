@@ -1,0 +1,50 @@
+{
+  "images": "two 256x256 uint8 HWC cameras",
+  "initial_state_sha256": "0f24cddb35a031e92bbb8fb248cfa75722fd86313f4c9629867413863538d353",
+  "ipc": "c060002",
+  "model_calls": 0,
+  "model_scores": 0,
+  "official_plugin_tested": false,
+  "physical_rollouts": 0,
+  "results": [
+    {
+      "condition": "clean",
+      "decoded_and_png_equal": true,
+      "host_fetches": 1,
+      "observation_ref": "obs-f378ebf6a817d108",
+      "pinned_reread_equal": true,
+      "pixel_changes": {
+        "view/front/rgb": 0,
+        "view/wrist/rgb": 0
+      },
+      "unauthorized_batch_deliveries": 0,
+      "worker_rgb_sha256": {
+        "view/front/rgb": "c13f415ef7a5b3682f11ed0f021b31f107ea09b525321f3b9165b71b72fb8ceb",
+        "view/wrist/rgb": "47a3867a8f200031bcbe05aff87890f15466ed5d19eb682ef7be59e084a83c5a"
+      }
+    },
+    {
+      "condition": "vision_occlusion",
+      "decoded_and_png_equal": true,
+      "host_fetches": 1,
+      "observation_ref": "obs-ea6771d1d68c33de",
+      "pinned_reread_equal": true,
+      "pixel_changes": {
+        "view/front/rgb": 16384,
+        "view/wrist/rgb": 16384
+      },
+      "unauthorized_batch_deliveries": 0,
+      "worker_rgb_sha256": {
+        "view/front/rgb": "36fa9cab46a14ffb7c29109f93bff52ea3e2394d1c19df62597ec98d6b4972ad",
+        "view/wrist/rgb": "fffb3dee2bd064aeffbb149ec76874204b8b6119e80bce83e73bec26e9ce9bd5"
+      }
+    }
+  ],
+  "source": "libero_spatial-01-i16-clean",
+  "source_array_sha256": {
+    "agentview_image": "6ca957a13409b37f32fd931fa765f449ec507f164397df319264ea4ce0e5f546",
+    "robot0_eye_in_hand_image": "e46d3d824804d8d3541ecc82c23116ef7bd2f38e283166dbbce33323ea0546f9"
+  },
+  "source_plan": "1b9ca22d12fc3b9d4b9c8958d9c7782835afd6c317fad64d55785ce29997c8ac",
+  "worker": "synthetic read-only process, not ASPIRE"
+}

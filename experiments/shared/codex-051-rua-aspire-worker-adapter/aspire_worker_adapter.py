@@ -37,7 +37,7 @@ from roborsi_live_host import HostConfig, HostError, LiveHost  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-worker-adapter-v1"
-ADAPTER_REVISION = "c051001"
+ADAPTER_REVISION = "c051002"
 
 
 class AdapterError(ValueError):
@@ -118,6 +118,20 @@ def _response_value(value: Any, *, requested: str | Sequence[str],
     else:
         result = dict(value)
     return (result, ref) if capture_ref else result
+
+
+def _encoded_sensor(key: str, value: Any) -> Any:
+    # Local host representation, not a claim about the SDK's private wire codec.
+    if not key.endswith("/rgb") or isinstance(value, bytes):
+        return value
+    from io import BytesIO
+    import numpy as np
+    from PIL import Image
+    _need(isinstance(value, np.ndarray) and value.dtype == np.uint8 and
+          value.ndim == 3 and value.shape[2] == 3, "encoded RGB requires uint8 HWC")
+    data = BytesIO()
+    Image.fromarray(value).save(data, format="PNG")
+    return data.getvalue()
 
 
 class _RobotNamespace:
@@ -296,7 +310,6 @@ class AspireHostApi:
         self.request = _RequestNamespace(self)
         self.policy = _PolicyNamespace(self)
         self.model = _ModelNamespace(self)
-        self._captured: dict[str, Mapping[str, Any]] = {}
 
     @property
     def remaining_steps(self) -> int:
@@ -322,17 +335,14 @@ class AspireHostApi:
         _need(key_list and all(isinstance(key, str) and key for key in key_list),
               "api.read requires non-empty string keys")
         _need(len(key_list) == len(set(key_list)), "api.read keys must be unique")
-        if ref is not None:
-            _need(ref == _last_ref(self._host),
-                  "historical observation refs are not available in this host adapter")
-        values = self._host.read(key_list)
+        _need(type(capture_ref) is bool and type(encoded) is bool, "invalid read flags")
+        values = self._host.read(key_list, ref=ref)
         observation_ref = _last_ref(self._host)
         _need(observation_ref is not None, "host did not return an observation reference")
-        self._captured[observation_ref] = dict(values)
         if encoded:
             result = {
                 "frame": self._host.frame,
-                "items": dict(values),
+                "items": {k: _encoded_sensor(k, v) for k, v in values.items()},
                 "observation_ref": observation_ref,
             }
         else:

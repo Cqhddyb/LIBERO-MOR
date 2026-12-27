@@ -8,6 +8,7 @@ and trace validators remain the source of truth for the public event shape.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -27,7 +28,7 @@ import aspire_external as external  # noqa: E402
 
 
 PROTOCOL = "vla-diag-rua-aspire-live-host-v1"
-ADAPTER_REVISION = "c044000"
+ADAPTER_REVISION = "c044001"
 PHASES = ("playground", "exam")
 SEALED_SUITE = "libero_object"
 SEALED_TASK_IDS = frozenset({7, 8, 9})
@@ -79,6 +80,23 @@ def _task(task: Mapping[str, Any]) -> dict[str, Any]:
     need(task["sealed_holdout_touched"] is False,
          "sealed holdout must remain untouched")
     return dict(task)
+
+
+def _snapshot_id(value: Any) -> Any:
+    """Hash complete sensor bytes plus format, never a truncated ndarray repr."""
+    if isinstance(value, bytes):
+        return {"bytes_sha256": digest(value), "size": len(value)}
+    if hasattr(value, "dtype") and hasattr(value, "tobytes"):
+        import numpy as np
+        need(isinstance(value, np.ndarray) and value.dtype.kind in "buif" and np.isfinite(value).all(),
+             "expected a finite numeric sensor array")
+        return {"array_sha256": digest(value.tobytes(order="C")),
+                "dtype": value.dtype.str, "shape": list(value.shape)}
+    if isinstance(value, Mapping):
+        return {k: _snapshot_id(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_snapshot_id(v) for v in value]
+    return value
 
 
 def _reference(prefix: str, value: Any) -> str:
@@ -136,6 +154,8 @@ class LiveHost:
         self._started = clock()
         self._last = self._started
         self._frame = 0
+        self._capture = None
+        self._action_ref = None
         self._used_steps = 0
         self._simulation_steps = 0
         self._inference_wait_ms = 0.0
@@ -160,6 +180,8 @@ class LiveHost:
 
     def _tick(self, *, simulation_steps: int = 0) -> None:
         self._frame += 1
+        self._capture = None
+        self._action_ref = None
         self._simulation_steps += _positive_int(simulation_steps, "simulation steps")
         self._last = self._clock()
 
@@ -171,7 +193,7 @@ class LiveHost:
         self._events.append(dict(event))
         return dict(event)
 
-    def read(self, requested_keys: Sequence[str]) -> dict[str, Any]:
+    def read(self, requested_keys: Sequence[str], *, ref: str | None = None) -> dict[str, Any]:
         requested = list(requested_keys)
         auth = external.authorize_read(requested, list(self.config.available_keys))
         event = {
@@ -185,16 +207,27 @@ class LiveHost:
         if not auth["ok"]:
             self._record(event)
             raise HostError(f"unauthorized read: {auth['denied_keys']}")
+        if ref is not None:
+            need(isinstance(ref, str) and bool(ref), "invalid frame reference")
+            if self._capture is not None and ref == self._capture[0]:
+                snapshot = self._capture[1]
+                need(set(requested) <= set(snapshot), "requested keys were not in captured frame")
+                event["observation_ref"] = ref
+                self._record(event)
+                return {key: deepcopy(snapshot[key]) for key in requested}
+            need(ref == self._action_ref, "expired or unknown observation reference")
         values = self._observation_provider(
             self._frame, tuple(auth["delivered_keys"]),
         )
         need(isinstance(values, Mapping), "observation provider must return a mapping")
         need(set(values) == set(auth["delivered_keys"]),
              "observation provider returned an unexpected key set")
-        event["observation_ref"] = _reference(
+        event["observation_ref"] = ref or _reference(
             "obs", {"frame": self._frame, "keys": auth["delivered_keys"],
-                    "values": values},
+                    "values": _snapshot_id(values)},
         )
+        self._capture = (event["observation_ref"], deepcopy(dict(values)))
+        self._action_ref = None
         self._record(event)
         return dict(values)
 
@@ -231,6 +264,7 @@ class LiveHost:
         observation_ref = (_reference(
             "obs", {"frame": self._frame, "request_id": request_id},
         ) if executed and capture_ref else None)
+        self._action_ref = observation_ref
         event = {
             "op": "action",
             "frame": self._frame,
@@ -367,6 +401,8 @@ class LiveHost:
         need(self._declaration is None, "cannot reset after declaration")
         self._record({"op": "reset"})
         self._frame = 0
+        self._capture = None
+        self._action_ref = None
         self._used_steps = 0
         self._simulation_steps = 0
 
