@@ -39,6 +39,14 @@ goal. The isolated 8B judgment corrected four missed successes but introduced
 three new false claims on 32 transfer conditions. Do not substitute the more
 favorable answer, or give late declarations credit after the deadline.
 
+To test reliance on tool history **without changing the goal or the robot's
+actual path**, run `python scripts/vla_diag_rua_log_panel.py self-check`.
+The [crossed-log panel](../experiments/shared/codex-158-rua-terminal-tool-log/README.md)
+changes only the two displayed request names, with a common warning. In all
+32 transfer conditions the 8B observer kept its answer across all four logs.
+Only 20 remained correct: it missed 11 successes and made one false claim.
+Report missed successes, false claims and answer switches separately.
+
 ## Run a full sequence of decisions
 
 **Starting without an image cache?** [Rebuild and verify the evaluator](../experiments/shared/codex-139-rua-clean-rebuild/README.md)

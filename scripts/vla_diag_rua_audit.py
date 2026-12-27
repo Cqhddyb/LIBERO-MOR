@@ -324,6 +324,10 @@ def main():
     print('157 | synthetic 560-tick command paths', len(checks), '| grants returned',
           sum(x['returned'] for x in checks), '| no model or physics')
 
+    sys.path.insert(0, str(SHARED / 'codex-158-rua-terminal-tool-log'))
+    import card158
+    card158.display(card158.check())
+
 
 if __name__ == '__main__':
     main()

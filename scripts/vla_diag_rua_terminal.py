@@ -102,14 +102,21 @@ def constant(word):
 
 
 def run(archive,out,argv,timeout):
-    """Trusted external JSONL worker. The model-specific experiments use a stricter sidecar."""
-    spec = roster()
+    return run_panel(roster(),f.packet,transcript,score,archive,out,argv,timeout)
+
+
+def verify(out,archive):
+    return verify_panel(roster(),f.packet,transcript,score,out,archive)
+
+
+def run_panel(spec,packet,make_doc,assess,archive,out,argv,timeout):
+    """Dispatch a frozen two-view tree panel to a trusted worker, once per question."""
     images = tree.read_images(f.e.bank(),archive)
     out.mkdir(parents=True,exist_ok=False)
     answers = {}
     with tree.worker(argv,timeout) as exchange:
         for i,k in enumerate(spec['pilot']+spec['rest']):
-            message = f.packet(spec,k,images)
+            message = packet(spec,k,images)
             pending = out/'pending.json'
             tree.save(pending,dict(question=k,packet=sha(message[:-1])))
             start = time.perf_counter_ns()
@@ -119,15 +126,14 @@ def run(archive,out,argv,timeout):
             answers[k] = word if word in OPTIONS else 'INVALID'
             tree.save(out/f'{i:03d}.receipt',dict(question=k,answer=answers[k],wait_ns=wait))
             pending.rename(out/f'{i:03d}.sent')
-    doc = transcript(answers)
-    card = score(doc)
+    doc = make_doc(answers)
+    card = assess(doc)
     tree.save(out/'answers.json',doc)
     tree.save(out/'card.json',card)
     return card
 
 
-def verify(out,archive):
-    spec = roster()
+def verify_panel(spec,packet,make_doc,assess,out,archive):
     images = tree.read_images(f.e.bank(),archive)
     files = {'answers.json','card.json'}
     answers = {}
@@ -136,14 +142,15 @@ def verify(out,archive):
         files.update((a,b))
         sent = f.skill.read(out/a)
         r = f.skill.read(out/b)
-        need(sent==dict(question=k,packet=sha(f.packet(spec,k,images)[:-1])),'unbound image packet')
+        need(sent==dict(question=k,packet=sha(packet(spec,k,images)[:-1])),'unbound image packet')
         need(set(r)=={'question','answer','wait_ns'} and r['question']==k and r['answer'] in OPTIONS and
              type(r['wait_ns']) is int and r['wait_ns']>0,'invalid receipt')
         answers[k] = r['answer']
     need(set(p.name for p in out.iterdir())==files,'pending or extra output')
-    doc = transcript(answers)
-    card = score(doc)
-    need(doc==f.skill.read(out/'answers.json') and card==f.skill.read(out/'card.json'),'output mismatch')
+    doc = make_doc(answers)
+    card = assess(doc)
+    need(encode(doc)==encode(f.skill.read(out/'answers.json')) and
+         encode(card)==encode(f.skill.read(out/'card.json')),'output mismatch')
     return card
 
 
