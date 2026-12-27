@@ -34,6 +34,7 @@ is `NA`, not 0%.
 | Can a controller resume after a failed delegation? | Four overlapping simulator processes. Reject double writes and stale grants, inject an early return and an over-budget final block, then prove actual resumption with unchanged physics. | [115: concurrency control](../experiments/shared/codex-115-rua-concurrent-handback/README.md) |
 | Does the agent choose when to take over? | From pickup, compare a short alias and an explicit 7D vector for the same single direct override versus delegated retreat. Report actual writes, physical outcomes and claims separately. | [116: live takeover](../experiments/shared/codex-116-rua-live-takeover/README.md) and [command contract](../scripts/vla_diag_rua_takeover.py) |
 | Would the other action have rescued the failure? | Check both final actions on the same physical prefix. Report fixed choices and missed rescues, not a new agent score. | [117: alternative outcomes](../experiments/shared/codex-117-rua-takeover-rescue/README.md) and [scorer](../scripts/vla_diag_rua_rescue.py) |
+| Can a constant action or button pass the test? | At the same held state, change the latest instruction and reverse A/B assignments. Require verified opposite physical outcomes before counting both sides. | [118: release or retain](../experiments/shared/codex-118-rua-release-or-retain/README.md) and [paired judge](../scripts/vla_diag_rua_intent.py) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.
@@ -70,6 +71,10 @@ separate sensor, skill and practice permissions before comparing real agents.
 4. Compare both constant choices to the agent. Report successes **and**
    whether the agent avoided unnecessary intervention on normal releases.
    Alternate actions are conditional diagnostics, not additional episodes.
+5. If one action works everywhere, add an opposite-intent control rather
+   than penalizing that action after seeing results. Verify both outcomes
+   without a model first. Then vary both the request and the button order.
+   Report the individual, paired and order-invariant results separately.
 
 ## Try or implement a policy
 

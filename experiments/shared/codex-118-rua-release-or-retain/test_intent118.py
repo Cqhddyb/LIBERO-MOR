@@ -48,3 +48,34 @@ class Packets(unittest.TestCase):
         self.assertEqual(a[1].replace(e.model.REQUESTS['release'],e.model.REQUESTS['retain']),b[1])
         self.assertNotIn('RETRY',a[1])
         self.assertNotIn('RETRACT',a[1])
+
+
+class Published(unittest.TestCase):
+    def test_complete(self):
+        import card118 as c
+        r = c.check()
+        self.assertEqual((r['fresh_calls'],r['new_agent_episodes']),(24,0))
+        self.assertEqual(r['observed']['all_four']['d'],6)
+        for b in r['baselines'].values():
+            self.assertEqual(b['individual']['n'],12)
+            self.assertEqual(b['all_four']['n'],0)
+
+    def test_modified_query_ledger(self):
+        import card118 as c
+        raw = (c.HERE/'decisions.json').read_bytes()
+        spec,_ = c.e.checked()
+        for reason in ('wrong_request','cost','duplicate','missing','bad_button'):
+            doc = c.json.loads(raw)
+            records = doc['records']
+            if reason=='wrong_request':
+                records[4]['reply']['request'] = 'a'*64
+            elif reason=='cost':
+                records[4]['reply']['tokens'] = 13
+            elif reason=='duplicate':
+                records[5] = records[4]
+            elif reason=='missing':
+                records.pop()
+            else:
+                records[4]['reply']['button'] = 'C'
+            with self.subTest(reason=reason),self.assertRaises(ValueError):
+                c.summary(spec,doc)

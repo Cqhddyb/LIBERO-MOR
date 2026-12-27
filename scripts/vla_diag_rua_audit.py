@@ -222,6 +222,10 @@ def main():
     import card117
     card117.display(card117.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-118-rua-release-or-retain'))
+    import card118
+    card118.display(card118.check())
+
 
 if __name__ == '__main__':
     main()
