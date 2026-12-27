@@ -8,6 +8,8 @@
 
 **Compare process robustness:** [Atlas matched card](experiments/shared/codex-109-atlas-matched-process-card/README.md) - verify seven native perturbations against the same clean requests, or score your own verified events. Set-valued instructions are reported separately.
 
+**Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
+
 **Evaluate a tool agent:** [RUA quickstart](docs/vla_diag_rua_quickstart.md) - recount matched feedback and live physical trials, try a bounded worker, or preflight the separate RoboRSIBench/ASPIRE plugin.
 
 For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).

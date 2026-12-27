@@ -65,3 +65,33 @@ class WorkspaceCard(unittest.TestCase):
             m['profile'] = card.PROFILES['reference']
         with self.assertRaisesRegex(ValueError, 'device response'):
             card.validated(self.plan, self.proof, 'alternate', doc)
+
+    def test_complete_ledger(self):
+        report = card.check()
+        self.assertTrue(report['complete'])
+        self.assertEqual((report['measured'],report['reused'],report['new_requests']), (80,4,76))
+        self.assertEqual(report['pending'], [])
+        self.assertEqual(report['hardware_profiles'],card.PROFILES)
+        self.assertEqual(report['scores']['context']['semantic_tasks'], 30)
+        self.assertEqual(report['scores']['cost_new']['requests'],76*24)
+        self.assertEqual(sum(m['cost']['steps'] for m in report['layers'].values()), 80*280)
+        self.assertEqual({m['episodes'] for m in report['scores']['by_workspace'].values()}, {20})
+
+    def test_no_layer_reassignment_or_substitution(self):
+        import gzip
+        import json
+        raw = gzip.decompress((card.HERE/'reference.json.gz').read_bytes())
+        for kind in ('key','duplicate','slot','omitted','replay'):
+            doc = json.loads(raw)
+            if kind == 'key':
+                doc['rows'][1]['key'] = '0'*64
+            elif kind == 'duplicate':
+                doc['rows'][1] = doc['rows'][0]
+            elif kind == 'slot':
+                doc['metadata'][1]['slot'] += 1
+            elif kind == 'omitted':
+                doc['rows'].pop()
+            else:
+                doc['rows'][1]['replay'] = '0'*64
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                card.validated(self.plan,self.proof,'reference',doc)
