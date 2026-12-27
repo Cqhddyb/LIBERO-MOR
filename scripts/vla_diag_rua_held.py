@@ -30,9 +30,9 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     sub=ap.add_subparsers(dest='op',required=True)
     sub.add_parser('self-check')
-    for op in ('run','verify','score'):
+    for op in ('run','verify','score','decompose'):
         q=sub.add_parser(op)
-        if op=='score':
+        if op in ('score','decompose'):
             q.add_argument('answers',type=Path)
         else:
             q.add_argument('living_zip',type=Path)
@@ -46,6 +46,13 @@ def main():
         for answer in ('A','INVALID'):
             print('Constant control:',answer)
             display(cli.score(control(answer),session))
+        return
+    if a.op=='decompose':
+        sys.path.insert(0, str(HERE.parent/'codex-170-rua-name-to-action'))
+        import rule170
+        report=rule170.score(tree.load_submission(a.answers))
+        tree.save(a.out,report)
+        rule170.display(report)
         return
     if a.op=='score':
         report=cli.score(tree.load_submission(a.answers),session)
