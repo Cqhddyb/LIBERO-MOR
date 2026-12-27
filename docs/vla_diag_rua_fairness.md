@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the ten panels relevant to a Hybrid fairness check.
+# Recount only the eleven panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -50,6 +50,7 @@ ignores both images and still passed every intent/order check. It missed all
 32 original strict successes. Report access to every sensor, test missing
 information and keep the terminal judge independent of the planner. For a
 visual check use [the same words with different packages](../experiments/shared/codex-168-rua-held-object/README.md)
-and require both responses to be correct.
+and require both responses to be correct. The [visual cue control](../experiments/shared/codex-169-rua-object-prototypes/README.md)
+gets four labelled examples. Report it separately from unassisted choices.
 
 The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.

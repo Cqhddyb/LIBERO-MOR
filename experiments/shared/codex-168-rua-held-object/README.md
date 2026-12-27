@@ -66,7 +66,10 @@ without demonstrations. They had 38,232 input tokens each across the same
 packets. These are decisions on supplied states, not proof of autonomous
 routing, visual semantics, real-time behavior, model-size effects or new
 physics. A useful cue could be a pose, color, background or relative motion
-of the cameras rather than a representation of object identity.
+of the cameras rather than a representation of object identity. The
+[separate labelled-example control](../codex-169-rua-object-prototypes/README.md)
+checks whether image differences can be used at all, not whether either
+planner uses them.
 
 ## Verify and connect a new worker
 

@@ -36,7 +36,10 @@ uses two workspaces and no tool history or opening. Match the same layout
 and receiver, change the package in hand, and require the correct answer on
 both images for exactly the same instruction. Compare identification, action
 selection and gray-image controls separately. Do not add these supplied
-states to autonomous task counts.
+states to autonomous task counts. A separate [four-example visual control](../experiments/shared/codex-169-rua-object-prototypes/README.md)
+checks whether the inputs contain usable differences, including front-only
+and wrist-only breakdowns. The example labels are extra information, so do
+not put this control on the zero-example leaderboard.
 
 ## Only routing and feedback
 
