@@ -1,0 +1,28 @@
+{
+  "experiment": "codex-091-rua-aspire-diagnostic-card",
+  "protocol": "vla-diag-rua-roborsibench-aspire-diagnostic-card-v1",
+  "purpose": "Expose score-free ASPIRE process observations as a standardized RUA Diagnostic Card.",
+  "input": "codex-090 normalized ASPIRE run receipt",
+  "optional_input": "ASPIRE execution trace or event list",
+  "observations": [
+    "exposure level",
+    "condition pairing and hiddenness",
+    "program/tool/action/verification/recovery/skill event counts",
+    "explicit stage tags",
+    "wall clock, simulation clock and policy wait when explicitly recorded",
+    "official declarations and model usage as evidence only"
+  ],
+  "scores": {
+    "strict": null,
+    "strict20": null,
+    "relaxed": null,
+    "weak": null,
+    "owner": "independent VLA-Diag physical checker and replay"
+  },
+  "boundaries": {
+    "playground_is_score_eligible": false,
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false,
+    "sealed_libero_object_7_9": "fail closed"
+  }
+}
