@@ -50,7 +50,7 @@ def run(archive,out,argv,timeout=300,session=exam.mixed):
 
 def verify(archive,out,session=exam.mixed):
     need({v.name for v in out.iterdir()}=={'receipts','answers.json','card.json'},'incomplete or extra output')
-    images=tree.read_images(exam.e.bank(),archive)
+    images=session.images(archive)
     rows=session.read_rows(out/'receipts','all',images)
     doc=transcript(rows,session)
     result=score(doc,session)

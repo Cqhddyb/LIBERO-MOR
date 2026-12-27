@@ -39,6 +39,9 @@ class MenuSession:
     panel: ModuleType
     pin: str
 
+    def images(self,archive):
+        return tree.read_images(e.bank(),archive)
+
     def keys(self,part):
         spec,_=self.panel.frozen()
         need(sha(encode(spec))==self.pin and part in ('pilot','rest','all'),'session drift')
@@ -46,7 +49,7 @@ class MenuSession:
 
     def dispatch(self,archive,out,argv,part='all',timeout=300):
         todo=self.keys(part)
-        images=tree.read_images(e.bank(),archive)
+        images=self.images(archive)
         spec,_=self.panel.frozen()
         out.mkdir(parents=True)
         rows=[]
@@ -113,7 +116,7 @@ class MenuSession:
         return identity
 
     def seal(self,root,archive,model,part):
-        images=tree.read_images(e.bank(),archive)
+        images=self.images(archive)
         folder=root/model/part
         rows=self.read_rows(folder,part,images)
         calls=[json.loads(line,object_pairs_hook=tree.strict_object) for line in (folder/'calls.jsonl').read_bytes().splitlines()]
