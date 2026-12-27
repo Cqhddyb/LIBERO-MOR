@@ -10,3 +10,8 @@
 
 - `b1e41d0` 后，100 的 32 个原键均通过 140→240 间五个 20 步的真实回执核对；031 的在线执行器在每块完成时已核 `request.status`、实际步数和剩余预算。两条历史记录仅在 `Placement call status: returned.` / `Placement call status: completed.` 处不同。身份和声明验证沿用 107，公开接口只送文字和摘要，无任何练习数据。调度与原前缀见[冻结表](codex-114-rua-handoff-wording/freeze.json)，LF SHA-256 `9efb50d9a10c1584b350dc90a9fe9b218dee9be172bca2d71867b5d7b0518fbd`。
 - [执行器](codex-114-rua-handoff-wording/exam114.py) 与物理端、错误回执及不读终局的测试双版本各 3/3。按计划先 `--stop 4`，独立回放和前缀、历史回执、动作及声明输入通过后再继续。
+
+## 2026-12-27T17:09:25+08:00 | Codex | 01b · 四条配对先验核对通过，续跑未派发 60 条
+
+- `5ea3686` 后合成检查、执行器、独立物理回放和回执时序通过，首对四条退出 0、无 pending，原物理行数组规范 SHA-256 `fa37e79d9882fea216dc269f5b4477b443b3c6ef84e6ee719eb4ede4177bb28b`。两种回执正常与中断均选 RETRACT，正常 strict 且报 DONE，中断未成功且报 FAILED。四条恢复输入均 391 tokens，终局输入均 365 tokens；不可外推全量。继续原 4–63 号，首批不再派发。
+- [复核程序](codex-114-rua-handoff-wording/card114.py) 核对每条五段回执、两次决策与独立计量，按原始条件同动作同终局比声明，输入长度对照只对改变动作之前的恢复请求作主检查。保留不同推理会话时延，不解释为部署时延。
