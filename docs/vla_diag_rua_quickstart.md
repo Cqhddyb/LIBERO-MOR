@@ -1,0 +1,110 @@
+# RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
+
+**Start with an evidence type, not a single RUA score.** A policy can choose a good
+recovery from a supplied state, fail to reach that state on its own, or finish
+the physical task without recognising success. The three require different checks.
+Keep tool agents separate from the native VLA leaderboard.
+
+## Recount published results locally
+
+From the repository root with Python 3.10+, NumPy and Pillow:
+
+```sh
+python scripts/vla_diag_rua_audit.py
+```
+
+No simulator, images, model, plugin, network or GPU is needed. This verifies
+public receipts and rebuilds the cards; it does **not** rerender sensors,
+repeat inference or rerun the private no-render physics checks. A missing
+receipt or a changed card fails the command. A ratio with no opportunities
+is `NA`, not 0%.
+
+| Question | What is counted | Evidence |
+|---|---|---|
+| Does it respond to an observed failure without needless retries? | Matched normal / interrupted releases under 2B prefixes. Intact, gripper-value swap and RGB masking are **inference only**. | [099: fixed decisions](../experiments/shared/codex-099-rua-atlas-release-feedback/README.md) |
+| Does it reach and recover from the failure itself? | Every scheduled trial in each condition. Report correct pick and routing, actual intervention, target held, retries, physical outcomes and declaration errors separately. | [100: online execution](../experiments/shared/codex-100-rua-atlas-8b-live/README.md) and [031: reference](../experiments/shared/codex-031-atlas/rua_card.md) |
+| Can the isolated result actually be compared to that trial? | Join by condition, then require both opportunities, identical action and state prefixes, views, opening, prompt and request. Report losses of coverage before agreement. | [101: matched audit](../experiments/shared/codex-101-rua-release-overlap/README.md) |
+
+These are related starts on **one** Atlas tabletop, not independent scenes.
+The live policy selects bounded tools; it is not running generated programs.
+The robot executes fixed-length chunks. The simulator pauses for inference,
+so the recorded waiting times are not a real-time deployment score.
+
+## Try or implement a policy
+
+**Practice, history and route choices without a simulator.** Run the
+[response tree example](../experiments/shared/codex-031-atlas/RUA.md) before
+supplying a new stateless worker. It describes the wire format, private views,
+practice budget and frozen-note pin. A tree lookup is not a new physical trial.
+
+```sh
+python scripts/vla_diag_atlas_rua_tree.py self-test
+python scripts/vla_diag_atlas_practice_card.py --check
+```
+
+**Live bounded-tool interface.** Start from the [example policy](../experiments/shared/codex-100-rua-atlas-8b-live/worker.py)
+and the [local host](../experiments/shared/codex-100-rua-atlas-8b-live/online.py).
+Run the process test with synthetic views to see all three action receipts and
+completion, failure and invalid-declaration handling:
+
+```sh
+python -m unittest discover -s experiments/shared/codex-100-rua-atlas-8b-live -p test_online.py -v
+```
+
+1. Negotiate only authorised keys. For this local profile, obtain the two RGB
+   views and description atomically via `read(..., encoded=True, capture_ref=True)`.
+   Resolve the two image attachments by their item indices, not their position
+   in a dictionary. Never supply a goal predicate, hidden intervention or score.
+2. Keep the observation reference attached to each tool request. The host
+   checks that the model got the actual frame and the executed action matches
+   the decision. Read back execution status, then obtain a fresh view.
+3. Record model input/output tokens, attempts, blocking time, executed control
+   steps and simulation time. Separate final declaration time. A `done()` is
+   a prediction: record the independent terminal check and their intersection.
+4. Use [the IPC boundary](../experiments/shared/codex-060-rua-aspire-worker-ipc/README.md)
+   for **trusted** workers. A child process is not a security sandbox. For a new
+   policy, register a new identity, model gate, schedule and output directory;
+   the 100 runner intentionally rejects a changed worker or checkpoint. Never
+   relabel an old trial or run an untrusted program with the evaluator's access.
+
+## Connect the official plugin separately
+
+The [official ASPIRE adapter](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/)
+exposes `Policy(BasePolicy)` and a Worker that writes program blocks. The
+[three protocols](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/protocols/)
+distinguish no practice, target practice, and prerequisite-only practice.
+The local examples above implement a **subset of the concepts**, not a
+drop-in replacement for the RoboRSIBench runtime or its model gateway.
+
+1. Obtain a verified RoboEvolve `plugin/RoboRSIBench` checkout with
+   `policy/aspire/` and its nested `upstream/` at `fa00f0ef2bc1d91d594b9aa502c22133c9f538f7`.
+   The NVlabs upstream alone is not that plugin. Keep weights and outputs
+   outside the policy tree. From this repo, replace the example paths and
+   run the static check; it neither starts services nor incurs model charges.
+
+   ```sh
+   python experiments/shared/codex-086-rua-roborsibench-aspire-docs-conformance/roborsibench_aspire_docs_conformance.py --policy-root /path/to/plugin/RoboRSIBench/policy/aspire --protocol transfer --phase exam --scene supermarket --target B1 --run-output /path/to/fresh-output
+   ```
+
+2. Verify the [policy snapshot](../experiments/shared/codex-049-rua-aspire-policy-preflight/README.md),
+   SAM3 and Contact-GraspNet health, approved **gateway budget** and the actual
+   `plan` before `run` and `inspect`. The `--phase` above is audit metadata;
+   it does not select an Exam-only official run. Practice resets consume budget;
+   only practice can revise and consolidate. Freeze skills before Exam, use a
+   fresh worker per seed, and distinguish delivery, reading and execution.
+3. Apply hidden conditions **before** composing tools. A mask on an outer
+   camera call alone can leave segmentation with the original image. Check
+   [nested reads](../experiments/shared/codex-097-rua-aspire-cap-boundary/README.md)
+   and [real two-camera transport](../experiments/shared/codex-098-rua-native-frame-ipc/README.md)
+   again on the actual plugin, including its service paths.
+4. Save one [normalised receipt](../experiments/shared/codex-090-rua-aspire-run-evidence-normalizer/README.md)
+   per episode. The [process card](../experiments/shared/codex-091-rua-aspire-diagnostic-card/README.md)
+   and [API ledger](../experiments/shared/codex-092-rua-aspire-api-ledger/README.md)
+   expose observed behaviour and usage, not physical labels. Require an
+   independent checker and CPU replay of the same trajectory before scoring.
+
+The proposed first pilot is Transfer / supermarket B1 / Exam, two seeds ×
+clean or vision occlusion. This tests wiring only. For a transfer comparison,
+match the same Exam tasks, seeds, conditions, budgets and services across
+Zero-shot, Direct and Transfer. Do not pool Playground trials, substitute a
+`report.json` score or count the pilot as proof of generalisation.

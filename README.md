@@ -6,6 +6,8 @@
 
 **Test your own model:** [VLA-Diag Core self-check](docs/vla_diag_quickstart.md) - run the CPU example, implement one adapter, then verify a physical smoke run and read the diagnostic card.
 
+**Evaluate a tool agent:** [RUA quickstart](docs/vla_diag_rua_quickstart.md) - recount matched feedback and live physical trials, try a bounded worker, or preflight the separate RoboRSIBench/ASPIRE plugin.
+
 For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).
 
 ---

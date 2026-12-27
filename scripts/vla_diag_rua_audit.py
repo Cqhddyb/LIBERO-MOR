@@ -1,0 +1,173 @@
+"""Recount 031 -> 099 -> 100 and compare exact release contexts. No simulation or inference."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import gzip
+import json
+from pathlib import Path
+import sys
+
+SHARED = Path(__file__).resolve().parents[1] / 'experiments' / 'shared'
+HERE = SHARED / 'codex-101-rua-release-overlap'
+sys.path.insert(0, str(SHARED / 'codex-100-rua-atlas-8b-live'))
+import card as online
+sys.path.insert(0, str(SHARED / 'codex-099-rua-atlas-release-feedback'))
+import audit as isolated
+from bank_audit import encode, need, sha
+from release_forks import inputs, reason, TOOLS
+
+PROTOCOL = 'codex-101-rua-release-overlap-v1'
+SIDES = ('normal', 'fault')
+
+
+def text(path):
+    return path.read_bytes().replace(b'\r\n', b'\n')
+
+
+def compare_side(old, new, meta, reply, both, branch):
+    """The condition key alone is insufficient: a different pick can change every input."""
+    row = new['row']
+    need(row['key'] == sha(encode([online.PROTOCOL, online.PIN, old['key']])) and
+         all(row[k] == old[k] for k in ('init', 'goal', 'fault', 'switch')), 'different condition')
+    a, b = old['online']['decisions'][2], row['online']['decisions'][2]
+    query = new['queries'][2]
+    need(meta['arm'] == 'intact' and meta['parent'] == old['key'] and meta['rgb'] == a['rgb'] and
+         meta['query'] == a['reply']['query'] == reply['query'] and query['reply'] == b['reply'] and
+         not b['reused'], 'unbound query')
+    checks = dict(physical=old['physical']['prefixes']['240'] == row['physical']['prefixes']['240'],
+                  rgb=a['rgb'] == b['rgb'], prompt=meta['prompt'] == query['prompt'],
+                  opening=a['opening'] == b['opening'], packet=meta['query'] == b['reply']['query'])
+    same = both and all(checks.values())
+    x, y = reply['choice'], b['reply']['choice']
+    strict = row['physical']['process']['terminal']['strict']
+    eligible = same and row['fault'] and x == y and x in TOOLS
+    return dict(checks=checks, exact=same, isolated=x, online=y, strict=strict,
+                choice_agrees=(x == y) if same else None,
+                branch_agrees=(branch[x]['strict'] == strict) if eligible else None)
+
+
+def join(old, new, index, inventory):
+    need(len(old) == len(new) == 2, 'missing side')
+    rows = [r['row'] for r in new]
+    before, after = reason(*old), reason(*rows)
+    need(inventory['reason'] == before and [inventory[s] for s in SIDES] == [r['key'] for r in old],
+         'wrong physical fork')
+    for a, b in zip(old, rows, strict=True):
+        need(b['key'] == sha(encode([online.PROTOCOL, online.PIN, a['key']])), 'pair identity drift')
+    status = ('neither', 'online_only', 'isolated_only', 'both')[2*(before == 'eligible') + (after == 'eligible')]
+    item = dict(init=rows[0]['init'], goal=rows[0]['goal'], switch=rows[0]['switch'],
+                old_reason=before, online_reason=after, status=status,
+                fault_strict=rows[1]['physical']['process']['terminal']['strict'])
+    if before == 'eligible':
+        need(inventory['matched'] is True, 'unmatched control')
+        for side, a, b in zip(SIDES, old, new, strict=True):
+            meta, reply = index[a['key']]
+            item[side] = compare_side(a, b, meta, reply, status == 'both', inventory['outcomes'])
+    return item
+
+
+def summarize(items):
+    counts = Counter(r['status'] for r in items)
+    old = [r for r in items if 'fault' in r]
+    both = [r for r in old if r['status'] == 'both']
+    exact = [r for r in both if r['normal']['exact'] and r['fault']['exact']]
+    response = {}
+    for side in SIDES:
+        eligible = [r[side] for r in both if r[side]['exact']]
+        response[side] = dict(exact_of_shared=online.rate(len(eligible), len(both)),
+                              choice_agrees=online.rate(sum(r['choice_agrees'] for r in eligible), len(eligible)))
+    branches = [r['fault']['branch_agrees'] for r in old if r['fault']['branch_agrees'] is not None]
+    recommended = [r for r in old if r['fault']['isolated'] == 'RETRY']
+    def category(r):
+        if r['online_reason'] != 'eligible':
+            return r['online_reason']
+        if not r['fault']['exact']:
+            return 'different_context'
+        if r['fault']['online'] != 'RETRY':
+            return 'different_choice'
+        return 'same_retry_strict' if r['fault_strict'] else 'same_retry_failed'
+    flow = Counter(map(category, recommended))
+    return dict(pairs=len(items), eligibility={s:counts[s] for s in ('both','isolated_only','online_only','neither')},
+                sides=response, exact_pairs_of_shared=online.rate(len(exact),len(both)),
+                both_choices_agree=online.rate(sum(all(r[s]['choice_agrees'] for s in SIDES) for r in exact), len(exact)),
+                branch_strict_agrees=online.rate(sum(branches),len(branches)),
+                isolated_retry_outcomes=dict(flow), reached_retried_strict=online.rate(flow['same_retry_strict'],len(recommended)))
+
+
+def recount():
+    raw = text(isolated.HERE/'decisions.json')
+    ledger = json.loads(raw)
+    fixed = isolated.summary(ledger)
+    need(encode(fixed)+b'\n' == text(isolated.HERE/'card.json'), '099 card drift')
+    actual = online.build(list(online.PANELS))
+    need(encode(actual)+b'\n' == text(online.HERE/'card.json'), '100 card drift')
+    index = {m['parent']:(m, ledger['calls'][m['identity']]['reply'])
+             for m in ledger['inputs'] if m['arm'] == 'intact'}
+    need(len(index) == 30, 'incorrect isolated set')
+    panels, items, used = {}, [], []
+    for name, group in [('development','dev'), ('other_starts','rest')]:
+        old, pin = inputs(group)
+        payload = (online.HERE/(name+'.json.gz')).read_bytes()
+        need(actual['sources'][name] == dict(reference_2b=pin, online_8b=sha(payload)), 'changed input')
+        new = json.loads(gzip.decompress(payload))['records']
+        inventory = json.loads((isolated.forks.HERE/('release_'+group+'.json')).read_bytes())['inventory']
+        need(len(old) == len(new) == 2*len(inventory), 'changed panel')
+        part = []
+        for i, cell in enumerate(inventory):
+            sl = slice(2*i,2*i+2)
+            item = join(old[sl], new[sl], index, cell)
+            if 'fault' in item:
+                used.extend(r['key'] for r in old[sl])
+            part.append(item)
+        panels[name] = summarize(part)
+        items.extend(part)
+    need(len(used) == len(index) and set(used) == set(index) and len(items) == 20, 'incomplete join')
+    panels['combined'] = summarize(items)
+    report = dict(protocol=PROTOCOL, official_aspire=False, added_rollouts=0, added_calls=0,
+                  isolated_sha256=sha(raw), online_inputs=actual['sources'], panels=panels, pairs=items)
+    return report, fixed, actual
+
+
+def display(x):
+    return f"{x['n']}/{x['d']}" if x['d'] else 'NA (0/0)'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--write', action='store_true', help='create a missing 101 report; never overwrite')
+    args = parser.parse_args()
+    report, fixed, actual = recount()
+    path = HERE/'overlap.json'
+    if args.write:
+        online.write(path, report)
+    need(text(path) == encode(report)+b'\n', '101 report drift')
+    print('099 | 8B decisions, fixed 2B prefixes; no new physical rollouts')
+    for name in isolated.ARMS:
+        p = fixed['panels']['combined'][name]
+        print(name, '| normal retries', display(online.rate(p['normal']['RETRY'], p['pairs'])),
+              '| fault retries', display(online.rate(p['fault']['RETRY'], p['pairs'])),
+              '| appropriate both', display(p['both_correct']))
+    p = actual['panels']['combined']
+    print('100 | Atlas physical trials, one scene; not official ASPIRE or real-time Pace')
+    for model in ('reference_2b', 'online_8b'):
+        r = p[model]
+        print(model, '| correct pick', display(r['all']['correct_pick']), '| normal strict', display(r['normal']['strict']),
+              '| fault strict', display(r['fault']['strict']), '| DONE and strict', display(r['all']['declaration']['done_and_strict']),
+              '| false DONE / DONE', display(r['all']['declaration']['false_done_among_done']))
+        print('  strict', display(r['all']['strict']), '| missed DONE / strict',
+              display(r['all']['declaration']['failed_among_strict']), '| appropriate both / release opportunities',
+              display(r['correctly_routed_release_pairs']['appropriate_both']))
+    cost = p['cost_8b']
+    print('8B |', cost['model_calls'], 'calls,', cost['control_steps'], 'steps,', cost['replay_count'], 'replays |',
+          'control wall / sim / blocked (s):', *(round(cost[k], 3) for k in
+          ('control_wall_s','control_sim_s','control_blocked_s')))
+    print('101 | exact release overlap; no new rollouts or calls')
+    for name, r in report['panels'].items():
+        print(name, r['eligibility'], '| matched pairs', display(r['exact_pairs_of_shared']),
+              '| both choices reproduced', display(r['both_choices_agree']),
+              '| reached, retried and strict / isolated retry', display(r['reached_retried_strict']))
+
+
+if __name__ == '__main__':
+    main()
