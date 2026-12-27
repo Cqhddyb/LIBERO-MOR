@@ -92,10 +92,15 @@ def verify(doc, lane, pilot=None):
     return digest(doc)
 
 
+PINS = ['d663a53de7be42e3c86e02f0723639075c8e4687ce6ca9a601862f916cd6629f',
+        '257e310354d60590743a16965f9eb71e11fc08ec9365dac422c04291dae4f043']
+
+
 def recount():
     a, b = [p.read(HERE / name) for name in ('pilot.json', 'remaining.json')]
     pin = verify(a,0)
     rest = verify(b,1,pin)
+    require([pin,rest] == PINS, 'archived processor results changed')
     rows = a['rows'] + b['rows']
     require(len({r['trace'] for r in rows}) == 12, 'repeated trace')
     totals = {key:sum(r[key] for r in rows) for key in
