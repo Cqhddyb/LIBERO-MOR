@@ -244,6 +244,10 @@ def main():
     import card124
     card124.display(card124.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-125-rua-deadline-receipts'))
+    import card125
+    card125.display(card125.check())
+
 
 if __name__ == '__main__':
     main()

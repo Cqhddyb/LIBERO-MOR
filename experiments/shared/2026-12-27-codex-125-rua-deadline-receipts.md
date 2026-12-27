@@ -16,3 +16,8 @@
 
 - 执行版 `076af12`，CPU 无渲染。直控正常 20/20 拍，独立进程直接输入 20 拍，命令及含起点的 21 个状态全部相同。[pilot.json](codex-125-rua-deadline-receipts/pilot.json) 规范 JSON（不含尾换行）SHA-256 `bdbdaa4d650ef3e5946f43ddbd77ff3e1476fd97b2e895fcf5a518b4875e0cfa`，本地再次校验通过。
 - 按原登记续跑 1–7，绑定上述首臂，不重跑首臂或 20 拍原生参考。仅 0、7 拍前缀再各建一个原生子进程作对照。
+
+## 2026-12-27T19:58:02+08:00 | Codex | 01c · 八条 CPU 物理分支和三条独立前缀均通过
+
+- 首臂绑定 `c3ec71d`，执行 `076af12`。两种控制方均为正常 20、丢确认再查询 20、到界回复 0、块内截止 7 拍。8/8 通过，逐拍共 94 步；0、7、20 拍独立原生子进程各一次，共 27 步。含初态的全部状态和命令摘要一致，无重复执行。第七拍后技能交还不使剩余 13 拍重新可写。
+- [物理凭据](codex-125-rua-deadline-receipts/evidence.json) 规范 SHA-256 `2581f7f9a0da79854445780f474ba93c18898a05b76cb588bf609589d386c74c`。[卡](codex-125-rua-deadline-receipts/card.json) 和 [使用说明](codex-125-rua-deadline-receipts/README.md) 纳入 [统一复算](../../scripts/vla_diag_rua_audit.py) 与 [外部接入](../../docs/vla_diag_rua_quickstart.md)。3.10 和 3.14 各 16/16，统一复算各一次通过。无公司或设备信息、原始数组、新自主回合或模型分数。仅验证同一初态下可控时钟与实际模拟的接口行为，不宣称真实网络故障率、重启后恢复或部署态成功率。
