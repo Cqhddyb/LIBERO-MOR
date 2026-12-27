@@ -7,6 +7,10 @@ Keep tool agents separate from the native VLA leaderboard.
 
 ## Run a full sequence of decisions
 
+**Starting without an image cache?** [Rebuild and verify the evaluator](../experiments/shared/codex-139-rua-clean-rebuild/README.md)
+from the standard assets. No prior command tapes, private predictions, GPU or
+planner weights are required. To check only the published examples, use:
+
 ```sh
 python scripts/vla_diag_rua_tree.py self-check
 ```
