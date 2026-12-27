@@ -10,3 +10,9 @@
 
 - `e43df07` 后从 031、103、105、108 的请求注册表固定 [160 个唯一键](codex-109-atlas-matched-process-card/plan.json)，规范不含尾 LF `7eb411c107c417c2a4f3d7ba20b0affbd3f89d4e324d0da9623326f13dcb20cb`。同一任务的同一起点与各变体绑定，正式提交了 [通用接口](../../scripts/vla_diag_atlas_panel.py) 与 [离线关联器](codex-109-atlas-matched-process-card/join109.py)。没有从已成功轨迹筛选，双选不进入该表。
 - 同分换题、共损失、无机会、不适用、漏行与错配测试 Python 3.10 和 3.14 各 4/4。只在 108 全量通过后取数；若存在中断、未定或上游不一致则不发布总分。此步不启动 GPU 或模型。
+
+## 2026-12-27T15:50:40+08:00 | Codex | 02 · 统一复核完成
+
+- `78a31d6` 题单在最终语言结果前已锁定。`7183565` 交付后重新校验 AT08s 与 103/105/108 全部上游记录，得到 [160 行明确任务](codex-109-atlas-matched-process-card/rows.json) 和单列的 40 个双选请求。200 个物理回合均按唯一键只计一次，56,000 步、4,800 次调用，墙钟 / 模拟 / 阻塞合计 2,210.272 / 2,800 / 1,236.757 s；本步零新增。20/20 个起点目标组合七臂共同合格。试次层相同，不是独立场景或模型排行榜。
+- 观察 1：clean 与失去一次外部观测均为 3/20 strict，但前者覆盖 ap/ar/bp，后者 ap 两次、bp 一次，覆盖由 3/4 降至 2/4。观察 2：7 个干预中 5 次 strict 损失实际对应 **2 个** clean 请求。三种输入丢失都丢起点 0 的 ar（仍 tolerant），两种语言修订都丢起点 3 的 bp（也不再 tolerant）。起点 4 的 ap 是唯一全保留，条件分母为 1/3；去掉开发起点仍然如此。不把样本内次数当成架构或训练原因。
+- [总卡](codex-109-atlas-matched-process-card/card.json) LF SHA-256 `679058a8157f6bef1fdfa820a4221a639a636ab0666e621f63347cf0dd0af891`。[完整用法](codex-109-atlas-matched-process-card/README.md)，`python scripts/vla_diag_atlas_panel.py verify`；外部 `score` 命令与总卡 all 相等。Python 3.10 和 3.14 各 5/5 通过。此步完成。

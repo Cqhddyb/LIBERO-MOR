@@ -51,3 +51,17 @@ class Panel(unittest.TestCase):
         plan = data.plan()
         self.assertEqual(p.digest(plan),data.PIN)
         self.assertEqual(len({x for r in plan['starts'] for x in r['keys'].values()}),160)
+
+class Published(unittest.TestCase):
+    def test_public_matrix(self):
+        result = data.check()
+        full = result['all']
+        self.assertEqual(result['additional_trials'],0)
+        self.assertEqual(result['totals']['episodes'],200)
+        self.assertEqual(full['expected_rows'],160)
+        self.assertEqual(full['common_starts'],20)
+        self.assertEqual(result['other_starts']['common_starts'],16)
+        self.assertEqual(full['by_axis']['clean']['events']['strict'],full['by_axis']['external']['events']['strict'])
+        self.assertNotEqual(full['by_axis']['clean']['strict_by_task'],full['by_axis']['external']['strict_by_task'])
+        self.assertEqual(full['intersection']['strict']['distinct_losses'],2)
+        self.assertEqual(full['intersection']['strict']['loss_events'],5)

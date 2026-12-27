@@ -50,6 +50,7 @@ def events(row):
 def index(plan,pin,rows):
     require(set(plan)=={'schema','identity','axes','starts'} and plan['schema']==VERSION and digest(plan)==pin,
             'roster is not the independently registered plan')
+    require(isinstance(plan['identity'],(str,dict)) and plan['identity'],'missing model identity')
     axes = plan['axes']
     require(type(axes) is list and axes and 'clean' not in axes and len(set(axes))==len(axes)
             and all(type(a) is str and a for a in axes),'invalid axes')
