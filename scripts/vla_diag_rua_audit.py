@@ -307,6 +307,10 @@ def main():
     import card149
     card149.display(card149.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
+    import card150
+    card150.display(card150.check())
+
 
 if __name__ == '__main__':
     main()

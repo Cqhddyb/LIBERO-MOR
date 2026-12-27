@@ -178,6 +178,14 @@ but adding the separately measured final phase took **21/32** to at least
 14 seconds. This is a lower bound from two recorded intervals, not a timeout
 rate or a deployed Pace measurement.
 
+For a live deadline, the [paired 8B test](../experiments/shared/codex-150-rua-live-budget/README.md)
+uses a supplied correct route and fresh recovery and reporting calls. Caching
+changed timely declarations from 2/8 to 8/8 without changing any of the eight
+recovery choices. The agent still called five of six cached physical successes
+`FAILED`. Report [timing and declaration quality](../scripts/vla_diag_rua_timed.py)
+separately. Keep truncated physical outcomes unknown; don't compare the two
+conditional success fractions as if the completed subsets matched.
+
 ### Measure the decision to take over
 
 1. Log the executed interval, tick count and owner at return. Keep
