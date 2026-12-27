@@ -1,0 +1,14 @@
+{
+  "experiment": "codex-094-pi05-full-process-diagnostic-card",
+  "protocol": "vla-diag-pi05-full-process-diagnostic-card-v1",
+  "input": "Codex-093 independent physical checker",
+  "scores": ["strict", "strict20", "relaxed", "weak"],
+  "candidate_score_eligible": false,
+  "boundaries": {
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false,
+    "physical_trials": 0,
+    "model_scores": 0,
+    "sealed_libero_object_7_9": "fail closed"
+  }
+}

@@ -1,0 +1,841 @@
+{
+  "card_sha256": "09f5ea6a9ac818b206375bae650eac3ca162f718fdf5b4a96aa5b4252cdc2c08",
+  "denominator": 24,
+  "experiment": "codex-094-pi05-full-process-diagnostic-card",
+  "identity": {
+    "conditions": [
+      "clean",
+      "perturbed"
+    ],
+    "experiment": "codex-063-v2-pi05-multisuite-full-process",
+    "model": "pi0.5",
+    "suites": [
+      "libero_10",
+      "libero_goal",
+      "libero_object",
+      "libero_spatial"
+    ]
+  },
+  "independent_gates": {
+    "bddl_goal_parser": true,
+    "candidate_score_eligible": false,
+    "finger_contact_monitor": true,
+    "pending": [
+      "attach condition receipt with hidden labels and paired-clean hash",
+      "run common Codex-090 normalizer / Codex-091 card admission",
+      "keep official success evidence-only"
+    ],
+    "status": "checker_complete_pending_common_admission",
+    "terminal_state_exact": true,
+    "terminal_state_exact_rows": 24
+  },
+  "model_scores": 0,
+  "official_evidence": {
+    "observed_success": {
+      "denominator": 24,
+      "rate": 1.0,
+      "recorded_rows": 24,
+      "successes": 24
+    },
+    "score_is_not_imported": true,
+    "source_admission_receipt": "Codex-063 admission_receipt.json"
+  },
+  "physical_trials": 0,
+  "protocol": "vla-diag-pi05-full-process-diagnostic-card-v1",
+  "rows": [
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 68
+      },
+      "goal_first": 246,
+      "paired_variant_id": "vd2_0beaf3afef7701d85820",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "clean:vd2_0beaf3afef7701d85820"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "wooden_cabinet_1",
+        "label": "target",
+        "step": 99
+      },
+      "goal_first": 124,
+      "paired_variant_id": "vd2_0e0370e4301f50356927",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "clean:vd2_0e0370e4301f50356927"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 143,
+      "paired_variant_id": "vd2_05b757abd2456392bd8c",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "clean:vd2_05b757abd2456392bd8c"
+    },
+    {
+      "condition": "clean",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 80
+      },
+      "goal_first": 105,
+      "paired_variant_id": "vd2_12c3d0f3b017acdb8157",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "clean:vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 106
+      },
+      "goal_first": 180,
+      "paired_variant_id": "vd2_05b757abd2456392bd8c",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_05b757abd2456392bd8c"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 142,
+      "paired_variant_id": "vd2_7bc9d3059854c40809b6",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_7bc9d3059854c40809b6"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 66
+      },
+      "goal_first": 151,
+      "paired_variant_id": "vd2_c544b66592d80cda7378",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_c544b66592d80cda7378"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 56
+      },
+      "goal_first": 155,
+      "paired_variant_id": "vd2_ddc90a79a7d45ebb6885",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_ddc90a79a7d45ebb6885"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "alphabet_soup_1",
+        "label": "target",
+        "step": 61
+      },
+      "goal_first": 143,
+      "paired_variant_id": "vd2_f66a3c503a572f717550",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "5ee436b2130483231adc67f06724399cc0a0d0c492910190c770b58e16aa2b84",
+      "suite": "libero_object",
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_f66a3c503a572f717550"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 65
+      },
+      "goal_first": 260,
+      "paired_variant_id": "vd2_0beaf3afef7701d85820",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_0beaf3afef7701d85820"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 78
+      },
+      "goal_first": 242,
+      "paired_variant_id": "vd2_2869faef7dc29e43609f",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_2869faef7dc29e43609f"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 84
+      },
+      "goal_first": 268,
+      "paired_variant_id": "vd2_566fb12d7eea61afe082",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_566fb12d7eea61afe082"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 60
+      },
+      "goal_first": 246,
+      "paired_variant_id": "vd2_dbcc562bb242c08b955b",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_dbcc562bb242c08b955b"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "flat_stove_1",
+        "label": "A",
+        "step": 68
+      },
+      "goal_first": 228,
+      "paired_variant_id": "vd2_dda64d0bda9eb1382206",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "302777dbbf44af435bd104fd6df2d27485c2610f20e1545dbe9230f6499d720e",
+      "suite": "libero_10",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_dda64d0bda9eb1382206"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 121,
+      "paired_variant_id": "vd2_0e0370e4301f50356927",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_0e0370e4301f50356927"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 114,
+      "paired_variant_id": "vd2_4c6a47fb48213b84b819",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_4c6a47fb48213b84b819"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 128,
+      "paired_variant_id": "vd2_88026de38bd59cf13349",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_88026de38bd59cf13349"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "wooden_cabinet_1",
+        "label": "target",
+        "step": 94
+      },
+      "goal_first": 122,
+      "paired_variant_id": "vd2_9af6b4385fa23afb358c",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_9af6b4385fa23afb358c"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": null,
+        "label": "none",
+        "step": null
+      },
+      "goal_first": 122,
+      "paired_variant_id": "vd2_a6e55758ddb19d4112e8",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "a83d78b185914d36e3c3cff1f49f335462d847908ae0523b9e82591c00ff294f",
+      "suite": "libero_goal",
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_a6e55758ddb19d4112e8"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 82
+      },
+      "goal_first": 111,
+      "paired_variant_id": "vd2_12c3d0f3b017acdb8157",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_12c3d0f3b017acdb8157"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 80
+      },
+      "goal_first": 106,
+      "paired_variant_id": "vd2_5ae21a2ec0c8004c870a",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_5ae21a2ec0c8004c870a"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 85
+      },
+      "goal_first": 109,
+      "paired_variant_id": "vd2_a67af48f3ed8516ed785",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_a67af48f3ed8516ed785"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 79
+      },
+      "goal_first": 116,
+      "paired_variant_id": "vd2_a88de86dd253194d6db8",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_a88de86dd253194d6db8"
+    },
+    {
+      "condition": "perturbed",
+      "first_grasp": {
+        "instance": "akita_black_bowl_1",
+        "label": "target",
+        "step": 91
+      },
+      "goal_first": 119,
+      "paired_variant_id": "vd2_c8a8e033e8f25cb6b62f",
+      "scores": {
+        "relaxed": false,
+        "strict": false,
+        "strict20": null,
+        "weak": true
+      },
+      "semantics_sha256": "064ff737d33e071b87675a6dab531c35b9af481b40936e89dcb90a4876c60588",
+      "suite": "libero_spatial",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "terminal_state_exact": true,
+      "variant_id": "vd2_c8a8e033e8f25cb6b62f"
+    }
+  ],
+  "score_boundary": {
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "vla_diag_score_emitted": false
+  },
+  "scores": {
+    "relaxed": {
+      "denominator": 24,
+      "rate": 0.0,
+      "state_counts": {
+        "False": 24
+      },
+      "status": "observed",
+      "successes": 0
+    },
+    "strict": {
+      "denominator": 24,
+      "rate": 0.0,
+      "state_counts": {
+        "False": 24
+      },
+      "status": "observed",
+      "successes": 0
+    },
+    "strict20": {
+      "denominator": 0,
+      "rate": null,
+      "state_counts": {
+        "None": 24
+      },
+      "status": "not_followed_or_unobserved",
+      "successes": null
+    },
+    "weak": {
+      "denominator": 24,
+      "rate": 1.0,
+      "state_counts": {
+        "True": 24
+      },
+      "status": "observed",
+      "successes": 24
+    }
+  },
+  "sealed_holdout_touched": false,
+  "source": {
+    "admission_receipt_present": true,
+    "checker_protocol": "vla-diag-pi05-independent-physical-checker-v1",
+    "checker_sha256": "087425ddbd680d6babcbc2a0c6ba49d55066200ae19edd7282543f0990ecfb11",
+    "official_observed_success_is_evidence_only": true
+  },
+  "stratified": {
+    "by_condition": {
+      "clean": {
+        "denominator": 4,
+        "relaxed": {
+          "denominator": 4,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 4
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 4,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 4
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 4
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 4,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 4
+          },
+          "status": "observed",
+          "successes": 4
+        }
+      },
+      "perturbed": {
+        "denominator": 20,
+        "relaxed": {
+          "denominator": 20,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 20
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 20,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 20
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 20
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 20,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 20
+          },
+          "status": "observed",
+          "successes": 20
+        }
+      }
+    },
+    "by_suite": {
+      "libero_10": {
+        "denominator": 6,
+        "relaxed": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 6
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 6,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 6
+          },
+          "status": "observed",
+          "successes": 6
+        }
+      },
+      "libero_goal": {
+        "denominator": 6,
+        "relaxed": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 6
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 6,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 6
+          },
+          "status": "observed",
+          "successes": 6
+        }
+      },
+      "libero_object": {
+        "denominator": 6,
+        "relaxed": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 6
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 6,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 6
+          },
+          "status": "observed",
+          "successes": 6
+        }
+      },
+      "libero_spatial": {
+        "denominator": 6,
+        "relaxed": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict": {
+          "denominator": 6,
+          "rate": 0.0,
+          "state_counts": {
+            "False": 6
+          },
+          "status": "observed",
+          "successes": 0
+        },
+        "strict20": {
+          "denominator": 0,
+          "rate": null,
+          "state_counts": {
+            "None": 6
+          },
+          "status": "not_followed_or_unobserved",
+          "successes": null
+        },
+        "weak": {
+          "denominator": 6,
+          "rate": 1.0,
+          "state_counts": {
+            "True": 6
+          },
+          "status": "observed",
+          "successes": 6
+        }
+      }
+    }
+  }
+}
