@@ -40,6 +40,7 @@ is `NA`, not 0%.
 | Can I change only the images and require a different action? | Same prompt, opposite release outcomes. Separate action bias, image and instruction switches, output validity, blank images and a privileged preview. | [123: visual switches and third-party scoring](../experiments/shared/codex-123-rua-visual-switch/README.md) |
 | Did a malformed answer hide a useful choice? | Optional white-box diagnostic, not a repair to the free-generation score. On identical inputs compare next-token A/B scores and button-balanced action margins. | [124: fixed button versus fixed action](../experiments/shared/codex-124-rua-choice-readout/README.md) |
 | Can a late, lost or duplicate reply move the robot twice? | Use a single host-side deadline. Distinguish confirmed ticks, unknown execution and physical steps left at hand-back. | [125: direct and delegated deadline checks](../experiments/shared/codex-125-rua-deadline-receipts/README.md) |
+| Would a wrong tool history change the decision? | Keep the current photos and goal fixed while changing the historical request. Also switch photos with the **same displayed log word**. | [126: command-history interventions](../experiments/shared/codex-126-rua-command-history/README.md) |
 
 These are related starts on **one** Atlas tabletop, not independent scenes.
 The live policy selects bounded tools; it is not running generated programs.

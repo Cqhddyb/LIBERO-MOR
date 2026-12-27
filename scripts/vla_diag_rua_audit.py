@@ -248,6 +248,10 @@ def main():
     import card125
     card125.display(card125.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-126-rua-command-history'))
+    import card126
+    card126.display(card126.check())
+
 
 if __name__ == '__main__':
     main()
