@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the thirteen panels relevant to a Hybrid fairness check.
+# Recount only the fourteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -63,6 +63,16 @@ compares a current reading with the same sensor's pre-release value. On
 choices with stale opening alone while the strict count stayed 25/32. When
 both channels are old, the normal and interrupted states give the worker
 identical inputs. A deterministic selector cannot distinguish them.
+
+**Distinguish a stale sensor from a misleading label.** Keep the images,
+reading and action request fixed. Compare an unknown sampling time with
+[the actual capture tick](../experiments/shared/codex-173-rua-opening-timestamp/README.md).
+Make the same comparison with a fresh sample. Never substitute the delivery
+tick for the capture tick. In these controls the 8B worker always delegated
+retraction, even for fresh samples, whereas it had passed 9/16 release pairs
+in the original fresh interface. The control prevents misattributing that
+difference to a delay. For new workers the [combined sensor audit](../scripts/vla_diag_rua_sensor_audit.py)
+asks each distinct question once across both panels.
 
 **Separate a correct name from a correct action.** On the eight transfer
 states where the 2B planner named the held object correctly in both orders,

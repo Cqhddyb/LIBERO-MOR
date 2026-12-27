@@ -188,6 +188,10 @@ def fairness():
     import card171
     card171.display(card171.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-173-rua-opening-timestamp'))
+    import card173
+    card173.display(card173.checked())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

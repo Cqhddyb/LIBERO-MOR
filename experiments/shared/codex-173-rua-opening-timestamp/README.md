@@ -77,3 +77,62 @@ worker: local process separation is not a security sandbox. `verify` checks
 packets and receipts, `score` rechecks a transcript, neither authenticates
 model weights. The process records choices on supplied states, not a new
 rollout, a timing test, or the probability of reaching these states unaided.
+
+## Registered results
+
+[Recount](card173.py) · [Pilot](pilot.json) · [Other 133 per worker](rest.json.gz) · [Diagnostic card](card.json)
+
+**The timestamp did not restore reliable recovery.** On 16 transfer pairs,
+showing `220` instead of `unknown` reduced the 2B model's unnecessary
+retries from six to one. It still retried just two of 16 blocked releases.
+Both of those pairs now had the right response on both sides (two gains,
+no losses). The 8B model chose `RETRACT` for **every** new question,
+including ones with a fresh reading. Its original fresh-input 9/16 should
+not be compared directly to the new 0/16 as an effect of sensor age: the
+interface also changed. Within the new interface there is no variation in
+its choices to explain.
+
+| Qwen3-VL-Instruct | Reading tick | Displayed time | Retry when empty /16 | Retry when blocked /16 | Both appropriate /16 | Selected strict /32 |
+|---|---:|---|---:|---:|---:|---:|
+| 2B | 240 | Original “current” | 4 | 0 | 0 | 16 |
+| 2B | 220 | Original “current” | 0 | 0 | 0 | 16 |
+| 2B | 240 | Unknown | 5 | 2 | 0 | 18 |
+| 2B | 240 | 240 | 3 | 0 | 0 | 16 |
+| 2B | 220 | Unknown | 6 | 2 | 0 | 18 |
+| 2B | 220 | 220 | 1 | 2 | 2 | 18 |
+| 8B | 240 | Original “current” | 0 | 9 | 9 | 25 |
+| 8B | 220 | Original “current” | 10 | 9 | 0 | 25 |
+| 8B | 240 | Unknown | 0 | 0 | 0 | 16 |
+| 8B | 240 | 240 | 0 | 0 | 0 | 16 |
+| 8B | 220 | Unknown | 0 | 0 | 0 | 16 |
+| 8B | 220 | 220 | 0 | 0 | 0 | 16 |
+
+All selected normal branches passed strict (16/16 in each row). Selected
+blocked branches succeeded exactly on retries. The tolerant counts were the
+same and no responses were invalid. In both fresh-sample controls the paired
+counts were unchanged by disclosure (zero gains or losses), although the 2B
+model lost two blocked successes. On blocked trials with unchanged displayed
+numbers, changing only `240` to `220` changed 2/16 answers for 2B and 0/16
+for 8B. A changed answer is not proof of temporal reasoning.
+
+Layout 0 is separate development data. Ordered as above, the 2B paired
+counts there are 0, 0, 0, 0, 1, 1 out of four; 8B has 1, 0, 0, 0, 0, 0.
+Transfer covers four other layouts of one object graph. We supplied the
+verified hand-backs; no planner had to reach them here. Neither repeated
+wordings nor selected existing outcomes are new autonomous trials.
+
+For each frozen CPU BF16 greedy worker we verified 60 distinct historical
+answers and issued 140 new questions (7 pilot + 133 remaining). Each used
+59,320 input tokens and 420 generated tokens for its new calls. No physical
+commands were issued. Check the public receipts without running a model:
+
+```sh
+python experiments/shared/codex-173-rua-opening-timestamp/card173.py
+python scripts/vla_diag_rua_audit.py --fairness
+```
+
+`card173.py --images "$WORK/tree40.zip"` also reconstructs the transmitted
+packets from the verified current images and historical opening records.
+The external union additionally needs the earlier images for the older
+camera-age contrasts. Never send hidden labels, simulator state or timestamps
+other than the registered disclosure to a worker.
