@@ -49,3 +49,10 @@ class Physical(unittest.TestCase):
         doc['rows'].reverse()
         with self.assertRaises(ValueError):
             b.judge(1,doc)
+
+    def test_receipts(self):
+        from card163 import archived
+        result=archived()
+        self.assertEqual(result['transfer']['eligible'],16)
+        self.assertEqual(result['dev']['eligible'],4)
+        self.assertEqual(result['new_policy_trials'],0)
