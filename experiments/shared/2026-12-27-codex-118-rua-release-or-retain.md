@@ -11,3 +11,7 @@
 
 - `5d9dbb6` 后，[物理复判清单](codex-118-rua-release-or-retain/motions.json) 解压前 LF SHA-256 `10edd7e50b1ad0c23c66292e2fdc3c6cdb5922788f7427fa3db248b4ab0af6e7`，六个不同的公开观察哈希。目标质心取 `xipos`，不把末拍闭爪信号当作拿住。末窗不接触其他物体指监测到的任一手指和非目标物体接触均不可出现。逐条核对 117 的请求、执行、前缀与全状态、过程摘要和目标双指接触。
 - [判定器](../../scripts/vla_diag_rua_intent.py) 与 [重放器](codex-118-rua-release-or-retain/replay118.py) 就绪，两版 Python 合成检查各 2/2、题单重建一致。CPU 可用，先 `--stop 1` 审核首对。
+
+## 2026-12-27T18:00:25+08:00 | Codex | 01b · 部署自检中断，补齐已提交依赖
+
+- `34f486d` 初始分发漏列 `scripts/vla_diag_rua_intent.py`，物理端 `--help` 导入失败，未进入模拟器、未派发题目。仅从同一提交补齐这一文件，先核对工作目录未创建和文件哈希，参数、题单、代码和预算不变；导入通过后仍从首对开始。
