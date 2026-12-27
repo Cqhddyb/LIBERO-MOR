@@ -24,6 +24,20 @@ through its own choices. It does not assign a new goal the old declaration.
 The text-and-aperture control passes every intent check without looking at
 images; use the separate sensory controls when investigating vision.
 
+## Require a change of action from the image, not the wording
+
+```sh
+python scripts/vla_diag_rua_held.py self-check
+python experiments/shared/codex-168-rua-held-object/card168.py
+```
+
+The [held-object probe](../experiments/shared/codex-168-rua-held-object/README.md)
+uses two workspaces and no tool history or opening. Match the same layout
+and receiver, change the package in hand, and require the correct answer on
+both images for exactly the same instruction. Compare identification, action
+selection and gray-image controls separately. Do not add these supplied
+states to autonomous task counts.
+
 ## Only routing and feedback
 
 ```sh

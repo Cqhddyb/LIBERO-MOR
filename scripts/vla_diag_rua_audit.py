@@ -172,6 +172,10 @@ def fairness():
     import card167
     card167.display(card167.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-168-rua-held-object'))
+    import card168
+    card168.display(card168.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
