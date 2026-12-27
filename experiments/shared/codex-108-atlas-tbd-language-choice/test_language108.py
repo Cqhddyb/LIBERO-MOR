@@ -66,3 +66,30 @@ class MatchedLanguage(unittest.TestCase):
             lang.paired([a,a])
         with self.assertRaises(ValueError):
             lang.paired([a,dict(a,calls=[dict(observation='c',packet='d')])])
+
+class SetValued(unittest.TestCase):
+    def test_order_response(self):
+        from card108 import order_response
+        pair = ['ap','bp']
+        self.assertEqual(order_response(pair,['ap'],['ap']),'same_choice')
+        self.assertEqual(order_response(pair,['ap'],['bp']),'first_both')
+        self.assertEqual(order_response(pair,['bp'],['ap']),'last_both')
+        self.assertEqual(order_response(pair,[],['ap']),'no_unique_pair')
+        self.assertEqual(order_response(pair,pair,['ap']),'no_unique_pair')
+        with self.assertRaises(ValueError):
+            order_response(pair,['br'],['ap'])
+
+    def test_no_unique_is_na(self):
+        from card108 import choices
+        rows = []
+        for j in lang.jobs('development'):
+            if j['mode']=='ambiguous_destination':
+                t = lang.trial(j)
+                rows.append(dict(job=j,actions=np.zeros((280,7)),calls=[dict(observation='ok')],
+                            physical=dict(endpoint=lang.terminal_readout([[0]*4]*10,t.language))))
+        result = choices(rows)
+        self.assertIsNone(result['same']['rate'])
+        self.assertEqual(result['compatible']['rate'],0)
+        self.assertEqual(result['unique_pairs']['denominator'],2)
+        with self.assertRaises(ValueError):
+            choices(rows[:-1])
