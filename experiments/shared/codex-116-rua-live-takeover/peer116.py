@@ -64,7 +64,7 @@ def validate_route(case, item):
     return direct
 
 
-def rollout(case, env, plans, ask, folder, renderer):
+def rollout(case, env, plans, ask, folder, renderer, *, capture_handover=False):
     t = case.trial
     target = live.bank.inst(t.scene.assignments(t.goal)[0][0])
     states, requests, commands, codes = [],[],[],[]
@@ -120,6 +120,12 @@ def rollout(case, env, plans, ask, folder, renderer):
         rgb = np.stack([host.read(c,frame=tick,profile='public') for c in sensor.CAMERAS])
         packet = wire.pack(case.meta(history,feedback['gripper']),rgb)
         packets.append(packet)
+        if capture_handover and stage==2:
+            # Evaluator-only fixture reconstruction. No planner sees these checks or the replay key.
+            need(len(states)==host.tick==240 and host.remaining==40 and interrupted, 'wrong handover')
+            return packet,dict(prefix=[command_hash(commands),sha(encode(states))],
+                               target_mask=rec.fingers[-1].get(target,0),grants=host.events,
+                               captures=frames.captures,requests=frames.requests)
         if stage==3:
             start = time.perf_counter_ns()
             reply = ask(packet)
