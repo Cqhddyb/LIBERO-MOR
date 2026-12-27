@@ -271,6 +271,11 @@ terminal success flipped. Record the original request, the transmitted action
 and the command applied after any fault separately. Equal scores alone do not
 establish faithful transport.
 
+Check sensor age independently of speed. `python scripts/vla_diag_rua_sensor_age.py self-check`
+uses a worker that only reads the displayed opening. The [sensor-age guide](../experiments/shared/codex-171-rua-handoff-freshness/README.md)
+shows how to reject stale deliveries, use a registered delay for one channel,
+and score your own worker with and without a current view of the release.
+
 For deadline-limited tests, create a [CommandWindow](../scripts/vla_diag_rua_deadline.py)
 before the first read, issue one ticket per action block and recover missing
 acknowledgements with `status`, not another command. Check `availability()`;

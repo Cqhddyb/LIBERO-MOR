@@ -184,6 +184,10 @@ def fairness():
     import card170
     card170.display(card170.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-171-rua-handoff-freshness'))
+    import card171
+    card171.display(card171.checked())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

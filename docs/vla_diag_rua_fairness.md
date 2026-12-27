@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twelve panels relevant to a Hybrid fairness check.
+# Recount only the thirteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -52,6 +52,17 @@ information and keep the terminal judge independent of the planner. For a
 visual check use [the same words with different packages](../experiments/shared/codex-168-rua-held-object/README.md)
 and require both responses to be correct. The [visual cue control](../experiments/shared/codex-169-rua-object-prototypes/README.md)
 gets four labelled examples. Report it separately from unassisted choices.
+
+**Check when each observation was captured.** A fast cache hit can still
+return the wrong observation. Bind each camera and the gripper reading to
+the episode, access profile and actual physical tick **before** caching.
+Use [the freshness check](../scripts/vla_diag_rua_freshness.py) on delivery.
+The [hand-back panel](../experiments/shared/codex-171-rua-handoff-freshness/README.md)
+compares a current reading with the same sensor's pre-release value. On
+16 transfer pairs the 8B worker went from 9/16 to 0/16 correct paired
+choices with stale opening alone while the strict count stayed 25/32. When
+both channels are old, the normal and interrupted states give the worker
+identical inputs. A deterministic selector cannot distinguish them.
 
 **Separate a correct name from a correct action.** On the eight transfer
 states where the 2B planner named the held object correctly in both orders,

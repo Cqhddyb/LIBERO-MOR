@@ -40,6 +40,8 @@ def sensors(case):
 
 
 def select(case, values, arm, images=None):
+    # Reject a view bound to a different route before constructing any stamps.
+    need(encode(values) == encode(sensors(case)[1]), 'readings not from the registered trajectory')
     rgb_age, opening_age = AGES[arm]
     pair = values[240-rgb_age]
     fingers = values[240-opening_age]
