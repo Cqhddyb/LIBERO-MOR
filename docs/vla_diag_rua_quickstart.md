@@ -5,6 +5,19 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+## Run one selector on the hand-back panel
+
+```sh
+python scripts/vla_diag_rua_selector.py self-check
+```
+
+This uses a fixed button, not a model. For your own stateless two-image worker,
+[export, answer and score 136 distinct questions](../experiments/shared/codex-127-rua-handback-suite/README.md)
+from six verified states. The scorecard separates a button preference, always
+holding the package, reliance on tool history and correct decisions when only
+the camera images change. Eight privileged preview questions are excluded.
+For continuous commands, use the separate host checks below.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:

@@ -1,8 +1,8 @@
 """RUA Hand-back 136: prepare data-only inputs or score a complete stateless selector.
 
-Evaluator code, not an agent library. No model, simulator, or prior model
-answers are loaded to score a submission. Do not share the evaluator with the
-worker. These are related, supplied handovers, not autonomous trials.
+Evaluator code, not an agent library. No inference or simulation. Published
+logs bind the supplied states, not the submitted choices. Do not expose the
+evaluator to a worker. These are related handovers, not autonomous trials.
 """
 from __future__ import annotations
 
@@ -45,7 +45,6 @@ class Roster:
         need(not any(j['request'] in self.entries for j in self.visual['jobs'] if j['kind']=='preview'),
              'privileged prompt in public roster')
         self.pin = sha(encode(dict(schema=VERSION,keys=list(self.entries),sources=[explicit.PIN,base.PANEL,history.PANEL])))
-
         need(self.pin==PIN, 'selector roster changed')
 
     def question(self,key,packets):
