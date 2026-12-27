@@ -230,6 +230,12 @@ def main():
     import card119
     card119.display(card119.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-122-rua-rebuild-interface'))
+    import score122
+    for name, card in score122.reference_cards().items():
+        print('122 |', name, '| single', display(card['single']), '| both orders', display(card['both_orders']),
+              '| all four', display(card['all_four']), '| supplied states; not visual grounding')
+
 
 if __name__ == '__main__':
     main()

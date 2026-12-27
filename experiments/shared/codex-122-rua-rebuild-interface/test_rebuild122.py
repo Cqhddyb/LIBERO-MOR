@@ -45,3 +45,21 @@ class Submission(unittest.TestCase):
                                      'A: Raise the hand.\nB: Open the fingers.'),'B')
         with self.assertRaises(ValueError):
             a.predict(dict(rgb='',text='',answer='A'),'text')
+
+    def test_published_controls(self):
+        import score122 as s
+        answers = s.reference_cards()
+        for mode,n in [('first',(12,0,0)),('text',(24,12,6))]:
+            card = answers[mode]
+            keys = ('single','both_orders','all_four')
+            self.assertEqual(tuple(card[k]['d'] for k in keys),(24,12,6))
+            self.assertEqual(tuple(card[k]['n'] for k in keys),n)
+
+    def test_answer_parser_rejects_duplicate_json_keys(self):
+        import score122 as s
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = s.Path(tmp)/'test.jsonl'
+            path.write_bytes(b'{"question":"q","answer":"A","answer":"B"}\n')
+            with self.assertRaises(ValueError):
+                s.read_submission(path)

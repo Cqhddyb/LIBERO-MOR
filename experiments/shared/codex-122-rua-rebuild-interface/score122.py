@@ -57,6 +57,21 @@ def read_submission(path):
     return [json.loads(line,object_pairs_hook=fields) for line in path.read_bytes().splitlines()]
 
 
+CONTROLS = {
+    'first': '1863350d1466a57837ade91a1ac3f0e7c9947c40054d0f645c0030b0ed2840e2',
+    'text': '3cab9bcbab6cb98b3aea4ddf27574e7581a76ea906ad07e2aa0263570fb3a51f',
+}
+
+
+def reference_cards():
+    results = {}
+    for name,pin in CONTROLS.items():
+        path = HERE/(name+'.jsonl')
+        need(sha(path.read_bytes().replace(b'\r\n',b'\n'))==pin, 'changed reference choices')
+        results[name] = score(read_submission(path))
+    return results
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
