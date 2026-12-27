@@ -104,7 +104,12 @@ def batches(pool, root, group, replay):
     return list(zip(*(task.result() for task in launched), strict=True))
 
 
+STOP_REASON = '156 permanently closed after a physics warning; use check156.py, not a new dispatch'
+
+
 def run(root, pilot, pin):
+    if STOP_REASON:
+        raise RuntimeError(STOP_REASON)
     c.locked()
     if pilot:
         need(pin is None, 'pilot does not use a release pin')

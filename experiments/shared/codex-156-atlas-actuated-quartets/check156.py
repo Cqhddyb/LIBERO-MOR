@@ -147,9 +147,9 @@ if __name__ == '__main__':
     if args.freeze:
         save(HERE/'plan.json', schedule())
         print(sha(encode(locked())))
-    else:
-        rows = read(HERE/'pilot.json')
-        if not args.pilot:
-            rows.extend(read(HERE/'rest.json'))
-        doc = report(rows, pilot=args.pilot)
+    elif args.pilot:
+        doc = report(read(HERE/'pilot.json'), pilot=True)
         print(doc['rows_sha256'], doc['by_arm'], doc['sets'])
+    else:
+        from stopped156 import display
+        display()
