@@ -196,6 +196,10 @@ def fairness():
     import card175
     card175.display(card175.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-176-rua-tray-hybrid'))
+    import card176
+    card176.display(card176.checked())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

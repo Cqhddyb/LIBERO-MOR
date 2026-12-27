@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the fifteen panels relevant to a Hybrid fairness check.
+# Recount only the sixteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -45,6 +45,21 @@ thin-package detector enabled the other 16, which also succeeded. There was no
 measured improvement to the original motions. Report availability and confirmed
 success among executed routes separately. The [route counter](../scripts/vla_diag_rua_skill_coverage.py)
 requires one entry per registered route, including unavailable and unverified entries.
+
+## When the planner says it failed
+
+In the [two-room live panel](../experiments/shared/codex-176-rua-tray-hybrid/README.md),
+the planner chose the updated destination in all 64 transfer episodes. It
+succeeded physically in 45 and reported `DONE` in 10. All 27 successful
+switches were declared `FAILED`. The normal and interrupted trials also
+show why a hand-back alone cannot certify a recovery: every grant returned,
+but only 17 of 28 eligible pairs received the appropriate action on both sides.
+
+Use the [matched reporting check](../scripts/vla_diag_rua_destination_pair.py)
+when both destination variants share a verified pickup prefix. Keep all
+physical outcomes in the absolute table. Condition the declaration contrast
+on two correct routes and two verified successes, retain invalid answers, and
+report the size of that subset. An empty opportunity is not a zero score.
 
 ## What to put on a diagnostic card
 
