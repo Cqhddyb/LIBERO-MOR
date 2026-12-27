@@ -98,3 +98,49 @@ class Platform(unittest.TestCase):
                 sides[1]['rgb']['agentview'] = '1'*64
             with self.assertRaises(ValueError):
                 layer.changes(plan,base,other)
+
+class Recount(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import card121 as c
+        cls.c = c
+        cls.plan,cls.proof = c.reference()
+        cls.docs = c.read(c.HERE/'pilot.json')
+
+    def test_pilot_cannot_substitute_for_missing_shards(self):
+        result = self.c.combine(self.plan,self.proof,{-1:self.docs})
+        self.assertEqual(result['measured'],2)
+        self.assertEqual(len(result['pending']),176)
+        self.assertNotIn(80,result['pending'])
+        self.assertNotIn(81,result['pending'])
+        self.assertIsNone(result['scores'])
+        self.assertFalse(result['complete'])
+        for bad in (self.docs[::-1],self.docs[:1],self.docs*2):
+            with self.assertRaises(ValueError):
+                self.c.combine(self.plan,self.proof,{-1:bad})
+
+    def test_reference_pair_alignment_and_clock(self):
+        docs = self.c.partition(self.plan,self.proof,-1,self.docs)
+        part = self.c.measure(self.plan,self.proof,docs)
+        self.assertEqual((part['steps'],part['policy_calls']),(1120,94))
+        self.assertEqual(part['dual']['components']['ever']['d'],4)
+        self.assertEqual(part['dual']['pairs']['both_strict']['d'],1)
+        self.assertEqual(part['clocks']['exclusive_boundary']['n'],2)
+        self.assertAlmostEqual(part['clocks']['exclusive_boundary']['sim_s'],56)
+        self.assertIsNone(part['clocks']['shared_boundary']['sim_s'])
+        self.assertEqual(part['events']['strict20']['d'],part['events']['followed']['n'])
+        self.assertEqual(part['events']['ever_strict']['n'],part['events']['endpoint_strict_loss']['d'])
+
+    def test_wrong_profile_or_retimed_detection(self):
+        import layer121
+        for field,x in [('profile',layer121.ORIGINAL),('admission','a'*64)]:
+            with self.assertRaises(ValueError):
+                self.c.read_receipt(self.plan,self.proof,0,dict(self.docs[0],**{field:x}),self.c.RESPONSE)
+        row = deepcopy(self.docs[0])
+        row['result']['online']['clock']['full']['blocked_s'] = 0.0
+        with self.assertRaises(ValueError):
+            self.c.read_receipt(self.plan,self.proof,0,row,self.c.RESPONSE)
+        bad = deepcopy(self.docs[0]['result'])
+        bad['physical']['process']['quality']['first_pass'] = not bad['physical']['process']['quality']['first_pass']
+        with self.assertRaises(ValueError):
+            self.c.validate_events(bad)
