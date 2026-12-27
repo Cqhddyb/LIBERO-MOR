@@ -84,6 +84,14 @@ The two-episode example's rebound request passed 20 further strict steps and sti
 - `diagnostics.binding` separates first grasp (target, paired object, other, none) from strict completion, with **all** quartets and a conditional subset where both original instructions succeeded. Use common IDs for cross-policy comparisons. `NC`, untested and zero are different. `training_exposure` and `architecture_limitation` remain unverified: [why the same signature can have two causes](../experiments/shared/codex-029-user-benchmark/README.md).
 - [Full external SmolVLA example](../experiments/shared/codex-030-benchmark-execution/external_card.md): all 560 requests passed the CPU replay check. This does **not** mean 560 task successes. Clean strict was 53/100: 16/20 tasks passed at least one of five starts; only 3/20 passed all five. On the same 40 starts, clean and offset proprioception both scored 21/40, yet seven successes were lost and seven gained. The [recount](../experiments/shared/codex-030-benchmark-execution/README.md) verifies the joint counts from compact columns; it does not repeat physics. This is a self-service test of a real checkpoint, not an independent team replication, a new leaderboard entry, Gate 0.3, a blind test or a Pace run.
 
+### Was the object a training target or just visible?
+
+A model score cannot answer that question. With a complete, audited adaptation
+stream, use the [three-way rotation protocol](../experiments/shared/codex-152-target-rotation/PROTOCOL.md)
+to verify sampled camera inputs, compare two requests on one reset and compare
+the same request across three supervision conditions. This optional development
+check does not label the original backbone as zero-shot or change the Core card.
+
 ### Does the first grasp follow both requests?
 
 ```sh
