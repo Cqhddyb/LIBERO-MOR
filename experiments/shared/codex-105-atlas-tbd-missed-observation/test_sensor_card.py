@@ -47,3 +47,16 @@ class TestPanel(unittest.TestCase):
             if issue=='effect': r['effect']['max_abs_first_chunk']=23
             with self.subTest(issue=issue),self.assertRaises(ValueError):
                 s.validate('development',rows)
+
+    def test_complete_shared_panel_and_receiver_contact(self):
+        d=s.recount()
+        p=d['panels']['combined']
+        self.assertEqual(p['common_indices'],list(range(20)))
+        self.assertEqual((d['new_cpu_replays'],d['new_lockstep_cost']['requests']),(60,1440))
+        lost=[r for r in d['dispatch'] if r['clean']['strict'] and not r['perturbed']['strict']]
+        self.assertEqual([(r['init'],r['goal']) for r in lost],[(0,'ar')]*3)
+        rows=s.read(s.HERE/'other_starts.json.gz')
+        for r,ticks in zip(lost,(1,10,9),strict=True):
+            proc=rows[r['slot']-12]['physical']['process']
+            self.assertEqual(proc['terminal']['terminal_contact_steps'],{'basket_1':ticks})
+            self.assertTrue(proc['quality']['tolerant'])
