@@ -64,3 +64,49 @@ checks the actual states. `*.partial` is never treated as evidence.
 On H20-96-3 the first spatial and goal processes disappeared after 1 and 0
 finalized rows, respectively (no Python traceback). Retain the spatial clean
 trace; no change to pairing, policy, action, horizon or score.
+## Completed physical audit (Codex 096, 2026-12-27)
+
+All 84 live rollouts were finalized on H20-96-3. The first `libero_10`
+worker disappeared before finalizing any row. After EGL aborts including a
+`mjr_readPixels` traceback, retries disabled GL threaded optimizations, did not
+change the renderer sample count, and skipped every finalized trial. Each suite
+has 21 full CPU/no-render replays; all 27,720 sampled states match the GPU-run
+simulator digests (`qpos/qvel/ctrl/act`); clocks agree to 1 µs. The checker
+parses goal atoms and invokes the environment's predicate primitives; it is
+independent of the recorded success bit, **not** a second simulator or a second
+implementation of the primitives. Arena receivers are resolved from the BDDL
+region's declared owner, not an object-name prefix. Only the final unified
+checker receipts are included. No resampling of completed rollouts.
+
+After rollout, before aggregating scores, a stricter **input-only QC** was added:
+quarantine any source block spanning multiple worker receipts. Spatial task
+0 has equal settled physics and policy seeds but **different initial hashes for
+both cameras** across the original clean, first retry and later worker. Two
+actuator arms even start with different proposed actions than clean. Exclude
+all seven rows of this block (including its clean reference); do not attribute
+this discrepancy to any particular driver setting. An independent three
+`ambiguous_instruction` rows (spatial 1, object 1/2) delivered unchanged prompts.
+All ten remain in the archive but are invalid, not failures. Thus 96 slots =
+74 scored + 10 invalid + 12 NC. No extra clean was selected by outcome.
+Dynamics is static and active during settling: use the same source file/index
+and seed, not the same settled pose. For usable actuator pairs require identical
+first commands but different post-step states in addition to the application
+hook and action replay. This is **not** a measurement of joint tracking error.
+
+```bash
+D=experiments/shared/codex-096-pi05-fixed-horizon-paired
+python "$D/audit_fixed.py"                 # hashes, assets, clocks, replay receipts, pairs
+python -m unittest discover -s "$D" -p 'test_*.py'
+# To rerun MuJoCo, from the provisioned stack with repo root on PYTHONPATH:
+CUDA_VISIBLE_DEVICES='' MUJOCO_GL=disable python "$D/audit_fixed.py" --physical
+```
+
+`replay_fixed.py --run RAW --out FRESH --suite SUITE` generated each CPU
+receipt. `archive_fixed.py` converts the pinned private transport tar to the
+public evidence directory. All 168 compressed trial and replay files are
+unchanged. `index.json` retains the original runtime digests as lookup keys;
+the absolute prefix of one path per runtime is redacted, so recomputing those
+original runtime digests requires the private archive. The **public** index has
+its own pinned digest. A local default audit checks the saved receipts; it
+does not rerun simulation. `--physical` checks fresh replay against each saved
+receipt, using the installed CPU physics stack. No checkpoint download needed.
