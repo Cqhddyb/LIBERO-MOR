@@ -19,6 +19,15 @@ class Quarantine(unittest.TestCase):
             self.assertRaises(ValueError,s.incident,rows+[mock(34)])
             self.assertRaises(ValueError,s.incident,rows[::-1])
 
+    def test_both_orders_quarantined(self):
+        first = s.read(s.r.HERE/'incident.json')
+        second = s.second_incident(first)
+        self.assertEqual(second,s.read(s.r.HERE/'incident35.json'))
+        self.assertEqual(second['untouched'],list(range(36,48)))
+        self.assertEqual(len(set(second['starts'])),4)
+        self.assertIsNone(second['model_outcome'])
+        self.assertRaises(ValueError,s.second_incident,dict(first,slot=35))
+
     def test_busy_prefix_rejected(self):
         rows = [mock(i) for i in range(34)]
         rows[-1]['exclusive'] = False
