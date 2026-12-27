@@ -135,6 +135,11 @@ The [physical qualification](../experiments/shared/codex-156-atlas-actuated-quar
 stopped on a simulator warning. The synthetic check makes **no claim** about
 transport of real fixture tapes, long-task success or inference speed.
 
+For a **new** physical comparison, [screen initial geometry](../experiments/shared/codex-159-atlas-workspace-geometry/README.md)
+before dispatch. Matching seeds and initial joint values did not match the
+robot-relative goal locations across work surfaces. None of the eight new
+triples passed the stricter signed-contact test. No policy failure follows.
+
 ## Recount published results locally
 
 From the repository root with Python 3.10+, NumPy and Pillow:
