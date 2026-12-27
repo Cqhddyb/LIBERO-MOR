@@ -92,6 +92,14 @@ to verify sampled camera inputs, compare two requests on one reset and compare
 the same request across three supervision conditions. This optional development
 check does not label the original backbone as zero-shot or change the Core card.
 
+If supervised examples themselves fail, **stop before claiming OOD**.
+[Check the training and action codec](../experiments/shared/codex-161-fit-contract/README.md),
+[score commands on teacher observations](../experiments/shared/codex-162-fit-actions/README.md),
+then [align predictions around gripper switches](../experiments/shared/codex-165-switch-refresh/README.md).
+The last probe tests one-tick finger delay at fixed cameras, output slots and
+noise. Changes in continuous commands need not change the sign score, and a
+correct sign is not a successful grasp.
+
 ### Does the first grasp follow both requests?
 
 ```sh
