@@ -127,7 +127,8 @@ is `NA`, not 0%.
 | Can a late, lost or duplicate reply move the robot twice? | Use a single host-side deadline. Distinguish confirmed ticks, unknown execution and physical steps left at hand-back. | [125: direct and delegated deadline checks](../experiments/shared/codex-125-rua-deadline-receipts/README.md) |
 | Would a wrong tool history change the decision? | Keep the current photos and goal fixed while changing the historical request. Also switch photos with the **same displayed log word**. | [126: command-history interventions](../experiments/shared/codex-126-rua-command-history/README.md) |
 
-These are related starts on **one** Atlas tabletop, not independent scenes.
+The early online panels use related starts on **one** Atlas tabletop; the
+later living-room controls use a separate workspace. Do not pool them.
 The live policy selects bounded tools; it is not running generated programs.
 The robot executes fixed-length chunks. The simulator pauses for inference,
 so the recorded waiting times are not a real-time deployment score.
@@ -159,6 +160,14 @@ before the first read, issue one ticket per action block and recover missing
 acknowledgements with `status`, not another command. Check `availability()`;
 physical steps can remain after the shared wall budget is spent. See the
 [controlled CPU comparison and minimal adapter](../experiments/shared/codex-125-rua-deadline-receipts/README.md).
+
+If the protocol permits a final observation, use `read_final` after the last
+confirmed tick. It does **not** restore write permission or reset the timer.
+Apply camera interventions before serving a cached frame and log requests,
+captures, delivery and clock expiry separately. In the [14-second camera
+control](../experiments/shared/codex-147-rua-camera-budget/README.md), caching
+reduced the median paired wall cost by 49.0% on transfer, with **no change**
+in timeouts. This compares host workloads, not inference or model scores.
 
 ### Measure the decision to take over
 

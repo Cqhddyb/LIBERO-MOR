@@ -299,6 +299,10 @@ def main():
     import card142
     card142.display(card142.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-147-rua-camera-budget'))
+    import card147
+    card147.display(card147.check())
+
 
 if __name__ == '__main__':
     main()
