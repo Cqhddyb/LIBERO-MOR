@@ -68,5 +68,37 @@ class ReceiptAnalysis(unittest.TestCase):
         self.assertRaises(ValueError,c.split,range(4),observations,groups)
 
 
+class FrozenTransport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.card = c.check()
+
+    def test_paired_outcomes_not_just_means(self):
+        self.assertEqual(self.card['ledger'],'0deeea44b57c724784f252c9555aebdb30f1d20955fcf0247520a647b50bc786')
+        self.assertEqual((self.card['continuous_reused'],self.card['calibration_replays'],
+                          self.card['precision_replays'],self.card['new_agent_calls']),(80,4,160,0))
+        for split,n in [('dev',4),('transfer',16)]:
+            block = self.card[split]
+            self.assertEqual((block['routes'],block['paths']),(n,4*n))
+            for held in block['target_held_once_per_route_and_condition'].values():
+                self.assertEqual(held,dict(normal=0,blocked=n))
+            for condition,arms in block['by_condition'].items():
+                count = 0 if condition=='blocked_retract' else n
+                for metrics in arms.values():
+                    for event,expected in [('strict',count),('tolerant',count),('grasp',n),('other_run3',0)]:
+                        self.assertEqual(metrics[event],dict(n=n,before=expected,after=expected,lost=0,gained=0))
+
+    def test_nontrivial_error_and_closed_loop_response(self):
+        for split,n in [('dev',16),('transfer',64)]:
+            modes = self.card[split]['transport']
+            for m,v in modes.items():
+                self.assertEqual((v['grants'],v['actionable_returns'],v['ticks']),(3*n,2*n,280*n))
+                self.assertEqual(v['state_stream_changed'],n)
+                self.assertEqual(v['servo_differs_from_continuous'],n)
+                self.assertEqual(v['changed_ticks'],270*n)
+                self.assertTrue(0 < v['rmse'] < v['max_abs'] <= .5/c.SCALES[m]+1e-7)
+            self.assertGreater(modes['q7']['rmse'],modes['q127']['rmse'])
+
+
 if __name__=='__main__':
     unittest.main()

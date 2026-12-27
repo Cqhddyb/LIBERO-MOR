@@ -295,6 +295,10 @@ def main():
     for name,report in check141.audited().items():
         print('141 |',name,'| transport fixture or rule, no new inference |',report['accounting'])
 
+    sys.path.insert(0, str(SHARED / 'codex-142-rua-command-fidelity'))
+    import card142
+    card142.display(card142.check())
+
 
 if __name__ == '__main__':
     main()
