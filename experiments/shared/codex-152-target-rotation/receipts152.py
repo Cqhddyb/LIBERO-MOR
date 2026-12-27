@@ -1,4 +1,5 @@
 """Audit matched, non-restarted runs. Raw histories and weight files stay with the runner."""
+import math
 from statistics import mean
 
 import protocol152 as p
@@ -19,10 +20,15 @@ def gates():
     return docs
 
 
+# Executing host recomputed rate(i) bit-exactly at all steps. libm cos is not bit-portable.
+EXECUTED_RATES = '34725fc0be5e7972dbb739fe13771b1ac6499d67d9ca92a013db289f36529226'
+
+
 def history(rows,doc):
     require(len(rows)==p.STEPS and p.digest(rows)==doc['history_digest'],'changed training history')
+    require(p.digest([r[3] for r in rows])==EXECUTED_RATES,'unexpected executed rates')
     for i,(step,loss,norm,rate) in enumerate(rows,1):
-        require(i==step and rate==p.rate(i) and p.numbers([loss,norm],2) and norm>0,'invalid step')
+        require(i==step and abs(rate-p.rate(i))<=4*math.ulp(p.rate(i)) and p.numbers([loss,norm],2) and norm>0,'invalid step')
 
 
 def verify(docs):

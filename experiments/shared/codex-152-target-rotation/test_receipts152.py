@@ -24,7 +24,8 @@ class ActualInputs(unittest.TestCase):
                 self.assertRaises(ValueError,p.verify_gate,r,h)
 
     def test_schedule(self):
-        rows = [[i,1.,2.,p.rate(i)] for i in range(1,301)]
+        rates = p.read(p.HERE/'rates.json')
+        rows = [[i,1.,2.,rate] for i,rate in enumerate(rates,1)]
         a.history(rows,dict(history_digest=p.digest(rows)))
         rows[200][-1] = p.rate(1)
         self.assertRaises(ValueError,a.history,rows,dict(history_digest=p.digest(rows)))
