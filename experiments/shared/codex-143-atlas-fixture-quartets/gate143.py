@@ -172,8 +172,8 @@ def digest(v):
     return isinstance(v,str) and bool(re.fullmatch('[0-9a-f]{64}',v))
 
 
-def cpu_failures(index,cpu):
-    s,pair = panels()[index]
+def cpu_failures(index,cpu,*,panel=None):
+    s,pair = panel if panel is not None else panels()[index]
     need(set(cpu)=={'index','handover','passive'} and cpu['index']==index,'wrong CPU group')
     why = set()
     baseline = None
@@ -194,8 +194,9 @@ def cpu_failures(index,cpu):
     return sorted(why)
 
 
-def reasons(index,cpu,gpu):
-    fail = cpu_failures(index,cpu)
+def reasons(index,cpu,gpu,*,panel=None):
+    panel = panel if panel is not None else panels()[index]
+    fail = cpu_failures(index,cpu,panel=panel)
     if fail:
         need(gpu is None,'excluded start was rendered')
         return fail
@@ -213,7 +214,7 @@ def reasons(index,cpu,gpu):
             fail.append('camera_setup')
         if encode(view)!=encode(gpu[0]['view']):
             fail.append('image_mismatch')
-        for op in panels()[index][1]:
+        for op in panel[1]:
             if not pix[art.axis(op)]:
                 fail.append('invisible_'+op)
     return sorted(set(fail))
@@ -233,9 +234,12 @@ def report(rows,*,pilot=False):
                 eligible_requests=4*len(eligible),policy_calls=0)
 
 
-def measure(root,phase,gpu,pin):
+def measure(root,phase,gpu,pin,*,study=None):
+    # Geometry variants provide their own signed roster, observation and scoring.
+    # The runner, asset checks, neutral control and release sequence are common.
+    study = study if study is not None else sys.modules[__name__]
     pilot = phase=='pilot'
-    locked()
+    study.locked()
     assets()
     mode = 'cpu' if gpu is None else 'egl'
     stage = root/(phase+'-'+mode)
@@ -244,7 +248,7 @@ def measure(root,phase,gpu,pin):
         rows = []
     else:
         prev = read(root/'pilot.json')
-        need(pin==sha(encode(prev)) and encode(prev)==encode(report(prev['rows'],pilot=True)),'unverified pilot')
+        need(pin==sha(encode(prev)) and encode(prev)==encode(study.report(prev['rows'],pilot=True)),'unverified pilot')
         rows = prev['rows']
     ids = range(1) if pilot else range(1,12)
     if gpu is not None:
@@ -255,19 +259,20 @@ def measure(root,phase,gpu,pin):
     with (nullcontext() if gpu is None else cam.exclusive_device(gpu)) as egl:
         collected = []
         for i in ids:
-            s,pair = panels()[i]
+            s,pair = study.panels()[i]
             folder = stage/str(i)
             folder.mkdir()
+            why = []
             if gpu is not None:
                 cpu = controls[i-ids.start]
                 need(cpu==read(root/(phase+'-cpu')/str(i)/'receipt.json'),'changed CPU gate')
-                why = cpu_failures(i,cpu)
+                why = study.cpu_failures(i,cpu)
             results = []
             if gpu is None or not why:
                 for k,actions in enumerate(requests(pair)):
                     slot = folder/str(k)
                     slot.mkdir()
-                    env,record = reset(s,actions,slot,egl)
+                    env,record = study.reset(s,actions,slot,egl)
                     try:
                         if k==0 and gpu is None:
                             neutral = passive(env,pair,record['state']['joints'])
@@ -277,18 +282,18 @@ def measure(root,phase,gpu,pin):
                     results.append(record)
             if gpu is None:
                 receipt = dict(index=i,handover=results,passive=neutral)
-                why = cpu_failures(i,receipt)
+                why = study.cpu_failures(i,receipt)
                 collected.append(receipt)
             else:
                 receipt = dict(cpu=cpu,gpu=results or None)
-                why = reasons(i,cpu,receipt['gpu'])
+                why = study.reasons(i,cpu,receipt['gpu'])
                 rows.append(receipt)
             save(folder/'receipt.json',receipt)
             print(mode,i,s.id,why,flush=True)
     if gpu is None:
         save(stage/'controls.json',collected)
     else:
-        save(root/('pilot.json' if pilot else 'admission.json'),report(rows,pilot=pilot))
+        save(root/('pilot.json' if pilot else 'admission.json'),study.report(rows,pilot=pilot))
 
 
 def verify(path,*,pilot=False):
