@@ -11,7 +11,7 @@ import design162 as d
 from design162 import c, p, digest, encode, require
 import vla_diag_switch_refresh as score
 
-VERSION = 'switch-refresh-v1'
+VERSION = 'switch-refresh-v2'
 EDGES = {'close':(61,65),'open':(181,187)}
 PINS = ('5b663f75fe23586d8e7eac063185d509f0b9170a59dcd40420ad67e684b43ccf',
         '474b4ee6dd37cac7296f41fbdd86f016bfcdbec816638d8db51255ace7835348')

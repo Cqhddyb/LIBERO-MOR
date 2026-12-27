@@ -53,3 +53,17 @@ class Switch(unittest.TestCase):
                 self.assertNotIn(s,x.d.STARTS)
                 self.assertNotIn(s+1,x.d.STARTS)
                 self.assertLessEqual(s+4,q+10)
+
+    def test_noise_log_uses_digest_bytes(self):
+        from hashlib import sha256
+        from run165 import stream_pins
+        raw={61:b'a',181:b'b'}
+        stream=sha256()
+        calls={}
+        for t,v in raw.items():
+            entry=sha256(v).digest()
+            stream.update(entry)
+            calls[t]=sha256(entry).hexdigest()
+        actual=stream_pins({t:sha256(v).hexdigest() for t,v in raw.items()})
+        self.assertEqual(actual,(stream.hexdigest(),calls))
+        self.assertNotEqual(actual[0],sha256(b'ab').hexdigest())

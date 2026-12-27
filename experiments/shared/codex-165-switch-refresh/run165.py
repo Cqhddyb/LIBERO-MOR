@@ -58,16 +58,18 @@ def analyze(old,path):
     return dict(raw=digest_file(path),scores=results)
 
 
+def stream_pins(tensors):
+    # 162 logs a hash of the concatenated per-tensor digests, not concatenated tensor bytes.
+    records={t:bytes.fromhex(pin) for t,pin in tensors.items()}
+    return sha256(b''.join(records.values())).hexdigest(),{t:sha256(v).hexdigest() for t,v in records.items()}
+
+
 def noise(model):
-    full=sha256()
-    pins={}
+    tensors={}
     for t in d.STARTS:
         p.net.seed_all(d.SEED+t)
-        sample_noise=model.model.sample_noise((1,50,32),'cuda')
-        data=sample_noise.cpu().numpy().tobytes()
-        full.update(data)
-        pins[t]=sha256(data).hexdigest()
-    return full.hexdigest(),pins
+        tensors[t]=tensor_id(model.model.sample_noise((1,50,32),'cuda'))
+    return stream_pins(tensors)
 
 
 def execute(a):
