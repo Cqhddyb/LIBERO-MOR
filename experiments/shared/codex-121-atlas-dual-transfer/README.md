@@ -59,6 +59,48 @@ in results from a different rendering or model profile.
   with global strict. Compare identical first chunks and whole action streams
   across the paired instructions; a change alone does not prove understanding.
 
+## Measured results
+
+[Full card](card.json) · [Pilot](pilot.json) · [Shard 0](shard0.json.gz) · [Shard 1](shard1.json.gz) · [Shard 2](shard2.json.gz) · [Shard 3](shard3.json.gz)
+
+TBD-VLA completed **neither assignment at any of the 89 matched starts**.
+Strict, tolerant, relaxed and first-pass joint success were all 0/178. No
+full strict window occurred, so subsequent strict20 and full-task loss rates
+are undefined, not zero. This is a floor on this panel, not a ranking or a
+claim that the tasks are physically impossible.
+
+| Workspace | Trials | Grasp | Gripped both targets | Ever placed one | Retained one | Extra close | Regrasp | Other run ≥3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Kitchen | 46 | 29 | 3 | 15 | 11 | 31 | 10 | 0 |
+| Living | 44 | 5 | 1 | 1 | 1 | 28 | 3 | 19 |
+| Main | 44 | 31 | 6 | 13 | 11 | 27 | 12 | 2 |
+| Study | 44 | 4 | 0 | 2 | 2 | 31 | 2 | 17 |
+| All | 178 | 69 | 10 | 31 | 25 | 117 | 27 | 38 |
+
+Both grips need not occur simultaneously. No trial placed both requested
+objects even at separate times; none ended with a fully reversed pair.
+Of 356 requested components, 27 retained the predicate, 26 also had direct
+support, and 25 additionally had no finger contact with that object over
+the last ten ticks. Six of the 31 components placed at some point were lost.
+The 25 final local placements split as `ap` 3/89, `ar` 20/89, `bp` 0/89,
+`br` 2/89 (`a` and `b` in sentence order; `p` plate, `r` other receiver).
+The order, identities and positions are not independently varied. All 89
+instruction pairs differ in both initial action block and full command
+stream; neither difference demonstrates correct binding.
+
+| Workspace | Simulated seconds | Control-loop wall seconds | Blocked seconds |
+|---|---:|---:|---:|
+| Kitchen | 1,288 | 854.22 | 366.55 |
+| Living | 1,232 | 757.36 | 352.67 |
+| Main | 1,232 | 799.92 | 358.91 |
+| Study | 1,232 | 743.94 | 359.72 |
+| All | 4,984 | 3,155.44 | 1,437.85 |
+
+All 178 trials passed the device-boundary checks and independent replays:
+99,680 ticks and 8,366 model calls. Wall minus simulated time summed to
+−1,828.56 seconds despite the blocked time. These are lockstep clocks:
+a simulator that runs faster than real time can mask inference waits.
+
 ## Execution safeguards
 
 Use a new, authorized environment with the pinned assets and model. Run
