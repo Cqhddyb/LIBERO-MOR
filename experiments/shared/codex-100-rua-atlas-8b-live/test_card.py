@@ -30,3 +30,21 @@ class Checks(unittest.TestCase):
             if key=='missing': doc['records'].pop()
             with self.subTest(tamper=key),self.assertRaises(ValueError):
                 c.verify('development',doc)
+
+    def test_frozen_roster_and_published_card(self):
+        report = c.build(list(c.PANELS))
+        self.assertEqual(report, json.loads((c.HERE/'card.json').read_bytes()))
+        p = report['panels']['combined']
+        self.assertEqual((p['cost_8b']['model_calls'],p['cost_8b']['control_steps'],p['cost_8b']['replay_count']),
+                         (160,11200,40))
+        for key in ('reference_2b', 'online_8b'):
+            g = p[key]
+            eligible = g['correctly_routed_release_pairs']
+            self.assertEqual(eligible['eligible']['n'] + sum(eligible['excluded'].values()), 20)
+            for arm in ('normal','fault'):
+                self.assertEqual(g[arm]['strict']['d'], 20)
+                z = g[arm]['declaration']
+                self.assertEqual(z['done']+z['failed']+z['invalid'], 20)
+                self.assertEqual(z['done_and_strict']['n']+z['false_done_among_done']['n'], z['done'])
+                self.assertEqual(sum(p['paired_strict'][arm].values()),20)
+        self.assertFalse(report['pace'] or report['official_aspire'])
