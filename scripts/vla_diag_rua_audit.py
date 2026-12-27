@@ -280,6 +280,10 @@ def main():
     import card137
     card137.display(card137.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-138-rua-missing-aperture'))
+    import card138
+    card138.display(card138.check())
+
 
 if __name__ == '__main__':
     main()

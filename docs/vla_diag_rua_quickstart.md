@@ -22,6 +22,13 @@ For a [real-weight example](../experiments/shared/codex-137-rua-tree-real-worker
 recount the 2B worker using `python experiments/shared/codex-137-rua-tree-real-worker/card137.py`.
 No inference or image files are needed to check its submitted decisions.
 
+To compare hand-back decisions **without** pickup or destination errors,
+[hold the route fixed and hide the aperture](../experiments/shared/codex-138-rua-missing-aperture/README.md).
+On the 16 transfer pairs, the 8B selector's blocked strict count increases
+from 9 to 16, yet its selective responses fall from 9 pairs to zero: it
+retries even on every normal release. Blanking both images as well yields
+the same choices. This is not a gain in autonomous recovery.
+
 ## Run one selector on the hand-back panel
 
 ```sh
