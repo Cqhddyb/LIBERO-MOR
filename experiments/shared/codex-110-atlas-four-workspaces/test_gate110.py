@@ -60,3 +60,28 @@ class Dispatch(unittest.TestCase):
         for k in [-1, 4, 5, 6, 7, 80, True]:
             with self.assertRaises(ValueError):
                 branch(plan, proof, k)
+
+class Portability(unittest.TestCase):
+    def test_secondary_machine_partition(self):
+        from resume110 import platforms, dispatch, split
+        plan, proof = dispatch()
+        secondary = platforms(plan, proof)
+        self.assertEqual([k for k, pair in enumerate(zip(proof['rows'], secondary['rows']))
+                          if pair[0] != pair[1]], [10, 11, 12, 13, 14])
+        groups = split(plan, proof)
+        self.assertEqual(groups['reference'], list(range(40, 60)))
+        self.assertEqual(sorted(groups['reference']+groups['alternate']+[0]+proof['reused_slots']), list(range(80)))
+        bad = deepcopy(proof)
+        bad['rows'][0]['cpu'][0]['trace'] = 'f'*64
+        with self.assertRaises(ValueError):
+            split(plan, bad)
+
+    def test_foreign_pid_stop(self):
+        from resume110 import exclusive
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        client = SimpleNamespace(proc=SimpleNamespace(pid=12))
+        with patch('subprocess.check_output', side_effect=['12\n', '12\n14\n', '']):
+            self.assertTrue(exclusive(client, 2))
+            self.assertFalse(exclusive(client, 2))
+            self.assertFalse(exclusive(client, 2))
