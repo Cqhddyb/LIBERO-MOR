@@ -18,6 +18,12 @@ class Iterations(unittest.TestCase):
         self.assertEqual([row['identity']['index'] for row, s in zip(rows, r.verify(rows, 'v2'))
                           if s['witness']], [4])
 
+    def test_third_version(self):
+        rows = r.read(r.HERE/'v3.json')
+        self.assertEqual(r.sha(r.encode(rows)), '5a22be0b4356ffab1c440da2615f67879905e4e81c1cc5532af64525f8619e90')
+        self.assertEqual([row['identity']['index'] for row, s in zip(rows, r.verify(rows, 'v3'))
+                          if s['witness']], [5])
+
     def test_only_changed_controls(self):
         for version, (module, indices) in r.CASES.items():
             for i, row in enumerate(r.reference()):

@@ -13,13 +13,14 @@ from dev155 import HERE, art, encode, g, geom, need, read, save, sha, tcp
 import motion155 as motion
 import side155
 import oblique155
+import hook155
 sys.path.insert(0, str(HERE.parent/'codex-145-atlas-ordered-policy'))
 from run145 import Observer, metrics, native_truth
 
 RESETS = 'b4635752e606f736a3ce1aedfa042f8324b22e6e442c54ddaff44f2b04802752'
-VERSION = 'v3'
+VERSION = 'v4'
 CASES = {'v1': (motion, tuple(range(8))), 'v2': (side155, (1, 2, 4, 5)),
-         'v3': (oblique155, (1, 2, 5))}
+         'v3': (oblique155, (1, 2, 5)), 'v4': (hook155, (1, 2))}
 INDEX = CASES[VERSION][1]
 
 
@@ -65,6 +66,22 @@ def recount(pair, ops, data, n):
     withdrew = free[-10:] == '1'*10
     witness = scores['task']['requested_sequence'] and all(contact.values()) and clean and withdrew
     return dict(**scores, contact_by_onset=contact, withdrew=withdrew, witness=witness)
+
+
+def internal(env, row):
+    """Signed contact distances between moving drawers and the other cabinet parts."""
+    m, d = env.sim.model._model, env.sim.data._data
+    ids = [int(m.jnt_bodyid[np.flatnonzero(m.jnt_qposadr == q).item()]) for q in row['state']['joints'][:3]]
+    need(len({m.body_parentid[u] for u in ids}) == 1, 'cabinet parent changed')
+    family = set(ids) | {int(m.body_parentid[ids[0]])}
+    pairs = []
+    for k in range(d.ncon):
+        edge = d.contact[k]
+        a, b = (int(m.geom_bodyid[i]) for i in edge.geom)
+        if a in family and b in family and a != b:
+            need(np.isfinite(edge.dist), 'nonfinite contact distance')
+            pairs.append([ids.index(k) if k in ids else -1 for k in sorted((a,b))]+[float(edge.dist)])
+    return pairs
 
 
 def trace(env, s, pair, ops, row, n, choose, *, debug=None):
@@ -123,6 +140,7 @@ def measure(folder):
         debug = []
         try:
             need(encode(reference()[i]) == encode(row), 'changed reset')
+            save(slot/'initial_contacts.json', internal(env, row))
             planned = list(CASES[VERSION][0].targets(op, s.side, row, tcp(env)[0]))
             need(len(planned) == motion.N, 'wrong control budget')
             path, data = trace(env, s, pair, (op,), row, motion.N,
