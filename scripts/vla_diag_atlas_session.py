@@ -119,7 +119,7 @@ def observation_change(key, clean, sent):
     return not np.array_equal(np.asarray(clean[key],dtype=dtype),np.asarray(sent[key],dtype=dtype))
 
 
-def episode(env, trial, horizon, *, client=None, replay=None):
+def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, strength=1, capture_until=20):
     """Run from an already checked handover. Replay takes exactly the commands used in the policy branch."""
     need((client is None)!=(replay is None), 'choose policy or replay')
     if replay is not None:
@@ -138,7 +138,12 @@ def episode(env, trial, horizon, *, client=None, replay=None):
             sensor = faults.SensorFault(mode,keys)
         client.reset()
         raw = e._get_observations()
-    phys = faults.PhysicsFault(e,mode,target) if mode in faults.PHYSICS else None
+    need(type(capture_until) is int and 20<=capture_until<=horizon and
+         type(physics_start) is int and 1<physics_start<=capture_until-5 and
+         type(strength) is int and strength in (0,1), 'invalid effect measurement window')
+    need((strength==1 and physics_start==11) or mode in ('shoulder','lateral_push'), 'not an actuation fault')
+    phys = (faults.PhysicsFault(e,mode,target,start=physics_start,strength=strength)
+            if mode in faults.PHYSICS else None)
     states,commands,calls,changed,ms,positions,joints,window = [],[],[],[],[],[],[],[]
     rec = TransferRecorder(env,scene.id,trial.goal,horizon)
     z0 = float(rec.d.xpos[bid,2])
@@ -163,7 +168,7 @@ def episode(env, trial, horizon, *, client=None, replay=None):
         check_sim_healthy(env)
         state = np.asarray(env.get_sim_state(),dtype='<f8').tobytes()
         states.append(hashlib.sha256(state).hexdigest())
-        if t<=20:
+        if t<=capture_until:
             positions.append(rec.d.xpos[bid].copy().tolist())
             joints.append(float(rec.d.qpos[j2]))
         if t>horizon-10:
@@ -187,6 +192,8 @@ def episode(env, trial, horizon, *, client=None, replay=None):
                     states_sha256=bank.sha(bank.canonical(states)),end=states[-1],
                     actuation=phys.stats() if phys else None)
     private = dict(states=states,j2_rad=joints,xyz=positions)
+    if physics_start!=11:
+        private['target_touched_before_trigger'] = any(target in tick for tick in rec.robot_touch[:physics_start-1])
     online = None
     if client is not None:
         online = dict(clock=times,query_ticks=calls,changed_queries=changed,

@@ -123,7 +123,12 @@ def checked_result(meta,row,budget,identity):
 
 def summarize_time(spans):
     keys=('wall_s','sim_s','blocked_s','wall_minus_sim_s')
-    return dict(n=len(spans),**{k:sum(x[j] for x in spans) if spans else None for j,k in enumerate(keys)})
+    # Archived AT08s used left-to-right addition before Python 3.12 changed sum(float).
+    totals = [0.0] * len(keys)
+    for span in spans:
+        for i in range(len(keys)):
+            totals[i] += span[i]
+    return dict(n=len(spans),**{k:totals[j] if spans else None for j,k in enumerate(keys)})
 
 
 def score(plan,pin,data,*,revision_identity_sha256=None):

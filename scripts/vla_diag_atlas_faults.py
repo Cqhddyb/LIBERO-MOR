@@ -69,7 +69,10 @@ class SensorFault:
 
 class PhysicsFault:
     """Bind to one native robosuite environment. Apply after OSC but before each MuJoCo step."""
-    def __init__(self,native,mode,target):
+    def __init__(self,native,mode,target,*,start=11,strength=1):
+        check(type(start) is int and start>1 and type(strength) is int and strength in (0,1),
+              'invalid physical window or dose')
+        self.start,self.strength=start,strength
         check(mode in PHYSICS,'unknown physical fault')
         self.native,self.mode,self.target=native,mode,target
         m=native.sim.model._model
@@ -98,9 +101,9 @@ class PhysicsFault:
         previous=getattr(n,'_pre_action')
         existed='_pre_action' in vars(n)
         before=self.d.xfrc_applied[self.bid].copy()
-        shoulder=self.mode=='shoulder' and active(tick)
-        push=self.mode=='lateral_push' and tick==11
-        force=-math.copysign(18.*self.mass,float(self.d.xpos[self.bid,1])) if push else 0.
+        shoulder=self.mode=='shoulder' and self.start<=tick<self.start+6
+        push=self.mode=='lateral_push' and tick==self.start
+        force=-math.copysign(18.*self.mass,float(self.d.xpos[self.bid,1])) if push and self.strength else 0.
         count=0
         if push or shoulder:
             self.triggered.append(tick)
@@ -110,7 +113,7 @@ class PhysicsFault:
             count+=1
             if shoulder:
                 raw=self.d.ctrl.copy()
-                adjusted=.8*float(raw[self.act])
+                adjusted=(.8 if self.strength else 1.)*float(raw[self.act])
                 self.d.ctrl[self.act]=adjusted
                 self.torques.append((float(raw[self.act]),float(self.d.ctrl[self.act])))
                 raw[self.act]=adjusted
