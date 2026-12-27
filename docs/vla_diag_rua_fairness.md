@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the eight panels relevant to a Hybrid fairness check.
+# Recount only the nine panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -22,7 +22,7 @@ python scripts/vla_diag_rua_log_panel.py self-check
 python experiments/shared/codex-131-rua-living-hybrid/card131.py
 ```
 
-These commands need no checkpoints, simulator or paid service. They test the local transport or recount published evidence, **not your model**. To run a new deterministic decision worker start with the [joint evaluator](../experiments/shared/codex-141-rua-joint-interface/README.md). For an online policy with its own memory, command stream or deadline, use the [live host integration guide](vla_diag_rua_quickstart.md) instead of an offline branch score.
+These commands need no checkpoints, simulator or paid service. They test the local transport or recount published evidence, **not your model**. To run a new deterministic decision worker start with the [process evaluator](../experiments/shared/codex-167-rua-process-card/README.md). For an online policy with its own memory, command stream or deadline, use the [live host integration guide](vla_diag_rua_quickstart.md) instead of an offline branch score.
 
 ## Before comparing policies
 
@@ -43,7 +43,11 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 3. **Did control actually return?** Report grants returned over issued, returns with physical ticks remaining, and which were still within the wall deadline. A valid hand-back at tick 560 cannot authorize tick 561. Do not use the number of grants as a trial count.
 4. **Could the agent answer in time?** Use the [timed report](../scripts/vla_diag_rua_timed.py) for verified rows. In the [live clock control](../experiments/shared/codex-150-rua-live-budget/README.md), camera caching changed timely responses from 2/8 to 8/8 without changing any of the eight recovery choices. Two truncated controls had unknown physical outcomes.
 5. **Was the answer correct?** Report true and false `DONE`, missed successes, invalid or late responses, and jointly verified timely success. The [crossed history test](../experiments/shared/codex-158-rua-terminal-tool-log/README.md) checks whether a changed display can change the answer at the same endpoint. A consistently wrong response is still wrong.
-
 6. **Would the decision survive a change in the interface?** In the [intent and format panel](../experiments/shared/codex-164-rua-intent-format/README.md) the 8B planner answered 47/64 letter questions correctly. But it followed both goals in both orders at 0/16 supplied states. When required to give a tool name instead, it still returned a letter 61/64 times. Report format validity and order stability alongside choice accuracy. With [only the requested labels](../experiments/shared/codex-166-rua-single-label/README.md), 64/64 name replies became legal but every reply selected the same tool. These are decisions against verified branches, not observed robot actions.
+
+**Check for shortcuts.** The [text and aperture control](../experiments/shared/codex-167-rua-process-card/README.md)
+ignores both images and still passed every intent/order check. It missed all
+32 original strict successes. Report access to every sensor, test missing
+information and keep the terminal judge independent of the planner.
 
 The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.

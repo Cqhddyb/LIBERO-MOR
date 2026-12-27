@@ -16,7 +16,7 @@
 
 **Test a hand-back decision:** [RUA Hand-back 136](experiments/shared/codex-127-rua-handback-suite/README.md) - run `python scripts/vla_diag_rua_selector.py self-check`, then compare a new selector against fixed-action and log-only controls.
 
-**Evaluate a tool agent:** [RUA quickstart](docs/vla_diag_rua_quickstart.md) - recount matched feedback and live physical trials, try a bounded worker, or preflight the separate RoboRSIBench/ASPIRE plugin.
+**Evaluate a tool agent:** [Run a process card](experiments/shared/codex-167-rua-process-card/README.md) for routing, recovery, self-report and changed goals. The [RUA quickstart](docs/vla_diag_rua_quickstart.md) also covers live trials and the separate RoboRSIBench/ASPIRE plugin.
 
 For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).
 

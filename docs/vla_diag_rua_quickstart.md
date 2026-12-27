@@ -8,7 +8,23 @@ Keep tool agents separate from the native VLA leaderboard.
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
 to separate action transport, sensor access, clock coverage and the independent judge.
 
-## Connect one worker to both panels
+## Start here: a process card for one external worker
+
+```sh
+python scripts/vla_diag_rua_process.py self-check
+python experiments/shared/codex-167-rua-process-card/card167.py
+```
+
+Use the [process evaluator and standalone example](../experiments/shared/codex-167-rua-process-card/README.md)
+to test routing, normal versus blocked release, reporting and changed goals.
+`run` evaluates one stateless JSONL worker on three disjoint sets of questions.
+`verify` and `score` reuse existing sessions; they do not call the worker.
+The card separates **supplied** opportunities from those the worker reached
+through its own choices. It does not assign a new goal the old declaration.
+The text-and-aperture control passes every intent check without looking at
+images; use the separate sensory controls when investigating vision.
+
+## Only routing and feedback
 
 ```sh
 python scripts/vla_diag_rua_joint.py self-check
