@@ -144,3 +144,26 @@ class Recount(unittest.TestCase):
         bad['physical']['process']['quality']['first_pass'] = not bad['physical']['process']['quality']['first_pass']
         with self.assertRaises(ValueError):
             self.c.validate_events(bad)
+
+    def test_serial_handoff_rejects_pending_or_shared_results(self):
+        import chain121 as chain
+        import tempfile
+        self.assertEqual(chain.PILOT,self.c.PILOT)
+        with tempfile.TemporaryDirectory() as work:
+            root = self.c.Path(work)
+            for r in self.docs:
+                key = r['result']['key']
+                path = root/key
+                path.mkdir()
+                self.c.save(path/'attempt.json',dict(slot=r['slot'],key=key,admission=r['admission'],profile=r['profile']))
+                self.c.save(path/'replay.json',dict(key=key,digest=r['result']['replay']))
+                self.c.save(path/'receipt.json',r)
+            self.assertEqual(chain.ready(self.plan,self.proof,root,0),[self.c.PILOT])
+            with self.assertRaises(ValueError):
+                chain.ready(self.plan,self.proof,root,1)
+            (path/'receipt.json').write_bytes(self.c.encode(dict(r,exclusive_at_end=False))+b'\n')
+            with self.assertRaises(ValueError):
+                chain.ready(self.plan,self.proof,root,0)
+            (root/self.plan['jobs'][2]['key']).mkdir()
+            with self.assertRaises(ValueError):
+                chain.ready(self.plan,self.proof,root,0)
