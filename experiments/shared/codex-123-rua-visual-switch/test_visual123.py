@@ -56,3 +56,25 @@ class VisualSwitch(unittest.TestCase):
                 score(malformed)
         for k in axes:
             self.assertEqual(score(rows[:-1]+[dict(rows[-1],button='INVALID')])[k]['invalid'],1)
+
+    def test_balanced_buttons_can_hide_a_fixed_action(self):
+        import card123 as c
+        rows = [dict(question=j['request'],answer='A' if j['first']=='keep' else 'B') for j in self.spec['jobs']]
+        m = c.submission(self.spec,rows[::-1])['visual']
+        self.assertEqual(m['buttons'],dict(A=12,B=12,INVALID=0))
+        self.assertEqual(m['actions'],dict(open=0,keep=24,INVALID=0))
+        self.assertEqual(m['same_text_switch_image']['both_correct'],0)
+        for bad in (rows[:-1],rows+[rows[0]],rows[:-1]+[dict(rows[-1],question='0'*64)]):
+            with self.assertRaises(ValueError):
+                c.submission(self.spec,bad)
+        invalid = c.submission(self.spec,[dict(r,answer='neither') for r in rows])
+        self.assertIsNone(invalid['visual']['valid_only']['rate'])
+        self.assertIsNone(invalid['changed_from_blank_valid_only']['rate'])
+
+    def test_bound_ledgers(self):
+        import card123 as c
+        scores = c.check()['results']
+        self.assertEqual(scores['2b']['visual']['actions']['INVALID'],24)
+        self.assertEqual(scores['8b']['visual']['actions']['keep'],24)
+        self.assertEqual(scores['8b']['privileged_preview']['both_orders']['n'],2)
+        self.assertEqual(scores['8b']['changed_from_blank_valid_only']['n'],0)

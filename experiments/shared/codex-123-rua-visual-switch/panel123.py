@@ -16,7 +16,7 @@ import score122 as rebuilt
 from rebuild122 import encode, live, need, sha, wire
 import exam118 as old
 from freeze118 import prior
-from vla_diag_rua_visual import MOVES, RECEIVERS, answer, score
+from vla_diag_rua_visual import MOVES, RECEIVERS
 
 VERSION = 'atlas-held-visual-switch-v1'
 GRAY = base64.b64encode(bytes([127])*(2*256*256*3)).decode('ascii')

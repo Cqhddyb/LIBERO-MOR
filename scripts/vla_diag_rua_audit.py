@@ -236,6 +236,10 @@ def main():
         print('122 |', name, '| single', display(card['single']), '| both orders', display(card['both_orders']),
               '| all four', display(card['all_four']), '| supplied states; not visual grounding')
 
+    sys.path.insert(0, str(SHARED / 'codex-123-rua-visual-switch'))
+    import card123
+    card123.display(card123.check())
+
 
 if __name__ == '__main__':
     main()

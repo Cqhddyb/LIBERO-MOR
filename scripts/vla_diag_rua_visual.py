@@ -59,7 +59,10 @@ def score(rows):
         return {k:counts[k] for k in ('both_correct','both_wrong','unchanged','invalid')}
 
     singles = [z for group in groups.values() for z in group.values()]
-    return dict(single=rate(v for _,v in singles),buttons={b:sum(b==x for x,_ in singles) for b in BUTTONS},
+    actions = Counter('INVALID' if b=='INVALID' else first if b=='A' else MOVES[1-MOVES.index(first)]
+                      for g in groups.values() for (_,_,first),(b,_) in g.items())
+    return dict(single=rate(v for _,v in singles),valid_only=rate(v for b,v in singles if b!='INVALID'),
+                actions={m:actions[m] for m in (*MOVES,'INVALID')},buttons={b:sum(b==x for x,_ in singles) for b in BUTTONS},
                 same_text_switch_image=contrast(0),same_image_switch_instruction=contrast(1),
                 swap_option_order=contrast(2),all_eight=rate(all(v for _,v in g.values()) for g in groups.values()))
 
