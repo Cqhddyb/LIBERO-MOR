@@ -100,7 +100,7 @@ def run(folder,out,command,stop):
     run_panel(spec, pin, gate, folder, out, command, stop)
 
 
-def run_panel(spec, pin, gate, folder, out, command, stop, *, packet_fn=packet):
+def run_panel(spec, pin, gate, folder, out, command, stop, *, packet_fn=packet, verify_fn=verify):
     """Share transport and idempotency, never share a model-specific acceptance gate."""
     jobs = spec['jobs']
     need(stop in (4,len(jobs)) and len(jobs)>=4 and type(command) is list and command,'invalid panel')
@@ -112,7 +112,7 @@ def run_panel(spec, pin, gate, folder, out, command, stop, *, packet_fn=packet):
         info = json.loads((out/(item['gate']+'.gate')).read_bytes())
         gate(info)
         need(p.name==f'{i:02d}.json' and sha(encode(info))==item['gate'] and item['spec']==pin,'unbound record')
-        verify(jobs[i],item['reply'])
+        verify_fn(jobs[i],item['reply'])
     if len(completed)>=stop:
         return
     need(stop==4 or len(completed)>=4,'pilot required first')
@@ -136,7 +136,7 @@ def run_panel(spec, pin, gate, folder, out, command, stop, *, packet_fn=packet):
                 proc.stdin.write(packets[i]+b'\n')
                 proc.stdin.flush()
                 reply = read()
-                verify(jobs[i],reply)
+                verify_fn(jobs[i],reply)
                 write(out/f'{i:02d}.json',dict(spec=pin,gate=key,reply=reply))
                 pending.unlink()
                 print('verified',i+1,flush=True)
