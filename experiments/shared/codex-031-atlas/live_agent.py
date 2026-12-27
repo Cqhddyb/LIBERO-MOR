@@ -16,7 +16,7 @@ import numpy as np
 
 import agent_protocol as wire
 import agent_session as session
-from bank_audit import HERE, bank, encode, need, sha
+from bank_audit import HERE, bank, encode, need, sha, receipt_sum
 from native_reset import configure, save
 from reset_census import prior
 import pose_controls as pc
@@ -354,14 +354,6 @@ def paired(rows, offset, tick):
             response += (same and not a['physical']['held'] and b['physical']['target_mask'] == 3
                          and bool(b['physical']['changed']) and (x, y) == ('RETRACT', 'RETRY'))
     return dict(pairs=len(pairs), matched=matches, changed_choice=changed_choice, appropriate_both=response)
-
-
-def receipt_sum(values):
-    """Reproduce original ordered addition even on Python 3.12+ (compensated sum)."""
-    total = 0
-    for item in values:
-        total += item
-    return total
 
 
 def report(rows, gate_path, *, plan=PLAN, protocol=PROTOCOL):

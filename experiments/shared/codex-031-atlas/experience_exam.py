@@ -50,9 +50,18 @@ def pins():
     return {(i,g):r for (i,g),r in zip(((i,g) for i in bank.EXAM for g in bank.ROUTES),source['rows'],strict=True)}
 
 
-def implementation():
-    modules = [HERE/name for name in ('experience_worker.py','agent_worker.py','agent_protocol.py')]
-    return sha(encode([sha(p.read_bytes().replace(b'\r\n',b'\n')) for p in modules]))
+# AT09j (5688a34) included the GPU launcher in its bundle hash even though
+# experience_worker imports only agent_protocol. Recount the *historical*
+# bundle, not a later GPU allocator. A live reproduction must actually supply
+# all three matching files; it cannot impersonate that bundle with a new one.
+ARCHIVED_LAUNCHER = 'c8e6bbd47efc45a3cb80bd1d6cbe53f22e66346a36ae7c03d00f92291a174a06'
+
+
+def implementation(deployed=None):
+    def file_hash(name):
+        return sha(((deployed or HERE)/name).read_bytes().replace(b'\r\n',b'\n'))
+    launcher = ARCHIVED_LAUNCHER if deployed is None else file_hash('agent_worker.py')
+    return sha(encode([file_hash('experience_worker.py'),launcher,file_hash('agent_protocol.py')]))
 
 
 def key(case):
@@ -135,8 +144,7 @@ def report(check,rows):
 def session(entry,runtime):
     entry = entry.resolve(strict=True)
     need(entry.name=='experience_worker.py' and entry.parent!=HERE,'separate deployment required')
-    for name in ('experience_worker.py','agent_worker.py','agent_protocol.py'):
-        need((entry.parent/name).read_bytes()==(HERE/name).read_bytes(),'code drift')
+    need(implementation(entry.parent)==implementation(),'code drift: stage the AT09j bundle from 5688a34')
     env = {k:os.environ[k] for k in ('PATH','HOME','LANG') if k in os.environ}
     env.update(PYTHONPATH=str(runtime/'deps'),PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',
                CUDA_VISIBLE_DEVICES='',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_DATASETS_OFFLINE='1',

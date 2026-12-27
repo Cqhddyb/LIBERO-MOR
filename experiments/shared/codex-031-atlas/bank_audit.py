@@ -33,6 +33,14 @@ def encode(x):
     return json.dumps(x, allow_nan=False, sort_keys=True, separators=(',', ':')).encode()
 
 
+def receipt_sum(values):
+    """Reproduce original ordered addition even on Python 3.12+ (compensated sum)."""
+    total = 0
+    for item in values:
+        total += item
+    return total
+
+
 def sha(s):
     return hashlib.sha256(s).hexdigest()
 

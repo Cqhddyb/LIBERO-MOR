@@ -12,7 +12,7 @@ import sys
 
 import numpy as np
 
-from bank_audit import HERE, encode, need, sha
+from bank_audit import HERE, encode, need, sha, receipt_sum
 from linux_camera import SCENE, VIEWS, exclusive_device, make_deterministic_env, report as camera_report
 from native_reset import configure, observe, passed, save, seed
 from reset_census import prior
@@ -182,7 +182,7 @@ def report(rows):
         compatible=sum(r['physical']['endpoint']['language']['compatible'] for r in rows[-2:]),
         delivered_sensor_changes=sum(bool(r['online']['changed_queries']) for r in rows),
         independent_cpu_replays=len(rows),policy_queries=sum(f['complete_calls'] for f in full),
-        full_seconds={k:sum(f[k] for f in full) for k in ('wall_s','sim_s','blocked_s','wall_minus_sim_s')},
+        full_seconds={k:receipt_sum(f[k] for f in full) for k in ('wall_s','sim_s','blocked_s','wall_minus_sim_s')},
         outcomes=result)
     return dict(protocol=PROTOCOL,camera_sha256=CAMERA,policy=INTERFACE,adapter_sha256=ADAPTER,
                 start=SCENE.start(1)['start_id'],summary=summary,rows=rows)

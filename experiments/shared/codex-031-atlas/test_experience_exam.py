@@ -47,6 +47,10 @@ class Exam(unittest.TestCase):
         rows[0]['declaration']['reply']['query']='0'*64
         with self.assertRaises(ValueError): e.count(cases,rows)
 
+    def test_archive_is_not_the_current_gpu_launcher(self):
+        self.assertEqual(e.implementation(),'915ba70bc83cf19e2619c6b04fd88fffafdfa90ce8c7af64b4827dec049c6a0d')
+        self.assertNotEqual(e.implementation(e.HERE),e.implementation())
+
     def test_wire_and_gate(self):
         pairs=[]
         for k in (1,3):
