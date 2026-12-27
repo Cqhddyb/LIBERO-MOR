@@ -55,7 +55,7 @@ host paths in Git. A different renderer may yield different hashes; do not
 regenerate until success. The local IPC format (`view/front/rgb`,
 `view/wrist/rgb`, `encoded` returning an `items` dictionary indexing separate PNG/NPY
 attachments per the [read API](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/api-read/))
-is our own transport, **not** evidence that the private plugin's key names,
+is our own transport, **not** evidence that the official plugin's key names,
 encoding, stored-frame lifetime, permissions or wire protocol are identical.
 
 A subsequent local recheck timed out before the worker connected. The client

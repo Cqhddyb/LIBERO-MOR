@@ -38,7 +38,11 @@ reuse declarations and verified execution are distinct; the last stays unknown.
 ## Live boundary
 
 The [RoboRSIBench integration](https://scalelab-evolve.github.io/docs/zh/docs/roborsibench/policy-library/aspire/)
-is a separate [access-controlled plugin](https://scalelab-evolve.github.io/docs/zh/docs/roboevolve/install/).
+uses a [separate submodule](https://scalelab-evolve.github.io/docs/zh/docs/roboevolve/dependencies/).
+RoboEvolve `5955682` points to `plugin/RoboRSIBench` at
+`1feec5938202779c61056ae4b218a8b5d1ae3679`. The configured remote returned
+`Repository not found` here. This does not distinguish access restrictions
+from an unavailable/moved repository.
 The public upstream checkout is not the plugin. Inspect how its worker
 constructs and exposes tools before repeating this test on the real boundary,
 including any separate camera or service paths. Do not expose host state to
