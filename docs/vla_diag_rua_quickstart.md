@@ -148,6 +148,12 @@ the [same interface](../experiments/shared/codex-112-rua-hybrid-parity/README.md
 Keep leases and callbacks out of the worker. Validate the physical stream and
 separate sensor, skill and practice permissions before comparing real agents.
 
+For a lossy adapter, check the [fixed-skill precision control](../experiments/shared/codex-142-rua-command-fidelity/README.md).
+All 64 transfer trajectories changed at both tested precisions, yet not one
+terminal success flipped. Record the original request, the transmitted action
+and the command applied after any fault separately. Equal scores alone do not
+establish faithful transport.
+
 For deadline-limited tests, create a [CommandWindow](../scripts/vla_diag_rua_deadline.py)
 before the first read, issue one ticket per action block and recover missing
 acknowledgements with `status`, not another command. Check `availability()`;
