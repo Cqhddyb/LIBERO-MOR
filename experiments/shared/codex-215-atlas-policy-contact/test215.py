@@ -58,6 +58,19 @@ class TestPolicyContact(unittest.TestCase):
             with self.assertRaises(ValueError):
                 card.paired(rows)
 
+    def test_archived_pilot(self):
+        docs = card.read(card.HERE/'pilot.json.gz','1da2f007d20302c9da40740fb1e19833ae4334fbe8986d020274914044e43390')
+        result = card.report(docs,True)
+        self.assertEqual(card.sha(card.encode(result)),'16c318fe9b6d010b879d5b713b04b28b33f218f741d208fdc8337f2ab390e85c')
+        self.assertTrue(any(r['strict'] and r['raised_without_facing_lift'] for r in result['rows']))
+        with self.assertRaises(ValueError):
+            card.report(docs[::-1],True)
+        with self.assertRaises(ValueError):
+            card.report(docs,False)
+        docs[0]['samples'][0][1] = 1
+        with self.assertRaises(ValueError):
+            card.report(docs,True)
+
     def test_incomplete(self):
         with self.assertRaises(ValueError):
             card.report([],False)
