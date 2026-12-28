@@ -15,7 +15,7 @@ from independent241 import recount
 PILOT = {'molmo':'ba3eaa9d708933f0d0e856c1c7e68965aba48f44bd1e52314af9eb5630df6f75',
          'tbd':'d996b85e4dac918701efb52984b2b76eba31f89ac4c392ca4f2424226190428d'}
 # Added only after the pilot and both complete panels are published.
-PAIRED = None
+PAIRED = '8cd4f206c9780bd0374d0ae9a9d53083e864845d7b415f4f27641d24c017a257'
 
 
 def event(scene, row, checked):
