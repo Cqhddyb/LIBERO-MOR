@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the thirty-one panels relevant to a Hybrid fairness check.
+# Recount only the panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -61,6 +61,12 @@ always retrying, and a uniform allocation at the same retry count.
 Do not mistake an acceptance judgment for a command.
 
 ## Was the gain from trying again or changing the controller?
+
+Choose the physical requests before seeing first outcomes. The [unlabelled action panel](../experiments/shared/codex-203-rua-unlabelled-handbacks/README.md)
+does not require a successful partner or discard ambiguous returns. Removing labels
+from an already selected sample does not undo that selection. Keep the number of
+physical histories, the number of distinct questions and the number of actual
+calls separate; gray controls are not extra tasks.
 
 Compare HOLD, a fresh grant to the same skill and a fresh grant to another skill
 from **each** return. Match the first sensor packet and limit the final native

@@ -19,7 +19,11 @@ To ask **what to do next**, [try HOLD versus RETRY on your own returns](../exper
 A decision is not a rescue. Compare both [measured alternatives](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
 from the exact same state, and count harmful retries as well as helpful ones.
 
-To separate **retrying from switching controllers**, run the [three-way menu and scorer](../experiments/shared/codex-200-rua-three-way-delegation/README.md#evaluate-your-own-supervisor).
+For **one return or a sample not selected by success**, use the [label-free supervisor example](../experiments/shared/codex-203-rua-unlabelled-handbacks/README.md).
+Use `--unlabelled` with `returns.json`; it asks HOLD / SAME / SWITCH without requiring a positive and a negative.
+The standalone worker needs only Python. The output distinguishes physical histories from unique model queries.
+
+For a **deliberate one-success, one-failure contrast**, separate retrying from switching controllers with the [three-way menu and scorer](../experiments/shared/codex-200-rua-three-way-delegation/README.md#evaluate-your-own-supervisor).
 Use `--three-way` throughout registration, scoring and dispatch. Provide all
 [three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)
 for every return, not just the supervisor's selection.
