@@ -84,12 +84,14 @@ def groups():
             for name in ('all','positive','negative','tbd','molmo','matched_origin')}
 
 
-def breakdown(out,maps):
+def breakdown(out,maps,*,filtered=False):
     need(all(c.keys()==out.keys() for c in maps.values()),'incomplete decisions')
     def select(m,keys):
         return {k:m[k] for k in keys}
     scores = {}
     for name,keys in groups().items():
+        if filtered:
+            keys = [k for k in keys if k in out]
         data = select(out,keys)
         card = value.score(data)
         projections = {}

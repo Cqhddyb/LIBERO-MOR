@@ -244,6 +244,10 @@ def fairness():
     import card196
     card196.display(card196.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-197-rua-reoffer-at-return'))
+    import screened197
+    screened197.display(screened197.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

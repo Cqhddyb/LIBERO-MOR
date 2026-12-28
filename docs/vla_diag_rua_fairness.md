@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-seven panels relevant to a Hybrid fairness check.
+# Recount only the twenty-eight panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -44,6 +44,14 @@ In the [paired return check](../experiments/shared/codex-192-rua-learned-return-
 the observer rejected 45/48 failure presentations **and 34/48 successes**.
 Only 4/24 pairs were correct on both outcomes under both menu orders.
 This is a supplied-view check, not an autonomous hand-back success rate.
+
+## Did retrying actually improve the outcome?
+
+Run **both** hold and retry from the same returned state and for the same
+number of ticks. The [learned retry panel](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
+withholds the full score after one device check failed. In 23 complete pairs
+(46 states), 19 succeeded either way and 19 failed either way. Retrying saved
+five and spoiled three. Only those eight decisions changed strict success.
 
 ## Could any of the offered orders have completed the task?
 
