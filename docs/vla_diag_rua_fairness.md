@@ -308,6 +308,10 @@ holds every simulator at hand-back until all four are ready, then deliberately d
 Compare each slot's post-mask views, writer grants, commanded and applied actions and state stream to its own serial reference.
 Report waiting *before* submission separately. It includes the barrier and is not inference. This lockstep check does not estimate the speed or natural error rate of a production system.
 
+For independent robots use [one live receive/query/delivery path per slot](../experiments/shared/codex-230-rua-independent-dispatch/README.md).
+A robot can resume before another one has even formed its question. Keep this scheduling policy the same across agents.
+A shared model server may still introduce queueing. Measure model-side work separately; an end-to-end call timer is not a pure inference timer.
+
 **Freeze what counts as one observation.** Use a trusted [snapshot assembler](../experiments/shared/codex-206-rua-snapshot-assembly/README.md)
 when the task requires a current camera pair and gripper reading. Timestamp
 after masking at capture, close the batch at the original deadline and accept

@@ -17,6 +17,8 @@ For **multiple simultaneous robots**, [bind the callback to its original questio
 The standard-library example delivers a later submission first. Never assign an answer by arrival position, tick or identical input bytes.
 Before testing an agent on several robots, [compare the same inputs in serial and on four simultaneous simulators](../experiments/shared/codex-229-rua-live-fleet-parity/README.md#verify-your-own-host).
 Check each hand-back, both cameras and the motion stream. Keep time waiting for other simulators separate from inference.
+When robots are independent, [send each answer as soon as its own inputs and response are ready](../experiments/shared/codex-230-rua-independent-dispatch/README.md#integrate-the-scheduler).
+The four-way barrier is a stress control, not a requirement for evaluating a new agent.
 
 To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
 Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.

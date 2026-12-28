@@ -12,7 +12,8 @@ from statistics import median
 HERE = Path(__file__).resolve().parent
 BEFORE = HERE.parent/'codex-229-rua-live-fleet-parity'
 PLAN = '9d2590db40cf27f944ce66198e25a74ab926ea6426a74dd58b144d3a86614fe1'
-PINS = {'pilot':'25c4e1d4b98886d3b1a37a545caa23562f69830b98b0054ecb1d62d7bb8bbf85'}
+PINS = {'pilot':'25c4e1d4b98886d3b1a37a545caa23562f69830b98b0054ecb1d62d7bb8bbf85',
+        'transfer':'317cda5c6b4cd23b087274e2899dc4c1ad9b80fb81f4457b34ba3132b520376d'}
 
 
 def need(ok):

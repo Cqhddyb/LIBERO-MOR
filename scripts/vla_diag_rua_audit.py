@@ -226,6 +226,11 @@ def fairness():
     for split in ('pilot', 'transfer'):
         card229.display(card229.verify(split))
 
+    sys.path.insert(0, str(SHARED / 'codex-230-rua-independent-dispatch'))
+    import card230
+    for split in ('pilot', 'transfer'):
+        card230.display(card230.verify(split))
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())
