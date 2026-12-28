@@ -67,6 +67,11 @@ python scripts/vla_diag_rua_held.py --tray score tray-answers/2b.json tray-2b.js
 python scripts/vla_diag_rua_held.py --tray score tray-answers/8b.json tray-8b.json
 ```
 
+To test your **own** worker, [rebuild the 36 tray camera pairs](../experiments/shared/codex-183-rua-tray-rebuild/README.md)
+from standard assets and run `--tray run` with that packet directory. A new
+worker supplies its own responses to the six gray controls. No archived
+planner weights or private action recordings are needed.
+
 For the original main/living panel only: after verifying the held-object run, use the [same-worker breakdown](../experiments/shared/codex-170-rua-name-to-action/README.md)
 to check whether errors remain when both naming answers are correct. Compare
 the original action answers with a fixed rule that abstains on disagreement.

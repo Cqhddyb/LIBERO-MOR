@@ -53,7 +53,7 @@ python "$CLI" --tray self-check
 python -m unittest discover -s "$D"
 ```
 
-With a private evaluator directory `PACKETS` containing the 36 original step-240 `NN.bin` packets (two-digit **source index**, not slot), use:
+[Generate the directory from standard assets](../codex-183-rua-tray-rebuild/README.md) without the original agent or private images. With a private evaluator directory `PACKETS` containing the 36 original step-240 `NN.bin` packets (two-digit **source index**, not slot), use:
 
 ```sh
 python "$D/card181.py" --packets "$PACKETS"
