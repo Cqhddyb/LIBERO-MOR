@@ -130,4 +130,8 @@ if __name__ == '__main__':
     if args.answers:
         doc = check(args.write)
         print('actions', sha(encode(doc)), 'worker_ns', doc['worker_ns'])
-        prior.display(doc)
+        a = doc['actions']
+        print('232 | 2B conditional decisions only | questions', a['questions'], 'gray', a['unique_gray'],
+              'invalid', a['invalid'], 'stable', a['stable'], 'changed', a['changed_by_rotation'])
+        for name, row in sorted(a['by_menu'].items()):
+            print(name, encode(row).decode())

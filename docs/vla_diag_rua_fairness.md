@@ -154,6 +154,10 @@ per rule. The tasks were deliberately selected for opposite first outcomes;
 Across the [three supervisor menus](../experiments/shared/codex-200-rua-three-way-delegation/README.md),
 11 decisions changed with option order but only four strict outcomes changed.
 This is different from the 11 states where the physical alternatives disagree.
+
+[Keep the identity of the returning skill fixed when reallocating retries](../experiments/shared/codex-232-rua-conditioned-delegation/README.md).
+Report each menu separately. On these same hand-backs one supervisor switched every time when SWITCH was listed first and never switched when HOLD was listed first.
+The exact allocation reference keeps the same number of calls to **each** retry policy within each source, not just a global action count.
 Report the number of each concrete skill selected, not just the retry count.
 
 ## Could any of the offered orders have completed the task?

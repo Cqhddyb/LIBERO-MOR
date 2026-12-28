@@ -72,6 +72,8 @@ For a **deliberate one-success, one-failure contrast**, separate retrying from s
 Use `--three-way` throughout registration, scoring and dispatch. Provide all
 [three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)
 for every return, not just the supervisor's selection.
+Then [fix retry counts within each returning controller](../experiments/shared/codex-232-rua-conditioned-delegation/README.md#recount-or-score-another-worker).
+A high success count under an always-switch rule does not establish selective recovery.
 
 For **two successive placements**, [check retention with your own event traces](../experiments/shared/codex-195-rua-retention-interface/README.md).
 The scorer needs no external packages. Compare both orders before ranking a supervisor:

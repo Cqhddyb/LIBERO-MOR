@@ -57,7 +57,7 @@ def match(row, hist, actual, calls):
 def audit():
     history = read(HERE.parent / 'codex-197-rua-reoffer-at-return', 'plan.json')['anchors']
     out = read(HERE.parent / 'codex-199-rua-crossover-retry', 'card.json')['paired']['by_return']
-    panels = read(HERE / 'card.json')['panels']
+    panels = read(HERE, 'card.json')['panels']
     sources = {'2b':HERE, '8b':HERE.parent / 'codex-200-rua-three-way-delegation'}
     checked = 0
     for agent, folder in sources.items():

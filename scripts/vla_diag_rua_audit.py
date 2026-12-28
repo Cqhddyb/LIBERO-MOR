@@ -301,6 +301,10 @@ def fairness():
     compare200.actions.display(compare200.actions.check())
     compare200.display(compare200.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-232-rua-conditioned-delegation'))
+    import card232
+    card232.display(card232.check())
+
     sys.path.insert(0, str(SHARED / 'codex-203-rua-unlabelled-handbacks'))
     import parity203
     parity203.display(parity203.check())

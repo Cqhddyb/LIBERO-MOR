@@ -43,13 +43,12 @@ def compare(out, maps):
     report = {}
     for menu in MENUS:
         choices = {a:{k:maps[a][menu][k] for k in out} for a in AGENTS}
-        doc = dict(paired=contrast(out, choices))
+        doc = dict(paired=None)
         for a, words in choices.items():
             # Even a complete subset cannot rehabilitate an invalid real answer in the full menu.
             doc[a] = None if 'invalid' in maps[a][menu].values() else routing.evaluate(out, words)
-        if any(doc[a] is None for a in AGENTS):
-            doc['paired'] = None
-        else:
+        if all(doc[a] is not None for a in AGENTS):
+            doc['paired'] = contrast(out, choices)
             for m in routing.panel.METRICS:
                 matched = doc['paired'][m]
                 for a in AGENTS:
