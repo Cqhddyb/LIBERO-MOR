@@ -11,7 +11,7 @@ import infer218 as worker
 import vla_diag_rua_live_push as api
 
 REFERENCE = '67234ba4a1d67e649921e29b15120a6344f19ea98cd9547c06ec8742315b38e9'
-PILOT = None
+PILOT = '138694a6c8b350a1c43eb47cab05375ea9a3351352f8cb098ef4d118831f2b35'
 
 
 def pin(d):
