@@ -303,6 +303,11 @@ In the paired offline routing test, reversing arrival and assigning by position 
 
 **A balanced action count is not enough.** On the same transfer panels, swapping only the recovery selections between paired instances preserves the total number of direct-control ticks. Looking up the [recipient’s verified physical continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md) changes strict counts from 15 to 10 of 32 and 45 to 28 of 64. Do not assign these branch outcomes to a new agent or combine them with the original declarations.
 
+**Check the same physical inputs in serial first.** The [four-simulator control](../experiments/shared/codex-229-rua-live-fleet-parity/README.md)
+holds every simulator at hand-back until all four are ready, then deliberately dispatches the answers in reverse submission order.
+Compare each slot's post-mask views, writer grants, commanded and applied actions and state stream to its own serial reference.
+Report waiting *before* submission separately. It includes the barrier and is not inference. This lockstep check does not estimate the speed or natural error rate of a production system.
+
 **Freeze what counts as one observation.** Use a trusted [snapshot assembler](../experiments/shared/codex-206-rua-snapshot-assembly/README.md)
 when the task requires a current camera pair and gripper reading. Timestamp
 after masking at capture, close the batch at the original deadline and accept

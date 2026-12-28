@@ -221,6 +221,11 @@ def fairness():
     import cross228
     cross228.display(cross228.check('transfer'))
 
+    sys.path.insert(0, str(SHARED / 'codex-229-rua-live-fleet-parity'))
+    import card229
+    for split in ('pilot', 'transfer'):
+        card229.display(card229.verify(split))
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())

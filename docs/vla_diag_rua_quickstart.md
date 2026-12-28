@@ -15,6 +15,8 @@ Then [check both directions of deadline disagreement](../experiments/shared/code
 
 For **multiple simultaneous robots**, [bind the callback to its original question](../experiments/shared/codex-227-rua-reply-routing/README.md#integrate-on-a-trusted-host).
 The standard-library example delivers a later submission first. Never assign an answer by arrival position, tick or identical input bytes.
+Before testing an agent on several robots, [compare the same inputs in serial and on four simultaneous simulators](../experiments/shared/codex-229-rua-live-fleet-parity/README.md#verify-your-own-host).
+Check each hand-back, both cameras and the motion stream. Keep time waiting for other simulators separate from inference.
 
 To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
 Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.
