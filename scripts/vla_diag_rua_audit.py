@@ -217,6 +217,10 @@ def fairness():
               '| appropriate both: bound vs positional reversal',event['appropriate'],'vs',
               event['reversed_appropriate'],'/',event['eligible'],'| no new actions')
 
+    sys.path.insert(0, str(SHARED / 'codex-228-rua-crossed-physical'))
+    import cross228
+    cross228.display(cross228.check('transfer'))
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())

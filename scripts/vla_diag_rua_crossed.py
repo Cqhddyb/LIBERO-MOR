@@ -12,6 +12,10 @@ from pathlib import Path
 if __package__:
     from .vla_diag_rua_rescue import evaluate, transitions
 else:
+    # In isolated mode the script directory is not on the import path.
+    if __name__=='__main__':
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
     from vla_diag_rua_rescue import evaluate, transitions
 
 

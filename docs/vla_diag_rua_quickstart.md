@@ -16,6 +16,9 @@ Then [check both directions of deadline disagreement](../experiments/shared/code
 For **multiple simultaneous robots**, [bind the callback to its original question](../experiments/shared/codex-227-rua-reply-routing/README.md#integrate-on-a-trusted-host).
 The standard-library example delivers a later submission first. Never assign an answer by arrival position, tick or identical input bytes.
 
+To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
+Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.
+
 To distinguish **contact during hand-back from gripping**, [run the evaluator-side contact card](../experiments/shared/codex-214-rua-contact-geometry/README.md#inspect-your-own-hand-back).
 It counts same-side pushes, opposing fingers and concurrent lift separately. Do not send this stream to a planner.
 
