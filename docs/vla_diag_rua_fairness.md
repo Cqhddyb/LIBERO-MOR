@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-three panels relevant to a Hybrid fairness check.
+# Recount only the twenty-four panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -35,6 +35,17 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Tool interface | Fix names, descriptions, menu order and response grammar. Score invalid replies before mapping a legal choice to a tool. | Never silently repair one model or count an invalid reply as an executed physical failure. |
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
+
+## Did hand-back change the inference schedule?
+
+Compare **the same controller** on both write paths before switching skills.
+In the [online matched-writer control](../experiments/shared/codex-188-rua-live-learned-handoff/README.md),
+30 of 32 requests had all four valid arms. At fixed replan boundaries all
+60 direct/delegated pairs reproduced the same physical outcome and state
+stream. Moving the boundary inside a block changed every full command tape
+on each path, with one strict loss even for direct control. Log the number
+of policy calls, discarded actions, and when each new observation was taken.
+A difference in these quantities is not an isolated test of delegation.
 
 ## When all the trials you ran succeeded
 

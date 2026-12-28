@@ -8,6 +8,9 @@ Keep tool agents separate from the native VLA leaderboard.
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
 to separate action transport, sensor access, clock coverage and the independent judge.
 
+For a real-time command integration, first [compare both writers at the same replan ticks](../experiments/shared/codex-188-rua-live-learned-handoff/README.md).
+The example invokes a learned policy online in lockstep, not a deployment-speed test.
+
 ## Start here: a process card for one external worker
 
 ```sh

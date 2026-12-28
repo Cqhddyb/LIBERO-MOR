@@ -228,6 +228,10 @@ def fairness():
     import card186
     card186.display(card186.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-188-rua-live-learned-handoff'))
+    import screened188
+    screened188.display(screened188.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
