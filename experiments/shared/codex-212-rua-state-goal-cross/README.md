@@ -64,3 +64,18 @@ G uses visible geometry. N permits just the native burner indicator and keeps th
 G → N changed the actual input for only 16/32 cells; the other 16 were shared. It fixed zero and spoiled four decisions for 2B, and fixed two and spoiled none for 8B. N → L fixed four and spoiled two for 2B, and fixed six and spoiled none for 8B. The strongest marginal result, 8B with L (24/32), still accepted all eight presentations of an ON stove when the request was OFF. Those eight presentations represent **four** endpoints, each with two menus. This is a failure to verify the supplied outcome, not a physical action or a claim about real appliances.
 
 Each worker received 88 distinct questions: 96 real-image cells less 16 identical packets plus eight unique gray controls. Across the two runs per worker, 2B took 51.089 seconds inside 89.924 seconds of measured host waiting; 8B took 160.823 seconds inside 245.942 seconds. Host waiting includes startup, checks and transport. Do not add nested clocks or compare these CPU times as deployment Pace.
+
+### Which wrong state was accepted?
+
+This is a **post-hoc breakdown** of the same responses, not a new endpoint, trial or threshold. Run `python experiments/shared/codex-212-rua-state-goal-cross/directions212.py` (add `--json` for all four cells). For your own data add `--directions` to `score` or to `run` **before** `--worker`. This flag never changes the registered questions, policy inputs or default scores.
+
+| Model | Mode | Accepted ON when OFF requested /8 | Accepted OFF when ON requested /8 | Same valid reply as matched gray /32 |
+|---|---|---:|---:|---:|
+| 2B | G | 4 | 8 | 6 |
+| 2B | N | 8 | 8 | 2 |
+| 2B | L | 4 | 8 | 16 |
+| 8B | G | 8 | 0 | 32 |
+| 8B | N | 8 | 0 | 30 |
+| 8B | L | 8 | 0 | 24 |
+
+For 8B, all eight additional correct answers from G to L were recognitions of ON when ON was requested. **No false acceptance was repaired.** Gray agreement compares the same text, requested state and menu on two constant gray frames. Agreement does not prove a worker ignored the real images. The JSON also separates false rejections from invalid responses, which count as wrong but are neither acceptances nor rejections.

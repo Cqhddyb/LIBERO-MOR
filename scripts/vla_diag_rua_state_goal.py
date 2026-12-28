@@ -119,7 +119,22 @@ def compare(before,after,answers):
                 both_correct=sum(x==t==y for _,x,y,t in rows),neither=sum(x!=t and y!=t for _,x,y,t in rows))
 
 
-def score(manifest,rows,packets):
+def directions(cells,answers,gray,legend):
+    """Post-hoc readout: distinguish accepting the wrong state from refusing the right one."""
+    out = {}
+    for s,g in product(BITS,BITS):
+        subset = [(c,answers[k]) for c,k in cells.items() if (c.state,c.goal)==(s,g)]
+        counts = Counter(word for _,word in subset)
+        label = ('off','on')[s]+'_requested_'+('off','on')[g]
+        agree = sum(word==answers[gray[legend,g,c.order]]!='INVALID' for c,word in subset)
+        out[label] = dict(cells=len(subset),actual=('OFF','ON')[s],requested=('OFF','ON')[g],
+            expected='ACCEPT' if s==g else 'REJECT',correct=counts['ACCEPT' if s==g else 'REJECT'],
+            false_accept=counts['ACCEPT'] if s!=g else 0,false_reject=counts['REJECT'] if s==g else 0,
+            invalid=counts['INVALID'],same_valid_answer_as_gray=agree)
+    return out
+
+
+def score(manifest,rows,packets,*,with_directions=False):
     marker,qs,grid,gray = register(manifest)
     need(type(rows) is list and len(rows)==len(qs) and packets.keys()==qs.keys() and
          all(map(base.valid_hash,packets.values())) and len(set(packets.values()))==len(qs),'incomplete input set')
@@ -131,13 +146,16 @@ def score(manifest,rows,packets):
              type(r['wait_ns']) is int and r['wait_ns']>0 and r['answer'] in (*api.WORDS,'INVALID'),
              'foreign, duplicate, changed or malformed answer')
         answers[k] = r['answer']
-    return dict(schema=VERSION,pin=marker,unique_questions=len(qs),unique_invalid=list(answers.values()).count('INVALID'),
+    result = dict(schema=VERSION,pin=marker,unique_questions=len(qs),unique_invalid=list(answers.values()).count('INVALID'),
                 new_motions=0,host_wait_ns=sum(r['wait_ns'] for r in rows),
                 gray={name:dict(Counter(answers[k] for (flag,_,_),k in gray.items() if flag is with_hint))
                       for name,with_hint in [('neutral',False),('legend',True)]},
                 modes={m:tally(cells,answers) for m,cells in grid.items()},
                 visibility=compare(grid['geometry'],grid['native'],answers),
                 documentation=compare(grid['native'],grid['legend'],answers))
+    if with_directions:
+        result['directions'] = {k:directions(cells,answers,gray,k=='legend') for k,cells in grid.items()}
+    return result
 
 
 def prepare(panel,pin=None):
@@ -160,6 +178,7 @@ def main():
         a.add_argument('panel',type=Path)
         if name!='freeze':
             a.add_argument('--pin',required=True)
+            a.add_argument('--directions',action='store_true',help='also split errors by actual and requested state')
         if name=='run':
             a.add_argument('--out',type=Path,required=True)
             a.add_argument('--worker',nargs=argparse.REMAINDER,required=True)
@@ -175,7 +194,7 @@ def main():
         rows = api.dispatch(questions,sorted(questions),pixels,args.out,args.worker)
     else:
         rows = base.read(args.answers)
-    card = score(doc,rows,packets)
+    card = score(doc,rows,packets,with_directions=args.directions)
     if args.mode=='run':
         api.transport.save(args.out/'card.json',card)
     print(json.dumps(card,indent=2,sort_keys=True))

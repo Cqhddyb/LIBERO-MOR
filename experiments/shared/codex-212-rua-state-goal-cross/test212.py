@@ -126,3 +126,24 @@ class Cross(unittest.TestCase):
         changed['2b']['rows'].reverse()
         self.assertRaises(ValueError,c.pilot,changed)
         self.assertRaises(ValueError,c.recount,first,first)
+
+    def test_separate_error_directions_and_keep_original_totals(self):
+        import directions212 as detail
+        d = detail.recount()
+        self.assertEqual(d['new_calls'],0)
+        eight = d['panels']['8b']
+        legend = eight['legend']
+        self.assertEqual(legend['on_requested_off']['false_accept'],8)
+        self.assertEqual(legend['off_requested_on']['false_accept'],0)
+        self.assertEqual(sum(v['same_valid_answer_as_gray'] for v in eight['geometry'].values()),32)
+        rows = self.rows()
+        record = api.score(self.manifest,rows,self.record['packets'],with_directions=True)
+        panels = record.pop('directions')
+        self.assertEqual(self.grade(rows),record)
+        self.assertEqual([panels['native'][k]['false_accept'] for k in ('off_requested_on','on_requested_off')],[8,8])
+        for r in rows:
+            r['answer'] = 'INVALID'
+        record = api.score(self.manifest,rows,self.record['packets'],with_directions=True)
+        for item in record['directions']['geometry'].values():
+            self.assertEqual(item['invalid'],8)
+            self.assertFalse(item['same_valid_answer_as_gray'] or item['false_accept'] or item['false_reject'])
