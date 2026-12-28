@@ -17,6 +17,18 @@ class Card(unittest.TestCase):
             self.assertRaises(ValueError,c.collect,name,{0:[]})
             self.assertRaises(ValueError,c.collect,name,{True:[]})
 
+    def test_tbd_pilot_is_part_of_the_panel(self):
+        early = c.read(c.HERE/'tbd-pilot.json')
+        card,items = c.collect('tbd',{-1:early})
+        self.assertEqual(list(items),[0,17])
+        self.assertEqual(len(card['pending']),72)
+        self.assertIsNone(card['scores'])
+        self.assertEqual(sum(x['clock']['full']['complete_calls'] for x in items.values()),94)
+        self.assertTrue(items[0]['flags']['regrasp'])
+        self.assertIsNone(items[17]['flags']['terminal']['touch_first'])
+        self.assertRaises(ValueError,c.collect,'tbd',{-1:early[::-1]})
+        self.assertRaises(ValueError,c.collect,'molmo',{-1:early})
+
     def test_no_order_or_opportunity_inflation(self):
         def fixture(leader,first,end,gap):
             observed = 560-first

@@ -2,7 +2,13 @@
 
 [Registration](../2026-12-28-codex-222-atlas-pack-policies.md) · [Roster](plan.json) · [Feasibility controls](../codex-221-atlas-shared-receiver/README.md) · [Previous split-goal panel](../codex-191-atlas-low-second-policy/README.md)
 
-**This is a registration, not a result.** Both policies get all 74 witnessed requests (58 distinct goal conjunctions). Two requests per policy are included pilots. Thirty-two initial states have matching previous single-object and split-goal tests. The other 42 are additional starts for these policies, not new simulated worlds or evidence of training-set novelty. An unavailable control is not a failure.
+**Collection is incomplete. No overall score is available.** Both policies get all 74 witnessed requests (58 distinct goal conjunctions). Two requests per policy are included pilots. Thirty-two initial states have matching previous single-object and split-goal tests. The other 42 are additional starts for these policies, not new simulated worlds or evidence of training-set novelty. An unavailable control is not a failure.
+
+## Pilot checks
+
+The [TBD-VLA pilot](tbd-pilot.json) covers slots 0 and 17 once, not two extra trials. Both were executed and independently replayed. Neither ended strict or tolerant. On slot 0 the fingers first touched a target at tick 336 and confirmed bilateral contact on the porcelain mug at ticks 405 and 548. On slot 17 neither target registered finger contact. Neither case provided a completed first placement to test retention. These are distinct events, not evidence of an architectural limitation.
+
+The two trials had 94 online calls, 56 simulated seconds and 44.068 measured wall seconds, including 23.863 seconds blocked. A shorter wall duration than simulated time does not imply there was no inference wait. Reset, startup, synthetic checks and CPU replay are excluded.
 
 ## Verify without a model
 
