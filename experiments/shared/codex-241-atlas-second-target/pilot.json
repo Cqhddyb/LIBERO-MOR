@@ -1,0 +1,96 @@
+{
+  "bindings": {
+    "molmo": {
+      "-1": "ba3eaa9d708933f0d0e856c1c7e68965aba48f44bd1e52314af9eb5630df6f75"
+    },
+    "tbd": {
+      "-1": "d996b85e4dac918701efb52984b2b76eba31f89ac4c392ca4f2424226190428d"
+    }
+  },
+  "comparison": null,
+  "events": "2bc001a8755a72258b56cea4d464549d15934093f29c7ffb35fef457823a02a7",
+  "paired": {
+    "both_at_least_280": 0,
+    "different_leader": 0,
+    "left": "molmo",
+    "on_same_leader": null,
+    "requests": 2,
+    "right": "tbd",
+    "same_leader": 0
+  },
+  "part": "pilot",
+  "per_policy": {
+    "molmo": {
+      "at_least_ten": {
+        "bilateral3_after": 0,
+        "leader_end": 1,
+        "leader_recontact": 0,
+        "n": 1,
+        "never_touched": 1,
+        "observed": 1,
+        "other_end": 0,
+        "second_confirmed": 0,
+        "stages": {
+          "bilateral3_only": 0,
+          "no_touch": 1,
+          "placed": 0,
+          "touch_only": 0
+        },
+        "straddles_boundary": 0,
+        "strict": 0,
+        "tolerant": 0,
+        "touched_after": 0,
+        "touched_by_boundary": 0
+      },
+      "by_remaining": {
+        "full": {
+          "bilateral3_after": 0,
+          "leader_end": 1,
+          "leader_recontact": 0,
+          "n": 1,
+          "never_touched": 1,
+          "observed": 1,
+          "other_end": 0,
+          "second_confirmed": 0,
+          "stages": {
+            "bilateral3_only": 0,
+            "no_touch": 1,
+            "placed": 0,
+            "touch_only": 0
+          },
+          "straddles_boundary": 0,
+          "strict": 0,
+          "tolerant": 0,
+          "touched_after": 0,
+          "touched_by_boundary": 0
+        },
+        "partial": null,
+        "short": null,
+        "zero": null
+      },
+      "n": 2,
+      "order": {
+        "none": 1,
+        "tie": 0,
+        "unique": 1
+      }
+    },
+    "tbd": {
+      "at_least_ten": null,
+      "by_remaining": {
+        "full": null,
+        "partial": null,
+        "short": null,
+        "zero": null
+      },
+      "n": 2,
+      "order": {
+        "none": 2,
+        "tie": 0,
+        "unique": 0
+      }
+    }
+  },
+  "roster": "8a27a5acb9ed571010edb5ca5bfa02bb0102cb234a15bfed2cfbce680c8fbf64",
+  "schema": "atlas-pack-follow-through-v1"
+}
