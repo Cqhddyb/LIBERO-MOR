@@ -76,13 +76,18 @@ def validate(doc):
     return pairs,qs
 
 
+def registration(doc):
+    pairs,qs = validate(doc)
+    marker = api.digest(encode(dict(protocol=api.VERSION,manifest=doc,questions=sorted(qs))))
+    return marker,pairs,qs
+
+
 def prepare(folder, pin=None):
     folder = folder.resolve(strict=True)
     source = folder/'pairs.json'
     need(source.resolve(strict=True)==source,'unexpected manifest link')
     doc = read(source)
-    pairs,qs = validate(doc)
-    marker = api.digest(encode(dict(protocol=api.VERSION,manifest=doc,questions=sorted(qs))))
+    marker,pairs,qs = registration(doc)
     need(pin is None or valid_hash(pin) and pin==marker,'panel changed after registration')
     pixels = {api.digest(api.GRAY):api.GRAY}
     for pair in pairs:

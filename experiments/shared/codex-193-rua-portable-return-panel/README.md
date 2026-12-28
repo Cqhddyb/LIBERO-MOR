@@ -47,3 +47,16 @@ The root is `{"schema":"rua-own-returns-v1","pairs":[[record,record],...]}`. No 
 | `strict_first` | One-based end of the first ten-tick goal streak with zero monitored finger contact; `null` if none. |
 
 A clear positive has ten `3`s, no finger contact, a released target and a recorded strict completion. A clear negative never achieved strict completion and has no true goal predicate in the last window. Every pair needs one of each. Ambiguous outcomes, repeated physical requests, repeated visible endpoints under one instruction and the reserved gray control in either camera are rejected. Count contact ticks by union, not by summing per-object totals. Do not guess the union when contacts may overlap. A terminal image may be insufficient to infer contact, support, depth or the preceding ten ticks. This tests **conditional acceptance on clear returns**, not success prevalence, recovery actions, autonomous delegation, or a real-time deadline. The host checks consistency of user-supplied evidence; it does not replay your simulator.
+
+## Did the portable interface preserve a real evaluation?
+
+The [round-trip check](import193.py) reconstructs the user manifest from 48 independently replayed motions, not from the observer's answers. There were 38 endpoints without monitored finger contact and ten with only one contacted body. No unknown intersections were imputed. The original local image bytes produced exactly the same 122 question and packet digests as the [fixed return panel](../codex-192-rua-learned-return-check/README.md). Reversing the order of the **stored replies** produced the same global metrics, including 4/24 fully correct pairs, and the same total host wait. This is one test of the interface on existing data, not a second experiment on the model.
+
+```sh
+# Only the standalone interface, in a Python environment with no site packages:
+python -B -S -m unittest discover -s experiments/shared/codex-193-rua-portable-return-panel -p test_custom193.py
+# Optional historical check (NumPy, Pillow, repository checkout):
+python experiments/shared/codex-193-rua-portable-return-panel/import193.py
+```
+
+The second command verifies [the public receipt](roundtrip.json) against the physical records, image digests, packet commitments and response logs. It does not claim to recover private RGB bytes from hashes. Neither command requires model inference.
