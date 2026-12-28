@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-four panels relevant to a Hybrid fairness check.
+# Recount only the twenty-five panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -35,6 +35,15 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Tool interface | Fix names, descriptions, menu order and response grammar. Score invalid replies before mapping a legal choice to a tool. | Never silently repair one model or count an invalid reply as an executed physical failure. |
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
+
+## Could the supervisor recognize a failed skill after a normal return?
+
+Record three different events: a grant ended, the supervisor accepted the result,
+and the independent physical judge verified the goal. None implies the next.
+In the [paired return check](../experiments/shared/codex-192-rua-learned-return-check/README.md),
+the observer rejected 45/48 failure presentations **and 34/48 successes**.
+Only 4/24 pairs were correct on both outcomes under both menu orders.
+This is a supplied-view check, not an autonomous hand-back success rate.
 
 ## Did hand-back change the inference schedule?
 

@@ -232,6 +232,10 @@ def fairness():
     import screened188
     screened188.display(screened188.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-192-rua-learned-return-check'))
+    import card192
+    card192.display(card192.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -11,6 +11,10 @@ to separate action transport, sensor access, clock coverage and the independent 
 For a real-time command integration, first [compare both writers at the same replan ticks](../experiments/shared/codex-188-rua-live-learned-handoff/README.md).
 The example invokes a learned policy online in lockstep, not a deployment-speed test.
 
+To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
+or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
+A correct control transfer, a correct decision and physical success are separate outcomes.
+
 ## Start here: a process card for one external worker
 
 ```sh
