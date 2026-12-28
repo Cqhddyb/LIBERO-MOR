@@ -76,6 +76,8 @@ For a **deliberate one-success, one-failure contrast**, separate retrying from s
 Use `--three-way` throughout registration, scoring and dispatch. Provide all
 [three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)
 for every return, not just the supervisor's selection.
+[Recount retry costs for both supervisors offline](../experiments/shared/codex-240-rua-retry-cost/README.md#recount-both-supervisors-offline). Two orders both get 25/46 but one selects 536 lower-level queries with no regression, the other 724 with one regression. Compare to HOLD from the same physical state.
+
 For a fresh supervisor, [test all six tool orders](../experiments/shared/codex-235-rua-tool-order-balance/README.md#run-on-your-own-returns) **instead of** issuing separate three-order runs. Compare the same first option with each ordering of the other two. Use the always-first fixture to check the difference between a fixed action and a fixed position.
 
 Then [fix retry counts within each returning controller](../experiments/shared/codex-232-rua-conditioned-delegation/README.md#recount-or-score-another-worker).

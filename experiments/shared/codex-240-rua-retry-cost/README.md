@@ -4,6 +4,18 @@
 
 For each hand-back compare the selected continuation with HOLD **from the same physical state**. `rescued` and `lost` are opposite changes; `kept` and `neither` may still include calls. In `neither`, distinguish a missed rescue from a state where none of the three controls worked. This is retrospective accounting, not an online policy, real-time speedup or a new overall score.
 
+## Recount both supervisors offline
+
+From a trusted source checkout (Python 3.10+, NumPy and Pillow), build the [two-supervisor example](portable.md). The [builder](bundle240.py) checks the original action ledgers and measured continuations before writing a new file. It does not request any policies or run simulation.
+
+```sh
+D=experiments/shared/codex-240-rua-retry-cost
+python -B "$D/bundle240.py" RUA-Retry-240.zip
+python -B -m unittest discover -s "$D"
+```
+
+Check the archive against SHA-256 `b4c8cd469de109a6572f1aba526e08988b2dbf28d19649dac7bce3f3d7d13678` (352,483 bytes). **Inside the extracted directory** run `python -B -I -S verify240.py` with only the standard library. The [verifier](verify240.py) binds each card to the right supervisor and checks that the physical evidence and fixed rules agree before recomputing all 18 rows. The table prints strict results; both criteria are checked. This verifies summaries, not the original physical trajectory or private frames.
+
 ## Use a new supervisor
 
 1. Register the physical forks as in [the crossover protocol](../codex-199-rua-crossover-retry/README.md#recount-or-supply-your-own-measured-branches). Keep the full `plan.json` and later `branches.json` with the **trusted evaluator**. Each measured state needs HOLD, the original learned skill and the alternative. No history, success flags, evaluator metadata or branch outcomes go to the planner.
