@@ -72,13 +72,16 @@ from standard assets and run `--tray run` with that packet directory. A new
 worker supplies its own responses to the six gray controls. No archived
 planner weights or private action recordings are needed.
 
-For the original main/living panel only: after verifying the held-object run, use the [same-worker breakdown](../experiments/shared/codex-170-rua-name-to-action/README.md)
+After verifying the held-object run, use the [same-worker breakdown](../experiments/shared/codex-170-rua-name-to-action/README.md)
 to check whether errors remain when both naming answers are correct. Compare
 the original action answers with a fixed rule that abstains on disagreement.
 The input is the existing transcript; this does **not** invoke the worker:
 
 ```sh
+# Original main/living run:
 python scripts/vla_diag_rua_held.py decompose "$WORK/held/answers.json" "$WORK/paired.json"
+# Kitchen/study, using the public transcript exported above:
+python scripts/vla_diag_rua_held.py --tray decompose tray-answers/2b.json tray-routed.json
 ```
 
 ## Only routing and feedback

@@ -216,6 +216,10 @@ def fairness():
     import card181
     card181.display(card181.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-184-rua-tray-action-routing'))
+    import card184
+    card184.display(card184.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

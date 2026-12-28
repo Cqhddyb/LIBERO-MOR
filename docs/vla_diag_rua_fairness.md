@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty panels relevant to a Hybrid fairness check.
+# Recount only the twenty-one panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -111,6 +111,13 @@ worker identified it on 47/56. Neither got both actions right in any of
 changed. Pairing by room, layout and receiver also prevents a constant
 text-only answer from passing by accident. These are supplied opportunities,
 not 56 new rollouts or a test of what the models saw in training.
+
+**Who supplies the rule?** A host can compare the user's requested package
+with a name predicted by a worker. In [the same-worker control](../experiments/shared/codex-184-rua-tray-action-routing/README.md),
+this produced 112/112 correct positions for each worker with one naming order,
+but only 108/112 and 76/112 after reversing the label order. Those 112 positions
+are projections of 28 answers, not independent trials. Compare the unassisted
+planner, fixed routing, and two-call consensus with abstention separately.
 
 **Check when each observation was captured.** A fast cache hit can still
 return the wrong observation. Bind each camera and the gripper reading to

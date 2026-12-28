@@ -47,8 +47,6 @@ def main():
     a=ap.parse_args()
     active=session
     if a.tray:
-        if a.op=='decompose':
-            ap.error('decompose uses the original living/main panel only')
         sys.path.insert(0,str(HERE.parent/'codex-181-rua-tray-held-object'))
         import exam181
         active=exam181.session
@@ -58,11 +56,15 @@ def main():
             display(cli.score(control(answer,active),active))
         return
     if a.op=='decompose':
-        sys.path.insert(0, str(HERE.parent/'codex-170-rua-name-to-action'))
-        import rule170
-        report=rule170.score(tree.load_submission(a.answers))
+        if a.tray:
+            sys.path.insert(0,str(HERE.parent/'codex-184-rua-tray-action-routing'))
+            import rule184 as rule
+        else:
+            sys.path.insert(0,str(HERE.parent/'codex-170-rua-name-to-action'))
+            import rule170 as rule
+        report=rule.score(tree.load_submission(a.answers))
         tree.save(a.out,report)
-        rule170.display(report)
+        rule.display(report)
         return
     if a.op=='score':
         report=cli.score(tree.load_submission(a.answers),active)
