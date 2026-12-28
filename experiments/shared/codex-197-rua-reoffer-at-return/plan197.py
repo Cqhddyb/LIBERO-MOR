@@ -103,7 +103,7 @@ def check(i,d):
          end==controls.p.components.terminal_readout([[int(c) for c in row] for row in zip(*cols,strict=True)],None) and
          term['goal_maintained'] is end['predicates'][m['goal']],'different endpoint')
     t = task(job['index'])[0]
-    controls.p.components.events(t,dict(physical=x))
+    controls.p.components.reoffer_events(t,dict(physical=x))
     flags = outcome(x,t.goal)
     need(flags['strict'] is term['strict'],'different strict criterion')
     c = d['clock']['full']

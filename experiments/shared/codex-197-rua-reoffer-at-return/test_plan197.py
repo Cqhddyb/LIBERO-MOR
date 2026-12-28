@@ -73,10 +73,22 @@ class Reoffer(unittest.TestCase):
         d = p.read(p.HERE/'first_hold.json')
         self.assertEqual(p.sha(p.encode(d)),r.FIRST)
         self.assertEqual(p.check(0,d)['strict'],d['physical']['process']['terminal']['strict'])
-        self.assertEqual(r.remaining(-1),[1,2,3])
-        self.assertEqual(sorted(i for s in range(-1,8) for i in r.remaining(s)),
-                         [i for i in range(96) if i not in (0,50,90)])
+        self.assertRaises(ValueError,r.remaining,-1)
+        self.assertEqual(sorted(i for s in range(8) for i in r.remaining(s)),
+                         [i for i in range(96) if i not in (0,1,2,3,50,90)])
         self.assertRaises(ValueError,r.run_one,None,0,None,None,None,None)
         d['physical']['endpoint']['window'][0] = 'a'*10
         d['replay'] = p.sha(p.encode(d['physical']))
         self.assertRaises(ValueError,p.check,0,d)
+
+    def test_long_single_does_not_relax_native_clock(self):
+        docs = p.read(p.HERE/'pilot.json')
+        self.assertEqual(p.sha(p.encode(docs)),r.PILOT)
+        for i,d in enumerate(docs):
+            p.check(i,d)
+            self.assertRaises(ValueError,r.run_one,None,i,None,None,None,None)
+        t = p.task(1)[0]
+        self.assertIn(307,docs[3]['physical']['process']['close_segments'])
+        self.assertRaises(ValueError,p.controls.p.components.events,t,docs[3])
+        docs[3]['physical']['process']['close_segments'][-1] = 561
+        self.assertRaises(ValueError,p.controls.p.components.reoffer_events,t,docs[3])

@@ -133,12 +133,29 @@ def first_hold(old):
     return doc
 
 
+PILOT = 'b3e0cbfa419289306ad449398f1cd6997729f8347412e378b0a5de0e3beb52c9'
+
+
+def sealed_pilot(old,tail):
+    first = first_hold(old)
+    session = tail/'session--1'
+    ids = p.slots(-1)[1:]
+    need({x.name for x in tail.iterdir()}=={session.name,*(ticket(i)['key'] for i in ids)} and
+         read(session/'assigned.json')==dict(roster=p.locked()[1],slots=ids) and
+         not (session/'complete.json').exists() and not (session/'receipts.json').exists() and
+         sha(encode(read(session/'synthetic.json')))==p.molmo.PROFILE,'unexpected pilot continuation')
+    docs = [first]+[inspect(tail,i) for i in ids]
+    need(sha(encode(docs))==PILOT and encode(docs)==encode(read(p.HERE/'pilot.json')),'changed original pilot')
+    return PILOT
+
+
 def remaining(shard):
-    return [i for i in p.slots(shard) if i!=0]
+    need(shard!=-1,'pilot already executed')
+    return p.slots(shard)
 
 
 def run_one(root,i,client,gpu,egl,history):
-    need(i!=0,'original hold is read-only')
+    need(i not in p.slots(-1),'pilot is read-only')
     job,m = anchor(i)
     t,h,_ = task(job['index'])
     tag = ticket(i)
@@ -174,14 +191,11 @@ def run(args):
     need(all(not root.is_relative_to(d) and not d.is_relative_to(root) for d in sources.values()),'output overlap')
     old = args.previous.resolve(strict=True)
     need(not root.is_relative_to(old) and not old.is_relative_to(root),'previous path overlap')
-    original = first_hold(old)
+    tail = args.tail.resolve(strict=True)
+    need(not root.is_relative_to(tail) and not tail.is_relative_to(root),'pilot path overlap')
+    need(sealed_pilot(old,tail)==args.pilot,'wrong pilot')
     ids = remaining(args.shard)
-    if args.shard<0:
-        need(args.pilot is None,'expected a new pilot')
-        root.mkdir()
-    else:
-        first = [original]+[inspect(root,i) for i in remaining(-1)]
-        need(sha(encode(first))==args.pilot==read(root/'session--1/complete.json'),'other pilot')
+    root.mkdir(exist_ok=True)
     session = root/f'session-{args.shard}'
     session.mkdir()
     need(configure(session)==prior()['stack'] and verify_assets()==124,'stack or asset drift')
@@ -196,8 +210,6 @@ def run(args):
         for i in ids:
             run_one(root,i,client,args.gpu,egl,histories[i//2])
     docs = [inspect(root,i) for i in ids]
-    if args.shard<0:
-        docs.insert(0,original)
     save(session/'receipts.json',docs)
     pin = sha(encode(docs))
     save(session/'complete.json',pin)
@@ -209,11 +221,11 @@ if __name__=='__main__':
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--run',type=Path)
     mode.add_argument('--replay',type=Path)
-    for k in ('tbd','molmo','worker-python','previous'):
+    for k in ('tbd','molmo','worker-python','previous','tail'):
         ap.add_argument('--'+k,type=Path)
     ap.add_argument('--slot',type=int)
     ap.add_argument('--gpu',type=int)
-    ap.add_argument('--shard',type=int,choices=range(-1,p.SHARDS))
+    ap.add_argument('--shard',type=int,choices=range(p.SHARDS))
     ap.add_argument('--dependencies')
     ap.add_argument('--pilot')
     args = ap.parse_args()

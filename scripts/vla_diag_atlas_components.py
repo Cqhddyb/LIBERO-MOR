@@ -51,9 +51,19 @@ def index(plan, pin):
 
 def events(trial, result):
     """Rebuild global outcome flags. The list of bystanders depends on the instruction."""
+    return _events(trial,result,SINGLE if trial.goal in ATOMS else DUAL)
+
+
+def reoffer_events(trial,result):
+    """Separate continuation track only. Never infer a native single trial's budget from a receipt."""
+    need(trial.goal in ATOMS and trial.condition=='clean' and
+         result['physical']['process']['terminal']['horizon']==2*SINGLE,'wrong continuation horizon or request')
+    return _events(trial,result,2*SINGLE)
+
+
+def _events(trial,result,budget):
     proc = result['physical']['process']
     term, collateral = proc['terminal'], proc['collateral']
-    budget = SINGLE if trial.goal in ATOMS else DUAL
     pairs = trial.scene.assignments(trial.goal)
     targets, receivers = ({bank.inst(pair[i]) for pair in pairs} for i in (0,1))
     others = set(map(bank.inst,trial.scene.objects)) - targets - receivers
