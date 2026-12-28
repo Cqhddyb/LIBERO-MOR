@@ -7,7 +7,7 @@ sys.path.insert(0,str(HERE.parents[2]/'scripts'))
 import vla_diag_rua_push_panel as bank
 from vla_diag_rua_push_panel import api,commitment,encode,need,pin,read,save,source
 
-PILOT = None
+PILOT = 'b66ed18b527621b638c37abceb3f5c64c7b404452b8a4431412e08c6ad5de08d'
 FULL = None
 
 
