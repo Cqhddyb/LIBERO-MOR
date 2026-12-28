@@ -99,6 +99,30 @@ def report(rows,pilot=False):
                 subtotals=counts,policy_calls=0,new_branches=0)
 
 
+REJECTION = '13405f36efeb8cdb4b0fb0c6d97c02c6211b07adc0539f132c230e9251100089'
+
+
+def rejection(archive=None):
+    from render210 import FIRST, PLAN
+    doc = read(HERE/'rejected.json')
+    need(sha(encode(doc))==REJECTION and locked()==PLAN and not any((HERE/q).exists() for q in
+         ('pilot.json','rest.json','card.json')),'rejected read was changed or counted')
+    try:
+        check(0,doc)
+    except ValueError as error:
+        need(str(error)=='frame alpha outside [0,1] at 0: -1.0','different reason for rejection')
+    else:
+        raise ValueError('the original gate must reject this read')
+    if archive is not None:
+        raw = (archive/'first-source.rgb').read_bytes()
+        need(sha(raw)==FIRST,'changed bytes of first read')
+        buf = np.frombuffer(raw,dtype=np.uint8).reshape(3,2,3,256,256,3)
+        for f,images in zip(doc['frames'],buf,strict=True):
+            for c,pics in zip(lamp.CAMERAS,images,strict=True):
+                need(lamp.compare(*pics)==f['views'][c],'changed diagnostic images')
+    return doc
+
+
 def verify(write=False,archive=None):
     rows = read(HERE/'pilot.json')
     report(rows,True)
@@ -133,7 +157,12 @@ if __name__=='__main__':
     ap.add_argument('--write',action='store_true')
     ap.add_argument('--archive',type=Path)
     args = ap.parse_args()
-    if args.freeze:
+    if (HERE/'rejected.json').exists():
+        need(not args.freeze and not args.write,'pilot closed')
+        record = rejection(args.archive)
+        print('210 | first read rejected | confirmed raw values',[f['alpha'] for f in record['frames']],
+              '| no visibility score')
+    elif args.freeze:
         save(HERE/'plan.json',roster())
         print(locked())
     else:

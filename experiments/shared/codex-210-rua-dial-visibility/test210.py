@@ -66,6 +66,11 @@ class Visibility(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'alpha outside'):
                 c.check(0,row)
 
+    def test_closed_pilot(self):
+        doc = c.rejection()
+        self.assertEqual([f['alpha'] for f in doc['frames']],[-1.]*3)
+        self.assertRaises(ValueError,run.diagnose,c.HERE,{},c.HERE)
+
     def test_corrupt_or_stale(self):
         row = fake(0)
         for k,v in [('tick',280),('truth','1'),('alpha',True)]:
