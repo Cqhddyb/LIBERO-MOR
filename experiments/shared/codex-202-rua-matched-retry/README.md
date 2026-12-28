@@ -30,3 +30,9 @@ For each start, **SAME** and **SWITCH** each use `a` once and `b` once, at their
 The `paired` fields report the five counts, the change in percentage points and a descriptive 95% percentile interval from 10,000 resamples of **whole starts** (seed 202, nearest rank). A single start has no interval. These intervals describe sensitivity to reweighting this panel, not performance on new tasks. Both endpoints are reported: strict and strict with direct support. A net change of zero can hide large opposite effects; inspect the per-start counts and the HOLD/SAME/SWITCH eight cells.
 
 Run `python -m unittest discover -s experiments/shared/codex-202-rua-matched-retry` to check the CLI and synthetic controls. They are not robot measurements.
+
+## Reconcile the registered study separately
+
+`python experiments/shared/codex-202-rua-matched-retry/card202.py` reports `not_frozen` before hold qualification. It cannot issue tickets. Once the hold ledger, roster and both pilot arrays have been sealed, pass `--pilot <combined-canonical-sha256>`. An incomplete collection reports pending tickets, never an interim score. The completed audit requires every registered hold, both retries, the same observation and prefix, and all required controller clocks. Historical holds without a recorded wall time retain their physical outcome but contribute **no** timing sample. A prior joint-task hold keeps its original ticket as well as the single-goal lookup key.
+
+On a complete, verified panel use `--export NEW_DIRECTORY` for the portable files and the separate unlabeled decision manifest (`questions.json`). Only whole pairs receive paired contrasts. `source:*` slices are different histories, not matched pairs. `outside_prior_crossover` excludes all reused three-branch starts. Recorded times include the replayed prefix of each branch, not an incremental cost of choosing an action. These are physical alternatives, not online planner performance.
