@@ -18,6 +18,16 @@ class CompletePairs(unittest.TestCase):
         self.assertEqual(a['scores']['matched_origin']['returns'],32)
         self.assertEqual(a['new_costs']['retry']['complete_calls'],1288)
 
+    def test_portable_clock_totals(self):
+        rows = [dict(ticks=280,complete_calls=28,sim_s=14.0,wall_s=0.1,blocked_s=0.01) for _ in range(10)]
+        totals = s.card.clock_totals(iter(rows))
+        self.assertEqual(totals,dict(n=10,ticks=2800,complete_calls=280,sim_s=140.,wall_s=1.,blocked_s=0.1))
+        for k in ('n','ticks','complete_calls'):
+            self.assertIs(type(totals[k]),int)
+        original = s.check()['sensitivity']['new_costs']
+        self.assertEqual(original['hold']['sim_s'],1231.9999999997592)
+        self.assertEqual(original['retry']['blocked_s'],887.666530544)
+
     def test_intervention_denominators(self):
         scores = s.check()['sensitivity']['scores']
         self.assertEqual((scores['tbd']['strict']['only_retry'],scores['molmo']['strict']['only_hold']),(5,3))

@@ -9,6 +9,7 @@ from pathlib import Path
 import resume201 as resume
 from resume201 import p, read, save, encode, sha, need, run
 from plan201 import HERE, anchor, old, source
+from card197 import clock_totals
 
 
 @lru_cache(None)
@@ -184,8 +185,7 @@ def collect(parts):
     doc['sensitivity'] = dict(starts=len(ok)//2,returns=len(ok),
         status=dict(Counter(r['status'] for r in ok.values())),
         scores={k:summarize([ok[i] for i in ids]) for k,ids in groups.items()},
-        new_clocks=dict(n=len(clocks),**{k:sum(x[k] for x in clocks) for k in
-                                        ('ticks','sim_s','wall_s','blocked_s','complete_calls')}))
+        new_clocks=clock_totals(clocks))
     return doc
 
 

@@ -3,6 +3,7 @@ import argparse
 from functools import lru_cache
 import gzip
 import json
+from math import fsum
 from pathlib import Path
 
 import plan197 as p
@@ -12,6 +13,14 @@ import vla_diag_rua_retry_value as value
 PLAN = '2f52bd00f0ef9440ec6b0735936ccc211389a04561ae1b234cd4306b7111f33b'
 PILOT = 'b3e0cbfa419289306ad449398f1cd6997729f8347412e378b0a5de0e3beb52c9'
 OBSERVER = '6d56974e64dd9ae16168787fd27175a55f5196c40e1d94ad7d9e1ac97d0706ff'
+
+
+def clock_totals(samples):
+    """Keep signed integer counts exact and sum seconds independently of Python's sum implementation."""
+    samples = tuple(samples)
+    return dict(n=len(samples),ticks=sum(x['ticks'] for x in samples),
+                complete_calls=sum(x['complete_calls'] for x in samples),
+                **{k:fsum(x[k] for x in samples) for k in ('sim_s','wall_s','blocked_s')})
 
 
 def load():
@@ -133,8 +142,7 @@ def collect(pieces):
     costs = {}
     for side in value.SIDES:
         samples = [fresh[k] for k in sorted(fresh) if rows[k]['side']==side]
-        costs[side] = dict(n=len(samples),**{k:sum(x[k] for x in samples)
-                         for k in ('ticks','complete_calls','wall_s','sim_s','blocked_s')})
+        costs[side] = clock_totals(samples)
     menus = choices()
     doc.update(scores=breakdown(out,menus),new_costs=costs,by_return=out,
                evidence=value.digest(sorted(records,key=lambda r:r['key'])),

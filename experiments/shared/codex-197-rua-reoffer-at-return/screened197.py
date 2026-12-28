@@ -78,8 +78,7 @@ def collect(parts):
     samples = {}
     for side in value.SIDES:
         cs = [v for i,v in sorted(costs.items()) if i not in OMIT and records[i]['side']==side]
-        totals = {k:sum(x[k] for x in cs) for k in ('ticks','complete_calls','sim_s','wall_s','blocked_s')}
-        samples[side] = dict(n=len(cs),**totals)
+        samples[side] = card.clock_totals(cs)
     doc['sensitivity'] = dict(external=marker,requests=len(out)//2,returns=len(out),
         starts=len({m['reset'] for m in source['anchors'] if m['receipt'] in out}),by_return=out,
         new_costs=samples,scores=card.breakdown(out,mapping,filtered=True),

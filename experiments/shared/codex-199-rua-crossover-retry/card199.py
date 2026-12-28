@@ -7,6 +7,7 @@ from pathlib import Path
 import plan199 as p
 from plan199 import HERE, anchor, encode, need, old, read, save, sha
 import vla_diag_rua_crossover as api
+from card197 import clock_totals
 
 PLAN = '5632f09c19a12f17253de6b8213a9dbc55812b66820083ea09103bf4034148c0'
 PILOT = '5714b3f0356fd02697a2910dce57856709848cd383963b28b35af6332a4fc843'
@@ -110,8 +111,7 @@ def collect(parts):
         # Two CPU holds from 196 have no comparable online clock; keep their physical outcomes.
         cs = [d['clock']['full'] for d in receipts if 'clock' in d]
         need(len(cs)==(44 if arm=='hold' else 46),'clock coverage drift')
-        clocks[arm] = dict(n=len(cs),**{k:sum(x[k] for x in cs)
-                         for k in ('ticks','sim_s','wall_s','blocked_s','complete_calls')})
+        clocks[arm] = clock_totals(cs)
     report['paired'] = dict(returns=len(out),requests=len(out)//2,starts=len({anchor(i)[1]['reset'] for i in raw}),
                             evidence=api.digest(evidence),by_return=out,scores=score(out),recorded_clocks=clocks)
     return report,(reg,evidence)

@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import unittest
 
 import actions200 as actions
@@ -15,6 +17,18 @@ class ActualAnswers(unittest.TestCase):
         self.assertEqual(r['by_menu']['hold_first']['gray'],{'HOLD':13})
         self.assertEqual(r['by_menu']['switch_first']['gray'],{'HOLD':11,'SWITCH':1,'SAME':1})
         self.assertEqual(r,actions.api.tally(actions.roster(),b['rows']+a['rows'],actions.exam.packet_pins(),three_way=True))
+
+    def test_canonical_print(self):
+        doc = actions.check()
+        def render():
+            with redirect_stdout(StringIO()) as out:
+                actions.display(doc)
+            return out.getvalue()
+        expected = render()
+        menus = doc['actions']['by_menu']
+        menus['switch_first']['gray'] = dict(reversed(list(menus['switch_first']['gray'].items())))
+        doc['actions']['by_menu'] = dict(reversed(list(menus.items())))
+        self.assertEqual(render(),expected)
 
     def test_decisions_bound_to_worker(self):
         a,_ = actions.load()

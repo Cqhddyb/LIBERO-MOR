@@ -56,8 +56,8 @@ def display(doc):
     a = doc['actions']
     print('200 | conditional decisions only | questions',a['questions'],'gray',a['unique_gray'],'invalid',a['invalid'])
     print('stable',a['stable'],'changed by rotation',a['changed_by_rotation'],'unresolved',a['unresolved'])
-    for k,m in a['by_menu'].items():
-        print(k,m)
+    for k,m in sorted(a['by_menu'].items()):
+        print(k,encode(m).decode('utf-8'))
 
 
 if __name__=='__main__':
