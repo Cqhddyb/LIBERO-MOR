@@ -17,6 +17,9 @@ It counts same-side pushes, opposing fingers and concurrent lift separately. Do 
 If a new request arrives during a skill, [check the instruction that produced each buffered action](../experiments/shared/codex-216-rua-revise-slide/README.md#use-the-guard-in-a-host).
 Split blocks at the change. A fresh action ticket cannot make a cached old command current.
 
+To check **which tool to call after a changed instruction**, [run the portable revision test](../experiments/shared/codex-217-rua-instruction-revision/README.md#evaluate-a-stateless-worker).
+Keep the same original request, reverse the required action and swap menu bindings. `--by-intent` exposes always-stopping or always-continuing.
+
 For a **full trajectory with no delegation**, [use the target-contact reader](../experiments/shared/codex-215-atlas-policy-contact/README.md).
 It checks every tick and reports lift separately from finger orientation. Neither replaces the endpoint judge.
 

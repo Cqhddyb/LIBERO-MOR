@@ -80,6 +80,8 @@ shared requests, not 320 independent scenes or fresh agent calls.
 
 [Stop during a push](../experiments/shared/codex-216-rua-revise-slide/README.md) tests a stale queue even when the old writer cannot act. Bind each cached action to the instruction **at request time**. In 25 paired opportunities deliberately draining one second of old motion increased the median *paired* peak displacement by 12.296 mm. Five strict stop results changed. All five came from one object, and 20 of the 25 histories already violated a path limit before or at the change. Audit those prefixes before blaming a planner for the final outcome. This was a controlled injection with no policy calls.
 
+Separate that execution effect from [which action the supervisor selects](../experiments/shared/codex-217-rua-instruction-revision/README.md). On the same six original instructions, the 8B text-only worker got all 48 stop presentations right, but only 26 of 48 continue presentations. In one delivery order it always withdrew; reversing just the two numbered lines changed accuracy from 12/24 to 23/24. Count both directions. Lookups of these decisions on recorded continuations are **not** new physical trials.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

@@ -309,6 +309,10 @@ def fairness():
     import card216
     card216.display()
 
+    sys.path.insert(0, str(SHARED / 'codex-217-rua-instruction-revision'))
+    import link217
+    link217.display(link217.verified())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

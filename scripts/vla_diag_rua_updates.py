@@ -146,10 +146,23 @@ def summarize(rows):
                 conditional_both_directions=dict(correct=crossed,pairs=4*len(objects)))
 
 
+def by_intent(rows):
+    """Supplementary confusion counts; an invalid decision is not a withdrawal."""
+    result = {}
+    for mode in (*MODES,'all'):
+        result[mode] = {}
+        for y in INTENTS:
+            selected = [x['selected'] for x in rows if x['intent']==y and (mode=='all' or x['mode']==mode)]
+            result[mode][y] = dict(requested=len(selected),correct=selected.count(y),
+                                   invalid=selected.count(None),keep=selected.count('keep'),stop=selected.count('stop'))
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action',choices=('freeze','run','score'))
     ap.add_argument('--pin')
+    ap.add_argument('--by-intent',action='store_true',help='show continue and withdrawal separately')
     ap.add_argument('--out',type=Path)
     ap.add_argument('--worker',nargs=argparse.REMAINDER)
     args = ap.parse_args()
@@ -164,7 +177,11 @@ def main():
     else:
         need(not args.worker,'score never calls workers')
         bundle = load(args.out/'answers.json')
-    print(json.dumps(summarize(decisions(plan,bundle)),indent=2,sort_keys=True))
+    rows = decisions(plan,bundle)
+    result = summarize(rows)
+    if args.by_intent:
+        result['by_intent'] = by_intent(rows)
+    print(json.dumps(result,indent=2,sort_keys=True))
 
 
 if __name__=='__main__':
