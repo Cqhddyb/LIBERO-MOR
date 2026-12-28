@@ -12,6 +12,8 @@
 
 **Audit measured task coverage:** the [original inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) grew from 274 to [1,014 distinct clean native requests](experiments/shared/codex-177-atlas-workspace-complement/README.md#distinct-clean-native-coverage) across four workspaces out of 5,400 parsed candidates. [Compare two policies on the same workspace pairs](experiments/shared/codex-182-atlas-molmo-workspaces/README.md) without double counting tasks. See [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
 
+**Inspect two additional workspaces (not model scores):** [90 low-table and floor starts passed camera and reset checks](experiments/shared/codex-187-atlas-low-workspaces/README.md). A [privileged robot controller completed both opposite assignments at 82 starts](experiments/shared/codex-189-atlas-low-robot-witness/README.md). The native coverage above is unchanged.
+
 **Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
 
 **Test a tool agent on both panels:** [Routed and supplied decisions](experiments/shared/codex-141-rua-joint-interface/README.md) - connect a stateless worker, [rebuild the cameras from assets](experiments/shared/codex-139-rua-clean-rebuild/README.md), and distinguish [selective recovery from always retrying](experiments/shared/codex-138-rua-missing-aperture/README.md).
