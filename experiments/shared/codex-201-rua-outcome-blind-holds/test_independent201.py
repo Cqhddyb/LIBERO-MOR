@@ -17,6 +17,18 @@ class Reader(unittest.TestCase):
             self.assertEqual(len(docs),n)
             self.assertEqual(len({r['ticket']['slot'] for r in docs}),n)
 
+    def test_file_commitments_include_exactly_one_lf(self):
+        for n,policy,count in [(177,'tbd',424),(182,'molmo',456)]:
+            directory = next(t.HERE.parent.glob(f'codex-{n}-*/'))
+            expected = t.get(t.HERE/'plan.json')['cards'][policy]
+            raw = (directory/'card.json').read_bytes().replace(b'\r\n',b'\n')
+            card = t.pinned_card(raw,expected)
+            self.assertEqual(card,t.pinned_card(raw[:-1]+b'\r\n',expected))
+            self.assertRaises(ValueError,t.pinned_card,raw,t.pin(card))
+            for altered in (raw[:-1],raw+b'\n',b' '+raw):
+                self.assertRaises(ValueError,t.pinned_card,altered,expected)
+            self.assertEqual(len(list(t.first_receipts(directory,expected))),count)
+
     def test_recount_on_one_component_not_whole_scene(self):
         end = dict(horizon=560,terminal_contact_steps=0,strict=False)
         record = dict(endpoint=dict(window=['3'*10,'1'*10,'3'*9+'2','0'*10]),process=dict(terminal=end))

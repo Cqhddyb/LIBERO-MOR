@@ -25,6 +25,25 @@ def pin(obj):
     return sha256(json.dumps(obj,allow_nan=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
+def pinned_card(raw,expected):
+    # The registration hashes the canonical LF file including its newline.
+    # In contrast, each subordinate digest commits to the array without a newline.
+    raw = raw.replace(b'\r\n',b'\n')
+    require(sha256(raw).hexdigest()==expected)
+    doc = json.loads(raw)
+    require(raw==json.dumps(doc,allow_nan=False,sort_keys=True,separators=(',',':')).encode()+b'\n')
+    require(doc['complete'] is True and doc['pending']==[] and set(doc['bindings'])=={str(i) for i in range(-1,8)})
+    return doc
+
+
+def first_receipts(directory,expected):
+    card = pinned_card((directory/'card.json').read_bytes(),expected)
+    for i in range(-1,8):
+        rows = get(directory/('pilot.json' if i<0 else f'shard{i}.json.gz'))
+        require(type(rows) is list and rows and pin(rows)==card['bindings'][str(i)])
+        yield from rows
+
+
 def allocation(directory):
     jobs = get(directory/'execution.json')['jobs']
     tasks = defaultdict(list)
@@ -80,8 +99,7 @@ def audit():
     expected = allocation(locations[177])
     original,held = {},{}
     for n,policy in [(177,'tbd'),(182,'molmo')]:
-        require(pin(get(locations[n]/'card.json'))==plan['cards'][policy])
-        for d in measurements(locations[n]):
+        for d in first_receipts(locations[n],plan['cards'][policy]):
             r = d['result']
             k = (policy,d['ticket']['slot'])
             require(k not in original and d['exclusive_at_end'] is True and r['key']==d['ticket']['key'])

@@ -6,6 +6,17 @@ One of four shared single-target instructions was assigned to each of 68 physica
 
 At tick 280, replay the exact recorded prefix, check the state history and packet, and continue for 280 ticks with zero arm increments and the last gripper sign. Physics keeps running: this is neither stopping time nor resetting the robot. Use original identical branches once. When an earlier hold is missing the two views, only reconstruct the views. When a prior hold has two goals, judge its existing physical window against the designated component and retain the original ticket. No policy call is needed to hold.
 
+## Screened pairs
+
+**Three additional returns met the strict endpoint with no new delegation.** On the [63 complete starts](screened.json), the strict count was 21/126 at hand-back and 24/126 after another 280 ticks of HOLD. Do not credit a supervisor for these three changes just because its retry ended in success. Compare a retry to HOLD at the same physical return, not to the earlier endpoint.
+
+| Criterion | Kept | Lost | Gained | Neither |
+|---|---:|---:|---:|---:|
+| Strict | 21 | 0 | 3 | 102 |
+| Also directly supported | 20 | 0 | 4 | 102 |
+
+These are two endpoints, not proof of uninterrupted retention. Excluding six starts reused from the earlier crossover leaves 114 returns: 15 kept, 0 lost, 3 gained and 96 neither under strict scoring. Results are **sensitivity analyses only**: five starts were excluded as whole pairs, and the original 136-return score remains null. There are 111 admitted new holds, three historical holds with recovered camera inputs and 12 earlier returns. No retry outcomes were used to select the panel.
+
 ## Inspect public evidence
 
 ```sh
@@ -28,4 +39,4 @@ After final reconciliation, `python -I -S "$D/independent201.py"` reads the orig
 
 A new HOLD clock measures **560 simulated ticks**, including the replay of 280 existing commands, reading the hand-back views and 280 further ticks of holding. It measures neither the original controller's inference nor the cost of just the last 280 ticks. No model calls or waits are billed here. Do not compare this replay speed with continuously advancing Pace runs.
 
-The [transfer contract](handoff.json) applies only to the three previously unissued shards. The [clock audit](clocks201.py) checks the previous receipt digests, ordered ticket lists, screening result, matching read-back grant digests, assignment and completion for each intact transfer. For the stopped one, only the eight verified, paired records enter the secondary clock totals. The last unissued shard has a distinct route: a newly screened receiver directory on the original host. A v2 read-back must identify this receiver explicitly. Its `screened_origin_return` timers stay separate from both previous groups. This is one host with separate directories, not two independent hosts. Readbacks attest to collection checks; offline readers cannot independently inspect either live host. A planned grant alone does not establish execution. Once the eligible pairs are complete, `sensitivity.new_clocks` reports each of these three collection phases separately. Reused motions, camera-only reads and quarantined trials contribute no new timers. No combined hardware-speed figure is defined.
+The [transfer contract](handoff.json) applies only to the three previously unissued shards. The [clock audit](clocks201.py) checks the previous receipt digests, ordered ticket lists, screening result, matching read-back grant digests, assignment and completion for each intact transfer. For the stopped one, only the eight verified, paired records enter the secondary clock totals. The [final shard](readback8.json) used a distinct route: a newly screened receiver directory on the original host. A v2 read-back must identify this receiver explicitly. Its `screened_origin_return` timers stay separate from both previous groups. This is one host with separate directories, not two independent hosts. Readbacks attest to collection checks; offline readers cannot independently inspect either live host. A planned grant alone does not establish execution. `sensitivity.new_clocks` reports each of these three collection phases separately. Reused motions, camera-only reads and quarantined trials contribute no new timers. No combined hardware-speed figure is defined.
