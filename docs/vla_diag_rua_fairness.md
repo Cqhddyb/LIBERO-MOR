@@ -53,6 +53,16 @@ The 8B observer with that description scored 24/32, yet accepted all eight
 presentations of an ON stove when asked to verify OFF. These were four
 endpoints in two menu orders, not eight independent control trials.
 
+## Did handing back during contact change the physical action?
+
+In the [tabletop slide pilot](../experiments/shared/codex-213-atlas-slide-handoff/README.md),
+all five exact-action replays matched. All four pushes were still touching the
+target across hand-back, before the first entry into the requested zone. All
+four later reached and held the endpoint. A bilateral contact veto rejected
+every push. Report this disagreement; two fingers touching a body need not
+mean that they have trapped it between them. The pilot stopped and the
+remaining starts have no score.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

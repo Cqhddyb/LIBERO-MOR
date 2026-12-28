@@ -94,6 +94,17 @@ class SlideTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             slide.score(signal()[:-1],0)
 
+    def test_archived_pilot(self):
+        doc = card.read(card.HERE/'pilot.json.gz', 'ef449dc6cb658995715b525b643202313a2fc90f3752d39ceea26dd91b5795f1')
+        result = card.report([doc], True)
+        self.assertEqual(sha(encode(result)), '84e7d9a10e3f6d47d4fb88ccc478f8537d28d101d106cd30061e50c8335957c1')
+        self.assertFalse(result['pilot_passed'])
+        self.assertEqual(result['counts']['contact_across_return'], 4)
+        self.assertEqual(result['counts']['terminal'], 4)
+        self.assertEqual(result['counts']['strict'], 0)
+        with self.assertRaises(ValueError):
+            card.report([doc], False)
+
     def test_receipt(self):
         start = dict(reset='f'*64, surface=True, shift_um=5000, angle_mdeg=5000, contact=False, initial_zone=False)
         m = dict(reset=start['reset'], states='c'*64, commands='b'*64, signals=signal(), sim_us=14000000)

@@ -311,4 +311,4 @@ if __name__ == '__main__':
     mode.add_argument('--pin')
     args = ap.parse_args()
     need(args.pilot or args.pin, 'pin required')
-    run(args.root.resolve(), args.pin)
+    raise RuntimeError("213 closed after the pilot; use card213.py --pilot")
