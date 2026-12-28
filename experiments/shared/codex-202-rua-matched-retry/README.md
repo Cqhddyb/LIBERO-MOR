@@ -2,7 +2,16 @@
 
 [Registration](../2026-12-28-codex-202-rua-matched-retry.md) · [Portable scorer](../../../scripts/vla_diag_rua_crossover.py) · [Question interface](../codex-203-rua-unlabelled-handbacks/README.md)
 
-**Protocol and synthetic tests only.** The 68-start panel is not a published score. The [hold admission audit](../2026-12-28-codex-201-rua-outcome-blind-holds.md) already withholds its full result because device ownership changed. The two-controller retries have not been issued here.
+**Physical pilot verified; the full 68-start score is withheld.** The [hold admission audit](../2026-12-28-codex-201-rua-outcome-blind-holds.md) excluded five whole starts because device ownership changed. The separate 63-start analysis requires 252 verified continuations: two first controllers and two possible retry controllers at each start. The 24 earlier continuations and [four new pilot receipts](pilot.json) do not suffice. The 224 remaining continuations were allocated to one gated collection queue. An allocation is not an execution receipt. No interim score or supervisor outcome is released.
+
+Check the available receipts without issuing any motion, with Python 3.10+ and the standard library:
+
+```sh
+D=experiments/shared/codex-202-rua-matched-retry
+python -B -I -S "$D/independent202.py" --pilot a9739d0f2f2d3244a72fa62855dfc76816d26a8c12ac635488974acc69cd0c13
+```
+
+`missing` counts absent verified receipts in this checkout. It says nothing about whether a job has started and is **never** a reason to repeat an action. All four continuations of a physical start must be accounted for before comparing it.
 
 ## Run on your own data
 
