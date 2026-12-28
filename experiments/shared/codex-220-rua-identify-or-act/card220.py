@@ -1,0 +1,231 @@
+"""Commit unique worker inputs and cross explicit object reports with paired tool selections."""
+from __future__ import annotations
+
+from functools import lru_cache
+import json
+from pathlib import Path
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'codex-219-rua-rebuild-interrupt'))
+import card219 as prior
+from card219 import bank,source,pin,read,save,api,encode,need
+from vla_diag_rua_push_panel import wire,sha
+import infer220 as worker
+from infer220 import MODELS
+
+PILOT = None
+VERSION = 'rua-identify-or-act-v1'
+
+
+@lru_cache(None)
+def schedule():
+    verified = prior.published()
+    existing = bank.observed()
+    questions = {}
+    for j,record in enumerate(verified['records']):
+        a,b = record['inputs']
+        v = a['views']
+        need(v==b['views'] and record['trial']['index']==j,'misaligned images')
+        for want in (-1,0,1):
+            text = worker.ASK if want==-1 else bank.panel.question(want)
+            key = api.identity(text,v)
+            need(key not in questions,'duplicate input')
+            if want!=-1:
+                need(existing[j,want]['question']==key,'old payload not matched')
+            questions[key] = dict(pair=j,kind=want,text=text,views=v)
+    spec = dict(schema=VERSION,bank=pin(verified),workers={m:worker.profile(m) for m in MODELS})
+    for part in ('pilot','rest'):
+        ids = sorted((k for k,q in questions.items() if (q['pair']<8)==(part=='pilot')),key=lambda k:pin([VERSION,k]))
+        spec[part] = {'2b':[k for k in ids if questions[k]['kind']==-1],'8b':ids}
+    need(len(questions)==192 and [len(spec[p][m]) for p in ('pilot','rest') for m in MODELS]==[8,24,56,168],
+         'unexpected denominator')
+    return spec,questions
+
+
+def payload(q,archive):
+    raw = (archive/f"{q['pair']}.rgb").read_bytes()
+    images = bank.pair(raw)
+    need(list(map(sha,images))==q['views'],'different raw views')
+    return wire.payload(q['text'],raw)[:-1]
+
+
+def packets(questions,archive):
+    digests = {}
+    for key,q in questions.items():
+        data = payload(q,archive)
+        stage,k,text,views = worker.unpack(data)
+        need(k==key and stage==(2 if q['kind']==-1 else 3) and text==q['text'] and
+             [sha(im.tobytes()) for im in views]==q['views'],'worker framing')
+        digests[key] = sha(data)
+    return digests
+
+
+@lru_cache(None)
+def frozen():
+    plan,qs = schedule()
+    d = read(HERE/'plan.json')
+    need(set(d)=={'plan','packets'} and encode(plan)==encode(d['plan']) and set(d['packets'])==set(qs)
+         and len(set(d['packets'].values()))==192,'roster drift')
+    for k,q in qs.items():
+        source.ref.old.digest(d['packets'][k])
+        if q['kind']!=-1:
+            need(bank.observed()[q['pair'],q['kind']]['packet']==d['packets'][k],'different selection request')
+    return d,qs
+
+
+def dispatch(model,part,archive,out,argv,timeout=240):
+    spec,qs = frozen()
+    need(part in ('pilot','rest') and model in MODELS,'bad group')
+    if part=='rest':
+        pilot(read(HERE/'pilot.json',PILOT))
+    keys = spec['plan'][part][model]
+    need(packets(qs,archive)==spec['packets'],'raw packet mismatch')
+    out.mkdir(parents=True)
+    items = []
+    with wire.worker(argv,timeout) as exchange:
+        for j,k in enumerate(keys):
+            data = payload(qs[k],archive)
+            receipt = dict(question=k,packet=sha(data))
+            need(receipt['packet']==spec['packets'][k],'changed just before dispatch')
+            save(out/(k+'.sent'),receipt)
+            start = time.perf_counter_ns()
+            answer = wire.parse_reply(exchange(data+b'\n'),k)
+            result = dict(**receipt,answer=answer,wait_ns=time.perf_counter_ns()-start)
+            save(out/f'{j:03d}.json',result)
+            items.append(result)
+            if (j+1)%8==0:
+                print(model,part,j+1,len(keys),flush=True)
+    save(out/'answers.json',items)
+
+
+def verify(m,part,d):
+    spec,qs = frozen()
+    profile = spec['plan']['workers'][m]
+    keys = spec['plan'][part][m]
+    need(set(d)=={'plan','gate','calls','rows'} and d['plan']==pin(spec) and type(d['calls']) is list and
+         type(d['rows']) is list and len(d['calls'])==len(d['rows'])==len(keys),'missing or extraneous replies')
+    gate = d['gate']
+    need(set(gate)=={'profile','checks'} and encode(gate['profile'])==encode(profile) and
+         len(gate['checks'])==2,'wrong checkpoint')
+    warm = worker.small.synthetic()
+    stage,key,text,_ = worker.unpack(warm)
+    for r in gate['checks']:
+        need(r['answer'] in (*worker.small.WORDS[0],'INVALID'),'bad warmup')
+        source.validate_call(r,stage,key,text,sha(warm),r['answer'])
+    stable = [pin({k:v for k,v in r.items() if k!='local_ns'}) for r in gate['checks']]
+    need(stable[0]==stable[1],'unstable synthetic check')
+    for k,h,c in zip(keys,d['rows'],d['calls'],strict=True):
+        q = qs[k]
+        identify = q['kind']==-1
+        menu = worker.NAMES if identify else worker.ACTS
+        need(set(h)=={'question','packet','answer','wait_ns'} and h['question']==k and
+             h['packet']==spec['packets'][k] and type(h['wait_ns']) is int and h['wait_ns']>0 and
+             h['answer'] in (*menu,'INVALID'),'mismatched response')
+        source.validate_call(c,2 if identify else 3,k,q['text'],h['packet'],h['answer'])
+        need(c['local_ns']<=h['wait_ns'],'inconsistent timing')
+    return stable[0]
+
+
+def seal(m,part,out,archive):
+    spec,qs = frozen()
+    ids = spec['plan'][part][m]
+    need(packets(qs,archive)==spec['packets'] and {p.stem for p in out.glob('*.sent')}==set(ids),'missing input')
+    rows = read(out/'answers.json')
+    for j,(k,r) in enumerate(zip(ids,rows,strict=True)):
+        need(read(out/(k+'.sent'))==dict(question=k,packet=spec['packets'][k]) and
+             encode(read(out/f'{j:03d}.json'))==encode(r),'missing host record')
+    raw = (out/'calls.jsonl').read_bytes()
+    calls = [json.loads(x) for x in raw.splitlines()]
+    need(b''.join(encode(r)+b'\n' for r in calls)==raw,'damaged worker log')
+    item = dict(plan=pin(spec),gate=read(out/'gate.json'),calls=calls,rows=rows)
+    verify(m,part,item)
+    return item
+
+
+def pilot(data):
+    need(set(data)==set(MODELS),'incomplete pilot')
+    return {m:verify(m,'pilot',data[m]) for m in MODELS}
+
+
+def archived():
+    rows = {}
+    for part in ('pilot','rest'):
+        for row in read(source.HERE/f'live-{part}.json.gz')['rows']:
+            h = row['host']
+            need(h['question'] not in rows,'duplicate archive')
+            rows[h['question']] = h['answer']
+    need(set(rows)=={k for k,q in schedule()[1].items() if q['kind']>=0},'old action scope')
+    return rows
+
+
+def joint(groups):
+    def tally(cells):
+        out = dict(n=len(cells),both=0,report_only=0,actions_only=0,neither=0)
+        for cell in cells:
+            yes = all(r['identify'] for r in cell)
+            act = all(r['match'] for r in cell)
+            out[('neither','actions_only','report_only','both')[2*int(yes)+int(act)]]+=1
+        return out
+    return {field:tally([g for g in groups if all(r[field] for r in g)]) for field in ('all','contact','opportunity')}
+
+
+def summarize(values):
+    _,qs = schedule()
+    need(set(values)==set(qs),'wrong input set')
+    grid = {(q['pair'],q['kind']):values[k] for k,q in qs.items()}
+    rows = []
+    for j,r in enumerate(source.references()[1]['rows']):
+        obj = r['goal']//2
+        label = grid[j,-1]
+        need(label in (*worker.NAMES,'INVALID') and all(grid[j,w] in (*worker.ACTS,'INVALID') for w in (0,1)),
+             'output vocabulary mismatch')
+        rows.append(dict(all=True,contact=r['contact'],opportunity=r['opportunity'],
+                         identify=label==worker.NAMES[obj],answer=label,truth=worker.NAMES[obj],
+                         match=grid[j,obj]=='CONTINUE' and grid[j,1-obj]=='WITHDRAW'))
+    singles = [[r] for r in rows]
+    pairs = [[rows[4*i+d],rows[4*i+2+d]] for i in range(16) for d in range(2)]
+    mirrors = [pairs[4*i+d]+pairs[4*i+2+d] for i in range(8) for d in range(2)]
+    actions = [dict(question=c['question'],packet=c['packet'],answer=values[c['question']]) for c in bank.cells()]
+    confusion = {t:{k:sum(r['truth']==t and r['answer']==k for r in rows) for k in (*worker.NAMES,'INVALID')}
+                 for t in worker.NAMES}
+    return dict(name_confusion=confusion,name_correct=sum(r['identify'] for r in rows),
+                decisions=bank.score(actions),per_prefix=joint(singles),paired=joint(pairs),mirrored=joint(mirrors))
+
+
+def recount(first,rest):
+    expected = pilot(first)
+    need(set(rest)==set(MODELS),'incomplete remainder')
+    cards = {}
+    for m in MODELS:
+        need(verify(m,'rest',rest[m])==expected[m],'worker changed')
+        values = archived() if m=='2b' else {}
+        for row in first[m]['rows']+rest[m]['rows']:
+            need(row['question'] not in values,'repeated call')
+            values[row['question']] = row['answer']
+        cards[m] = summarize(values)
+    return dict(plan=pin(frozen()[0]),receipts=pin([first,rest]),new_calls=256,archive_2b=128,
+                new_physical=0,synthetic=16,cards=cards)
+
+
+def check():
+    return recount(read(HERE/'pilot.json',PILOT),read(HERE/'rest.json'))
+
+
+def display(card):
+    for m,c in card['cards'].items():
+        print('220 |',m,'| offline name /64',c['name_correct'],'| action',c['decisions']['decisions'],
+              '| joint active-package pairs',c['paired'])
+
+
+if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--freeze':
+        spec,questions = schedule()
+        save(HERE/'plan.json',dict(plan=spec,packets=packets(questions,Path(sys.argv[2]))))
+        print(pin(frozen()[0]))
+    else:
+        need(len(sys.argv)==1,'unexpected arguments')
+        doc = check()
+        print(pin(doc))
+        display(doc)
