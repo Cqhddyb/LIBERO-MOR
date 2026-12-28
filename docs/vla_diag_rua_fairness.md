@@ -30,6 +30,8 @@ For **two upper-level controllers at the same hand-backs**, use the [paired menu
 
 **Why not fix a single order for everyone?** A common order removes one mismatch but can still reverse a comparison. [The same 126 paired decisions](../experiments/shared/codex-243-rua-matched-supervisors/README.md#which-supervisor-requests-more-retries) put 8B ahead of 2B in retry frequency in four orders and behind in two. All replies were legal. Publish all orders or a rule fixed in advance, and charge the full rule before comparing costs.
 
+**Do not equate retry volume with good routing.** [Keep retries by each concrete controller fixed](../experiments/shared/codex-246-rua-local-allocation/README.md). Compare different assignments at the same first controller and exact user instruction. In the 8B six-vote example, 71 retries would require 1,856 lower-level queries, but only 65 of 126 returns lie in groups where the choices actually vary. The two counts answer different questions.
+
 ## Before comparing policies
 
 | Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |
