@@ -24,6 +24,21 @@ through its own choices. It does not assign a new goal the old declaration.
 The text-and-aperture control passes every intent check without looking at
 images; use the separate sensory controls when investigating vision.
 
+## Two quick checks for a Hybrid report
+
+Start from independent outcome labels. Recount the examples below without
+inference, then substitute **your** registered pairs and terminal questions.
+Use new output directories. The first measures [which outcomes were recoverable](../experiments/shared/codex-179-rua-tray-recoverability/README.md);
+the second measures [recognition of identical outcomes under equivalent goals](../experiments/shared/codex-178-rua-equivalent-update/README.md).
+These are two views of the same physical trials, not additional policy episodes.
+
+```sh
+python experiments/shared/codex-179-rua-tray-recoverability/card179.py --export rescue-example
+python scripts/vla_diag_rua_rescue.py rescue-example/transfer.json
+python experiments/shared/codex-178-rua-equivalent-update/card178.py --export observer-example
+python scripts/vla_diag_rua_equivalent_update.py observer-example/transfer.json
+```
+
 ## Require a change of action from the image, not the wording
 
 ```sh

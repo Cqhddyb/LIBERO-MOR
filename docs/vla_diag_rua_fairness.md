@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the seventeen panels relevant to a Hybrid fairness check.
+# Recount only the eighteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -68,6 +68,16 @@ equivalent correction. A constant `FAILED` reply matched the observed 19/64
 all-four-correct score. Use the [four-question scorer](../scripts/vla_diag_rua_equivalent_update.py)
 to report positive recognition and both-correct rates on true goal changes;
 never count the extra questions as new physical episodes.
+
+## Could a fixed retry beat the planner?
+
+Run [both final actions from the same hand-back](../experiments/shared/codex-179-rua-tray-recoverability/README.md)
+before interpreting recovery. On the same 64 upstream choices, always retrying
+would have achieved 56 strict successes, versus the agent’s 45, but **zero**
+of the 28 eligible selective-intervention pairs. Both actions worked on 28
+normal releases. This is why the [paired scorer](../scripts/vla_diag_rua_rescue.py)
+reports physical results, direct-control use on the card, and the feedback
+rule separately. Do not call a valid but unnecessary action a physical failure.
 
 ## What to put on a diagnostic card
 

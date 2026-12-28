@@ -41,3 +41,13 @@ class Release(unittest.TestCase):
         self.assertIsNone(c['opportunities']['both_strict']['direct']['rate'])
         self.assertEqual(c['scheduled']['all']['observed_to_opposite']['strict']['pairs'],0)
         self.assertEqual(c['scheduled']['all']['observed_to_fixed']['direct']['gain'],2)
+
+
+    def test_complete_export(self):
+        from dataclasses import asdict
+        from vla_diag_rua_rescue import evaluate
+        doc = dict(registered=list('xyz'),pairs=[asdict(p) for p in self.pairs])
+        self.assertEqual(evaluate(doc),score_registered('xyz',self.pairs))
+        doc['pairs'][0]['interrupted']['observed']['strict'] = True
+        with self.assertRaises(ValueError):
+            evaluate(doc)

@@ -204,6 +204,10 @@ def fairness():
     import card178
     card178.display(card178.recount())
 
+    sys.path.insert(0, str(SHARED / 'codex-179-rua-tray-recoverability'))
+    import card179
+    card179.display(card179.recount())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

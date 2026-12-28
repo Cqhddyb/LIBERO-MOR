@@ -120,3 +120,25 @@ def score_registered(registered, pairs):
                 a:transitions((c.observed.strict,getattr(c,a).strict) for c in choices)
                 for a in ('direct','delegate')}
     return card
+
+
+def evaluate(doc):
+    """Read the public pair schema after independent prefix and branch verification."""
+    if set(doc)!={'registered','pairs'} or not all(type(doc[x]) is list for x in doc):
+        raise ValueError('expected a registration list and a pair list')
+    def choice(direct,delegate,selected,observed):
+        return Choice(Result(**direct),Result(**delegate),selected,Result(**observed))
+    def pair(key,eligible,normal,interrupted):
+        return Pair(key,eligible,choice(**normal),choice(**interrupted))
+    return score_registered(doc['registered'],[pair(**r) for r in doc['pairs']])
+
+
+if __name__=='__main__':
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('file',type=Path,help='JSON: ordered registration and independently verified release pairs')
+    args = parser.parse_args()
+    print(json.dumps(evaluate(json.loads(args.file.read_bytes())),sort_keys=True,indent=2,allow_nan=False))
