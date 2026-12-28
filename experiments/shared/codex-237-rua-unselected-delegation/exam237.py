@@ -123,6 +123,7 @@ def verify(part,doc):
     api.balance.answers({k:qs[k] for k in keys},{k:wires[k] for k in keys},doc['rows'])
     for k,r,c in zip(keys,doc['rows'],doc['calls'],strict=True):
         need(r['question']==k and type(c['stage']) is int, 'reordered question')
+        need(type(c['local_ns']) is int and 0<c['local_ns']<=r['wait_ns'], 'worker outside host wait')
         test.exam.source.call_fields(c,k,2,qs[k]['text'],wires[k],r['answer'])
     return pin(doc)
 

@@ -68,6 +68,8 @@ For **one return or a sample not selected by success**, use the [label-free supe
 Use `--unlabelled` with `returns.json`; it asks HOLD / SAME / SWITCH without requiring a positive and a negative.
 The standalone worker needs only Python. The output distinguishes physical histories from unique model queries.
 
+To [test all six orders without selecting on outcomes](../experiments/shared/codex-237-rua-unselected-delegation/README.md), use the same `returns.json` with the six-order runner **instead** of the three-order runner. Charge all six decisions for a vote. A majority, a fallback and an invalid reply are distinct.
+
 For a **deliberate one-success, one-failure contrast**, separate retrying from switching controllers with the [three-way menu and scorer](../experiments/shared/codex-200-rua-three-way-delegation/README.md#evaluate-your-own-supervisor).
 Use `--three-way` throughout registration, scoring and dispatch. Provide all
 [three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)

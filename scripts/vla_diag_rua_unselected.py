@@ -53,8 +53,15 @@ def contrasts(real, gray, rule):
     def change(x, y):
         pairs = [(a,b) for a,b in zip(x,y,strict=True) if 'INVALID' not in (a,b)]
         return dict(resolved=len(pairs), changed=sum(a != b for a,b in pairs))
+    # A missing vote is neither a saved call nor a decision to hold. Count both directions.
+    valid = [(a,b) for a,b in zip(real,rule,strict=True) if 'INVALID' not in (a,b)]
+    delta = change(real,rule)
+    delta.update(saved=sum(a!='HOLD' and b=='HOLD' for a,b in valid),
+                 added=sum(a=='HOLD' and b!='HOLD' for a,b in valid),
+                 changed_controller=sum(a!=b and 'HOLD' not in (a,b) for a,b in valid))
+    need(delta['changed']==delta['saved']+delta['added']+delta['changed_controller'], 'unclassified change')
     return dict(actions=Counter(real), retries=sum(w in ('SWITCH','SAME') for w in real),
-                vs_gray=change(real,gray), vs_rule=change(real,rule))
+                vs_gray=change(real,gray), vs_rule=delta)
 
 
 def tally(manifest, pins, rows):

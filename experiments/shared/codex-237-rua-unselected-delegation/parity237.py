@@ -1,5 +1,7 @@
 """Host-side parity test on sealed, outcome-selected historical questions. Not a new trial."""
 from functools import lru_cache
+import gzip
+import json
 from pathlib import Path
 import sys
 
@@ -15,10 +17,13 @@ def prior():
     sealed = source.check('2b')
     before, rows = source.old('2b')
     spec, extra, pins = test.frozen()
+    path = source.previous.HERE
+    calls = read(path/'pilot.json')['calls'] + json.loads(gzip.decompress((path/'rest.json.gz').read_bytes()))['calls']
     for part in PARTS:
         doc, gate = test.load('2b',part)
         need(gate==before['gate'], 'changed worker')
         rows.extend(doc['rows'])
+        calls.extend(doc['calls'])
     questions = test.exam.frozen()[1] | extra
     wires = test.exam.packet_pins() | pins
     need(len(rows)==len(questions)==len(wires)==354, 'historical input count')
@@ -30,7 +35,10 @@ def prior():
     actions = sealed['actions']
     need(card['observed']==actions['real'] and card['gray']==actions['gray'] and
          all(card['decisions'][m]==actions['decisions'][m] for m in api.NAMES),'decision parity')
-    return dict(model=spec['workers']['2b'],gate=before['gate'],evidence=pin(sealed),questions=questions,
+    for row,call in zip(rows,calls,strict=True):
+        need(all(row[k]==call[k] for k in ('question','answer','packet')) and
+             type(call['local_ns']) is int and 0<call['local_ns']<=row['wait_ns'],'historical call not bound')
+    return dict(calls={c['question']:c for c in calls},model=spec['workers']['2b'],gate=before['gate'],evidence=pin(sealed),questions=questions,
                 answers={r['question']:r for r in rows},packets=wires)
 
 
