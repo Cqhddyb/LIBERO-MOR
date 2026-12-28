@@ -19,3 +19,14 @@ python -B -I -S "$A" score plan.json receipts.json --pin "$PIN"
 * `terminal` is exactly `horizon`, `strict`, `strict_first`, `followed`, `strict20`, `any_later_strict_loss`, `endpoint_strict_loss`. A strict tick satisfies the requested predicate without monitored finger contact. `strict` requires the last ten such ticks in succession. `strict_first` is the **one-based last tick** of the first ten-tick run. When it is null, `strict` and `followed` are false and the remaining three flags are null. Otherwise the two loss flags mean any subsequent non-strict tick and a non-strict endpoint respectively. `followed` requires at least 20 further ticks. `strict20` tests all twenty, or must be null if unfollowed.
 
 `spare_ticks` is horizon minus 20 minus first completion. Negative means late. Time differences are right minus left **in simulated ticks**, conditional on reaching in both arms. The 4×4 table distinguishes never reaching, arriving late, observed loss and observed retention. The conditional comparison is null without common opportunities. A late arrival remains late even when a loss is visible. Among all who ever reached, such a loss rules out twenty uninterrupted ticks. Only late arrivals without observed loss contribute uncertainty to `hold_bounds_given_reached`. These are logical limits on missing outcomes, not a confidence interval, a new score or a simulation beyond the horizon.
+
+## Fixed-command check: did a change of writer hide a delay?
+
+[40 matched controls](codec.json) use the [same 238 records](../codex-238-rua-takeover-gripper-contract/README.md), not additional trials. The native writer is left. On the right a known missing inverse changes only the direct gripper channel. The last first-hit tick allowing a full check is 260 of 280. On the 16 blocked transfer requests the native path had **4–5 ticks to spare**. The altered path was **17 ticks short** on 15 and **19 short** on one. Thus 15 had three subsequent observations and one had only one. All still ended strict. The numbers cannot distinguish holding from failing in the unobserved future; the logical range is 0–16 of 16. The normal transfer controls had 24–25 ticks to spare under either writer. Keep the separate development groups out of transfer counts.
+
+To verify the source and export a portable example (from a checkout with the benchmark dependencies):
+
+```sh
+D=experiments/shared/codex-239-rua-followup-parity
+python -B "$D/panels239.py" codec --export fresh-codec
+```

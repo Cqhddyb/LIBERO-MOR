@@ -1,0 +1,533 @@
+{
+  "groups": {
+    "development_blocked": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "21": 3,
+          "22": 1
+        },
+        "maximum": 22,
+        "minimum": 21,
+        "n": 4
+      },
+      "common_followed": 0,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "21": 3,
+          "22": 1
+        },
+        "maximum": 22,
+        "minimum": 21,
+        "n": 4
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "passed": {
+          "failed": 0,
+          "late": 4,
+          "never": 0,
+          "passed": 0
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 4
+        },
+        "ever_strict": 4,
+        "followed": 4,
+        "hold_bounds_given_reached": {
+          "denominator": 4,
+          "lower": 4,
+          "upper": 4
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "4": 3,
+            "5": 1
+          },
+          "maximum": 5,
+          "minimum": 4,
+          "n": 4
+        },
+        "strict": 4,
+        "strict20_given_followed": {
+          "d": 4,
+          "n": 4
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 0,
+        "left_only": 4,
+        "n": 4,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": null,
+      "plan": "2e0fe8865aecfdd5476a2b0e85f57735546020298c6730c794a495ccc01ab73d",
+      "requests": 4,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 4,
+          "never": 0,
+          "passed": 0
+        },
+        "ever_strict": 4,
+        "followed": 0,
+        "hold_bounds_given_reached": {
+          "denominator": 4,
+          "lower": 0,
+          "upper": 4
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "-17": 4
+          },
+          "maximum": -17,
+          "minimum": -17,
+          "n": 4
+        },
+        "strict": 4,
+        "strict20_given_followed": null
+      },
+      "starts": 1,
+      "terminal": {
+        "both": 4,
+        "left_only": 0,
+        "n": 4,
+        "neither": 0,
+        "right_only": 0
+      },
+      "ticks": 280
+    },
+    "development_normal": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "0": 4
+        },
+        "maximum": 0,
+        "minimum": 0,
+        "n": 4
+      },
+      "common_followed": 4,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "0": 4
+        },
+        "maximum": 0,
+        "minimum": 0,
+        "n": 4
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 4
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 4
+        },
+        "ever_strict": 4,
+        "followed": 4,
+        "hold_bounds_given_reached": {
+          "denominator": 4,
+          "lower": 4,
+          "upper": 4
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "24": 3,
+            "25": 1
+          },
+          "maximum": 25,
+          "minimum": 24,
+          "n": 4
+        },
+        "strict": 4,
+        "strict20_given_followed": {
+          "d": 4,
+          "n": 4
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 4,
+        "left_only": 0,
+        "n": 4,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": {
+        "both": 4,
+        "left_only": 0,
+        "n": 4,
+        "neither": 0,
+        "right_only": 0
+      },
+      "plan": "794b8c9fcba2c09831203dbf6bf0bb8441fac9aebf10cf4816f9ee9d51a0b44a",
+      "requests": 4,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 4
+        },
+        "ever_strict": 4,
+        "followed": 4,
+        "hold_bounds_given_reached": {
+          "denominator": 4,
+          "lower": 4,
+          "upper": 4
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "24": 3,
+            "25": 1
+          },
+          "maximum": 25,
+          "minimum": 24,
+          "n": 4
+        },
+        "strict": 4,
+        "strict20_given_followed": {
+          "d": 4,
+          "n": 4
+        }
+      },
+      "starts": 1,
+      "terminal": {
+        "both": 4,
+        "left_only": 0,
+        "n": 4,
+        "neither": 0,
+        "right_only": 0
+      },
+      "ticks": 280
+    },
+    "transfer_blocked": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "21": 10,
+          "22": 5,
+          "23": 1
+        },
+        "maximum": 23,
+        "minimum": 21,
+        "n": 16
+      },
+      "common_followed": 0,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "21": 10,
+          "22": 5,
+          "23": 1
+        },
+        "maximum": 23,
+        "minimum": 21,
+        "n": 16
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "passed": {
+          "failed": 0,
+          "late": 16,
+          "never": 0,
+          "passed": 0
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 16
+        },
+        "ever_strict": 16,
+        "followed": 16,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 16,
+          "upper": 16
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "4": 11,
+            "5": 5
+          },
+          "maximum": 5,
+          "minimum": 4,
+          "n": 16
+        },
+        "strict": 16,
+        "strict20_given_followed": {
+          "d": 16,
+          "n": 16
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 0,
+        "left_only": 16,
+        "n": 16,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": null,
+      "plan": "eb1f70c551a6d48fd4891278e1d36672a171a0a8709d34d25baa798e8d26df6e",
+      "requests": 16,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 16,
+          "never": 0,
+          "passed": 0
+        },
+        "ever_strict": 16,
+        "followed": 0,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 0,
+          "upper": 16
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "-17": 15,
+            "-19": 1
+          },
+          "maximum": -17,
+          "minimum": -19,
+          "n": 16
+        },
+        "strict": 16,
+        "strict20_given_followed": null
+      },
+      "starts": 4,
+      "terminal": {
+        "both": 16,
+        "left_only": 0,
+        "n": 16,
+        "neither": 0,
+        "right_only": 0
+      },
+      "ticks": 280
+    },
+    "transfer_normal": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "0": 16
+        },
+        "maximum": 0,
+        "minimum": 0,
+        "n": 16
+      },
+      "common_followed": 16,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "0": 16
+        },
+        "maximum": 0,
+        "minimum": 0,
+        "n": 16
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 16
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 16
+        },
+        "ever_strict": 16,
+        "followed": 16,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 16,
+          "upper": 16
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "24": 11,
+            "25": 5
+          },
+          "maximum": 25,
+          "minimum": 24,
+          "n": 16
+        },
+        "strict": 16,
+        "strict20_given_followed": {
+          "d": 16,
+          "n": 16
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 16,
+        "left_only": 0,
+        "n": 16,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": {
+        "both": 16,
+        "left_only": 0,
+        "n": 16,
+        "neither": 0,
+        "right_only": 0
+      },
+      "plan": "74c5d18a4d05187d9b7689fb77bb0070c3b53e0dce6dd32483ebd4faebff30e8",
+      "requests": 16,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 16
+        },
+        "ever_strict": 16,
+        "followed": 16,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 16,
+          "upper": 16
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "24": 11,
+            "25": 5
+          },
+          "maximum": 25,
+          "minimum": 24,
+          "n": 16
+        },
+        "strict": 16,
+        "strict20_given_followed": {
+          "d": 16,
+          "n": 16
+        }
+      },
+      "starts": 4,
+      "terminal": {
+        "both": 16,
+        "left_only": 0,
+        "n": 16,
+        "neither": 0,
+        "right_only": 0
+      },
+      "ticks": 280
+    }
+  },
+  "new_episodes": 0,
+  "profiles": [
+    "7f4ecbf9d6d5e36b840647549bc64da3e8b1a2b2cd4809a1a68311d0860831d1",
+    "6face46dd82ff32a3c9f3facac4e76f1a0ca59aa10f72e03c69eb802dfd2357b"
+  ],
+  "schema": "retrospective-paired-followup-v1"
+}
