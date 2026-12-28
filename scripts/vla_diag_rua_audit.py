@@ -305,6 +305,10 @@ def fairness():
     import card232
     card232.display(card232.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-235-rua-tool-order-balance'))
+    import card235
+    card235.display(card235.check())
+
     sys.path.insert(0, str(SHARED / 'codex-203-rua-unlabelled-handbacks'))
     import parity203
     parity203.display(parity203.check())

@@ -155,6 +155,8 @@ Across the [three supervisor menus](../experiments/shared/codex-200-rua-three-wa
 11 decisions changed with option order but only four strict outcomes changed.
 This is different from the 11 states where the physical alternatives disagree.
 
+[Hold the first option fixed and swap the other two](../experiments/shared/codex-235-rua-tool-order-balance/README.md) before attributing choices to the observed state. Two HOLD-first menus produced the same 22 strict outcomes on 46 returns, but the selected continuations required 0 versus 244 skill calls. Count gains and losses separately, and do not choose the cheapest order after seeing results.
+
 [Keep the identity of the returning skill fixed when reallocating retries](../experiments/shared/codex-232-rua-conditioned-delegation/README.md).
 Report each menu separately. On these same hand-backs one supervisor switched every time when SWITCH was listed first and never switched when HOLD was listed first.
 The exact allocation reference keeps the same number of calls to **each** retry policy within each source, not just a global action count.
