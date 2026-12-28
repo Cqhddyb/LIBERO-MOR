@@ -62,3 +62,10 @@ class Withdrawal(unittest.TestCase):
             self.assertEqual([call.args[1] for call in prior.call_args_list],[4,22])
             (root/ticket(23)['key']).mkdir()
             self.assertRaises(ValueError,resume.authorize,root,1,after_tail=True)
+
+    def test_other_shard_preserves_admitted_prefix_before_withdrawal(self):
+        docs,fresh = resume.cut(4)
+        self.assertEqual([d['ticket']['slot'] for d in docs],[10,11,30,31,50,51,68])
+        self.assertEqual(fresh,[92,93,112,113,130,131])
+        self.assertRaises(ValueError,p.check,68,docs[-1])
+        self.assertRaises(ValueError,resume.tail_cut,4)

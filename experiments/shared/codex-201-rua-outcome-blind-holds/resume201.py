@@ -9,7 +9,8 @@ from run201 import panel as p, need, read, encode, sha, save, ticket, host, imag
 
 PILOT = '3ccfa7fd51beec931995a0621afb2261e5546102c16bd9f457125bc5ef5d1f73'
 # shard -> (last attempted return, exact prefix of receipts). No inferred retries.
-STOPS = {1:(4,'dc5d1361660a820635fc969dd1ef35ffa3673c615bdeb621a7c1cebbd3e83844')}
+STOPS = {1:(4,'dc5d1361660a820635fc969dd1ef35ffa3673c615bdeb621a7c1cebbd3e83844'),
+         4:(68,'a9b69b60a9ca66ccd7eca1ecd7dc863ddc9452b52f9b3bbf4cc01b4ebda69f49')}
 TAIL_STOPS = {1:(22,'148b9148b2e5547cb11cc93806243bf32226baab650ab4f3fe583f900547179d')}
 
 
