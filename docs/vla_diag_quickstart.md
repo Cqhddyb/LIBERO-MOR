@@ -2,7 +2,7 @@
 
 This is a **local self-check**, not a leaderboard submission. It uses the frozen [Core-v1 manifest](../experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json), physical evaluator and scoring rules. You do not need to edit the repository's model registry. The adapter path is separate from the historical paper runs and the older LIBERO-MOR v1 CLI. Pace, tool-agent tracks and training interventions are **not** run here.
 
-For related evaluations **outside Core**, see [matched instructions across workspaces](../experiments/shared/codex-177-atlas-workspace-complement/README.md), [two-policy component controls](../experiments/shared/codex-174-atlas-molmo-components/README.md) and [RUA tool agents](vla_diag_rua_quickstart.md). They have their own plans, verification commands and denominators.
+For related evaluations **outside Core**, see [matched instructions across workspaces](../experiments/shared/codex-177-atlas-workspace-complement/README.md), [low-table and floor reset checks](../experiments/shared/codex-187-atlas-low-workspaces/README.md), [two-policy component controls](../experiments/shared/codex-174-atlas-molmo-components/README.md) and [RUA tool agents](vla_diag_rua_quickstart.md). They have their own plans, verification commands and denominators.
 
 ## 1. Test the interface without a simulator or GPU
 
