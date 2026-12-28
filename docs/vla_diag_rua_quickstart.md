@@ -15,6 +15,11 @@ To test **acceptance after hand-back**, [recount the learned skill returns](../e
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.
 
+For **two successive placements**, [check retention with your own event traces](../experiments/shared/codex-195-rua-retention-interface/README.md).
+The scorer needs no external packages. Compare both orders before ranking a supervisor:
+[the learned-skill control](../experiments/shared/codex-194-rua-ordered-learned-skills/README.md)
+had 22/22 first placements at hand-back but no order that solved both.
+
 ## Start here: a process card for one external worker
 
 ```sh

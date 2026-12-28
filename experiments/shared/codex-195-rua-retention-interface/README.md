@@ -34,3 +34,14 @@ The toy controller hands back a successful first placement in both orders. The s
 * A target is locally complete when the ten digits ending at the observation tick are all `3`. `at_return` counts eligible first targets. `retained` means locally complete again at the end, not uninterrupted retention; `lost` means not locally complete at the end. `retention` is `null` when no first target qualified. A first target completed only later receives no retention credit.
 * In `endpoints`, left means the first executed skill and right means the second. `endpoints_given_first` restricts that table to eligible hand-backs. In `paired_strict`, left means sentence order and right means reverse. Counts across orders are **paired by joint instruction**.
 * `strict` requires both predicates throughout the last ten ticks and no monitored finger contact. It is not inferred from local placement counts. The two criteria differ on support and non-target contact. An order comparison does not measure an autonomous planner's ability to choose an order.
+
+## Reproduce the learned-controller check
+
+This [round trip](roundtrip.json) uses **existing** observations from [22 ordered executions](../codex-194-rua-ordered-learned-skills/README.md). The export verifies that source ledger first (full repository, NumPy and Pillow). The second command runs the portable scorer without importing the repository or any installed packages. Use an unused export path.
+
+```sh
+python experiments/shared/codex-195-rua-retention-interface/export195.py --export paired-returns
+python -I -S scripts/vla_diag_rua_retention.py score paired-returns --pin 2b239503a2205c7fbc18e92492a90209c584363347728365f6cd7dd711ab2f7f
+```
+
+Expected: eight starts, 11 paired requests, 22 first placements at hand-back, 12 still satisfied at the end. Only one second target was locally complete at the end; in that run the first was lost. No order passed strict. This checks interoperability rather than adding a second set of measurements.
