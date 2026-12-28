@@ -9,7 +9,6 @@ from pathlib import Path
 import resume201 as resume
 from resume201 import p, read, save, encode, sha, need, run
 from plan201 import HERE, anchor, old, source
-from card197 import clock_totals
 
 
 @lru_cache(None)
@@ -158,10 +157,12 @@ def summarize(rows):
     return result
 
 
-def collect(parts):
+def collect(parts, *, readbacks=None):
     plan,pin = p.locked()
     need(pin==run.PLAN,'unexpected roster')
+    import clocks201
     docs,bindings = unpack(parts)
+    routes = clocks201.check_routes(parts,bindings,{} if readbacks is None else readbacks)
     ledger,ok = {},{}
     for i,m in enumerate(plan['anchors']):
         d = docs.get(i)
@@ -172,7 +173,8 @@ def collect(parts):
             ok[i] = ledger[str(i)] = boundary(i,d)
     need(len({r['motion'] for r in ok.values()})==len(ok),'duplicate motion')
     missing = sorted(set(range(136))-set(ok)-set(withheld()))
-    doc = dict(schema='rua-outcome-independent-hold-audit-v1',roster=pin,assignment=plan['assignment'],
+    clocks = clocks201.split(docs,ok,routes)
+    doc = dict(routes=routes,schema='rua-outcome-independent-hold-audit-v1',roster=pin,assignment=plan['assignment'],
                scheduled_starts=68,scheduled_returns=136,bindings=bindings,quarantine=rejected(),withheld=withheld(),
                new_physical=sum('physical' in r for r in docs.values()),views_only=sum('prior_motion' in r for r in docs.values()),
                verified_returns=len(ok),pending=missing,ledger=ledger,full_score=None,sensitivity=None)
@@ -180,17 +182,17 @@ def collect(parts):
         return doc
     need(all(i^1 in ok for i in ok) and len({anchor(i)['reset'] for i in ok})==len(ok)//2 and
          len(ok)+len(withheld())==136,'unpaired or duplicated start')
-    clocks = [docs[i]['clock']['full'] for i in sorted(ok) if ok[i]['status']=='new_hold']
     groups = strata(list(ok))
     doc['sensitivity'] = dict(starts=len(ok)//2,returns=len(ok),
         status=dict(Counter(r['status'] for r in ok.values())),
         scores={k:summarize([ok[i] for i in ids]) for k,ids in groups.items()},
-        new_clocks=clock_totals(clocks))
+        new_clocks=clocks)
     return doc
 
 
 def check(write=False,archive=None,previous=None):
-    result = collect(load())
+    import clocks201
+    result = collect(load(),readbacks=clocks201.receipts())
     target = HERE/'screened.json'
     need(not (HERE/'card.json').exists() and (archive is None)==(previous is None),'unexpected full result or archive')
     if archive is not None:
