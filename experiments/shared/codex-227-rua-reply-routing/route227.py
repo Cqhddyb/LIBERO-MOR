@@ -19,7 +19,7 @@ import release_forks
 STAGES = dict(pick=0,place=140,release=240,report=280)
 ORDERS = ((0,1),(1,0))
 ROSTER = 'c04b4e70dae555d06d761986f9ff4417a617a30f7bbaa1ebd46b5086c93f9156'
-PILOT = None
+PILOT = 'bfbef3494330a76efa3b8a750f1b275e7532e3bc6ab6b237dde8fb8c77257b1f'
 
 
 def schedule():
