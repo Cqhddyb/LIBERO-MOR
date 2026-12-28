@@ -17,7 +17,7 @@ from infer220 import MODELS
 import serve8_220 as fixed
 
 INTERRUPTION = '3a4182a8efdd6a99ba0378a4fd307b75c6992d7adcd20b42560c2860284769f8'
-PILOT = None
+PILOT = '24912d23fb53b8801161da64304fdca2c65bc38e0d853032534a8da1b86681d1'
 VERSION = 'rua-identify-or-act-v1'
 
 

@@ -43,6 +43,21 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.verify_gate(info['stopped8']['gate'],c.fixed.profile())
 
+    def test_accepted_pilot(self):
+        data = c.read(c.HERE/'pilot.json',c.PILOT)
+        codes = c.pilot(data)
+        self.assertEqual(codes['2b'],codes['8b'])
+        self.assertEqual(len(data['8b']['calls']),23)
+        self.assertEqual({r['stage'] for r in data['8b']['calls']},{2,3})
+        for field in ('calls','rows'):
+            more = copy.deepcopy(data)
+            more['8b'][field].insert(0,more['8b'][field][0])
+            with self.assertRaises(ValueError):
+                c.pilot(more)
+        data['8b']['calls'][0]['stage'] = 3
+        with self.assertRaises(ValueError):
+            c.pilot(data)
+
 
 if __name__=='__main__':
     unittest.main()
