@@ -38,7 +38,7 @@ def profiles():
 
 
 def key(i,arm):
-    need(arm in NAMES and i not in holds.withheld(),'ineligible start or controller')
+    need(arm in NAMES and i not in holds.screened_out(),'ineligible start or controller')
     t,_,m = p.task(i)
     return sha(encode(dict(mode='retry',profile=PROFILES[arm],reset=m['reset'],prefix=m['prefix'],
                            budget=280,chunk=CHUNKS[arm],instruction=t.prompt)))
@@ -76,11 +76,25 @@ def starts(ids):
     return result
 
 
+def screening(doc):
+    """Require the final pair ledger, not just the historical device exclusions."""
+    need(doc['withheld']==holds.screened_out() and doc['quarantine']==holds.rejected() and
+         doc['routes'].get('interrupted7')==holds.stop.PIN and
+         doc['bindings'].get('interrupted7')==holds.stop.PREFIX and
+         '7' not in doc['routes']['readbacks'], 'missing or replaced interruption')
+    for i in holds.screened_out():
+        row = doc['ledger'][str(i)]
+        status = holds.stop.EXCLUDED.get(i, 'rejected_device' if i in holds.rejected() else 'not_issued_mate')
+        need(set(row)=={'status','receipt'} and row['status']==status and
+             (p.host.base.valid(row['receipt']) if status in ('rejected_device','withheld_mate') else
+              row['receipt'] is None), 'changed withdrawal or inferred result')
+    return [i for i in range(136) if i not in holds.screened_out()]
+
+
 def assemble(doc):
     need(doc['roster']==p.locked()[1] and doc['scheduled_returns']==136 and doc['full_score'] is None and
-         doc['withheld']==holds.withheld() and doc['quarantine']==holds.rejected() and
          doc['pending']==[] and doc['sensitivity'] is not None,'hold panel not completely accounted for')
-    ids = [i for i in range(136) if i not in holds.withheld()]
+    ids = screening(doc)
     need(doc['verified_returns']==len(ids)==doc['sensitivity']['returns'] and
          len(ids)==2*doc['sensitivity']['starts'],'changed population')
     skills = profiles()
@@ -103,7 +117,7 @@ def assemble(doc):
     need(len({j['key'] for j in jobs})==len(jobs)==2*len(ids),'duplicated retry')
     return dict(schema='rua-matched-retry-v1',screen=sha(encode(doc)),prior=PREVIOUS,profiles=skills,
                 paired_pin=api.register_starts(plan,pairs),question_pin=decisions.register(manifest,unlabelled=True)[0],
-                withheld=holds.withheld(),wall_ns=p.host.base.WALL_NS,jobs=jobs),plan,pairs,manifest
+                withheld=holds.screened_out(),wall_ns=p.host.base.WALL_NS,jobs=jobs),plan,pairs,manifest
 
 
 @lru_cache(None)
@@ -126,7 +140,7 @@ def anchor(slot):
     i,bit = divmod(slot,2)
     arm = ('a','b')[bit]
     m = p.anchor(i)
-    need(i not in holds.withheld() and m['prior_return'] is None,'withdrawn or already measured')
+    need(i not in holds.screened_out() and m['prior_return'] is None,'withdrawn or already measured')
     job = next(j for j in locked()[0]['jobs'] if j['index']==i and j['controller']==arm)
     need(job['reuse'] is None and job['key']==key(i,arm) and job['parent']==m['receipt'],'invalid retry')
     return job,dict(m,rgb=job['rgb'])

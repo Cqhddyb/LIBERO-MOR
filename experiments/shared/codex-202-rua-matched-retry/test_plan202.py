@@ -1,3 +1,4 @@
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -48,6 +49,26 @@ class RegisteredCrossover(unittest.TestCase):
                 for arm in ('hold','a','b'):
                     self.assertEqual(row[arm],panel.prior()[j][arm]['ticket']['key'])
         self.assertEqual(len(seen),12)
+
+    def test_stopped_transfer_cannot_create_retry_or_reuse(self):
+        import clocks201
+        partial = {s:d for s,d in panel.holds.load().items() if s<=7}
+        doc = panel.holds.collect(partial,readbacks={6:clocks201.receipts()[6]})
+        ids = panel.screening(doc)
+        self.assertEqual(len(ids),126)
+        self.assertEqual(sum(p.anchor(i)['prior_return'] is not None for i in ids),12)
+        self.assertTrue(all(i^1 in ids for i in ids))
+        self.assertRaises(ValueError,panel.assemble,doc)
+        self.assertRaises(ValueError,panel.screening,dict(doc,withheld=panel.holds.withheld()))
+        for i in panel.holds.stop.EXCLUDED:
+            for arm in ('a','b'):
+                self.assertRaises(ValueError,panel.key,i,arm)
+            edited = deepcopy(doc)
+            edited['ledger'][str(i)]['status'] = 'new_hold'
+            self.assertRaises(ValueError,panel.screening,edited)
+        edited = deepcopy(doc)
+        del edited['routes']['interrupted7']
+        self.assertRaises(ValueError,panel.screening,edited)
 
     def test_pairing_and_original_hold_mapping(self):
         self.assertRaises(ValueError,panel.starts,[0,3])
