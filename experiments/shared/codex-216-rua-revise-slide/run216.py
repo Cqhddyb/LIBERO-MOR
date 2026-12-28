@@ -117,6 +117,32 @@ def execute(m,raw,start,prior,replay):
     return motion,np.stack(applied).astype('<f4'),elapsed,host.grants
 
 
+def validate_native(j,spec):
+    need(spec['goal_state']==[j['atoms'][j['goal']]] and len(spec['regions'])==7 and
+         ' '.join(spec['language_instruction'])==j['instruction'] and
+         spec['objects']=={n:[n+'_1'] for n in j['items']},'native parse mismatch')
+
+
+def syntax_only():
+    """Parse every distinct generated input before reserving a simulator session."""
+    from runpy import run_path
+    from tempfile import TemporaryDirectory
+    parser = HERE.parents[2]/'libero'/'libero'/'envs'/'bddl_utils.py'
+    parse = run_path(str(parser))['robosuite_parse_problem']
+    seen = set()
+    with TemporaryDirectory() as folder:
+        for i in range(len(task.STARTS)):
+            for g in range(4):
+                j,text = job(i,g,'keep')
+                path = Path(folder)/(j['bddl']+'.bddl')
+                with path.open('xb') as f:
+                    f.write(text.encode())
+                validate_native(j,parse(str(path)))
+                seen.add(j['bddl'])
+    need(len(seen)==32,'duplicate inputs')
+    print('verified native syntax',len(seen),flush=True)
+
+
 def session(root,i,arm,branch,mode,approved=None):
     j,text = job(i,arm,branch)
     folder = root/('screen' if mode=='screen' else j['key'])
@@ -132,9 +158,7 @@ def session(root,i,arm,branch,mode,approved=None):
     need(sha(path.read_bytes())==j['bddl'],'task drift')
     from libero.libero.envs.bddl_utils import robosuite_parse_problem
     spec = robosuite_parse_problem(str(path))
-    need(spec['goal_state']==[j['atoms'][j['goal']]] and len(spec['regions'])==7 and
-         ' '.join(spec['language_instruction'])==j['instruction'] and
-         spec['objects']=={n:[n+'_1'] for n in j['items']},'native parse mismatch')
+    validate_native(j,spec)
     env = engine(path,j['seed'])
     try:
         monitor = Monitor(env,j)
@@ -232,4 +256,5 @@ if __name__ == '__main__':
     args = ap.parse_args()
     need(args.pilot or args.pin,'pin required')
     need(args.pilot,'pilot only')
+    syntax_only()
     run(args.root.resolve(),args.pin)

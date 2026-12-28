@@ -39,7 +39,7 @@ def generate(index, goal):
 
     for name, (x,y) in zip(items,slots,strict=True):
         zone('slot_'+name,x,y,31 if room == 'main' else 2)
-        objects.append(f'    ({name}_1 - {name})')
+        objects.append(f'    {name}_1 - {name}')
         init.append(f'    (on {name}_1 {table}_slot_{name})')
     atoms = []
     for n,(j,sign) in enumerate(slide.GOALS):

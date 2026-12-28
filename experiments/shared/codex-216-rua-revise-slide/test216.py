@@ -64,7 +64,7 @@ def samples(g=0,halt=150):
 
 class TestPhysical(unittest.TestCase):
     def test_roster(self):
-        self.assertEqual(c.locked(),'5be4bae9856026061c118e7f21ae021b89765c3d6accb310444c5a0ce16e27df')
+        self.assertEqual(c.locked(),'d5910a19f13225a9397481c5a3f8e29e47ef2a05c649293b09469b9b6f2e0472')
         for i in range(8):
             jobs = [c.job(i,*a) for a in c.ARMS]
             self.assertEqual(len({text.split('(:language')[0] for j,text in jobs}),1)
@@ -78,6 +78,24 @@ class TestPhysical(unittest.TestCase):
                 self.assertNotIn(j['graph'],{slide.generate(ii,0)[0]['graph'] for ii in range(24)})
         with self.assertRaises(ValueError):
             c.job(0,-1,'drain')
+
+    def test_rejected_screen_only_changed_object_syntax(self):
+        # Reconstruct the rejected serialization from the valid one and match every original key.
+        old = c.read(c.HERE/'rejected-syntax.json')
+        self.assertEqual(c.sha(c.encode(old)),'5be4bae9856026061c118e7f21ae021b89765c3d6accb310444c5a0ce16e27df')
+        matched = c.schedule()
+        for group in matched['groups']:
+            for j in group:
+                meta,text = task.generate(j['index'],j['goal'])
+                for name in j['items']:
+                    line = f'{name}_1 - {name}'
+                    self.assertIn('    '+line+'\n',text)
+                    text = text.replace('    '+line+'\n','    ('+line+')\n')
+                meta.pop('request')
+                meta['bddl'] = j['bddl'] = c.sha(text.encode())
+                j['request'] = c.sha(c.encode([task.VERSION,meta,20,280]))
+                j['key'] = c.sha(c.encode([c.RULE,j['request'],j['branch'],j['updates']]))
+        self.assertEqual(c.encode(matched),c.encode(old))
 
     def test_crossed_goals(self):
         for g in range(4):
