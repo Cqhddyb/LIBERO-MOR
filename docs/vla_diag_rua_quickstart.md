@@ -39,6 +39,15 @@ python experiments/shared/codex-178-rua-equivalent-update/card178.py --export ob
 python scripts/vla_diag_rua_equivalent_update.py observer-example/transfer.json
 ```
 
+To distinguish **when** the planner took over from **how often**, run the
+[equal-takeover check](../experiments/shared/codex-186-rua-takeover-budget/README.md)
+on the same verified release export. The two maneuvers must cost 40 ticks each,
+with 20 direct ticks for a retry. Never substitute estimates for missing branches.
+
+```sh
+python scripts/vla_diag_rua_takeover_budget.py rescue-example/transfer.json
+```
+
 ## Require a change of action from the image, not the wording
 
 ```sh

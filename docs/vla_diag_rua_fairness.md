@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-one panels relevant to a Hybrid fairness check.
+# Recount only the twenty-two panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -45,6 +45,10 @@ thin-package detector enabled the other 16, which also succeeded. There was no
 measured improvement to the original motions. Report availability and confirmed
 success among executed routes separately. The [route counter](../scripts/vla_diag_rua_skill_coverage.py)
 requires one entry per registered route, including unavailable and unverified entries.
+
+## When always retrying scores higher
+
+Compare direct ticks before crediting a planner. With [the same 17 takeovers](../experiments/shared/codex-186-rua-takeover-budget/README.md), the 8B agent achieved 45/64 strict successes; moving each takeover to the other side of its normal/interrupted pair gives 28/64. Always retrying gets 56/64 but uses 1,280 direct ticks instead of 340. The agent missed 11 recoveries despite using its actual takeovers well. Only the original choices are live. Equal direct ticks are not equal inference times.
 
 ## When the planner says it failed
 

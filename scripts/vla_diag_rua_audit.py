@@ -220,6 +220,10 @@ def fairness():
     import card184
     card184.display(card184.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-186-rua-takeover-budget'))
+    import card186
+    card186.display(card186.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
