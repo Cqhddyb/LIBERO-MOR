@@ -115,7 +115,8 @@ def payload(spec, images):
     return transport.payload(spec['text'],front+wrist)
 
 
-def dispatch(questions, ids, images, out, argv, timeout=300):
+def dispatch(questions, ids, images, out, argv, timeout=300, *, vocabulary=WORDS):
+    need(vocabulary in (WORDS,('HOLD','RETRY')),'unknown hand-back protocol')
     need(ids and set(ids)<=questions.keys() and len(set(ids))==len(ids),'unknown or duplicate question')
     out.mkdir(parents=True)
     answers = []
@@ -129,7 +130,7 @@ def dispatch(questions, ids, images, out, argv, timeout=300):
             reply = exchange(message)
             elapsed = time.perf_counter_ns()-start
             word = transport.parse_reply(reply,k).strip().upper()
-            row = dict(info,answer=word if word in WORDS else 'INVALID',wait_ns=elapsed)
+            row = dict(info,answer=word if word in vocabulary else 'INVALID',wait_ns=elapsed)
             transport.save(out/f'{i:03d}.json',row)
             pending.rename(out/f'{i:03d}.sent')
             answers.append(row)
