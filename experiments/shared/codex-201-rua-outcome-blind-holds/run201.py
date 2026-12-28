@@ -50,6 +50,12 @@ def capture(path,obs,views,text):
 
 def views_only(env,t,m,tape,path):
     need(m['prior_hold'] is not None and m['prior_return'] is None,'not a sensor-only replay')
+    doc = observe_prefix(env,t,m,tape,path)
+    return dict(doc,prior_motion=old.existing()[m['prior_hold']]['replay'])
+
+
+def observe_prefix(env,t,m,tape,path):
+    """Read only the original 280 commands. No continuation or inference."""
     states = []
     def state():
         return sha(np.asarray(env.get_sim_state(),dtype='<f8').tobytes())
@@ -62,7 +68,7 @@ def views_only(env,t,m,tape,path):
     views = [np.flipud(env.sim.render(width=256,height=256,camera_name=c)).copy() for c in admission.camera.VIEWS]
     doc = capture(path,obs,views,t.prompt)
     need(state()==states[-1],'capture moved world')
-    return dict(doc,prefix=m['prefix'],prior_motion=old.existing()[m['prior_hold']]['replay'])
+    return dict(doc,prefix=m['prefix'])
 
 
 def replay(root,i):
