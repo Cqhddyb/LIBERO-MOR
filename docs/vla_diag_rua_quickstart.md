@@ -28,7 +28,7 @@ Keep each image pair fixed while reversing the request, then keep the request fi
 
 To test a **new stateless supervisor** without saved images or commands, [rebuild the 64 two-view hand-backs and use the JSONL runner](../experiments/shared/codex-219-rua-rebuild-interrupt/README.md). These 128 questions test choice, not subsequent execution. The fixture worker always continues; its 50% accuracy is compatible with zero complete pairs.
 
-To separate **naming the active package from acting on the request**, [compare each supervisor on the same image pairs](../experiments/shared/codex-220-rua-identify-or-act/README.md). Check both action directions and the number of missing responses before comparing the two conditional decisions.
+To separate **naming the active package from acting on the request**, [compare each supervisor on the same image pairs](../experiments/shared/codex-220-rua-identify-or-act/README.md). Check both action directions and the number of missing responses before comparing the two conditional decisions. [Run both menus](../experiments/shared/codex-220-rua-identify-or-act/README.md#evaluate-a-new-supervisor) for a fresh supervisor or reuse a complete action run and request only the 64 package reports.
 
 To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).

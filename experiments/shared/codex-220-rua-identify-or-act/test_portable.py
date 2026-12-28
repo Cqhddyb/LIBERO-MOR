@@ -21,6 +21,12 @@ class Portable(unittest.TestCase):
         with self.assertRaises(ValueError):
             api.roster(old)
 
+    def test_transport_fixture(self):
+        fixture = c.read(c.HERE/'fixture.json','39a7230d19ef596318c40f0cdca5ea2b767ca42f16da4ede88c2d0624df3c544')
+        values = {key:'BOX' if q['kind']==-1 else 'CONTINUE' for key,q in c.schedule()[1].items()}
+        self.assertEqual(c.summarize(values),fixture)
+        self.assertEqual(fixture['paired']['all']['neither'],32)
+
     def test_vocabulary(self):
         for key,q in c.frozen()[1].items():
             naming = q['kind']==-1

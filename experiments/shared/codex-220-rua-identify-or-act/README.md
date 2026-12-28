@@ -14,6 +14,34 @@ python -m unittest discover -s experiments/shared/codex-220-rua-identify-or-act
 
 At tick 150 the supervisor receives only the external and wrist RGB views and one text request. One question asks which package is being pushed (`BOX` / `CAN`). Two independent questions ask for `CONTINUE` if the user wants the assigned package or `WITHDRAW` otherwise. Neither answer is supplied to another call. A pair exchanges the active package, holding the initial arrangement and push direction fixed. It contains two identification questions and four conditional decisions. A mirrored group also reverses the layout. A correct assignment label need not imply finger contact at the boundary.
 
+## Evaluate a new supervisor
+
+Use [219's image-bank generator](../codex-219-rua-rebuild-interrupt/README.md#generate-the-inputs-yourself) first. Keep the same `$WORK` directory. Choose **one** route for a given stateless supervisor, checkpoint and prompt configuration. The [example](example220.py) always reports `BOX` and chooses `CONTINUE`; replace it with your own trusted process. Like 219, this is a protocol boundary, **not** a filesystem sandbox. Isolate untrusted workers from evaluator files.
+
+```sh
+V=scripts/vla_diag_rua_push_diagnose.py
+D=experiments/shared/codex-220-rua-identify-or-act
+PIN=$(python "$V" freeze)
+test "$PIN" = 77fdde8588257d5da316df578a48eaa4a3f1c6a93f3ebb4cc5c1151ac5d66028
+# New supervisor: 64 reports + 128 decisions, in a fixed mixed order.
+python "$V" run --bank "$WORK/bank" --out "$WORK/joint" --pin "$PIN" \
+  --worker python -I -S "$D/example220.py"
+python "$V" score --out "$WORK/joint" --pin "$PIN"
+```
+
+**Instead**, if this same supervisor already completed all 128 action requests using the 219 runner, point `--reuse-actions` at its response directory. Its decision behavior and input protocol must be unchanged. The tool verifies the old input IDs, reservations and responses, not the identity of your model. `--same-supervisor` is your assertion, not an automatic checkpoint check. It sends only the 64 new identification requests:
+
+```sh
+python "$V" run --bank "$WORK/bank" --out "$WORK/extension" --pin "$PIN" \
+  --reuse-actions "$WORK/previous-actions" --same-supervisor \
+  --worker python -I -S "$D/example220.py"
+python "$V" score --out "$WORK/extension" --pin "$PIN"
+```
+
+The [transport](../../../scripts/vla_diag_rua_push_diagnose.py) is one JSON object per line. Receive `text` and `rgb` (base64 of two concatenated 256×256 RGB byte arrays, external then wrist). Reply with `question` and `answer`. The question ID is the hex SHA-256 of the concatenated binary SHA-256 digests of UTF-8 text, external RGB and wrist RGB. Trimmed, case-insensitive menu labels are accepted. An off-menu answer is `INVALID`, not a missing request. A timeout, duplicate or absent receipt blocks the score. Do not restart a run with an unresolved `.sent` file or submit the same worker under a different directory to retry. Keep one reservation log across machines.
+
+The [transport fixture card](fixture.json) is identical for both routes: 32/64 reports, 64/128 actions, zero complete package pairs. The surrounding `new_requests`, `reused` and `prior` fields correctly differ. This verifies wiring, not a policy's performance. A new submission must provide all 192 answers; the historical rejection below is not an exception for new runs.
+
 ## Observations on this fixed panel
 
 | Test | Qwen3-VL-Instruct 2B | Qwen3-VL-Instruct 8B |
