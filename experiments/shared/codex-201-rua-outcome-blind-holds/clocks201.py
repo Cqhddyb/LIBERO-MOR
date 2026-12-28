@@ -2,6 +2,7 @@
 from math import isclose, isfinite
 
 import handoff201 as handoff
+import interruption201 as stop
 from handoff201 import HERE, encode, need, p, read, sha
 from card197 import clock_totals
 
@@ -23,18 +24,27 @@ def check_routes(parts, bindings, receipts):
     need(encode(handoff.roster())==encode(prior) and sha(encode(prior))==handoff.contract(6)['transfer'],
          'unrecognized transfer')
     seen = [s for s in handoff.PARTS if s in parts]
-    need(tuple(seen)==handoff.PARTS[:len(seen)] and set(receipts)==set(seen),'missing or unpaired transfer')
-    prev = {k:v for k,v in bindings.items() if k not in {str(s) for s in seen}}
+    completed = set(seen)-{7}
+    need(tuple(seen)==handoff.PARTS[:len(seen)] and set(receipts)==completed,'missing or unpaired transfer')
+    transferred = {str(s) for s in completed}
+    if 7 in seen:
+        stop.verify(parts[7])
+        need(bindings.get('interrupted7')==stop.PREFIX,'missing prefix binding')
+        transferred.add('interrupted7')
+    prev = {k:v for k,v in bindings.items() if k not in transferred}
     need(all(prior['prior'].get(k)==v for k,v in prev.items()) and (not seen or prev==prior['prior']),
          'original evidence changed or incomplete before transfer')
     accepted = {}
-    for s in seen:
+    for s in sorted(completed):
         r = receipts[s]
         grant = handoff.contract(s)
         expected = readback(s,parts[s],source=grant,destination=grant,assigned=r['assigned'],completed=bindings[str(s)])
         need(encode(r)==encode(expected),'unverified transfer readback')
         accepted[str(s)] = sha(encode(r))
-    return dict(transfer=sha(encode(prior)),screen=handoff.GATE,readbacks=accepted)
+    result = dict(transfer=sha(encode(prior)),screen=handoff.GATE,readbacks=accepted)
+    if 7 in seen:
+        result['interrupted7'] = stop.PIN
+    return result
 
 
 def receipts():
@@ -60,6 +70,10 @@ def sample(c):
 
 def split(docs, usable, proof):
     secondary = {i for s in handoff.PARTS if str(s) in proof['readbacks'] for i in p.slots(s)}
+    need('7' not in proof['readbacks'],'no full readback for the interrupted transfer')
+    if 'interrupted7' in proof:
+        need(proof['interrupted7']==stop.PIN and '6' in proof['readbacks'],'unbound interrupted transfer')
+        secondary.update(set(p.slots(7))-set(stop.EXCLUDED))
     groups = {'original':[], 'screened_secondary':[]}
     for i in sorted(usable):
         if usable[i]['status']!='new_hold':

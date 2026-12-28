@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import resume201 as resume
+import interruption201 as stop
 from resume201 import p, read, save, encode, sha, need, run
 from plan201 import HERE, anchor, old, source
 
@@ -58,13 +59,22 @@ def rejected():
 
 
 def withheld():
+    """Device exclusions at the time of the original immutable transfer grant."""
     return sorted({j for i in rejected() for j in (i,i^1)})
+
+
+def screened_out():
+    """Final pair exclusions; never rewrite the earlier transfer grant."""
+    return sorted(set(withheld())|set(stop.EXCLUDED))
 
 
 def load():
     parts = {-1:read(HERE/'pilot.json')}
+    parts[7] = read(HERE/'stop7.json')
     paths = {}
     for s in range(p.SHARDS):
+        if s==7:
+            continue
         if s in resume.STOPS:
             name = 'remainder' if s in resume.TAIL_STOPS else 'tail'
         else:
@@ -101,7 +111,10 @@ def unpack(parts):
             before,remaining = resume.tail_cut(s)
             accept(f'interrupted_tail{s}',ids[:len(before)],before)
             ids = remaining
-        if s in parts:
+        if s==7 and s in parts:
+            rows = stop.verify(parts[s])
+            accept('interrupted7',ids[:len(rows)],rows)
+        elif s in parts:
             accept(str(s),ids,parts[s])
     need(sorted(i for i,d in out.items() if d['exclusive_at_end'] is not True)==rejected(),'quarantine changed')
     return out,bindings
@@ -111,7 +124,7 @@ def boundary(i,d):
     """Recover exactly one trial and the packet binding. No image generation or policy calls."""
     m = anchor(i)
     j,z = m['prior_return'],m['prior_hold']
-    need(i not in withheld() and (d is None)==(j is not None),'withheld return or duplicated trial')
+    need(i not in screened_out() and (d is None)==(j is not None),'withheld return or duplicated trial')
     if j is not None:
         rows = p.crossover.previous()
         motion = rows[2*j]
@@ -163,25 +176,26 @@ def collect(parts, *, readbacks=None):
     import clocks201
     docs,bindings = unpack(parts)
     routes = clocks201.check_routes(parts,bindings,{} if readbacks is None else readbacks)
+    excluded = screened_out() if 7 in parts else withheld()
     ledger,ok = {},{}
     for i,m in enumerate(plan['anchors']):
         d = docs.get(i)
-        if i in withheld():
+        if i in excluded:
             status = 'not_issued_mate' if d is None else ('rejected_device' if i in rejected() else 'withheld_mate')
-            ledger[str(i)] = dict(status=status,receipt=sha(encode(d)) if d else None)
+            ledger[str(i)] = dict(status=stop.EXCLUDED.get(i,status),receipt=sha(encode(d)) if d else None)
         elif d is not None or m['prior_return'] is not None:
             ok[i] = ledger[str(i)] = boundary(i,d)
     need(len({r['motion'] for r in ok.values()})==len(ok),'duplicate motion')
-    missing = sorted(set(range(136))-set(ok)-set(withheld()))
+    missing = sorted(set(range(136))-set(ok)-set(excluded))
     clocks = clocks201.split(docs,ok,routes)
     doc = dict(routes=routes,schema='rua-outcome-independent-hold-audit-v1',roster=pin,assignment=plan['assignment'],
-               scheduled_starts=68,scheduled_returns=136,bindings=bindings,quarantine=rejected(),withheld=withheld(),
+               scheduled_starts=68,scheduled_returns=136,bindings=bindings,quarantine=rejected(),withheld=excluded,
                new_physical=sum('physical' in r for r in docs.values()),views_only=sum('prior_motion' in r for r in docs.values()),
                verified_returns=len(ok),pending=missing,ledger=ledger,full_score=None,sensitivity=None)
     if missing:
         return doc
     need(all(i^1 in ok for i in ok) and len({anchor(i)['reset'] for i in ok})==len(ok)//2 and
-         len(ok)+len(withheld())==136,'unpaired or duplicated start')
+         len(ok)+len(excluded)==136,'unpaired or duplicated start')
     groups = strata(list(ok))
     doc['sensitivity'] = dict(starts=len(ok)//2,returns=len(ok),
         status=dict(Counter(r['status'] for r in ok.values())),
@@ -198,7 +212,7 @@ def check(write=False,archive=None,previous=None):
     if archive is not None:
         for key,d in result['ledger'].items():
             i = int(key)
-            if i in withheld():
+            if i in result['withheld']:
                 continue
             j = anchor(i)['prior_return']
             f = archive/f'{i}.rgb' if j is None else previous/f'{j}.rgb'
@@ -215,7 +229,7 @@ def check(write=False,archive=None,previous=None):
 
 def display(doc):
     print('201 | planned',doc['scheduled_returns'],'| usable',doc['verified_returns'],'| pending',len(doc['pending']),
-          '| device exclusions',doc['quarantine'],'| full score withheld')
+          '| withheld',doc['withheld'],'| full score withheld')
     if doc['sensitivity']:
         print('complete pairs',doc['sensitivity']['starts'],doc['sensitivity']['scores']['all'])
 
