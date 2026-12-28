@@ -13,6 +13,7 @@ from vla_diag_atlas_joint_coverage import catalog, need, digest, POLICIES
 
 def recalc(data, rows, doc, cases):
     tasks = {r['task']['request_id']:r['task'] for r,_ in cases}
+    reference = {r['task']['request_id']:r['evidence'] for r,_ in cases}
     by_model = {}
     for p in POLICIES:
         joined = {}
@@ -38,6 +39,18 @@ def recalc(data, rows, doc, cases):
     measured = {p:{k for k,v in records.items() if v in by_model[p]} for p in POLICIES}
     need(all(len(measured[p]) == len(by_model[p]) for p in POLICIES), 'orphan trial')
 
+    exact = set()
+    comparisons = {}
+    for k in set.union(*measured.values()):
+        ref = reference[k]
+        available = [b[records[k]] for b in by_model.values() if records[k] in b]
+        require_same = [(v['trace'],v['end'],v['rgb']) for v in available]
+        need(all(x == require_same[0] for x in require_same), 'unmatched policy inputs')
+        bits = ''.join(str(int(ref[x]==available[0][x])) for x in ('trace','end'))
+        comparisons[k] = bits
+        if bits=='11':
+            exact.add(k)
+
     def units(keys):
         return dict(requests=len(keys), starts=len({tasks[k]['start_id'] for k in keys}),
                     graphs=len({tasks[k]['scene_id'] for k in keys}), semantics=len({goal[k] for k in keys}),
@@ -49,17 +62,22 @@ def recalc(data, rows, doc, cases):
         need(card['total'] == units(keys) and card['model_requests']==len(x)+len(y) and
              card['verified']=={k:units(v) for k,v in sets.items()}, 'coverage recount differs')
 
+        need(card['exact_witness_reset'] == {k:units(v & exact) for k,v in sets.items() if k!='neither'} and
+             card['trace_end_on_verified'] == {b:sum(comparisons[j]==b for j in x|y)
+                                                for b in ('00','01','10','11')}, 'wrong witness comparison')
     check_counts(area,doc['coverage'])
     for field in ('workspace','layer'):
         for name, card in doc['by_'+field].items():
             check_counts({r['request'] for r in rows if r[field] == name},card)
     closed = {k for k,v in records.items() if v in by_model['tbd'] and 'first' in by_model['tbd'][v]}
     need(closed == {k for k,v in records.items() if v in by_model['molmo'] and 'first' in by_model['molmo'][v]}
-         and units(closed) == doc['complete_split']['population'], 'analysis set differs')
+         and units(closed) == doc['native_only']['population'], 'analysis set differs')
+    need(doc['exact_gate_passed'] is (closed <= exact) and
+         doc['exact_witness_score'] == (doc['native_only'] if closed <= exact else None), 'exact gate changed')
     goals = set(goal[k] for k in closed)
     groups = {g:{k for k in closed if goal[k]==g} for g in goals}
     repeats = [v for v in groups.values() if len(v)>1]
-    for metric, stats in doc['complete_split']['metrics'].items():
+    for metric, stats in doc['native_only']['metrics'].items():
         sets = {}
         for p in POLICIES:
             hits = set()
@@ -113,4 +131,4 @@ if __name__=='__main__':
     doc = verify(**vars(ap.parse_args()))
     print(doc['scope'], digest(doc), doc['ledger'])
     print(json.dumps(doc['coverage'],sort_keys=True))
-    print(json.dumps(doc['complete_split'],sort_keys=True))
+    print(json.dumps(doc['native_only'],sort_keys=True))

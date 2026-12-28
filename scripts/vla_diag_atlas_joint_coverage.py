@@ -88,11 +88,21 @@ def metadata(entry):
                 bddl=task['bddl_sha256'], seed=task['seed'])
 
 
-def bind(entry, group, r, profile):
-    task, proof = entry['task'], entry['evidence']
+def parity(entry, r):
+    proof = entry['evidence']
+    need(all(re.fullmatch('[a-f0-9]{64}', r[k]) for k in ('trace','end')), 'invalid state commitment')
+    return dict(trace=proof['trace'] == r['trace'], end=proof['end'] == r['end'])
+
+
+def bind(entry, group, r, profile, *, native_only=False):
+    task = entry['task']
     fields = metadata(entry)
-    need(LAYER[group] == entry['layer'] and all(r[k] == fields[k] for k in ('start','seed','bddl','request','semantic'))
-         and r['trace'] == proof['trace'] and r['end'] == proof['end'], 'different task, reset or handover')
+    need(LAYER[group] == entry['layer'] and all(r[k] == fields[k] for k in ('start','seed','bddl','request','semantic')),
+         'different task')
+    # Keep the original exact check by default. An explicitly requested native-only
+    # comparison must still verify both native histories against each other.
+    match = parity(entry, r)
+    need(all(match.values()) or (native_only and entry['layer']=='original'), 'different reset or handover')
     need(r['profile'] == profile['profile'] and r['key'] == trial_key(task,profile['identity']),
          'wrong checkpoint, profile or policy key')
     need(set(r['rgb']) == {'agentview','robot0_eye_in_hand'} and len(set(r['rgb'].values())) == 2 and
@@ -106,7 +116,7 @@ def bind(entry, group, r, profile):
                 events=verified_events(r) if group != 'shared' else None)
 
 
-def join(data, cases, part):
+def join(data, cases, part, *, native_only=False):
     lookup = select(data, part)
     expected = lookup['tbd'].keys()
     excluded = set(data['camera_excluded'])
@@ -119,7 +129,7 @@ def join(data, cases, part):
             continue
         need(request not in seen, 'repeated catalog request')
         seen.add(request)
-        doc.update(group=None, results={})
+        doc.update(group=None, results={}, witness_match=None, native_input=None)
         if request in expected:
             need(start not in excluded, 'camera exclusion was scored')
             matched.add(request)
@@ -128,8 +138,10 @@ def join(data, cases, part):
                 group, r = lookup[policy][request]
                 need(group == doc['group'] and r['key'] not in keys, 'mixed source or duplicate key')
                 keys.add(r['key'])
-                need(views.setdefault(start,r['rgb']) == r['rgb'], 'different camera evidence at same start')
-                doc['results'][policy] = bind(entry,group,r,data['profiles'][policy])
+                state = {k:r[k] for k in ('trace','end','rgb')}
+                need(views.setdefault(start,state) == state, 'different native observation or reset at same start')
+                doc['results'][policy] = bind(entry,group,r,data['profiles'][policy], native_only=native_only)
+                doc.update(witness_match=parity(entry,r), native_input=digest(state))
         else:
             need(doc['layer'] != 'shared' and (start in excluded) == (doc['layer']=='original'),
                  'missing registration or unaccounted exclusion')
@@ -158,7 +170,13 @@ def coverage(rows):
              dict(**sets,both=both,either=either,neither={r['request'] for r in rows}-either).items()}
     states = {p:Counter(r['results'][p]['status'] for r in rows) for p in POLICIES}
     need(all(set(c) <= set(STATUS) for c in states.values()), 'unknown status')
+    matched = {r['request'] for r in rows if r['witness_match'] and all(r['witness_match'].values())}
+    exact = {k:units([r for r in rows if r['request'] in ids & matched])
+             for k,ids in dict(**sets, both=both, either=either).items()}
+    states_seen = Counter(''.join('1' if r['witness_match'][k] else '0' for k in ('trace','end'))
+                          for r in rows if r['request'] in either)
     return dict(total=units(rows), verified=scope, model_requests=sum(map(len,sets.values())),
+                exact_witness_reset=exact, trace_end_on_verified={k:states_seen[k] for k in ('00','01','10','11')},
                 status={p:{k:states[p][k] for k in STATUS} for p in POLICIES})
 
 
@@ -205,14 +223,16 @@ def comparison(rows):
 def report(part):
     data = source()
     card, cases = catalog.catalog()
-    rows = join(data,cases,part)
+    rows = join(data,cases,part,native_only=True)
     closed = [r for r in rows if r['group'] in ('first','next','low')]
+    exact = all(all(r['witness_match'].values()) for r in closed)
     doc = dict(schema='atlas-joint-native-coverage-v1', snapshot=data['snapshot'], scope=part,
                sources=PIN, catalog=card['records'], ledger=digest(rows), coverage=coverage(rows),
                by_layer={k:coverage([r for r in rows if r['layer']==k]) for k in catalog.LAYERS},
                by_workspace={w:coverage([r for r in rows if r['workspace']==w])
                              for w in sorted({x['workspace'] for x in rows})},
-               complete_split=comparison(closed), whole_catalog_score=None, shared_score=None,
+               native_only=comparison(closed), exact_witness_score=comparison(closed) if exact else None,
+               exact_gate_passed=exact, whole_catalog_score=None, shared_score=None,
                new_physical_trials=0, new_policy_calls=0)
     return doc, rows
 
@@ -235,7 +255,11 @@ def export(folder, part):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--part',choices=('pilot','full'),default='full')
+    parser.add_argument('--require-witness-parity',action='store_true',
+                        help='refuse if any registered start differs from its original witness')
     parser.add_argument('--out',type=Path,help='write an evaluator-only snapshot in a new directory')
     args = parser.parse_args()
+    if args.require_witness_parity:
+        join(source(),catalog.catalog()[1],args.part)
     doc = export(args.out,args.part) if args.out else published(args.part)[0]
     print(json.dumps(doc,indent=2,sort_keys=True))
