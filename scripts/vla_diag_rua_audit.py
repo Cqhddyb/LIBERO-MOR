@@ -231,6 +231,10 @@ def fairness():
     for split in ('pilot', 'transfer'):
         card230.display(card230.verify(split))
 
+    sys.path.insert(0, str(SHARED / 'codex-248-rua-camera-conformance'))
+    import fairness248
+    fairness248.display(fairness248.checked())
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())

@@ -11,6 +11,8 @@ From the repository root on Python 3.10+ with NumPy and Pillow:
 ```sh
 # Recount only the panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
+# Just the matched camera costs and the hypothetical wrong-reader control (standard library).
+python -B -I -S experiments/shared/codex-248-rua-camera-conformance/fairness248.py
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
 # Can the published physical control and simulator-independent receipts be recounted?
