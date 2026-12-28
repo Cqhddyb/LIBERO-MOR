@@ -1,0 +1,203 @@
+{
+  "bindings": {
+    "molmo": {
+      "-1": "ba3eaa9d708933f0d0e856c1c7e68965aba48f44bd1e52314af9eb5630df6f75",
+      "0": "63c007b427cde6e5db87056ca52b7327d47c12719725de2800da9f9c07e191c0",
+      "1": "f78260d0914426e6caf9f7b0ff50548b0e7eded8eec511bb8ea7fc2523ba558f",
+      "2": "55e02614b60da0be7d96c636b233e64c21d027d35f70a1426c2cf2764d97ac0a",
+      "3": "d8602292740d4a56e8352c12b725bb0a8f29c23791090efceb7745146e721be6",
+      "4": "1953c62eecb67b69bc236cac4be9cc348868879d3bf6b0098ff4f9856a4d6a75",
+      "5": "7a398739d624ce5fec8f6d3a7464e693b48f3b2379f6fa626eb7a17ea3da690a"
+    },
+    "tbd": {
+      "-1": "d996b85e4dac918701efb52984b2b76eba31f89ac4c392ca4f2424226190428d",
+      "0": "e1259847ec20be3762c3f4023ae636f9d6cfe53d270d82d46fbe498ca6b30b89",
+      "1": "96ff4bff9a065a75ab16162d77e09e0bb07b5ce3c4ea192ab49ca36e0833bb02",
+      "2": "f7d34a94c66463c20dc4fc9482dac2fe257da6025cf66202d08452d2cb973b69",
+      "3": "c03940d47ec8d3c6b7e8818fe6fe90b595390bca63f5e8597b4b5cf937d806df",
+      "4": "bb3070533aae9f08205c7868ce076ee2d221ac372a9ef7700e462deb5c2940f1",
+      "5": "1a0d65d911caba7cf172af1025f48e759a48132939865922c226356d19473afb"
+    }
+  },
+  "comparison": "8cd4f206c9780bd0374d0ae9a9d53083e864845d7b415f4f27641d24c017a257",
+  "events": "407e099e01106e97d2274b263741aaacba967dcc87404a072beb29b64358b8e0",
+  "paired": {
+    "both_at_least_280": 14,
+    "different_leader": 2,
+    "left": "molmo",
+    "on_same_leader": {
+      "second_confirmed": {
+        "both": 0,
+        "left_only": 0,
+        "n": 12,
+        "neither": 10,
+        "right_only": 2
+      },
+      "touched_after": {
+        "both": 1,
+        "left_only": 2,
+        "n": 12,
+        "neither": 5,
+        "right_only": 4
+      }
+    },
+    "requests": 74,
+    "right": "tbd",
+    "same_leader": 12
+  },
+  "part": "full",
+  "per_policy": {
+    "molmo": {
+      "at_least_ten": {
+        "bilateral3_after": 11,
+        "leader_end": 52,
+        "leader_recontact": 8,
+        "n": 56,
+        "never_touched": 43,
+        "observed": 56,
+        "other_end": 0,
+        "second_confirmed": 0,
+        "stages": {
+          "bilateral3_only": 11,
+          "no_touch": 43,
+          "placed": 0,
+          "touch_only": 2
+        },
+        "straddles_boundary": 0,
+        "strict": 0,
+        "tolerant": 0,
+        "touched_after": 13,
+        "touched_by_boundary": 0
+      },
+      "by_remaining": {
+        "full": {
+          "bilateral3_after": 11,
+          "leader_end": 48,
+          "leader_recontact": 8,
+          "n": 52,
+          "never_touched": 39,
+          "observed": 52,
+          "other_end": 0,
+          "second_confirmed": 0,
+          "stages": {
+            "bilateral3_only": 11,
+            "no_touch": 39,
+            "placed": 0,
+            "touch_only": 2
+          },
+          "straddles_boundary": 0,
+          "strict": 0,
+          "tolerant": 0,
+          "touched_after": 13,
+          "touched_by_boundary": 0
+        },
+        "partial": {
+          "bilateral3_after": 0,
+          "leader_end": 4,
+          "leader_recontact": 0,
+          "n": 4,
+          "never_touched": 4,
+          "observed": 4,
+          "other_end": 0,
+          "second_confirmed": 0,
+          "stages": {
+            "bilateral3_only": 0,
+            "no_touch": 4,
+            "placed": 0,
+            "touch_only": 0
+          },
+          "straddles_boundary": 0,
+          "strict": 0,
+          "tolerant": 0,
+          "touched_after": 0,
+          "touched_by_boundary": 0
+        },
+        "short": null,
+        "zero": null
+      },
+      "n": 74,
+      "order": {
+        "none": 17,
+        "tie": 1,
+        "unique": 56
+      }
+    },
+    "tbd": {
+      "at_least_ten": {
+        "bilateral3_after": 12,
+        "leader_end": 33,
+        "leader_recontact": 5,
+        "n": 35,
+        "never_touched": 21,
+        "observed": 35,
+        "other_end": 2,
+        "second_confirmed": 2,
+        "stages": {
+          "bilateral3_only": 10,
+          "no_touch": 22,
+          "placed": 2,
+          "touch_only": 1
+        },
+        "straddles_boundary": 0,
+        "strict": 2,
+        "tolerant": 2,
+        "touched_after": 13,
+        "touched_by_boundary": 1
+      },
+      "by_remaining": {
+        "full": {
+          "bilateral3_after": 8,
+          "leader_end": 17,
+          "leader_recontact": 2,
+          "n": 18,
+          "never_touched": 10,
+          "observed": 18,
+          "other_end": 2,
+          "second_confirmed": 2,
+          "stages": {
+            "bilateral3_only": 6,
+            "no_touch": 10,
+            "placed": 2,
+            "touch_only": 0
+          },
+          "straddles_boundary": 0,
+          "strict": 2,
+          "tolerant": 2,
+          "touched_after": 8,
+          "touched_by_boundary": 0
+        },
+        "partial": {
+          "bilateral3_after": 4,
+          "leader_end": 16,
+          "leader_recontact": 3,
+          "n": 17,
+          "never_touched": 11,
+          "observed": 17,
+          "other_end": 0,
+          "second_confirmed": 0,
+          "stages": {
+            "bilateral3_only": 4,
+            "no_touch": 12,
+            "placed": 0,
+            "touch_only": 1
+          },
+          "straddles_boundary": 0,
+          "strict": 0,
+          "tolerant": 0,
+          "touched_after": 5,
+          "touched_by_boundary": 1
+        },
+        "short": null,
+        "zero": null
+      },
+      "n": 74,
+      "order": {
+        "none": 39,
+        "tie": 0,
+        "unique": 35
+      }
+    }
+  },
+  "roster": "8a27a5acb9ed571010edb5ca5bfa02bb0102cb234a15bfed2cfbce680c8fbf64",
+  "schema": "atlas-pack-follow-through-v1"
+}

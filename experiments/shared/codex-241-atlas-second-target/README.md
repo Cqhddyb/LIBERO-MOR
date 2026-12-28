@@ -27,8 +27,24 @@ The synthetic cup is confirmed on tick 14. The bowl has three consecutive sample
 D=experiments/shared/codex-241-atlas-second-target
 python -B -I -S -m unittest discover -s "$D"
 python -B -I -S "$D/card241.py" pilot
+python -B -I -S "$D/card241.py" full
 ```
 
 The [tick-by-tick checker](independent241.py) independently reconstructs the two confirmation windows and after-boundary contacts. The pilot reuses requests 0 and 17 per policy and has **no** pair where both policies have 280 ticks left after a unique first confirmation. It tests wiring only. The full reader refuses incomplete source panels.
 
 `at_least_ten` requires enough time for one fresh ten-tick window. The longer diagnostic needs 280 remaining ticks, the length of a previous single-object episode. Neither guarantees reachability from the changed state. Only requests with the same first object and at least 280 ticks left on **both** traces enter the paired comparison. The two models' post-placement states are not identical, and these selected groups cannot support a causal claim. This analysis was designed after one policy's aggregate results were known.
+
+## Results on the two native policies
+
+[Full audit](full.json) · [Original motion and endpoint audit](../codex-222-atlas-pack-policies/README.md#paired-results). The same 74 requests per policy were analyzed once, including the two pilots. **First-item progress and contact with the remaining object give different pictures.** MolmoAct2 placed a unique first item with at least 280 ticks left on 52 requests, compared with 18 for TBD-VLA. Yet in 39 of those 52 and 10 of those 18, respectively, the fingers never touched the other item during the entire episode.
+
+| Policy | Ticks left | Requests | Other placed later | Bilateral ≥3 only | Other touch only | No later touch or placement | First retained at end |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MolmoAct2 | ≥10 | 56 | 0 | 11 | 2 | 43 | 52 |
+| TBD-VLA | ≥10 | 35 | 2 | 10 | 1 | 22 | 33 |
+| MolmoAct2 | ≥280 | 52 | 0 | 11 | 2 | 39 | 48 |
+| TBD-VLA | ≥280 | 18 | 2 | 6 | 0 | 10 | 17 |
+
+The long-window rows are subsets, not additional trials. Neither policy had a unique first confirmation with fewer than ten samples left. The other 17 MolmoAct2 and 39 TBD-VLA traces had no first placement; one further MolmoAct2 trace had simultaneous first placements. Excluding the tie from ordered analysis does **not** discard its joint endpoint. One TBD-VLA trace in the ≥10 group had earlier contact but none later. No observed second confirmation crossed the boundary.
+
+Only 14 requests left both policies 280 ticks or more; on two they placed different items first. On the remaining **12 same-first-object pairs**, both touched the second item later on 1, only MolmoAct2 on 2, only TBD-VLA on 4 and neither on 5. Two later confirmations occurred only for TBD-VLA and neither confirmed on the other ten. This is a small conditional comparison, not a model ranking. A remaining time budget does not guarantee a reachable next target. No contact says nothing by itself about intent, the contents of training data or an architectural limitation.
