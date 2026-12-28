@@ -81,6 +81,25 @@ class TestRevision(unittest.TestCase):
         with self.assertRaises(ValueError):
             api.decisions(plan,r)
 
+    def test_pilot(self):
+        docs = card.read(card.HERE/'pilot.json')
+        self.assertEqual(pin(docs),'d214e9fd20c53f0a933607a86153af5c19470ac5535aadfe5235d72cea8a2e11')
+        report = card.recount(docs)
+        self.assertEqual(pin(report),'7c40d0490b99e2c3196f0538ea1e366cc719344d603444231906355b8004ade3')
+        with self.assertRaises(ValueError):
+            card.recount({'2b':docs['2b']})
+        with self.assertRaises(ValueError):
+            card.verify('8b','pilot',docs['2b'])
+        docs['8b']['answers']['rows'][0]['wait_ns'] = 1
+        with self.assertRaises(ValueError):
+            card.recount(docs)
+
+    def test_reject_changed_reply(self):
+        data = card.read(card.HERE/'pilot.json')['2b']
+        data['answers']['rows'][1]['answer'] = 'INVALID'
+        with self.assertRaises(ValueError):
+            card.verify('2b','pilot',data)
+
     def test_just_move_messages(self):
         for sign in (-1,1):
             for intent in api.INTENTS:
