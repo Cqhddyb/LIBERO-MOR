@@ -71,3 +71,22 @@ class PhysicalAudit(unittest.TestCase):
         self.assertFalse(item['b']['strict'])
         self.assertTrue(item['a']['strict'])
         self.assertFalse(item['a']['supported'])
+
+
+class CompleteCrossover(unittest.TestCase):
+    def test_same_allocation_different_returns(self):
+        doc = card.check()
+        self.assertEqual(card.sha(card.encode(doc)),'78278b95b41f31f9c3a84060032fbaa5c51774cdd2974904e3bddc1c62cf0c06')
+        self.assertIsNone(doc['full_48_score'])
+        self.assertEqual((doc['pending'],doc['excluded_returns'],len(doc['ledger'])),([],[42,43],46))
+        results = doc['paired']['scores']
+        self.assertEqual(results['all']['strict'],results['all']['supported'])
+        main = results['all']['strict']
+        self.assertEqual((main['disagreements'],main['oracle']),(11,28))
+        self.assertEqual([main['hold_same_switch'][f'{i:03b}'] for i in range(8)],[18,4,0,2,0,4,1,17])
+        for name,w,g,l in [('same',20,2,4),('switch',27,6,1)]:
+            r = main['policies'][name]
+            self.assertEqual((r['successes'],r['gains'],r['losses'],r['skill_calls']),(w,g,l,1196))
+            self.assertEqual(r['allocation'],dict(a=23,b=23,hold=0))
+        self.assertEqual(results['matched_origin']['strict']['policies']['switch']['successes'],21)
+        self.assertEqual(doc['paired']['recorded_clocks']['hold']['n'],44)
