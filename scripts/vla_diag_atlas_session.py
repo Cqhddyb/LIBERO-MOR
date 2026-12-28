@@ -34,6 +34,11 @@ class Trial:
         return bank.SCENES[self.scene_id]
 
     @property
+    def recorder_scene_id(self):
+        # Vocabulary for the contact recorder only. Never used for the reset or trial key.
+        return self.scene_id
+
+    @property
     def language(self):
         if self.condition in ('clean',*faults.CHANNEL,*faults.PHYSICS):
             return None
@@ -152,7 +157,7 @@ def episode(env, trial, horizon, *, client=None, replay=None, physics_start=11, 
     dual = trial.goal not in ATOMS
     trace = []
     owners = [bank.inst(scene.assignments(g)[0][0]) for g in ATOMS] if dual else []
-    rec = TransferRecorder(env,scene.id,trial.goal,horizon)
+    rec = TransferRecorder(env,trial.recorder_scene_id,trial.goal,horizon)
     z0 = float(rec.d.xpos[bid,2])
     for t in range(1,horizon+1):
         if replay is not None:

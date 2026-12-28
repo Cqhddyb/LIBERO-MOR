@@ -108,10 +108,15 @@ def events(trial, result):
 def validate(trial, budget, proof, row, plan):
     meta = item(trial.scene_id,trial.init,trial.goal,proof['handover'])
     flags = checked_result(meta,row,budget,plan['identity'])
-    flags.update(events(trial,row))
+    return validate_events(trial,budget,row,plan['horizon'],flags)
+
+
+def validate_events(trial, budget, row, horizon, flags):
+    """Add the same process, timing and support checks to an already verified receipt."""
+    flags = dict(flags,**events(trial,row))
     online = row['online']
     clock = online['clock']['full']
-    ticks = list(range(1,budget+1,plan['horizon']))
+    ticks = list(range(1,budget+1,horizon))
     need(online['changed_queries']==online['changed_frames']==[] and online['query_ticks']==ticks and
          clock['complete_calls']==len(ticks) and clock['inflight_calls']==0 and
          0<clock['blocked_s']==clock['request_sum_s']==clock['request_union_s'], 'not a clean lockstep episode')

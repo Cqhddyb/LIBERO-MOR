@@ -81,6 +81,11 @@ def times(span, ticks):
 
 def checked_result(meta,row,budget,identity):
     trial=Trial(meta['scene_id'],meta['init'],meta['goal'])
+    return checked_trial(trial,row,budget,identity)
+
+
+def checked_trial(trial,row,budget,identity):
+    """Verify against the caller's registered trial, not an ID derived from the submitted row."""
     need(set(row)=={'key','goal','condition','physical','online','replay','effect'} and row['condition']=='clean'
          and row['goal']==trial.goal and row['effect'] is None and row['key']==trial.key(budget=budget,**identity),
          'unexpected condition or incompatible policy')
