@@ -55,8 +55,12 @@ def check(i,doc,raw=None):
     buf = None if raw is None else np.frombuffer(raw,dtype=np.uint8).reshape(3,2,3,256,256,3)
     for j,(t,f) in enumerate(zip(TICKS,doc['frames'],strict=True)):
         truth = job['initial'] if t==0 else motion['events']['truth'][t-1]
-        need(set(f)=={'tick','truth','alpha','views'} and type(f['tick']) is int and f['tick']==t and f['truth']==truth
-             and type(f['alpha']) is float and 0<=f['alpha']<=1 and set(f['views'])==set(lamp.CAMERAS),'invalid frame')
+        need(type(f) is dict and set(f)=={'tick','truth','alpha','views'},'frame fields')
+        need(type(f['tick']) is int and f['tick']==t,'frame tick')
+        need(type(f['truth']) is str and f['truth']==truth,'frame predicate')
+        need(type(f['alpha']) is float,'frame alpha type')
+        need(0<=f['alpha']<=1,f'frame alpha outside [0,1] at {t}: {f["alpha"]!r}')
+        need(type(f['views']) is dict and set(f['views'])==set(lamp.CAMERAS),'frame cameras')
         for k,c in enumerate(lamp.CAMERAS):
             v = f['views'][c]
             ids,n = v['rgb'],v['pixels']

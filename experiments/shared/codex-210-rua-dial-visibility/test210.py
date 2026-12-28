@@ -59,6 +59,13 @@ class Visibility(unittest.TestCase):
         rows[2]['frames'][1]['alpha'] = 0.
         self.assertRaises(ValueError,c.report,rows,True)
 
+    def test_preserve_original_alpha_gate(self):
+        for alpha in (-1.,2.,float('nan')):
+            row = fake(0)
+            row['frames'][0]['alpha'] = alpha
+            with self.assertRaisesRegex(ValueError,'alpha outside'):
+                c.check(0,row)
+
     def test_corrupt_or_stale(self):
         row = fake(0)
         for k,v in [('tick',280),('truth','1'),('alpha',True)]:

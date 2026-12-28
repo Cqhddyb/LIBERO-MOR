@@ -43,7 +43,19 @@ def observe(m,renderer,t,file):
     return dict(tick=t,truth=prior[-1],alpha=alpha,views=views)
 
 
-def replay(root,i,tape):
+FIRST = '5aced546d9a5dd46717701ec4ef380c86038e008b0b233120ff48656032596fe'
+
+
+def first_bytes(old):
+    need(encode(read(old/'assignment.json'))==encode(dict(plan=PLAN,pilot=None,indices=[0,1,2])) and
+         read(old/'0/read.json')==sources()[0][0] and not any((old/v).exists() for v in
+         ('views.json','0/verified.json','1','2')),'not the original interrupted pilot')
+    raw = (old/'0/triple.rgb').read_bytes()
+    need(len(raw)==3538944 and sha(raw)==FIRST,'changed first capture')
+    return raw
+
+
+def replay(root,i,tape,original=None):
     import mujoco as mj
     from OpenGL import GL
     meta,job,text,expected,motion = sources()[i]
@@ -73,23 +85,40 @@ def replay(root,i,tape):
         observed = m.evidence(reset)[1]
         need(encode(observed)==encode(motion),'replay differs from original')
         doc = dict(source=meta,replay=sha(encode(observed)),frames=frames)
-        audit.check(i,doc,(out/'triple.rgb').read_bytes())
+        save(out/'candidate.json',doc)
+        raw = (out/'triple.rgb').read_bytes()
+        if original is not None:
+            need(i==0 and raw==original and sha(raw)==FIRST,'source RGB mismatch')
+            print('read-only confirmation',sha(raw),[(f['tick'],f['truth'],f['alpha']) for f in frames],flush=True)
+        audit.check(i,doc,raw)
         save(out/'verified.json',doc)
         return doc
     finally:
         env.close()
 
 
+def diagnose(root,roots,old):
+    # No sample registration. Authorization covers only the interrupted read, not the other two arms.
+    need(audit.locked()==PLAN and not any((HERE/q).exists() for q in ('pilot.json','rest.json','rejected.json')),
+         'diagnostic closed')
+    need(all(not root.is_relative_to(q) and not q.is_relative_to(root) for q in (old,*roots.values())),
+         'diagnostic overlaps an archive')
+    original = first_bytes(old)
+    tape = inputs(0,roots)
+    root.mkdir(parents=True)
+    save(root/'diagnosis.json',dict(plan=PLAN,original=sha(original),slot=0))
+    base.initialize(root)
+    replay(root,0,tape,original)
+
+
 def run(root,roots,pin):
     need(set(roots)=={208,209} and all(not root.is_relative_to(d) and not d.is_relative_to(root)
          for d in roots.values()) and roots[208]!=roots[209],'archive overlap')
-    pilot = pin is None
-    earlier = [] if pilot else read(HERE/'pilot.json',pin)
-    if not pilot:
-        audit.report(earlier,True)
-    need(audit.locked()==PLAN and not (HERE/'rest.json').exists() and not (pilot and (HERE/'pilot.json').exists()),
-         'changed or sealed stage')
-    ids = list(range(3) if pilot else range(3,12))
+    need(pin is not None and not (HERE/'rejected.json').exists(),'original pilot closed')
+    earlier = read(HERE/'pilot.json',pin)
+    audit.report(earlier,True)
+    need(audit.locked()==PLAN and not (HERE/'rest.json').exists(),'changed or sealed stage')
+    ids = list(range(3,12))
     tapes = {i:inputs(i,roots) for i in ids}
     root.mkdir(parents=True)
     save(root/'assignment.json',dict(plan=PLAN,pilot=pin,indices=ids))
@@ -98,7 +127,7 @@ def run(root,roots,pin):
     for i in ids:
         rows.append(replay(root,i,tapes[i]))
         print('verified',i,sha(encode(rows[-1])),flush=True)
-    doc = audit.report(earlier+rows,pilot)
+    doc = audit.report(earlier+rows)
     save(root/'views.json',rows)
     audit.display(doc)
 
@@ -109,7 +138,11 @@ if __name__=='__main__':
     for k in ('a','b'):
         ap.add_argument('--'+k,type=Path,required=True)
     phase = ap.add_mutually_exclusive_group(required=True)
-    phase.add_argument('--pilot',action='store_true')
+    phase.add_argument('--diagnose',type=Path)
     phase.add_argument('--pin')
     args = ap.parse_args()
-    run(args.root.resolve(),{208:args.a.resolve(strict=True),209:args.b.resolve(strict=True)},args.pin)
+    roots = {208:args.a.resolve(strict=True),209:args.b.resolve(strict=True)}
+    if args.diagnose:
+        diagnose(args.root.resolve(),roots,args.diagnose.resolve(strict=True))
+    else:
+        run(args.root.resolve(),roots,args.pin)
