@@ -20,6 +20,27 @@ def egl(i):
 
 
 class TwoBins(unittest.TestCase):
+    def test_admission_export_excludes_rejected_starts(self):
+        import audit224 as audit
+        self.assertEqual(audit.recount(audit.verify('egl'))['matching_entity_pairs'],15)
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)/'admitted'
+            pin = audit.export(out)
+            index = p.read(out/'index.json')
+            self.assertEqual(pin,p.sha(p.encode(index)))
+            self.assertEqual(len(index['packets']),60)
+            self.assertFalse((out/gate.scene(2).id).exists())
+            self.assertRaises(FileExistsError,audit.export,out)
+            for entry in index['packets']:
+                folder = out/entry['scene']
+                rec = p.read(folder/'admission.json')
+                self.assertEqual(entry['digest'],p.sha(p.encode(rec)))
+                self.assertEqual(entry['slot'],rec['slot'])
+                self.assertFalse(gate.g.admission.camera.gpu_check(rec['proof']['cpu'][0]['state'],rec['proof']['gpu']))
+                for g,task in zip(p.GOALS,rec['tasks'],strict=True):
+                    self.assertEqual(p.sha((folder/g/'episode.bddl').read_bytes()),task['bddl_sha256'])
+                    self.assertEqual(p.read(folder/g/'request.json')['request_id'],task['request_id'])
+
     def test_archived_reset_pilot(self):
         d = p.read(gate.HERE/'cpu_pilot.json')
         self.assertEqual(p.sha(p.encode(d)),'f94657db7c143dbe18b519b3ce29511f23775878051735bb9b7327f7d0831b1c')

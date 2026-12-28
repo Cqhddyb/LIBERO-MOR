@@ -12,7 +12,8 @@ from gate224 import HERE, bins, encode, need, p, read, save, sha
 
 PINS = {'cpu_pilot':'f94657db7c143dbe18b519b3ce29511f23775878051735bb9b7327f7d0831b1c',
         'cpu':'f6c700baf8eaaf7cee9dc0b27bf0b353b205068d4518dbfb5ebaa89ff9516902',
-        'egl_pilot':'cf5e1a246ef5d39153b6707481c692a36db38dac8d19f5153fe9ae7d60ddd26b'}
+        'egl_pilot':'cf5e1a246ef5d39153b6707481c692a36db38dac8d19f5153fe9ae7d60ddd26b',
+        'egl':'9ed328a3ee0f76526642ae57b8011b09e6111c5810b9ba73f02fa3624e4c2dee'}
 
 
 def verify(stage):
@@ -46,8 +47,37 @@ def recount(doc):
                 reasons=dict(Counter(k for v in doc['rejected'].values() for k in v)))
 
 
+def admitted():
+    cpu, egl = verify('cpu'), verify('egl')
+    optical = {item['ticket']['slot']:item for item in egl['rows']}
+    packets = []
+    for i in egl['passed']:
+        scene = gate.scene(i)
+        packets.append(dict(scene=scene.id,slot=i,proof=dict(start_id=scene.start(0)['start_id'],
+                            cpu=cpu['rows'][i]['branches'],gpu=optical[i]['branches']),
+                            tasks=gate.roster()[i]['tasks']))
+    return packets
+
+
+def export(out):
+    packets = admitted()
+    out.mkdir(parents=True,exist_ok=False)
+    for item in packets:
+        sub = out/item['scene']
+        bins.export(item['scene'],sub)
+        save(sub/'admission.json',item)
+    manifest = dict(schema='atlas-two-bins-reset-v1',roster=gate.PLAN,receipts=PINS,
+                    packets=[dict(scene=t['scene'],slot=t['slot'],digest=sha(encode(t))) for t in packets])
+    save(out/'index.json',manifest)
+    return sha(encode(manifest))
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('stage',choices=tuple(PINS))
+    ap.add_argument('--out',type=Path,help='paired admissions only, requires egl')
     a = ap.parse_args()
+    if a.out is not None:
+        need(a.stage=='egl','only fully screened starts can be exported')
+        print('index',export(a.out))
     print(recount(verify(a.stage)))
