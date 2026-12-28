@@ -1,0 +1,837 @@
+{
+  "common_panel": {
+    "both_terminal_first_delta": {
+      "histogram": {
+        "-12": 1,
+        "-135": 1,
+        "-15": 1,
+        "-2": 1,
+        "-47": 1,
+        "-79": 1,
+        "-83": 1,
+        "13": 1,
+        "15": 1,
+        "2": 1
+      },
+      "maximum": 15,
+      "minimum": -135,
+      "n": 10
+    },
+    "common_followed": 16,
+    "first_tick_right_minus_left": {
+      "histogram": {
+        "-115": 1,
+        "-12": 1,
+        "-120": 1,
+        "-135": 1,
+        "-15": 1,
+        "-2": 2,
+        "-40": 1,
+        "-45": 1,
+        "-47": 1,
+        "-79": 1,
+        "-8": 1,
+        "-83": 1,
+        "-87": 1,
+        "13": 1,
+        "15": 1,
+        "2": 1
+      },
+      "maximum": 15,
+      "minimum": -135,
+      "n": 17
+    },
+    "hz": 20,
+    "joint": {
+      "failed": {
+        "failed": 0,
+        "late": 0,
+        "never": 2,
+        "passed": 0
+      },
+      "late": {
+        "failed": 0,
+        "late": 0,
+        "never": 0,
+        "passed": 1
+      },
+      "never": {
+        "failed": 0,
+        "late": 1,
+        "never": 191,
+        "passed": 48
+      },
+      "passed": {
+        "failed": 0,
+        "late": 0,
+        "never": 13,
+        "passed": 16
+      }
+    },
+    "last_followable_tick": 260,
+    "left": {
+      "categories": {
+        "failed": 2,
+        "late": 1,
+        "never": 240,
+        "passed": 29
+      },
+      "ever_strict": 32,
+      "followed": 31,
+      "hold_bounds_given_reached": {
+        "denominator": 32,
+        "lower": 29,
+        "upper": 30
+      },
+      "late_with_observed_loss": 0,
+      "lost_at_end_after_pass": 9,
+      "spare_ticks": {
+        "histogram": {
+          "-8": 1,
+          "103": 1,
+          "105": 1,
+          "112": 1,
+          "118": 2,
+          "128": 1,
+          "129": 1,
+          "131": 1,
+          "132": 1,
+          "135": 1,
+          "137": 2,
+          "146": 1,
+          "147": 1,
+          "149": 1,
+          "17": 1,
+          "25": 1,
+          "27": 1,
+          "37": 1,
+          "46": 1,
+          "47": 1,
+          "5": 1,
+          "53": 2,
+          "60": 1,
+          "64": 1,
+          "65": 1,
+          "88": 1,
+          "95": 1,
+          "97": 1,
+          "99": 1
+        },
+        "maximum": 149,
+        "minimum": -8,
+        "n": 32
+      },
+      "strict": 23,
+      "strict20_given_followed": {
+        "d": 31,
+        "n": 29
+      }
+    },
+    "opportunity_given_both_terminal": {
+      "both": 9,
+      "left_only": 0,
+      "n": 10,
+      "neither": 0,
+      "right_only": 1
+    },
+    "paired_strict20": {
+      "both": 16,
+      "left_only": 0,
+      "n": 16,
+      "neither": 0,
+      "right_only": 0
+    },
+    "plan": "75cb8ac7f05e469f7cf682419a4e985d5abeaab5d2037449e7a854f69c5cc96b",
+    "requests": 272,
+    "right": {
+      "categories": {
+        "failed": 0,
+        "late": 1,
+        "never": 206,
+        "passed": 65
+      },
+      "ever_strict": 66,
+      "followed": 65,
+      "hold_bounds_given_reached": {
+        "denominator": 66,
+        "lower": 65,
+        "upper": 66
+      },
+      "late_with_observed_loss": 0,
+      "lost_at_end_after_pass": 4,
+      "spare_ticks": {
+        "histogram": {
+          "-19": 1,
+          "104": 1,
+          "105": 2,
+          "107": 1,
+          "112": 1,
+          "114": 1,
+          "115": 1,
+          "117": 1,
+          "121": 1,
+          "122": 1,
+          "124": 2,
+          "126": 1,
+          "127": 1,
+          "129": 1,
+          "130": 1,
+          "131": 1,
+          "133": 3,
+          "134": 6,
+          "136": 1,
+          "137": 1,
+          "139": 2,
+          "140": 1,
+          "142": 2,
+          "143": 1,
+          "155": 1,
+          "158": 1,
+          "161": 1,
+          "162": 1,
+          "24": 1,
+          "25": 1,
+          "4": 1,
+          "40": 1,
+          "47": 1,
+          "49": 1,
+          "50": 1,
+          "69": 1,
+          "71": 2,
+          "72": 2,
+          "75": 1,
+          "77": 1,
+          "78": 1,
+          "81": 2,
+          "83": 1,
+          "84": 3,
+          "85": 1,
+          "92": 2,
+          "93": 1,
+          "94": 1,
+          "96": 1
+        },
+        "maximum": 162,
+        "minimum": -19,
+        "n": 66
+      },
+      "strict": 62,
+      "strict20_given_followed": {
+        "d": 65,
+        "n": 65
+      }
+    },
+    "starts": 68,
+    "terminal": {
+      "both": 10,
+      "left_only": 13,
+      "n": 272,
+      "neither": 197,
+      "right_only": 52
+    },
+    "ticks": 280
+  },
+  "groups": {
+    "kitchen": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "-135": 1,
+          "-2": 1,
+          "-79": 1,
+          "13": 1,
+          "15": 1
+        },
+        "maximum": 15,
+        "minimum": -135,
+        "n": 5
+      },
+      "common_followed": 6,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "-135": 1,
+          "-2": 1,
+          "-45": 1,
+          "-79": 1,
+          "-8": 1,
+          "13": 1,
+          "15": 1
+        },
+        "maximum": 15,
+        "minimum": -135,
+        "n": 7
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 2,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 1
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 45,
+          "passed": 15
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 7,
+          "passed": 6
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 2,
+          "late": 1,
+          "never": 60,
+          "passed": 13
+        },
+        "ever_strict": 16,
+        "followed": 15,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 13,
+          "upper": 14
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 5,
+        "spare_ticks": {
+          "histogram": {
+            "-8": 1,
+            "103": 1,
+            "105": 1,
+            "112": 1,
+            "118": 1,
+            "129": 1,
+            "131": 1,
+            "137": 1,
+            "146": 1,
+            "147": 1,
+            "149": 1,
+            "25": 1,
+            "5": 1,
+            "53": 1,
+            "64": 1,
+            "88": 1
+          },
+          "maximum": 149,
+          "minimum": -8,
+          "n": 16
+        },
+        "strict": 11,
+        "strict20_given_followed": {
+          "d": 15,
+          "n": 13
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 4,
+        "left_only": 0,
+        "n": 5,
+        "neither": 0,
+        "right_only": 1
+      },
+      "paired_strict20": {
+        "both": 6,
+        "left_only": 0,
+        "n": 6,
+        "neither": 0,
+        "right_only": 0
+      },
+      "plan": "ea1d7cb8415cb362bfa4381f6314a04e25c56cf3eff57fe2ed53d817515bc4fa",
+      "requests": 76,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 54,
+          "passed": 22
+        },
+        "ever_strict": 22,
+        "followed": 22,
+        "hold_bounds_given_reached": {
+          "denominator": 22,
+          "lower": 22,
+          "upper": 22
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "105": 1,
+            "112": 1,
+            "114": 1,
+            "122": 1,
+            "124": 1,
+            "127": 1,
+            "129": 1,
+            "130": 1,
+            "133": 2,
+            "134": 2,
+            "155": 1,
+            "158": 1,
+            "161": 1,
+            "47": 1,
+            "72": 1,
+            "84": 2,
+            "92": 2,
+            "93": 1
+          },
+          "maximum": 161,
+          "minimum": 47,
+          "n": 22
+        },
+        "strict": 22,
+        "strict20_given_followed": {
+          "d": 22,
+          "n": 22
+        }
+      },
+      "starts": 19,
+      "terminal": {
+        "both": 5,
+        "left_only": 6,
+        "n": 76,
+        "neither": 48,
+        "right_only": 17
+      },
+      "ticks": 280
+    },
+    "living": {
+      "both_terminal_first_delta": {
+        "histogram": {},
+        "maximum": null,
+        "minimum": null,
+        "n": 0
+      },
+      "common_followed": 0,
+      "first_tick_right_minus_left": {
+        "histogram": {},
+        "maximum": null,
+        "minimum": null,
+        "n": 0
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 1,
+          "never": 61,
+          "passed": 6
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 68,
+          "passed": 0
+        },
+        "ever_strict": 0,
+        "followed": 0,
+        "hold_bounds_given_reached": null,
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {},
+          "maximum": null,
+          "minimum": null,
+          "n": 0
+        },
+        "strict": 0,
+        "strict20_given_followed": null
+      },
+      "opportunity_given_both_terminal": {
+        "both": 0,
+        "left_only": 0,
+        "n": 0,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": null,
+      "plan": "80317530f22b4c32a82f652c03304a0bf8b5ddbb2be3ad3d85329cb01bbe2528",
+      "requests": 68,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 1,
+          "never": 61,
+          "passed": 6
+        },
+        "ever_strict": 7,
+        "followed": 6,
+        "hold_bounds_given_reached": {
+          "denominator": 7,
+          "lower": 6,
+          "upper": 7
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {
+            "-19": 1,
+            "24": 1,
+            "4": 1,
+            "49": 1,
+            "50": 1,
+            "69": 1,
+            "84": 1
+          },
+          "maximum": 84,
+          "minimum": -19,
+          "n": 7
+        },
+        "strict": 7,
+        "strict20_given_followed": {
+          "d": 6,
+          "n": 6
+        }
+      },
+      "starts": 17,
+      "terminal": {
+        "both": 0,
+        "left_only": 0,
+        "n": 68,
+        "neither": 61,
+        "right_only": 7
+      },
+      "ticks": 280
+    },
+    "main": {
+      "both_terminal_first_delta": {
+        "histogram": {
+          "-12": 1,
+          "-15": 1,
+          "-47": 1,
+          "-83": 1,
+          "2": 1
+        },
+        "maximum": 2,
+        "minimum": -83,
+        "n": 5
+      },
+      "common_followed": 10,
+      "first_tick_right_minus_left": {
+        "histogram": {
+          "-115": 1,
+          "-12": 1,
+          "-120": 1,
+          "-15": 1,
+          "-2": 1,
+          "-40": 1,
+          "-47": 1,
+          "-83": 1,
+          "-87": 1,
+          "2": 1
+        },
+        "maximum": 2,
+        "minimum": -120,
+        "n": 10
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 50,
+          "passed": 10
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 6,
+          "passed": 10
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 60,
+          "passed": 16
+        },
+        "ever_strict": 16,
+        "followed": 16,
+        "hold_bounds_given_reached": {
+          "denominator": 16,
+          "lower": 16,
+          "upper": 16
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 4,
+        "spare_ticks": {
+          "histogram": {
+            "118": 1,
+            "128": 1,
+            "132": 1,
+            "135": 1,
+            "137": 1,
+            "17": 1,
+            "27": 1,
+            "37": 1,
+            "46": 1,
+            "47": 1,
+            "53": 1,
+            "60": 1,
+            "65": 1,
+            "95": 1,
+            "97": 1,
+            "99": 1
+          },
+          "maximum": 137,
+          "minimum": 17,
+          "n": 16
+        },
+        "strict": 12,
+        "strict20_given_followed": {
+          "d": 16,
+          "n": 16
+        }
+      },
+      "opportunity_given_both_terminal": {
+        "both": 5,
+        "left_only": 0,
+        "n": 5,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": {
+        "both": 10,
+        "left_only": 0,
+        "n": 10,
+        "neither": 0,
+        "right_only": 0
+      },
+      "plan": "28b21accf77ea8f1a9dfd736a5653822809b2f99e23fb0eef547c992320c7d69",
+      "requests": 76,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 56,
+          "passed": 20
+        },
+        "ever_strict": 20,
+        "followed": 20,
+        "hold_bounds_given_reached": {
+          "denominator": 20,
+          "lower": 20,
+          "upper": 20
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 3,
+        "spare_ticks": {
+          "histogram": {
+            "104": 1,
+            "107": 1,
+            "121": 1,
+            "126": 1,
+            "131": 1,
+            "133": 1,
+            "134": 2,
+            "136": 1,
+            "137": 1,
+            "139": 2,
+            "140": 1,
+            "142": 2,
+            "143": 1,
+            "162": 1,
+            "75": 1,
+            "94": 1,
+            "96": 1
+          },
+          "maximum": 162,
+          "minimum": 75,
+          "n": 20
+        },
+        "strict": 17,
+        "strict20_given_followed": {
+          "d": 20,
+          "n": 20
+        }
+      },
+      "starts": 19,
+      "terminal": {
+        "both": 5,
+        "left_only": 7,
+        "n": 76,
+        "neither": 52,
+        "right_only": 12
+      },
+      "ticks": 280
+    },
+    "study": {
+      "both_terminal_first_delta": {
+        "histogram": {},
+        "maximum": null,
+        "minimum": null,
+        "n": 0
+      },
+      "common_followed": 0,
+      "first_tick_right_minus_left": {
+        "histogram": {},
+        "maximum": null,
+        "minimum": null,
+        "n": 0
+      },
+      "hz": 20,
+      "joint": {
+        "failed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "late": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        },
+        "never": {
+          "failed": 0,
+          "late": 0,
+          "never": 35,
+          "passed": 17
+        },
+        "passed": {
+          "failed": 0,
+          "late": 0,
+          "never": 0,
+          "passed": 0
+        }
+      },
+      "last_followable_tick": 260,
+      "left": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 52,
+          "passed": 0
+        },
+        "ever_strict": 0,
+        "followed": 0,
+        "hold_bounds_given_reached": null,
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 0,
+        "spare_ticks": {
+          "histogram": {},
+          "maximum": null,
+          "minimum": null,
+          "n": 0
+        },
+        "strict": 0,
+        "strict20_given_followed": null
+      },
+      "opportunity_given_both_terminal": {
+        "both": 0,
+        "left_only": 0,
+        "n": 0,
+        "neither": 0,
+        "right_only": 0
+      },
+      "paired_strict20": null,
+      "plan": "98be787a8d16570229436d4f914a38e144681644913c286e53b30e4c46679429",
+      "requests": 52,
+      "right": {
+        "categories": {
+          "failed": 0,
+          "late": 0,
+          "never": 35,
+          "passed": 17
+        },
+        "ever_strict": 17,
+        "followed": 17,
+        "hold_bounds_given_reached": {
+          "denominator": 17,
+          "lower": 17,
+          "upper": 17
+        },
+        "late_with_observed_loss": 0,
+        "lost_at_end_after_pass": 1,
+        "spare_ticks": {
+          "histogram": {
+            "105": 1,
+            "115": 1,
+            "117": 1,
+            "124": 1,
+            "134": 2,
+            "25": 1,
+            "40": 1,
+            "71": 2,
+            "72": 1,
+            "77": 1,
+            "78": 1,
+            "81": 2,
+            "83": 1,
+            "85": 1
+          },
+          "maximum": 134,
+          "minimum": 25,
+          "n": 17
+        },
+        "strict": 16,
+        "strict20_given_followed": {
+          "d": 17,
+          "n": 17
+        }
+      },
+      "starts": 13,
+      "terminal": {
+        "both": 0,
+        "left_only": 0,
+        "n": 52,
+        "neither": 36,
+        "right_only": 16
+      },
+      "ticks": 280
+    }
+  },
+  "new_episodes": 0,
+  "profiles": [
+    "1521a94844d1890a02d4eb6b5403b84bd26a9edbb3dd50874a6e7ed5ba532423",
+    "b2dad1954c536fcce5068d60ef0bf90070c3373d3ab05e89d27e3f153a0d9618"
+  ],
+  "schema": "retrospective-paired-followup-v1"
+}

@@ -42,6 +42,10 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 
 [Calibrate the gripper at the wire and backend](../experiments/shared/codex-238-rua-takeover-gripper-contract/README.md#check-your-adapter-before-running-physical-trials). A zero can denote an open gripper in one convention and a neutral command in another. In the fixed-command negative control, all 16 blocked transfer routes kept their final strict successes but none retained the time to check 20 further ticks. Report missing follow-up separately from observed losses.
 
+## What happened after the first successful placement?
+
+[Compare follow-up coverage on the same requests](../experiments/shared/codex-239-rua-followup-parity/README.md). Of 272 shared single-goal requests, both learned policies had time for a 20-tick check on only 16. Both passed that check on all 16, yet just nine were strict for both at episode end. Report the complete opportunity count, paired outcomes and later losses separately. Use `null` rather than a failure if the follow-up was not observed.
+
 ## Did the same requests finish within the budget?
 
 Check both paired directions, not only the two overall rates. In the

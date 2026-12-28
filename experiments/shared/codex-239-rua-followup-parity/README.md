@@ -30,3 +30,20 @@ To verify the source and export a portable example (from a checkout with the ben
 D=experiments/shared/codex-239-rua-followup-parity
 python -B "$D/panels239.py" codec --export fresh-codec
 ```
+
+## Two learned policies on the same 272 requests
+
+[Panel B](learned.json) uses all four one-object requests at each of 68 shared physical starts from the [TBD-VLA](../codex-177-atlas-workspace-complement/README.md) and [MolmoAct2](../codex-182-atlas-molmo-workspaces/README.md) panels. The 32 additional MolmoAct2-only requests are not paired. There is no outcome selection. These are original policy measurements, not online supervisor trials.
+
+| Event | TBD-VLA (left) | MolmoAct2 (right) |
+|---|---:|---:|
+| Reached strict at least once | 32/272 | 66/272 |
+| Complete follow-up available among those reaching | 31/32 | 65/66 |
+| Held for the next 20 ticks when observed | 29/31 | 65/65 |
+| Logical bounds on uninterrupted retention among those reaching | 29–30 of 32 | 65–66 of 66 |
+| Passed follow-up but failed the terminal check | 9/29 | 4/65 |
+| Strict at the end of the episode | 23/272 | 62/272 |
+
+**On just 16 requests were both follow-ups observable.** All 16 passed on both sides, but both still passed at the end on only nine. Four ended strict only for MolmoAct2 and three only for TBD-VLA. The two living and study workspaces had no common follow-up, not a zero retention rate. Over all 272 requests ten ended strict for both, including one without a full left follow-up. Restricting a comparison to common follow-ups selects states where both controllers had already succeeded early enough. It cannot establish equal reliability on the full task set.
+
+Verify with `python -B "$D/panels239.py" learned --export fresh-learned`. Source exports require the checkout's measurement dependencies. Scoring the exported files needs only the portable checker above.
