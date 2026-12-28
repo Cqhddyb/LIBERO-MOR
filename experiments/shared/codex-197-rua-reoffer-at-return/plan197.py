@@ -92,7 +92,7 @@ def check(i,d):
     return check_receipt(job,m,ticket(i),d,chunk=10)
 
 
-def check_receipt(job,m,tag,d,*,chunk):
+def check_receipt(job,m,tag,d,*,chunk,trial=None):
     need(set(d)=={'ticket','wire','physical','clock','prefix','rgb','exclusive_at_end','replay'} and
          encode(d['ticket'])==encode(tag) and d['exclusive_at_end'] is True and
          d['prefix']==m['prefix'] and d['rgb']==m['rgb'],'unmatched boundary')
@@ -106,7 +106,8 @@ def check_receipt(job,m,tag,d,*,chunk):
     need(len(cols)==4 and all(len(col)==10 and set(col)<=set('0123') for col in cols) and
          end==controls.p.components.terminal_readout([[int(c) for c in row] for row in zip(*cols,strict=True)],None) and
          term['goal_maintained'] is end['predicates'][m['goal']],'different endpoint')
-    t = task(job['index'])[0]
+    t = task(job['index'])[0] if trial is None else trial
+    need(t.goal==m['goal'],'wrong goal for receipt')
     controls.p.components.reoffer_events(t,dict(physical=x))
     flags = outcome(x,t.goal)
     need(flags['strict'] is term['strict'],'different strict criterion')

@@ -13,14 +13,18 @@ from plan197 import anchor, bank, check, encode, host, images, need, read, save,
 from run194 import admission, base, clock_report, configure, exclusive, gate, prior, sim, verify_assets
 
 
-def control(env,t,client,history,job,m,*,chunk=10):
+def control(env,t,client,history,job,m,*,chunk=10,publish=None):
     e = env.env
     retry = job['branch']=='retry'
     if retry:
         client.reset()
-    keys = sim.channels(client.spec)
-    need(client.spec['uses_language'] and len(keys)==5 and client.spec['native_replan_horizon']==chunk,
-         'unexpected retry policy')
+    if publish is not None:
+        need(callable(publish) and not retry and client is None and chunk==10 and 'rgb' not in m,
+             'only new holds can publish an unmeasured return')
+    else:
+        keys = sim.channels(client.spec)
+        need(client.spec['uses_language'] and len(keys)==5 and client.spec['native_replan_horizon']==chunk,
+             'unexpected retry policy')
     raw = e._get_observations()
     target = bank.inst(t.scene.assignments(t.goal)[0][0])
     bid = e.obj_body_id[target]
@@ -32,13 +36,19 @@ def control(env,t,client,history,job,m,*,chunk=10):
     def state():
         return sha(np.asarray(env.get_sim_state(),dtype='<f8').tobytes())
 
+    at_return = []
+
     def boundary():
         need(len(states)==280 and sha(encode(states))==m['prefix']['states'] and state()==m['prefix']['end'],
              'physical history mismatch')
-        for camera in images.admission.camera.VIEWS:
-            view = np.flipud(env.sim.render(width=256,height=256,camera_name=camera)).copy()
-            rgb.append(sha(view.tobytes()))
-        need(rgb==m['rgb'] and state()==states[-1],'different supervisor inputs or altered hand-back')
+        views = [np.flipud(env.sim.render(width=256,height=256,camera_name=c)).copy()
+                 for c in images.admission.camera.VIEWS]
+        rgb.extend(sha(view.tobytes()) for view in views)
+        if publish is None:
+            need(rgb==m['rgb'],'different supervisor inputs')
+        else:
+            publish(at_return.pop(),views)
+        need(state()==states[-1],'altered hand-back')
 
     tail = []
 
@@ -46,7 +56,7 @@ def control(env,t,client,history,job,m,*,chunk=10):
         view = {k:obs[k] for k in keys}
         view['instruction'] = text
         stamp = sha(gate.packet(view,client.spec))
-        if chunk==12 and len(states)==280:
+        if len(states)==280 and (chunk==12 or 'first_input' in job):
             need(stamp==job['first_input'],'first retry request differs across controllers')
         actions,_ = rec.clock.synchronous(client.predict,view)
         if len(states)+chunk>560:
@@ -58,6 +68,8 @@ def control(env,t,client,history,job,m,*,chunk=10):
         obs,_,_,_ = e.step(u)
         sim.check_sim_healthy(env)
         states.append(state())
+        if publish is not None and len(states)==280:
+            at_return.append(obs)
         if len(states)<=20:
             positions.append(rec.d.xpos[bid].copy().tolist())
             joints.append(float(rec.d.qpos[j2]))
@@ -85,7 +97,11 @@ def replay(root,i,*,panel=p,chunk=10):
     job,m = panel.anchor(i)
     t,h,_ = task(job['index'])
     tag = panel.ticket(i)
-    path = root/tag['key']
+    replay_motion(root/tag['key'],tag,job,m,t,h,chunk=chunk)
+
+
+def replay_motion(path,tag,job,m,t,h,*,chunk):
+    """Independent CPU motion and timing audit for one pre-bound continuation."""
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and not any(os.environ.get(k) for k in
          ('ATLAS_POLICY_DEVICE','ATLAS_MOLMO','MUJOCO_EGL_DEVICE_ID')) and read(path/'attempt.json')==tag,'CPU only')
     save(path/'replay.lock',tag['key'])
