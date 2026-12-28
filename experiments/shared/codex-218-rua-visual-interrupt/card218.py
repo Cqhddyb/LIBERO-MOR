@@ -11,7 +11,7 @@ import card216 as old
 from card216 import encode, need, read, save, sha, slide, task
 import vla_diag_rua_push_query as panel
 
-PILOT = None  # filled only after independent pilot acceptance
+PILOT = '4bd31ff07a6f351ff37a0da05c4eb9a4abf7dda971096d5cdbb52395463b80d9'
 BRANCHES = ('keep','flush')
 ARMS = tuple((g,b) for g in range(4) for b in BRANCHES)
 
