@@ -1,0 +1,27 @@
+# Same-receiver packing: native policy panel
+
+[Registration](../2026-12-28-codex-222-atlas-pack-policies.md) · [Roster](plan.json) · [Feasibility controls](../codex-221-atlas-shared-receiver/README.md) · [Previous split-goal panel](../codex-191-atlas-low-second-policy/README.md)
+
+**This is a registration, not a result.** Both policies get all 74 witnessed requests (58 distinct goal conjunctions). Two requests per policy are included pilots. Thirty-two initial states have matching previous single-object and split-goal tests. The other 42 are additional starts for these policies, not new simulated worlds or evidence of training-set novelty. An unavailable control is not a failure.
+
+## Verify without a model
+
+Run in the repository root with Python 3.10+, NumPy and Pillow:
+
+```sh
+python experiments/shared/codex-222-atlas-pack-policies/plan222.py
+python -m unittest discover -s experiments/shared/codex-222-atlas-pack-policies
+```
+
+The first command regenerates the panel, including the 30-tick reset history references, both view hashes and the previous request namespace. The tests check the prior 82 feasibility controls and synthetic counterexamples. They do not evaluate either policy.
+
+## Score a policy in either placement order
+
+Export the [witnessed tasks](../codex-221-atlas-shared-receiver/README.md#verify-and-export) to a new evaluator-only directory. Each request lasts 560 ticks at 20 Hz. Use the actual generated BDDL, not the earlier split-goal task. The model may see the two cameras, end-effector position and orientation, gripper state and text only. Never send it the task file, witness, subgoal flags or simulator state.
+
+Use `score(scene_id, streams, close_segments)` in [the policy scorer](../../../scripts/vla_diag_atlas_pack_policy.py). See `episode()` in [the native host](run222.py) for a reference implementation. For a new adapter use a separate policy identity and ledger. The registered launcher is restricted to its two pinned workers.
+
+* `streams.atoms` has one character per tick for each of `ap`, `ar`, `bp`, `br`: bit 0 is the native predicate; bit 1 is direct receiver contact. `p` denotes the plate, `r` the requested basket or tray. `streams.fingers` encodes the two finger bits for each body. `streams.collateral` covers both the unrequested plate and the bystander. `close_segments` gives the one-based confirmation ticks of stable gripper closures using the [existing process rules](../../../scripts/vla_diag_atlas_metrics.py).
+* `terminal.strict` requires both native goals and no monitored finger contact for the last ten ticks. `tolerant` requires simultaneous goals, released targets and minimal collateral effect. These can disagree in either direction. Light contact is a tag, not an automatic success. `strict20` has its own opportunity count. Do not truncate the episode at first success.
+* `placed.ar` and `placed.br` require ten consecutive ticks with the object's own predicate, direct contact and release. `leader` is the earliest such placement, `tie` for simultaneous confirmation or null for neither. `after.observed` counts remaining ticks. Report zero opportunities separately; a last-tick placement has no follow-up. A gap may involve a predicate loss, a support-contact interruption or another finger contact; the flags can overlap. `only_contact` is not evidence of a fall. Neither the witness order nor a fixed mid-episode split is imposed on a policy.
+* Synchronous calls occur on ticks 1, 11, ... for MolmoAct2 and 1, 13, ... for TBD-VLA. The latter executes only the first eight actions of its last 12-action chunk. The full and first-strict clocks include model blocking, exclude reset, warm-up and verification, and are not real-time Pace scores.
