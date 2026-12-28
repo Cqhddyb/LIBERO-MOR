@@ -266,6 +266,10 @@ def fairness():
     import parity203
     parity203.display(parity203.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-204-rua-episode-memory'))
+    import card204
+    card204.display(card204.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

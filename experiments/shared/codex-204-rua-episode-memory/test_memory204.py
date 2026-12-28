@@ -71,6 +71,30 @@ class MemoryIsolation(unittest.TestCase):
         d['rows'][3],d['rows'][7] = d['rows'][7],d['rows'][3]
         self.assertRaises(ValueError,api.verify,p,pin(p),d)
 
+    def test_published_controls_and_attribution(self):
+        c = card.check()
+        self.assertEqual(pin(c),'54d00befdff1cf196dd8bcfa30bf043c579f462e03e1487f0e7168cc7f89c641')
+        for name,(live,refresh) in {'updated':(1,1),'first_only':(0,1),'decision_cache':(0,0),'carry_over':(1,0)}.items():
+            control = c['controls'][name]
+            self.assertIsNone(control['physical_score'])
+            self.assertEqual((control['exchanges'],control['decisions'],len(control['processes'])),(320,80,2))
+            for split,n in [('dev',4),('transfer',16)]:
+                r = control['results'][split]
+                self.assertEqual((r['pairs'],r['appropriate_both'],r['refreshed_both'],r['passed_both_checks'],
+                                  r['ambiguous_inputs'],r['invalid']),(n,n*live,n*refresh,n*live*refresh,0,0))
+        plan = card.locked()
+        x = card.load(plan,'pilot')
+        x['updated'],x['carry_over'] = x['carry_over'],x['updated']
+        self.assertRaises(ValueError,card.check_controls,card.part(plan,'pilot'),x)
+
+    def test_invalid_action_is_retained(self):
+        p = toy()
+        with TemporaryDirectory() as tmp:
+            script = "import sys,hashlib,json\nfor s in sys.stdin.buffer:\n print(json.dumps(dict(question=hashlib.sha256(s[:-1]).hexdigest(),answer='DONE' if json.loads(s)['op']=='DECIDE' else 'ACK')),flush=True)"
+            doc = api.dispatch(p,pin(p),Path(tmp)/'trial',[sys.executable,'-I','-c',script])
+        r = api.report([(p,pin(p),doc)])['results']['dev']
+        self.assertEqual((r['invalid'],r['passed_both_checks'],r['same_action_both']),(4,0,0))
+
     def test_uncertain_response_left_pending(self):
         p = toy()
         with TemporaryDirectory() as tmp:

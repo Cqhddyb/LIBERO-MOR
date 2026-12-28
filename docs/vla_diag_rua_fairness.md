@@ -216,6 +216,16 @@ choices with stale opening alone while the strict count stayed 25/32. When
 both channels are old, the normal and interrupted states give the worker
 identical inputs. A deterministic selector cannot distinguish them.
 
+**Cache frames, not decisions across sessions.** A worker that never cleared
+its last measurement passed all 16 paired transfer checks with a current
+reading but repeated the preceding action on all 32 missing readings after
+reset. This was a deliberately faulty control, not a learned agent. Run the
+[episode-memory check](../experiments/shared/codex-204-rua-episode-memory/README.md)
+on one live process, including the reset and the explicit missing observation.
+Identical final messages can require different decisions. If a worker receives
+history from an adapter, test the adapter and model together and name that
+boundary; this does not establish internal model memory.
+
 **Distinguish a stale sensor from a misleading label.** Keep the images,
 reading and action request fixed. Compare an unknown sampling time with
 [the actual capture tick](../experiments/shared/codex-173-rua-opening-timestamp/README.md).

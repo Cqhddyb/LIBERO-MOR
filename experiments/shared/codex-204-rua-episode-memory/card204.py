@@ -88,9 +88,28 @@ def run(stage,work,first):
     print(stage,pin(docs))
 
 
+def check_controls(trial,docs):
+    """Derive control predictions directly from the panel, without the worker's state machine."""
+    expected = {name:[] for name in MODES}
+    for pair in trial['pairs']:
+        order = ('blocked','normal') if pair['group']%2 else ('normal','blocked')
+        for side in order:
+            def action(value):
+                return 'RETRY' if int(value.replace('.','')) < 750 else 'RETRACT'
+            last = action(pair[side]['late'])
+            expected['updated'].extend([last,'REFRESH'])
+            expected['first_only'].extend([action(pair['early']),'REFRESH'])
+            expected['decision_cache'].extend([expected['updated'][0]]*2)
+            expected['carry_over'].extend([last,last])
+    for name,seq in expected.items():
+        need([r['answer'] for r in docs[name]['rows'][3::4]]==seq,'control attribution drift')
+
+
 def check(write=False):
     plan = locked()
     parts = {stage:load(plan,stage) for stage in ('pilot','rest')}
+    for stage,docs in parts.items():
+        check_controls(part(plan,stage),docs)
     controls = {}
     for mode in MODES:
         groups = [(part(plan,k),pin(part(plan,k)),v[mode]) for k,v in parts.items()]
