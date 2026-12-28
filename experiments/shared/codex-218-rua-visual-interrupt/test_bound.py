@@ -15,6 +15,24 @@ class Bound(unittest.TestCase):
         self.assertEqual(result['crossed']['goals']['correct'],0)
         self.assertEqual(result['crossed']['active_skill']['correct'],0)
 
+    def test_complete(self):
+        result = a.verify()
+        self.assertEqual(a.pin(result),'e90b41fafa9a84dc81640cea7f422cdc3a252b4763fb5963c894c9549efa9729')
+        self.assertEqual(result['crossed']['goals']['opportunity_n'],48)
+        self.assertEqual(result['crossed']['active_skill']['opportunity_n'],40)
+        self.assertEqual(result['overall']['selection_missed'],12)
+        self.assertEqual(result['overall']['right_but_failed'],48)
+
+    def test_diagnostic_gap_is_not_a_terminal_failure(self):
+        refs,card = a.references()
+        passes = [r for r in card['rows'] if r['keep']]
+        rows = [refs[r['start']]['arms'][2*r['goal']]['motion']['signals'] for r in passes]
+        # Support is mandatory for the final 20 ticks, not every prior tick.
+        self.assertEqual(len(rows),16)
+        self.assertTrue(all(all(x[14] & (1<<(r['goal']//2)) for x in s[-20:]) for s,r in zip(rows,passes)))
+        self.assertEqual(sum(any(not any(x[14] & (1<<(r['goal']//2)) for x in s[j:j+3])
+                                 for j in range(278)) for s,r in zip(rows,passes)),7)
+
     def test_ledgers(self):
         for k,v in [('motion','a'*64),('reset','b'*64),('sim_us',13000000)]:
             with self.subTest(key=k),self.assertRaises(ValueError):

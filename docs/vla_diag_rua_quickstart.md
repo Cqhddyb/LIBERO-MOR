@@ -23,6 +23,9 @@ Keep the same original request, reverse the required action and swap menu bindin
 For a **full trajectory with no delegation**, [use the target-contact reader](../experiments/shared/codex-215-atlas-policy-contact/README.md).
 It checks every tick and reports lift separately from finger orientation. Neither replaces the endpoint judge.
 
+When the correct action depends on **what the skill is actually doing**, [run the live hand-back checks](../experiments/shared/codex-218-rua-visual-interrupt/README.md).
+Keep each image pair fixed while reversing the request, then keep the request fixed while changing which package is being pushed. Count hand-backs, responses and eligible physical results separately.
+
 To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.

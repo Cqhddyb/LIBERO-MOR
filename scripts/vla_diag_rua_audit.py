@@ -313,6 +313,10 @@ def fairness():
     import link217
     link217.display(link217.verified())
 
+    sys.path.insert(0, str(SHARED / 'codex-218-rua-visual-interrupt'))
+    import review218
+    review218.display()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

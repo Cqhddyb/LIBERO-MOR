@@ -204,4 +204,5 @@ if __name__=='__main__':
         ap.add_argument('--'+field,type=Path,required=True)
     ap.add_argument('--phase',choices=('pilot','rest'),required=True)
     ap.add_argument('--pilot-pin')
-    run(ap.parse_args())
+    ap.parse_args()
+    raise RuntimeError('218 live roster closed; see review218.py')

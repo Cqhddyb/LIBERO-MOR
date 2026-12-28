@@ -180,7 +180,7 @@ def card(batches,pilot):
 def verify(pilot=False):
     batches = [read(HERE/'live-pilot.json.gz',PILOT)]
     if not pilot:
-        batches.append(read(HERE/'live-rest.json.gz'))
+        batches.append(read(HERE/'live-rest.json.gz','b78c0a55fd4c0c57b5aa9c1f10f7aca9b97138ec6983ff1c20705def63cebae4'))
     return card(batches,pilot)
 
 
