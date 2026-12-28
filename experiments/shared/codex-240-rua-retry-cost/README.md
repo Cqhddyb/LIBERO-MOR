@@ -48,3 +48,20 @@ The [original forks](../codex-199-rua-crossover-retry/README.md) cover 46 hand-b
 With HOLD listed first, reversing the other two options added 216 queries on eight already successful states and 28 on one state that still failed. No physical success label changed. With SWITCH first the agent always switched. Of 1,196 queries, 164 occurred on six rescues, 24 on one regression, 536 on 21 states successful either way and 472 on 18 failures either way. All the measured rescues together could be retained with 156 queries if the outcomes were known. A different set of 27 successes would cost only 128. This does not demonstrate that a real agent could identify those states from its observations.
 
 To regenerate a checked input set from the repository (NumPy and Pillow needed for the upstream checks), use `python -B experiments/shared/codex-240-rua-retry-cost/card240.py 2b --export NEW_DIR`. The portable `freeze` command above should then give `86263fb4c7f767e3f29b7e0f417f3bd22daef0042e70a87af5defede7f37a501`. Use `score` without redirecting over the exported `expected.json`.
+
+### Qwen3-VL-8B-Instruct
+
+[All orders and fixed rules](8b.json). Same 46 hand-backs and same physical outcomes as above. The reference is always HOLD in this table, **not** the neighboring menu. The three fixed rules are unchanged.
+
+| Order | Strict / 46 | Gains / losses vs HOLD | Queries | On rescues | Preserve wins | Match count |
+|---|---:|---:|---:|---:|---:|---:|
+| HOLD, SAME, SWITCH | 23 | 3 / 2 | 604 | 84 | 76 | 24 |
+| HOLD, SWITCH, SAME | 25 | 3 / 0 | 536 | 84 | 76 | 72 |
+| SAME, SWITCH, HOLD | 24 | 3 / 1 | 504 | 84 | 76 | 48 |
+| SAME, HOLD, SWITCH | 23 | 2 / 1 | 416 | 56 | 48 | 24 |
+| SWITCH, HOLD, SAME | 25 | 4 / 1 | 724 | 112 | 104 | 72 |
+| SWITCH, SAME, HOLD | 24 | 3 / 1 | 664 | 84 | 76 | 48 |
+
+Two menus each produce 25 successes but have different effects. HOLD, SWITCH, SAME requests 20 retries (536 queries): three rescues, no losses. SWITCH, HOLD, SAME requests 27 retries (724 queries): four rescues and one loss. Even the hindsight cost of preserving the exact successes differs (76 vs 104 queries). Matching the **count alone** costs at least 72 queries in both cases. This illustrates why a report should give both outcomes and resource use, not why an operator should choose either menu after seeing this table.
+
+For all the ordering contrasts, worker provenance and limitations, see the [six-order panel](../codex-235-rua-tool-order-balance/README.md). The 8B source check is `python -B experiments/shared/codex-240-rua-retry-cost/card240.py 8b --export NEW_DIR`. The portable input pin is `b652036ac87e9231c097ee1f99eb8bbd2ebac83da7d3d46e96fb3877d7e7e52d`.
