@@ -11,9 +11,12 @@ Run in the repository root with Python 3.10+, NumPy and Pillow:
 ```sh
 python experiments/shared/codex-222-atlas-pack-policies/plan222.py
 python -m unittest discover -s experiments/shared/codex-222-atlas-pack-policies
+python experiments/shared/codex-222-atlas-pack-policies/card222.py references
+python experiments/shared/codex-222-atlas-pack-policies/card222.py tbd
+python experiments/shared/codex-222-atlas-pack-policies/card222.py molmo
 ```
 
-The first command regenerates the panel, including the 30-tick reset history references, both view hashes and the previous request namespace. The tests check the prior 82 feasibility controls and synthetic counterexamples. They do not evaluate either policy.
+The first command regenerates the panel, including the 30-tick reset history references, both view hashes and the previous request namespace. The tests check the prior 82 feasibility controls and synthetic counterexamples. They do not evaluate either policy. `references` verifies both historical panels and binds six old controls to each of 32 matching starts per policy. The two policy commands report receipt coverage only until all 74 trials for that policy are present. `card222.py paired` requires two complete cards. The first-placement retention denominator requires a unique leader and at least one subsequent observation. The `strict20` denominator separately requires twenty subsequent observations after the first strict joint success.
 
 ## Score a policy in either placement order
 
