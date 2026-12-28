@@ -1,0 +1,71 @@
+import unittest
+
+import card215 as card
+from card215 import geometry as g
+
+L = (1,[-.01,0.,0.],[1.,0.,0.])
+R = (2,[.01,0.,0.],[-1.,0.,0.])
+ALIGNED = (2,[-.01,.01,0.],[1.,0.,0.])
+OTHER = (2,[-.01,.02,0.],[-1.,0.,0.])
+
+
+def tick(*contacts,dz=0.):
+    return g.sample(contacts,centre=[0.,0.,0.],dz=dz)
+
+
+def evaluate(seq):
+    return card.events(seq+[tick()]*(280-len(seq)))
+
+
+class TestPolicyContact(unittest.TestCase):
+    def test_plan(self):
+        self.assertEqual(card.locked(),'c014d95eb4f7930ecbac3d6c3d8754f621d30a365bfd6749a93cb13ed880b156')
+        rows = card.schedule()['jobs']
+        self.assertEqual(len({r['request'] for r in rows}),160)
+        for a,b in zip(rows[::2],rows[1::2],strict=True):
+            for k in ('request','start','task','target'):
+                self.assertEqual(a[k],b[k])
+            self.assertNotEqual(a['key'],b['key'])
+            self.assertEqual((a['policy'],b['policy']),tuple(card.SOURCES))
+
+    def test_ladder(self):
+        cases = [tick(L),tick(L,ALIGNED),tick(L,OTHER),tick(L,R),tick(L,R,dz=.03)]
+        for x,name in zip(cases,card.TRACKS,strict=True):
+            self.assertEqual(evaluate([x]*3)['stage'],name)
+            self.assertEqual(evaluate([x]*2)['stage'],'no_B')
+
+    def test_mixed(self):
+        x = evaluate([tick(L,ALIGNED,R,dz=.04)]*3)
+        self.assertTrue(x['mixed'] and x['raised_without_facing_lift'])
+        self.assertFalse(x['facing'])
+        x = evaluate([tick(L,ALIGNED,dz=.04)]*3+[tick(L,R)]*3)
+        self.assertTrue(x['facing'] and x['raised_without_facing_lift'] and not x['facing_lift'])
+
+    def test_separated(self):
+        x = tick(L,R,dz=.04)
+        self.assertEqual(evaluate([x]*3+[tick()]*2+[x]*4)['grips'],[3])
+        self.assertEqual(evaluate([x]*3+[tick()]*3+[x]*4)['grips'],[3,9])
+        self.assertIsNone(evaluate([])['touch'])
+        self.assertEqual(evaluate([tick(),tick(L)])['touch'],2)
+
+    def test_pairs(self):
+        a,b = card.SOURCES
+        r = dict(request='one',start=1,target='cup',**dict.fromkeys(card.LABELS,False))
+        left = dict(r,policy=a,**evaluate([tick(L,R)]*5))
+        right = dict(r,policy=b,**evaluate([tick(L)]*5))
+        self.assertEqual(card.paired([left,right])['bilateral']['Molmo_only'],1)
+        for rows in ([left,right]*2,[right,left],[left,dict(right,start=2)],[left], [left,dict(right,request='other')]):
+            with self.assertRaises(ValueError):
+                card.paired(rows)
+
+    def test_incomplete(self):
+        with self.assertRaises(ValueError):
+            card.report([],False)
+        with self.assertRaises(ValueError):
+            card.events([tick()]*279)
+        with self.assertRaises(ValueError):
+            card.events([g.sample([L,R],centre=[0.,0.,0.],dz=0.,direction=1)]*280)
+
+
+if __name__ == '__main__':
+    unittest.main()
