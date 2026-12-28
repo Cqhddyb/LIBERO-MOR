@@ -19,6 +19,9 @@ To ask **what to do next**, [try HOLD versus RETRY on your own returns](../exper
 A decision is not a rescue. Compare both [measured alternatives](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
 from the exact same state, and count harmful retries as well as helpful ones.
 
+For **a fixed sensor snapshot at hand-back**, [assemble only the authorized capture ticks](../experiments/shared/codex-206-rua-snapshot-assembly/README.md).
+The standard-library helper returns a complete ordered packet or an explicit missing-channel receipt, not a substitute from the previous tick.
+
 For a **stateful supervisor**, [run a sequence of observations, resets and identical decisions](../experiments/shared/codex-204-rua-episode-memory/README.md).
 Use this protocol to distinguish a missed update from acting on the last episode's reading.
 The host never reuses a previous decision. It reports missing-sensor behavior separately from physical success.

@@ -61,6 +61,43 @@ class CoTimed(unittest.TestCase):
                        dict(schedules=((0,),)),dict(allowed_ages=(0,-1)),dict(allowed_ages=(0,9))):
             self.assertRaises(ValueError,replace,self.rule,**fields)
 
+    def test_masked_hybrid_cache_fans_out_but_cannot_replace_a_lost_frame(self):
+        import numpy as np
+        from vla_diag_rua_hybrid import Frames
+        def capture(camera):
+            return np.full((256,256,3),99,dtype=np.uint8)
+        def mask(t,name,profile,raw):
+            return np.zeros_like(raw) if name=='front' else raw
+        frames = Frames(capture,mask,version='test',permissions={'masked':('front','wrist')})
+        frames.bind()
+        def snap(t,s):
+            return packet(s,t,frames.read(t,s,'masked').tobytes())
+        old = snap(7,'front')
+        fresh = snap(8,'front')
+        again = snap(8,'front')
+        wrist = snap(8,'wrist')
+        self.assertEqual((frames.requests,frames.captures,frames.hits),(4,3,1))
+        (meta,values), = self.rule.assemble([wrist,fresh,again,old])
+        self.assertEqual(values,(bytes(256*256*3),wrist[1]))
+        self.assertEqual(tuple(s.tick for s in meta.stamps),(8,8))
+        self.assertEqual(old[1],fresh[1])
+        self.assertIsNone(self.rule.assemble([wrist,old])[0][1])
+
+    def test_frozen_counts_against_order_multiplicities(self):
+        doc = c.check()
+        self.assertEqual(c.pin(doc),'b71e13e54d942349e4f65ceeec9c6e1c11d12732d6db6f65178e4f1013c961af')
+        self.assertEqual((doc['new_policy_calls'],doc['new_robot_episodes']),(0,0))
+        n = doc['counts']
+        # Each channel's two times can finish in either order, with equal multiplicity.
+        self.assertEqual(n['full_orders'],40*720)
+        self.assertEqual(n['full_last_stale'],40*7*90)
+        self.assertEqual(n['full_last_split_cameras'],40*4*90)
+        self.assertEqual(n['scheduled_matches'],40*720*4)
+        self.assertEqual(n['drop_orders'],40*3*4*30)
+        self.assertEqual(n['drop_last_stale'],n['drop_orders'])
+        for name in c.CHANNELS:
+            self.assertEqual(n['withheld_'+name],40*120)
+
     def test_source_pin(self):
         r = c.locked()
         self.assertEqual(c.pin(r),'ba1bf869d8aed2292dfcbc155606dc87512abf01e498965fe5c40318fd03aad8')

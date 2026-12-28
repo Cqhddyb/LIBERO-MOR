@@ -216,6 +216,13 @@ choices with stale opening alone while the strict count stayed 25/32. When
 both channels are old, the normal and interrupted states give the worker
 identical inputs. A deterministic selector cannot distinguish them.
 
+**Freeze what counts as one observation.** Use a trusted [snapshot assembler](../experiments/shared/codex-206-rua-snapshot-assembly/README.md)
+when the task requires a current camera pair and gripper reading. Timestamp
+after masking at capture, close the batch at the original deadline and accept
+only the registered ticks. Never use a last-arrived old frame as a substitute.
+Report missing packets separately. Use the raw unsorted stream, not this
+standardized snapshot, when testing sensitivity to message order.
+
 **Cache frames, not decisions across sessions.** A worker that never cleared
 its last measurement passed all 16 paired transfer checks with a current
 reading but repeated the preceding action on all 32 missing readings after

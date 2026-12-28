@@ -274,6 +274,10 @@ def fairness():
     import card205
     card205.display(card205.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-206-rua-snapshot-assembly'))
+    import card206
+    card206.display(card206.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
