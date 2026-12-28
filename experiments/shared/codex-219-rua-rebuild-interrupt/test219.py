@@ -59,6 +59,11 @@ class Selector(unittest.TestCase):
         self.assertEqual(b.wire.parse_reply(actual,v['question']),'CONTINUE')
         self.assertEqual(set(json.loads(buf)),{'text','rgb'})
 
+    def test_completed(self):
+        card = c.check()
+        self.assertEqual((card['prefixes'],card['ticks'],card['new_model_calls']),(64,9600,0))
+        self.assertEqual(card['selector_fixture'],card['existing_responses'])
+
     def test_recount(self):
         self.assertEqual(c.replay()['paired'],b.source.verify()['crossed'])
 

@@ -84,6 +84,8 @@ Separate that execution effect from [which action the supervisor selects](../exp
 
 Now [actually execute the selected action](../experiments/shared/codex-218-rua-visual-interrupt/README.md) before scoring. At 64 hand-back states the 2B worker always continued, despite two opposite requests per state. Its 64/128 correct answers include zero pairs with both answers correct. Of the 48 eligible withdrawal requests, 36 were already outside the path limits; for the other 12 the calibrated withdrawal could have passed. Those are different failure modes. Do not attribute 48 failures to selection alone or report the same motion twice as independent evidence.
 
+Before comparing other supervisors, [rebuild and verify their exact inputs](../experiments/shared/codex-219-rua-rebuild-interrupt/README.md). A fresh software renderer matched all 128 online request commitments from 64 physical prefixes. The final simulated action occurs at tick 150, before any response. This is an input reproducibility check, not another 128 live evaluations.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

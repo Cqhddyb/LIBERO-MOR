@@ -317,6 +317,10 @@ def fairness():
     import review218
     review218.display()
 
+    sys.path.insert(0, str(SHARED / 'codex-219-rua-rebuild-interrupt'))
+    import card219
+    card219.display()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

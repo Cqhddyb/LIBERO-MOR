@@ -26,6 +26,8 @@ It checks every tick and reports lift separately from finger orientation. Neithe
 When the correct action depends on **what the skill is actually doing**, [run the live hand-back checks](../experiments/shared/codex-218-rua-visual-interrupt/README.md).
 Keep each image pair fixed while reversing the request, then keep the request fixed while changing which package is being pushed. Count hand-backs, responses and eligible physical results separately.
 
+To test a **new stateless supervisor** without saved images or commands, [rebuild the 64 two-view hand-backs and use the JSONL runner](../experiments/shared/codex-219-rua-rebuild-interrupt/README.md). These 128 questions test choice, not subsequent execution. The fixture worker always continues; its 50% accuracy is compatible with zero complete pairs.
+
 To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.
