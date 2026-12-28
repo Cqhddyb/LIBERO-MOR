@@ -19,6 +19,11 @@ To ask **what to do next**, [try HOLD versus RETRY on your own returns](../exper
 A decision is not a rescue. Compare both [measured alternatives](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
 from the exact same state, and count harmful retries as well as helpful ones.
 
+To separate **retrying from switching controllers**, run the [three-way menu and scorer](../experiments/shared/codex-200-rua-three-way-delegation/README.md#evaluate-your-own-supervisor).
+Use `--three-way` throughout registration, scoring and dispatch. Provide all
+[three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)
+for every return, not just the supervisor's selection.
+
 For **two successive placements**, [check retention with your own event traces](../experiments/shared/codex-195-rua-retention-interface/README.md).
 The scorer needs no external packages. Compare both orders before ranking a supervisor:
 [the learned-skill control](../experiments/shared/codex-194-rua-ordered-learned-skills/README.md)

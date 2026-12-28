@@ -253,6 +253,15 @@ def fairness():
     compare198.actions.display(compare198.actions.check())
     compare198.display(compare198.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-199-rua-crossover-retry'))
+    import card199
+    card199.display(card199.check())
+
+    sys.path.insert(0, str(SHARED / 'codex-200-rua-three-way-delegation'))
+    import compare200
+    compare200.actions.display(compare200.actions.check())
+    compare200.display(compare200.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

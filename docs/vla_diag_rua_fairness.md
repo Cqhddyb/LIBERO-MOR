@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-nine panels relevant to a Hybrid fairness check.
+# Recount only the thirty-one panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -59,6 +59,20 @@ skill calls. Here both orders projected to 24/46 strict successes, but
 one required 29 retries and the other 39. Compare to always holding,
 always retrying, and a uniform allocation at the same retry count.
 Do not mistake an acceptance judgment for a command.
+
+## Was the gain from trying again or changing the controller?
+
+Compare HOLD, a fresh grant to the same skill and a fresh grant to another skill
+from **each** return. Match the first sensor packet and limit the final native
+chunk to the remaining ticks. The [crossover test](../experiments/shared/codex-199-rua-crossover-retry/README.md)
+found 20/46 successes for SAME and 27/46 for SWITCH using each controller 23 times
+per rule. The tasks were deliberately selected for opposite first outcomes;
+**do not generalize this switch advantage to unselected tasks**.
+
+Across the [three supervisor menus](../experiments/shared/codex-200-rua-three-way-delegation/README.md),
+11 decisions changed with option order but only four strict outcomes changed.
+This is different from the 11 states where the physical alternatives disagree.
+Report the number of each concrete skill selected, not just the retry count.
 
 ## Could any of the offered orders have completed the task?
 
