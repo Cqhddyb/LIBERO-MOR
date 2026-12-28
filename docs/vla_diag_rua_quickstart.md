@@ -15,6 +15,10 @@ To test **acceptance after hand-back**, [recount the learned skill returns](../e
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.
 
+To ask **what to do next**, [try HOLD versus RETRY on your own returns](../experiments/shared/codex-198-rua-return-action-choice/README.md#evaluate-another-supervisor-on-your-own-returns).
+A decision is not a rescue. Compare both [measured alternatives](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
+from the exact same state, and count harmful retries as well as helpful ones.
+
 For **two successive placements**, [check retention with your own event traces](../experiments/shared/codex-195-rua-retention-interface/README.md).
 The scorer needs no external packages. Compare both orders before ranking a supervisor:
 [the learned-skill control](../experiments/shared/codex-194-rua-ordered-learned-skills/README.md)

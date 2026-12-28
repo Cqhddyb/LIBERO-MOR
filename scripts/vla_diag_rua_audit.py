@@ -248,6 +248,11 @@ def fairness():
     import screened197
     screened197.display(screened197.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-198-rua-return-action-choice'))
+    import compare198
+    compare198.actions.display(compare198.actions.check())
+    compare198.display(compare198.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

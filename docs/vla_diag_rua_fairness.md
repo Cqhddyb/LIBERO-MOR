@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-eight panels relevant to a Hybrid fairness check.
+# Recount only the twenty-nine panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -52,6 +52,13 @@ number of ticks. The [learned retry panel](../experiments/shared/codex-197-rua-r
 withholds the full score after one device check failed. In 23 complete pairs
 (46 states), 19 succeeded either way and 19 failed either way. Retrying saved
 five and spoiled three. Only those eight decisions changed strict success.
+
+For an [explicit supervisor choice](../experiments/shared/codex-198-rua-return-action-choice/README.md),
+reverse only the final menu line and charge the actual number of selected
+skill calls. Here both orders projected to 24/46 strict successes, but
+one required 29 retries and the other 39. Compare to always holding,
+always retrying, and a uniform allocation at the same retry count.
+Do not mistake an acceptance judgment for a command.
 
 ## Could any of the offered orders have completed the task?
 
