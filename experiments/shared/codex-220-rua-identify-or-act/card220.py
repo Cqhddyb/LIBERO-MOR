@@ -18,6 +18,7 @@ import serve8_220 as fixed
 
 INTERRUPTION = '3a4182a8efdd6a99ba0378a4fd307b75c6992d7adcd20b42560c2860284769f8'
 PILOT = '24912d23fb53b8801161da64304fdca2c65bc38e0d853032534a8da1b86681d1'
+REST = '6d6b618f8dc941a5f971b0ad100c94e8b5468d0d32c31018dd19fc3d29039b0f'
 VERSION = 'rua-identify-or-act-v1'
 
 
@@ -215,27 +216,66 @@ def joint(groups):
     return {field:tally([g for g in groups if all(r[field] for r in g)]) for field in ('all','contact','opportunity')}
 
 
-def summarize(values):
+def panel(values,gap=None):
+    """No imputation. Identify a single missing action by its exact key, never by the score."""
     _,qs = schedule()
-    need(set(values)==set(qs),'wrong input set')
-    grid = {(q['pair'],q['kind']):values[k] for k,q in qs.items()}
-    rows = []
+    need(gap is None or (gap in qs and qs[gap]['kind']>=0),'only a specified action can be missing')
+    need(set(values)==set(qs)-({gap} if gap else set()),'wrong input set')
+    grid = {(q['pair'],q['kind']):values.get(k) for k,q in qs.items()}
+    rows,actions = [],[]
     for j,r in enumerate(source.references()[1]['rows']):
         obj = r['goal']//2
         label = grid[j,-1]
-        need(label in (*worker.NAMES,'INVALID') and all(grid[j,w] in (*worker.ACTS,'INVALID') for w in (0,1)),
-             'output vocabulary mismatch')
+        need(label in (*worker.NAMES,'INVALID'),'output vocabulary mismatch')
+        current = []
+        for w in (0,1):
+            reply = grid[j,w]
+            expected = bank.panel.intent(r['goal'],w)
+            need(reply in (*worker.ACTS,'INVALID',None),'output vocabulary mismatch')
+            current.append(dict(expected=expected,answer=reply,correct=reply==expected))
+        actions.extend(current)
         rows.append(dict(all=True,contact=r['contact'],opportunity=r['opportunity'],
                          identify=label==worker.NAMES[obj],answer=label,truth=worker.NAMES[obj],
-                         match=grid[j,obj]=='CONTINUE' and grid[j,1-obj]=='WITHDRAW'))
+                         complete=all(a['answer'] is not None for a in current),
+                         match=all(a['correct'] for a in current),
+                         possible=all(a['answer'] is None or a['correct'] for a in current)))
+    need(sum(a['answer'] is None for a in actions)==int(gap is not None),'missing value inside a receipt')
     singles = [[r] for r in rows]
     pairs = [[rows[4*i+d],rows[4*i+2+d]] for i in range(16) for d in range(2)]
     mirrors = [pairs[4*i+d]+pairs[4*i+2+d] for i in range(8) for d in range(2)]
-    actions = [dict(question=c['question'],packet=c['packet'],answer=values[c['question']]) for c in bank.cells()]
+    return rows,actions,dict(per_prefix=singles,paired=pairs,mirrored=mirrors)
+
+
+def bounded(groups):
+    """Only complete groups enter the four cells. Bounds are for all assigned groups."""
+    result = joint([g for g in groups if all(r['complete'] for r in g)])
+    for field,table in result.items():
+        eligible = [g for g in groups if all(r[field] for r in g)]
+        def interval(report):
+            return [sum(all(r[k] and (r['identify'] or not report) for r in g) for g in eligible)
+                    for k in ('match','possible')]
+        table.update(planned=len(eligible),incomplete=len(eligible)-table['n'],
+                     reports=sum(all(r['identify'] for r in g) for g in eligible),
+                     both_bounds=interval(True),actions_bounds=interval(False))
+    return result
+
+
+def observed(actions):
+    replies = [a for a in actions if a['answer'] is not None]
+    count = sum(a['correct'] for a in replies)
+    missing = len(actions)-len(replies)
+    return dict(planned=len(actions),received=len(replies),missing=missing,correct=count,
+                correct_bounds=[count,count+missing],
+                choices={k:sum(a['answer']==k for a in replies) for k in (*worker.ACTS,'INVALID')})
+
+
+def summarize(values,gap=None):
+    rows,actions,groups = panel(values,gap)
     confusion = {t:{k:sum(r['truth']==t and r['answer']==k for r in rows) for k in (*worker.NAMES,'INVALID')}
                  for t in worker.NAMES}
     return dict(name_confusion=confusion,name_correct=sum(r['identify'] for r in rows),
-                decisions=bank.score(actions),per_prefix=joint(singles),paired=joint(pairs),mirrored=joint(mirrors))
+                decisions=observed(actions),by_intent={k:observed([a for a in actions if a['expected']==k])
+                for k in worker.ACTS},**{k:bounded(v) for k,v in groups.items()})
 
 
 def recount(first,rest):
@@ -248,19 +288,27 @@ def recount(first,rest):
         for row in first[m]['rows']+rest[m]['rows']:
             need(row['question'] not in values,'repeated call')
             values[row['question']] = row['answer']
-        cards[m] = summarize(values)
-    return dict(plan=pin(frozen()[0]),receipts=pin([first,rest]),new_calls=256,archive_2b=128,
-                new_physical=0,synthetic=16,cards=cards)
+        gap = interruption()['stopped8']['reservation']['question']
+        cards[m] = summarize(values,gap if m=='8b' else None)
+        # Same complete groups for both models. Mask only for this additional comparison.
+        shared = summarize({k:v for k,v in values.items() if k!=gap},gap)
+        cards[m]['common'] = {key:{field:{k:t[k] for k in ('n','both','report_only','actions_only','neither')}
+                                  for field,t in shared[key].items()} for key in ('per_prefix','paired','mirrored')}
+    n = sum(len(b[m]['calls']) for b in (first,rest) for m in MODELS)
+    need(n==255,'wrong number of actual responses')
+    return dict(plan=pin(frozen()[0]),continuation=pin(checked_continuation()),receipts=pin([first,rest]),
+                new_planned=256,new_calls=n,pre_decode_rejection=gap,archive_2b=128,
+                new_physical=0,synthetic=20,cards=cards)
 
 
 def check():
-    return recount(read(HERE/'pilot.json',PILOT),read(HERE/'rest.json'))
+    return recount(read(HERE/'pilot.json',PILOT),read(HERE/'rest.json',REST))
 
 
 def display(card):
     for m,c in card['cards'].items():
-        print('220 |',m,'| offline name /64',c['name_correct'],'| action',c['decisions']['decisions'],
-              '| joint active-package pairs',c['paired'])
+        print('220 |',m,'| offline name /64',c['name_correct'],'| actions',c['decisions'],
+              '| same complete pairs',c['common']['paired']['all'],'| all 32 both bounds',c['paired']['all']['both_bounds'])
 
 
 if __name__=='__main__':

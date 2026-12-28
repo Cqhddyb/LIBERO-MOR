@@ -321,6 +321,10 @@ def fairness():
     import card219
     card219.display()
 
+    sys.path.insert(0, str(SHARED / 'codex-220-rua-identify-or-act'))
+    import card220
+    card220.display(card220.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
