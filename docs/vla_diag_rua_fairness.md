@@ -36,6 +36,16 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
 
+## Can the camera itself remove feedback?
+
+Keep the display profile in the observation contract **and** the cache key.
+[Paired camera captures](../experiments/shared/codex-211-rua-signed-indicator/README.md)
+on four archived starts showed that hiding all sites removed the visible red burner
+indicator. After collapsing shared prefixes, the images differed on 24/24 on
+views and 0/24 off views. Only the native burner site was allowed. Do not switch
+on debug markers, give the policy the lamp flag, or use a hidden predicate to
+annotate the image. A pixel difference alone does not establish a model effect.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

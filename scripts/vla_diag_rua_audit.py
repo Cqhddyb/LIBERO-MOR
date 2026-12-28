@@ -286,6 +286,13 @@ def fairness():
     import card209
     card209.display(card209.check_stop())
 
+    sys.path.insert(0, str(SHARED / 'codex-211-rua-signed-indicator'))
+    import card211
+    visibility = card211.verify()
+    print('210 rejected | 211 paired views after prefix deduplication |',
+          {k: visibility['by_prefix'][k]['changed'] for k in ('positive','nonpositive')},
+          '| distinct RGB comparisons', visibility['distinct_camera_rgb'])
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
