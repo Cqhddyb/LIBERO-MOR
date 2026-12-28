@@ -10,6 +10,7 @@ from run201 import panel as p, need, read, encode, sha, save, ticket, host, imag
 PILOT = '3ccfa7fd51beec931995a0621afb2261e5546102c16bd9f457125bc5ef5d1f73'
 # shard -> (last attempted return, exact prefix of receipts). No inferred retries.
 STOPS = {1:(4,'dc5d1361660a820635fc969dd1ef35ffa3673c615bdeb621a7c1cebbd3e83844')}
+TAIL_STOPS = {1:(22,'148b9148b2e5547cb11cc93806243bf32226baab650ab4f3fe583f900547179d')}
 
 
 def part(path):
@@ -21,9 +22,17 @@ def part(path):
 
 def cut(s):
     need(type(s) is int and s in STOPS,'unregistered interruption')
-    i,pin = STOPS[s]
-    ids = p.slots(s)
-    docs = part(p.HERE/f'interrupted{s}.json.gz')
+    return split(p.slots(s),STOPS[s],p.HERE/f'interrupted{s}.json.gz')
+
+
+def tail_cut(s):
+    need(type(s) is int and s in TAIL_STOPS,'unknown second interruption')
+    return split(cut(s)[1],TAIL_STOPS[s],p.HERE/f'interrupted_tail{s}.json.gz')
+
+
+def split(ids,record,path):
+    i,pin = record
+    docs = part(path)
     need(sha(encode(docs))==pin and docs and ids[len(docs)-1]==i,'different interruption')
     for j,d in zip(ids[:len(docs)],docs,strict=True):
         if j!=i:
@@ -58,7 +67,7 @@ def verify_prior(root,i,d):
              'unexpected motion')
 
 
-def authorize(root,s):
+def authorize(root,s,*,after_tail=False):
     docs,fresh = cut(s)
     start = [run.inspect(root,i) for i in p.slots(-1)]
     pilot = root/'session--1'
@@ -68,10 +77,20 @@ def authorize(root,s):
     ids = p.slots(s)
     need(p.locked()[1]==run.PLAN and read(session/'assigned.json')==dict(roster=run.PLAN,slots=ids) and
          not any((session/f).exists() for f in ('complete.json','receipts.json')) and
-         not (root/f'tail-{s}').exists(),'unbound or finished session')
+         (after_tail or not (root/f'tail-{s}').exists()),'unbound or finished session')
     for i,d in zip(ids[:len(docs)],docs,strict=True):
         verify_prior(root,i,d)
-    need(all(not (root/ticket(i)['key']).exists() for i in ids[len(docs):]),'attempted or unresolved ticket')
+    if after_tail:
+        follow = root/f'tail-{s}'
+        need(read(follow/'assigned.json')==dict(roster=run.PLAN,slots=fresh,interrupted=STOPS[s][1]) and
+             not any((follow/f).exists() for f in ('complete.json','receipts.json')) and
+             not (root/f'remainder-{s}').exists(),'second dispatch drift')
+        additional,fresh = tail_cut(s)
+        for d in additional:
+            verify_prior(root,d['ticket']['slot'],d)
+        docs = docs+additional
+    issued = {d['ticket']['slot'] for d in docs}
+    need(all(not (root/ticket(i)['key']).exists() for i in ids if i not in issued),'attempted or unresolved ticket')
     return fresh
 
 
@@ -80,14 +99,15 @@ def execute(args):
     sources = {k:getattr(args,k).resolve(strict=True) for k in p.POLICIES}
     need(all(not root.is_relative_to(d) and not d.is_relative_to(root) for d in sources.values()),'overlapping inputs')
     s = args.shard
-    ids = authorize(root,s)
+    ids = authorize(root,s,after_tail=args.after_tail)
     need(ids,'nothing to issue')
     # Same ticket namespace as the original trial. A second attempt cannot obtain a new directory.
-    session = root/f'tail-{s}'
+    session = root/(f'remainder-{s}' if args.after_tail else f'tail-{s}')
     session.mkdir()
     need(run.configure(session)==run.prior()['stack'] and run.verify_assets()==124,'asset or stack drift')
     tapes = {i:run.history(sources[p.anchor(i)['source']],i) for i in ids}
-    save(session/'assigned.json',dict(roster=run.PLAN,slots=ids,interrupted=STOPS[s][1]))
+    pin = (TAIL_STOPS if args.after_tail else STOPS)[s][1]
+    save(session/'assigned.json',dict(roster=run.PLAN,slots=ids,interrupted=pin))
     with run.runner.base.sim.exclusive_device(args.gpu) as egl:
         for i in ids:
             run.issue(root,i,tapes[i],args.gpu,egl)
@@ -104,4 +124,5 @@ if __name__=='__main__':
         ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--gpu',type=int,required=True)
     ap.add_argument('--shard',choices=list(STOPS),type=int,required=True)
+    ap.add_argument('--after-tail',action='store_true')
     execute(ap.parse_args())
