@@ -18,6 +18,8 @@ Python 3.10+, NumPy and Pillow; no simulator, GPU or private frames required. Th
 
 Strict placement requires the assigned target in place throughout the last ten samples and no monitored robot contact in that window. The stronger criterion also requires direct support throughout. A stratification label is not the physical verdict. Before and after are scored separately: report retained, lost, gained and neither. HOLD may preserve a success, lose it or allow a late settling event. Only comparison to an executed alternative from the **same** return can identify a gain over holding. None of these counts measures recognition or autonomous intervention by a planner.
 
+After final reconciliation, `python -I -S "$D/independent201.py"` reads the original physical receipts and recounts the window transitions and clocks without importing the host or any scoring package. It requires `screened.json`; a missing final ledger is not an invitation to fill in the last shard.
+
 ## What if an execution stops after replay?
 
 [Transfer 7](stop7.json) ended with status 143, **not** a successful batch. Nine individual receipts exist. Eight form four complete pairs. The ninth (98) has no admitted mate: 99 has replay evidence but lacks the final device check. Two more reservations (118 and 119) have no receiver attempt. None of the twelve keys can be issued again. The [interruption audit](interruption201.py) checks the exact receipt sequence against the grant and logged digests. The public record binds private files by digest; it cannot recover a missing end check. The `quarantine` list retains the original device rejections only. `withheld` includes both members of every excluded pair, with reasons in `ledger`.
