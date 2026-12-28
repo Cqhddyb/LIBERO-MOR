@@ -116,7 +116,7 @@ def payload(spec, images):
 
 
 def dispatch(questions, ids, images, out, argv, timeout=300, *, vocabulary=WORDS):
-    need(vocabulary in (WORDS,('HOLD','RETRY')),'unknown hand-back protocol')
+    need(vocabulary in (WORDS,('HOLD','RETRY'),('HOLD','SAME','SWITCH')),'unknown hand-back protocol')
     need(ids and set(ids)<=questions.keys() and len(set(ids))==len(ids),'unknown or duplicate question')
     out.mkdir(parents=True)
     answers = []
