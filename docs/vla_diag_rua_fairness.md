@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the eighteen panels relevant to a Hybrid fairness check.
+# Recount only the nineteen panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -78,6 +78,14 @@ of the 28 eligible selective-intervention pairs. Both actions worked on 28
 normal releases. This is why the [paired scorer](../scripts/vla_diag_rua_rescue.py)
 reports physical results, direct-control use on the card, and the feedback
 rule separately. Do not call a valid but unnecessary action a physical failure.
+
+A stronger check makes the **requested outcome** change at the same state.
+In the [opposite-goal control](../experiments/shared/codex-180-rua-tray-opposite-intents/README.md),
+28 of 32 interrupted transfer requests reached a verified hold of the right
+package. On all 28, opening was necessary for placement and keeping the grip
+was necessary for lifting. A fixed choice passes 28/56 balanced goals but
+0/28 pairs. The other four requests remain upstream failures. Verify both
+motions before testing a planner; these are not 28 new agent successes.
 
 ## What to put on a diagnostic card
 
