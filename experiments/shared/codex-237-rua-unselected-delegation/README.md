@@ -36,3 +36,22 @@ python -B -I -S "$D/independent237.py" --history
 ```
 
 This does **not** issue or evaluate a new hand-back. The registered run must first acquire both the full eligible-pair list and all supervisor receipts. Only then can an evaluator seal the [decision ledger](actions237.py) with `python "$D/actions237.py" --write` once, verify without `--write`, and independently recount with `python -B -I -S "$D/independent237.py"`. `screened` includes all admitted pairs; `outside_prior` drops the six previously tested starts and recalculates distinct visible queries. These two panels overlap: never add their costs. `new` is host waiting and nested worker time for genuinely new calls. `historical` reports the archived calls, not new charges. The standalone recount checks commitments and tabulation; it cannot inspect private pixels or independently validate worker isolation. No retry outcome is needed or loaded to count choices.
+
+## 2B decisions before judging any retry
+
+[Decision ledger](actions.json.gz) · [Frozen packets](packets.json) · [Registered worker](plan.json) · [18 new pilot answers](pilot.json) · [762 new remaining answers](rest.json.gz)
+
+**Changing the menu alone can change every retry decision.** With HOLD–SAME–SWITCH the worker chose HOLD on all 126 screened returns. With SWITCH–HOLD–SAME it chose SWITCH on all 126. The task, pictures, question prefix and budget did not change. No return had a constant action over all six orders. No return was explained by always selecting a single position either.
+
+| Order | HOLD | SAME | SWITCH | Choice changed vs gray images |
+|---|---:|---:|---:|---:|
+| HOLD–SAME–SWITCH | 126 | 0 | 0 | 0 |
+| HOLD–SWITCH–SAME | 116 | 10 | 0 | 10 |
+| SAME–SWITCH–HOLD | 126 | 0 | 0 | 0 |
+| SAME–HOLD–SWITCH | 83 | 10 | 33 | 43 |
+| SWITCH–HOLD–SAME | 0 | 0 | 126 | 0 |
+| SWITCH–SAME–HOLD | 0 | 0 | 126 | 0 |
+
+The fixed decision rule returned HOLD in all 126 cases: 78 outright majorities and 48 no-majority fallbacks. Removing the six old starts leaves 114 returns, still all HOLD (71 majorities, 43 fallbacks). Answer validity was **not** the problem: every response was legal. Comparing against gray inputs tests sensitivity, not correct visual interpretation. An extreme change in the number of retries is not necessarily a gain in physical success.
+
+The 63 matched starts account for 126 returns. The 906 unique packets comprise 756 real-image and 150 gray-control questions. Of these, 780 were new, with 670.089 s host wait including 586.991 s worker time. The remaining 126 were reused from the same worker's archive. Do not add the overlapping 114-return analysis or count menu permutations as independent tasks. The 136-return population and conditional physical scores are withheld. To verify the sealed table, run `python -B -I -S experiments/shared/codex-237-rua-unselected-delegation/independent237.py` from the repository root. The digest begins `09fa1f8765bf`.
