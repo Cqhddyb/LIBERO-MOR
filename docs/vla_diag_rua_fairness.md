@@ -66,6 +66,8 @@ Keep the same replan boundary and verify identical physical receipts first.
 
 Share only an identical physical capture, **not** the first reader's published image. [Separate masking on each role's copy](../experiments/shared/codex-247-rua-role-camera/README.md) preserved all 3,712 paired reads across 16 fixed transfer routes, with 1,856 versus 928 sensor calls. The median paired wall reduction was 35.63% in software rendering. Both arms had 432/432 hand-backs and the same commands and states. This is an evaluator cost, not faster reasoning. Keep separate sources whenever rendering differs by role.
 
+[Test the adapter, not just its counters](../experiments/shared/codex-248-rua-camera-conformance/README.md). In a digest-only negative control, serving the first already-masked publication to both readers would still take 928 captures, but 912 reads would expose too much and another 912 too little. These are hypothetical mismatches, not observed leaks.
+
 ## Can the camera itself remove feedback?
 
 Keep the display profile in the observation contract **and** the cache key.

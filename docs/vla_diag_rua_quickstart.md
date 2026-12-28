@@ -5,6 +5,8 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+**Bringing your own camera service?** [Run the role-isolation check](../experiments/shared/codex-248-rua-camera-conformance/README.md) before using a simulator or loading a policy. `python -B scripts/vla_diag_rua_camera_check.py` tests the reference services with generated pixels. Call `check_factory` on your own adapter to detect incorrect sharing even at the expected capture count.
+
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
 to separate action transport, sensor access, clock coverage and the independent judge.
 [Check whether both writers left time to observe retention](../experiments/shared/codex-239-rua-followup-parity/README.md#standalone-examples).
