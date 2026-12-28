@@ -24,6 +24,18 @@ class TestContact(unittest.TestCase):
         with self.assertRaises(ValueError):
             card.report([],True)
 
+    def test_archived_pilot(self):
+        docs = card.read(card.HERE/'pilot.json.gz','a52147edaa8b0ce4001c46988a0039378401e6fe30aaea2e1c558ceb9b675ad8')
+        v = card.report(docs,True)
+        self.assertEqual(card.sha(card.encode(v)),'f3aa4313eaf2da1f476ec8f32d438535f35e9353f6505bda8ecbbe06e37bb514')
+        with self.assertRaises(ValueError):
+            card.report(docs,False)
+        with self.assertRaises(ValueError):
+            card.report(docs[::-1],True)
+        docs[1]['samples'][10][0] += 1
+        with self.assertRaises(ValueError):
+            card.report(docs,True)
+
     def test_same(self):
         push = sample(LEFT,SECOND,direction=1)
         self.assertEqual(g.classify(push,directed=True), ('aligned',False,True))
