@@ -11,3 +11,8 @@
 
 - 同步计划 `11ee7b0`。[名册](codex-232-rua-conditioned-delegation/plan.json)规范 SHA-256 `bb74b574c7ce5f4cae2f6faac5bb4c2f0110741e3a6e87b97ecdff7fa8ef514a`；200 的 177 个封包摘要映射 `a882f54a5a42eb4643ffc83599dd09a4a7d39c96eff813bf6e57e7bcd3b64c06`。3.10、3.14 分别对齐全部授权双图、文本、封包和 2B 解码入口。两个进程各先两次合成预热再两次合成稳定性核对，均不计任务或问题。
 - [隔离进程](codex-232-rua-conditioned-delegation/infer232.py)沿用 137 本地固定快照及 200 题面；[核对器](codex-232-rua-conditioned-delegation/exam232.py)只验上层，不取续段。[同构成对照](../../scripts/vla_diag_rua_conditioned.py)逐状态计数后按来源卷积；两个 Python 版本各 7/7（含独立穷举 144 种分配、空余量、来源约束、错票/预算/缺项）。只允许空白目录执行首对 9 问；验收前不发余组，暂不计任何成绩。
+
+## 2026-12-29T00:07:49+08:00 | Codex | 03 · 首对九问通过，允许剩余 168 问
+
+- 同步 `f0ed19d`。离线独立进程仅部署已核对的推理依赖和本地 2B 快照，不挂载评测数据。[首对回执](codex-232-rua-conditioned-delegation/pilot.json)规范摘要 `aa112eb1a9daed28f9c5cc36a4e140dfa0986fcfb281627c7b6996a066a2a898`。双版本及独立核对：9/9 与 200 对应题面、双图封包、顺序相同，调用记录与宿主收发逐项相符，没有待定。6 个 HOLD、3 个 SWITCH（含灰图），不作为任务成绩。模型内 7.292 s，宿主等待 15.667 s 含启动、合成、校验和传输。
+- 合成核对摘要 `e6f1130f2be0470b470d86eca4f23ae7f464cd2f74bfca67de3311c8d4421a5d` 为固定预热问题的输出，**不用于认定模型身份**；身份另以 2B 快照逐文件校验、独立 profile 及版本门禁约束。余组按原序且排除先导，未收齐前不投影分支。
