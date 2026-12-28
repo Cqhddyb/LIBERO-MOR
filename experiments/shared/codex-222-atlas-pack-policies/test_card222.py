@@ -29,6 +29,24 @@ class Card(unittest.TestCase):
         self.assertRaises(ValueError,c.collect,'tbd',{-1:early[::-1]})
         self.assertRaises(ValueError,c.collect,'molmo',{-1:early})
 
+    def test_molmo_first_placement_survives_without_joint_success(self):
+        early = c.read(c.HERE/'molmo-pilot.json')
+        card,items = c.collect('molmo',{-1:early})
+        self.assertEqual(list(items),[0,17])
+        self.assertEqual(len(card['pending']),72)
+        self.assertIsNone(card['scores'])
+        self.assertEqual(sum(x['clock']['full']['complete_calls'] for x in items.values()),112)
+        first = items[0]['flags']
+        self.assertFalse(first['terminal']['strict'] or first['tolerant'])
+        self.assertEqual(first['leader'],'ar')
+        self.assertEqual(first['placed']['ar']['first'],242)
+        self.assertTrue(first['placed']['ar']['end'])
+        self.assertEqual(first['placed']['ar']['after']['observed'],318)
+        self.assertEqual(first['placed']['ar']['after']['gap_ticks'],0)
+        self.assertIsNone(items[17]['flags']['leader'])
+        self.assertRaises(ValueError,c.collect,'tbd',{-1:early})
+        self.assertRaises(ValueError,c.collect,'molmo',{-1:early[::-1]})
+
     def test_no_order_or_opportunity_inflation(self):
         def fixture(leader,first,end,gap):
             observed = 560-first

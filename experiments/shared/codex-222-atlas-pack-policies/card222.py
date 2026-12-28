@@ -11,7 +11,8 @@ import card191 as previous
 from card190 import card as comparison
 
 # Populated only after each independent pilot review. A receipt is not a dispatch grant.
-PILOTS = {'tbd':'d996b85e4dac918701efb52984b2b76eba31f89ac4c392ca4f2424226190428d'}
+PILOTS = {'molmo':'ba3eaa9d708933f0d0e856c1c7e68965aba48f44bd1e52314af9eb5630df6f75',
+          'tbd':'d996b85e4dac918701efb52984b2b76eba31f89ac4c392ca4f2424226190428d'}
 BASELINES = {'molmo':'0668b978393e658018297da2b99b206f6e540a4f7905fb10b571a9551268dd61',
              'tbd':'88c3f8662fdb84d8a2044648e03fd3c0c9a49d2a12df3dd4b987bd1fdf665ab9'}
 

@@ -8,7 +8,9 @@
 
 The [TBD-VLA pilot](tbd-pilot.json) covers slots 0 and 17 once, not two extra trials. Both were executed and independently replayed. Neither ended strict or tolerant. On slot 0 the fingers first touched a target at tick 336 and confirmed bilateral contact on the porcelain mug at ticks 405 and 548. On slot 17 neither target registered finger contact. Neither case provided a completed first placement to test retention. These are distinct events, not evidence of an architectural limitation.
 
-The two trials had 94 online calls, 56 simulated seconds and 44.068 measured wall seconds, including 23.863 seconds blocked. A shorter wall duration than simulated time does not imply there was no inference wait. Reset, startup, synthetic checks and CPU replay are excluded.
+The two TBD-VLA trials had 94 online calls, 56 simulated seconds and 44.068 measured wall seconds, including 23.863 seconds blocked. A shorter wall duration than simulated time does not imply there was no inference wait. Reset, startup, synthetic checks and CPU replay are excluded.
+
+The [MolmoAct2 pilot](molmo-pilot.json) on the same two starts also passed independent physics replay. Neither trial ended strict or tolerant. On slot 0 the black bowl met its ten-tick placement criterion at tick 242 and stayed placed for all 318 remaining ticks. The fingers never contacted the porcelain mug. On slot 17 there was no confirmed placement. Thus only one of these two trials offered a retention opportunity, even though neither was a joint success. The 112 online calls took 78.334 seconds of the 98.844 seconds of wall time for 56 simulated seconds. These are checks of measurement and execution, not a policy comparison.
 
 ## Verify without a model
 
