@@ -34,3 +34,28 @@ python -B -I -S vla_diag_atlas_joint_breadth.py kit --pin "$PIN" --ledger measur
 * Local placement means ten consecutive ticks of the requested predicate **and** direct support with no finger on that target. `any_ever` and `any_final` ask whether at least one placement was reached or remains at the end. `lost_all` is the difference, not necessarily continuous loss of the first object. None of these counts is a weak joint success.
 * For each measure report requests (`yes/n`), semantic coverage (`at_least_once/unique`), and `semantic_mean`, the exact mean of the within-goal rates giving every distinct conjunction equal weight. `repeated` excludes goals tested on only one workspace. `common_placement.eligible` requires at least two workspaces and a local final placement on **every** tested workspace. `same` counts goals with a shared successful predicate across all of them; `different_only` counts empty intersections. It does not mean every pair of workspaces differed.
 * `all`, `split`, `shared` overlap. Do not sum the three cards, reuse the pilot as extra runs, or interpret the eligible group alone as robustness. The catalog is not a training manifest. This is not a claim of zero-shot exposure or a causal test of language understanding.
+
+
+## Full kit and reference measurements
+
+[Full card](full.json) · [Split inputs](../codex-236-atlas-native-start-kit/README.md) · [Same-receiver inputs and receipts](../codex-222-atlas-pack-policies/README.md)
+
+Use `full` instead of `pilot` in the builder command and a fresh destination. Full ZIP SHA-256 `c57e27eb78c3c885cce2eba517dc3f9f847179d12c3f2c9a37e245b6dacaad50`; full index pin `f66307903341ff6947621b87531cb2efa042abd4cb13c7ce569c5239c13711fc`. The 971 files include all pilot requests exactly once. Verify the score reconstruction with `python -B -I -S experiments/shared/codex-244-atlas-joint-breadth/card244.py full` from the repository root. This parses the BDDL separately, checks both policies against the witness and reset commitments, and compares two counts. It **does not** rerun a policy or the physics.
+
+There are **484 requests, 247 starts, 238 distinct goal conjunctions** on six workspaces with 45 target pairs. Of these starts, 42 have one same-receiver instruction only, 173 have the two split assignments only and 32 have all three. The older design catalog has 680 requests. Six camera exclusions, 84 additional low-workspace assignments and 106 two-bin requests have no admitted native pair here. There is no whole-catalog score. We used the [replacement witness at the original native inputs](../codex-234-atlas-native-reset-witness/README.md) where required; the original failed equality gate still stands. No new rollouts were issued.
+
+| Outcome | MolmoAct2 | TBD-VLA |
+|---|---:|---:|
+| Strict joint success | 1/484 | 2/484 |
+| Strict success, equal weight per distinct goal | 1/238 | 1/238 |
+| Tolerant joint success | 1/484 | 2/484 |
+| At least one requested placement at some point | 207/484 | 113/484 |
+| At least one requested placement in the final window | 195/484 | 98/484 |
+| Reached a placement but ended with neither | 12/207 | 15/113 |
+| Final placement somewhere, counted by distinct goal | 132/238 | 85/238 |
+| Final placement in every tested workspace, repeated goals only | 42/176 | 1/176 |
+| Same requested placement replicated across those workspaces | 41/176 | 1/176 |
+
+**The two strict counts differ, but the goal-weighted rates tie.** One model succeeded on a goal tested once. The other succeeded once each on two goals tested twice. Neither completed any repeated conjunction on every tested workspace. All three successes came from same-receiver requests, none from the 410 split requests. Three successes are insufficient for ranking these models.
+
+The partial results tell a different story. Of 176 goals tested across workspaces, MolmoAct2 had a local placement on every tested workspace for 42. In 41 the very same requested placement recurred; in one, the successful placement depended on the workspace. For TBD-VLA only one repeated goal met the all-workspaces condition, with a shared placement. This is a diagnostic of partial progress, **not** a substitute for completing both goals. The split-only subset accounts for 34/160 and 0/160 of these replicated placements, respectively. Both models had at least one final placement on 63 common requests, MolmoAct2 alone on 132, TBD-VLA alone on 35, and neither on 254.
