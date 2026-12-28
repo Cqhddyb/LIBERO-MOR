@@ -45,7 +45,8 @@ def prompt(pair,order):
     return sha256(text.encode()).hexdigest()
 
 
-SEALED = {'2b':'e8ad6a97a220568df97b5f25d3d1ca2965b65bf73213744447665633807f8bc1'}
+SEALED = {'2b':'e8ad6a97a220568df97b5f25d3d1ca2965b65bf73213744447665633807f8bc1',
+          '8b':'98a5839261b5468fef53c130abfc7bc46505d882893d7115e1152aaf3adf4b7e'}
 
 
 def audit(model='2b'):

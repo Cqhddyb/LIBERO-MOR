@@ -9,7 +9,8 @@ import compare200 as reference
 ANSWERS = 'e8ad6a97a220568df97b5f25d3d1ca2965b65bf73213744447665633807f8bc1'
 
 
-SEALED = {'2b':ANSWERS}
+SEALED = {'2b':ANSWERS,
+          '8b':'98a5839261b5468fef53c130abfc7bc46505d882893d7115e1152aaf3adf4b7e'}
 
 
 def check(write=False,model='2b'):
@@ -39,7 +40,8 @@ def check(write=False,model='2b'):
 
 
 def display(doc):
-    print('235 | six tool orders at 46 hand-backs, conditional only |',pin(doc))
+    label = '8B ' if doc['worker']=='8b' else ''
+    print(f'235 | {label}six tool orders at 46 hand-backs, conditional only |',pin(doc))
     print(json.dumps(doc['conditional'],sort_keys=True))
 
 
