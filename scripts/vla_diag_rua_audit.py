@@ -200,6 +200,14 @@ def fairness():
     import card176
     card176.display(card176.checked())
 
+    sys.path.insert(0, str(SHARED / 'codex-225-rua-judge-target'))
+    import ledger225
+    for name, panel in ledger225.check('transfer').items():
+        z = panel['all']
+        print('225 | judge target', name, '| requested support', z['final_supported'], '/', z['n'],
+              '| selected-only', z['selected']['proxy_only'], '| missed by initial', z['initial']['final_only'],
+              '| false DONE', z['false_done']['n'], '/', z['done'])
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())

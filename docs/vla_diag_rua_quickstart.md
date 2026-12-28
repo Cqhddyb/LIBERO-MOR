@@ -10,6 +10,7 @@ to separate action transport, sensor access, clock coverage and the independent 
 
 For a real-time command integration, first [compare both writers at the same replan ticks](../experiments/shared/codex-188-rua-live-learned-handoff/README.md).
 The example invokes a learned policy online in lockstep, not a deployment-speed test.
+[Bind the judge to the user's final request](../experiments/shared/codex-225-rua-judge-target/README.md#check-your-own-completed-episodes) independently of the agent's chosen skill and its final declaration.
 Then [check both directions of deadline disagreement](../experiments/shared/codex-223-rua-budget-parity/README.md#reproduce-or-audit-a-new-interface) on matched motion controls.
 
 To distinguish **contact during hand-back from gripping**, [run the evaluator-side contact card](../experiments/shared/codex-214-rua-contact-geometry/README.md#inspect-your-own-hand-back).

@@ -201,6 +201,10 @@ requires one entry per registered route, including unavailable and unverified en
 
 Compare direct ticks before crediting a planner. With [the same 17 takeovers](../experiments/shared/codex-186-rua-takeover-budget/README.md), the 8B agent achieved 45/64 strict successes; moving each takeover to the other side of its normal/interrupted pair gives 28/64. Always retrying gets 56/64 but uses 1,280 direct ticks instead of 340. The agent missed 11 recoveries despite using its actual takeovers well. Only the original choices are live. Equal direct ticks are not equal inference times.
 
+## Which goal did the judge check?
+
+Store the user's initial and final targets separately from the skill arguments. Compare the same physical evidence across all three, without letting the skill or the final declaration override the user's request. In a [same-motion audit](../experiments/shared/codex-225-rua-judge-target/README.md), a pudding request received a `DONE` after cream cheese reached the plate. Checking the chosen skill would have hidden the false claim. Checking the original request after a change would instead have missed 9 of 16 changed-instruction episodes in the living room and 27 of 32 in the tray panel. Those comparisons use ten-tick predicate and support, not an alternative strict score.
+
 ## When the planner says it failed
 
 In the [two-room live panel](../experiments/shared/codex-176-rua-tray-hybrid/README.md),

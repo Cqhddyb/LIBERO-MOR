@@ -100,3 +100,26 @@ class TestJudge(unittest.TestCase):
             self.assertEqual(actual[k]['by_update']['change']['initial']['final_only'],n)
             self.assertEqual(actual[k]['by_update']['keep']['initial']['final_only'],0)
             self.assertEqual(actual[k]['all']['selected']['proxy_only'],0)
+
+    def test_frozen_transfer_counts_and_opportunities(self):
+        doc = ledger.check('transfer')
+        self.assertEqual(audit.digest(doc),'1ee60900ff25062321dd64071403c54a3c8319474dd4e6b11e2ab9bbf7da03fa')
+        for k,n,miss,extra in [('living',32,9,7),('tray',64,27,4)]:
+            d = doc[k]['all']
+            self.assertEqual(d['n'],n)
+            self.assertEqual(d['selected']['proxy_only'],extra)
+            self.assertEqual(d['initial']['final_only'],miss)
+            self.assertEqual(doc[k]['by_update']['change']['initial']['final_only'],miss)
+            self.assertEqual(doc[k]['by_update']['keep']['initial']['final_only'],0)
+            self.assertEqual(d['strict_without_support']+d['supported_without_strict'],0)
+        self.assertEqual(doc['living']['all']['selected']['proxy_only_among_false_done'],audit.rate(1,1))
+        self.assertIsNone(doc['tray']['all']['selected']['proxy_only_among_false_done']['rate'])
+
+    def test_the_false_done_has_a_supported_different_object(self):
+        name = 'living'
+        rec = ledger.parent(name)[16]
+        t = ledger.frozen()['panels'][name]['transfer']
+        event = ledger.normalize(name,t['pin'],t['plan']['trials'][8],rec)
+        self.assertEqual((event['answer'],event['selected'],event['physical']['goal']),('DONE','bp','ap'))
+        self.assertEqual(event['physical']['windows'],dict(ap='0'*10,ar='0'*10,bp='3'*10,br='0'*10))
+        self.assertFalse(event['physical']['strict'])
