@@ -85,3 +85,40 @@ class Timing(unittest.TestCase):
             self.assertEqual(tag,f.freeze(plan))
             data = json.loads(subprocess.check_output([*cmd,'score',p,r,'--pin',tag]))
             self.assertEqual(data,f.audit(plan,tag,rows))
+
+            extra = json.loads(subprocess.check_output([*cmd,'score',p,r,'--pin',tag,'--after-pass']))
+            self.assertNotIn('terminal_given_both_passed',data)
+            self.assertIsNone(extra.pop('terminal_given_both_passed'))
+            self.assertEqual(data,extra)
+
+    def test_identical_replay_conflict(self):
+        plan,rows = example()
+        tag = f.freeze(plan)
+        left,right = rows
+        right['replay'] = left['replay']
+        def bind():
+            right['binding'] = f.digest([tag,right['ticket'],right['replay'],right['terminal']])
+        bind()
+        self.assertRaisesRegex(ValueError,'conflicting terminal',f.audit,plan,tag,rows)
+        right['terminal'] = left['terminal'].copy()
+        bind()
+        self.assertEqual(f.audit(plan,tag,rows,after_pass=True)['terminal_given_both_passed']['both'],1)
+
+    def test_after_pass_distinguishes_endpoint_from_short_hold(self):
+        plan,rows = example()
+        tag = f.freeze(plan)
+        lost = term(251,gap=True,strict=False)
+        for a,b,key in [(term(),term(),'both'),(term(),lost,'left_only'),(lost,term(),'right_only'),(lost,lost,'neither'),
+                        (term(),term(252,gap=True,passed=False),None)]:
+            for r,t in zip(rows,(a,b),strict=True):
+                r.update(terminal=t,binding=f.digest([tag,r['ticket'],r['replay'],t]))
+            self.assertNotEqual(rows[0]['replay'],rows[1]['replay'])
+            result = f.audit(plan,tag,rows[::-1],after_pass=True)
+            self.assertEqual(result,f.audit(plan,tag,rows,after_pass=True))
+            cells = result['terminal_given_both_passed']
+            if key is None:
+                self.assertIsNone(cells)
+                self.assertEqual(result['common_followed'],1)
+            else:
+                self.assertEqual(cells['n'],1)
+                self.assertEqual(cells[key],1)

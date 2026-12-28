@@ -118,18 +118,26 @@ def compare(pairs,ticks):
                 common_followed=len(followed),paired_strict20=paired(followed) if followed else None)
 
 
-def audit(plan,pin,records):
+def audit(plan,pin,records,*,after_pass=False):
     need(freeze(plan)==pin and type(records) is list and len(records)==2*len(plan['pairs']), 'plan or coverage mismatch')
-    by_ticket = {}
+    by_ticket,replays = {},{}
     for row in records:
         need(type(row) is dict and set(row)=={'ticket','terminal','replay','binding'} and
              valid(row['ticket']) and row['ticket'] not in by_ticket and valid(row['replay']) and
              row['binding']==digest([pin,row['ticket'],row['replay'],row['terminal']]), 'duplicate or unbound receipt')
         by_ticket[row['ticket']] = row['terminal']
+        replays[row['ticket']] = row['replay']
     need(set(by_ticket)=={p[k] for p in plan['pairs'] for k in SIDES},'incomplete or foreign response')
     pairs = [tuple(by_ticket[p[k]] for k in SIDES) for p in plan['pairs']]
-    return dict(plan=pin,ticks=plan['ticks'],hz=plan['hz'],starts=len({p['start'] for p in plan['pairs']}),
+    for keys,(left,right) in zip(plan['pairs'],pairs,strict=True):
+        need(replays[keys['left']]!=replays[keys['right']] or digest(left)==digest(right),
+             'conflicting terminal for identical replay on the same request')
+    report = dict(plan=pin,ticks=plan['ticks'],hz=plan['hz'],starts=len({p['start'] for p in plan['pairs']}),
                 last_followable_tick=plan['ticks']-20 if plan['ticks']>=30 else None,**compare(pairs,plan['ticks']))
+    if after_pass:
+        ends = [(x['strict'],y['strict']) for x,y in pairs if x['strict20'] is True and y['strict20'] is True]
+        report['terminal_given_both_passed'] = paired(ends) if ends else None
+    return report
 
 
 def main():
@@ -141,13 +149,15 @@ def main():
         if op=='score':
             parser.add_argument('receipts',type=Path)
             parser.add_argument('--pin',required=True)
+            parser.add_argument('--after-pass',action='store_true',
+                                help='also report endpoints on requests where both held for 20 ticks')
     args = ap.parse_args()
     try:
         plan = read(args.plan)
         if args.mode=='freeze':
             print(freeze(plan))
         else:
-            print(json.dumps(audit(plan,args.pin,read(args.receipts)),indent=2,sort_keys=True))
+            print(json.dumps(audit(plan,args.pin,read(args.receipts),after_pass=args.after_pass),indent=2,sort_keys=True))
     except (OSError,ValueError,TypeError) as error:
         ap.error(str(error))
 

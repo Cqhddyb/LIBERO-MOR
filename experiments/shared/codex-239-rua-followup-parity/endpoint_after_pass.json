@@ -1,0 +1,45 @@
+{
+  "development_blocked": {
+    "common_followed": 0,
+    "plan": "2e0fe8865aecfdd5476a2b0e85f57735546020298c6730c794a495ccc01ab73d",
+    "terminal_given_both_passed": null
+  },
+  "development_normal": {
+    "common_followed": 4,
+    "plan": "794b8c9fcba2c09831203dbf6bf0bb8441fac9aebf10cf4816f9ee9d51a0b44a",
+    "terminal_given_both_passed": {
+      "both": 4,
+      "left_only": 0,
+      "n": 4,
+      "neither": 0,
+      "right_only": 0
+    }
+  },
+  "learned": {
+    "common_followed": 16,
+    "plan": "75cb8ac7f05e469f7cf682419a4e985d5abeaab5d2037449e7a854f69c5cc96b",
+    "terminal_given_both_passed": {
+      "both": 9,
+      "left_only": 3,
+      "n": 16,
+      "neither": 0,
+      "right_only": 4
+    }
+  },
+  "transfer_blocked": {
+    "common_followed": 0,
+    "plan": "eb1f70c551a6d48fd4891278e1d36672a171a0a8709d34d25baa798e8d26df6e",
+    "terminal_given_both_passed": null
+  },
+  "transfer_normal": {
+    "common_followed": 16,
+    "plan": "74c5d18a4d05187d9b7689fb77bb0070c3b53e0dce6dd32483ebd4faebff30e8",
+    "terminal_given_both_passed": {
+      "both": 16,
+      "left_only": 0,
+      "n": 16,
+      "neither": 0,
+      "right_only": 0
+    }
+  }
+}
