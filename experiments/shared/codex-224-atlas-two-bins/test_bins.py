@@ -20,6 +20,15 @@ def egl(i):
 
 
 class TwoBins(unittest.TestCase):
+    def test_archived_reset_pilot(self):
+        d = p.read(gate.HERE/'cpu_pilot.json')
+        self.assertEqual(p.sha(p.encode(d)),'f94657db7c143dbe18b519b3ce29511f23775878051735bb9b7327f7d0831b1c')
+        self.assertEqual(gate.panel(d['rows'],True),d)
+        self.assertEqual(d['passed'],[0,1,3])
+        self.assertEqual(d['rejected'],{'2':['sightline']})
+        self.assertEqual(d['rows'][2]['branches'][1]['hits'][:2],[11,4])
+        self.assertEqual((d['requests'],d['semantic_sets'],d['both_surfaces']),(6,4,2))
+
     def test_fixed_composition_and_unique_graph(self):
         self.assertEqual(len(gate.roster()),90)
         self.assertEqual(gate.scene(0).objects,('akita_black_bowl','porcelain_mug','wooden_tray','basket','white_yellow_mug'))
