@@ -12,6 +12,7 @@ from runtime245 import (AUDIT, DEVICE, HERE, PLAN, POLICIES, SHARDS, STEPS, bran
                         control, encode, ids, judge, locked, metrics, native, need, pin, read, save, scoring,
                         sha, sim, valid_hash, verify_streams)
 from vla_diag import encode as wire
+from vla_diag_atlas_device import exclusive_device
 
 
 def handover(scene,record,slot,folder,egl):
@@ -228,7 +229,7 @@ def run(a):
          'asset or stack drift')
     entry,probe = ((native.gate.ENTRY,native.gate.profile) if name=='molmo' else
                    (native.base.gate.NATIVE.entry,native.second.profile))
-    with sim.exclusive_device(a.gpu) as egl, sim.policy_worker(entry,a.worker_python,a.dependencies) as client:
+    with exclusive_device(a.gpu) as egl, sim.policy_worker(entry,a.worker_python,a.dependencies) as client:
         test = probe(client,a.gpu)
         save(directory/'synthetic.json',test)
         need(pin(test)==profile['profile'] and client.spec['native_replan_horizon']==profile['horizon'],

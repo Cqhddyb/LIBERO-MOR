@@ -1,5 +1,7 @@
 """Offline integration and refusal tests. No policy worker, simulator or device."""
+from contextlib import contextmanager
 from copy import deepcopy
+from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -88,6 +90,79 @@ class Native(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = {name:[fixture(name,i) for i in r.ids(-1)] for name in r.POLICIES}
+
+    def exercise_runner(self, name, refuse=False):
+        # Use the real run()/authorize() sequence, not just the episode loop. No CUDA or simulator.
+        self.assertIs(r.exclusive_device,r.native.base.sim.exclusive_device)
+        manager = r.native.gate if name=='molmo' else r.native.second
+        expected = r.native.gate.ENTRY if name=='molmo' else r.native.base.gate.NATIVE.entry
+        synthetic = {'adapter':name}
+        roster = deepcopy(r.locked())
+        profile = roster['profiles'][name]
+        profile['profile'] = r.pin(synthetic)
+        client = SimpleNamespace(spec={'native_replan_horizon':profile['horizon']})
+        path = []
+
+        @contextmanager
+        def device(index):
+            path.append('device')
+            self.assertEqual(index,7)
+            if refuse:
+                raise RuntimeError('device unavailable')
+            yield 9
+            path.append('unlock')
+
+        @contextmanager
+        def worker(entry,python,dependencies):
+            self.assertEqual((entry,python,dependencies),(expected,'fake-python','fake-packages'))
+            path.append('worker')
+            yield client
+            path.append('shutdown')
+
+        def probe(c,gpu):
+            self.assertEqual((c,gpu),(client,7))
+            path.append('probe')
+            return synthetic
+
+        def issue(folder,policy,i,c,egl,gpu):
+            self.assertEqual((folder,policy,c,egl,gpu),(root/name,name,client,9,7))
+            self.assertEqual(r.read(folder/'session--1'/'synthetic.json'),synthetic)
+            path.append(i)
+            return {'test':i}
+
+        with TemporaryDirectory() as tmp, patch.object(r,'HERE',Path(tmp)), \
+                patch.object(r,'locked',return_value=roster), patch.object(r.native,'hardware',return_value=r.DEVICE), \
+                patch.object(r.native.g,'configure',return_value=r.native.g.prior()['stack']), \
+                patch.object(r.native.g.p,'verify_assets',return_value=r.native.first.ASSETS), \
+                patch.object(r,'exclusive_device',device), patch.object(r.sim,'policy_worker',worker), \
+                patch.object(manager,'profile',probe), patch.object(r,'issue',issue), patch('builtins.print'):
+            root = Path(tmp).resolve()/'scratch'
+            permit = dict(group='pilot',plan=r.PLAN,audit=r.AUDIT,device=r.DEVICE,pilot=None)
+            r.save(Path(tmp)/'grant-pilot.json',permit)
+            args = SimpleNamespace(run=root,policy=name,shard=-1,gpu=7,worker_python='fake-python',
+                                   dependencies='fake-packages',release=r.pin(permit))
+            folder = root/name/'session--1'
+            if refuse:
+                self.assertRaisesRegex(RuntimeError,'device unavailable',r.run,args)
+                self.assertEqual([x.name for x in folder.iterdir()],['assigned.json'])
+                self.assertEqual(path,['device'])
+            else:
+                r.run(args)
+                self.assertEqual(path,['device','worker','probe',*r.ids(-1),'shutdown','unlock'])
+                docs = [{'test':i} for i in r.ids(-1)]
+                self.assertEqual(r.read(folder/'receipts.json'),docs)
+                self.assertEqual(r.read(folder/'complete.json'),r.pin(docs))
+            self.assertEqual(r.read(folder/'assigned.json'),r.assignment(name,-1))
+            self.assertRaisesRegex(ValueError,'pilot closed',r.run,args)
+            self.assertEqual(path.count('device'),1)
+
+    def test_top_level_both_policy_entries(self):
+        for name in r.POLICIES:
+            with self.subTest(name=name):
+                self.exercise_runner(name)
+
+    def test_no_worker_or_reissue_after_predevice_refusal(self):
+        self.exercise_runner('molmo',refuse=True)
 
     def test_unique_paired_slices(self):
         keys = set()
