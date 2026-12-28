@@ -232,6 +232,14 @@ def fairness():
     import screened188
     screened188.display(screened188.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-223-rua-budget-parity'))
+    import parity223
+    for cut,report in parity223.check('full')['by_cut'].items():
+        x = report['all']
+        print('223 | 188 retrospective command deadlines | cut',cut,'| matched',x['n'],
+              '| median absolute gap ms',round(x['median_absolute_gap_ns']/1e6,3),
+              '| peak discordant',x['max_disagreement']['pairs'],'| not live timeouts')
+
     sys.path.insert(0, str(SHARED / 'codex-192-rua-learned-return-check'))
     import card192
     card192.display(card192.check())
