@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,6 +25,18 @@ class ReplyEvidence(unittest.TestCase):
         self.assertEqual(x['by_menu']['retry_first']['gray'],{'HOLD':3,'RETRY':10})
         self.assertIsNone(x['physical_score'])
         self.assertEqual(api.tally(self.manifest,self.rows[::-1],exam.packet_pins()),x)
+
+    def test_menu_and_gray_display_are_order_independent(self):
+        doc = c.check()
+        def render():
+            with redirect_stdout(StringIO()) as buf:
+                c.display(doc)
+            return buf.getvalue()
+        expected = render()
+        menus = doc['actions']['by_menu']
+        menus['retry_first']['gray'] = dict(reversed(list(menus['retry_first']['gray'].items())))
+        doc['actions']['by_menu'] = dict(reversed(list(menus.items())))
+        self.assertEqual(expected,render())
 
     def test_unresolved_real_reply_blocks_that_menu_only(self):
         rows = deepcopy(self.rows)
