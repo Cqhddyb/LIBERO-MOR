@@ -120,6 +120,29 @@ def recount(write=False,folder=None):
     return report
 
 
+def display(scores):
+    print('New MolmoAct2 trials | strict | tolerant | first pass | lost / ever | strict20 / followed')
+    for name in ('single','dual'):
+        a = scores[name]['all']
+        parts = []
+        for key in ('strict','tolerant','first_pass','lost_by_end','strict20'):
+            v = a['events'][key]
+            parts.append(f"{v['yes']}/{v['n']}" if v['n'] else 'NA')
+        print(name,*parts,sep=' | ')
+    print('Common layout numbers | model | strict in first / second / both | pairs | object groups')
+    for panel in scores['overlap']['scores'].values():
+        for label in ('single','dual'):
+            row = panel[label]
+            for m,model in zip(overlap.NAMES,('TBD-VLA','MolmoAct2'),strict=True):
+                v = row[m]['metrics']['strict']
+                print(' -> '.join(panel['order']),label,model,
+                      ' / '.join(str(n) for n in (v['both']+v['first_only'],v['both']+v['second_only'],v['both'])),
+                      row['request_pairs'],row['object_groups'],sep=' | ')
+    counts = scores['coverage']
+    print('Atlas clean union | distinct requests',counts['either']['requests'],
+          '| model-request records',counts['model_requests'],'| not additional tasks')
+
+
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--export',type=Path)
@@ -129,10 +152,4 @@ if __name__=='__main__':
     print('Verified',doc['measured'],'of',doc['expected'])
     if not doc['complete']:
         raise SystemExit(2)
-    for name in ('single','dual'):
-        a = doc['scores'][name]['all']
-        print(name,a['episodes'],{k:a['events'][k] for k in ('strict','first_pass','tolerant','lost_by_end')})
-    for group,d in doc['scores']['overlap']['scores'].items():
-        x = d['single']
-        print(group,'common single pairs',x['request_pairs'],'groups',x['object_groups'],
-              {m:x[m]['metrics']['strict'] for m in overlap.NAMES})
+    display(doc['scores'])
