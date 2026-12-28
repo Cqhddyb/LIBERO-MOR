@@ -88,3 +88,35 @@ def score(pairs):
         interrupted = [p.interrupted for p in group]
         result[label] = dict(all=_effects(normal+interrupted),normal=_effects(normal),interrupted=_effects(interrupted))
     return result
+
+
+def score_registered(registered, pairs):
+    """Use a separate predeclared pair roster. Compare fixed actions against actual choices.
+
+    'direct' means retry, 'delegate' means retract. Both retain the original
+    upstream decisions. An illegal choice has no binary opposite. In the
+    contact table a 'gain' means *more events*, not a better outcome.
+    """
+    keys = list(registered)
+    rows = list(pairs)
+    if not keys or len(keys)!=len(set(keys)) or not all(isinstance(p,Pair) for p in rows):
+        raise ValueError('nonempty unique roster and verified pairs required')
+    if {p.key for p in rows}!=set(keys):
+        raise ValueError('missing or unregistered release pair')
+    card = score(rows)
+    for name,group in [('scheduled',rows),('opportunities',[p for p in rows if p.eligible])]:
+        side = card[name]
+        side['both_strict'] = {a:fraction(sum(getattr(p.normal,a).strict and getattr(p.interrupted,a).strict
+                                     for p in group),len(group)) for a in ('observed','direct','delegate')}
+        for arm in ('normal','interrupted','all'):
+            choices = [getattr(p,k) for p in group for k in ('normal','interrupted') if arm in ('all',k)]
+            other = [(c.observed,c.delegate if c.selected=='direct' else c.direct)
+                     for c in choices if c.selected!='invalid']
+            side[arm]['selected_direct'] = fraction(sum(c.selected=='direct' for c in choices),len(choices))
+            side[arm]['observed_to_opposite'] = {
+                metric:transitions((getattr(a,metric),getattr(b,metric)) for a,b in other)
+                for metric in ('strict','tolerant','other_run3')}
+            side[arm]['observed_to_fixed'] = {
+                a:transitions((c.observed.strict,getattr(c,a).strict) for c in choices)
+                for a in ('direct','delegate')}
+    return card
