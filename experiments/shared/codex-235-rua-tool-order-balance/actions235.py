@@ -21,10 +21,17 @@ def old(model):
 
 
 def decisions(model):
+    need(model in MODELS, 'unknown worker')
+    if model=='8b':
+        import gate235
+        gate235.check()
     spec,qs,pins = test.frozen()
     before,rows = old(model)
     fresh = [test.load(model,part) for part in PARTS]
     need(all(sig==before['gate'] for _,sig in fresh), 'unstable gate across blocks')
+    if model=='8b':
+        for doc,sig in fresh:
+            need(gate235.gate(doc['gate'])==sig, 'worker restart drift')
     added = [row for doc,_ in fresh for row in doc['rows']]
     manifest = previous.prior.roster()
     all_q = test.exam.frozen()[1] | qs
