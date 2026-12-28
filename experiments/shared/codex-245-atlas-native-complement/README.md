@@ -43,3 +43,15 @@ The first command checks this study. The second scores **one supplied event reco
 * `strict` needs both requested predicates and no monitored finger contacts for the last ten ticks. `tolerant` needs both predicates, released targets and minimal bystander impact. Neither implies the other. `strict20` is null without 20 ticks after first strict confirmation. `local.first` and `local.last` require each target's own predicate, direct support and release for ten consecutive ticks, in request order, not scripted action order. These stricter local checks are not additional conditions on native success.
 
 The full check binds all 190 requests, recounts 120 old sorting controls (only 106 in paired scope) and 148 shared-receiver policy records, and compares **only the two local events** in 160 older low split records which lack the five-body streams. No policy was run here. The CLI checks consistency; an independent evaluator must still verify the source, controller, observations, deadlines, motion and replay.
+
+## Native execution preflight (no rollout)
+
+The independent counters above require only Python. The [runtime checks](runtime245.py) and [synthetic exercise](checks245.py) additionally use the local policy stack's Python dependencies. They deliberately have a separate test command:
+
+```sh
+python -B experiments/shared/codex-245-atlas-native-complement/checks245.py
+```
+
+This exercises both native chunk lengths on generated arrays, **not** a model or physics. All gates, including the release-file check, remain closed in the absence of separate authorization. A successful dry run never permits a new execution. [Execution code](run245.py) binds both directions of a start to the same shard. It compares the first serialized five-channel observation and instruction across policies, retains the native chunk before truncation and checks each submitted float32 byte through the simulator input boundary. It does not attest motor tracking. A 12-tick policy gets 47 queries with 8 ticks used on the last one; a 10-tick policy gets 56 with no truncation. Both receive exactly 560 simulator ticks.
+
+The first camera and 30-step reset checks, worker start, independent CPU replay and warmup are outside the execution clock. Once running, the clock charges inline inference and all interleaved host work, including hashing the already captured inputs. Do not add nested waiting times to wall time again. Never publish the local images, action chunks or state tapes.
