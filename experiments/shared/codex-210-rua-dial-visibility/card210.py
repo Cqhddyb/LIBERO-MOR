@@ -47,7 +47,8 @@ def locked():
     return sha(encode(doc))
 
 
-def check(i,doc,raw=None):
+def check_capture(i,doc,raw=None):
+    """Validate evidence shared by display contracts, before interpreting the display field."""
     need(type(i) is int and 0<=i<12,'unknown archive slot')
     meta,job,_,_,motion = sources()[i]
     need(set(doc)=={'source','frames','replay'} and doc['source']==meta and doc['replay']==meta['motion'] and
@@ -59,7 +60,6 @@ def check(i,doc,raw=None):
         need(type(f['tick']) is int and f['tick']==t,'frame tick')
         need(type(f['truth']) is str and f['truth']==truth,'frame predicate')
         need(type(f['alpha']) is float,'frame alpha type')
-        need(0<=f['alpha']<=1,f'frame alpha outside [0,1] at {t}: {f["alpha"]!r}')
         need(type(f['views']) is dict and set(f['views'])==set(lamp.CAMERAS),'frame cameras')
         for k,c in enumerate(lamp.CAMERAS):
             v = f['views'][c]
@@ -69,6 +69,12 @@ def check(i,doc,raw=None):
                  'camera comparison drift')
             if buf is not None:
                 need(lamp.compare(*buf[j,k])==v,'wrong raw images')
+
+
+def check(i,doc,raw=None):
+    check_capture(i,doc,raw)
+    for t,f in zip(TICKS,doc['frames'],strict=True):
+        need(0<=f['alpha']<=1,f'frame alpha outside [0,1] at {t}: {f["alpha"]!r}')
 
 
 def report(rows,pilot=False):

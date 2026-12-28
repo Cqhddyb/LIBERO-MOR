@@ -55,7 +55,8 @@ def first_bytes(old):
     return raw
 
 
-def replay(root,i,tape,original=None):
+def capture_record(root,i,tape):
+    """Collect a candidate; this does not issue a verified receipt."""
     import mujoco as mj
     from OpenGL import GL
     meta,job,text,expected,motion = sources()[i]
@@ -87,14 +88,20 @@ def replay(root,i,tape,original=None):
         doc = dict(source=meta,replay=sha(encode(observed)),frames=frames)
         save(out/'candidate.json',doc)
         raw = (out/'triple.rgb').read_bytes()
-        if original is not None:
-            need(i==0 and raw==original and sha(raw)==FIRST,'source RGB mismatch')
-            print('read-only confirmation',sha(raw),[(f['tick'],f['truth'],f['alpha']) for f in frames],flush=True)
-        audit.check(i,doc,raw)
-        save(out/'verified.json',doc)
-        return doc
+        return doc,raw
     finally:
         env.close()
+
+
+def replay(root,i,tape,original=None):
+    doc,raw = capture_record(root,i,tape)
+    frames,out = doc['frames'],root/str(i)
+    if original is not None:
+        need(i==0 and raw==original and sha(raw)==FIRST,'source RGB mismatch')
+        print('read-only confirmation',sha(raw),[(f['tick'],f['truth'],f['alpha']) for f in frames],flush=True)
+    audit.check(i,doc,raw)
+    save(out/'verified.json',doc)
+    return doc
 
 
 def diagnose(root,roots,old):
