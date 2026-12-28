@@ -26,6 +26,8 @@ python experiments/shared/codex-131-rua-living-hybrid/card131.py
 
 These commands need no checkpoints, simulator or paid service. They test the local transport or recount published evidence, **not your model**. To run a new deterministic decision worker start with the [process evaluator](../experiments/shared/codex-167-rua-process-card/README.md). For an online policy with its own memory, command stream or deadline, use the [live host integration guide](vla_diag_rua_quickstart.md) instead of an offline branch score.
 
+For **two upper-level controllers at the same hand-backs**, use the [paired menu check](../experiments/shared/codex-243-rua-matched-supervisors/README.md#compare-your-own-supervisors). It separates the action from its list position, a genuine HOLD majority from fallback, and adding retries from removing them. Equal retry totals can conceal opposite decisions at the same states. No new inference or physical execution is required if you retained both complete answer files and the input images.
+
 ## Before comparing policies
 
 | Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |
