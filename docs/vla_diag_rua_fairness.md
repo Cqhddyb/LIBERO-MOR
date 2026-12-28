@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-six panels relevant to a Hybrid fairness check.
+# Recount only the twenty-seven panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -54,6 +54,16 @@ All 22 first placements were complete at hand-back, ten were lost by the
 end, and neither order ever finished both. Even a perfect choice between
 those two branches cannot improve strict SR on this panel. Do not attribute
 an unavailable winning branch to the upper model.
+
+## Was losing the first placement inevitable?
+
+After exactly the same 280-tick prefix, keep the last gripper command,
+send zero arm increments, and let the world advance for the **same time**.
+In the [paired hold control](../experiments/shared/codex-196-rua-passive-retention-control/README.md)
+all 22 placements stayed complete. During the second skill 12 were complete
+at the end, but only four stayed complete throughout. A brief finger contact
+can break the local criterion. Neither arm solved the joint task. Report
+retention separately from achieving a new goal.
 
 ## Did hand-back change the inference schedule?
 

@@ -240,6 +240,10 @@ def fairness():
     import card194
     card194.display(card194.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-196-rua-passive-retention-control'))
+    import card196
+    card196.display(card196.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

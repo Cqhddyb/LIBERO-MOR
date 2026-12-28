@@ -19,6 +19,8 @@ For **two successive placements**, [check retention with your own event traces](
 The scorer needs no external packages. Compare both orders before ranking a supervisor:
 [the learned-skill control](../experiments/shared/codex-194-rua-ordered-learned-skills/README.md)
 had 22/22 first placements at hand-back but no order that solved both.
+To distinguish later disruption from elapsed time, [compare an equal-duration hold](../experiments/shared/codex-196-rua-passive-retention-control/README.md)
+and report both uninterrupted and end-of-episode retention.
 
 ## Start here: a process card for one external worker
 
