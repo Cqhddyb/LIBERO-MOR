@@ -5,10 +5,11 @@ import gzip
 from pathlib import Path
 import sys
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
 import verify_native as gate
 from verify_native import digest, encode, load, need
 
-HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'codex-231-atlas-joint-catalog'))
 import audit231
 
