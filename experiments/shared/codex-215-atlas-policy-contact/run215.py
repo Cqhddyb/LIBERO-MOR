@@ -112,8 +112,4 @@ if __name__ == '__main__':
     mode.add_argument('--pin')
     args = ap.parse_args()
     need(args.pilot or args.pin,'pin required')
-    root = args.root.resolve()
-    roots = {n:p.resolve(strict=True) for n,p in zip(card.SOURCES,(args.molmo,args.tbd),strict=True)}
-    need(len(set(roots.values()))==2 and all(not (p.is_relative_to(root) or root.is_relative_to(p))
-         for p in roots.values()),'overlap')
-    run(root,roots,args.pin)
+    raise RuntimeError('215 observations complete; use card215.py')

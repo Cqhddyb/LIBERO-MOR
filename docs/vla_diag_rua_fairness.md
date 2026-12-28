@@ -70,6 +70,12 @@ All 5,560 bilateral samples from 40 archived carry controls were inward-facing.
 The four pushes share **one** start. This is a reason to separate touch,
 opposition and lift, not an accuracy estimate or permission to rescore.
 
+The converse also matters: do not require all contact points to face inward
+while raised as a universal gate. In [320 archived policy motions](../experiments/shared/codex-215-atlas-policy-contact/README.md#what-would-a-mandatory-inward-lift-gate-reject),
+20 of 34 strictly successful motions lacked that signal (all on bowls or mugs).
+Another 43 showed it without a strict endpoint. These are two policies on 160
+shared requests, not 320 independent scenes or fresh agent calls.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

@@ -71,6 +71,29 @@ class TestPolicyContact(unittest.TestCase):
         with self.assertRaises(ValueError):
             card.report(docs,True)
 
+    def test_full_recount(self):
+        panel = card.checked_panel()
+        self.assertEqual(panel['receipts'],'20a380581b5eef8ce917a538a74d81b91e49963ea8555bb7a17fdc9c3fc22c2e')
+        self.assertEqual(panel['paired']['strict'],dict(neither=129,TBD_only=12,Molmo_only=16,both=3))
+        self.assertEqual(card.mismatch(panel['rows']),dict(
+            strict_without_L=dict(tapes=20,requests=18,starts=12),
+            L_without_strict=dict(tapes=43,requests=40,starts=23)))
+        self.assertEqual({r['target'] for r in panel['rows'] if r['strict'] and not r['facing_lift']},
+                         {'akita_black_bowl','porcelain_mug','red_coffee_mug'})
+        for model,values in panel['policies'].items():
+            self.assertEqual(sum(x['n'] for x in values['target'].values()),160)
+            self.assertEqual([x['n'] for x in values['room'].values()],[80,80])
+            self.assertEqual(values['all']['stages']['L']['strict'],7)
+        self.assertEqual(sum(r['strict'] != r['tolerant'] for r in panel['rows']),2)
+
+    def test_seal(self):
+        docs = card.evidence()
+        docs[8]['observation'] = docs[0]['observation']
+        with self.assertRaises(ValueError):
+            card.report(docs,False)
+        with self.assertRaises(ValueError):
+            card.read(card.HERE/'rest.json.gz',card.PILOT)
+
     def test_incomplete(self):
         with self.assertRaises(ValueError):
             card.report([],False)

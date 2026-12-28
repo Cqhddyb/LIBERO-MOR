@@ -35,7 +35,8 @@ class TestInterface(unittest.TestCase):
             self.assertEqual(motion.measure(seq),original.events(seq))
 
     def test_archive(self):
-        docs = original.read(original.HERE/'pilot.json.gz')
+        docs = original.evidence()
+        self.assertEqual(len(docs),320)
         for doc in docs:
             samples = doc['samples']
             packet = dict(schema=motion.VERSION,geometry=motion.g.VERSION,horizon=280,

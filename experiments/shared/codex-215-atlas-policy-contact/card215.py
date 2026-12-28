@@ -166,6 +166,45 @@ def report(docs,pilot):
                 paired=paired(rows),policies=panels,rows=rows)
 
 
+PILOT = '1da2f007d20302c9da40740fb1e19833ae4334fbe8986d020274914044e43390'
+REST = '488e154b753e5ab24ec75f9f2b0381e63fa1fdaf4b2f7ad8facd5ed64596e2bb'
+PILOT_CARD = '16c318fe9b6d010b879d5b713b04b28b33f218f741d208fdc8337f2ab390e85c'
+FULL_CARD = '7b18007630ccac18daee374aaddca135983f195d12e4a40f1a66a0c604f1a93f'
+
+
+def evidence(pilot=False):
+    docs = read(HERE/'pilot.json.gz', PILOT)
+    if not pilot:
+        docs.extend(read(HERE/'rest.json.gz', REST))
+    return docs
+
+
+def checked_panel(pilot=False):
+    card = report(evidence(pilot), pilot)
+    need(sha(encode(card)) == (PILOT_CARD if pilot else FULL_CARD), 'contact audit drift')
+    return card
+
+
+def mismatch(rows):
+    """Descriptive cross-tab only. Neither the endpoint nor L is a grip label."""
+    def support(items):
+        return dict(tapes=len(items), requests=len({r['request'] for r in items}),
+                    starts=len({r['start'] for r in items}))
+    return dict(strict_without_L=support([r for r in rows if r['strict'] and not r['facing_lift']]),
+                L_without_strict=support([r for r in rows if r['facing_lift'] and not r['strict']]))
+
+
+def display():
+    panel = checked_panel()
+    for model, group in panel['policies'].items():
+        s = group['all']
+        print('215 |', model, '| archived single-target motions', s['n'],
+              '| B/O/F/L', [s[k] for k in CORE], '| bilateral lifts without L', s['raised_without_facing_lift'],
+              '| strict without L', s['strict'] - s['stages']['L']['strict'], '| no rescoring')
+    print('215 | 160 shared requests, 40 starts; physical signals, not grip labels or new calls |',
+          mismatch(panel['rows']))
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     mode = ap.add_mutually_exclusive_group()
@@ -176,11 +215,13 @@ if __name__ == '__main__':
         save(HERE/'plan.json',schedule())
         print(locked())
     else:
-        docs = read(HERE/'pilot.json.gz')
-        if not args.pilot:
-            docs.extend(read(HERE/'rest.json.gz'))
-        card = report(docs,args.pilot)
+        card = checked_panel(args.pilot)
         print(sha(encode(card)))
         for model,values in card['policies'].items():
             print(model, values['all'])
+            for field in ('target','room'):
+                for label,s in values[field].items():
+                    print(model, label, {k:v for k,v in s.items() if k!='stages'},
+                          'strict without L', s['strict'] - s['stages']['L']['strict'])
         print(card['paired'])
+        print(mismatch(card['rows']))

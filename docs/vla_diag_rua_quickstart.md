@@ -14,6 +14,9 @@ The example invokes a learned policy online in lockstep, not a deployment-speed 
 To distinguish **contact during hand-back from gripping**, [run the evaluator-side contact card](../experiments/shared/codex-214-rua-contact-geometry/README.md#inspect-your-own-hand-back).
 It counts same-side pushes, opposing fingers and concurrent lift separately. Do not send this stream to a planner.
 
+For a **full trajectory with no delegation**, [use the target-contact reader](../experiments/shared/codex-215-atlas-policy-contact/README.md).
+It checks every tick and reports lift separately from finger orientation. Neither replaces the endpoint judge.
+
 To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.

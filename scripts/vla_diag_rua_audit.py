@@ -301,6 +301,10 @@ def fairness():
     import card214
     card214.display()
 
+    sys.path.insert(0, str(SHARED / 'codex-215-atlas-policy-contact'))
+    import card215
+    card215.display()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
