@@ -4,6 +4,8 @@
 
 **Do not claim a score on 680 requests.** In the snapshot at `f844d46`, 424 requests have a native result from at least one of the two policies. Both have results for 412. Only 410 belong to completed panels. At 330 of those 410 requests, the policy handover and the earlier privileged demonstration do **not** have the same state hashes. The exact-witness result is withheld, not recalculated on the surviving 80.
 
+**Later evidence, not a change to this snapshot:** [new controls at the native starts](../codex-234-atlas-native-reset-witness/README.md) witnessed both goals on all 330 mismatches. The original parity check below must still reject these historical hashes.
+
 ## Three different levels of matching
 
 | Catalog layer | Design requests | TBD-VLA | MolmoAct2 | Both models | Both also match the witness reset |
