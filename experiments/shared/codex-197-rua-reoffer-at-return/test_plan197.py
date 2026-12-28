@@ -68,3 +68,15 @@ class Reoffer(unittest.TestCase):
         self.assertEqual(p.outcome(x,'ap'),dict(strict=True,supported=False))
         x['process']['terminal']['terminal_contact_steps'] = {'other':1}
         self.assertFalse(p.outcome(x,'ap')['strict'])
+
+    def test_first_receipt_reader_and_no_reissue(self):
+        d = p.read(p.HERE/'first_hold.json')
+        self.assertEqual(p.sha(p.encode(d)),r.FIRST)
+        self.assertEqual(p.check(0,d)['strict'],d['physical']['process']['terminal']['strict'])
+        self.assertEqual(r.remaining(-1),[1,2,3])
+        self.assertEqual(sorted(i for s in range(-1,8) for i in r.remaining(s)),
+                         [i for i in range(96) if i not in (0,50,90)])
+        self.assertRaises(ValueError,r.run_one,None,0,None,None,None,None)
+        d['physical']['endpoint']['window'][0] = 'a'*10
+        d['replay'] = p.sha(p.encode(d['physical']))
+        self.assertRaises(ValueError,p.check,0,d)

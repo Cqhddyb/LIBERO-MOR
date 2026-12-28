@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent/d) for d in ('codex-196-rua-passive-retention-control','codex-192-rua-learned-return-check')]
 import card196 as controls
 import rebuild192 as images
-from plan192 import bank, base, encode, molmo, need, read, save, sha, task
+from plan192 import bank, encode, molmo, need, read, save, sha, task
 import vla_diag_rua_reoffer as host
 
 CONTROL = '5ead442cab7faaecdfa4a5240191544b365b5db2fac55d32447b55a705381593'
@@ -100,7 +100,7 @@ def check(i,d):
     end = x['endpoint']
     cols = end['window']
     need(len(cols)==4 and all(len(col)==10 and set(col)<=set('0123') for col in cols) and
-         end==base.sim.terminal_readout([[int(c) for c in row] for row in zip(*cols,strict=True)],None) and
+         end==controls.p.components.terminal_readout([[int(c) for c in row] for row in zip(*cols,strict=True)],None) and
          term['goal_maintained'] is end['predicates'][m['goal']],'different endpoint')
     t = task(job['index'])[0]
     controls.p.components.events(t,dict(physical=x))

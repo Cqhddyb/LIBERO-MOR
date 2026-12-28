@@ -117,7 +117,28 @@ def inspect(root,i):
     return doc
 
 
+FIRST = '5ae10a92fafbbc82d36966dc074cc76ea7b18cbe89bcd95ee2aaae5f98ec7e6a'
+
+
+def first_hold(old):
+    # The original process failed in the public reader AFTER it had closed the CPU receipt.
+    # Re-read it in place. An incomplete first attempt would make continuation inadmissible.
+    session = old/'session--1'
+    need({x.name for x in old.iterdir()}=={ticket(0)['key'],session.name} and
+         read(session/'assigned.json')==dict(roster=p.locked()[1],slots=p.slots(-1)) and
+         not (session/'complete.json').exists() and not (session/'receipts.json').exists() and
+         sha(encode(read(session/'synthetic.json')))==p.molmo.PROFILE,'unexpected previous attempts')
+    doc = inspect(old,0)
+    need(sha(encode(doc))==FIRST and encode(doc)==encode(read(p.HERE/'first_hold.json')),'changed first receipt')
+    return doc
+
+
+def remaining(shard):
+    return [i for i in p.slots(shard) if i!=0]
+
+
 def run_one(root,i,client,gpu,egl,history):
+    need(i!=0,'original hold is read-only')
     job,m = anchor(i)
     t,h,_ = task(job['index'])
     tag = ticket(i)
@@ -151,12 +172,15 @@ def run(args):
     root = args.run.resolve()
     sources = {k:getattr(args,k).resolve(strict=True) for k in images.p.PINS}
     need(all(not root.is_relative_to(d) and not d.is_relative_to(root) for d in sources.values()),'output overlap')
-    ids = p.slots(args.shard)
+    old = args.previous.resolve(strict=True)
+    need(not root.is_relative_to(old) and not old.is_relative_to(root),'previous path overlap')
+    original = first_hold(old)
+    ids = remaining(args.shard)
     if args.shard<0:
         need(args.pilot is None,'expected a new pilot')
         root.mkdir()
     else:
-        first = [inspect(root,i) for i in p.slots(-1)]
+        first = [original]+[inspect(root,i) for i in remaining(-1)]
         need(sha(encode(first))==args.pilot==read(root/'session--1/complete.json'),'other pilot')
     session = root/f'session-{args.shard}'
     session.mkdir()
@@ -172,6 +196,8 @@ def run(args):
         for i in ids:
             run_one(root,i,client,args.gpu,egl,histories[i//2])
     docs = [inspect(root,i) for i in ids]
+    if args.shard<0:
+        docs.insert(0,original)
     save(session/'receipts.json',docs)
     pin = sha(encode(docs))
     save(session/'complete.json',pin)
@@ -183,7 +209,7 @@ if __name__=='__main__':
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--run',type=Path)
     mode.add_argument('--replay',type=Path)
-    for k in ('tbd','molmo','worker-python'):
+    for k in ('tbd','molmo','worker-python','previous'):
         ap.add_argument('--'+k,type=Path)
     ap.add_argument('--slot',type=int)
     ap.add_argument('--gpu',type=int)
