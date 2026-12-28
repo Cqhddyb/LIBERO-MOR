@@ -18,12 +18,19 @@ WALL_NS = 180_000_000_000
 def compile_task(i):
     need(type(i) is int and 0<=i<len(STARTS), 'unknown cycle')
     other, layout, initial, room = STARTS[i]
+    return compile_scene(i,other,layout,initial,room,208000+i//3,judge.VERSION,0)
+
+
+def compile_scene(i,other,layout,initial,room,seed,schema,shift_mm):
+    """Compiler shared by independently registered rosters. Shift the fixture, never the loose object."""
     stem,table,kind,_ = art.ARENAS[room]
     end = 'on' if initial=='1' else 'off'
     actions = ['off' if end=='on' else 'on', end]
     prompt = ' then '.join(map(art.words,actions))
     regions, placements = [], []
     for name,(x,y) in zip(('flat_stove',other),art.LAYOUTS[layout][1:],strict=True):
+        if name=='flat_stove':
+            x += shift_mm
         h = 31 if room=='main' and name==other else 2
         rect = ' '.join(f'{v/1000:.3f}' for v in (x-h,y-h,x+h,y+h))
         regions.append(f'    (slot_{name} (:target {table}) (:ranges (({rect}))))')
@@ -35,8 +42,8 @@ def compile_task(i):
                       f'  (:language {prompt})', '  (:obj_of_interest flat_stove_1)',
                       f'  (:goal (And {predicate}))', ')', ''])
     row = dict(index=i, graph=f'{room}--flat_stove--{other}', room=room, other=other, layout=layout,
-               initial=initial, actions=actions, instruction=prompt, seed=208000+i//3, bddl=sha(text.encode()))
-    row['keys'] = {k:sha(encode([judge.VERSION,row,k])) for k in ARMS}
+               initial=initial, actions=actions, instruction=prompt, seed=seed, bddl=sha(text.encode()))
+    row['keys'] = {k:sha(encode([schema,row,k])) for k in ARMS}
     return row,text
 
 

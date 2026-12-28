@@ -44,7 +44,11 @@ def branch(job, arm, reset, d):
 
 
 def check(i,row):
-    job = p.compile_task(i)[0]
+    return check_job(p.compile_task(i)[0],row)
+
+
+def check_job(job,row):
+    i = job['index']
     need(set(row)=={'index','bddl','reset','arms'} and type(row['index']) is int and row['index']==i and
          row['bddl']==job['bddl'] and type(row['arms']) is dict,'wrong slot')
     why = screen(job,row['reset'])

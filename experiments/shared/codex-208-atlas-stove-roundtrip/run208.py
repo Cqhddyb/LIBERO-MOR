@@ -175,12 +175,14 @@ def control(m,job,arm,obs):
     return host.events,elapsed
 
 
-def trial(folder,i,arm,replay,expected):
-    job,text = p.compile_task(i)
+def session(folder,job,text,arm,replay,expected,geometry):
+    """Low-level reset/record/replay for a new roster; the original 208 keys stay closed."""
+    need(job['bddl'] not in {j['bddl'] for j in p.locked()[0]['jobs']}, 'closed 208 condition')
     key = job['keys'][arm]
     directory = folder/key
     path = directory/'task.bddl'
     if replay:
+        need(arm in ARMS and expected is not None, 'missing accepted start')
         need(read(directory/'attempt.json')==key, 'foreign ticket')
         save(directory/'replay.lock',key)
     else:
@@ -201,12 +203,12 @@ def trial(folder,i,arm,replay,expected):
         initial = env.env.reset()
         m = Monitor(env,job)
         obs,reset = m.handover(initial)
-        if expected is not None:
-            need(encode(reset)==encode(expected),'changed handover')
-        if audit.screen(job,reset):
-            need(not replay and arm=='passive' and expected is None,'late exclusion')
-            save(directory/'rejected.json',reset)
-            return os.getpid(),reset,None
+        start = dict(reset=reset,geometry=geometry(m))
+        if arm=='screen':
+            need(not replay and expected is None, 'screening only')
+            save(directory/'start.json',start)
+            return os.getpid(),start,None
+        need(arm in ARMS and encode(start)==encode(expected) and not audit.screen(job,reset),'unapproved handover')
         if replay:
             tape = np.load(directory/'actions.npy',allow_pickle=False)
             validate(tape)
