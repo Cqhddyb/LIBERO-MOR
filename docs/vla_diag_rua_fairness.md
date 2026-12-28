@@ -62,6 +62,10 @@ were common. At the actual 120-second guard all 30 pairs completed.
 The sweep is a diagnostic, not measured behavior under a shorter deadline.
 Keep the same replan boundary and verify identical physical receipts first.
 
+## Can the planner and skill share a camera?
+
+Share only an identical physical capture, **not** the first reader's published image. [Separate masking on each role's copy](../experiments/shared/codex-247-rua-role-camera/README.md) preserved all 3,712 paired reads across 16 fixed transfer routes, with 1,856 versus 928 sensor calls. The median paired wall reduction was 35.63% in software rendering. Both arms had 432/432 hand-backs and the same commands and states. This is an evaluator cost, not faster reasoning. Keep separate sources whenever rendering differs by role.
+
 ## Can the camera itself remove feedback?
 
 Keep the display profile in the observation contract **and** the cache key.
