@@ -55,41 +55,51 @@ def report(docs,pilot=False):
                          for key in ('all','0','1',*panel.p.ROOMS)})
 
 
-def check(write=False,export=None):
-    docs = [read(HERE/'pilot.json')]
-    paths = [HERE/f'group{k}.json' for k in range(1,8)]
-    present = set(HERE.glob('group*.json'))
-    target = HERE/'card.json'
-    need(present<=set(paths),'unknown group')
-    if present!=set(paths):
-        need(not write and not target.exists() and export is None,'no partial panel score')
-        for k,path in enumerate(paths,1):
-            if path.exists():
-                group(k,read(path))
-        return report(docs,True)
-    docs.extend(map(read,paths))
-    doc = report(docs)
-    if write:
-        save(target,doc)
-    need(encode(read(target))==encode(doc),'changed card')
+STOPPED = '03ce7ba91b69b2c738dd9e5eaaea3650380869ce85bd7fe13cf1d8b0ba02cf02'
+
+
+def stopped(doc):
+    plan,marker = panel.locked()
+    jobs = plan['jobs']
+    keys = [j['keys'][arm] for j in jobs for arm in ARMS]
+    need(marker==doc['plan']==PLAN and doc['all_score'] is None and len(doc['complete'])==2 and
+         doc['unscreened']==[j['keys']['screen'] for j in jobs[3:]] and doc['unissued']==keys[8:] and
+         doc['interrupted']==dict(key=keys[7],bddl=jobs[2]['bddl'],primary=False,replayed=False,
+             reason='physics warning',warning='WARNING: Nan, Inf or huge value in QACC at DOF 3. The simulation is unstable. Time = 7.2260.'),
+         'wrong stop or replacement')
+    gate = triplet(0,doc['screen'])
+    need(gate['eligible'] and len({x['reset']['end'] for x in doc['screen']})==3,'wrong screen')
+    details = []
+    for i,row in enumerate(doc['complete']):
+        need(encode(row['reset'])==encode(doc['screen'][i]['reset']),'different initial state')
+        d = audit.check_job(jobs[i],row)
+        details.append(dict(room=jobs[i]['room'],objectives=objectives(d),**d))
+    audit.branch(jobs[2],'passive',doc['screen'][2]['reset'],doc['unpaired'])
+    need(sha(encode(doc))==STOPPED,'modified archive')
+    return dict(gate=gate,controls=details,full_score=None,planned=72,paired=6,unpaired=1,interrupted=1,
+                unissued=len(doc['unissued']),unscreened=len(doc['unscreened']),policy_calls=0)
+
+
+def check_stop(export=None):
+    need(not (HERE/'pilot.json').exists() and not (HERE/'card.json').exists() and not list(HERE.glob('group*.json')),
+         'closed registration')
+    doc = read(HERE/'stopped.json')
+    result = stopped(doc)
     if export is not None:
         export.mkdir(parents=True)
-        for d in docs:
-            for row in d['rows']:
-                save(export/f"{row['index']}.json",{k:a['motion']['events'] for k,a in row['arms'].items()})
-    return doc
+        for i,row in enumerate(doc['complete']):
+            save(export/f'{i}.json',{a:d['motion']['events'] for a,d in row['arms'].items()})
+    return result
 
 
 def display(doc):
-    print('209 |', 'pilot only' if doc['pilot'] else 'panel', '| inspected',doc['inspected'],'| verified motions',
-          doc['motions'],'| eligible',doc['eligible'],'| entire triplets',doc['eligible_triplets'])
-    print(doc['results']['all'])
+    print('209 | 72 planned: 6 matched + 1 unpaired replay, 1 interrupted, 64 unissued | no overall score')
+    for row in doc['controls']:
+        print(row['room'],'| passive / once / cycle | restore / keep',
+              [[r[arm] for arm in ARMS] for r in row['objectives'].values()])
 
 
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--write',action='store_true')
     ap.add_argument('--export',type=Path)
-    d = check(**vars(ap.parse_args()))
-    print(sha(encode(d)))
-    display(d)
+    display(check_stop(ap.parse_args().export))

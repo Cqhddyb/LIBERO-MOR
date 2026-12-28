@@ -71,3 +71,17 @@ class Matched(unittest.TestCase):
         self.assertRaises(ValueError,run.runner.session,None,original,text,'passive',False,None,None)
         self.assertRaises(RuntimeError,run.runner.run,None,None)
         self.assertEqual(panel.audit.check_stop()['unissued'],64)
+
+    def test_stopped_panel(self):
+        result = audit.check_stop()
+        self.assertIsNone(result['full_score'])
+        self.assertEqual(result['unscreened'],21)
+        self.assertEqual((result['paired'],result['unpaired'],result['interrupted'],result['unissued']),(6,1,1,64))
+        self.assertRaises(RuntimeError,run.run,None,None)
+        for r in result['controls']:
+            self.assertEqual(r['objectives']['keep'],dict(passive=False,once=True,cycle=False))
+            self.assertEqual(r['objectives']['restore'],dict(passive=False,once=False,cycle=True))
+        doc = audit.read(audit.HERE/'stopped.json')
+        self.assertRaises(ValueError,audit.stopped,dict(doc,all_score=0))
+        doc['unpaired']['key'] = doc['interrupted']['key']
+        self.assertRaises(ValueError,audit.stopped,doc)

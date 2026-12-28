@@ -282,6 +282,10 @@ def fairness():
     import card208
     card208.display(card208.check_stop())
 
+    sys.path.insert(0, str(SHARED / 'codex-209-atlas-matched-dial'))
+    import card209
+    card209.display(card209.check_stop())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

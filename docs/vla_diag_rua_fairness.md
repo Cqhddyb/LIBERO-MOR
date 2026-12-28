@@ -45,6 +45,10 @@ On two completed starts passive and round-trip both satisfied the final state.
 Only the round-trip verified both operations. The next start triggered a physics
 warning; the panel has **no overall score**. Do not report a returned lease,
 a true initial predicate or an unavailable branch as agent performance.
+The [opposite-direction control](../experiments/shared/codex-209-atlas-matched-dial/README.md)
+shows why the desired continuation must also be specified: keep the new state
+and restore the old state require different actions. Its three-workspace pilot
+also stopped, despite matching horizontal reach. Neither study scores an agent.
 
 ## Could the supervisor recognize a failed skill after a normal return?
 

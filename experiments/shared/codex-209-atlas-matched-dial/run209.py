@@ -1,9 +1,8 @@
 """Measure an entire triplet before authorizing any of its controls. Never resume a ticket."""
 import argparse
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 from pathlib import Path
-from threading import Event
 
 import card209 as audit
 from card209 import panel, PLAN, ARMS, HERE, encode, indices, need, read, save, sha, task, triplet
@@ -68,25 +67,7 @@ def lane(root,groups,halt):
 
 
 def run(root,pin):
-    need(panel.locked()[1]==PLAN and not (HERE/'card.json').exists() and not list(HERE.glob('group*.json')),
-         'closed or changed plan')
-    pilot = pin is None
-    if pilot:
-        need(not (HERE/'pilot.json').exists(),'read-only pilot')
-        earlier,lanes = [],[[0]]
-    else:
-        earlier = [read(HERE/'pilot.json',pin)]
-        need(audit.report(earlier,True)['motions']==9,'pilot was not technically complete')
-        lanes = [[1,4,7],[2,5],[3,6]]
-    root.mkdir(parents=True)
-    save(root/'batches.json',dict(plan=PLAN,pilot=pin,lanes=lanes))
-    halt = Event()
-    with ThreadPoolExecutor(max_workers=len(lanes)) as publisher:
-        pending = [publisher.submit(lane,root,keys,halt) for keys in lanes]
-        parts = {k:d for pending_lane in pending for k,d in pending_lane.result().items()}
-    doc = audit.report(earlier+[parts[k] for k in sorted(parts)],pilot)
-    save(root/'verified.json',doc)
-    audit.display(doc)
+    raise RuntimeError('209 permanently closed after a physics warning; use card209.py')
 
 
 if __name__=='__main__':
