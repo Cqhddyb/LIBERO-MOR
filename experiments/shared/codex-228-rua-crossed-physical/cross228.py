@@ -22,7 +22,7 @@ from vla_diag_rua_rescue import Choice, Pair
 SOURCE = dict(development=routing.PILOT,transfer='20641bc9e01e25468b4b70a8c07f6960f72083f9030a70ee135d9a04defceaf8')
 ACTIONS = {'RETRY':'direct','RETRACT':'delegate'}
 PLAN = '04aa3b54758e8e48bb482e6892eae22ffbc18a8b74c8ef5161791f055bf52880'
-PILOT = None
+PILOT = 'd9b1980a21e7859fecdaa8eb1cf899ac65e223bb33b21e55189fd28932153cf4'
 
 
 def read(f):
