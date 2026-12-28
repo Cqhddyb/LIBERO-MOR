@@ -161,6 +161,4 @@ if __name__=='__main__':
     mode.add_argument('--pilot',action='store_true')
     mode.add_argument('--pin')
     a = ap.parse_args()
-    need((a.pilot and c.PILOT is None) or (a.pin and a.pin==c.PILOT),'closed or wrong reference stage')
-    syntax()
-    run(a.root,a.pin)
+    raise RuntimeError('218 references closed; see card218.py')

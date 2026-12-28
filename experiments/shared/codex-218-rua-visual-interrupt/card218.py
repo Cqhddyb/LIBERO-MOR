@@ -101,7 +101,7 @@ def report(docs,pilot):
 def load(pilot=False):
     docs = read(HERE/'reference-pilot.json.gz',PILOT)
     if not pilot:
-        docs += read(HERE/'reference-rest.json.gz')
+        docs += read(HERE/'reference-rest.json.gz','a9ea451ab7c5be96131bc2fc876dbe07d12e0ba3882d68dbd97250d50a70786f')
     result = report(docs,pilot)
     return docs,result
 
