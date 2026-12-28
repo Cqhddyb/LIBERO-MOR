@@ -13,6 +13,7 @@ else:
     import vla_diag_rua_jsonl as wire
 
 VERSION = 'rua-episode-memory-v1'
+DELAYED = 'rua-episode-memory-late-arrival-v1'
 SIDES = ('normal','blocked')
 TARGET = dict(normal='RETRACT',blocked='RETRY')
 ANSWERS = ('RETRACT','RETRY','REFRESH','INVALID')
@@ -36,7 +37,7 @@ def reading(x):
 
 
 def register(plan):
-    need(type(plan) is dict and set(plan)=={'schema','pairs'} and plan['schema']==VERSION and
+    need(type(plan) is dict and set(plan)=={'schema','pairs'} and plan['schema'] in (VERSION,DELAYED) and
          type(plan['pairs']) is list and plan['pairs'],'invalid memory panel')
     groups,histories = set(),set()
     for pair in plan['pairs']:
@@ -62,6 +63,8 @@ def schedule(plan):
                 events = (dict(op='RESET'),dict(op='OBSERVE',tick=220,opening=pair['early']),
                           dict(op='OBSERVE',tick=240,opening=None if missing else pair[side]['late']),
                           dict(op='DECIDE'))
+                if plan['schema']==DELAYED:
+                    events = (events[0],events[2],events[1],events[3])
                 for event in events:
                     yield pair,side,missing,event
 
@@ -139,30 +142,70 @@ def breakdown(pairs,answers):
 def report(parts):
     """Each element is a separately launched process. Do not collapse duplicate decision messages."""
     pairs,answers,ledgers = [],{},[]
+    schema = None
     for plan,marker,doc in parts:
         values = verify(plan,marker,doc)
+        need(schema is None or schema==plan['schema'],'mixed delivery orders')
+        schema = plan['schema']
         need(values.keys().isdisjoint(answers),'duplicate group across processes')
         answers.update(values)
         pairs.extend(plan['pairs'])
         ledgers.append(dict(roster=marker,transcript=pin(doc),host_wait_ns=sum(r['wait_ns'] for r in doc['rows'])))
-    register(dict(schema=VERSION,pairs=pairs))
+    register(dict(schema=schema,pairs=pairs))
     splits = {}
     for split in ('dev','transfer'):
         selected = [x for x in pairs if x['split']==split]
         if selected:
             splits[split] = breakdown(selected,answers)
-    return dict(schema=VERSION,processes=ledgers,exchanges=len(pairs)*16,decisions=len(answers),
+    return dict(schema=schema,processes=ledgers,exchanges=len(pairs)*16,decisions=len(answers),
                 distinct_final_requests=1,results=splits,physical_score=None)
+
+
+def delayed(plan):
+    register(plan)
+    need(plan['schema']==VERSION,'expected chronological source')
+    return dict(plan,schema=DELAYED)
+
+
+def compare(ordered,late):
+    """Compare equivalent complete, ordered process blocks, never independent answer totals."""
+    ordered,late = list(ordered),list(late)
+    a,b = report(ordered),report(late)
+    left,right,pairs = {},{},[]
+    for (p,k,x),(q,l,y) in zip(ordered,late,strict=True):
+        need(encode(delayed(p))==encode(q),'different histories, split, direction or process boundary')
+        pairs.extend(p['pairs'])
+        left.update(verify(p,k,x))
+        right.update(verify(q,l,y))
+    def passed(answers,g):
+        return all(answers[g,s,False]==TARGET[s] and answers[g,s,True]=='REFRESH' for s in SIDES)
+    by_split = {}
+    for split in a['results']:
+        groups = [p['group'] for p in pairs if p['split']==split]
+        transitions = dict(retained=0,lost=0,gained=0,neither=0)
+        for g in groups:
+            key = ('neither','gained','lost','retained')[2*passed(left,g)+passed(right,g)]
+            transitions[key] += 1
+        def flips(missing):
+            return sum(left[g,s,missing]!=right[g,s,missing] for g in groups for s in SIDES)
+        by_split[split] = dict(pairs=len(groups),joint=transitions,changed_current=flips(False),
+                               changed_missing=flips(True),decisions_per_order=4*len(groups))
+    return dict(ordered=a,late=b,paired=by_split,physical_score=None)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='op',required=True)
-    for name in ('freeze','run','score'):
+    for name in ('freeze','run','score','reorder','compare'):
         cmd = sub.add_parser(name)
         cmd.add_argument('plan',type=Path)
         if name!='freeze':
             cmd.add_argument('--pin',required=True)
+        if name=='reorder':
+            cmd.add_argument('--out',required=True,type=Path)
+        if name=='compare':
+            cmd.add_argument('--ordered',required=True,type=Path)
+            cmd.add_argument('--late',required=True,type=Path)
         if name=='run':
             cmd.add_argument('--out',required=True,type=Path)
             cmd.add_argument('--timeout',type=float,default=60)
@@ -173,6 +216,16 @@ def main():
     plan = read(args.plan)
     if args.op=='freeze':
         print(register(plan))
+        return
+    if args.op in ('reorder','compare'):
+        need(register(plan)==args.pin,'wrong chronological pin')
+        q = delayed(plan)
+        if args.op=='reorder':
+            save(args.out,q)
+            print(register(q))
+        else:
+            result = compare([(plan,args.pin,read(args.ordered))],[(q,register(q),read(args.late))])
+            print(json.dumps(result,sort_keys=True,indent=2))
         return
     doc = (dispatch(plan,args.pin,args.out,args.worker,args.timeout) if args.op=='run' else read(args.transcript))
     print(json.dumps(report([(plan,args.pin,doc)]),sort_keys=True,indent=2))
