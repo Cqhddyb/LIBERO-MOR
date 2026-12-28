@@ -1,0 +1,32 @@
+# Compare controllers at paired hand-backs
+
+[Registration](../2026-12-28-codex-202-rua-matched-retry.md) · [Portable scorer](../../../scripts/vla_diag_rua_crossover.py) · [Question interface](../codex-203-rua-unlabelled-handbacks/README.md)
+
+**Protocol and synthetic tests only.** The 68-start panel is not a published score. The [hold admission audit](../2026-12-28-codex-201-rua-outcome-blind-holds.md) already withholds its full result because device ownership changed. The two-controller retries have not been issued here.
+
+## Run on your own data
+
+Choose one request at each distinct physical start before seeing outcomes. Run two different controllers on it. Use the [crossover plan and branch schema](../codex-199-rua-crossover-retry/README.md#recount-or-supply-your-own-measured-branches), with one history per source. Add `starts.json`, a list of objects with exactly four lowercase SHA-256 strings per object:
+
+- `start`: identity of the initial world and robot state, unique across the panel.
+- `request`: identity of the start **and** requested goal. The evaluator must attest the common goal and initial state; a digest cannot prove them.
+- `a`, `b`: the respective original motion receipts (`parent` in `plan.json`) from source `a` and source `b`, each used once.
+
+Use a trusted evaluator, not model-generated histories or labels. From the repository root, with Python 3.10+ and no dependencies:
+
+```sh
+V=scripts/vla_diag_rua_crossover.py
+PIN=$(python -I -S "$V" freeze my-forks --starts my-forks/starts.json)
+# Store the pin independently. Only then collect all three continuations per history.
+python -I -S "$V" score my-forks --starts my-forks/starts.json --pin "$PIN"
+```
+
+The combined pin binds the pairing as well as the branch plan. A different pairing must not reuse the same pin. Without `--starts` the original unpaired interface and pins are unchanged. This paired design is not valid if you collected multiple requests per start. Do not drop or replace inconvenient requests after seeing their outcomes. An incomplete panel has no score. If a preregistered exclusion applies, report the full result as withheld; label any complete-pair analysis separately with its own frozen input list.
+
+## Interpretation
+
+For each start, **SAME** and **SWITCH** each use `a` once and `b` once, at their respective native block lengths. A start contributes two returned states, not six independent trials. Its difference in successful placements between SWITCH and SAME is −2, −1, 0, 1 or 2. Divide the total difference by twice the number of starts to get the rate difference. The policies use the same total number of skill calls, not necessarily the same time, energy or per-state allocation.
+
+The `paired` fields report the five counts, the change in percentage points and a descriptive 95% percentile interval from 10,000 resamples of **whole starts** (seed 202, nearest rank). A single start has no interval. These intervals describe sensitivity to reweighting this panel, not performance on new tasks. Both endpoints are reported: strict and strict with direct support. A net change of zero can hide large opposite effects; inspect the per-start counts and the HOLD/SAME/SWITCH eight cells.
+
+Run `python -m unittest discover -s experiments/shared/codex-202-rua-matched-retry` to check the CLI and synthetic controls. They are not robot measurements.

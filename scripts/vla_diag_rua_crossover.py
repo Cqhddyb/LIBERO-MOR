@@ -9,6 +9,7 @@ from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
+from random import Random
 
 VERSION = 'rua-crossover-value-v1'
 POLICIES = ('a','b')
@@ -142,25 +143,81 @@ def score(out,choices=None):
     return report
 
 
+def register_starts(plan,starts):
+    """Bind pairs before scoring. One physical start, one goal, two distinct source histories."""
+    plan_pin,_ = register(plan)
+    parents = {x['parent']:x['source'] for x in plan['anchors']}
+    need(type(starts) is list and 2*len(starts)==len(parents),'expected two returns per start')
+    seen,assignments = set(),set()
+    for unit in starts:
+        need(type(unit) is dict and set(unit)=={'start','request',*POLICIES} and all(map(valid,unit.values())) and
+             unit['start'] not in seen and unit['request'] not in assignments,'repeated start or request')
+        seen.add(unit['start'])
+        assignments.add(unit['request'])
+        for controller in POLICIES:
+            need(parents.pop(unit[controller],None)==controller,'repeated, missing or misassigned history')
+    need(not parents,'unpaired histories')
+    return digest(dict(schema='rua-crossover-paired-starts-v1',plan=plan_pin,starts=starts))
+
+
+def paired_contrast(values):
+    """Difference in successes per pair. Both outcomes in a pair share the same bootstrap weight."""
+    n = len(values)
+    need(n>0 and all(type(x) is int and -2<=x<=2 for x in values),'invalid within-start contrasts')
+    counts = Counter(values)
+    interval = None
+    if n>1:
+        rng = Random(202)
+        # Nearest-rank 2.5% and 97.5% of 10,000 resamples. Sort values for input-order invariance.
+        data = sorted(values)
+        draws = sorted(sum(rng.choices(data,k=n)) for _ in range(10000))
+        interval = [100*draws[k]/(2*n) for k in (249,9749)]
+    return dict(starts=n,returns=2*n,delta_successes=sum(values),switch_minus_same_pp=100*sum(values)/(2*n),
+                starts_by_delta={str(k):counts[k] for k in range(-2,3)},interval95_pp=interval,
+                bootstrap=dict(unit='start',draws=10000 if n>1 else 0,seed=202,percentile='nearest_rank'))
+
+
+def paired_score(plan,pin,starts,rows,choices=None):
+    need(register_starts(plan,starts)==pin,'changed start assignments or plan')
+    out = results(plan,digest(plan),rows)
+    report = score(out,choices)
+    for metric in METRICS:
+        policies = report[metric]['policies']
+        a,b = policies['same'],policies['switch']
+        expected = dict(hold=0,a=len(starts),b=len(starts))
+        need(a['allocation']==b['allocation']==expected and a['skill_calls']==b['skill_calls'],
+             'controller counts or total calls not matched')
+        diffs = []
+        for unit in starts:
+            pair = [out[unit[c]] for c in POLICIES]
+            diffs.append(sum(r[resolve(r,'switch')][metric]-r[resolve(r,'same')][metric] for r in pair))
+        need(sum(diffs)==b['successes']-a['successes'],'inconsistent comparison')
+        report[metric]['paired'] = paired_contrast(diffs)
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(required=True,dest='mode')
     for cmd in ('freeze','score'):
         s = sub.add_parser(cmd)
         s.add_argument('directory',type=Path)
+        s.add_argument('--starts',type=Path,help='precommitted pairs, one request per distinct start')
         if cmd=='score':
             s.add_argument('--pin',required=True)
             s.add_argument('--choices',type=Path)
     args = ap.parse_args()
     plan = read(args.directory/'plan.json')
+    starts = read(args.starts) if args.starts else None
     if args.mode=='freeze':
-        print(register(plan)[0])
+        print(register_starts(plan,starts) if args.starts else register(plan)[0])
         return
     rows = read(args.directory/'branches.json')
-    out = results(plan,args.pin,rows)
     choices = read(args.choices) if args.choices else None
     need(not args.choices or type(choices) is dict,'expected a decision map')
-    print(json.dumps(score(out,choices),indent=2,sort_keys=True))
+    report = (paired_score(plan,args.pin,starts,rows,choices) if args.starts else
+              score(results(plan,args.pin,rows),choices))
+    print(json.dumps(report,indent=2,sort_keys=True))
 
 
 if __name__=='__main__':
