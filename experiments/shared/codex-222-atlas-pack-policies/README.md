@@ -2,7 +2,29 @@
 
 [Registration](../2026-12-28-codex-222-atlas-pack-policies.md) · [Roster](plan.json) · [Feasibility controls](../codex-221-atlas-shared-receiver/README.md) · [Previous split-goal panel](../codex-191-atlas-low-second-policy/README.md)
 
-**Collection is incomplete. No overall score is available.** Both policies get all 74 witnessed requests (58 distinct goal conjunctions). Two requests per policy are included pilots. Thirty-two initial states have matching previous single-object and split-goal tests. The other 42 are additional starts for these policies, not new simulated worlds or evidence of training-set novelty. An unavailable control is not a failure.
+**Both panels are complete.** Each policy ran all 74 witnessed requests (58 distinct goal conjunctions). Two requests per policy are included pilots. Thirty-two initial states have matching previous single-object and split-goal tests. The other 42 are additional starts for these policies, not new simulated worlds or evidence of training-set novelty. An unavailable control is not a failure.
+
+## Paired results
+
+[MolmoAct2](card_molmo.json) · [TBD-VLA](card_tbd.json) · [Same-request cells](paired.json)
+
+| Event | MolmoAct2 | TBD-VLA |
+|---|---:|---:|
+| Strict joint endpoint | 1/74 | 2/74 |
+| Tolerant joint endpoint | 1/74 | 2/74 |
+| Distinct conjunctions with a strict success | 1/58 | 2/58 |
+| Strict for 20 further ticks / observable | 1/1 | 2/2 |
+| First pass without extra closes, regrasp or brushing | 0/74 | 1/74 |
+| Local placements at the end: zero / one / two | 21 / 52 / 1 | 41 / 31 / 2 |
+| First local placement still present at the end / unique leader with follow-up | 52/56 | 33/35 |
+| Any later gap in that placement (direct-contact-only gap) | 18 (6) | 10 (5) |
+| Extra close / regrasp / light touch / sustained other contact | 60 / 16 / 0 / 18 | 51 / 22 / 2 / 21 |
+| Lower-level queries over 41,440 ticks | 4,144 | 3,478 |
+| Simulated / control wall / blocked seconds | 2,072 / 3,614.108 / 2,878.257 | 2,072 / 1,651.869 / 930.895 |
+
+Both models often retained a first placement, yet only three requests succeeded for either policy. On the same requests the strict cells were **0 both, 1 MolmoAct2 only, 2 TBD-VLA only, 71 neither**. Tolerant and local dual endpoints yield the same cell counts. These sparse outcomes do not support a ranking. One simultaneous first placement for MolmoAct2 has no unique leader. A temporary gap can be a break in direct contact without losing the predicate. Blocking is already inside wall time. These are lockstep timers, not asynchronous deployment rates.
+
+On the 32 starts with archived controls, the counts passing zero, one or both corresponding single-object tasks were 21/11/0 and 26/6/0, respectively. Both TBD-VLA joint successes were on starts with zero single-task passes. Neither policy has a denominator for success *conditional on passing both single tasks*. The single-task clocks and instructions differ, so the joint results do not isolate a compositional or architectural deficit. The earlier [coverage snapshot](../codex-233-atlas-native-joint-coverage/README.md) and [split-goal start kit](../codex-236-atlas-native-start-kit/README.md) remain separate.
 
 ## Pilot checks
 
@@ -22,11 +44,12 @@ python -m unittest discover -s experiments/shared/codex-222-atlas-pack-policies
 python experiments/shared/codex-222-atlas-pack-policies/card222.py references
 python experiments/shared/codex-222-atlas-pack-policies/card222.py tbd
 python experiments/shared/codex-222-atlas-pack-policies/card222.py molmo
+python experiments/shared/codex-222-atlas-pack-policies/card222.py paired
 ```
 
 The first command regenerates the panel, including the 30-tick reset history references, both view hashes and the previous request namespace. The tests check the prior 82 feasibility controls and synthetic counterexamples. They do not evaluate either policy. `references` verifies both historical panels and binds six old controls to each of 32 matching starts per policy. The two policy commands report receipt coverage only until all 74 trials for that policy are present. `card222.py paired` requires two complete cards. The first-placement retention denominator requires a unique leader and at least one subsequent observation. The `strict20` denominator separately requires twenty subsequent observations after the first strict joint success.
 
-Once the cards are published, `python -B -I -S experiments/shared/codex-222-atlas-pack-policies/independent222.py molmo` (also `tbd` and then `paired`) checks the archived tick streams using only the Python standard library. It rejects an incomplete panel. It independently checks the request binding, replay digest, strict, tolerant, local retention, contact/attempt counts, semantic coverage, workspace summaries, clocks and paired endpoint cells. It cannot replay the underlying motion or validate the earlier component measurements from these summaries alone. Keep the `references` check above for the component join.
+`python -B -I -S experiments/shared/codex-222-atlas-pack-policies/independent222.py molmo` (also `tbd` and then `paired`) checks the archived tick streams using only the Python standard library. It rejects an incomplete panel. It independently checks the request binding, replay digest, strict, tolerant, local retention, contact/attempt counts, semantic coverage, workspace summaries, clocks and paired endpoint cells. It cannot replay the underlying motion or validate the earlier component measurements from these summaries alone. Keep the `references` check above for the component join.
 
 ## Score a policy in either placement order
 
