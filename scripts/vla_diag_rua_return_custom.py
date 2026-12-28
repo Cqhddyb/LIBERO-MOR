@@ -10,19 +10,11 @@ if __package__:
 else:
     import vla_diag_rua_return_check as api
 
-from hashlib import sha256
-
 VERSION = 'rua-own-returns-v1'
 need = api.need
-
-
-def encode(data):
-    return json.dumps(data,sort_keys=True,allow_nan=False,separators=(',',':')).encode()
-
-
-def unique(fields):
-    need(len(dict(fields))==len(fields), 'duplicate JSON key')
-    return dict(fields)
+encode = api.transport.encode
+unique = api.transport.strict_object
+GRAY_PIN = api.digest(api.GRAY)
 
 
 def read(path):
@@ -39,7 +31,9 @@ def classify(r):
               'contact_ticks','target_released','rgb'}, 'missing or unexpected evidence')
     need(valid_hash(r['handover']) and valid_hash(r['motion']) and type(r['rgb']) is list and
          len(r['rgb'])==2 and all(map(valid_hash,r['rgb'])) and r['rgb'][0]!=r['rgb'][1], 'bad identity or images')
+    need(GRAY_PIN not in r['rgb'], 'reserved gray control in observed images')
     api.prompt(r['instruction'],0)
+    need(r['instruction']==r['instruction'].strip(), 'unexpected surrounding whitespace')
     codes,ticks,first = r['window'],r['horizon'],r['strict_first']
     contact,free = r['contact_ticks'],r['target_released']
     need(type(codes) is str and len(codes)==10 and set(codes)<=set('0123') and type(ticks) is int and ticks>=10
@@ -47,6 +41,10 @@ def classify(r):
          (first is None or type(first) is int and 10<=first<=ticks), 'inconsistent physical evidence')
     strict = set(codes)<=set('13') and not contact
     need((not strict or first is not None) and (first!=ticks or strict), 'contradictory strict history')
+    if first is not None and first>ticks-10:
+        # The known strict streak covers the start of the final ten-tick window.
+        overlap = first-(ticks-10)
+        need(set(codes[:overlap])<=set('13') and contact<=10-overlap, 'inconsistent strict overlap')
     if strict and free and codes=='3'*10:
         return 'positive'
     if first is None and set(codes)<=set('02'):
@@ -72,7 +70,9 @@ def validate(doc):
         need(site not in starts, 'duplicate physical request')
         starts.add(site)
         pairs.append(dict(pair,instruction=a['instruction']))
-    qs,_ = api.grid(pairs)
+    qs,cells = api.grid(pairs)
+    endpoints = [c[label,o] for c in cells for label in ('positive','negative') for o in (0,1)]
+    need(len(set(endpoints))==len(endpoints), 'duplicate visible return under the same instruction')
     return pairs,qs
 
 
@@ -120,7 +120,7 @@ def demo(folder):
     for i,colour in enumerate((b'\x10\xc0\x10',b'\xc0\x10\x10')):
         ids = []
         for pixels in (colour*(256**2),bytes([50+i])*api.SIZE):
-            ids.append(sha256(pixels).hexdigest())
+            ids.append(api.digest(pixels))
             with (folder/(ids[-1]+'.rgb')).open('xb') as f:
                 f.write(pixels)
         pair.append(dict(handover=api.digest(b'demo'),motion=api.digest(bytes([i])),instruction='put the cup on the plate',

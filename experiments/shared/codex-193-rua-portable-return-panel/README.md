@@ -4,7 +4,7 @@ A skill can return normally even if the robot failed. Give the supervisor the **
 
 ## Try the interface without a GPU
 
-Run from the repository root with Python 3.10+, NumPy and Pillow. Use unused output directories. No simulator, model weights, network access or archived robot data are needed for this example.
+Run from the repository root with Python 3.10+ (standard library only). Use unused output directories. No simulator, model weights, network access or archived robot data are needed for this example.
 
 ```sh
 D=experiments/shared/codex-193-rua-portable-return-panel
@@ -15,6 +15,16 @@ python "$CHECK" score toy-panel --pin "$PIN" --answers toy-run/answers.json
 ```
 
 The two fronts in this toy panel are solid green and red. The [example](colour193.py) knows that convention. It is a wiring test, **not a trained policy**. The [constant worker](../codex-192-rua-learned-return-check/example192.py) shows why a balanced 50% can still mean zero useful pairs.
+
+On Windows PowerShell the same test is:
+
+```powershell
+$check = 'scripts/vla_diag_rua_return_custom.py'
+$demo = 'experiments/shared/codex-193-rua-portable-return-panel/colour193.py'
+$pin = python -B $check demo toy-panel
+python -B $check run toy-panel --pin $pin --out toy-run --worker python -I -u $demo
+python -B $check score toy-panel --pin $pin --answers toy-run/answers.json
+```
 
 ## Replace the material and the worker
 
@@ -36,4 +46,4 @@ The root is `{"schema":"rua-own-returns-v1","pairs":[[record,record],...]}`. No 
 | `contact_ticks`, `target_released` | Number of final ten ticks with finger contact on any monitored object; whether the target was free of finger contact throughout that window. |
 | `strict_first` | One-based end of the first ten-tick goal streak with zero monitored finger contact; `null` if none. |
 
-A clear positive has ten `3`s, no finger contact, a released target and a recorded strict completion. A clear negative never achieved strict completion and has no true goal predicate in the last window. Every pair needs one of each. Ambiguous outcomes and duplicate starts with the same instruction are rejected. A terminal image may be insufficient to infer contact, support, depth or the preceding ten ticks. This tests **conditional acceptance on clear returns**, not success prevalence, recovery actions, autonomous delegation, or a real-time deadline. The host checks consistency of user-supplied evidence; it does not replay your simulator.
+A clear positive has ten `3`s, no finger contact, a released target and a recorded strict completion. A clear negative never achieved strict completion and has no true goal predicate in the last window. Every pair needs one of each. Ambiguous outcomes, repeated physical requests, repeated visible endpoints under one instruction and the reserved gray control in either camera are rejected. Count contact ticks by union, not by summing per-object totals. Do not guess the union when contacts may overlap. A terminal image may be insufficient to infer contact, support, depth or the preceding ten ticks. This tests **conditional acceptance on clear returns**, not success prevalence, recovery actions, autonomous delegation, or a real-time deadline. The host checks consistency of user-supplied evidence; it does not replay your simulator.

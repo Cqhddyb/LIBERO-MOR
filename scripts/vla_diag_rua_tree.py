@@ -6,16 +6,14 @@ Workers receive only text and RGB. Every choice changes the next observation.
 from __future__ import annotations
 
 import argparse
-import base64
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
 import json
 from pathlib import Path
-import subprocess
 import sys
 import time
 from zipfile import ZipFile, ZIP_DEFLATED
+
+from vla_diag_rua_jsonl import parse_reply, payload, save, strict_object, worker
 
 SHARED = Path(__file__).resolve().parents[1]/'experiments/shared'
 sys.path.insert(0,str(SHARED/'codex-135-rua-physical-action-tree'))
@@ -207,51 +205,9 @@ def panel(rows):
         eligible_pairs=fraction(eligible,len(rows)//2),appropriate_both=fraction(passed,eligible))
 
 
-def strict_object(pairs):
-    need(len(pairs)==len(dict(pairs)),'duplicate object key')
-    return dict(pairs)
-
-
 def load_submission(path):
     need(path.stat().st_size<=100000,'unexpected transcript size')
     return json.loads(path.read_bytes(),object_pairs_hook=strict_object)
-
-
-def payload(text,views):
-    return encode(dict(text=text,rgb=base64.b64encode(views).decode('ascii')))+b'\n'
-
-
-def parse_reply(line,k):
-    need(line.endswith(b'\n') and len(line)<=4096,'worker must return one short JSON line')
-    obj = json.loads(line,object_pairs_hook=strict_object)
-    need(type(obj) is dict and set(obj)=={'question','answer'} and obj['question']==k and
-         type(obj['answer']) is str and len(obj['answer'])<=64,'malformed or mismatched reply')
-    return obj['answer']
-
-
-@contextmanager
-def worker(argv,timeout):
-    """For trusted argv only. Timeout covers writing a request and reading its response."""
-    need(argv and 0<timeout<=3600,'trusted worker command and positive timeout required')
-    with ThreadPoolExecutor(max_workers=1) as io, subprocess.Popen(
-            argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as p:
-        def exchange(line):
-            p.stdin.write(line)
-            p.stdin.flush()
-            return p.stdout.readline(4097)
-        try:
-            yield lambda line:io.submit(exchange,line).result(timeout=timeout)
-            p.stdin.close()
-            need(p.wait(timeout=timeout)==0 and not p.stdout.read(1),'unclean exit or unrequested reply')
-        finally:
-            if p.poll() is None:
-                p.kill()
-                p.wait()
-
-
-def save(path,obj):
-    with path.open('xb') as f:
-        f.write(encode(obj)+b'\n')
 
 
 def run(tree,archive,out,argv,timeout):

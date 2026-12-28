@@ -13,6 +13,11 @@ from pathlib import Path
 import sys
 import time
 
+if __package__:
+    from . import vla_diag_rua_jsonl as transport
+else:
+    import vla_diag_rua_jsonl as transport
+
 VERSION = 'rua-two-view-return-v1'
 SIZE = 256*256*3
 GRAY = bytes([127])*SIZE
@@ -105,34 +110,32 @@ def grade(pairs, answers, groups=None):
 
 
 def payload(spec, images):
-    from vla_diag_rua_tree import payload as wire
     front,wrist = [images[h] for h in spec['rgb']]
     need(len(front)==len(wrist)==SIZE and [digest(front),digest(wrist)]==spec['rgb'], 'changed RGB packet')
-    return wire(spec['text'],front+wrist)
+    return transport.payload(spec['text'],front+wrist)
 
 
 def dispatch(questions, ids, images, out, argv, timeout=300):
-    from vla_diag_rua_tree import parse_reply, save, worker
     need(ids and set(ids)<=questions.keys() and len(set(ids))==len(ids),'unknown or duplicate question')
     out.mkdir(parents=True)
     answers = []
-    with worker(argv,timeout) as exchange:
+    with transport.worker(argv,timeout) as exchange:
         for i,k in enumerate(ids):
             message = payload(questions[k],images)
             info = dict(question=k,packet=digest(message[:-1]))
             pending = out/'pending.json'
-            save(pending,info)
+            transport.save(pending,info)
             start = time.perf_counter_ns()
             reply = exchange(message)
             elapsed = time.perf_counter_ns()-start
-            word = parse_reply(reply,k).strip().upper()
+            word = transport.parse_reply(reply,k).strip().upper()
             row = dict(info,answer=word if word in WORDS else 'INVALID',wait_ns=elapsed)
-            save(out/f'{i:03d}.json',row)
+            transport.save(out/f'{i:03d}.json',row)
             pending.rename(out/f'{i:03d}.sent')
             answers.append(row)
             if (i+1)%12==0:
                 print('answered',i+1,'of',len(ids),flush=True)
-    save(out/'answers.json',answers)
+    transport.save(out/'answers.json',answers)
     return answers
 
 
