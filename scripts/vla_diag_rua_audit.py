@@ -309,6 +309,10 @@ def fairness():
     import card235
     card235.display(card235.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-238-rua-takeover-gripper-contract'))
+    import card238
+    card238.display(card238.check())
+
     sys.path.insert(0, str(SHARED / 'codex-203-rua-unlabelled-handbacks'))
     import parity203
     parity203.display(parity203.check())

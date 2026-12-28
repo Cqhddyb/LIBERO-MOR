@@ -38,6 +38,10 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
 
+## Does OPEN mean the same thing for both writers?
+
+[Calibrate the gripper at the wire and backend](../experiments/shared/codex-238-rua-takeover-gripper-contract/README.md#check-your-adapter-before-running-physical-trials). A zero can denote an open gripper in one convention and a neutral command in another. In the fixed-command negative control, all 16 blocked transfer routes kept their final strict successes but none retained the time to check 20 further ticks. Report missing follow-up separately from observed losses.
+
 ## Did the same requests finish within the budget?
 
 Check both paired directions, not only the two overall rates. In the
