@@ -11,6 +11,8 @@ from card213 import digest, encode, need, read, save, screen, sha, slide
 import vla_diag_rua_revision as lineage
 import vla_diag_rua_revise_slide as task
 
+PILOT = 'c7c8f616bfb2122dccd97fc2e45764aeaa0aa598ef3fe98494656f550a71b51c'
+PILOT_CARD = '722d4bac6b95b9b54c248328e28a007b8e481267cf1e231bd76c911c107d644d'
 BRANCHES = ('keep','flush','drain')
 ARMS = ((-1,'idle'),) + tuple((g,b) for g in range(4) for b in BRANCHES)
 CUTS = (task.CUT, task.CUT + task.DRAIN, slide.TICKS)
@@ -151,7 +153,7 @@ if __name__ == '__main__':
         save(HERE/'plan.json',schedule())
         print(locked())
     else:
-        docs = [read(HERE/'pilot.json.gz')]
+        docs = [read(HERE/'pilot.json.gz',PILOT)]
         if not args.pilot:
             docs.extend(read(HERE/'rest.json.gz'))
         card = report(docs,args.pilot)

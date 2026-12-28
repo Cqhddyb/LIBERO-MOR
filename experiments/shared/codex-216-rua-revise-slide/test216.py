@@ -173,6 +173,40 @@ class TestPhysical(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.compare(arms,results)
 
+    def test_physical_pilot(self):
+        doc = c.read(c.HERE/'pilot.json.gz',c.PILOT)
+        result = c.report([doc],True)
+        self.assertEqual(c.sha(c.encode(result)),c.PILOT_CARD)
+        self.assertTrue(result['pilot_passed'])
+        self.assertEqual(result['grants'],13)
+        self.assertEqual(result['counts']['by_branch']['drain']['stale_ticks'],80)
+        self.assertEqual(result['counts']['strict_stop'],dict(neither=2,flush_only=2,drain_only=0,both=0))
+        with self.assertRaises(ValueError):
+            c.report([doc],False)
+        # Even if both stop outcomes are bad, the release gate depends on keep and opportunity only.
+        for i in (2,5,8,11):
+            r = doc['arms'][i]
+            r['motion']['signals'][255][8] = 11000
+            r['replayed'] = c.sha(c.encode(r['motion']))
+        x = c.report([doc],True)
+        self.assertEqual(x['counts']['strict_stop']['neither'],4)
+        self.assertTrue(x['pilot_passed'])
+
+    def test_bad_grant_and_fresh_ticket_with_stale_payload(self):
+        doc = c.read(c.HERE/'pilot.json.gz',c.PILOT)
+        j = c.job(0,0,'flush')[0]
+        r = doc['arms'][2]
+        for bad in (dict(r,spent_rejected=False),dict(r,grant=dict(r['grant'],remaining=129)),
+                    dict(r,direct_ns=slide.WALL_NS),dict(r,replayed='e'*64)):
+            with self.assertRaises(ValueError):
+                c.check(j,bad,doc['screen'])
+        v = r['motion']
+        v['origins'][0][1] += 1
+        v['origins'][1][0] += 1
+        r['replayed'] = c.sha(c.encode(v))
+        with self.assertRaises(ValueError):
+            c.check(j,r,doc['screen'])
+
     def test_partial(self):
         with self.assertRaises(ValueError):
             c.report([],True)

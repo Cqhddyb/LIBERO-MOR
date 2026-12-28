@@ -231,7 +231,8 @@ def run(root,pin):
     docs = []
     if not pilot:
         docs.append(read(HERE/'pilot.json.gz',pin))
-        need(card.report(docs,True)['pilot_passed'],'pilot failed')
+        pilot_card = card.report(docs,True)
+        need(pilot_card['pilot_passed'] and sha(encode(pilot_card))==card.PILOT_CARD,'pilot failed')
     root.mkdir()
     save(root/'assignment.json',dict(plan=plan,pilot=pilot,pin=pin))
     halt = Event()
@@ -255,6 +256,6 @@ if __name__ == '__main__':
     mode.add_argument('--pin')
     args = ap.parse_args()
     need(args.pilot or args.pin,'pin required')
-    need(args.pilot,'pilot only')
+    need(not args.pilot and args.pin==card.PILOT,'first group sealed; remaining groups only')
     syntax_only()
     run(args.root.resolve(),args.pin)
