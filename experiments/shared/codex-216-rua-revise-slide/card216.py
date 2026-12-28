@@ -143,6 +143,59 @@ def report(docs,pilot):
                 by_room=split('room'),by_target=split('target'),rows=rows)
 
 
+REST = 'f15d8f563cc78593b01499ce022ab0a3429c0e9ed86bbd4d29a45642bb95bf75'
+FULL = '1fd68410ecdd5fd06e6be13877c8df06f7ac3f5ff46f3d9ea4730a98f3d81f18'
+
+
+def first_violation(rows,goal):
+    """Supplementary timing only. Do not select new opportunities from this field."""
+    slide.validate(rows)
+    j = goal//2
+    k = j*4
+    for t,r in enumerate(rows,1):
+        if (abs(r[k+2])>5000 or r[k+3]>10000 or r[12] & (7 ^ (1<<j)) or
+            any(sum(v*v for v in r[start:start+3])>10000**2 or r[start+3]>10000
+                for start in (0,4,8) if start!=k)):
+            return t
+    return None
+
+
+def verified(pilot=False):
+    docs = [read(HERE/'pilot.json.gz',PILOT)]
+    if not pilot:
+        docs.extend(read(HERE/'rest.json.gz',REST))
+    card = report(docs,pilot)
+    need(sha(encode(card))==(PILOT_CARD if pilot else FULL),'changed results')
+    supplement = {}
+    for r in card['rows']:
+        g = r['goal']
+        arms = docs[r['start']]['arms'][1+3*g:4+3*g]
+        first = {b:first_violation(a['motion']['signals'],g) for b,a in zip(BRANCHES,arms,strict=True)}
+        need(len({t if t and t<=task.CUT else None for t in first.values()})==1,'changed pre-return history')
+        supplement[r['request']] = first
+    return card,supplement
+
+
+def overview(card,supplement):
+    from statistics import median
+    counts = card['counts']
+    offsets = counts['peak_um']
+    prior = [r for r in card['rows'] if (supplement[r['request']]['keep'] or slide.TICKS)<=task.CUT]
+    return dict(earlier_violation=len(prior),opportunities_with_earlier_violation=sum(r['opportunity'] for r in prior),
+                increases=sum(row[4]>0 for row in offsets),
+                median_peak_um={k:median(row[i] for row in offsets) if offsets else None
+                                for i,k in enumerate(('flush','drain','paired_difference'),2)})
+
+
+def display():
+    card,supplement = verified()
+    c = card['counts']
+    print('216 | physical controls only | matched grants',card['grants'],'| requests / starts',
+          c['requests'],c['starts'],'| keep strict',c['by_branch']['keep']['keep_strict'])
+    print('216 | stop opportunities',c['opportunities'],'| strict by queue',c['strict_stop'],
+          '| injected 20-tick tail, not a natural fault rate |',overview(card,supplement))
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     mode = ap.add_mutually_exclusive_group()
@@ -153,9 +206,7 @@ if __name__ == '__main__':
         save(HERE/'plan.json',schedule())
         print(locked())
     else:
-        docs = [read(HERE/'pilot.json.gz',PILOT)]
-        if not args.pilot:
-            docs.extend(read(HERE/'rest.json.gz'))
-        card = report(docs,args.pilot)
+        card,supplement = verified(args.pilot)
+        print(overview(card,supplement))
         print(sha(encode(card)),card['pilot_passed'],card['grants'],card['exclusions'])
         print(card['counts'])

@@ -305,6 +305,10 @@ def fairness():
     import card215
     card215.display()
 
+    sys.path.insert(0, str(SHARED / 'codex-216-rua-revise-slide'))
+    import card216
+    card216.display()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

@@ -76,6 +76,10 @@ while raised as a universal gate. In [320 archived policy motions](../experiment
 Another 43 showed it without a strict endpoint. These are two policies on 160
 shared requests, not 320 independent scenes or fresh agent calls.
 
+## Did a change of instruction take effect?
+
+[Stop during a push](../experiments/shared/codex-216-rua-revise-slide/README.md) tests a stale queue even when the old writer cannot act. Bind each cached action to the instruction **at request time**. In 25 paired opportunities deliberately draining one second of old motion increased the median *paired* peak displacement by 12.296 mm. Five strict stop results changed. All five came from one object, and 20 of the 25 histories already violated a path limit before or at the change. Audit those prefixes before blaming a planner for the final outcome. This was a controlled injection with no policy calls.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

@@ -256,6 +256,4 @@ if __name__ == '__main__':
     mode.add_argument('--pin')
     args = ap.parse_args()
     need(args.pilot or args.pin,'pin required')
-    need(not args.pilot and args.pin==card.PILOT,'first group sealed; remaining groups only')
-    syntax_only()
-    run(args.root.resolve(),args.pin)
+    raise RuntimeError('216 closed; use card216.py')

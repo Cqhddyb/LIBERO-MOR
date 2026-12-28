@@ -90,3 +90,50 @@ def recount(episode, updates, spans, horizon):
     if tick != horizon+1:
         raise ValueError('unconfirmed tail')
     return dict(stale_ticks=old, stale_intervals=stale, first_current=first_fresh)
+
+
+class Schedule:
+    """Host-only guard for a known update schedule and a single CommandWindow.
+
+    The host supplies the current text to the worker and retains the stamp on
+    the request and on every buffered command. Do not reveal future updates.
+    The original CommandWindow remains responsible for ownership and clocks.
+    """
+    def __init__(self, window, episode, updates):
+        if window.tick != 0 or type(updates) is not list or not updates:
+            raise ValueError('start before the first tick')
+        self._window = window
+        self._horizon = window.availability()['physical_ticks_left']
+        events = []
+        previous = None
+        for event in updates:
+            if type(event) is not list or len(event) != 2:
+                raise ValueError('bad instruction record')
+            t, text = event
+            if type(t) is not int or t >= self._horizon or (events and t <= events[-1][0]):
+                raise ValueError('bad revision boundary')
+            previous = stamp(episode, text, after=t, previous=previous)
+            events.append((t,text,previous))
+        self._events = tuple(events)
+
+    def current(self):
+        """Return (text, request stamp, maximum ticks until the next boundary)."""
+        frame = self._window.tick
+        limit = self._horizon
+        if not 0 <= frame < limit:
+            raise ValueError('outside physical episode')
+        for after,text,source in reversed(self._events):
+            if frame >= after:
+                return text,source,limit-frame
+            limit = after
+        raise ValueError('missing initial instruction')
+
+    def issue(self, writer, count, *, frame, origin):
+        """Reject stale plans and unsplit blocks before reserving a new action ticket."""
+        if type(frame) is not int or frame != self._window.tick:
+            raise ValueError('wrong host frame')
+        _,current,left = self.current()
+        require_current(current,origin)
+        if type(count) is not int or not 1 <= count <= left:
+            raise ValueError('split before the instruction changes')
+        return self._window.issue(writer,count,frame=frame)

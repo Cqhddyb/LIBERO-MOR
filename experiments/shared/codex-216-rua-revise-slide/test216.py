@@ -207,6 +207,28 @@ class TestPhysical(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.check(j,r,doc['screen'])
 
+    def test_all_arms(self):
+        panel,extra = c.verified()
+        self.assertEqual(panel['grants'],104)
+        self.assertEqual(panel['exclusions'],[])
+        self.assertEqual(panel['counts']['strict_stop'],dict(both=0,neither=20,drain_only=0,flush_only=5))
+        self.assertEqual(c.overview(panel,extra),dict(earlier_violation=24,
+            opportunities_with_earlier_violation=20,increases=25,
+            median_peak_um=dict(flush=11682,drain=23851,paired_difference=12296)))
+        for r in panel['rows']:
+            self.assertEqual(r['drain']['origin']['first_current'],[1,171])
+            self.assertEqual(r['flush']['origin']['first_current'],[1,151])
+            if not r['opportunity']:
+                self.assertIsNone(r['drain']['stop_strict'])
+
+    def test_violation_timing(self):
+        rows,_ = samples()
+        self.assertIsNone(c.first_violation(rows,0))
+        rows[150][2] = 5001
+        self.assertEqual(c.first_violation(rows,0),151)
+        rows[149][12] |= 4
+        self.assertEqual(c.first_violation(rows,0),150)
+
     def test_partial(self):
         with self.assertRaises(ValueError):
             c.report([],True)
