@@ -55,3 +55,27 @@ class ClockTests(unittest.TestCase):
         for v in z.values():
             self.assertEqual((v['n'],v['ticks'],v['complete_calls']),(1,560,0))
         self.assertEqual(z['screened_secondary']['wall_s'],2*z['original']['wall_s'])
+
+    def test_final_readback_requires_the_distinct_receiver(self):
+        grant = h.contract(8)
+        rows = [dict(ticket=t) for t in grant['tickets']]
+        args = dict(source=grant,destination=grant,assigned=dict(roster=h.run.PLAN,slots=p.slots(8)),
+                    completed=sha(encode(rows)))
+        for route in (None,'original','screened_secondary'):
+            self.assertRaises(ValueError,c.readback,8,rows,receiver=route,**args)
+        self.assertRaises(ValueError,c.readback,6,self.rows,receiver=c.ORIGIN_RETURN,**self.args)
+        tag = c.readback(8,rows,receiver=c.ORIGIN_RETURN,**args)
+        self.assertEqual((tag['schema'],tag['receiver']),('hold-route-readback-v2','screened_origin_return'))
+
+    def test_origin_return_is_not_billed_to_either_earlier_group(self):
+        slots = [next(i for i in p.slots(s) if p.ticket(i)['mode']=='hold') for s in (-1,6,8)]
+        docs = {k:dict(ticket=p.ticket(k),clock=dict(full=self.clock)) for k in slots}
+        use = {k:dict(status='new_hold') for k in slots}
+        use[41] = dict(status='prior_hold')
+        proof = dict(interrupted7=c.stop.PIN,readbacks={'6':'a','8':'b'},receiver8=c.ORIGIN_RETURN)
+        groups = c.split(docs,use,proof)
+        self.assertEqual({k:v['n'] for k,v in groups.items()},
+                         {'original':1,'screened_secondary':1,'screened_origin_return':1})
+        for invalid in (dict(proof,receiver8='original'),dict(proof,readbacks={'6':'a'}),
+                        dict(readbacks=proof['readbacks'],interrupted7=c.stop.PIN)):
+            self.assertRaises(ValueError,c.split,docs,use,invalid)

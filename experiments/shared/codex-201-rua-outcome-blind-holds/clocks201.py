@@ -7,15 +7,23 @@ from handoff201 import HERE, encode, need, p, read, sha
 from card197 import clock_totals
 
 
-def readback(s, rows, *, source, destination, assigned, completed):
+ORIGIN_RETURN = 'screened_origin_return'
+
+
+def readback(s, rows, *, source, destination, assigned, completed, receiver=None):
     """Call at collection with both read-back grants, not just the planned contract."""
     grant = handoff.contract(s)
     need(encode(source)==encode(destination)==encode(grant),'inconsistent grant copies')
     need(encode(assigned)==encode(dict(roster=handoff.run.PLAN,slots=p.slots(s))) and
          encode([r['ticket'] for r in rows])==encode(grant['tickets']) and completed==sha(encode(rows)),
          'changed assignment, receipt order or completion')
-    return dict(schema='hold-route-readback-v1',shard=s,transfer=grant['transfer'],screen=handoff.GATE,
-                source=sha(encode(source)),destination=sha(encode(destination)),assigned=assigned,complete=completed)
+    need(receiver==(ORIGIN_RETURN if s==8 else None),'unregistered receiver')
+    result = dict(schema='hold-route-readback-v1',shard=s,transfer=grant['transfer'],screen=handoff.GATE,
+                  source=sha(encode(source)),destination=sha(encode(destination)),assigned=assigned,complete=completed)
+    if s==8:
+        # The grant and receiver occupy separate directories on one host, not two independent hosts.
+        result.update(schema='hold-route-readback-v2',receiver=receiver)
+    return result
 
 
 def check_routes(parts, bindings, receipts):
@@ -38,12 +46,15 @@ def check_routes(parts, bindings, receipts):
     for s in sorted(completed):
         r = receipts[s]
         grant = handoff.contract(s)
-        expected = readback(s,parts[s],source=grant,destination=grant,assigned=r['assigned'],completed=bindings[str(s)])
+        expected = readback(s,parts[s],source=grant,destination=grant,assigned=r['assigned'],
+                            completed=bindings[str(s)],receiver=r.get('receiver'))
         need(encode(r)==encode(expected),'unverified transfer readback')
         accepted[str(s)] = sha(encode(r))
     result = dict(transfer=sha(encode(prior)),screen=handoff.GATE,readbacks=accepted)
     if 7 in seen:
         result['interrupted7'] = stop.PIN
+    if '8' in accepted:
+        result['receiver8'] = ORIGIN_RETURN
     return result
 
 
@@ -69,16 +80,21 @@ def sample(c):
 
 
 def split(docs, usable, proof):
-    secondary = {i for s in handoff.PARTS if str(s) in proof['readbacks'] for i in p.slots(s)}
+    transferred = {i for s in handoff.PARTS if str(s) in proof['readbacks'] for i in p.slots(s)}
     need('7' not in proof['readbacks'],'no full readback for the interrupted transfer')
     if 'interrupted7' in proof:
         need(proof['interrupted7']==stop.PIN and '6' in proof['readbacks'],'unbound interrupted transfer')
-        secondary.update(set(p.slots(7))-set(stop.EXCLUDED))
-    groups = {'original':[], 'screened_secondary':[]}
+        transferred.update(set(p.slots(7))-set(stop.EXCLUDED))
+    returned = '8' in proof['readbacks']
+    need((proof.get('receiver8')==ORIGIN_RETURN and 'interrupted7' in proof) if returned else
+         'receiver8' not in proof,'missing or spurious origin receiver')
+    home = set(p.slots(8)) if returned else set()
+    groups = {'original':[], 'screened_secondary':[], ORIGIN_RETURN:[]}
     for i in sorted(usable):
         if usable[i]['status']!='new_hold':
             continue
         routed = any(i in p.slots(s) for s in handoff.PARTS)
-        need((i in secondary)==routed and docs[i]['ticket']==p.ticket(i) and docs[i]['ticket']['mode']=='hold','unexpected clock source')
-        groups['screened_secondary' if i in secondary else 'original'].append(sample(docs[i]['clock']['full']))
+        need((i in transferred)==routed and docs[i]['ticket']==p.ticket(i) and docs[i]['ticket']['mode']=='hold','unexpected clock source')
+        bucket = ORIGIN_RETURN if i in home else 'screened_secondary' if routed else 'original'
+        groups[bucket].append(sample(docs[i]['clock']['full']))
     return {k:clock_totals(v) for k,v in groups.items() if v}

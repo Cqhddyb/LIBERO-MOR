@@ -93,7 +93,16 @@ def audit():
             k = d['ticket']['key']
             require(k not in held)
             held[k] = n,d
-    secondary = {r['slot'] for rows in get(HERE/'handoff.json')['parts'].values() for r in rows}
+    contracts = get(HERE/'handoff.json')['parts']
+    secondary = {r['slot'] for s in ('6','7') for r in contracts[s]}
+    home = {r['slot'] for r in contracts['8']}
+    route = get(HERE/'readback8.json')
+    require(route['schema']=='hold-route-readback-v2' and route['shard']==8 and
+            route['receiver']==report['routes']['receiver8']=='screened_origin_return' and
+            pin(route)==report['routes']['readbacks']['8'] and route['source']==route['destination']==
+            '465c2a0355423e18d68c89b18f074f26a69d46f13314a67a0277417c8140b571' and
+            route['assigned']['slots']==[r['slot'] for r in contracts['8']] and
+            route['complete']==pin(get(HERE/'shard8.json.gz')) and home.isdisjoint(secondary))
     groups = defaultdict(list)
     timers = defaultdict(list)
     starts,seen = set(),set()
@@ -124,7 +133,7 @@ def audit():
             groups['outside_prior_crossover'].append((a,b))
         if n==201:
             require(d['ticket']['slot']==i and d['ticket']['mode']=='hold')
-            name = 'screened_secondary' if i in secondary else 'original'
+            name = 'screened_origin_return' if i in home else 'screened_secondary' if i in secondary else 'original'
             timers[name].append(d['clock']['full'])
     analysis = report['sensitivity']
     require(len(starts)==analysis['starts']==63 and len(seen)==analysis['returns']==report['verified_returns']==126)
