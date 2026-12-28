@@ -111,3 +111,71 @@ def summarize(rows, *, directed, cut):
         bits['same_side'] = [x[2] for x in items]
     return dict(ticks={k:sum(v) for k,v in bits.items()}, first3={k:first3(v) for k,v in bits.items()},
                 boundary=[list(x) for x in items[cut-1:cut+1]], peak_um=max(r[0] for r in rows))
+
+
+def from_mujoco(data, *, target_geoms, left_geoms, right_geoms, centre, dz, direction=None):
+    """Read the current target contacts using evaluator-owned geom IDs, not object names.
+
+    Explicit sets let the host cover multi-body targets. `centre` and `dz` use
+    the same definitions as sample(). No simulator dependency at import time.
+    """
+    groups = []
+    for group in (target_geoms,left_geoms,right_geoms):
+        ids = list(group)
+        _require(ids and all(type(x) is int and x >= 0 for x in ids) and len(ids)==len(set(ids)),
+                 'missing or invalid geometry')
+        groups.append(set(ids))
+    objects,left,right = groups
+    _require(not (objects & left or objects & right or left & right), 'overlapping contact owners')
+    fingers = left | right
+    points = []
+    for k in range(int(data.ncon)):
+        c = data.contact[k]
+        a,b = map(int,c.geom)
+        if b in objects and a in fingers:
+            f, sign = a,1
+        elif a in objects and b in fingers:
+            f, sign = b,-1
+        else:
+            continue
+        points.append((1 if f in left else 2, list(map(float,c.pos)), [sign*float(x) for x in c.frame[:3]]))
+    return sample(points,centre=centre,dz=dz,direction=direction)
+
+
+def event_card(packet):
+    """One handback, no claim of success. Check continuity before reporting any streak."""
+    _require(type(packet) is dict and set(packet)=={'schema','direction','horizon','handover','samples'} and
+             packet['schema']==VERSION, 'unexpected packet')
+    direction,horizon = packet['direction'],packet['horizon']
+    _require(direction is None or (type(direction) is int and direction in (-1,1)), 'direction')
+    _require(type(horizon) is int and horizon >= 3 and type(packet['samples']) is list
+             and len(packet['samples'])==horizon, 'partial event history')
+    signals = []
+    for tick,entry in enumerate(packet['samples'],1):
+        _require(type(entry) is list and len(entry)==2 and type(entry[0]) is int and entry[0]==tick,
+                 'duplicate, missing or unordered tick')
+        signals.append(entry[1])
+    result = summarize(signals,directed=direction is not None,cut=packet['handover'])
+    return dict(schema=VERSION, direction=direction, horizon=horizon, handover=packet['handover'],
+                boundary_fields=['mode','inward_facing','same_side_push'], **result)
+
+
+def example():
+    """Synthetic transport example; deliberately has two-finger touch without inward opposition."""
+    points = [(1,[-.01,.01,0.],[1.,0.,0.]),(2,[-.01,-.01,0.],[1.,0.,0.])]
+    return dict(schema=VERSION,direction=1,horizon=6,handover=3,
+                samples=[[t,sample(points if 2<=t<=4 else [],centre=[0.,0.,0.],dz=0.,direction=1)]
+                         for t in range(1,7)])
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--example',action='store_true',help='print a synthetic input, not experimental data')
+    mode.add_argument('--score',type=Path,help='trusted event packet, one row per control tick')
+    args = parser.parse_args()
+    output = example() if args.example else event_card(json.loads(args.score.read_bytes()))
+    print(json.dumps(output,indent=2,allow_nan=False,sort_keys=True))

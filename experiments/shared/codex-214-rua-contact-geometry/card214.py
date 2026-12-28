@@ -113,6 +113,36 @@ def report(docs,pilot):
                 pushes=panel(pushes), carry=panel(carry), carry_by_item=sides, rows=rows)
 
 
+PILOT = 'a52147edaa8b0ce4001c46988a0039378401e6fe30aaea2e1c558ceb9b675ad8'
+REST = '1f87cb542a0d53be8820cf56a21fe8a14597b489fbc0e4ee36b2bee61d769e91'
+FULL_CARD = 'd845daa46055818fcd2e9be9209c1fac55a8d7cd3a9ae857bb68258c17b0b5b4'
+
+
+def checked_panel(pilot=False):
+    docs = read(HERE/'pilot.json.gz',PILOT)
+    if not pilot:
+        docs.extend(read(HERE/'rest.json.gz',REST))
+    result = report(docs,pilot)
+    pin = 'f3aa4313eaf2da1f476ec8f32d438535f35e9353f6505bda8ecbbe06e37bb514' if pilot else FULL_CARD
+    need(sha(encode(result))==pin, 'archived geometry summary drift')
+    return result
+
+
+def display():
+    result = checked_panel()
+    pilot = old.report([read(S/'pilot.json.gz',SLIDE)],True)
+    print('213 | stopped transport pilot | returned incl. idle',pilot['grants_returned'],
+          '| active hand-backs touching across cut',pilot['counts']['contact_across_return'],
+          '| released endpoints',pilot['counts']['terminal'],'| strict',pilot['counts']['strict'],
+          '| no policy score')
+    for label in ('idle','pushes','carry'):
+        view = result[label]
+        ticks = view['ticks']
+        print('214 |',label,'| archived tapes',view['tapes'],'| bilateral ticks',ticks['bilateral'],
+              '| same-side push geometry',ticks.get('same_side'),'| inward facing',ticks['facing'],
+              '| inward facing and raised',ticks['facing_lift'],'| geometry only')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_mutually_exclusive_group()
@@ -123,10 +153,7 @@ if __name__ == '__main__':
         save(HERE/'plan.json',schedule())
         print(locked())
     else:
-        all_docs = read(HERE/'pilot.json.gz')
-        if not a.pilot:
-            all_docs.extend(read(HERE/'rest.json.gz'))
-        card = report(all_docs,a.pilot)
+        card = checked_panel(a.pilot)
         print('digest',sha(encode(card)))
         for label in ('idle','pushes','carry','carry_by_item'):
             print(label,card[label])

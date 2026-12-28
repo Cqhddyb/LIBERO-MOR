@@ -63,6 +63,13 @@ every push. Report this disagreement; two fingers touching a body need not
 mean that they have trapped it between them. The pilot stopped and the
 remaining starts have no score.
 
+The [contact-geometry audit](../experiments/shared/codex-214-rua-contact-geometry/README.md)
+examines the same recordings without changing the verdict. All 350 bilateral
+push samples had both fingers behind the target and pointing the same way.
+All 5,560 bilateral samples from 40 archived carry controls were inward-facing.
+The four pushes share **one** start. This is a reason to separate touch,
+opposition and lift, not an accuracy estimate or permission to rescore.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

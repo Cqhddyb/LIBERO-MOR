@@ -36,6 +36,16 @@ class TestContact(unittest.TestCase):
         with self.assertRaises(ValueError):
             card.report(docs,True)
 
+    def test_archived_panel(self):
+        full = card.checked_panel()
+        self.assertEqual(full['decisions'],0)
+        self.assertEqual(full['pushes']['both_same_side'],4)
+        self.assertEqual(full['pushes']['ticks']['facing'],0)
+        self.assertEqual(full['carry']['ticks']['facing'],5560)
+        self.assertEqual(full['carry']['three']['facing_lift'],40)
+        self.assertNotIn('same_side',full['carry']['ticks'])
+        self.assertEqual(full['idle']['ticks']['none'],280)
+
     def test_same(self):
         push = sample(LEFT,SECOND,direction=1)
         self.assertEqual(g.classify(push,directed=True), ('aligned',False,True))
@@ -89,6 +99,40 @@ class TestContact(unittest.TestCase):
                 g.classify(row,directed=False)
         with self.assertRaises(ValueError):
             sample(LEFT,RIGHT,direction=True)
+
+    def test_event_card(self):
+        d = g.example()
+        result = g.event_card(d)
+        self.assertEqual(result['first3']['bilateral'],4)
+        self.assertEqual(result['first3']['same_side'],4)
+        self.assertIsNone(result['first3']['opposed'])
+        self.assertNotIn('success',result)
+        for bad in (dict(d,direction=None),dict(d,horizon=5),dict(d,handover=6),dict(d,success=True),
+                    dict(d,samples=d['samples'][1:]+[d['samples'][1]])):
+            with self.assertRaises(ValueError):
+                g.event_card(bad)
+
+    def test_contact_reader(self):
+        from types import SimpleNamespace as NS
+        def hit(a,b,pos,n):
+            return NS(geom=[a,b],pos=pos,frame=n+[0.]*6)
+        contact = [hit(4,5,LEFT[1],X),hit(5,6,RIGHT[1],X),hit(6,10,RIGHT[1],X),hit(4,5,LEFT[1],NEG)]
+        data = NS(ncon=3,contact=contact)
+        args = dict(centre=[0.,0.,0.],dz=0.,target_geoms=[5],left_geoms=[4],right_geoms=[6])
+        self.assertEqual(g.from_mujoco(data,**args),sample(LEFT,RIGHT))
+        for ids in ([],[4,5],[4,6],[4,4],[True]):
+            with self.assertRaises(ValueError):
+                g.from_mujoco(data,**dict(args,left_geoms=ids))
+
+    def test_real_event_interface(self):
+        for k,doc in enumerate(card.read(card.HERE/'pilot.json.gz')):
+            record = card.check(k,doc)
+            packet = dict(schema=g.VERSION,direction=card.parents()[k][0]['direction'],horizon=280,
+                          handover=150,samples=[[i,r] for i,r in enumerate(doc['samples'],1)])
+            out = g.event_card(packet)
+            for key in ('boundary','first3','ticks','peak_um'):
+                self.assertEqual(record[key],out[key])
+
 
     def test_signed_order(self):
         import run214

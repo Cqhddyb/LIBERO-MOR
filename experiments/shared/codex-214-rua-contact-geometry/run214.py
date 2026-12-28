@@ -159,4 +159,4 @@ if __name__ == '__main__':
     mode.add_argument('--pin')
     args = ap.parse_args()
     need(args.pilot or args.pin,'pin required')
-    run(args.root.resolve(),args.slides.resolve(strict=True),args.carries.resolve(strict=True),args.pin)
+    raise RuntimeError("214 observations complete; use card214.py")

@@ -297,6 +297,10 @@ def fairness():
     import card212
     card212.display(card212.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-214-rua-contact-geometry'))
+    import card214
+    card214.display()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

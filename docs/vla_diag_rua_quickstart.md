@@ -11,6 +11,9 @@ to separate action transport, sensor access, clock coverage and the independent 
 For a real-time command integration, first [compare both writers at the same replan ticks](../experiments/shared/codex-188-rua-live-learned-handoff/README.md).
 The example invokes a learned policy online in lockstep, not a deployment-speed test.
 
+To distinguish **contact during hand-back from gripping**, [run the evaluator-side contact card](../experiments/shared/codex-214-rua-contact-geometry/README.md#inspect-your-own-hand-back).
+It counts same-side pushes, opposing fingers and concurrent lift separately. Do not send this stream to a planner.
+
 To test **acceptance after hand-back**, [recount the learned skill returns](../experiments/shared/codex-192-rua-learned-return-check/README.md)
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.
