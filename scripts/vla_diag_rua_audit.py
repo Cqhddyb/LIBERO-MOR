@@ -207,9 +207,14 @@ def fairness():
     sys.path.insert(0, str(SHARED / 'codex-179-rua-tray-recoverability'))
     import card179
     card179.display(card179.recount())
+
     sys.path.insert(0, str(SHARED / 'codex-180-rua-tray-opposite-intents'))
     import card180
     card180.display(card180.archived())
+
+    sys.path.insert(0, str(SHARED / 'codex-181-rua-tray-held-object'))
+    import card181
+    card181.display(card181.check())
 
 
 def main():
