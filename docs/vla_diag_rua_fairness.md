@@ -28,6 +28,8 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 
 For **two upper-level controllers at the same hand-backs**, use the [paired menu check](../experiments/shared/codex-243-rua-matched-supervisors/README.md#compare-your-own-supervisors). It separates the action from its list position, a genuine HOLD majority from fallback, and adding retries from removing them. Equal retry totals can conceal opposite decisions at the same states. No new inference or physical execution is required if you retained both complete answer files and the input images.
 
+**Why not fix a single order for everyone?** A common order removes one mismatch but can still reverse a comparison. [The same 126 paired decisions](../experiments/shared/codex-243-rua-matched-supervisors/README.md#which-supervisor-requests-more-retries) put 8B ahead of 2B in retry frequency in four orders and behind in two. All replies were legal. Publish all orders or a rule fixed in advance, and charge the full rule before comparing costs.
+
 ## Before comparing policies
 
 | Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |

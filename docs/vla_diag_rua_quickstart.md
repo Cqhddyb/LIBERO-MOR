@@ -72,6 +72,8 @@ The standalone worker needs only Python. The output distinguishes physical histo
 
 To [test all six orders without selecting on outcomes](../experiments/shared/codex-237-rua-unselected-delegation/README.md), use the same `returns.json` with the six-order runner **instead** of the three-order runner. Charge all six decisions for a vote. A majority, a fallback and an invalid reply are distinct.
 
+For **two supervisors**, [pair the original answers at each hand-back](../experiments/shared/codex-243-rua-matched-supervisors/README.md#which-supervisor-requests-more-retries). In 126 matched returns, one menu made 8B request 79 more retries than 2B, another made it request 44 fewer. Neither difference measures physical success. A portable recount requires only Python.
+
 For a **deliberate one-success, one-failure contrast**, separate retrying from switching controllers with the [three-way menu and scorer](../experiments/shared/codex-200-rua-three-way-delegation/README.md#evaluate-your-own-supervisor).
 Use `--three-way` throughout registration, scoring and dispatch. Provide all
 [three measured branches](../experiments/shared/codex-199-rua-crossover-retry/README.md)
