@@ -70,6 +70,8 @@ Share only an identical physical capture, **not** the first reader's published i
 
 [Test the adapter, not just its counters](../experiments/shared/codex-248-rua-camera-conformance/README.md). In a digest-only negative control, serving the first already-masked publication to both readers would still take 928 captures, but 912 reads would expose too much and another 912 too little. These are hypothetical mismatches, not observed leaks.
 
+**Running multiple sessions?** [Interleave the camera and control checks](../experiments/shared/codex-249-rua-interleaved-hosts/README.md) before dispatch. On the same clock, a reader with the right role can still get another robot's image. Recycle one slot while other robots still hold their grants and reject both prior-episode and cross-instance actions and returns.
+
 ## Can the camera itself remove feedback?
 
 Keep the display profile in the observation contract **and** the cache key.
