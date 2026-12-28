@@ -13,13 +13,13 @@ from plan197 import anchor, bank, check, encode, host, images, need, read, save,
 from run194 import admission, base, clock_report, configure, exclusive, gate, prior, sim, verify_assets
 
 
-def control(env,t,client,history,job,m):
+def control(env,t,client,history,job,m,*,chunk=10):
     e = env.env
     retry = job['branch']=='retry'
     if retry:
         client.reset()
     keys = sim.channels(client.spec)
-    need(client.spec['uses_language'] and len(keys)==5 and client.spec['native_replan_horizon']==10,
+    need(client.spec['uses_language'] and len(keys)==5 and client.spec['native_replan_horizon']==chunk,
          'unexpected retry policy')
     raw = e._get_observations()
     target = bank.inst(t.scene.assignments(t.goal)[0][0])
@@ -40,11 +40,17 @@ def control(env,t,client,history,job,m):
             rgb.append(sha(view.tobytes()))
         need(rgb==m['rgb'] and state()==states[-1],'different supervisor inputs or altered hand-back')
 
+    tail = []
+
     def predict(obs,text):
         view = {k:obs[k] for k in keys}
         view['instruction'] = text
         stamp = sha(gate.packet(view,client.spec))
+        if chunk==12 and len(states)==280:
+            need(stamp==job['first_input'],'first retry request differs across controllers')
         actions,_ = rec.clock.synchronous(client.predict,view)
+        if len(states)+chunk>560:
+            tail.extend(actions[560-len(states):].tolist())
         return stamp,actions
 
     def step(u):
@@ -60,7 +66,7 @@ def control(env,t,client,history,job,m):
         rec.tick(grip)
         return obs
 
-    tape,wire = host.execute(t.prompt,raw,step,history,job['branch'],boundary,predict if retry else None)
+    tape,wire = host.execute(t.prompt,raw,step,history,job['branch'],boundary,predict if retry else None,chunk=chunk)
     proc = rec.finish()
     clock = proc.pop('clock')
     before = dict(touched=any(target in tick for tick in rec.robot_touch[:10]),
@@ -69,13 +75,16 @@ def control(env,t,client,history,job,m):
     physical = dict(process=proc,endpoint=sim.terminal_readout(window,None),pretrigger=before,actuation=None,
                     commands_sha256=wire['commands'],states_sha256=sha(encode(states)),end=states[-1])
     private = dict(states=states,j2_rad=joints,xyz=positions,clock=rec.clock.fields())
+    if chunk==12:
+        need(len(tail)==8,'missing unexecuted commands')
+        private['unexecuted'] = tail
     return tape,dict(physical=physical,wire=wire,clock=clock,prefix=m['prefix'],rgb=rgb,private=private)
 
 
-def replay(root,i):
-    job,m = anchor(i)
+def replay(root,i,*,panel=p,chunk=10):
+    job,m = panel.anchor(i)
     t,h,_ = task(job['index'])
-    tag = ticket(i)
+    tag = panel.ticket(i)
     path = root/tag['key']
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and not any(os.environ.get(k) for k in
          ('ATLAS_POLICY_DEVICE','ATLAS_MOLMO','MUJOCO_EGL_DEVICE_ID')) and read(path/'attempt.json')==tag,'CPU only')
@@ -90,7 +99,12 @@ def replay(root,i):
     stamps = primary['private'].pop('clock')
     clock = clock_report(stamps,560,physical['process']['terminal']['strict_first'])
     wire = primary['wire']
-    host.verify(wire,job['branch'],m['prefix']['commands'])
+    host.verify(wire,job['branch'],m['prefix']['commands'],chunk=chunk)
+    if chunk==12:
+        tail = np.array(primary['private'].pop('unexecuted'),dtype=np.float32)
+        need(tail.shape==(8,7) and np.isfinite(tail).all() and np.max(abs(tail))<=1 and
+             host.digest(np.vstack((tape[-4:],tail)))==wire['queries'][-1]['native'],
+             'changed or resubmitted native tail')
     need(online is None and actions.tobytes()==tape.tobytes() and encode(primary['physical'])==encode(physical) and
          encode(primary['private'])==encode(detail) and encode(clock)==encode(primary['clock']) and
          primary['prefix']==m['prefix']==dict(commands=host.digest(tape[:280]),states=sha(encode(detail['states'][:280])),
@@ -102,18 +116,18 @@ def replay(root,i):
         need(not np.any(tape[280:,:6]) and tape[280:,6].tobytes()==280*tape[279,6].tobytes(),'wrong direct suffix')
     for q,(a,b) in zip(wire['queries'],stamps['requests_ns'],strict=True):
         f = q['frame']
-        need(stamps['wall_ns'][f]<=a<b<=stamps['wall_ns'][f+1] and q['applied']==host.digest(tape[f:f+10]),
+        need(stamps['wall_ns'][f]<=a<b<=stamps['wall_ns'][f+1] and q['applied']==host.digest(tape[f:f+chunk]),
              'unbilled or changed retry response')
     save(path/'replay.json',dict(key=tag['key'],digest=sha(encode(physical))))
 
 
-def inspect(root,i):
-    tag = ticket(i)
+def inspect(root,i,*,panel=p):
+    tag = panel.ticket(i)
     path = root/tag['key']
     doc = read(path/'receipt.json')
     need(read(path/'attempt.json')==tag and read(path/'replay.lock')==tag['key'] and
          read(path/'replay.json')==dict(key=tag['key'],digest=doc['replay']),'missing continuation audit')
-    check(i,doc)
+    panel.check(i,doc)
     return doc
 
 
@@ -156,16 +170,24 @@ def remaining(shard):
 
 def run_one(root,i,client,gpu,egl,history):
     need(i not in p.slots(-1),'pilot is read-only')
-    job,m = anchor(i)
+    issue(root,i,client,gpu,egl,history,panel=p,chunk=10,runner=__file__)
+
+
+def issue(root,i,client,gpu,egl,history,*,panel,chunk,runner):
+    if panel is p:
+        need(chunk==10 and i not in p.slots(-1),'original pilot is read-only')
+    else:
+        need(chunk==panel.CHUNK==12,'unregistered continuation')
+    job,m = panel.anchor(i)
     t,h,_ = task(job['index'])
-    tag = ticket(i)
+    tag = panel.ticket(i)
     need(exclusive(client,gpu) and host.digest(history)==m['prefix']['commands'],'shared device or wrong history')
     path = root/tag['key']
     path.mkdir()
     save(path/'attempt.json',tag)
     env = admission.handover(t,path,egl,h)
     try:
-        tape,doc = control(env,t,client,history,job,m)
+        tape,doc = control(env,t,client,history,job,m,chunk=chunk)
     finally:
         env.close()
         del env
@@ -174,14 +196,14 @@ def run_one(root,i,client,gpu,egl,history):
         np.save(f,tape,allow_pickle=False)
     save(path/'primary.json',doc)
     child = dict(os.environ,CUDA_VISIBLE_DEVICES='')
-    for k in ('MUJOCO_EGL_DEVICE_ID','ATLAS_POLICY_DEVICE','ATLAS_MOLMO'):
+    for k in ('MUJOCO_EGL_DEVICE_ID','ATLAS_POLICY_DEVICE','ATLAS_MOLMO','ATLAS_TBD','ATLAS_QWEN','ATLAS_TBD_SOURCE'):
         child.pop(k,None)
-    subprocess.run([sys.executable,'-B',str(Path(__file__).resolve()),'--replay',str(root),'--slot',str(i)],
+    subprocess.run([sys.executable,'-B',str(Path(runner).resolve()),'--replay',str(root),'--slot',str(i)],
                    timeout=240,env=child,check=True)
     doc.pop('private')
     doc.update(ticket=tag,replay=sha(encode(doc['physical'])),exclusive_at_end=exclusive(client,gpu))
     save(path/'receipt.json',doc)
-    inspect(root,i)
+    inspect(root,i,panel=panel)
     print('VERIFIED',i,doc['replay'],flush=True)
 
 

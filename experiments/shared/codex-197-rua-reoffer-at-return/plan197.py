@@ -89,11 +89,15 @@ def outcome(x,goal):
 
 def check(i,d):
     job,m = anchor(i)
+    return check_receipt(job,m,ticket(i),d,chunk=10)
+
+
+def check_receipt(job,m,tag,d,*,chunk):
     need(set(d)=={'ticket','wire','physical','clock','prefix','rgb','exclusive_at_end','replay'} and
-         encode(d['ticket'])==encode(ticket(i)) and d['exclusive_at_end'] is True and
+         encode(d['ticket'])==encode(tag) and d['exclusive_at_end'] is True and
          d['prefix']==m['prefix'] and d['rgb']==m['rgb'],'unmatched boundary')
     wire,x = d['wire'],d['physical']
-    host.verify(wire,job['branch'],m['prefix']['commands'])
+    host.verify(wire,job['branch'],m['prefix']['commands'],chunk=chunk)
     term = x['process']['terminal']
     need(sha(encode(x))==d['replay'] and wire['commands']==x['commands_sha256'] and x['actuation'] is None and
          all(host.base.valid(x[k]) for k in ('end','states_sha256')) and 'dual' not in x,'changed trial')
