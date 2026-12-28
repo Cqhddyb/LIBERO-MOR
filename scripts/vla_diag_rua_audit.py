@@ -270,6 +270,10 @@ def fairness():
     import card204
     card204.display(card204.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-205-rua-sensor-arrival'))
+    import card205
+    card205.display(card205.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

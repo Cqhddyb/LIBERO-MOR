@@ -146,6 +146,20 @@ def load(part):
     return data
 
 
+def coverage():
+    """Descriptive support check added after collection. Not another performance estimate."""
+    plan = panel.locked()
+    result = {}
+    for split in ('dev','transfer'):
+        pairs = [p for p in plan['pairs'] if p['split']==split]
+        p = dict(plan,pairs=pairs)
+        types = {(x['early'],x['normal']['late'],x['blocked']['late']) for x in pairs}
+        result[split] = dict(unique_pairs=len(types),equal_openings={
+            side:sum(x['early']==x[side]['late'] for x in pairs) for side in api.SIDES},
+            unique_prompts_by_order=[len({row['prompt'] for row in messages(q)}) for q in (p,api.delayed(p))])
+    return result
+
+
 def check(write=False):
     c = audit({k:load(k) for k in PARTS})
     if write:
@@ -156,6 +170,7 @@ def check(write=False):
 
 def display(card):
     print('205 | actual decisions on recorded openings, not robot success')
+    print('205 | visible support, not independent trials',coverage())
     for model,v in card['models'].items():
         print(model,'| four correct per transfer pair, ordered then late',
               *(v[k]['results']['transfer']['passed_both_checks'] for k in ORDERS),

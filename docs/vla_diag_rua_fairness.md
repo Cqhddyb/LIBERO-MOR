@@ -226,6 +226,13 @@ Identical final messages can require different decisions. If a worker receives
 history from an adapter, test the adapter and model together and name that
 boundary; this does not establish internal model memory.
 
+**Do not silently sort messages in only one arm.** In a [text-only delivery-order test](../experiments/shared/codex-205-rua-sensor-arrival/README.md),
+putting the newer stamp first changed all 16 blocked-release decisions of the 8B
+supervisor from withdrawal to retry. On every such history the two displayed
+numbers were equal. These were only three distinct blocked inputs per order;
+this diagnoses interface sensitivity, not a benefit of network delay. Freeze
+the presentation order before comparing models. Do not select each one's best order.
+
 **Distinguish a stale sensor from a misleading label.** Keep the images,
 reading and action request fixed. Compare an unknown sampling time with
 [the actual capture tick](../experiments/shared/codex-173-rua-opening-timestamp/README.md).

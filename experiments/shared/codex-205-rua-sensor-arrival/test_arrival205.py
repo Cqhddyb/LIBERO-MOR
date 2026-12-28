@@ -78,6 +78,22 @@ class Arrival(unittest.TestCase):
         d['calls'][1],d['calls'][3] = d['calls'][3],d['calls'][1]
         self.assertRaises(ValueError,c.verify,'pilot','2b','ordered',d)
 
+    def test_published_joint_results_and_effective_support(self):
+        doc = c.check()
+        self.assertEqual(pin(doc),'dabd53cb0858c57bee13ae3be776b3867c57864a3ac11f9cf47fd87a1ba4925b')
+        self.assertEqual(c.coverage()['transfer'],dict(unique_pairs=3,unique_prompts_by_order=[9,9],
+                                                      equal_openings=dict(normal=0,blocked=16)))
+        for m,v in doc['models'].items():
+            for order in c.ORDERS:
+                cost = v['cost'][order]
+                self.assertEqual((cost['unique_prompts'],cost['decisions'],cost['setup_generations']),(9,80,8))
+                x = v[order]['results']['transfer']
+                self.assertEqual((x['refreshed_both'],x['invalid']),(16,0))
+            t = v['paired']['transfer']
+            self.assertEqual((t['changed_current'],t['changed_missing']),(16,0))
+            self.assertEqual(t['joint']['gained' if m=='8b' else 'neither'],16)
+        self.assertEqual(doc['new_physical_episodes'],0)
+
     def test_complete_grid_and_calibration(self):
         d = {'2b':{'ordered':self.a,'late':self.b}}
         self.assertRaises(ValueError,c.audit,{'pilot':d})

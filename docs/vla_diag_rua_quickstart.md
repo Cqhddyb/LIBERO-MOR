@@ -23,6 +23,9 @@ For a **stateful supervisor**, [run a sequence of observations, resets and ident
 Use this protocol to distinguish a missed update from acting on the last episode's reading.
 The host never reuses a previous decision. It reports missing-sensor behavior separately from physical success.
 
+To check **out-of-order sensor delivery**, [compare the same two time-stamped events in both orders](../experiments/shared/codex-205-rua-sensor-arrival/README.md).
+Use `reorder` before dispatch and `compare` on the two recorded ledgers. Report distinct inputs as well as calls.
+
 For **one return or a sample not selected by success**, use the [label-free supervisor example](../experiments/shared/codex-203-rua-unlabelled-handbacks/README.md).
 Use `--unlabelled` with `returns.json`; it asks HOLD / SAME / SWITCH without requiring a positive and a negative.
 The standalone worker needs only Python. The output distinguishes physical histories from unique model queries.
