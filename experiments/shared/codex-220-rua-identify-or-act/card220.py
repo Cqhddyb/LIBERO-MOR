@@ -14,7 +14,9 @@ from card219 import bank,source,pin,read,save,api,encode,need
 from vla_diag_rua_push_panel import wire,sha
 import infer220 as worker
 from infer220 import MODELS
+import serve8_220 as fixed
 
+INTERRUPTION = '3a4182a8efdd6a99ba0378a4fd307b75c6992d7adcd20b42560c2860284769f8'
 PILOT = None
 VERSION = 'rua-identify-or-act-v1'
 
@@ -75,12 +77,46 @@ def frozen():
     return d,qs
 
 
+def interruption():
+    doc = read(HERE/'interruption.json',INTERRUPTION)
+    spec,qs = frozen()
+    k = spec['plan']['pilot']['8b'][0]
+    old = doc['stopped8']
+    need(old['calls']==0 and old['log']==sha(b'') and old['failure']=='pre-decode-stage-3-rejected'
+         and old['reservation']==dict(question=k,packet=spec['packets'][k])
+         and (qs[k]['pair'],qs[k]['kind'])==(2,1),'unexpected interruption')
+    return doc
+
+
+def keys_for(model,part):
+    keys = frozen()[0]['plan'][part][model]
+    if (model,part)==('8b','pilot'):
+        need(keys[0]==interruption()['stopped8']['reservation']['question'],'wrong quarantine')
+        return keys[1:]
+    return keys
+
+
+def continuation():
+    spec,_ = frozen()
+    return dict(plan=pin(spec),interruption=INTERRUPTION,profile8=fixed.profile(),
+                remaining8=keys_for('8b','pilot'),rest=spec['plan']['rest'])
+
+
+def checked_continuation():
+    doc = read(HERE/'continuation.json')
+    need(encode(doc)==encode(continuation()),'changed recovery contract')
+    return doc
+
+
 def dispatch(model,part,archive,out,argv,timeout=240):
     spec,qs = frozen()
     need(part in ('pilot','rest') and model in MODELS,'bad group')
+    checked_continuation()
+    need((model,part)!=('2b','pilot') and not (HERE/(part+'.json')).exists(),'already sealed')
     if part=='rest':
+        need(PILOT is not None,'unaccepted pilot')
         pilot(read(HERE/'pilot.json',PILOT))
-    keys = spec['plan'][part][model]
+    keys = keys_for(model,part)
     need(packets(qs,archive)==spec['packets'],'raw packet mismatch')
     out.mkdir(parents=True)
     items = []
@@ -100,13 +136,7 @@ def dispatch(model,part,archive,out,argv,timeout=240):
     save(out/'answers.json',items)
 
 
-def verify(m,part,d):
-    spec,qs = frozen()
-    profile = spec['plan']['workers'][m]
-    keys = spec['plan'][part][m]
-    need(set(d)=={'plan','gate','calls','rows'} and d['plan']==pin(spec) and type(d['calls']) is list and
-         type(d['rows']) is list and len(d['calls'])==len(d['rows'])==len(keys),'missing or extraneous replies')
-    gate = d['gate']
+def verify_gate(gate,profile):
     need(set(gate)=={'profile','checks'} and encode(gate['profile'])==encode(profile) and
          len(gate['checks'])==2,'wrong checkpoint')
     warm = worker.small.synthetic()
@@ -116,6 +146,19 @@ def verify(m,part,d):
         source.validate_call(r,stage,key,text,sha(warm),r['answer'])
     stable = [pin({k:v for k,v in r.items() if k!='local_ns'}) for r in gate['checks']]
     need(stable[0]==stable[1],'unstable synthetic check')
+    return stable[0]
+
+
+def verify(m,part,d):
+    spec,qs = frozen()
+    profile = spec['plan']['workers'][m] if m=='2b' else checked_continuation()['profile8']
+    keys = keys_for(m,part)
+    need(set(d)=={'plan','gate','calls','rows'} and d['plan']==pin(spec) and type(d['calls']) is list and
+         type(d['rows']) is list and len(d['calls'])==len(d['rows'])==len(keys),'missing or extraneous replies')
+    stable = verify_gate(d['gate'],profile)
+    if m=='8b':
+        old = interruption()['stopped8']
+        need(verify_gate(old['gate'],spec['plan']['workers'][m])==stable,'changed calibration after recovery')
     for k,h,c in zip(keys,d['rows'],d['calls'],strict=True):
         q = qs[k]
         identify = q['kind']==-1
@@ -125,12 +168,12 @@ def verify(m,part,d):
              h['answer'] in (*menu,'INVALID'),'mismatched response')
         source.validate_call(c,2 if identify else 3,k,q['text'],h['packet'],h['answer'])
         need(c['local_ns']<=h['wait_ns'],'inconsistent timing')
-    return stable[0]
+    return stable
 
 
 def seal(m,part,out,archive):
     spec,qs = frozen()
-    ids = spec['plan'][part][m]
+    ids = keys_for(m,part)
     need(packets(qs,archive)==spec['packets'] and {p.stem for p in out.glob('*.sent')}==set(ids),'missing input')
     rows = read(out/'answers.json')
     for j,(k,r) in enumerate(zip(ids,rows,strict=True)):
@@ -146,6 +189,7 @@ def seal(m,part,out,archive):
 
 def pilot(data):
     need(set(data)==set(MODELS),'incomplete pilot')
+    need(encode(data['2b'])==encode(interruption()['sealed2']),'replaced completed pilot')
     return {m:verify(m,'pilot',data[m]) for m in MODELS}
 
 
