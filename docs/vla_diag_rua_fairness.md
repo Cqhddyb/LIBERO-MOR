@@ -167,7 +167,7 @@ Across the [three supervisor menus](../experiments/shared/codex-200-rua-three-wa
 11 decisions changed with option order but only four strict outcomes changed.
 This is different from the 11 states where the physical alternatives disagree.
 
-[Hold the first option fixed and swap the other two](../experiments/shared/codex-235-rua-tool-order-balance/README.md) before attributing choices to the observed state. Two HOLD-first menus produced the same 22 strict outcomes on 46 returns, but the selected continuations required 0 versus 244 skill calls. Count gains and losses separately, and do not choose the cheapest order after seeing results.
+[Hold the first option fixed and swap the other two](../experiments/shared/codex-235-rua-tool-order-balance/README.md) before attributing choices to the observed state. For 2B, two HOLD-first menus produced the same 22 strict outcomes on 46 returns, but the selected continuations required 0 versus 244 skill calls. For 8B, the swap changed six decisions and the score went from 23 to 25: three gains and one loss. Across all six orders 27/46 choices stayed fixed for 8B versus 0/46 for 2B, despite nearly identical mean success. Count gains and losses separately, and do not choose the cheapest order after seeing results.
 
 [Keep the identity of the returning skill fixed when reallocating retries](../experiments/shared/codex-232-rua-conditioned-delegation/README.md).
 Report each menu separately. On these same hand-backs one supervisor switched every time when SWITCH was listed first and never switched when HOLD was listed first.

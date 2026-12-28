@@ -308,6 +308,7 @@ def fairness():
     sys.path.insert(0, str(SHARED / 'codex-235-rua-tool-order-balance'))
     import card235
     card235.display(card235.check())
+    card235.display(card235.check(model='8b'))
 
     sys.path.insert(0, str(SHARED / 'codex-238-rua-takeover-gripper-contract'))
     import card238
