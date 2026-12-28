@@ -1,7 +1,5 @@
 """Offline checks for signed, matched round-trip controls. No action or model dispatch."""
 import argparse
-import gzip
-import json
 import math
 from pathlib import Path
 
@@ -92,35 +90,49 @@ def report(rows, pilot=False):
                 groups={k:counts(ids) for k,ids in groups.items()})
 
 
-def load():
-    rows = read(HERE/'pilot.json')
-    report(rows,True)
-    src = HERE/'rest.json.gz'
-    if src.exists():
-        raw = gzip.decompress(src.read_bytes())
-        extra = json.loads(raw)
-        need(encode(extra)+b'\n'==raw and len(extra)==21,'invalid evidence')
-        rows.extend(extra)
-    return rows
+STOPPED = '38b299e6d3030a7a70fc7fbed4b89b5ee0a3c064cf91b907edf0c6d6eed0568c'
+
+
+def stopped(doc):
+    plan,pin = p.locked()
+    jobs = plan['jobs']
+    keys = [job['keys'][arm] for job in jobs for arm in ARMS]
+    need(pin==doc['plan']==PLAN and doc['assignment']==dict(plan=pin,pilot=None,slots=[0,1,2]) and
+         len(doc['complete'])==2 and doc['all_score'] is None and doc['unissued']==keys[8:] and
+         doc['interrupted']==dict(key=keys[7],bddl=jobs[2]['bddl'],reason='physics warning',
+             warning='WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 7.2440.',
+             primary=False,replayed=False),'unmatched stop or changed denominator')
+    detail = [check(i,row) for i,row in enumerate(doc['complete'])]
+    need(all(not r['rejected'] for r in detail),'missing matched arms')
+    # The study passive motion was independently replayed; its full reset was never sealed as a group.
+    last = doc['unpaired']
+    start = last['motion']['start']
+    need(g.digest(start) and len({start,*(r['reset']['end'] for r in doc['complete'])})==3, 'wrong start')
+    branch(jobs[2],'passive',{'end':start},last)
+    need(sha(encode(doc))==STOPPED,'original stop changed')
+    return dict(full_score=None,control_comparisons=detail,planned=72,complete_groups=2,paired_motions=6,
+                verified_unpaired=1,interrupted=1,unissued=len(keys[8:]),policy_calls=0)
+
+
+def check_stop(export=None):
+    need(not any((HERE/f).exists() for f in ('pilot.json','rest.json.gz','card.json')), 'closed registration')
+    doc = read(HERE/'stopped.json')
+    result = stopped(doc)
+    if export is not None:
+        export.mkdir(parents=True)
+        for i,row in enumerate(doc['complete']):
+            save(export/f'{i}.json',{a:d['motion']['events'] for a,d in row['arms'].items()})
+    return result
+
+
+def display(doc):
+    print('208 | 72 planned: 6 matched + 1 unpaired replay, 1 interrupted, 64 unissued | no overall score')
+    for i,row in enumerate(doc['control_comparisons']):
+        print(p.STARTS[i][-1], 'passive / once / cycle, endpoint vs verified cycle:',
+              [(row['branches'][k]['endpoint'],row['branches'][k]['strict_cycle']) for k in ARMS])
 
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write',action='store_true')
     parser.add_argument('--export',type=Path)
-    args = parser.parse_args()
-    rows = load()
-    doc = report(rows,len(rows)==3)
-    target = HERE/'card.json'
-    if doc['pilot']:
-        need(not target.exists() and not args.write and not args.export, 'no aggregate before all controls')
-    else:
-        if args.write:
-            save(target,doc)
-        need(encode(read(target))==encode(doc),'changed score')
-        if args.export:
-            args.export.mkdir(parents=True)
-            for i in doc['admitted']:
-                save(args.export/f'{i}.json',{a:d['motion']['events'] for a,d in rows[i]['arms'].items()})
-    print(sha(encode(doc)),doc['rows'],'inspected',doc['inspected'],'eligible',doc['eligible'],'excluded',doc['excluded'])
-    print(doc['groups'].get('all'))
+    display(check_stop(parser.parse_args().export))

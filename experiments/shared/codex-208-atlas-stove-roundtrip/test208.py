@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from copy import deepcopy
 from types import SimpleNamespace
 
@@ -110,7 +111,29 @@ class Cycles(unittest.TestCase):
         def step(u):
             cmds.append(u)
             return obs
-        log,_ = run.control(SimpleNamespace(advance=step,actions=cmds),p.compile_task(0)[0],'passive',obs)
+        # A no-physics loop can finish within one tick of a coarse host clock.
+        with patch.object(run,'monotonic_ns',side_effect=range(562)):
+            log,_ = run.control(SimpleNamespace(advance=step,actions=cmds),p.compile_task(0)[0],'passive',obs)
         self.assertEqual(log,[])
         self.assertEqual(len(cmds),560)
         np.testing.assert_array_equal(np.stack(cmds),np.tile(run.g.NEUTRAL,(560,1)))
+
+    def test_stop_preserves_all_tickets(self):
+        result = audit.check_stop()
+        self.assertIsNone(result['full_score'])
+        self.assertEqual(sum(result[k] for k in ('paired_motions','verified_unpaired','interrupted','unissued')),72)
+        self.assertRaises(RuntimeError,run.run,None,None)
+        for group in result['control_comparisons']:
+            self.assertTrue(group['branches']['passive']['endpoint_without_cycle'])
+            self.assertTrue(group['branches']['cycle']['strict_cycle'])
+            self.assertFalse(group['branches']['once']['strict_cycle'])
+
+    def test_no_replacement(self):
+        doc = audit.read(audit.HERE/'stopped.json')
+        self.assertRaises(ValueError,audit.stopped,dict(doc,all_score=0))
+        self.assertRaises(ValueError,audit.stopped,dict(doc,unissued=doc['unissued'][1:]))
+        bad = deepcopy(doc)
+        bad['unpaired']['key'] = bad['interrupted']['key']
+        self.assertRaises(ValueError,audit.stopped,bad)
+        doc['complete'][0]['arms']['cycle']['grants'][1]['can_act'] = True
+        self.assertRaises(ValueError,audit.stopped,doc)

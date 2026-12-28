@@ -36,6 +36,16 @@ These commands need no checkpoints, simulator or paid service. They test the loc
 | Sensor cost | Freeze the camera/cache policy. Log reads, distinct captures and waiting time. A same-tick cache must respect permissions, camera, episode and intervention. | If one arm gets more time to answer, do not infer better reasoning from more replies. |
 | Practice, calls and clocks | Freeze the practice source, revisions and service boundary. Distinguish fresh calls from reused decisions. Include final observation and declaration waits if the protocol charges them. | Keep [incompatible comparisons](../experiments/shared/codex-113-rua-comparison-tracks/README.md) and lockstep versus continuously advancing trials separate. |
 
+## Could doing nothing satisfy the endpoint?
+
+For a reversible task, run a passive control, a single change and the full
+sequence. The [stove round-trip judge](../experiments/shared/codex-208-atlas-stove-roundtrip/README.md)
+requires contact, the requested transition and withdrawal in both halves.
+On two completed starts passive and round-trip both satisfied the final state.
+Only the round-trip verified both operations. The next start triggered a physics
+warning; the panel has **no overall score**. Do not report a returned lease,
+a true initial predicate or an unavailable branch as agent performance.
+
 ## Could the supervisor recognize a failed skill after a normal return?
 
 Record three different events: a grant ended, the supervisor accepted the result,

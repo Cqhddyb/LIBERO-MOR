@@ -278,6 +278,10 @@ def fairness():
     import card206
     card206.display(card206.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-208-atlas-stove-roundtrip'))
+    import card208
+    card208.display(card208.check_stop())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

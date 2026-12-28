@@ -1,8 +1,6 @@
 """Commission cycles via Hybrid; replay saved actions without the host or the geometry controller."""
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 from contextlib import nullcontext
-import multiprocessing as mp
 import os
 from pathlib import Path
 import sys
@@ -231,36 +229,7 @@ def trial(folder,i,arm,replay,expected):
 
 
 def run(root,pin):
-    pilot = pin is None
-    earlier = [] if pilot else read(HERE/'pilot.json',pin)
-    if not pilot:
-        audit.report(earlier,True)
-    need(p.locked()[1]==PLAN and (not pilot or not (HERE/'pilot.json').exists()) and
-         not (HERE/'rest.json.gz').exists(),'wrong plan or sealed batch')
-    root.mkdir(parents=True)
-    ids = list(range(3) if pilot else range(3,24))
-    save(root/'assignment.json',dict(plan=PLAN,pilot=pin,slots=ids))
-    rows = []
-    config = dict(mp_context=mp.get_context('spawn'),max_workers=1,initializer=initialize,initargs=(root,))
-    with ProcessPoolExecutor(**config) as active, ProcessPoolExecutor(**config) as verifier:
-        for i in ids:
-            row = dict(index=i,bddl=p.compile_task(i)[0]['bddl'],reset=None,arms={})
-            for arm in ARMS:
-                pid,reset,d = active.submit(trial,root,i,arm,False,row['reset']).result()
-                row['reset'] = reset
-                if d is None:
-                    break
-                cpu,_,pin2 = verifier.submit(trial,root,i,arm,True,reset).result()
-                need(pid!=cpu and pin2==sha(encode(d['motion'])),'not independently verified')
-                row['arms'][arm] = dict(d,replay=pin2)
-                print('replayed',i,arm,pin2,flush=True)
-            verdict = audit.check(i,row)
-            save(root/f'{i}.json',row)
-            rows.append(row)
-            print('screened',i,verdict['rejected'],verdict['eligible'],flush=True)
-    doc = audit.report(earlier+rows,pilot)
-    save(root/('pilot.json' if pilot else 'rest.json'),rows)
-    print(doc['rows'],doc['eligible'],flush=True)
+    raise RuntimeError('208 closed after a physics warning; use card208.py')
 
 
 if __name__=='__main__':
