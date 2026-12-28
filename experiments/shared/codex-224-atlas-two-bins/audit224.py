@@ -11,7 +11,8 @@ import gate224 as gate
 from gate224 import HERE, bins, encode, need, p, read, save, sha
 
 PINS = {'cpu_pilot':'f94657db7c143dbe18b519b3ce29511f23775878051735bb9b7327f7d0831b1c',
-        'cpu':'f6c700baf8eaaf7cee9dc0b27bf0b353b205068d4518dbfb5ebaa89ff9516902'}
+        'cpu':'f6c700baf8eaaf7cee9dc0b27bf0b353b205068d4518dbfb5ebaa89ff9516902',
+        'egl_pilot':'cf5e1a246ef5d39153b6707481c692a36db38dac8d19f5153fe9ae7d60ddd26b'}
 
 
 def verify(stage):
