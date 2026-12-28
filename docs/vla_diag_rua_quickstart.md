@@ -93,6 +93,26 @@ python scripts/vla_diag_rua_held.py decompose "$WORK/held/answers.json" "$WORK/p
 python scripts/vla_diag_rua_held.py --tray decompose tray-answers/2b.json tray-routed.json
 ```
 
+## Is the planner using a tool report or is the host making the decision?
+
+For a **new worker** that will also be tested with detector feedback, run the
+[combined test](../experiments/shared/codex-185-rua-tray-report-reliance/README.md)
+**instead of** a separate tray run. Its 654 questions already include the 222
+baseline questions. `decompose` uses those same answers to evaluate a host
+that implements the conditional decision itself. No second worker launch.
+
+```sh
+R=scripts/vla_diag_rua_reports.py
+python "$R" self-check
+python "$R" run "$PACKETS" report-run --worker python -I -u experiments/shared/codex-185-rua-tray-report-reliance/example185.py
+python "$R" verify "$PACKETS" report-run
+python "$R" decompose report-run/answers.json report-routing.json
+```
+
+The example unconditionally trusts a named report, even a misleading one.
+It never uses the images to decide. Replace it with a trusted, stateless
+JSONL worker and a new output directory. Do not relaunch a pending request.
+
 ## Only routing and feedback
 
 ```sh

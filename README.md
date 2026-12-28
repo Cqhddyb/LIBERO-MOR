@@ -10,7 +10,7 @@
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
 
-**Audit measured task coverage:** the [original inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) grew from 274 to [590 distinct clean native requests](experiments/shared/codex-172-atlas-component-controls/README.md#coverage-after-deduplication) out of 5,400 parsed candidates. See [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
+**Audit measured task coverage:** the [original inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) grew from 274 to [1,014 distinct clean native requests](experiments/shared/codex-177-atlas-workspace-complement/README.md#distinct-clean-native-coverage) across four workspaces out of 5,400 parsed candidates. See [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
 
 **Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
 
@@ -18,7 +18,7 @@
 
 **Test a hand-back decision:** [RUA Hand-back 136](experiments/shared/codex-127-rua-handback-suite/README.md) - run `python scripts/vla_diag_rua_selector.py self-check`, then compare a new selector against fixed-action and log-only controls.
 
-**Evaluate a tool agent:** [Run a process card](experiments/shared/codex-167-rua-process-card/README.md) for routing, recovery, self-report and changed goals. The [RUA quickstart](docs/vla_diag_rua_quickstart.md) also covers live trials and the separate RoboRSIBench/ASPIRE plugin.
+**Evaluate a tool agent:** [Run a process card](experiments/shared/codex-167-rua-process-card/README.md) for routing, recovery, self-report and changed goals. Compare [unreliable tool reports](experiments/shared/codex-185-rua-tray-report-reliance/README.md) and [takeovers at equal cost](experiments/shared/codex-186-rua-takeover-budget/README.md). The [RUA quickstart](docs/vla_diag_rua_quickstart.md) also covers live trials and the separate RoboRSIBench/ASPIRE plugin.
 
 For model download links, external simulator assets, checkpoint-version caveats, and server migration instructions, see [Asset downloads and migration](docs/ASSETS.md). For benchmark governance, preregistration boundaries, and milestone tracking, see [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) and [`experiments/shared/ROADMAP.md`](experiments/shared/ROADMAP.md).
 

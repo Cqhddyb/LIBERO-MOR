@@ -220,6 +220,10 @@ def fairness():
     import card184
     card184.display(card184.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-185-rua-tray-report-reliance'))
+    import card185
+    card185.display(card185.check())
+
     sys.path.insert(0, str(SHARED / 'codex-186-rua-takeover-budget'))
     import card186
     card186.display(card186.check())

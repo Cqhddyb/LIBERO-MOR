@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-two panels relevant to a Hybrid fairness check.
+# Recount only the twenty-three panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -122,6 +122,13 @@ this produced 112/112 correct positions for each worker with one naming order,
 but only 108/112 and 76/112 after reversing the label order. Those 112 positions
 are projections of 28 answers, not independent trials. Compare the unassisted
 planner, fixed routing, and two-call consensus with abstention separately.
+
+**Can the planner use an unreliable tool?** Keep the camera packets, goal and
+button order fixed. Compare [no report, unavailable, correct and incorrect labels](../experiments/shared/codex-185-rua-tray-report-reliance/README.md).
+On transfer the 8B worker chose correctly 48, 59, 65 and 54 times out of 112,
+respectively. Even an empty report changes answers. A text-only control that
+trusts every label gets 112/112 with correct reports and 0/112 when reversed.
+Do not use the correct-report condition alone as evidence of grounding.
 
 **Check when each observation was captured.** A fast cache hit can still
 return the wrong observation. Bind each camera and the gripper reading to
