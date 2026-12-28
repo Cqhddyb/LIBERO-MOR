@@ -144,6 +144,10 @@ one required 29 retries and the other 39. Compare to always holding,
 always retrying, and a uniform allocation at the same retry count.
 Do not mistake an acceptance judgment for a command.
 
+## Did the extra calls rescue a failure?
+
+[Charge each retry to its measured outcome relative to HOLD](../experiments/shared/codex-240-rua-retry-cost/README.md). On 46 preselected returns, keeping HOLD first and reversing the other options added 244 lower-policy queries, none on a rescue. Count queries on rescues, regressions, unchanged successes and unchanged failures separately. A cheaper allocation found using the answers is a hindsight bound, not a deployable speedup.
+
 ## Was the gain from trying again or changing the controller?
 
 Choose the physical requests before seeing first outcomes. The [unlabelled action panel](../experiments/shared/codex-203-rua-unlabelled-handbacks/README.md)
