@@ -110,8 +110,13 @@ def report(name,split,out=None):
 ROSTER = 'afcda4e99a82955feccd85bd7ed7e5e2ecd7b45948a9f92691a488fa3a8a6981'
 
 
+PILOT = '6e858540559256ef1b084700726c829f8f48534f8e7fbe7e7311b4bc2f9eda2e'
+
+
 def check(split,*,write_result=False,out=None):
-    require(split=='development' and digest(frozen())==ROSTER,'development only or changed roster')
+    require(split in ('development','transfer') and digest(frozen())==ROSTER, 'panel or roster drift')
+    if split=='transfer':
+        require(digest(check('development'))==PILOT,'missing or different development check')
     if out is not None:
         out.mkdir(parents=True,exist_ok=False)
     doc = {k:report(k,split,out) for k in SOURCES}
@@ -124,7 +129,7 @@ def check(split,*,write_result=False,out=None):
 
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action',choices=('roster','development'))
+    ap.add_argument('action',choices=('roster','development','transfer'))
     ap.add_argument('--write',action='store_true')
     ap.add_argument('--out',type=Path)
     args = ap.parse_args()

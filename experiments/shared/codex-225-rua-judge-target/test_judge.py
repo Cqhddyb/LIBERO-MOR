@@ -92,3 +92,11 @@ class TestJudge(unittest.TestCase):
         self.assertEqual(audit.digest(doc),'afcda4e99a82955feccd85bd7ed7e5e2ecd7b45948a9f92691a488fa3a8a6981')
         pins = {v['pin'] for panel in doc['panels'].values() for v in panel.values()}
         self.assertEqual(len(pins),4)
+
+    def test_development_recount(self):
+        actual = ledger.check('development')
+        self.assertEqual(audit.digest(actual),ledger.PILOT)
+        for k,n in [('living',4),('tray',8)]:
+            self.assertEqual(actual[k]['by_update']['change']['initial']['final_only'],n)
+            self.assertEqual(actual[k]['by_update']['keep']['initial']['final_only'],0)
+            self.assertEqual(actual[k]['all']['selected']['proxy_only'],0)
