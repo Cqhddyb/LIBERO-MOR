@@ -15,6 +15,10 @@ To test **acceptance after hand-back**, [recount the learned skill returns](../e
 or [run a supervisor on your own independently judged pairs](../experiments/shared/codex-193-rua-portable-return-panel/README.md).
 A correct control transfer, a correct decision and physical success are separate outcomes.
 
+To test **scene recognition versus following the request**, [cross both endpoint states with both requested states](../experiments/shared/codex-212-rua-state-goal-cross/README.md).
+The stove example separates a change to the camera from a change to the instructions.
+A worker can score 50% by ignoring the image or the request. Check both paired axes.
+
 To ask **what to do next**, [try HOLD versus RETRY on your own returns](../experiments/shared/codex-198-rua-return-action-choice/README.md#evaluate-another-supervisor-on-your-own-returns).
 A decision is not a rescue. Compare both [measured alternatives](../experiments/shared/codex-197-rua-reoffer-at-return/README.md)
 from the exact same state, and count harmful retries as well as helpful ones.

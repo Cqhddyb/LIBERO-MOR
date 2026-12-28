@@ -46,6 +46,13 @@ views and 0/24 off views. Only the native burner site was allowed. Do not switch
 on debug markers, give the policy the lamp flag, or use a hidden predicate to
 annotate the image. A pixel difference alone does not establish a model effect.
 
+Then [hold each image fixed and reverse the request](../experiments/shared/codex-212-rua-state-goal-cross/README.md).
+For 8B, showing the built-in lamp alone corrected two decisions; for 2B it
+spoiled four. Adding a description of the lamp is a separate intervention.
+The 8B observer with that description scored 24/32, yet accepted all eight
+presentations of an ON stove when asked to verify OFF. These were four
+endpoints in two menu orders, not eight independent control trials.
+
 ## Could doing nothing satisfy the endpoint?
 
 For a reversible task, run a passive control, a single change and the full

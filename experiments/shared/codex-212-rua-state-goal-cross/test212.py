@@ -112,3 +112,17 @@ class Cross(unittest.TestCase):
             changed = dict(pin=c.sha(c.encode(self.record)),gate=dict(profile=worker.profile(other),checks=[{},{}]),
                            rows=[],calls=[])
             self.assertRaises(ValueError,c.verify,m,'pilot',changed)
+
+    def test_bound_pilot_cannot_swap_workers_or_requests(self):
+        first = c.read(c.HERE/'pilot.json')
+        self.assertEqual(c.sha(c.encode(first)),'e24285f8dae574c03901399d9727e21979230d90d0de143bbd82f112acde7eb2')
+        self.assertEqual(set(c.pilot(first)),set(c.MODELS))
+        self.assertRaises(ValueError,c.pilot,{'2b':first['8b'],'8b':first['2b']})
+        for key,bad in [('answer','INVALID'),('packet','3'*64),('tokens',13),('local_ns',False)]:
+            changed = deepcopy(first)
+            changed['8b']['calls'][0][key] = bad
+            self.assertRaises(ValueError,c.pilot,changed)
+        changed = deepcopy(first)
+        changed['2b']['rows'].reverse()
+        self.assertRaises(ValueError,c.pilot,changed)
+        self.assertRaises(ValueError,c.recount,first,first)

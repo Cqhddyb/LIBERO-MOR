@@ -293,6 +293,10 @@ def fairness():
           {k: visibility['by_prefix'][k]['changed'] for k in ('positive','nonpositive')},
           '| distinct RGB comparisons', visibility['distinct_camera_rgb'])
 
+    sys.path.insert(0, str(SHARED / 'codex-212-rua-state-goal-cross'))
+    import card212
+    card212.display(card212.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
