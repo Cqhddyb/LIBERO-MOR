@@ -82,6 +82,22 @@ def registration(doc):
     return marker,pairs,qs
 
 
+def load_pixels(folder,qs):
+    """Resolve only the exact visible RGB digests, never arbitrary manifest paths."""
+    pixels = {GRAY_PIN:api.GRAY}
+    for item in qs.values():
+        for h in item['rgb']:
+            if h in pixels:
+                continue
+            need(valid_hash(h),'invalid image digest')
+            f = folder/(h+'.rgb')
+            need(f.resolve(strict=True)==f and f.is_file() and f.stat().st_size==api.SIZE,'bad RGB source')
+            raw = f.read_bytes()
+            need(api.digest(raw)==h,'changed camera bytes')
+            pixels[h] = raw
+    return pixels
+
+
 def prepare(folder, pin=None):
     folder = folder.resolve(strict=True)
     source = folder/'pairs.json'
@@ -89,17 +105,7 @@ def prepare(folder, pin=None):
     doc = read(source)
     marker,pairs,qs = registration(doc)
     need(pin is None or valid_hash(pin) and pin==marker,'panel changed after registration')
-    pixels = {api.digest(api.GRAY):api.GRAY}
-    for pair in pairs:
-        for key in ('positive','negative'):
-            for h in pair[key]:
-                if h in pixels:
-                    continue
-                f = folder/(h+'.rgb')
-                need(f.resolve(strict=True)==f and f.is_file() and f.stat().st_size==api.SIZE, 'bad RGB source')
-                raw = f.read_bytes()
-                need(api.digest(raw)==h,'changed camera bytes')
-                pixels[h] = raw
+    pixels = load_pixels(folder,qs)
     packets = {k:api.digest(api.payload(spec,pixels)[:-1]) for k,spec in qs.items()}
     return marker,pairs,qs,pixels,packets
 
