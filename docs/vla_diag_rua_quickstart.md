@@ -13,6 +13,9 @@ The example invokes a learned policy online in lockstep, not a deployment-speed 
 [Bind the judge to the user's final request](../experiments/shared/codex-225-rua-judge-target/README.md#check-your-own-completed-episodes) independently of the agent's chosen skill and its final declaration.
 Then [check both directions of deadline disagreement](../experiments/shared/codex-223-rua-budget-parity/README.md#reproduce-or-audit-a-new-interface) on matched motion controls.
 
+For **multiple simultaneous robots**, [bind the callback to its original question](../experiments/shared/codex-227-rua-reply-routing/README.md#integrate-on-a-trusted-host).
+The standard-library example delivers a later submission first. Never assign an answer by arrival position, tick or identical input bytes.
+
 To distinguish **contact during hand-back from gripping**, [run the evaluator-side contact card](../experiments/shared/codex-214-rua-contact-geometry/README.md#inspect-your-own-hand-back).
 It counts same-side pushes, opposing fingers and concurrent lift separately. Do not send this stream to a planner.
 

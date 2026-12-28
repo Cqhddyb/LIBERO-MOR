@@ -208,6 +208,15 @@ def fairness():
               '| selected-only', z['selected']['proxy_only'], '| missed by initial', z['initial']['final_only'],
               '| false DONE', z['false_done']['n'], '/', z['done'])
 
+    sys.path.insert(0, str(SHARED / 'codex-227-rua-reply-routing'))
+    import route227
+    for name, panel in route227.check('transfer')['panels'].items():
+        event = panel['release']
+        print('227 | offline callback order',name,'| archived calls checked in both orders',panel['recorded_calls'],
+              '| different release choices',panel['checks']['release']['changed_pairs'],'/',panel['pairs'],
+              '| appropriate both: bound vs positional reversal',event['appropriate'],'vs',
+              event['reversed_appropriate'],'/',event['eligible'],'| no new actions')
+
     sys.path.insert(0, str(SHARED / 'codex-178-rua-equivalent-update'))
     import card178
     card178.display(card178.recount())
