@@ -24,3 +24,22 @@ python -B -I -S -m unittest discover -s "$D"
 ```
 
 Canonical input digest, excluding a trailing newline: `ebf728d7b3e16e53f80accfc3baf739f2aa0150e82849cdcba707c428430c821`.
+
+## Recount actual receiver events
+
+[Receiver-aware scorer](../../../scripts/vla_diag_atlas_receiver_events.py) · [Archive checks](events245.py) · [Audit receipt](events-full.json)
+
+From the repository root, Python 3.10+ with no packages:
+
+```sh
+python -B -I -S experiments/shared/codex-245-atlas-native-complement/events245.py full
+python -B -I -S scripts/vla_diag_atlas_receiver_events.py packet.json --request "$SCHEDULED_REQUEST"
+```
+
+The first command checks this study. The second scores **one supplied event record**, without issuing an action. Take the request ID from your trusted schedule, not the agent. `packet.json` has just `request` and `streams`. A [two-bin pilot record](../codex-226-atlas-two-bin-witness/pilot.json) illustrates the nested `physical.streams` format; the scorer does not take the entire pilot file. Only paired-catalog sorting, low split, and shared-container requests are accepted by this entry point.
+
+* `streams.atoms`: four 560-character strings (`ap`, `ar`, `bp`, `br`). Bit 0 is the native predicate; bit 1 is direct body contact with that receiver. `streams.fingers`: all five actual instance names, each with a string of 560 masks (0–3). Do not feed these private channels to the policy.
+* `streams.collateral` records `contact_ticks` (union of robot-contact ticks), `minimal_effect` and `by_body` with `contact_ticks`, `max_mm`, `max_deg`, `within_limits` for each bystander. The plate is a bystander only on the shared-container task. At most two contact ticks and no body over 10 mm or 10 degrees qualifies as minimal impact. `other_run3` separately counts a run of three consecutive finger-contact ticks across the bystander set.
+* `strict` needs both requested predicates and no monitored finger contacts for the last ten ticks. `tolerant` needs both predicates, released targets and minimal bystander impact. Neither implies the other. `strict20` is null without 20 ticks after first strict confirmation. `local.first` and `local.last` require each target's own predicate, direct support and release for ten consecutive ticks, in request order, not scripted action order. These stricter local checks are not additional conditions on native success.
+
+The full check binds all 190 requests, recounts 120 old sorting controls (only 106 in paired scope) and 148 shared-receiver policy records, and compares **only the two local events** in 160 older low split records which lack the five-body streams. No policy was run here. The CLI checks consistency; an independent evaluator must still verify the source, controller, observations, deadlines, motion and replay.
