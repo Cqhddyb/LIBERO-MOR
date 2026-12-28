@@ -83,3 +83,8 @@
 
 - 同步 `778608a`。15 的算子注册已通过。两环境在下一处同样被拒：框架的 `utils.checkpoint` 强依赖 `testing._internal.logging_tensor`。对已选轮包中运行模块顶层导入作只读检查，另有 FSDP 和计算估计工具依赖同一命名空间，三个模块自身不再静态依赖其他测试模块。
 - 仅限两个 Torch 发行包相同的五个文件（每层 33,738 字节），原 RECORD 与内容 SHA-256 已分别匹配：`logging_tensor.py` 为 `4836761982c69bdd2169a7edef45d7a95ee0ae8f8eabd150361d3ec3d97fb89a`、`distributed/fake_pg.py` 为 `39f4515d1ed3b49d1ed958534766ef52cbf7e2ba9b4179300e13e7cf58bc41c9`、`composite_compliance.py` 为 `6acf5d7ef44497646bfb7fb28b5ce6103d7d2e58bfa325e36b6428ed5174e643`、两层 `__init__.py` 为空。只准取这五项后逐件复核，不传测试内容或初始化进程组。沿 13 无设备导入核对，不放行其他用途。
+
+## 2026-12-29T07:18:39+08:00 | Codex | 17 · 一侧离线接口导入通过；另一侧仅准追加缺失值类型定义
+
+- 同步 `25fcb1e`。16 的五项各两份已独立验证。MolmoAct2 的原适配器、处理器类、框架和版本在无设备进程中首次通过（3.10.12、NumPy 1.26.4、Torch 2.7.1+cu126、Torchvision 0.22.1+cu126、Transformers 5.3.0）。并未初始化模型或验证推理。TBD-VLA 已越过相同框架导入，在视觉骨干的 SciPy 依赖加载 NumPy 公开命名空间时拒绝，原因是其底层工具按目录依赖被筛掉的缺失值类型。
+- 仅准补齐 3.12 的原 NumPy 2.2.6 轮包 `numpy/_core/tests/_natype.py`，6,259 字节，原 RECORD 及实际 SHA-256 均为 `f4dfa913d2ee40aaea4fb79ff8ff66b57a5696cdd802c67c251fb7711ed3463b`。仅该定义，无测试数据或额外脚本。不补与此无关的预计算模块。核准后仅复查未通过侧的原 13 无设备导入，仍不实例化模型。
