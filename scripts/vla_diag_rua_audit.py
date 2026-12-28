@@ -236,6 +236,10 @@ def fairness():
     import card192
     card192.display(card192.check())
 
+    sys.path.insert(0, str(SHARED / 'codex-194-rua-ordered-learned-skills'))
+    import card194
+    card194.display(card194.check())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

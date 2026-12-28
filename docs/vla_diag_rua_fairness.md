@@ -7,7 +7,7 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 From the repository root on Python 3.10+ with NumPy and Pillow:
 
 ```sh
-# Recount only the twenty-five panels relevant to a Hybrid fairness check.
+# Recount only the twenty-six panels relevant to a Hybrid fairness check.
 python scripts/vla_diag_rua_audit.py --fairness
 # Can both writers send the same continuous commands, including a change inside a chunk?
 python scripts/vla_diag_rua_midchunk.py --self-check
@@ -44,6 +44,16 @@ In the [paired return check](../experiments/shared/codex-192-rua-learned-return-
 the observer rejected 45/48 failure presentations **and 34/48 successes**.
 Only 4/24 pairs were correct on both outcomes under both menu orders.
 This is a supplied-view check, not an autonomous hand-back success rate.
+
+## Could any of the offered orders have completed the task?
+
+Before ranking a planner, verify the individual skills **and** execute their
+available sequences without resetting the robot. In the [two-skill control](../experiments/shared/codex-194-rua-ordered-learned-skills/README.md)
+both component tasks passed independently for all 11 selected instructions.
+All 22 first placements were complete at hand-back, ten were lost by the
+end, and neither order ever finished both. Even a perfect choice between
+those two branches cannot improve strict SR on this panel. Do not attribute
+an unavailable winning branch to the upper model.
 
 ## Did hand-back change the inference schedule?
 
