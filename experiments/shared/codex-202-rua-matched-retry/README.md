@@ -2,7 +2,9 @@
 
 [Registration](../2026-12-28-codex-202-rua-matched-retry.md) · [Portable scorer](../../../scripts/vla_diag_rua_crossover.py) · [Question interface](../codex-203-rua-unlabelled-handbacks/README.md)
 
-**Physical pilot verified; the full 68-start score is withheld.** The [hold admission audit](../2026-12-28-codex-201-rua-outcome-blind-holds.md) excluded five whole starts because device ownership changed. The separate 63-start analysis requires 252 verified continuations: two first controllers and two possible retry controllers at each start. The 24 earlier continuations and [four new pilot receipts](pilot.json) do not suffice. The 224 remaining continuations were allocated to one gated collection queue. An allocation is not an execution receipt. No interim score or supervisor outcome is released.
+**First paired shard verified; the full 68-start score is withheld.** The [hold admission audit](../codex-201-rua-outcome-blind-holds/README.md) excluded five whole starts because device ownership changed. The separate 63-start analysis requires 252 verified continuations: two first controllers and two possible retry controllers per start. The first collection checkpoint has 24 reused continuations, [four pilot receipts](pilot.json), and 20 additional retries at five starts ([TBD-VLA](a0.json.gz) and [MolmoAct2](b0.json.gz)). This is 48/252 receipts, **not** 48 successes. Run the reader below for the inventory in your checkout. A reservation is not an execution receipt. Do not infer a planner's score from these alternatives.
+
+These records check the actual command prefix, observations at the return and the new controller's first packet. They do **not** contain the callback IDs and timing needed to reconstruct [individual return obligations](../codex-259-rua-handback-obligations/README.md). Do not convert the number of controller calls into an on-time hand-back rate.
 
 Check the available receipts without issuing any motion, with Python 3.10+ and the standard library:
 
