@@ -33,3 +33,14 @@ python -B -I -S scripts/vla_diag_atlas_entry.py --part pilot --identity policy.j
 `policy.json` contains exactly `policy` (pinned 40- or 64-hex revision), `adapter` (64-hex implementation digest) and `reset_seed` (unsigned integer). Use a checkpoint identity that fixes weights, normalization, decoding and all behavior-affecting settings. `attempts.json` is a JSON array of all previous trial keys including incomplete, failed and uncertain launches. `[]` is only appropriate for a verified new identity. The evaluator must reconcile this with its authoritative execution ledger and acquire an exclusive ticket before issuing work. The utility does not grant permission, find missing private attempts, authenticate weights or detect an improperly re-labelled model.
 
 The output is an evaluator-only map of request to trial key. It uses the [original trial protocol](../../../scripts/vla_diag_atlas_joint_coverage.py). The key includes the physical request, prompt, condition, 20 Hz clock, 560-tick horizon and identity. It does not change with shard, host, label, kit or row number. A single overlap blocks the preview; do not regenerate a full batch after the pilot. Preserve pilot receipts, validate them and register **only** the unclaimed complement. A different observed reset or camera is a failed input check, not a reason for a new key.
+
+## Recount the CPU reset preflight
+
+[CPU measurements](cpu.json) · [Checker](reset257.py)
+
+```sh
+python -B -I -S scripts/vla_diag_atlas_native_kit.py --part pilot --out native-pilot
+python -B -I -S experiments/shared/codex-257-atlas-policy-entry/reset257.py native-pilot --read experiments/shared/codex-257-atlas-policy-entry/cpu.json
+```
+
+On a separate simulator installation the full 30-tick state commitment and last state matched for 12/12, including both assignments at all six starts. The command checks the recorded evidence, not the physics. In a trusted fresh runtime `--measure NEW_PRIVATE_DIRECTORY` instead of `--read ...` executes one CPU-only reset per direction. Require a verified stack, matching assets, no visible GPU and a reservation that does not repeat a dispatched trial. This check alone gives neither camera parity nor a model score.
