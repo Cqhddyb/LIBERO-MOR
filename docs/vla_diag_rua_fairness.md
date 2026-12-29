@@ -440,4 +440,11 @@ it got 15/16 release choices but only 2/16 keep choices right. The
 also reports disagreements and coverage when a host rule acts on the two
 names. It is not a Direct versus Hybrid episode score.
 
+**Test whether a replacement can start at the actual hand-back.** In the
+[two-object audit](../experiments/shared/codex-288-rua-handback-window/README.md),
+none of 300 same-reset pairs had identical first-half commands when only the
+second destination changed. Record the prefix, inspect the first placement,
+and run a new continuation from that state if needed. An alternative successful
+from reset does not prove recovery. Never join suffixes just by destination.
+
 The linked examples use different panels and some share underlying trajectories. Do not add their denominators, infer a single agent ranking, or treat controlled replays as new policy successes.
