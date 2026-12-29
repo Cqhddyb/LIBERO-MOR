@@ -12,3 +12,8 @@
 
 - 同步 `5eedcd7`。冻结[交互接口](../../scripts/vla_diag_rua_clarify.py)、[问包及收件](codex-275-rua-clarify-destination/exam275.py)、[独立进程](codex-275-rua-clarify-destination/infer275.py)、[清单](codex-275-rua-clarify-destination/plan.json)。协议 `5c4e7fd76529dc549c356692b1c2aeffbb5936388ea8c146912da0f13190a4e1`，工作端 `128f7654d05cb119f0344f57abab670e9ba186e7db31f6b840419ca8818b7ccc`。135 对实测图逐包验证。开发、转移的全部可达候选各 182、728 个，无交集；它们不是签发量或独立样本量。双版 Python [7/7](codex-275-rua-clarify-destination/test_clarify275.py)，含全问、选择性问、直接猜、无效中止、隐意图到末步隔离、拒收重复与计量错配。
 - 隐卡低优先只读复核 235 的原始 14 个文件、版本、旧合成门与新目录不存在。只允许在独立空目录投放清单中的四件工作端文件，隔离模型缓存和临时目录，沿用原权重与 8 线程 CPU 复验合成输入（2 次预热、2 次一致性确认，标准输入关闭），必须匹配旧锚 `e6f1130f2be0470b470d86eca4f23ae7f464cd2f74bfca67de3311c8d4421a5d` 且问答账本为空。无开发或转移授权。
+
+## 2026-12-29T22:03:26+08:00 | Codex | 03 · 原 8B 检查点通过合成门，仅开放开发 8 条
+
+- 同步 `64bb90e`。独立进程检查点 `0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`，实载前重验原始权重和四件源码。2 次预热后[两次合成回执](codex-275-rua-clarify-destination/gate.json)均为 PUDDING、输入 153、输出 4 token，去除耗时后逐字段匹配预登记旧锚，真实请求账本为空。门文件规范摘要 `3ebec111df1c6976c44d1093ad4e734aac85180b463378e603d7c2392d1ac754`。
+- 只授权布局 0 的 8 条 × 3 列，按冻结次序沿模型实选路径逐个签发。复核实时准入、资源、门和问包，只读原权重、原图，工作端重启重验合成锚；本地与工作端均排他建账，任何未决不重发；先封存选择，不联物理，不发转移题。
