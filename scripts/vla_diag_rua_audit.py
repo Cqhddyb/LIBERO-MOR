@@ -144,6 +144,11 @@ def fairness():
     import card142
     card142.display(card142.check())
 
+    # These are different transport conditions on the same routes, not more agents.
+    sys.path.insert(0, str(SHARED / 'codex-269-rua-precision-feedback'))
+    import card269
+    card269.display(card269.verify())
+
     # Paired fixed commands: original and whole-arm modes reuse 252. No new planner calls.
     sys.path.insert(0, str(SHARED / 'codex-268-rua-motion-channel-factorial'))
     import card268

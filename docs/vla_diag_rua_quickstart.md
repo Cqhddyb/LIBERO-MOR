@@ -27,6 +27,8 @@ Keep tool agents separate from the native VLA leaderboard.
 
 **Do changes to position and orientation interact?** [Run the four-arm test](../experiments/shared/codex-268-rua-motion-channel-factorial/README.md). The [offline kit / 中文接入](../experiments/shared/codex-268-rua-motion-channel-factorial/portable.md) takes one fixed command tape and four independently recorded pairs of decoded and applied values. Keep the gripper unchanged. A matching number of successes can hide losses on some starts and gains on others.
 
+**Did feedback repair transport errors?** [Compare three matched paths](../experiments/shared/codex-269-rua-precision-feedback/README.md): native continuous commands, the original command tape over the changed channel, and the same controller running live over that channel. First count how many native successes the fixed tape actually lost. When that number is zero, the restoration rate is undefined. [Offline instructions / 中文接入](../experiments/shared/codex-269-rua-precision-feedback/portable.md).
+
 **Bringing your own camera service?** [Run the role-isolation check](../experiments/shared/codex-248-rua-camera-conformance/README.md) before using a simulator or loading a policy. `python -B scripts/vla_diag_rua_camera_check.py` tests the reference services with generated pixels. Call `check_factory` on your own adapter to detect incorrect sharing even at the expected capture count.
 
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
