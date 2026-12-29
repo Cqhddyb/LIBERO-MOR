@@ -36,3 +36,16 @@ The test alternates calls on three **simultaneously live objects** in a determin
 | Invalid operations refused without side effects | 42/42 | 42/42 |
 
 The refusals include 20 wrong-time reads, 12 cross-session operations while both grants are active, two uses of the first A grant on its replacement and eight uses after expiry. The two services have identical per-session action and image digests. Six deliberately broken adapters are rejected: sharing between active sessions, reusing an earlier generation, rebinding a command, rebinding a return, changing the gripper zero sign and capturing before refusing a bad read. These are integration controls, not observations of real-world leaks or model failures.
+
+## Offline host kit
+
+Build from a checkout with NumPy. The output path must not exist. Two independent builds produced 29 members, 292,625 bytes, SHA-256 `26468fd392b0c5b733f4e86e035c3a8e98504e449196357f141b066909e3b83e`.
+
+```sh
+python -B experiments/shared/codex-249-rua-interleaved-hosts/bundle249.py --out RUA-Host-249.zip
+# In a new directory, after extracting:
+python -B -I -S check_host.py
+python -B -I check_host.py --synthetic
+```
+
+[Report fields and adapter instructions](portable.md). `--measurements` checks your measured, disconnected writer packets. An omitted measurement is null, not a pass. Reference camera controls, hypothetical role mismatches and synthetic cases are kept separate. No model or physical controller is run by this kit.
