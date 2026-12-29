@@ -11,10 +11,13 @@ from camera257 import digest, encode, need, write, load
 from vla_diag_atlas_session import policy_worker
 
 MACHINE = ('NVIDIA GeForce RTX 4090','595.84')
-LIB = '0492c3f74813a40f6417785bcfbeff4804def1222d321275b405768c61443c39'
+LIB = '7bb365b6d67881e18292b52ecd12e936433ed82f20c7f6bb00c19efba18323a4'
+PYTHON = 'e9bc7219dc281681e0d28de02ea4a5a1e486c0dbbb1095cf9d4a39185b6e6fe2'
+LAUNCHER = '8c98857150322b910dc6c17b5cc35f896af8a33b23010ebe2c8930c534189702'
 ROLE = 'bec87c85e9ecdccadba0dd3c8e0d9ee60c29c45642c10d39ed7b88c4bac9fc90'
 HW = digest(encode(MACHINE))
-SYNTHETIC = dict(kind='synthetic-reference-v1', device=HW, implementation=cam.ADAPTER_HASH,
+SYNTHETIC = dict(kind='synthetic-reference-v2', device=HW, implementation=cam.ADAPTER_HASH,
+                 interpreter=PYTHON, launcher=LAUNCHER,
                  revision=cam.INTERFACE['revision'], runtime=LIB, files=ROLE, reset_seed=60500,
                  real_calls=0, generated_calls=2)
 
@@ -48,10 +51,18 @@ def validate(document):
                 real_calls=0, synthetic_calls=2, score=None)
 
 
+def check_launcher(path):
+    # Suite runner independently verifies both pinned file sets before dispatch.
+    script = Path(path)
+    need(script.is_absolute() and script.resolve(strict=True) == script and script.is_file()
+         and digest(script.read_bytes()) == LAUNCHER, 'wrong isolated worker entry point')
+
+
 def run(a):
     release(cam.HERE/'worker-release.json',SYNTHETIC,a.release,a.out)
     need(digest(cam.ADAPTER.read_bytes()) == cam.ADAPTER_HASH and os.environ.get('CUDA_VISIBLE_DEVICES') == ''
          and os.environ['HF_HUB_OFFLINE'] == os.environ['TRANSFORMERS_OFFLINE'] == '1', 'offline setup')
+    check_launcher(a.worker_python)
     a.out.mkdir(mode=0o700)
     write(a.out/'attempt.json',SYNTHETIC)
     with cam.exclusive_device(a.gpu):

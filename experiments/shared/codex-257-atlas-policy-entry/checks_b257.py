@@ -82,16 +82,26 @@ class Checks(unittest.TestCase):
 
     def test_separate_profile(self):
         expected = p.pin(worker.SYNTHETIC)
-        self.assertEqual(expected,'54571a3a634c1a5d77c6634bd004a06e5aac19aba772c4fa19afa5359cc98186')
+        self.assertEqual(expected,'ece14ae053c7965414fcd0157058ce29112095d6ce0d8f2dbfe27baca022bf27')
         proof = dict(reservation=expected,profile=cam.synthetic(mock.MockWorker(),lambda:None))
         self.assertEqual(worker.validate(proof)['real_calls'],0)
-        for k in ('device','runtime','reset_seed','files'):
+        for k in ('device','runtime','interpreter','launcher','reset_seed','files'):
             bad = dict(worker.SYNTHETIC)
             bad[k] = 'changed'
             with self.assertRaises(ValueError):
                 worker.validate(dict(proof,reservation=p.pin(bad)))
         with self.assertRaises(ValueError):
             worker.validate(dict(proof,reservation=p.pin(cam.RESERVATION)))
+
+    def test_wrong_launcher_or_stale_worker(self):
+        with tempfile.TemporaryDirectory() as d:
+            runner = Path(d)/'entry'
+            runner.write_bytes(b'#!/bin/sh\nexec python3 "$@"\n')
+            with self.assertRaises(ValueError):
+                worker.check_launcher(runner)
+        earlier = '54571a3a634c1a5d77c6634bd004a06e5aac19aba772c4fa19afa5359cc98186'
+        with self.assertRaises(ValueError):
+            worker.validate(dict(reservation=earlier,profile=cam.synthetic(mock.MockWorker(),lambda:None)))
 
     def test_no_overshoot(self):
         for i in (True, -1, 2, 9, 12):

@@ -194,6 +194,7 @@ def run(a,panel,expected):
     worker.release(HERE/'pair-release.json',expected,a.release,a.out)
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.environ['HF_HUB_OFFLINE']=='1' and
          os.environ['TRANSFORMERS_OFFLINE']=='1','host precondition')
+    worker.check_launcher(a.worker_python)
     a.out.mkdir(mode=0o700,exist_ok=False)
     write(a.out/'assignment.json',expected)
     need(reset.configure(a.out)==cpu.STACK,'different runtime')
