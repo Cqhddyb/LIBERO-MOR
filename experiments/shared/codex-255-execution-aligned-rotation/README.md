@@ -51,3 +51,30 @@ missing event names, repeated demonstration IDs and invalid offsets. Separate
 (label beyond the executed prefix). These are occurrence counts, not trials.
 The reader verifies the public command commitment; only the private source
 check [actions255.py](actions255.py) actually reads the 120 original arrays.
+
+## Training receipts, not a robot score
+
+All three independent adaptations completed 300 updates from the same base.
+The original **full** chunk loss on the eight fixed training controls, with
+matched noise, fell in each case (mean over eight; smaller is better):
+
+| Adaptation | Initial | Step 300 |
+|---|---:|---:|
+| 0 | 2.039335 | 0.504985 |
+| 1 | 0.436748 | 0.173846 |
+| 2 | 2.013666 | 0.496994 |
+
+To check the [three receipts](training.json) and their exact agreement with
+the earlier baseline on noise, token identities and initial fit, run from
+this directory with NumPy:
+
+```sh
+python -B -c "import contract255 as c; print(c.verify_all(c.read(c.HERE/'training.json'), c.read(c.HERE/'gates.json')))"
+```
+
+Expected `e72a06310135301f2805a558c463195c39a1ebc51ece8c075f003178419308a8`.
+The original host separately checked every training draw, masked length,
+learning rate and final weight file. The public check cannot recreate those
+private files. **This only clears the loss criterion.** Each arm must also
+select the right first grasp in at least six of its eight preselected training
+rollouts before a held-out evaluation can even be considered.
