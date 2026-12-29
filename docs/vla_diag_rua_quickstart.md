@@ -430,6 +430,8 @@ terminal success flipped. Record the original request, the transmitted action
 and the command applied after any fault separately. Equal scores alone do not
 establish faithful transport.
 
+Also test **recorded learned commands**. In the [two-controller transport check](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md#what-the-score-alone-misses), reducing the last 160 arm commands to 15 levels left both strict totals unchanged but swapped out 2 of 8 and 1 of 13 original successes. Report the paired losses and gains and check what happened *after* a successful hold. This is fixed-command replay, not a closed-loop agent score. Recount it with `python -B -I -S experiments/shared/codex-252-rua-learned-command-fidelity/independent252.py`.
+
 Check sensor age independently of speed. `python scripts/vla_diag_rua_sensor_age.py self-check`
 uses a worker that only reads the displayed opening. The [sensor-age guide](../experiments/shared/codex-171-rua-handoff-freshness/README.md)
 shows how to reject stale deliveries, use a registered delay for one channel,

@@ -110,3 +110,103 @@ def recount(triples):
         vs[m] = dict(paired=changes,common_followed=len(shared),strict20=paired(shared) if shared else None,
                      wire=residual([row[m] for row in triples]))
     return dict(by_mode=head,vs_original=vs)
+
+
+# This reader needs only its own file, two static manifests and the eight compressed inputs.
+# The externally published list commitment binds order as well as the contents of each batch.
+PLAN = 'a62e0c0935c58987cfe63a0346d4e545fa19f2495dd9fe60d93d1b3333b1abb4'
+MOTION = 'ee5a16cadc0738fef8f497e852e82870372887eb32eeac245b59f194ca1c6c21'
+SEALED = 'b8dee5a322d63b94837589292520195dc8d1c6183fbe140094807b42515ecb98'
+
+
+def canonical(obj):
+    import json
+    return json.dumps(obj,allow_nan=False,sort_keys=True,separators=(',',':')).encode()
+
+
+def fingerprint(x):
+    from hashlib import sha256
+    return sha256(canonical(x)).hexdigest()
+
+
+def parse(raw):
+    import json
+    def unique(items):
+        obj = dict(items)
+        check(len(obj)==len(items),'duplicate JSON key')
+        return obj
+    return json.loads(raw,object_pairs_hook=unique)
+
+
+def complete(folder):
+    import gzip
+    names = ['control','pilot']+['shard%d'%k for k in range(6)]
+    paths = [folder/(n+'.json.gz') for n in names]
+    sources = [folder/'plan.json',folder/'tapes.json']
+    check({f for f in folder.iterdir() if f.name.lower().endswith('.json.gz')}==set(paths) and
+          all(p.is_file() and not p.is_symlink() for p in paths+sources),'missing, additional or indirect input')
+    plan,commands = [parse(p.read_bytes()) for p in sources]
+    check(fingerprint(plan)==PLAN and plan['tapes']==fingerprint(commands)==MOTION,'plan or command inventory')
+    chunks = [parse(gzip.decompress(p.read_bytes())) for p in paths]
+    check(fingerprint(list(map(fingerprint,chunks)))==SEALED,'batch content or order mismatch')
+    check([len(x) for x in chunks]==[2,4,66,66,60,60,60,60],'wrong batch sizes')
+    rows = [row for chunk in chunks for row in chunk]
+    indexed = {(x['ticket']['slot'],x['ticket']['mode']):x for x in rows}
+    check(len(indexed)==len(rows)==378,'duplicate ticket')
+    motion = {r['slot']:r for r in commands}
+    selected = set(range(136))-set(plan['excluded'])
+    check(len(motion)==len(selected)==126 and set(motion)==selected and all((i^1) in selected for i in selected),
+          'incomplete or missing pairs')
+    by_source = {'tbd':[],'molmo':[]}
+    seen = set()
+    for start in plan['groups']:
+        for parent in start['rows']:
+            slot = parent['slot']
+            src = parent['source']
+            stream = motion[slot]
+            check(src==stream['source']==('molmo' if slot%2 else 'tbd'),'wrong source')
+            group = {}
+            for m in MODES:
+                row = indexed.pop((slot,m))
+                key = (fingerprint(['identity-check-252',parent['physical']]) if m=='f32' else
+                       fingerprint({'schema':'rua-suffix-actions-v1','goal':start['goal'],'reset':start['reset'],
+                                    'commands':stream[m],'ticks':280}))
+                check(key not in seen and row['ticket']=={'slot':slot,'mode':m,'plan':PLAN,'key':key,
+                                                         'parent':parent['parent']},'misbound or repeated ticket')
+                seen.add(key)
+                record = row['physical']
+                check(row['prefix']==stream['states'] and fingerprint(record)==row['replay'] and
+                      record['commands_sha256']==stream['original' if m=='f32' else m] and
+                      record['process']['terminal']['goal_maintained'] is record['endpoint']['predicates'][start['goal']],
+                      'prefix, physical or command mismatch')
+                if m=='f32':
+                    check(row['wire'] is None and row['replay']==parent['physical'] and row['change']==
+                          {'different_end':False,'first_state':None,'different_states':0},'changed original')
+                else:
+                    ref = group['f32']['physical']
+                    check(key==parent['keys'][m] and record['pretrigger']==ref['pretrigger'] and
+                          record['process']['close_segments']==ref['process']['close_segments'] and
+                          (record['end']!=ref['end']) is row['change']['different_end'] and
+                          (record['states_sha256']!=ref['states_sha256'])==(row['change']['different_states']!=0),
+                          'changed trigger, closure pattern or invalid state evidence')
+                group[m] = row
+            by_source[src].append(group)
+    check(not indexed and len(seen)==378 and all(len(v)==63 for v in by_source.values()),'missing alternative')
+    return dict(schema='rua-fixed-transport-results-v1',plan=PLAN,tapes=MOTION,receipts=SEALED,
+                original_starts=68,full_score=None,excluded_pairs=len(plan['excluded'])//2,
+                paired_starts=len(plan['groups']),policy_calls=0,historical_controls=len(commands),
+                quantized=len(rows)-len(commands),control_hz=plan['hz'],ticks=plan['horizon'],unchanged=plan['unchanged'],
+                by_source={k:recount(v) for k,v in by_source.items()})
+
+
+if __name__=='__main__':
+    from pathlib import Path
+    import sys
+    folder = Path(__file__).resolve().parent
+    result = complete(folder)
+    if sys.argv[1:]==['--json']:
+        print(canonical(result).decode())
+    else:
+        check(len(sys.argv)==1 and fingerprint(parse((folder/'card.json').read_bytes()))==fingerprint(result),
+              'unexpected arguments or different published card')
+        print('standalone verified',fingerprint(result))

@@ -28,14 +28,32 @@ Run `python -B experiments/shared/codex-252-rua-learned-command-fidelity/test_su
 3. Only after verifying the complete externally fixed sample, pass one `{f32, q127, q7}` triple per source trajectory to the [process counter](../../../scripts/vla_diag_rua_precision.py) `panel` (one call per source). Each mode supplies `wire` (the report above or null for identity), `change` (the state comparison) and `physical.process` in the [Atlas event format](../../../scripts/vla_diag_atlas_metrics.py). The [receipt reader](audit252.py) checks the published portion against the preassigned conditions and separate batch digests. The counter alone does **not** bind a new user's data to a roster.
 4. Read paired cells as **left = original**, **right = changed**. A count tie can hide both losses and gains. `relaxed` allows receiver contact; `tolerant` permits retries but checks bystander motion and contact across the rollout. These are different checks. `strict20` needs 20 more ticks after the first strict window, with paired counts restricted to common opportunities. `lost_after_pass` counts trajectories passing that window but failing at the end.
 
-### Recount the released prefix without a simulator
+## Reproduce the complete result without a simulator
+
+Python 3.10+; no GPU, external packages, network access or source motion files:
 
 ```sh
 D=experiments/shared/codex-252-rua-learned-command-fidelity
-python -B -I -S "$D/test_precision252.py"
-# Supply --shard SHA256 once per released shard, in order. Use the receipt
-# commitments in the log, NOT the request hashes in step 06.
-python -B -I -S "$D/audit252.py"
+python -B -I -S "$D/card252.py"
+python -B -I -S "$D/independent252.py"
+python -B -I -S "$D/test_card252.py"
 ```
 
-The reader requires both pilots and the exact released prefix. It rejects gaps, a missing alternative, a changed source or incompatible event data. Its output is **coverage only** even after the full set arrives. Replays for verification are not additional policy trials, and a pending receipt is not a failed task.
+The [main reader](card252.py) verifies the full schedule, runs the [independent reader](independent252.py) in a separate interpreter and compares all fields. For the standalone check, copy only `independent252.py`, `plan.json`, `tapes.json`, `card.json`, `control.json.gz`, `pilot.json.gz` and `shard0.json.gz` through `shard5.json.gz` together. The standalone `--json` option rebuilds all counts without reading `card.json`. Both readers reject a missing, unexpected, reordered or duplicated batch. They check **published evidence**, not the private simulator states. [The full card](card.json) has canonical digest `31659a6b799f94fb4f992769747dc3edb931a93fb7a59049f308968c56502bb5` (compact JSON, sorted keys, no trailing newline).
+
+### What the score alone misses
+
+Each row uses the same 63 starts. Lost/gained are *relative to that source's own f32 outcome on the same start*. A hold needs 20 further observable ticks after the first strict window. A later loss is possible. The final column is conditional on a passed hold, not all starts.
+
+| Command source | Transport | Final strict | Lost / gained | Low-impact tolerant | First pass | Passed hold / observable | Ended in failure after passing hold |
+|---|---|---:|---:|---:|---:|---:|---:|
+| TBD-VLA | f32 | 8/63 | control | 8/63 | 1/63 | 8/9 | 2/8 |
+| TBD-VLA | 255 levels | 6/63 | 2 / 0 | 7/63 | 1/63 | 8/9 | 4/8 |
+| TBD-VLA | 15 levels | 8/63 | 2 / 2 | 8/63 | 1/63 | 9/10 | 3/9 |
+| MolmoAct2 | f32 | 13/63 | control | 11/63 | 5/63 | 14/14 | 1/14 |
+| MolmoAct2 | 255 levels | 13/63 | 0 / 0 | 11/63 | 5/63 | 14/14 | 1/14 |
+| MolmoAct2 | 15 levels | 13/63 | 1 / 1 | 11/63 | 5/63 | 14/14 | 1/14 |
+
+At 15 levels the strict totals match f32 for **both** sources. Only 6 of the original 8 TBD-VLA successes and 12 of the original 13 MolmoAct2 successes survive. On the MolmoAct2 trajectories the total reporting a repeated grasp increases from 7 to 9. At 255 levels TBD-VLA retains all eight original observable hold passes but loses two additional final successes. Across TBD-VLA modes, one trajectory per mode first reaches strict too late to check a hold. It is in the final denominator, not a failed hold. For the MolmoAct2 15-level comparison, only 13 follow-up opportunities are shared with the reference even though each side has 14.
+
+The control and post-step state first differ numerically and by state digest, respectively, at tick 121 for every quantized trajectory. In each comparison 10,080 post-cut states and 63 final state digests differ. The command RMS over 60,480 arm entries per row is 0.002169 / 0.031066 (TBD-VLA, 255 / 15 levels) and 0.002243 / 0.034348 (MolmoAct2). These numbers are in normalized action units, not physical distances. Neither a state digest difference nor smaller command error alone predicts a change in the final verdict. Do not prefer a coarser interface on this evidence. This is a retrospective comparison of fixed commands after tick 120. It tests neither replanning on the altered state nor which codec is best in deployment.
