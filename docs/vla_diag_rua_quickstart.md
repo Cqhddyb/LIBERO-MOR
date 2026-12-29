@@ -28,6 +28,8 @@ The four-way barrier is a stress control, not a requirement for evaluating a new
 
 Before claiming better **skill selection**, [count how often the two actual alternatives disagree](../experiments/shared/codex-250-rua-target-transfer/README.md#what-changed-on-the-248-primary-requests). Report both fixed skills, the one-winner denominator and the effect of misbinding the same feedback. The [portable reader](../scripts/vla_diag_rua_transfer.py) separates dispatch from execution; its target holdout applies to the text dispatcher only.
 
+For **anonymous skill menus**, [test both assignments of the skill names](../experiments/shared/codex-251-rua-anonymous-skill-choice/README.md#swapping-the-skill-labels-changes-the-conclusion). Recode the feedback too. In the text-only 8B example the selected skill changed on 149/248 matched requests. [Freeze your answers before joining the physical alternatives](../experiments/shared/codex-251-rua-anonymous-skill-choice/README.md#test-a-different-upper-policy). Report both assignments, plus how often the selector picked the sole successful skill under **both**.
+
 To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
 Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.
 
