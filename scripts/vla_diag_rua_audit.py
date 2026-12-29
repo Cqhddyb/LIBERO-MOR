@@ -222,6 +222,11 @@ def fairness():
     sys.path.insert(0, str(SHARED / 'codex-263-rua-judge-conformance'))
     import card263
     card263.display(card263.verified())
+    # Same trials as 131 and 176. Whole-family coverage, not new starts.
+    sys.path.insert(0, str(SHARED / 'codex-266-rua-update-release-coverage'))
+    import card266
+    for panel in card266.verified():
+        card266.display(panel)
 
     sys.path.insert(0, str(SHARED / 'codex-227-rua-reply-routing'))
     import route227

@@ -105,6 +105,18 @@ def development(export=None):
     return card
 
 
+TRANSFER = 'a45387b8dabb078963e275d6c22ebd391a5dc300cd323b1d80727cc394fde0e0'
+
+
+def verified(export=None):
+    if export is not None:
+        export.mkdir()
+    dev = development(export)
+    report = evaluate('transfer',export)
+    require(pin(report)==pin(load(HERE/'transfer.json'))==TRANSFER, 'different transfer result')
+    return dev,report
+
+
 def display(report):
     for name,card in report['panels'].items():
         p = card['profiles']['strict']
@@ -116,4 +128,17 @@ def display(report):
 
 
 if __name__=='__main__':
-    display(development())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='export the four plan and record pairs to a new directory')
+    parser.add_argument('--parents', action='store_true', help='also verify original readers (NumPy and Pillow)')
+    args = parser.parse_args()
+    if args.parents:
+        sys.path.insert(0,str(parent.SOURCE))
+        import ledger225
+        for part in ('development','transfer'):
+            ledger225.check(part)
+    for report in verified(args.out):
+        display(report)
+        if args.out:
+            for label,entry in report['panels'].items():
+                print(label,report['split'],'plan',entry['plan'],'ledger',entry['ledger'])

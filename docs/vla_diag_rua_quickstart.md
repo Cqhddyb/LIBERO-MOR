@@ -4,6 +4,8 @@
 
 **Bringing a Direct or Hybrid evaluator?** [Run the single-placement judge preflight](../experiments/shared/codex-263-rua-judge-conformance/README.md#test-a-host-before-collecting-scores) without a GPU. Replace one callback to check strict, tolerant and supported outcomes against real and synthetic inputs before starting the policy.
 
+**Measuring joint robustness?** [Score the four conditions of one initial request](../experiments/shared/codex-266-rua-update-release-coverage/README.md#recount-or-evaluate-your-own-verified-host) with just two Python files. Keep the original goal or change it, each with a normal or interrupted release. Report individual outcomes, full families, both objects at a start and truthful completion separately.
+
 **Start with an evidence type, not a single RUA score.** A policy can choose a good
 recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.

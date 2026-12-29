@@ -18,6 +18,13 @@ class JointCoverage(unittest.TestCase):
     def score(self, rows):
         return joint.score(self.plan,pin(self.plan),rows,pin(rows))
 
+    def test_raw_archives(self):
+        import independent266
+        for report in card.verified():
+            direct = independent266.verify(report['split'])
+            for name,stats in report['panels'].items():
+                self.assertEqual(direct[name],stats['profiles']['strict']['patterns'])
+
     def test_development(self):
         self.assertEqual(card.development(),card.load(HERE/'development.json'))
         self.assertEqual(joint.freeze(self.plan),pin(self.plan))

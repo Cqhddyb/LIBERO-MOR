@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Can the same instruction survive both an update and a failed release?** [Compare all four conditions at each start](../experiments/shared/codex-266-rua-update-release-coverage/README.md). The kitchen/study agent had 45/64 strict successes, but just 4/16 initial requests passed all four. Nine others failed only when the destination stayed the same and release was blocked. Do not infer family coverage from marginal SR or from `DONE`.
+
 **When a step callback fails, was the command applied?** [Check both sides of the simulator step](../experiments/shared/codex-265-rua-inflight-confirmation/README.md). Identical unknown receipts masked different physical execution in 24 deliberately paired controls. Keep acknowledged ticks, observed motion and permitted continuation separate. Never resend the action to find out.
 
 **Check the physical judge before comparing controllers.** [Try the portable conformance kit](../experiments/shared/codex-263-rua-judge-conformance/README.md). Ignoring finger contact matched every archived transfer label but failed three boundary cases. Verify release, collateral contact and final user intent independently of `DONE`.
