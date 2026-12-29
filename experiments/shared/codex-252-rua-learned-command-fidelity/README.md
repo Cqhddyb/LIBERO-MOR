@@ -20,3 +20,22 @@ changes = divergence(original_states, transmitted_states, report['first'])
 ```
 
 Run `python -B experiments/shared/codex-252-rua-learned-command-fidelity/test_suffix252.py` for synthetic byte probes and a check of the released admissions. This does not simulate, generate commands, or access private traces. The registration reader verifies correspondence to public commitments; it cannot authenticate unpublished tapes by itself.
+
+## How to check a command channel
+
+1. Keep the original request, reset, controller source and verifier fixed. Require a fresh identity replay with all 280 post-step state digests and the complete physical verdict equal to the original. Do not infer precision sensitivity from a failed control.
+2. Follow the codec example above. Record the *actual* transmitted and applied arrays separately. Reject gripper changes, alterations at or before tick 120, or a state difference before the first numeric change. Repeat the transmitted commands without a controller in a fresh process and compare every command, state and event.
+3. Only after verifying the complete externally fixed sample, pass one `{f32, q127, q7}` triple per source trajectory to the [process counter](../../../scripts/vla_diag_rua_precision.py) `panel` (one call per source). Each mode supplies `wire` (the report above or null for identity), `change` (the state comparison) and `physical.process` in the [Atlas event format](../../../scripts/vla_diag_atlas_metrics.py). The [receipt reader](audit252.py) checks the published portion against the preassigned conditions and separate batch digests. The counter alone does **not** bind a new user's data to a roster.
+4. Read paired cells as **left = original**, **right = changed**. A count tie can hide both losses and gains. `relaxed` allows receiver contact; `tolerant` permits retries but checks bystander motion and contact across the rollout. These are different checks. `strict20` needs 20 more ticks after the first strict window, with paired counts restricted to common opportunities. `lost_after_pass` counts trajectories passing that window but failing at the end.
+
+### Recount the released prefix without a simulator
+
+```sh
+D=experiments/shared/codex-252-rua-learned-command-fidelity
+python -B -I -S "$D/test_precision252.py"
+# Supply --shard SHA256 once per released shard, in order. Use the receipt
+# commitments in the log, NOT the request hashes in step 06.
+python -B -I -S "$D/audit252.py"
+```
+
+The reader requires both pilots and the exact released prefix. It rejects gaps, a missing alternative, a changed source or incompatible event data. Its output is **coverage only** even after the full set arrives. Replays for verification are not additional policy trials, and a pending receipt is not a failed task.
