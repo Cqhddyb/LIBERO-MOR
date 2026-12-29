@@ -5,6 +5,8 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+**Checking a fixed-duration delegation?** [Audit exact return obligations](../experiments/shared/codex-259-rua-handback-obligations/README.md#check-your-own-exact-tick-adapter) with the standalone `freeze` and `grade` commands. A final-tick hand-back is valid but leaves no movement budget. A matching number of callbacks does not rule out a lost or cross-robot return.
+
 **Comparing two live services?** [Build the scheduled-outcome kit](../experiments/shared/codex-256-rua-scheduled-outcomes/README.md#offline-kit). With Python 3.10+ only, run `python -B -I -S check_scheduled.py verify` from the extracted directory. For your own paired study, freeze the trial order with `plan` before launching, validate the actual movements independently, then use `ledger` and `grade`. The card separates truncated motion, a late reply and a wrong declaration.
 
 **Testing a skill selector?** [Build the RUA-Dispatch-253 offline kit](../experiments/shared/codex-253-rua-balanced-skill-dispatch/README.md#standalone-kit). After extraction, `python -B -I -S check_dispatch.py verify` shows where a better dispatch can actually help. Use `questions`, `freeze` and `grade` for your own worker. Only the exported text goes to the worker. This is not an online robot run.

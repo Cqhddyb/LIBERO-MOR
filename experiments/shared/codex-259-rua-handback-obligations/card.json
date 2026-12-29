@@ -1,0 +1,359 @@
+{
+  "new_policy_calls": 0,
+  "observed": {
+    "pilot": {
+      "modes": {
+        "fleet": {
+          "due": 108,
+          "episodes": 8,
+          "exactly_once": 108,
+          "extra_notices": 0,
+          "identity_checked": false,
+          "issued": 108,
+          "missing": 0,
+          "not_yet_due": 0,
+          "notices": 108,
+          "off_schedule": 0,
+          "repeated_due_ticks": 0,
+          "terminal": 8,
+          "with_budget_left": 100
+        },
+        "serial": {
+          "due": 108,
+          "episodes": 8,
+          "exactly_once": 108,
+          "extra_notices": 0,
+          "identity_checked": false,
+          "issued": 108,
+          "missing": 0,
+          "not_yet_due": 0,
+          "notices": 108,
+          "off_schedule": 0,
+          "repeated_due_ticks": 0,
+          "terminal": 8,
+          "with_budget_left": 100
+        }
+      },
+      "receipts": "23dd1a42d5a6aea93f0a471eddc233ba9eb4f50182ba7ac78066e8a595d66208"
+    },
+    "transfer": {
+      "modes": {
+        "fleet": {
+          "due": 432,
+          "episodes": 32,
+          "exactly_once": 432,
+          "extra_notices": 0,
+          "identity_checked": false,
+          "issued": 432,
+          "missing": 0,
+          "not_yet_due": 0,
+          "notices": 432,
+          "off_schedule": 0,
+          "repeated_due_ticks": 0,
+          "terminal": 32,
+          "with_budget_left": 400
+        },
+        "serial": {
+          "due": 432,
+          "episodes": 32,
+          "exactly_once": 432,
+          "extra_notices": 0,
+          "identity_checked": false,
+          "issued": 432,
+          "missing": 0,
+          "not_yet_due": 0,
+          "notices": 432,
+          "off_schedule": 0,
+          "repeated_due_ticks": 0,
+          "terminal": 32,
+          "with_budget_left": 400
+        }
+      },
+      "receipts": "a3edc2809c521f2e66b175c7ea38321aaddd0ce41112f6f05576324c4728a380"
+    }
+  },
+  "schema": "rua-handback-evidence-v1",
+  "synthetic": {
+    "clean": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "on_time_with_budget",
+          "left-2": "on_time_with_budget",
+          "left-4": "on_time_terminal",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": true,
+        "counts": {
+          "duplicate": 0,
+          "early": 0,
+          "late": 0,
+          "misbound": 0,
+          "missing": 0,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 4
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "51bef81138f1494e88c31d76237d56304c1338cd8691847cea6f2d9601ec1e8f",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 6,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 1.0,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 6
+    },
+    "cut": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "on_time_with_budget",
+          "left-2": "not_yet_due",
+          "left-4": "not_issued",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": null,
+        "counts": {
+          "duplicate": 0,
+          "early": 0,
+          "late": 0,
+          "misbound": 0,
+          "missing": 0,
+          "not_issued": 1,
+          "not_yet_due": 1,
+          "on_time_terminal": 1,
+          "on_time_with_budget": 3
+        },
+        "due": 4,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 5,
+        "ledger": "85b8365a2fc50aa7d386b39c0ae2de488acd22ca4901c5866f7a3c33f414a37f",
+        "not_yet_due_notices": 0,
+        "notices": 4,
+        "on_time": 4,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 1.0,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 1,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 4
+    },
+    "one_tick_early": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "early",
+          "left-2": "on_time_with_budget",
+          "left-4": "on_time_terminal",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": false,
+        "counts": {
+          "duplicate": 0,
+          "early": 1,
+          "late": 0,
+          "misbound": 0,
+          "missing": 0,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 3
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "8004775a96f42582500d24527f9b1c00688367d4c5097ae9809abc1da11dac05",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 5,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 0.8333333333333334,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 5
+    },
+    "one_tick_late": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "late",
+          "left-2": "on_time_with_budget",
+          "left-4": "on_time_terminal",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": false,
+        "counts": {
+          "duplicate": 0,
+          "early": 0,
+          "late": 1,
+          "misbound": 0,
+          "missing": 0,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 3
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "b1b8d45912236c5155267e796280adc3c852b5b011934c677afcd1147c791efc",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 5,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 0.8333333333333334,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 5
+    },
+    "replace_one": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "missing",
+          "left-2": "duplicate",
+          "left-4": "on_time_terminal",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": false,
+        "counts": {
+          "duplicate": 1,
+          "early": 0,
+          "late": 0,
+          "misbound": 0,
+          "missing": 1,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 2
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "f8f478aa05b040c4cbe8410917e4f2fc607d75e3ab2d00f6d64281309806cb5b",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 4,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 0.6666666666666666,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 4
+    },
+    "stale": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "missing",
+          "left-2": "on_time_with_budget",
+          "left-4": "on_time_terminal",
+          "right-0": "on_time_with_budget",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": false,
+        "counts": {
+          "duplicate": 0,
+          "early": 0,
+          "late": 0,
+          "misbound": 0,
+          "missing": 1,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 3
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "a3cfa96b89f798b605ab363559fe1c5f7e5286aa94c3b05f4549999984949b66",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 5,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 0.8333333333333334,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 1
+      },
+      "ticks_only_exact": 6
+    },
+    "swap_same_tick": {
+      "keyed": {
+        "by_grant": {
+          "left-0": "misbound",
+          "left-2": "on_time_with_budget",
+          "left-4": "on_time_terminal",
+          "right-0": "misbound",
+          "right-2": "on_time_with_budget",
+          "right-4": "on_time_terminal"
+        },
+        "clean_complete": false,
+        "counts": {
+          "duplicate": 0,
+          "early": 0,
+          "late": 0,
+          "misbound": 2,
+          "missing": 0,
+          "not_issued": 0,
+          "not_yet_due": 0,
+          "on_time_terminal": 2,
+          "on_time_with_budget": 2
+        },
+        "due": 6,
+        "episodes": 2,
+        "identity_checked": true,
+        "issued": 6,
+        "ledger": "91c68f9f2f02dabebdf01c372191aff9290559fa88c65a8d0b65d23ffe366fa3",
+        "not_yet_due_notices": 0,
+        "notices": 6,
+        "on_time": 4,
+        "plan": "e514953030f3fe2951ec8b5fcf0c4288ae0c0b0a6a852697a60c9688e7bfe4ba",
+        "rate_among_due": 0.6666666666666666,
+        "scheduled": 6,
+        "task_score": null,
+        "truncated": 0,
+        "unissued_notices": 0,
+        "unknown_notices": 0
+      },
+      "ticks_only_exact": 6
+    }
+  },
+  "task_score": null
+}
