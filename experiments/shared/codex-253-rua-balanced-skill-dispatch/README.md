@@ -4,6 +4,18 @@
 
 The model sees a text-only summary of past outcomes at another table, two examples and a new request. It does **not** see the skill names or the exam outcomes. The first question aliases the left skill as A; the second aliases it as B and recodes the entire feedback. This is not a swap of display order. Both presentations describe the same alternatives at one physical start.
 
+## Standalone kit
+
+Build with Python 3.10+ from the checkout, then extract the ZIP in a fresh directory. No installation or model is required for the reference case. The kit includes an independent recount, a two-skill opportunity summary, text-only question export, a decision commitment command, and a separate grader for external records. [English and Chinese instructions](portable.md). This is an evaluator bundle; **never expose it to the model**.
+
+```sh
+python -B -I -S experiments/shared/codex-253-rua-balanced-skill-dispatch/bundle253.py --out RUA-Dispatch-253.zip
+# After extraction, in the new directory:
+python -B -I -S check_dispatch.py verify
+```
+
+Two builds produced identical archives: 30 members, 1,018,657 bytes, SHA-256 `75d3428552fda101a4a93dd88bf2289f73d66ecb8e895f4bfd723a4590d9e904`. The included checksums catch accidental edits; compare the ZIP against the detached release digest before running the code.
+
 ## Evaluate your own selector
 
 1. Use the [same packet and evidence interface](../codex-251-rua-anonymous-skill-choice/README.md#test-a-different-upper-policy). Obtain a separate pair of raw next-token logits for each **unique** input with a stateless worker. Store your worker pin separately, and keep the mapping out of the worker. For the original two workers we also require identical A/B tokens and per-question input token digests before comparison.
