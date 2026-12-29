@@ -239,3 +239,8 @@
 
 - 同步 `2e6708f`。按 `723753d`、`d604157`，两张设备各连续空闲 633 秒、21 样本，逐侧核实时准入、独占后各一次签发。[MolmoAct2](codex-245-atlas-native-complement/molmo-shard13.json.gz) / [TBD-VLA](codex-245-atlas-native-complement/tbd-shard13.json.gz) 各 10 条、560 / 470 次调用，均退出 0。重置、首包、独占、命令、计时与逐拍回放通过，两解释器独立核对本组和累计前缀一致。
 - 输入 `ea26baaaac7334f623f3210da06888d9eb591531f9984b3c892e74378aa4c9fc`、事件 `33e3659af294231c441a77a423e78b9652673092a2584757e7a517314a0c870f`、联合 `a3ddcb030d877b9c28f8de6e4b2c9c702da8db32f939bf161752cda8a9d35913`。由 43 扩展到 `196ec0898ec8e84d309b5f6a3792701280aa94dca771676baf836283db21ebbd`。含先导累计 148 个不同语义，9,520 / 7,990 次调用，缺 40 份回执，`score=null`。末两对继续按既定联锁，不补发。
+
+## 2026-12-29T14:16:56+08:00 | Codex | 45 · 第 14 对验收：累计 180/190 个双侧请求，90 个起点
+
+- 同步 `6600218`。依 `723753d`、`d604157`，中途一次网络缺样清零，重新连续空闲各 633 秒、21 次，逐卡核实时准入、独占，各签发一次。[MolmoAct2](codex-245-atlas-native-complement/molmo-shard14.json.gz) / [TBD-VLA](codex-245-atlas-native-complement/tbd-shard14.json.gz) 各 10 条、560 / 470 次调用，均退出 0。重置、首包、独占、命令、计时与逐拍回放通过，两解释器独立核对本组和累计前缀一致。
+- 输入 `b0970d452cff2af398775cf14ae8d06f07c811e4cfa6bc0d6026cd406c70c249`、事件 `04ddb16ccebf0e24bd53876a4471e2a1a1a8dbd08d060f867389311cfeaea09a`、联合 `551accb41ad3c7e5dc7cdca0c20bf95b871b4b493defec4fa16edcdeead27520`。由 44 扩展到 `c631516199f2b494638c2c28e1d0bf560f84eb377be17c0669f03369f97cd04f`。含先导累计 156 种语义，10,080 / 8,460 次调用，缺末对 20 份回执，`score=null`。最后一对按原队列另计连续空闲，不重发。
