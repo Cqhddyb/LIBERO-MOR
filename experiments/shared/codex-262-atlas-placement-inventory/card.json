@@ -1,0 +1,437 @@
+{
+  "base_candidate": {
+    "goals_by_number_of_workspaces": {
+      "2": 200,
+      "4": 10
+    },
+    "graphs": 180,
+    "requests": 5400,
+    "scene_tasks": 1080,
+    "semantics": 210,
+    "starts": 900,
+    "workspaces": 4
+  },
+  "by_workspace": {
+    "coffee_table": {
+      "goals_by_number_of_workspaces": {
+        "1": 106
+      },
+      "graphs": 35,
+      "requests": 168,
+      "scene_tasks": 168,
+      "semantics": 106,
+      "starts": 35,
+      "workspaces": 1
+    },
+    "floor": {
+      "goals_by_number_of_workspaces": {
+        "1": 274
+      },
+      "graphs": 100,
+      "requests": 336,
+      "scene_tasks": 336,
+      "semantics": 274,
+      "starts": 100,
+      "workspaces": 1
+    },
+    "kitchen": {
+      "goals_by_number_of_workspaces": {
+        "1": 110
+      },
+      "graphs": 45,
+      "requests": 270,
+      "scene_tasks": 270,
+      "semantics": 110,
+      "starts": 45,
+      "workspaces": 1
+    },
+    "living": {
+      "goals_by_number_of_workspaces": {
+        "1": 106
+      },
+      "graphs": 43,
+      "requests": 258,
+      "scene_tasks": 258,
+      "semantics": 106,
+      "starts": 43,
+      "workspaces": 1
+    },
+    "main": {
+      "goals_by_number_of_workspaces": {
+        "1": 104
+      },
+      "graphs": 42,
+      "requests": 268,
+      "scene_tasks": 252,
+      "semantics": 104,
+      "starts": 46,
+      "workspaces": 1
+    },
+    "study": {
+      "goals_by_number_of_workspaces": {
+        "1": 90
+      },
+      "graphs": 37,
+      "requests": 218,
+      "scene_tasks": 218,
+      "semantics": 90,
+      "starts": 37,
+      "workspaces": 1
+    }
+  },
+  "camera_excluded": {
+    "goals_by_number_of_workspaces": {
+      "1": 6
+    },
+    "graphs": 3,
+    "requests": 6,
+    "scene_tasks": 6,
+    "semantics": 6,
+    "starts": 3,
+    "workspaces": 2
+  },
+  "can_issue": false,
+  "completed": {
+    "by_model": {
+      "molmo": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 300,
+        "requests": 1494,
+        "scene_tasks": 1494,
+        "semantics": 350,
+        "starts": 300,
+        "workspaces": 6
+      },
+      "smol": {
+        "goals_by_number_of_workspaces": {
+          "1": 4
+        },
+        "graphs": 1,
+        "requests": 20,
+        "scene_tasks": 4,
+        "semantics": 4,
+        "starts": 5,
+        "workspaces": 1
+      },
+      "tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 302,
+        "requests": 1518,
+        "scene_tasks": 1502,
+        "semantics": 350,
+        "starts": 306,
+        "workspaces": 6
+      }
+    },
+    "model_requests": 3032,
+    "same_request": {
+      "molmo+smol": {
+        "goals_by_number_of_workspaces": {
+          "1": 4
+        },
+        "graphs": 1,
+        "requests": 4,
+        "scene_tasks": 4,
+        "semantics": 4,
+        "starts": 1,
+        "workspaces": 1
+      },
+      "molmo+smol+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 4
+        },
+        "graphs": 1,
+        "requests": 4,
+        "scene_tasks": 4,
+        "semantics": 4,
+        "starts": 1,
+        "workspaces": 1
+      },
+      "molmo+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 300,
+        "requests": 1494,
+        "scene_tasks": 1494,
+        "semantics": 350,
+        "starts": 300,
+        "workspaces": 6
+      },
+      "smol+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 4
+        },
+        "graphs": 1,
+        "requests": 20,
+        "scene_tasks": 4,
+        "semantics": 4,
+        "starts": 5,
+        "workspaces": 1
+      }
+    },
+    "union": {
+      "goals_by_number_of_workspaces": {
+        "1": 106,
+        "2": 112,
+        "3": 80,
+        "4": 46,
+        "6": 6
+      },
+      "graphs": 302,
+      "requests": 1518,
+      "scene_tasks": 1502,
+      "semantics": 350,
+      "starts": 306,
+      "workspaces": 6
+    }
+  },
+  "including_partial": {
+    "by_model": {
+      "molmo": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 300,
+        "requests": 1494,
+        "scene_tasks": 1494,
+        "semantics": 350,
+        "starts": 300,
+        "workspaces": 6
+      },
+      "smol": {
+        "goals_by_number_of_workspaces": {
+          "1": 102,
+          "2": 4,
+          "3": 2
+        },
+        "graphs": 56,
+        "requests": 132,
+        "scene_tasks": 116,
+        "semantics": 108,
+        "starts": 60,
+        "workspaces": 6
+      },
+      "tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 302,
+        "requests": 1518,
+        "scene_tasks": 1502,
+        "semantics": 350,
+        "starts": 306,
+        "workspaces": 6
+      }
+    },
+    "model_requests": 3144,
+    "same_request": {
+      "molmo+smol": {
+        "goals_by_number_of_workspaces": {
+          "1": 102,
+          "2": 4,
+          "3": 2
+        },
+        "graphs": 56,
+        "requests": 116,
+        "scene_tasks": 116,
+        "semantics": 108,
+        "starts": 56,
+        "workspaces": 6
+      },
+      "molmo+smol+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 102,
+          "2": 4,
+          "3": 2
+        },
+        "graphs": 56,
+        "requests": 116,
+        "scene_tasks": 116,
+        "semantics": 108,
+        "starts": 56,
+        "workspaces": 6
+      },
+      "molmo+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 106,
+          "2": 112,
+          "3": 80,
+          "4": 46,
+          "6": 6
+        },
+        "graphs": 300,
+        "requests": 1494,
+        "scene_tasks": 1494,
+        "semantics": 350,
+        "starts": 300,
+        "workspaces": 6
+      },
+      "smol+tbd": {
+        "goals_by_number_of_workspaces": {
+          "1": 102,
+          "2": 4,
+          "3": 2
+        },
+        "graphs": 56,
+        "requests": 132,
+        "scene_tasks": 116,
+        "semantics": 108,
+        "starts": 60,
+        "workspaces": 6
+      }
+    },
+    "union": {
+      "goals_by_number_of_workspaces": {
+        "1": 106,
+        "2": 112,
+        "3": 80,
+        "4": 46,
+        "6": 6
+      },
+      "graphs": 302,
+      "requests": 1518,
+      "scene_tasks": 1502,
+      "semantics": 350,
+      "starts": 306,
+      "workspaces": 6
+    }
+  },
+  "joint_control_design": {
+    "goals_by_number_of_workspaces": {
+      "1": 100,
+      "2": 110,
+      "3": 80,
+      "4": 30
+    },
+    "graphs": 303,
+    "requests": 680,
+    "scene_tasks": 680,
+    "semantics": 320,
+    "starts": 303,
+    "workspaces": 6
+  },
+  "joint_measured": {
+    "goals_by_number_of_workspaces": {
+      "1": 106,
+      "2": 104,
+      "3": 80,
+      "4": 30
+    },
+    "graphs": 300,
+    "requests": 674,
+    "scene_tasks": 674,
+    "semantics": 320,
+    "starts": 300,
+    "workspaces": 6
+  },
+  "ledger": "12ef33c54538b8b08001cedb36c3faef543802de58ceae0133676e50296064c8",
+  "model_identities": {
+    "molmo": "aba1faa00e747bf67ec602e085fd6dcb0a1b9de248746ec37f66abfef84b86cf",
+    "smol": "20cb2ab3f7079c33120db8a2b45ba6ab8925f894abaf2a0a8f56af971671738b",
+    "tbd": "3008224f09945f9d29db4c16606db3258174b0ad439b3edfff0a0e9d7c28b94e"
+  },
+  "new_in_245": 82,
+  "new_policy_calls": 0,
+  "new_trials": 0,
+  "panels": {
+    "244": {
+      "goals_by_number_of_workspaces": {
+        "1": 62,
+        "2": 136,
+        "3": 10,
+        "4": 30
+      },
+      "graphs": 247,
+      "requests": 484,
+      "scene_tasks": 484,
+      "semantics": 238,
+      "starts": 247,
+      "workspaces": 6
+    },
+    "245": {
+      "goals_by_number_of_workspaces": {
+        "1": 138,
+        "2": 26
+      },
+      "graphs": 95,
+      "requests": 190,
+      "scene_tasks": 190,
+      "semantics": 164,
+      "starts": 95,
+      "workspaces": 2
+    },
+    "single": {
+      "goals_by_number_of_workspaces": {
+        "2": 8,
+        "4": 16,
+        "6": 6
+      },
+      "graphs": 207,
+      "requests": 844,
+      "scene_tasks": 828,
+      "semantics": 30,
+      "starts": 211,
+      "workspaces": 6
+    }
+  },
+  "partial_smol": {
+    "missing_receipts": 298,
+    "panel": 410,
+    "score": null,
+    "verified": {
+      "goals_by_number_of_workspaces": {
+        "1": 98,
+        "2": 4,
+        "3": 2
+      },
+      "graphs": 56,
+      "requests": 112,
+      "scene_tasks": 112,
+      "semantics": 104,
+      "starts": 56,
+      "workspaces": 6
+    }
+  },
+  "pilot": {
+    "goals_by_number_of_workspaces": {
+      "1": 4,
+      "2": 1
+    },
+    "graphs": 4,
+    "requests": 7,
+    "scene_tasks": 6,
+    "semantics": 5,
+    "starts": 5,
+    "workspaces": 3
+  },
+  "pooled_score": null,
+  "schema": "atlas-placement-inventory-v1",
+  "shared_joint_semantics": 82,
+  "snapshot": "7b5cf7b",
+  "strict_ood": null
+}

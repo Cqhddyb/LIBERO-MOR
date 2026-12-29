@@ -1,5 +1,7 @@
 # VLA-Diag Atlas · full-process transfer extension
 
+**Measured coverage:** [Recount the six-workspace inventory](../codex-262-atlas-placement-inventory/README.md) or [bring a policy](../codex-257-atlas-policy-entry/README.md). AT01 below is the original four-workspace candidate bank, not the measured denominator.
+
 **RUA quick start:** [External practice and exam interface](RUA.md#bring-a-policy-practice-and-exam-on-a-fixed-decision-tree) · [Practice and feedback results](practice_card.md) · [Online recovery](rua_card.md).
 
 [Experiment registry and status](../2026-12-25-codex-031-atlas.md) · [frozen Core quickstart](../../../docs/vla_diag_quickstart.md) · [prior ten-policy audit](../codex-024-b3/README.md)

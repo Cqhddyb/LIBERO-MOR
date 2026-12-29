@@ -10,9 +10,9 @@
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
 
-**Audit measured task coverage:** the [original inventory](experiments/shared/codex-140-atlas-native-coverage/README.md) grew from 274 to [1,014 distinct clean native requests](experiments/shared/codex-177-atlas-workspace-complement/README.md#distinct-clean-native-coverage) across four workspaces out of 5,400 parsed candidates. [Compare two policies on the same workspace pairs](experiments/shared/codex-182-atlas-molmo-workspaces/README.md) without double counting tasks. See [partial progress on dual goals](experiments/shared/codex-121-atlas-dual-transfer/README.md).
+**Audit measured task coverage:** [Six-workspace Atlas inventory](experiments/shared/codex-262-atlas-placement-inventory/README.md) - 1,518 measured clean placement requests cover 350 distinct goals, 306 start designs and 302 workspace–object graphs, not 302 rooms. TBD-VLA and MolmoAct2 share 1,494 requests. Recount the evidence or check a subset without a GPU.
 
-**Inspect two additional workspaces (not model scores):** [90 low-table and floor starts passed camera and reset checks](experiments/shared/codex-187-atlas-low-workspaces/README.md). A [privileged robot controller completed both opposite assignments at 82 starts](experiments/shared/codex-189-atlas-low-robot-witness/README.md). The native coverage above is unchanged.
+**Run a new policy:** [Native entry and sample](experiments/shared/codex-257-atlas-policy-entry/README.md) · [410 matched requests](experiments/shared/codex-236-atlas-native-start-kit/README.md) · [Single-object and joint outcomes on two low surfaces](experiments/shared/codex-191-atlas-low-second-policy/README.md). Keep [shared receivers](experiments/shared/codex-244-atlas-joint-breadth/README.md) and the [complement](experiments/shared/codex-245-atlas-native-complement/README.md) separate when reporting scores.
 
 **Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
 
