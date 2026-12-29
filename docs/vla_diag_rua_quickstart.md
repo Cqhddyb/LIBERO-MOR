@@ -30,6 +30,8 @@ Before claiming better **skill selection**, [count how often the two actual alte
 
 For **anonymous skill menus**, [test both assignments of the skill names](../experiments/shared/codex-251-rua-anonymous-skill-choice/README.md#swapping-the-skill-labels-changes-the-conclusion). Recode the feedback too. In the text-only 8B example the selected skill changed on 149/248 matched requests. [Freeze your answers before joining the physical alternatives](../experiments/shared/codex-251-rua-anonymous-skill-choice/README.md#test-a-different-upper-policy). Report both assignments, plus how often the selector picked the sole successful skill under **both**.
 
+When **comparing two dispatchers**, [check whether the ranking survives reversing the skill labels](../experiments/shared/codex-253-rua-balanced-skill-dispatch/README.md#what-changed-when-the-labels-were-reversed). Compare the full panel with always using each skill. Keep a two-presentation rule separate: it costs more calls and can abstain. In the matched example only three of 248 requests offered a possible gain over the stronger fixed skill.
+
 To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
 Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.
 
