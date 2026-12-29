@@ -1,0 +1,35 @@
+# Adding a policy to the same Atlas tasks
+
+[Registration](../2026-12-29-codex-257-atlas-policy-entry.md) · [Frozen entry audit](entry.json) · [Reference inputs](../codex-236-atlas-native-start-kit/README.md) · [Preview tool](../../../scripts/vla_diag_atlas_entry.py)
+
+**Two policies have matching evidence, not twelve.** We checked the original 10 Core keys and two more adapter candidates against a six-workspace entry panel. Each start has two opposite instructions. The 12 requests represent six starts and six distinct goal conjunctions. They are included in the 410-request panel, not an additional 12. No score is computed here.
+
+| Policy | Historical execution interval, ticks | Historical inputs besides language and front RGB | Decision for the joint panel |
+|---|---:|---|---|
+| TBD-VLA | 12 | wrist, proprioception | 410 exact references, including all 12 |
+| MolmoAct2-LIBERO | 10 | wrist, proprioception | 410 exact references, including all 12 |
+| SmolVLA-LIBERO | 10 | wrist, proprioception | First candidate. Retain the [external implementation](../codex-030-benchmark-execution/smolvla_external.py); none of its 20 single requests fills a slot. |
+| CogACT | 16 | neither | Pin the single-view backend and command conversion. No wrist credit or wrist penalty. |
+| π0.5 | 5 | wrist | Require a fixed OpenPI checkpoint, transforms and normalization. The old card does not count proprioception even though the host can send state. |
+| π0-fast | 10 | wrist, proprioception | Require a fixed OpenPI config, action codec and statistics. |
+| OpenVLA-OFT | 8 | wrist, proprioception | Resolve suite-specific action normalization before any test. |
+| UniVLA | 1 | neither | Fix the checkpoint independently of the request. |
+| GR00T-N1.7 | 8 | wrist, proprioception | Fix a single backend rather than switching by suite. |
+| INTACT-zero | 8 | wrist; **no language** | Closed task index; do not give a hidden task ID. Needs executed-action feedback as well. Not a language-policy score. |
+| AVA-VLA | — | not audited on Core | Fix the suite statistics, recurrent history, and attention implementation. |
+| Octo-LIBERO | — | not audited on Core | Fix the checkpoint step and statistics rather than relying on a fallback; check actual camera history and reset. |
+
+The input columns refer to [historical cards](../codex-024-b3/README.md), **not** new consumption claims. The last two entries are adapter interfaces only. A policy being callable does not make it eligible. A candidate must pass the device and fixed-response checks, have the same physical start for both directions and submit full evidence including independent replay. For suite-conditioned policies, commit the transfer rule before testing. Do not use ground truth to select a checkpoint, silently fall back to a suite or count multiple specialist heads as separate models.
+
+## Offline use (Python 3.10+, standard library)
+
+```sh
+D=experiments/shared/codex-257-atlas-policy-entry
+python -B -I -S "$D/audit257.py"
+python -B -I -S -m unittest discover -s "$D"
+python -B -I -S scripts/vla_diag_atlas_entry.py --part pilot --identity policy.json --claimed attempts.json
+```
+
+`policy.json` contains exactly `policy` (pinned 40- or 64-hex revision), `adapter` (64-hex implementation digest) and `reset_seed` (unsigned integer). Use a checkpoint identity that fixes weights, normalization, decoding and all behavior-affecting settings. `attempts.json` is a JSON array of all previous trial keys including incomplete, failed and uncertain launches. `[]` is only appropriate for a verified new identity. The evaluator must reconcile this with its authoritative execution ledger and acquire an exclusive ticket before issuing work. The utility does not grant permission, find missing private attempts, authenticate weights or detect an improperly re-labelled model.
+
+The output is an evaluator-only map of request to trial key. It uses the [original trial protocol](../../../scripts/vla_diag_atlas_joint_coverage.py). The key includes the physical request, prompt, condition, 20 Hz clock, 560-tick horizon and identity. It does not change with shard, host, label, kit or row number. A single overlap blocks the preview; do not regenerate a full batch after the pilot. Preserve pilot receipts, validate them and register **only** the unclaimed complement. A different observed reset or camera is a failed input check, not a reason for a new key.
