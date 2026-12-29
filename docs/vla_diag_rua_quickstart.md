@@ -2,6 +2,8 @@
 
 **One entry for a stateless supervisor:** [RUA-Flow · 接入与离线复算](../experiments/shared/codex-277-rua-flow-kit/README.md). Extract the kit and run `python -B -I -S flow277.py verify` to check the archived examples without installing a simulator or model. Use a validated private Tree-40 image archive for new workers. Report self-routed, clarification and hand-back scores separately. This is not an online speed test.
 
+**Did the chosen tool actually satisfy the user's goal?** [Re-evaluate the recorded physical branches](../experiments/shared/codex-285-rua-physical-tools/README.md) with `python -B -I -S physical.py verify` inside the portable package. Use `physical.py grade` for an existing sealed 283 answer file. This separates tool mistakes from execution failures without re-querying the supervisor or treating an alternative trajectory as a retry.
+
 **Does a router use the picture or follow word order?** [Check two physical layouts for the same instruction](../experiments/shared/codex-283-rua-visual-tool-binding/README.md). Use `python -B -I -S router.py verify` inside the standalone kit. Report split assignments correct on **both** layouts separately from same-bin selections, alias reversal and blank-camera controls. This tests skill selection, not manipulation success.
 
 **Is a changed opinion evidence of better vision?** [Separate the two camera inputs](../experiments/shared/codex-287-rua-view-control/README.md) on the same split and same-bin requests. Measure tool changes among valid pairs separately from accuracy on all requests, and report the identities of paired gains and losses. The retained view can change the score without restoring spatial consistency.
