@@ -25,6 +25,8 @@ Keep tool agents separate from the native VLA leaderboard.
 
 **Does the action interface preserve commands?** [Build the transport kit](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md#offline-transport-kit). Run `python -B -I -S check_transport.py verify` to recount the evidence. Use `measure` for your own independent request, decoded and applied seven-channel logs. It catches a change at the decoder even when a downstream step undoes it. It does not run a robot or certify physical success.
 
+**Do changes to position and orientation interact?** [Run the four-arm test](../experiments/shared/codex-268-rua-motion-channel-factorial/README.md). The [offline kit / 中文接入](../experiments/shared/codex-268-rua-motion-channel-factorial/portable.md) takes one fixed command tape and four independently recorded pairs of decoded and applied values. Keep the gripper unchanged. A matching number of successes can hide losses on some starts and gains on others.
+
 **Bringing your own camera service?** [Run the role-isolation check](../experiments/shared/codex-248-rua-camera-conformance/README.md) before using a simulator or loading a policy. `python -B scripts/vla_diag_rua_camera_check.py` tests the reference services with generated pixels. Call `check_factory` on your own adapter to detect incorrect sharing even at the expected capture count.
 
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)

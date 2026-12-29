@@ -15,6 +15,8 @@ Keep the initial state, user intent, skill weights, decision boundaries, observa
 
 **Example of a judge blind spot.** In the [two-object robot controls](../experiments/shared/codex-267-atlas-tabletop-witness/README.md), three strict successes exceeded the low-impact movement limits with no recorded direct robot contact with the bystander. These are controlled demonstrations, **not Hybrid agent trials**. A permissive release rule can coexist with a stricter motion criterion: report a two-by-two count, not a presumed subset. This does not attribute the displacement to a specific collision.
 
+**Example of an interface interaction.** In [paired motion transport](../experiments/shared/codex-268-rua-motion-channel-factorial/README.md) at 15 levels, both recorded command sources tied their original success counts. Each lost a success that neither the translation-only nor the rotation-only test would have detected. The original and whole-arm receipts come from the earlier transport control. Keep these fixed-command effects separate from policy replanning. For your own host, [check the nine disconnected logs](../experiments/shared/codex-268-rua-motion-channel-factorial/portable.md) before measuring policy outcomes.
+
 ## Reading the individual controls
 
 **Can the same instruction survive both an update and a failed release?** [Compare all four conditions at each start](../experiments/shared/codex-266-rua-update-release-coverage/README.md). The kitchen/study agent had 45/64 strict successes, but just 4/16 initial requests passed all four. Nine others failed only when the destination stayed the same and release was blocked. Do not infer family coverage from marginal SR or from `DONE`.

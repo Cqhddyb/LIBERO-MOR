@@ -46,6 +46,20 @@ class Factorial(unittest.TestCase):
         with self.assertRaises(ValueError):
             main.panel(groups)
 
+    def test_frozen_panel(self):
+        doc = main.verify()
+        self.assertEqual(main.digest(doc),'84cc7dddbaad1447777e58740fed94a0d96dee2d891592e31f92a5bfd5df1423')
+        self.assertIsNone(doc['original_score'])
+        self.assertEqual((doc['new_policy_trials'],doc['new_controls'],doc['reused']),(0,504,378))
+        for source,n,changes in [('tbd',8,2),('molmo',13,1)]:
+            strict = doc['per_source'][source]['q7']['metrics']['strict']
+            self.assertEqual(strict['ones']['original'],n)
+            self.assertEqual(strict['ones']['both'],n)
+            self.assertEqual(strict['changes']['both'],{'loss':changes,'gain':changes})
+            self.assertEqual(strict['bits']['1110'],1)
+        self.assertEqual(doc['per_source']['tbd']['q7']['metrics']['strict']['bits']['0001'],2)
+        self.assertEqual(doc['per_source']['molmo']['q7']['common_holds']['n'],13)
+
     def test_incomplete(self):
         for bad in [{},{'a':{}},{'a':dict(row('1110'),both=None)},{'a':dict(row('1110'),xyz=1)},
                     {'a':dict(row('1110'),extra=True)},{'':row('1111')}]:

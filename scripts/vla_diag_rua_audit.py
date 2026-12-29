@@ -144,6 +144,20 @@ def fairness():
     import card142
     card142.display(card142.check())
 
+    # Paired fixed commands: original and whole-arm modes reuse 252. No new planner calls.
+    sys.path.insert(0, str(SHARED / 'codex-268-rua-motion-channel-factorial'))
+    import card268
+    transport = card268.verify()
+    print('Fixed recorded commands | not closed-loop agents | 63 shared starts; strict counts:',
+          ', '.join(transport['arms']))
+    for source,scales in transport['per_source'].items():
+        for scale,group in scales.items():
+            metric = group['metrics']['strict']
+            count = tuple(metric['ones'][k] for k in transport['arms'])
+            cancelled = sum(n for k,n in metric['patterns'].items() if k.startswith('cancel_'))
+            print(source,scale,count,'| both vs original',metric['changes']['both'],
+                  '| joint-only flips',metric['patterns']['joint_only'],'| cancellations',cancelled)
+
     sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
     import card150
     card150.display(card150.check())
