@@ -6,6 +6,8 @@
 
 **Bringing a Direct or Hybrid evaluator?** [Run the single-placement judge preflight](../experiments/shared/codex-263-rua-judge-conformance/README.md#test-a-host-before-collecting-scores) without a GPU. Replace one callback to check strict, tolerant and supported outcomes against real and synthetic inputs before starting the policy.
 
+**Judging two placements?** [Test a replaceable host callback](../experiments/shared/codex-273-rua-two-target-judge/README.md#test-your-own-evaluator) using `python -B -I -S check_host.py` inside the extracted package. Check the examples, then swap in your own judge. Compare strict, low-impact and synchronized verdicts on each ticket. A correct total alone can hide both false accepts and missed completions.
+
 **Measuring joint robustness?** [Score the four conditions of one initial request](../experiments/shared/codex-266-rua-update-release-coverage/README.md#recount-or-evaluate-your-own-verified-host) with just two Python files. Keep the original goal or change it, each with a normal or interrupted release. Report individual outcomes, full families, both objects at a start and truthful completion separately. The [offline kit / 中文接入](../experiments/shared/codex-266-rua-update-release-coverage/README.md#portable-host-kit--中文接入) also generates a bound roster and empty host templates.
 
 **Start with an evidence type, not a single RUA score.** A policy can choose a good

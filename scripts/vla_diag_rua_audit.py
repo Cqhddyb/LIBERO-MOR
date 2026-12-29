@@ -338,6 +338,11 @@ def fairness():
     import card271
     card271.display()
 
+    # The same 267/270 controls. Compare by ticket, not by total or only after selection.
+    sys.path.insert(0, str(SHARED / 'codex-273-rua-two-target-judge'))
+    import card273
+    card273.display()
+
     sys.path.insert(0, str(SHARED / 'codex-196-rua-passive-retention-control'))
     import card196
     card196.display(card196.check())
