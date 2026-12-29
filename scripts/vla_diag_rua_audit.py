@@ -348,6 +348,11 @@ def fairness():
     import card275
     card275.display()
 
+    # Paired header wording only, on the same completed placement grants.
+    sys.path.insert(0, str(SHARED / 'codex-276-rua-handback-header'))
+    import card276
+    card276.display()
+
     sys.path.insert(0, str(SHARED / 'codex-196-rua-passive-retention-control'))
     import card196
     card196.display(card196.check())
