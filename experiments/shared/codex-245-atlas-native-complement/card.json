@@ -1,0 +1,1280 @@
+{
+  "chain": "ff22fc36a5f44bf9e19f141d115722b73ed37201533c9c137a09d1bf4237a8d9",
+  "distinct_conjunctions": 164,
+  "plan": "ebf728d7b3e16e53f80accfc3baf739f2aa0150e82849cdcba707c428430c821",
+  "policies": {
+    "molmo": {
+      "all": {
+        "any_local_ever": {
+          "n": 190,
+          "rate": 0.41578947368421054,
+          "yes": 79
+        },
+        "any_local_final": {
+          "n": 190,
+          "rate": 0.4,
+          "yes": 76
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.6470772065,
+            "total": 4705.112682475
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 5319.99999999896
+          },
+          "wall_minus_sim_s": {
+            "median": 6.1936689630054715,
+            "total": 1187.4455500570396
+          },
+          "wall_s": {
+            "median": 34.193668963,
+            "total": 6507.445550056
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 164,
+            "rate": 0.012195121951219513,
+            "yes": 2
+          },
+          "every_tested": {
+            "n": 164,
+            "rate": 0.012195121951219513,
+            "yes": 2
+          },
+          "repeated": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 2,
+          "rate": 1.0,
+          "yes": 2
+        },
+        "lost_at_end": {
+          "n": 2,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 190,
+          "rate": 0.18947368421052632,
+          "yes": 36
+        },
+        "reached": 2,
+        "requests": 190,
+        "starts": {
+          "both": 0,
+          "n": 95,
+          "neither": 93,
+          "one": 2
+        },
+        "strict": {
+          "n": 190,
+          "rate": 0.010526315789473684,
+          "yes": 2
+        },
+        "strict_by_tolerant": {
+          "both": 2,
+          "neither": 188,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 190,
+          "rate": 0.010526315789473684,
+          "yes": 2
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low": {
+        "any_local_ever": {
+          "n": 84,
+          "rate": 0.36904761904761907,
+          "yes": 31
+        },
+        "any_local_final": {
+          "n": 84,
+          "rate": 0.34523809523809523,
+          "yes": 29
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.683963399,
+            "total": 2085.021339578
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2351.9999999995403
+          },
+          "wall_minus_sim_s": {
+            "median": 6.345552501005471,
+            "total": 547.7556125124596
+          },
+          "wall_s": {
+            "median": 34.345552501,
+            "total": 2899.755612512
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 84,
+          "rate": 0.27380952380952384,
+          "yes": 23
+        },
+        "reached": 0,
+        "requests": 84,
+        "starts": {
+          "both": 0,
+          "n": 42,
+          "neither": 42,
+          "one": 0
+        },
+        "strict": {
+          "n": 84,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 84,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 84,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low:coffee_table": {
+        "any_local_ever": {
+          "n": 4,
+          "rate": 0.25,
+          "yes": 1
+        },
+        "any_local_final": {
+          "n": 4,
+          "rate": 0.25,
+          "yes": 1
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.7023515845,
+            "total": 98.532579486
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 111.99999999997812
+          },
+          "wall_minus_sim_s": {
+            "median": 6.537823003505473,
+            "total": 25.779722528021885
+          },
+          "wall_s": {
+            "median": 34.5378230035,
+            "total": 137.779722528
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 4,
+          "rate": 0.5,
+          "yes": 2
+        },
+        "reached": 0,
+        "requests": 4,
+        "starts": {
+          "both": 0,
+          "n": 2,
+          "neither": 2,
+          "one": 0
+        },
+        "strict": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 4,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low:floor": {
+        "any_local_ever": {
+          "n": 80,
+          "rate": 0.375,
+          "yes": 30
+        },
+        "any_local_final": {
+          "n": 80,
+          "rate": 0.35,
+          "yes": 28
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.683963399,
+            "total": 1986.488760092
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2239.9999999995625
+          },
+          "wall_minus_sim_s": {
+            "median": 6.333394820505472,
+            "total": 521.9758899844377
+          },
+          "wall_s": {
+            "median": 34.333394820500004,
+            "total": 2761.975889984
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 80,
+          "rate": 0.2625,
+          "yes": 21
+        },
+        "reached": 0,
+        "requests": 80,
+        "starts": {
+          "both": 0,
+          "n": 40,
+          "neither": 40,
+          "one": 0
+        },
+        "strict": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 80,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting": {
+        "any_local_ever": {
+          "n": 106,
+          "rate": 0.4528301886792453,
+          "yes": 48
+        },
+        "any_local_final": {
+          "n": 106,
+          "rate": 0.44339622641509435,
+          "yes": 47
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.598707355000002,
+            "total": 2620.091342897
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2967.99999999942
+          },
+          "wall_minus_sim_s": {
+            "median": 5.997878402505471,
+            "total": 639.68993754458
+          },
+          "wall_s": {
+            "median": 33.9978784025,
+            "total": 3607.689937544
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 82,
+            "rate": 0.024390243902439025,
+            "yes": 2
+          },
+          "every_tested": {
+            "n": 82,
+            "rate": 0.024390243902439025,
+            "yes": 2
+          },
+          "repeated": {
+            "n": 24,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 2,
+          "rate": 1.0,
+          "yes": 2
+        },
+        "lost_at_end": {
+          "n": 2,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 106,
+          "rate": 0.12264150943396226,
+          "yes": 13
+        },
+        "reached": 2,
+        "requests": 106,
+        "starts": {
+          "both": 0,
+          "n": 53,
+          "neither": 51,
+          "one": 2
+        },
+        "strict": {
+          "n": 106,
+          "rate": 0.018867924528301886,
+          "yes": 2
+        },
+        "strict_by_tolerant": {
+          "both": 2,
+          "neither": 104,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 106,
+          "rate": 0.018867924528301886,
+          "yes": 2
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting:coffee_table": {
+        "any_local_ever": {
+          "n": 26,
+          "rate": 0.23076923076923078,
+          "yes": 6
+        },
+        "any_local_final": {
+          "n": 26,
+          "rate": 0.23076923076923078,
+          "yes": 6
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.491835912,
+            "total": 642.383199114
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 727.9999999998578
+          },
+          "wall_minus_sim_s": {
+            "median": 6.303682743505469,
+            "total": 164.05735540714224
+          },
+          "wall_s": {
+            "median": 34.3036827435,
+            "total": 892.057355407
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 26,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "reached": 0,
+        "requests": 26,
+        "starts": {
+          "both": 0,
+          "n": 13,
+          "neither": 13,
+          "one": 0
+        },
+        "strict": {
+          "n": 26,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 26,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 26,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting:floor": {
+        "any_local_ever": {
+          "n": 80,
+          "rate": 0.525,
+          "yes": 42
+        },
+        "any_local_final": {
+          "n": 80,
+          "rate": 0.5125,
+          "yes": 41
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 24.6226656375,
+            "total": 1977.708143783
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2239.9999999995625
+          },
+          "wall_minus_sim_s": {
+            "median": 5.926662578005473,
+            "total": 475.63258213743774
+          },
+          "wall_s": {
+            "median": 33.926662578000006,
+            "total": 2715.632582137
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 80,
+            "rate": 0.025,
+            "yes": 2
+          },
+          "every_tested": {
+            "n": 80,
+            "rate": 0.025,
+            "yes": 2
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 2,
+          "rate": 1.0,
+          "yes": 2
+        },
+        "lost_at_end": {
+          "n": 2,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 80,
+          "rate": 0.1625,
+          "yes": 13
+        },
+        "reached": 2,
+        "requests": 80,
+        "starts": {
+          "both": 0,
+          "n": 40,
+          "neither": 38,
+          "one": 2
+        },
+        "strict": {
+          "n": 80,
+          "rate": 0.025,
+          "yes": 2
+        },
+        "strict_by_tolerant": {
+          "both": 2,
+          "neither": 78,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 80,
+          "rate": 0.025,
+          "yes": 2
+        },
+        "unobserved_after_reaching": 0
+      }
+    },
+    "tbd": {
+      "all": {
+        "any_local_ever": {
+          "n": 190,
+          "rate": 0.20526315789473684,
+          "yes": 39
+        },
+        "any_local_final": {
+          "n": 190,
+          "rate": 0.19473684210526315,
+          "yes": 37
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.6303756615000005,
+            "total": 1495.962357686
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 5319.99999999896
+          },
+          "wall_minus_sim_s": {
+            "median": -10.875758947994528,
+            "total": -2051.0151107959605
+          },
+          "wall_s": {
+            "median": 17.124241052000002,
+            "total": 3268.984889203
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 164,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 164,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 190,
+          "rate": 0.04736842105263158,
+          "yes": 9
+        },
+        "reached": 0,
+        "requests": 190,
+        "starts": {
+          "both": 0,
+          "n": 95,
+          "neither": 95,
+          "one": 0
+        },
+        "strict": {
+          "n": 190,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 190,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 190,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low": {
+        "any_local_ever": {
+          "n": 84,
+          "rate": 0.32142857142857145,
+          "yes": 27
+        },
+        "any_local_final": {
+          "n": 84,
+          "rate": 0.2976190476190476,
+          "yes": 25
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.609340671,
+            "total": 663.644658534
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2351.9999999995403
+          },
+          "wall_minus_sim_s": {
+            "median": -10.85794759949453,
+            "total": -898.1888336725405
+          },
+          "wall_s": {
+            "median": 17.1420524005,
+            "total": 1453.811166327
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 84,
+          "rate": 0.09523809523809523,
+          "yes": 8
+        },
+        "reached": 0,
+        "requests": 84,
+        "starts": {
+          "both": 0,
+          "n": 42,
+          "neither": 42,
+          "one": 0
+        },
+        "strict": {
+          "n": 84,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 84,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 84,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low:coffee_table": {
+        "any_local_ever": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "any_local_final": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 8.3442565285,
+            "total": 33.128037364
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 111.99999999997812
+          },
+          "wall_minus_sim_s": {
+            "median": -10.179496703994529,
+            "total": -40.879931443978116
+          },
+          "wall_s": {
+            "median": 17.820503296,
+            "total": 71.120068556
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "reached": 0,
+        "requests": 4,
+        "starts": {
+          "both": 0,
+          "n": 2,
+          "neither": 2,
+          "one": 0
+        },
+        "strict": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 4,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "low:floor": {
+        "any_local_ever": {
+          "n": 80,
+          "rate": 0.3375,
+          "yes": 27
+        },
+        "any_local_final": {
+          "n": 80,
+          "rate": 0.3125,
+          "yes": 25
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.597391017,
+            "total": 630.51662117
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2239.9999999995625
+          },
+          "wall_minus_sim_s": {
+            "median": -10.87342610799453,
+            "total": -857.3089022285623
+          },
+          "wall_s": {
+            "median": 17.126573892,
+            "total": 1382.691097771
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 80,
+          "rate": 0.1,
+          "yes": 8
+        },
+        "reached": 0,
+        "requests": 80,
+        "starts": {
+          "both": 0,
+          "n": 40,
+          "neither": 40,
+          "one": 0
+        },
+        "strict": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 80,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting": {
+        "any_local_ever": {
+          "n": 106,
+          "rate": 0.11320754716981132,
+          "yes": 12
+        },
+        "any_local_final": {
+          "n": 106,
+          "rate": 0.11320754716981132,
+          "yes": 12
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.6498807255,
+            "total": 832.317699152
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2967.99999999942
+          },
+          "wall_minus_sim_s": {
+            "median": -10.909507200494529,
+            "total": -1152.8262771234201
+          },
+          "wall_s": {
+            "median": 17.090492799499998,
+            "total": 1815.173722876
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 82,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 24,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 106,
+          "rate": 0.009433962264150943,
+          "yes": 1
+        },
+        "reached": 0,
+        "requests": 106,
+        "starts": {
+          "both": 0,
+          "n": 53,
+          "neither": 53,
+          "one": 0
+        },
+        "strict": {
+          "n": 106,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 106,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 106,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting:coffee_table": {
+        "any_local_ever": {
+          "n": 26,
+          "rate": 0.15384615384615385,
+          "yes": 4
+        },
+        "any_local_final": {
+          "n": 26,
+          "rate": 0.15384615384615385,
+          "yes": 4
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.672334928,
+            "total": 202.92683198
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 727.9999999998578
+          },
+          "wall_minus_sim_s": {
+            "median": -10.501687040494529,
+            "total": -273.84293416485775
+          },
+          "wall_s": {
+            "median": 17.498312959499998,
+            "total": 454.15706583499997
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 26,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 26,
+          "rate": 0.038461538461538464,
+          "yes": 1
+        },
+        "reached": 0,
+        "requests": 26,
+        "starts": {
+          "both": 0,
+          "n": 13,
+          "neither": 13,
+          "one": 0
+        },
+        "strict": {
+          "n": 26,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 26,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 26,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      },
+      "sorting:floor": {
+        "any_local_ever": {
+          "n": 80,
+          "rate": 0.1,
+          "yes": 8
+        },
+        "any_local_final": {
+          "n": 80,
+          "rate": 0.1,
+          "yes": 8
+        },
+        "full_episode_seconds": {
+          "blocked_s": {
+            "median": 7.631126329500001,
+            "total": 629.390867172
+          },
+          "sim_s": {
+            "median": 27.99999999999453,
+            "total": 2239.9999999995625
+          },
+          "wall_minus_sim_s": {
+            "median": -11.05263380649453,
+            "total": -878.9833429585623
+          },
+          "wall_s": {
+            "median": 16.9473661935,
+            "total": 1361.016657041
+          }
+        },
+        "goals": {
+          "at_least_once": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "every_tested": {
+            "n": 80,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "repeated": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          }
+        },
+        "held_next20": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "lost_at_end": {
+          "n": 0,
+          "rate": null,
+          "yes": 0
+        },
+        "other_run3": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "reached": 0,
+        "requests": 80,
+        "starts": {
+          "both": 0,
+          "n": 40,
+          "neither": 40,
+          "one": 0
+        },
+        "strict": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "strict_by_tolerant": {
+          "both": 0,
+          "neither": 80,
+          "strict_only": 0,
+          "tolerant_only": 0
+        },
+        "tolerant": {
+          "n": 80,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "unobserved_after_reaching": 0
+      }
+    }
+  },
+  "queries": {
+    "molmo": 10640,
+    "tbd": 8930
+  },
+  "requests_per_policy": 190,
+  "schema": "atlas-native-complement-v1",
+  "shared_starts": 95,
+  "strict_by_request": {
+    "all": {
+      "both": 0,
+      "molmo_only": 2,
+      "neither": 188,
+      "tbd_only": 0
+    },
+    "low": {
+      "both": 0,
+      "molmo_only": 0,
+      "neither": 84,
+      "tbd_only": 0
+    },
+    "low:coffee_table": {
+      "both": 0,
+      "molmo_only": 0,
+      "neither": 4,
+      "tbd_only": 0
+    },
+    "low:floor": {
+      "both": 0,
+      "molmo_only": 0,
+      "neither": 80,
+      "tbd_only": 0
+    },
+    "sorting": {
+      "both": 0,
+      "molmo_only": 2,
+      "neither": 104,
+      "tbd_only": 0
+    },
+    "sorting:coffee_table": {
+      "both": 0,
+      "molmo_only": 0,
+      "neither": 26,
+      "tbd_only": 0
+    },
+    "sorting:floor": {
+      "both": 0,
+      "molmo_only": 2,
+      "neither": 78,
+      "tbd_only": 0
+    }
+  }
+}

@@ -1,4 +1,46 @@
-# Which native two-object requests are still missing?
+# Can a policy finish both placements, or only one?
+
+The [closed complement](card.json) contains **190 matched requests per policy**.
+Both policies received both directions from each of 95 starts. These are 164
+conjunctions, not 190 independent skills. Recount the original pilot and all
+16 paired shards from this directory, without installing any dependencies:
+
+```sh
+python -B -I -S card245.py --check card.json
+# 0970bf7a5990acda2ba2338a73eee6e827db339772ca8c119490b60645ad9527
+python -B -I -S card245.py   # include separate layer and workspace counts
+```
+
+| Observable | MolmoAct2 | TBD-VLA |
+|---|---:|---:|
+| Strict joint finish | 2/190 | 0/190 |
+| Low-impact tolerant joint finish | 2/190 | 0/190 |
+| At least one supported local placement, ever | 79/190 | 39/190 |
+| At least one supported local placement at the end | 76/190 | 37/190 |
+| Bystander finger contact for ≥3 consecutive ticks | 36/190 | 9/190 |
+| Both / one / neither direction strict, by start | 0 / 2 / 93 | 0 / 0 / 95 |
+| Distinct conjunctions ever strict | 2/164 | 0/164 |
+| Retained for 20 more ticks after first confirmation | 2/2 | NA (0/0) |
+| Lost by the end among ever strict | 0/2 | NA (0/0) |
+| Median wall / blocked time per episode (seconds) | 34.19 / 24.65 | 17.12 / 7.63 |
+| Median wall minus simulated time (seconds) | +6.19 | −10.88 |
+
+The two strict finishes were both on floor sorting requests, at different
+starts and with different conjunctions. On those two requests only MolmoAct2
+succeeded; neither policy finished the other 188. The tolerant and strict
+labels happen to agree here, but neither rule implies the other. Local
+placement means that a requested predicate holds with direct support and no
+finger on that object for ten ticks. It is **not** a weak joint success.
+These counts cannot tell whether the other action was attempted or why it failed.
+
+Every episode runs all 560 ticks at 20 Hz in lockstep (28 simulated seconds).
+The host can run faster than simulation and still wait on a policy. Blocking
+is included in elapsed wall time, not a surcharge. This is not a live Pace
+result. The [reader](card245.py) verifies the published chain and event and
+clock consistency; it cannot authenticate the private raw streams. Report
+this panel separately from 244; do not restore the six camera exclusions.
+
+## What was missing at registration?
 
 [Registration](../2026-12-29-codex-245-atlas-native-complement.md) · [Four-input pilot](pilot.json) · [Input schedule](plan.json) · [Completed 484](../codex-244-atlas-joint-breadth/README.md) · [All 680 designs](../codex-231-atlas-joint-catalog/README.md)
 
