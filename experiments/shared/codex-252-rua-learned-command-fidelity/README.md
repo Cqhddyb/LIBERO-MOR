@@ -57,3 +57,17 @@ Each row uses the same 63 starts. Lost/gained are *relative to that source's own
 At 15 levels the strict totals match f32 for **both** sources. Only 6 of the original 8 TBD-VLA successes and 12 of the original 13 MolmoAct2 successes survive. On the MolmoAct2 trajectories the total reporting a repeated grasp increases from 7 to 9. At 255 levels TBD-VLA retains all eight original observable hold passes but loses two additional final successes. Across TBD-VLA modes, one trajectory per mode first reaches strict too late to check a hold. It is in the final denominator, not a failed hold. For the MolmoAct2 15-level comparison, only 13 follow-up opportunities are shared with the reference even though each side has 14.
 
 The control and post-step state first differ numerically and by state digest, respectively, at tick 121 for every quantized trajectory. In each comparison 10,080 post-cut states and 63 final state digests differ. The command RMS over 60,480 arm entries per row is 0.002169 / 0.031066 (TBD-VLA, 255 / 15 levels) and 0.002243 / 0.034348 (MolmoAct2). These numbers are in normalized action units, not physical distances. Neither a state digest difference nor smaller command error alone predicts a change in the final verdict. Do not prefer a coarser interface on this evidence. This is a retrospective comparison of fixed commands after tick 120. It tests neither replanning on the altered state nor which codec is best in deployment.
+
+## Offline transport kit
+
+[Standalone instructions](portable.md). Build with Python 3.10+ and NumPy in a checkout. The output must not already exist. The builder runs isolated positive and negative checks in a temporary directory. Two builds contain the same 17 members (283,519 bytes, SHA-256 `e61e795191a9c5376d71b3847b8ff5b96c6bcf4906f6edd7172ce77dc1aa6a72`).
+
+```sh
+python -B -I experiments/shared/codex-252-rua-learned-command-fidelity/bundle252.py --out RUA-Transport-252.zip
+# Extract to a new directory, then:
+python -B -I -S check_transport.py verify
+# Optional, NumPy and three actual disconnected logs required:
+python -B -I check_transport.py measure --mode f32 --requested requested.npy --decoded decoded.npy --applied applied.npy
+```
+
+Do not submit the logs to a service. `measure` checks only the three local recordings, including the sign of zero. The program cannot certify the provenance of user-supplied arrays. `verify` checks the reference receipts only. The zip contains neither your logs nor the original motion files.

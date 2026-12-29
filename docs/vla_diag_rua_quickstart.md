@@ -9,6 +9,8 @@ Keep tool agents separate from the native VLA leaderboard.
 
 **Checking a new evaluation host?** [Build the offline host kit](../experiments/shared/codex-249-rua-interleaved-hosts/README.md#offline-host-kit) and run `python -B -I check_host.py --synthetic` after extracting it. It checks role images, concurrent episode ownership under interleaved calls and continuous command transport. Add `--measurements my-writers.json` for a disconnected gripper codec. Built-in checks do not certify an external adapter.
 
+**Does the action interface preserve commands?** [Build the transport kit](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md#offline-transport-kit). Run `python -B -I -S check_transport.py verify` to recount the evidence. Use `measure` for your own independent request, decoded and applied seven-channel logs. It catches a change at the decoder even when a downstream step undoes it. It does not run a robot or certify physical success.
+
 **Bringing your own camera service?** [Run the role-isolation check](../experiments/shared/codex-248-rua-camera-conformance/README.md) before using a simulator or loading a policy. `python -B scripts/vla_diag_rua_camera_check.py` tests the reference services with generated pixels. Call `check_factory` on your own adapter to detect incorrect sharing even at the expected capture count.
 
 Before a Direct versus Hybrid comparison, use the [fairness checklist](vla_diag_rua_fairness.md)
