@@ -62,3 +62,18 @@ python -B -I -S experiments/shared/codex-260-atlas-cogact-single-view/receipt260
 ```
 
 This only verifies the roster. A future **complete** pilot must also supply `--receipts FILE --expected EXTERNAL_PIN`, using the independent commitment of its canonical JSON. The [offline reader](receipt260.py) checks host cameras, the declared wire subset, action and state commitments, event flags and clock counts. The original evaluator must check real packets against frame bytes and replay the actual commands; hashes alone cannot prove this. These checks are not a dispatch tool.
+
+## Check the serialized model before reserving an accelerator
+
+The [header inspection](headers.json) covers 844 BF16 tensors in four shards. It checks the input vocabulary and output width, 28 language layers, 24 vision layers, the two-stage projector, and the shapes in the 12-block action head. The seven-channel output and 17 position entries are consistent with the registered configuration (16 commands plus one extra position). **This cannot establish what action the model will send.** The checker describes this archive layout, not a fresh model construction. It does not establish correct key remapping, execution dtype, usable device memory or that the policy will consume the intended inputs.
+
+With the same local, regular checkpoint files, Python 3.10+ and no external libraries:
+
+```sh
+D=experiments/shared/codex-260-atlas-cogact-single-view
+python -B -I -S "$D/headers260.py" "$CHECKPOINT"
+# Without the checkpoint: synthetic malformed-header tests and the expected shape inventory only.
+python -B -I -S "$D/test_headers260.py"
+```
+
+The reader uses the config, index, file sizes and 116,312 bytes of length prefixes and headers. It checks that every tensor occupies the advertised interval, including the last byte of each shard. The intervals describe 16,046,414,350 payload bytes; **the probe does not read those bytes**. A changed value with the same header will escape it. Keep the adapter's full-file hashes before loading, and separately require a successful load and actual finite action responses. The checkpoint is not included.
