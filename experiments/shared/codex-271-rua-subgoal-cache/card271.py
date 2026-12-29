@@ -59,6 +59,18 @@ def build():
                 pooled=None,strict_score=None)
 
 
+def display():
+    import independent271
+    result = build()
+    require(digest(result)==independent271.verify(), 'stale completion evidence')
+    learned = result['ordered']['result']['by_order']['all']
+    split = result['split']['result']
+    print('Subgoal cache | learned first at return / continuous / recovered / lost:',
+          *(learned[k] for k in ('opportunities','uninterrupted','recovered','lost')),
+          '| false accepts if frozen:',learned['rules']['remember_return']['fp'],
+          '| separate split-control misses:',split['rules']['remember_return']['fn'])
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--write',action='store_true')

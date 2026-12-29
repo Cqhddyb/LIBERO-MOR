@@ -333,6 +333,11 @@ def fairness():
     import card194
     card194.display(card194.check())
 
+    # Same skill records, new judge controls. These are not additional trajectories.
+    sys.path.insert(0, str(SHARED / 'codex-271-rua-subgoal-cache'))
+    import card271
+    card271.display()
+
     sys.path.insert(0, str(SHARED / 'codex-196-rua-passive-retention-control'))
     import card196
     card196.display(card196.check())
