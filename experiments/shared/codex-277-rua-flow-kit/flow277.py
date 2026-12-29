@@ -1,6 +1,6 @@
 """Evaluator-side RUA-Flow host. Requires only the standard library, never a model import."""
 import argparse
-import gzip
+import bz2
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -48,7 +48,7 @@ def validate(fixture):
 
 
 def load():
-    with gzip.open(HERE/'graph.json.gz','rb') as f:
+    with bz2.open(HERE/'graph.json.bz2','rb') as f:
         raw = f.read(3000000)
     need(raw==raw.rstrip()+b'\n' and digest(raw[:-1])==FIXTURE,'unrecognized graph')
     return validate(json.loads(raw,object_pairs_hook=strict_object))
