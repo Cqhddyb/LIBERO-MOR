@@ -12,6 +12,8 @@ A transport failure is not a wrong decision. In the [matched report/act audit](.
 
 **Did every grant return to the right instance?** [Check due ticks and identities separately](../experiments/shared/codex-259-rua-handback-obligations/README.md). In each transfer arm of the fixed-block control, 432/432 returns matched their due ticks, but only 400 left physical ticks. The historical timestamps cannot prove callback identity. Use independent grant IDs on new hosts and distinguish an unobserved deadline from a missed one.
 
+**Does changing the writer change the input before inference?** [Check one-view preprocessing](../experiments/shared/codex-260-atlas-cogact-single-view/README.md#are-both-roles-seeing-the-same-input-after-preprocessing). Compare both representations: an unchanged vocabulary length is not evidence of unchanged token IDs, and a two-camera host need not imply a two-camera controller. Require the intended visual and language contrasts as well as invariance to excluded data.
+
 ## Start with a reproducible control
 
 From the repository root on Python 3.10+ with NumPy and Pillow:

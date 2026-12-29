@@ -19,6 +19,18 @@ python -B -I "$D/test_single_view260.py"
 
 The [fixture](transport260.py) sends the same synthetic input stream twice through the production JSON + raw RGB subprocess protocol. It changes host role, grant, wrist pixels and state; neither role nor auxiliary fields should cross the process boundary. A numerical stub, **not CogACT**, checks orientation and returns weak signed gripper commands including both zero encodings. The host deliberately leaves a stale command before the second reset. Both runs must yield identical packets and queued commands. This exercises the codec and reset, not a live router, physical actuator, learned skill, or handback. Never count these as simulator episodes.
 
+## Are both roles seeing the same input after preprocessing?
+
+Run `python -B -I -S experiments/shared/codex-260-atlas-cogact-single-view/read_inputs260.py` for a standard-library check of the [fixed inputs](input-plan.json) and [observations](inputs.json). This reconstructs the expected wire bytes and rotated frames but **does not regenerate the tokenizer or image tensors**. With NumPy, `preprocess260.py` checks the paired contrasts. See `host_packets()` and `prepare()` there for the original measurement boundary.
+
+| Change only | What should match? | Actual comparison |
+|---|---|---|
+| Writer and disallowed metadata, including wrist view and robot state | Packet, rotated RGB, tokens and both pixel formats | 4/4 matched |
+| `left` versus `right` | Pixels, not token IDs | 4/4 matched that pattern |
+| Blue channel of an asymmetric RGB ramp | Tokens, not float32 or BF16 pixels | 4/4 matched that pattern |
+
+These are overlapping comparisons on **eight synthetic inputs**. Each real local tokenizer sequence had 47 entries, one image marker at zero-based position 31, and retained the literal instruction. The image step used the original class method with a minimal processor context, not an instantiated model. The CPU tensors were 1×3×336×336 with the expected corner signs after a single rotation. No camera was rendered. Identical inputs do not establish equal actions, grounding or physical success. This is not a learned Direct versus Hybrid comparison.
+
 ## Reuse for a delegated skill
 
 Use [FrontSkillWire](../../../scripts/vla_diag_rua_skill_wire.py) for a contiguous, fixed-duration front-only allocation with no preemption. In an existing trusted host, pass the actual bytes written, the raw frame, the received float32 block and the independently logged commands sent to the simulator. Do not reconstruct a supposedly transmitted packet from the spec after a run. Import from `scripts/`:

@@ -22,6 +22,21 @@ def fixture():
 
 
 class InputParity(unittest.TestCase):
+    def test_recorded_preprocessing(self):
+        import read_inputs260 as reader
+        plan = p.manifest()
+        actual = json.loads((HERE/'inputs.json').read_bytes())
+        self.assertEqual(reader.check(plan,actual),p.validate(actual['rows']))
+        # Pairwise invariance alone would accept a consistent swap of both token IDs.
+        swapped = deepcopy(actual)
+        for r in swapped['rows']:
+            r['ids'] = actual['rows'][2*(1-r['text'])]['ids']
+        swapped['summary'] = p.validate(swapped['rows'])
+        with self.assertRaisesRegex(ValueError,'different receipts'):
+            reader.check(plan,swapped)
+        with self.assertRaisesRegex(ValueError,'duplicate'):
+            json.loads('{"role":1,"role":2}',object_pairs_hook=reader.unique)
+
     def test_wire_and_orientation(self):
         packets = p.host_packets()
         self.assertEqual(packets[:4],packets[4:])

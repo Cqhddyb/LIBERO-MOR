@@ -1,0 +1,233 @@
+{
+  "rows": [
+    {
+      "bf16": "a75dd27ac0d147ac28c048c6ad42b4d82a63b1d29ab201b18beebb0406d8a8c5",
+      "corners": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "count": 47,
+      "ids": "7f20aece772b17e929eef65b39f80b47fdfd787d4984b743b0f8a660045ecd12",
+      "image": 0,
+      "marker": 31,
+      "packet": "e2ca84bbb76c98b7fd06189688761129d3acae4839545fadff8c9347ab0ec494",
+      "pixels": "289a8047144c352cba7cb4b783eb05a8c4b7c6dda94cd72e4e8211e1710ad89c",
+      "role": "direct",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 0
+    },
+    {
+      "bf16": "198f1f5d2c2cdecf0d6531251c4796156f60f01fe6e96a5c61b0d1d28c7b967d",
+      "corners": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "count": 47,
+      "ids": "7f20aece772b17e929eef65b39f80b47fdfd787d4984b743b0f8a660045ecd12",
+      "image": 1,
+      "marker": 31,
+      "packet": "924d12b1206e2bf047a60e6420f7d96a8a8a735015e6f6bf6526f2148e3704b5",
+      "pixels": "afacb335df63c4c8709d12a04bb7a9b59f10baa3de272e65e3dec7025c2b07a7",
+      "role": "direct",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 0
+    },
+    {
+      "bf16": "a75dd27ac0d147ac28c048c6ad42b4d82a63b1d29ab201b18beebb0406d8a8c5",
+      "corners": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "count": 47,
+      "ids": "01493f12251926d779496165073543af2f0a21bab9e415a9f0f81328d1c56ebc",
+      "image": 0,
+      "marker": 31,
+      "packet": "76c3ba565c348927af40fc80e0d4720cf2ce3286e8777d428cc2ba76ae0f3620",
+      "pixels": "289a8047144c352cba7cb4b783eb05a8c4b7c6dda94cd72e4e8211e1710ad89c",
+      "role": "direct",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 1
+    },
+    {
+      "bf16": "198f1f5d2c2cdecf0d6531251c4796156f60f01fe6e96a5c61b0d1d28c7b967d",
+      "corners": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "count": 47,
+      "ids": "01493f12251926d779496165073543af2f0a21bab9e415a9f0f81328d1c56ebc",
+      "image": 1,
+      "marker": 31,
+      "packet": "7d79844daa4ddf059d5cda2f348ff351af676f9a8a3a960434932fd9f2dbc431",
+      "pixels": "afacb335df63c4c8709d12a04bb7a9b59f10baa3de272e65e3dec7025c2b07a7",
+      "role": "direct",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 1
+    },
+    {
+      "bf16": "a75dd27ac0d147ac28c048c6ad42b4d82a63b1d29ab201b18beebb0406d8a8c5",
+      "corners": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "count": 47,
+      "ids": "7f20aece772b17e929eef65b39f80b47fdfd787d4984b743b0f8a660045ecd12",
+      "image": 0,
+      "marker": 31,
+      "packet": "e2ca84bbb76c98b7fd06189688761129d3acae4839545fadff8c9347ab0ec494",
+      "pixels": "289a8047144c352cba7cb4b783eb05a8c4b7c6dda94cd72e4e8211e1710ad89c",
+      "role": "delegated",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 0
+    },
+    {
+      "bf16": "198f1f5d2c2cdecf0d6531251c4796156f60f01fe6e96a5c61b0d1d28c7b967d",
+      "corners": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "count": 47,
+      "ids": "7f20aece772b17e929eef65b39f80b47fdfd787d4984b743b0f8a660045ecd12",
+      "image": 1,
+      "marker": 31,
+      "packet": "924d12b1206e2bf047a60e6420f7d96a8a8a735015e6f6bf6526f2148e3704b5",
+      "pixels": "afacb335df63c4c8709d12a04bb7a9b59f10baa3de272e65e3dec7025c2b07a7",
+      "role": "delegated",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 0
+    },
+    {
+      "bf16": "a75dd27ac0d147ac28c048c6ad42b4d82a63b1d29ab201b18beebb0406d8a8c5",
+      "corners": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "count": 47,
+      "ids": "01493f12251926d779496165073543af2f0a21bab9e415a9f0f81328d1c56ebc",
+      "image": 0,
+      "marker": 31,
+      "packet": "76c3ba565c348927af40fc80e0d4720cf2ce3286e8777d428cc2ba76ae0f3620",
+      "pixels": "289a8047144c352cba7cb4b783eb05a8c4b7c6dda94cd72e4e8211e1710ad89c",
+      "role": "delegated",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 1
+    },
+    {
+      "bf16": "198f1f5d2c2cdecf0d6531251c4796156f60f01fe6e96a5c61b0d1d28c7b967d",
+      "corners": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "count": 47,
+      "ids": "01493f12251926d779496165073543af2f0a21bab9e415a9f0f81328d1c56ebc",
+      "image": 1,
+      "marker": 31,
+      "packet": "7d79844daa4ddf059d5cda2f348ff351af676f9a8a3a960434932fd9f2dbc431",
+      "pixels": "afacb335df63c4c8709d12a04bb7a9b59f10baa3de272e65e3dec7025c2b07a7",
+      "role": "delegated",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "roundtrip": true,
+      "shape": [
+        1,
+        3,
+        336,
+        336
+      ],
+      "text": 1
+    }
+  ],
+  "summary": {
+    "crossed_inputs": 8,
+    "image_tensors": 2,
+    "manifest": "4d689990d3b1c00302a415a6cf79f5aeee3544405e807148bb0eed20e49f9b46",
+    "model_calls": 0,
+    "physical_trials": 0,
+    "records": "09813d8ce8075e27df7707ab08ee743817e85cf17670a0f7db7c79ae7ec510a0",
+    "role_pairs": 4,
+    "schema": "cogact-input-parity-v1",
+    "score": null,
+    "token_streams": 2,
+    "unique_packets": 4
+  }
+}
