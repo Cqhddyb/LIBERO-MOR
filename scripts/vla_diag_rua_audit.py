@@ -148,6 +148,11 @@ def fairness():
     import card150
     card150.display(card150.check())
 
+    # Same live episodes: distinguish a returned grant from a fully delivered action block.
+    sys.path.insert(0, str(SHARED / 'codex-261-rua-grant-delivery'))
+    import card261
+    card261.display(card261.verified())
+
     sys.path.insert(0, str(SHARED / 'codex-158-rua-terminal-tool-log'))
     import card158
     card158.display(card158.check())

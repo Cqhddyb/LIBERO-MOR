@@ -4,6 +4,8 @@ A tool request is not a movement. Returning control is not success. A `DONE` mes
 
 A transport failure is not a wrong decision. In the [matched report/act audit](../experiments/shared/codex-220-rua-identify-or-act/README.md), one pre-decode refusal leaves 127 of 128 replies. Retain the request, compare only common complete groups and state the bounds for all scheduled groups. Test every menu at the model server, not just in the host serializer.
 
+**Did each grant finish?** [Audit action delivery as well as returns](../experiments/shared/codex-261-rua-grant-delivery/README.md). One host logged 216 returns for 216 grants but delivered only 235 of 280 planned skill ticks after the recovery decision. Five actions were lost inside a grant and 40 more were never issued. These are the same live episodes as the camera budget comparison, not additional trials.
+
 **Did every grant return to the right instance?** [Check due ticks and identities separately](../experiments/shared/codex-259-rua-handback-obligations/README.md). In each transfer arm of the fixed-block control, 432/432 returns matched their due ticks, but only 400 left physical ticks. The historical timestamps cannot prove callback identity. Use independent grant IDs on new hosts and distinguish an unobserved deadline from a missed one.
 
 ## Start with a reproducible control

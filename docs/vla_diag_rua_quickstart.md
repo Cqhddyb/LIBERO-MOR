@@ -5,6 +5,8 @@ recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
 Keep tool agents separate from the native VLA leaderboard.
 
+**Did the robot execute the whole delegated block?** [Count planned, issued and acknowledged actions](../experiments/shared/codex-261-rua-grant-delivery/README.md#bring-your-own-host--在自己的宿主上使用). The fixed-block checker separates never-issued grants from time lost inside a grant and reports recovery ticks separately from the supplied prefix.
+
 **Checking a fixed-duration delegation?** [Audit exact return obligations](../experiments/shared/codex-259-rua-handback-obligations/README.md#check-your-own-exact-tick-adapter) with the standalone `freeze` and `grade` commands. A final-tick hand-back is valid but leaves no movement budget. A matching number of callbacks does not rule out a lost or cross-robot return.
 
 **Comparing two live services?** [Build the scheduled-outcome kit](../experiments/shared/codex-256-rua-scheduled-outcomes/README.md#offline-kit). With Python 3.10+ only, run `python -B -I -S check_scheduled.py verify` from the extracted directory. For your own paired study, freeze the trial order with `plan` before launching, validate the actual movements independently, then use `ledger` and `grade`. The card separates truncated motion, a late reply and a wrong declaration.
