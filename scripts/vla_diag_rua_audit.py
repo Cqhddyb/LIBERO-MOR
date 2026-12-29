@@ -163,6 +163,11 @@ def fairness():
             print(source,scale,count,'| both vs original',metric['changes']['both'],
                   '| joint-only flips',metric['patterns']['joint_only'],'| cancellations',cancelled)
 
+    # Same original starts as 252 and 268. Return times change, not policy predictions.
+    sys.path.insert(0, str(SHARED / 'codex-279-rua-early-return'))
+    import card279
+    card279.display(card279.verify())
+
     sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
     import card150
     card150.display(card150.check())
