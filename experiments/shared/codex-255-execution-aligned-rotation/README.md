@@ -78,3 +78,28 @@ learning rate and final weight file. The public check cannot recreate those
 private files. **This only clears the loss criterion.** Each arm must also
 select the right first grasp in at least six of its eight preselected training
 rollouts before a held-out evaluation can even be considered.
+
+## Did lower training loss yield a reliable first grasp?
+
+**No arm passed the training control.** Use the same eight controls per
+adaptation, before looking at any held-out result. Recount from this directory
+with NumPy (no GPU, weights or simulator required):
+
+```sh
+python -B -I fit255.py --read fit-results.json
+```
+
+| Arm | Correct first grasp | No first grasp | Strict finish | `other_run3` |
+|---|---:|---:|---:|---:|
+| 0 | 1/8 | 2/8 | 0/8 | 6/8 |
+| 1 | 1/8 | 7/8 | 0/8 | 2/8 |
+| 2 | 0/8 | 5/8 | 0/8 | 3/8 |
+
+The 24 runs share 12 distinct training keys. Do not pool them as 24
+independent tasks. The evaluator retains the raw simulation state digest
+and the worker's converted input digest separately. All 24 command streams
+were replayed on CPU at collection. The public reader verifies the bound
+launch plans and receipts, not the raw simulation. It must return
+`eligible=false` and `held_out_score=null`, **not** a held-out score of zero.
+The data schedule and optimized horizon changed together. This failure does
+not identify an architectural limitation or a lack of pretraining coverage.
