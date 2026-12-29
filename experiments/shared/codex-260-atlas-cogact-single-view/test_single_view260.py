@@ -11,6 +11,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import entry260 as entry
+import receipt260 as receipt
 import transport260 as transport
 from transport260 import policy, FrontSkillWire, compare_matched, encode, contract, TEXT, channel
 
@@ -147,6 +148,28 @@ class FrontOnly(unittest.TestCase):
         with patch.object(entry, 'load', side_effect=[json.loads((entry.BASE/'entry.json').read_bytes()), manifest]), \
              self.assertRaisesRegex(ValueError, 'media'):
             entry.report()
+
+    def test_host_and_wire_are_not_interchangeable(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            kit = Path(d)/'input'
+            entry.entry.kit.export(kit, 'pilot')
+            jobs = receipt.roster(kit)
+        self.assertEqual(len(jobs), 12)
+        record, ticket = jobs[0]
+        actual = record['expected']
+        wire = dict(wire_views={'agentview':actual['rgb']['agentview']}, packets=['d'*64]*35, actions='f'*64)
+        receipt.transport(record, actual, wire, 'f'*64)
+        for altered in [dict(wire, wire_views=actual['rgb']), dict(wire, packets=wire['packets'][:-1]),
+                        dict(wire, actions='e'*64), dict(wire, wire_views={})]:
+            with self.assertRaises(ValueError):
+                receipt.transport(record, actual, altered, 'f'*64)
+        with self.assertRaises(ValueError):
+            receipt.transport(record, dict(actual, rgb=wire['wire_views']), wire, 'f'*64)
+        with self.assertRaises(ValueError):
+            receipt.panel(jobs, [], receipt.pin([]))
+        with self.assertRaises(ValueError):
+            receipt.verify(record, ticket, {'ticket':jobs[1][1], 'transport':wire, 'actual':actual, 'result':{}})
 
     def test_rebuild(self):
         r = entry.report()

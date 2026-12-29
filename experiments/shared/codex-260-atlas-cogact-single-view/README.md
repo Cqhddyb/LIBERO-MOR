@@ -41,3 +41,12 @@ Hold controller identity, reset state, seed, observations and budget fixed exter
 An independently admitted offline worker needs `DB_COGACT_LIBERO` (inference files listed in `media.json`) and `DB_COGACT_SOURCE` (root containing the pinned Dexbotic package), both absolute real paths. Set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`. Do not install or download from the adapter. The checkpoint identity covers the file names, lengths and SHA-256 values including tokenizer, index, normalization and four tensor shards. The source pin includes `dexbotic/exp/utils.py`, imported by both builders. An earlier 81-file preview missed that dependency and failed before any inference. Its adapter ID and unissued preview are retired. A tensor index check is not proof of a successful model load. The worker checks load diagnostics separately. Code and weights are not distributed here.
 
 The [baseline adapter](../../../libero/libero/benchmark/models/dexbotic_cogact_adapter.py) uses a single 180° image rotation and a signed native gripper. Upstream `inference_action` already denormalizes the 16×7 block using the default statistics. The external policy clips only the first six dimensions, without applying another normalization, sign threshold or OXE inversion. A changed model or backend needs a new identity and a fresh check; never rerun an issued trial under another nickname.
+
+## Single-view evidence check
+
+```sh
+python -B -I -S scripts/vla_diag_atlas_native_kit.py --part pilot --out new-pilot
+python -B -I -S experiments/shared/codex-260-atlas-cogact-single-view/receipt260.py new-pilot
+```
+
+This only verifies the roster. A future **complete** pilot must also supply `--receipts FILE --expected EXTERNAL_PIN`, using the independent commitment of its canonical JSON. The [offline reader](receipt260.py) checks host cameras, the declared wire subset, action and state commitments, event flags and clock counts. The original evaluator must check real packets against frame bytes and replay the actual commands; hashes alone cannot prove this. These checks are not a dispatch tool.
