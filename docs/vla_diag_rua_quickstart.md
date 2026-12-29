@@ -4,6 +4,8 @@
 
 **Does a router use the picture or follow word order?** [Check two physical layouts for the same instruction](../experiments/shared/codex-283-rua-visual-tool-binding/README.md). Use `python -B -I -S router.py verify` inside the standalone kit. Report split assignments correct on **both** layouts separately from same-bin selections, alias reversal and blank-camera controls. This tests skill selection, not manipulation success.
 
+**Is a changed opinion evidence of better vision?** [Separate the two camera inputs](../experiments/shared/codex-287-rua-view-control/README.md) on the same split and same-bin requests. Measure tool changes among valid pairs separately from accuracy on all requests, and report the identities of paired gains and losses. The retained view can change the score without restoring spatial consistency.
+
 **New Hybrid host?** Start with the [six checks before comparing agents](vla_diag_rua_fairness.md#what-to-check-before-attributing-a-gain-to-an-agent). Match a fixed direct command stream and a delegated one first, then test a live agent separately. `python -B scripts/vla_diag_rua_audit.py --fairness` rechecks published controls, **not your integration**. Use the linked host adapters to measure your own system.
 
 **Can your supervisor ask before moving?** [Give it a destination update after pickup](../experiments/shared/codex-275-rua-clarify-destination/README.md). Run your own JSONL worker, then score the same decisions offline. Separate selective clarification, destination choice, recovery on blocked release, and the truth of `DONE`. For a comparison starting **before** pickup, [score Tree-40 answer files together](../experiments/shared/codex-274-rua-tree-moe/README.md) and report the alternate final actions separately.
