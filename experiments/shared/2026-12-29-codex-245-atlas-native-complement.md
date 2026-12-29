@@ -156,3 +156,9 @@
 - 同步 `4d2a9ce`。按 `723753d` 两侧各连续空闲 622 秒、21 样本后各签发一次 12 条，同一组 6 起点 × 2 方向，双侧正常退出。[MolmoAct2](codex-245-atlas-native-complement/molmo-shard0.json.gz)与 [TBD-VLA](codex-245-atlas-native-complement/tbd-shard0.json.gz)分别 672 / 564 次任务调用。原分配、原端每条回执与 CPU 回放、独占、合成与首包、动作块、时钟、逐拍判词和独立重算一致。新增 24 条物理轨迹，无重发。
 - 联合摘要 `aeabe6cad62dac8c533f7c9a0f77231333f65bc108a7c09a7395efa6a3a2ce0f`，首包 `0f78ec15303185444260ba5942946b56fbda11034b13caeb53299c6e36357c9a`，事件 `a0fb8551a3e8d4239e70ba6be008f2fc7ee684cd549e0729c93e0b7c2c9929b2`。两版隔离标准库单对与连续收件均通过，**链摘要** `6981d6a2b3043ac8ab9f66c3f5c88dce6929a7b8378ea97c9ba2c2bcca2c128f`。
 - 含先导累计每策略 16 请求、8 起点、16 个独立语义，任务调用 896 / 752，尚缺 348 份策略回执，`score=null`。以上仅为已核准收件，非完整评测结果。原队列按下一对重新观察，无额外授权。
+
+## 2026-12-29T08:40:53+08:00 | Codex | 30 · 第 1 对分片封存：双侧累计 28 个匹配请求
+
+- 同步 `b578c85`。按 `723753d` 由原队列在两侧各连续空闲 620 秒、21 样本后仅签一次。6 起点 × 2 方向，[MolmoAct2](codex-245-atlas-native-complement/molmo-shard1.json.gz) 与 [TBD-VLA](codex-245-atlas-native-complement/tbd-shard1.json.gz)分别 672 / 564 次任务调用。双侧正常退出，新增 24 条逐条核准的物理回放，原端独占、合成、分配、首包、动作、时钟、判词及两版独立收件一致。没有补发。
+- 联合摘要 `535f100036325541351dd992cd35d9e47310b3cebcffde7c95b5a616a32513f4`，首包 `91601f8acc537f38dcb797bfcc0a371ab2eee061d4d05efba8ca5c8c420a50f9`，事件 `00d8ded58e8381056778ccfb53c212c59f62be73b43ed33dc8beb591d9f640bb`。接上 29 的**链摘要** `05d7001ed2b1afd22dc03c4fd72d448a78a9af3c077d1e811470bc227786d868`。
+- 先导及连续两对共 14 起点、28 问、28 个独立语义，任务调用累计 1,568 / 1,316，尚缺 324 份策略回执，`score=null`。只记录覆盖；原队列已进入下一对观察，不追加授权。
