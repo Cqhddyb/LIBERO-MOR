@@ -58,6 +58,8 @@ For **two upper-level controllers at the same hand-backs**, use the [paired menu
 
 ## Did the same requests finish within the budget?
 
+**Count outcomes, not just replies.** The [paired scheduled-outcome card](../experiments/shared/codex-256-rua-scheduled-outcomes/README.md) rechecks the same live camera comparison. Six additional answers arrived before the deadline: one correctly confirmed success, one correctly reported failure, and four called a physical success `FAILED`. All six jointly completed motions had matching physical verdicts. Keep incomplete motion, late reporting and incorrect self-assessment separate. Use the shared roster and per-arm receipt pins for your own comparison.
+
 Check both paired directions, not only the two overall rates. In the
 [command deadline audit](../experiments/shared/codex-223-rua-budget-parity/README.md),
 a retrospective threshold inside the worst disagreement interval put 19/30
