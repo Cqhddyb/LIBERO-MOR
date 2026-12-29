@@ -34,6 +34,8 @@ For **two upper-level controllers at the same hand-backs**, use the [paired menu
 
 **Do not equate retry volume with good routing.** [Keep retries by each concrete controller fixed](../experiments/shared/codex-246-rua-local-allocation/README.md). Compare different assignments at the same first controller and exact user instruction. In the 8B six-vote example, 71 retries would require 1,856 lower-level queries, but only 65 of 126 returns lie in groups where the choices actually vary. The two counts answer different questions.
 
+**Changed the action format?** [Check a learned command stream at a common chunk boundary](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md#how-to-check-a-command-channel). Require an identity replay first. A signed-zero change is not necessarily a motion change, and a state difference is not necessarily a lost success. Keep open-loop transport tests separate from closed-loop replanning.
+
 ## Before comparing policies
 
 | Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |
