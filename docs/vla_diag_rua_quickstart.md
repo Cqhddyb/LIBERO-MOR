@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Handling a missing reply?** [Test your host offline](../experiments/shared/codex-265-rua-inflight-confirmation/README.md#verify-or-test-your-adapter). Distinguish a lost reply to an already completed block from a failure inside a simulator step. Only a confirmed completion allows a fresh suffix.
+
 **Bringing a Direct or Hybrid evaluator?** [Run the single-placement judge preflight](../experiments/shared/codex-263-rua-judge-conformance/README.md#test-a-host-before-collecting-scores) without a GPU. Replace one callback to check strict, tolerant and supported outcomes against real and synthetic inputs before starting the policy.
 
 **Start with an evidence type, not a single RUA score.** A policy can choose a good

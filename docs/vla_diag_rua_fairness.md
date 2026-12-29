@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**When a step callback fails, was the command applied?** [Check both sides of the simulator step](../experiments/shared/codex-265-rua-inflight-confirmation/README.md). Identical unknown receipts masked different physical execution in 24 deliberately paired controls. Keep acknowledged ticks, observed motion and permitted continuation separate. Never resend the action to find out.
+
 **Check the physical judge before comparing controllers.** [Try the portable conformance kit](../experiments/shared/codex-263-rua-judge-conformance/README.md). Ignoring finger contact matched every archived transfer label but failed three boundary cases. Verify release, collateral contact and final user intent independently of `DONE`.
 
 A tool request is not a movement. Returning control is not success. A `DONE` message is a claim that the evaluator must check. Use separate denominators for **scheduled trials**, **completed motions**, **accepted declarations** and **issued grants**.

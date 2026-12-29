@@ -153,6 +153,11 @@ def fairness():
     import card261
     card261.display(card261.verified())
 
+    # Injected acknowledgement ambiguity, not another live evaluation or a fault rate.
+    sys.path.insert(0, str(SHARED / 'codex-265-rua-inflight-confirmation'))
+    import card265
+    card265.display(card265.verify())
+
     sys.path.insert(0, str(SHARED / 'codex-158-rua-terminal-tool-log'))
     import card158
     card158.display(card158.check())
