@@ -3,6 +3,7 @@ from copy import deepcopy
 import unittest
 
 import audit285 as e
+import recount285 as counter
 from audit285 import physical as p
 
 SCENE = next(iter(p.swap.SCENES))
@@ -28,7 +29,7 @@ def sample():
 class Joint(unittest.TestCase):
     def test_receipts(self):
         refs,bank = e.evidence(True)
-        self.assertEqual(len(p.matrix(refs,bank)),32)
+        self.assertEqual(len(counter.oracle(refs,bank)),32)
         self.assertEqual(e.census(refs,bank)['exchanged']['strict'],13)
         lost = deepcopy(bank)
         lost[0,1,'BT']['camera'] = lost[0,0,'BT']['camera']
