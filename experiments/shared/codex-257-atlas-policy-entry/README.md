@@ -2,13 +2,13 @@
 
 [Registration](../2026-12-29-codex-257-atlas-policy-entry.md) · [Frozen entry audit](entry.json) · [Reference inputs](../codex-236-atlas-native-start-kit/README.md) · [Preview tool](../../../scripts/vla_diag_atlas_entry.py)
 
-**Two policies have matching evidence, not twelve.** We checked the original 10 Core keys and two more adapter candidates against a six-workspace entry panel. Each start has two opposite instructions. The 12 requests represent six starts and six distinct goal conjunctions. They are included in the 410-request panel, not an additional 12. No score is computed here.
+**Two policies cover 410 requests; a third has passed the 12-request pilot.** We checked the original 10 Core keys and two more adapter candidates against a six-workspace entry panel. Each start has two opposite instructions. The 12 requests represent six starts and six distinct goal conjunctions. They are included in the 410-request panel, not an additional 12. No score is computed here.
 
 | Policy | Historical execution interval, ticks | Historical inputs besides language and front RGB | Decision for the joint panel |
 |---|---:|---|---|
 | TBD-VLA | 12 | wrist, proprioception | 410 exact references, including all 12 |
 | MolmoAct2-LIBERO | 10 | wrist, proprioception | 410 exact references, including all 12 |
-| SmolVLA-LIBERO | 10 | wrist, proprioception | First candidate. Retain the [external implementation](../codex-030-benchmark-execution/smolvla_external.py); none of its 20 single requests fills a slot. |
+| SmolVLA-LIBERO | 10 | wrist, proprioception | [12 accepted here](#check-what-the-policy-received), 398 not yet covered at this checkpoint. Retain the [external implementation](../codex-030-benchmark-execution/smolvla_external.py); none of its 20 single requests fills a slot. |
 | CogACT | 16 | neither | Pin the single-view backend and command conversion. No wrist credit or wrist penalty. |
 | π0.5 | 5 | wrist | Require a fixed OpenPI checkpoint, transforms and normalization. The old card does not count proprioception even though the host can send state. |
 | π0-fast | 10 | wrist, proprioception | Require a fixed OpenPI config, action codec and statistics. |
@@ -52,3 +52,23 @@ python -B -I -S experiments/shared/codex-257-atlas-policy-entry/refusal257.py na
 ```
 
 The [five observed inputs](camera-layer-a-partial.json) are a **rejection record**, not a model result. Keep skipped, mismatched and measured views separate. Never relabel an incomplete panel as a smaller successful one.
+
+## Check what the policy received
+
+On the reference rendering stack, the [first pair](pair-b.json) and [other five pairs](suffix-b.json) passed. The runner compared the **actual first policy packet** with the two admitted RGB hashes before querying the policy. Each block contained ten seven-dimensional commands. Bytes sent to the simulator matched all 672 policy blocks. A separate CPU process replayed the commands and checked all 6,720 ticks. This is a transport and measurement check, not an endorsement of the policy's choices.
+
+```sh
+# Use native-pilot from the kit command above. Do not execute code supplied inside an unknown kit.
+python -B -I -S experiments/shared/codex-257-atlas-policy-entry/independent257.py native-pilot
+```
+
+The [independent reader](independent257.py) rebuilds the keys and checks the two pinned ledgers without loading an adapter. Its [shared checks](../../../scripts/vla_diag_atlas_receipts.py) compare state, image and action commitments, consistency of the final predicates with the placement streams, bystander limits, retry flags, and timing windows. This **does not** replay private commands, verify a checkpoint, reconstruct every finger contact or certify the original host. For another policy, provide independent commitments and a trusted runner. Do not substitute a different receipt for a refused input.
+
+| Clock over the 12 full horizons | Seconds |
+|---|---:|
+| Simulated, 20 Hz | 336.000 |
+| Elapsed during control | 303.798 |
+| Blocked in policy calls, already inside elapsed | 185.792 |
+| Elapsed minus simulated | −32.202 |
+
+All twelve differences were negative despite positive waiting. The simulator can advance faster than real time between synchronous calls. Report the signed difference **and** blocking waits, never `max(0, elapsed - simulated)` as query time. These are paid waits in a lockstep loop, not a 20 Hz deployment score. Reset, startup, warm-up and independent replay are outside the measured control interval.
