@@ -2,6 +2,8 @@
 
 **New Hybrid host?** Start with the [six checks before comparing agents](vla_diag_rua_fairness.md#what-to-check-before-attributing-a-gain-to-an-agent). Match a fixed direct command stream and a delegated one first, then test a live agent separately. `python -B scripts/vla_diag_rua_audit.py --fairness` rechecks published controls, **not your integration**. Use the linked host adapters to measure your own system.
 
+**Can your supervisor ask before moving?** [Give it a destination update after pickup](../experiments/shared/codex-275-rua-clarify-destination/README.md). Run your own JSONL worker, then score the same decisions offline. Separate selective clarification, destination choice, recovery on blocked release, and the truth of `DONE`. For a comparison starting **before** pickup, [score Tree-40 answer files together](../experiments/shared/codex-274-rua-tree-moe/README.md) and report the alternate final actions separately.
+
 **Handling a missing reply?** [Test your host offline](../experiments/shared/codex-265-rua-inflight-confirmation/README.md#verify-or-test-your-adapter). Distinguish a lost reply to an already completed block from a failure inside a simulator step. Only a confirmed completion allows a fresh suffix.
 
 **Bringing a Direct or Hybrid evaluator?** [Run the single-placement judge preflight](../experiments/shared/codex-263-rua-judge-conformance/README.md#test-a-host-before-collecting-scores) without a GPU. Replace one callback to check strict, tolerant and supported outcomes against real and synthetic inputs before starting the policy.
