@@ -1,0 +1,74 @@
+{
+  "config": {
+    "action_dim": 7,
+    "chat_template": "dexbotic",
+    "chunk_size": 16,
+    "mm_vision_tower": "openai/clip-vit-large-patch14-336",
+    "model_type": "dexbotic_cogact"
+  },
+  "pins": {
+    "added_tokens.json": [
+      5085,
+      "b99a0cce5bb5dc698728fe7a8336939e0d8b00d15aa2367e56a21b8259862617"
+    ],
+    "config.json": [
+      941,
+      "ccddffc46a627dd11fc14caf386d94433fee779ce0920c76c4561e34cbe1fe65"
+    ],
+    "merges.txt": [
+      1671853,
+      "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    ],
+    "model-00001-of-00004.safetensors": [
+      4876629000,
+      "359a3c1f615b7e0eab141b7ccfa679f92ca55d3162de12b38c805ca1bac11a69"
+    ],
+    "model-00002-of-00004.safetensors": [
+      4932751496,
+      "163f808cad286aadcc2464777fe9ad1b5da872957f282c4cb3fdcf58502a7044"
+    ],
+    "model-00003-of-00004.safetensors": [
+      4997025480,
+      "a272e582c62f3c6d1adeb93133ac42453eed875e70406c4ee1cb284135fdfa7f"
+    ],
+    "model-00004-of-00004.safetensors": [
+      1240124686,
+      "1e165653cef21820eb4c23d267b5009d8a1a5e15c488df20620d739bb6297e4e"
+    ],
+    "model.safetensors.index.json": [
+      89267,
+      "0d71f3b319f6a1353b2b48cf417437dfdcc58efe3d3e3305ae678d542aa984b2"
+    ],
+    "norm_stats.json": [
+      385,
+      "4dea073678c73cb1d918f49278e5b0749bca45e22aec3f78b8570a150c27fbc2"
+    ],
+    "special_tokens_map.json": [
+      616,
+      "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9"
+    ],
+    "tokenizer.json": [
+      11467941,
+      "ea132cec033c8c4b6b86aa89f55412076f9a9a26f4bfbe30e9502a4d01f419df"
+    ],
+    "tokenizer_config.json": [
+      50779,
+      "1781f23f91d652cba9303ee496ddccc05086750623c7ca01cd5d05dd39332cca"
+    ],
+    "vocab.json": [
+      2776833,
+      "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    ]
+  },
+  "source": {
+    "files": 81,
+    "revision": "0157e210d2cae3e43d7a5a7c8d72a29aa873d299",
+    "sha256": "307caff2361c689b408d0f630811bd257caa087eb974c8b0ee8c4193901e17fc"
+  },
+  "tensors": {
+    "model-00001-of-00004.safetensors": 104,
+    "model-00002-of-00004.safetensors": 122,
+    "model-00003-of-00004.safetensors": 531,
+    "model-00004-of-00004.safetensors": 87
+  }
+}

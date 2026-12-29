@@ -1,0 +1,43 @@
+# One raw front view, one unchanged continuous command stream
+
+[Registration](../2026-12-29-codex-260-atlas-cogact-single-view.md) · [Checkpoint manifest](media.json) · [Offline entry](entry.json) · [External adapter](cogact_external.py) · [Transport fixture](transport.json)
+
+**No policy score.** The adapter is a candidate for the [same 410 Atlas requests](../codex-236-atlas-native-start-kit/README.md), not a new row of results. The 12 pilot requests occur inside those 410. The preview excludes 1,230 keys for three other policy identities, including unexecuted slots. It issues no grants.
+
+The host must still check the physical start and **both** original unrotated images. The worker should receive **only one** image and the instruction. A host that checks both cameras and a worker that consumes both are different things. Do not fabricate wrist bytes to pass a two-camera receipt checker. Do not award or deduct wrist/proprioception points. A full episode uses 35 calls × 16 commands = 560 ticks at 20 Hz lockstep; real time is not fixed by this equation.
+
+## Recount without model access
+
+Run from the repository root on Python 3.10+. The entry check is standard library only. The transport and tests also need NumPy.
+
+```sh
+D=experiments/shared/codex-260-atlas-cogact-single-view
+python -B -I -S "$D/entry260.py"
+python -B -I "$D/transport260.py"
+python -B -I "$D/test_single_view260.py"
+```
+
+The [fixture](transport260.py) sends the same synthetic input stream twice through the production JSON + raw RGB subprocess protocol. It changes host role, grant, wrist pixels and state; neither role nor auxiliary fields should cross the process boundary. A numerical stub, **not CogACT**, checks orientation and returns weak signed gripper commands including both zero encodings. The host deliberately leaves a stale command before the second reset. Both runs must yield identical packets and queued commands. This exercises the codec and reset, not a live router, physical actuator, learned skill, or handback. Never count these as simulator episodes.
+
+## Reuse for a delegated skill
+
+Use [FrontSkillWire](../../../scripts/vla_diag_rua_skill_wire.py) for a contiguous, fixed-duration front-only allocation with no preemption. In an existing trusted host, pass the actual bytes written, the raw frame, the received float32 block and the independently logged commands sent to the simulator. Do not reconstruct a supposedly transmitted packet from the spec after a run. Import from `scripts/`:
+
+```python
+from vla_diag_rua_skill_wire import FrontSkillWire, compare_matched
+
+trace = FrontSkillWire(instruction, expected_front_sha256, horizon=16, ticks=560)
+for packet, rgb, response in exchanges:
+    trace.send(packet, rgb)
+    trace.receive(response)
+receipt = trace.finish(applied_commands)
+comparison = compare_matched(reference_receipt, receipt)
+```
+
+Hold controller identity, reset state, seed, observations and budget fixed externally. Different inputs leave conditional command equivalence **unknown**, not false. Equal action bytes do not prove equal states or success. For partial chunks use the [handoff control](../codex-160-rua-midchunk-handoff/README.md); audit callback identity and remaining budget [separately](../codex-259-rua-handback-obligations/README.md).
+
+## Model boundary
+
+An independently admitted offline worker needs `DB_COGACT_LIBERO` (inference files listed in `media.json`) and `DB_COGACT_SOURCE` (root containing the pinned Dexbotic package), both absolute real paths. Set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`. Do not install or download from the adapter. The checkpoint identity covers the file names, lengths and SHA-256 values including tokenizer, index, normalization and four tensor shards. A tensor index check is not proof of a successful model load. The worker checks load diagnostics separately. Code and weights are not distributed here.
+
+The [baseline adapter](../../../libero/libero/benchmark/models/dexbotic_cogact_adapter.py) uses a single 180° image rotation and a signed native gripper. Upstream `inference_action` already denormalizes the 16×7 block using the default statistics. The external policy clips only the first six dimensions, without applying another normalization, sign threshold or OXE inversion. A changed model or backend needs a new identity and a fresh check; never rerun an issued trial under another nickname.

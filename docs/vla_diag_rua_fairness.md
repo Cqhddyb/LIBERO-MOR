@@ -38,6 +38,8 @@ For **two upper-level controllers at the same hand-backs**, use the [paired menu
 
 **Changed the action format?** [Check a learned command stream at a common chunk boundary](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md#how-to-check-a-command-channel). Require an identity replay first. A signed-zero change is not necessarily a motion change, and a state difference is not necessarily a lost success. Keep open-loop transport tests separate from closed-loop replanning.
 
+**Does a single-view skill get the same inputs through both routes?** [Check the actual packets and applied blocks](../experiments/shared/codex-260-atlas-cogact-single-view/README.md#reuse-for-a-delegated-skill). The host checks both initial images, but the worker must receive only the front view and text. If input bytes differ, command equivalence conditional on equal inputs is unknown. The bundled test uses a numerical stub, not a learned skill.
+
 ## Before comparing policies
 
 | Hold fixed or explicitly separate | Check before issuing an episode | If the check fails |

@@ -1,0 +1,91 @@
+{
+  "authorized": false,
+  "calls_per_full_episode": 35,
+  "complete": false,
+  "full": "a214d9c5ae1ff10519a9673b3e01998e5c733e87719a884a09604b8823936b35",
+  "full_keys": "0504094a05f907ecb8efcffbe0a6e61583ec829b98828116c28b3784e4e825da",
+  "horizon": 16,
+  "host_views": [
+    "agentview",
+    "robot0_eye_in_hand"
+  ],
+  "identity": {
+    "adapter": "c4904865c54bfcbd6b586b35b42f4ea78c3d4152170bae05b2b3bdf979bcf940",
+    "policy": "0f028af0d1e4c9490ebf74d5ad48277618806d613e8f896817c8342a65a4f6b5",
+    "reset_seed": 60500
+  },
+  "jobs": [
+    {
+      "index": 0,
+      "key": "ee7e1c6cbd83361a3cd17fa613228fbf0fe5dc572b8445206aa1060e716a12fc",
+      "request": "atlas-transfer-v1--main--alphabet_soup--butter--s0--ap-br"
+    },
+    {
+      "index": 1,
+      "key": "96c1777be7916bc9201c2a94af9ad51c4a1e0c1959059abc7700c05f51906f9f",
+      "request": "atlas-transfer-v1--main--alphabet_soup--butter--s0--ar-bp"
+    },
+    {
+      "index": 84,
+      "key": "13f746eb139ffbcf10876eccd1999d519cf6a037af1f4c36c754b6c31d49259c",
+      "request": "atlas-transfer-v1--kitchen--alphabet_soup--butter--s1--ap-br"
+    },
+    {
+      "index": 85,
+      "key": "cd5064e585d9ccaf579b7f9e02151e08a28392fe107ed8c9dea062e0fcd5abd2",
+      "request": "atlas-transfer-v1--kitchen--alphabet_soup--butter--s1--ar-bp"
+    },
+    {
+      "index": 174,
+      "key": "e5448d8722a07479e84dfd6d774bc4b0f972bd11073b6691fa9135ae3b6dc8cb",
+      "request": "atlas-transfer-v1--living--alphabet_soup--butter--s0--ap-br"
+    },
+    {
+      "index": 175,
+      "key": "6178500128728c017abafbe597498513bc5b7907b78c4abcacb846faadb4a89e",
+      "request": "atlas-transfer-v1--living--alphabet_soup--butter--s0--ar-bp"
+    },
+    {
+      "index": 260,
+      "key": "b6df259c3e840bc152e7273102be7c7bbfdca99ae19a2a2e9224242a489fa85c",
+      "request": "atlas-transfer-v1--study--alphabet_soup--butter--s0--ap-br"
+    },
+    {
+      "index": 261,
+      "key": "825a8de3bf2f43fc97283d0f07fa9ff6d076cdd1df8ca52167051bbdf77cf4ef",
+      "request": "atlas-transfer-v1--study--alphabet_soup--butter--s0--ar-bp"
+    },
+    {
+      "index": 330,
+      "key": "005506dca80812c94cec1a294a50086ec41cae3dcd007ebf67e9489627ec5d86",
+      "request": "atlas-low-v1--coffee_table--basket--akita_black_bowl--porcelain_mug--s0--ap-br"
+    },
+    {
+      "index": 331,
+      "key": "ad08c266ee0feb90e2bf989fe71a23b4a2f62d3b8c89957c07af8f848875356b",
+      "request": "atlas-low-v1--coffee_table--basket--akita_black_bowl--porcelain_mug--s0--ar-bp"
+    },
+    {
+      "index": 334,
+      "key": "addd3c84890f8e0164937e5d9d120ef63a3be19f8179dd513d861649dceb35b1",
+      "request": "atlas-low-v1--floor--basket--akita_black_bowl--porcelain_mug--s0--ap-br"
+    },
+    {
+      "index": 335,
+      "key": "95c9918bfc94f6e0f48779a91ac85f9ba11d5e88c91895d2febc611db4529631",
+      "request": "atlas-low-v1--floor--basket--akita_black_bowl--porcelain_mug--s0--ar-bp"
+    }
+  ],
+  "media": "a625f50049a5100b3197866c43dced17175997f0b94c7618a3e58f5a7ae2a103",
+  "parent": "48162d6b2ab8395985c1704ead661b14fd1ab8be915a4aac7592aab834b3b639",
+  "pilot": "4d9f7b34aef4aaa3ca81898fe29245f6f4458b402f61a39b50e492aa7424c672",
+  "policy_episodes": 0,
+  "policy_views": [
+    "agentview"
+  ],
+  "reserved_other_keys": 1230,
+  "schema": "atlas-front-skill-entry-v1",
+  "score": null,
+  "uses_language": true,
+  "uses_proprio": false
+}

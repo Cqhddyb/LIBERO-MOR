@@ -1,0 +1,19 @@
+{
+  "actual_model_calls": 0,
+  "commands": "63275170275f240b24127beeb12dbf905e689e8a2cb48e43c80843c8fd0a36db",
+  "commands_per_role": 560,
+  "comparison": {
+    "first_different_packet": null,
+    "same_actions_given_equal_inputs": true,
+    "same_inputs": true
+  },
+  "first_view": {
+    "agentview": "7634898c42494e505560ad1064a89ceb10e5b3d5a20faa822475fb9ad8169a37"
+  },
+  "fixture_calls_per_role": 35,
+  "inputs": "bb674f41b4170d2a6c5978d2d5b53afc8a4e1fc21877f7383c00cb71515aaecf",
+  "kind": "synthetic-transport-only",
+  "policy_episodes": 0,
+  "score": null,
+  "simulated_ticks": 0
+}
