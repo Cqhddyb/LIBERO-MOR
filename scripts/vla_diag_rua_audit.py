@@ -213,6 +213,11 @@ def fairness():
               '| selected-only', z['selected']['proxy_only'], '| missed by initial', z['initial']['final_only'],
               '| false DONE', z['false_done']['n'], '/', z['done'])
 
+    # The same two panels; recompute physical endpoints without trusting agent declarations.
+    sys.path.insert(0, str(SHARED / 'codex-263-rua-judge-conformance'))
+    import card263
+    card263.display(card263.verified())
+
     sys.path.insert(0, str(SHARED / 'codex-227-rua-reply-routing'))
     import route227
     for name, panel in route227.check('transfer')['panels'].items():

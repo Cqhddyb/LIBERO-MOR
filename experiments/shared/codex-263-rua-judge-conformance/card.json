@@ -1,0 +1,360 @@
+{
+  "new_calls": 0,
+  "new_physical_trials": 0,
+  "panels": {
+    "fixtures": {
+      "accepted": {
+        "strict": 22,
+        "supported": 15,
+        "tolerant": 21
+      },
+      "answers": "919b45e303fe95ae8aaa7d085c1079fc9595b4d3ef535736cccf251fc997b393",
+      "challenge": "be9445c3aebeadc72caf4f0010a1e880768455ca623590f55d6c16d3743bd743",
+      "controls": {
+        "believe_report": {
+          "false_positive": 1,
+          "missed": 20,
+          "n": 36,
+          "unknown_as_known": 0,
+          "wrong": 21
+        },
+        "ignore_fingers": {
+          "false_positive": 3,
+          "missed": 0,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 3
+        },
+        "initial": {
+          "false_positive": 2,
+          "missed": 21,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 23
+        },
+        "last_predicate_only": {
+          "false_positive": 9,
+          "missed": 0,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 9
+        },
+        "selected": {
+          "false_positive": 0,
+          "missed": 20,
+          "n": 36,
+          "unknown_as_known": 0,
+          "wrong": 20
+        },
+        "strict_as_tolerant": {
+          "false_positive": 3,
+          "missed": 2,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 5
+        },
+        "sum_contacts": {
+          "false_positive": 0,
+          "missed": 1,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 1
+        },
+        "support_as_strict": {
+          "false_positive": 3,
+          "missed": 10,
+          "n": 37,
+          "unknown_as_known": 0,
+          "wrong": 13
+        },
+        "truncate_as_failure": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 2,
+          "unknown_as_known": 2,
+          "wrong": 2
+        }
+      },
+      "n": 39,
+      "withheld": 2
+    },
+    "living-development": {
+      "accepted": {
+        "strict": 6,
+        "supported": 6,
+        "tolerant": 6
+      },
+      "answers": "c9a5655cfdd7808cafe2a0b4e837222431d436036a76cfecf5d17eafb56716b8",
+      "challenge": "41f9e624f2d487ae2bb4768f18fdade847be6df70ad1093064a456b75285ab45",
+      "controls": {
+        "believe_report": {
+          "false_positive": 0,
+          "missed": 5,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 5
+        },
+        "ignore_fingers": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "initial": {
+          "false_positive": 0,
+          "missed": 4,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 4
+        },
+        "last_predicate_only": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "selected": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "strict_as_tolerant": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "sum_contacts": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "support_as_strict": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 8,
+          "unknown_as_known": 0,
+          "wrong": 0
+        }
+      },
+      "n": 8,
+      "withheld": 0
+    },
+    "living-transfer": {
+      "accepted": {
+        "strict": 15,
+        "supported": 15,
+        "tolerant": 15
+      },
+      "answers": "340c030065d71a9bce5411387ba58294d3110a2be8d26328b3632c740e57c9ee",
+      "challenge": "9a5b2cdd146c007e8230133eacd69051b5718ed6f5276e0d1fc930510925d374",
+      "controls": {
+        "believe_report": {
+          "false_positive": 1,
+          "missed": 11,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 12
+        },
+        "ignore_fingers": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "initial": {
+          "false_positive": 0,
+          "missed": 9,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 9
+        },
+        "last_predicate_only": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "selected": {
+          "false_positive": 7,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 7
+        },
+        "strict_as_tolerant": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "sum_contacts": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "support_as_strict": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 32,
+          "unknown_as_known": 0,
+          "wrong": 0
+        }
+      },
+      "n": 32,
+      "withheld": 0
+    },
+    "tray-development": {
+      "accepted": {
+        "strict": 14,
+        "supported": 14,
+        "tolerant": 14
+      },
+      "answers": "964109f8981b99398ff58ebaeb2b7add750ade5906be9cd7411f94d24111ddff",
+      "challenge": "bb8a6f43edff02907db64892235467ed49297343ce23c02ca756ca887f907561",
+      "controls": {
+        "believe_report": {
+          "false_positive": 0,
+          "missed": 10,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 10
+        },
+        "ignore_fingers": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "initial": {
+          "false_positive": 0,
+          "missed": 8,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 8
+        },
+        "last_predicate_only": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "selected": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "strict_as_tolerant": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "sum_contacts": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "support_as_strict": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 16,
+          "unknown_as_known": 0,
+          "wrong": 0
+        }
+      },
+      "n": 16,
+      "withheld": 0
+    },
+    "tray-transfer": {
+      "accepted": {
+        "strict": 45,
+        "supported": 45,
+        "tolerant": 45
+      },
+      "answers": "c6c7b856c908136e6a492cba9a309209742a860e3783ffa801b827c24dac62d4",
+      "challenge": "649cd0b15e5420ebc9751e9c2ce882ed3467bab678053497edcf088cf2b42c6f",
+      "controls": {
+        "believe_report": {
+          "false_positive": 0,
+          "missed": 35,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 35
+        },
+        "ignore_fingers": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "initial": {
+          "false_positive": 0,
+          "missed": 27,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 27
+        },
+        "last_predicate_only": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "selected": {
+          "false_positive": 4,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 4
+        },
+        "strict_as_tolerant": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "sum_contacts": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 0
+        },
+        "support_as_strict": {
+          "false_positive": 0,
+          "missed": 0,
+          "n": 64,
+          "unknown_as_known": 0,
+          "wrong": 0
+        }
+      },
+      "n": 64,
+      "withheld": 0
+    }
+  },
+  "parent": "afcda4e99a82955feccd85bd7ed7e5e2ecd7b45948a9f92691a488fa3a8a6981",
+  "schema": "rua-judge-conformance-263-v1"
+}

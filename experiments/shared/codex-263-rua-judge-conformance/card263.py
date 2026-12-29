@@ -140,8 +140,9 @@ def verified(folder=None):
         for k,batch in batches.items():
             with (folder/(k+'.json')).open('xb') as f:
                 f.write(encode(batch)+b'\n')
-        with (folder/'check_endpoint.py').open('xb') as f:
-            f.write(Path(checker.__file__).read_bytes().replace(b'\r\n',b'\n'))
+        for name,path in [('check_endpoint.py',Path(checker.__file__)),('example_judge.py',HERE/'example_judge.py')]:
+            with (folder/name).open('xb') as f:
+                f.write(path.read_bytes().replace(b'\r\n',b'\n'))
     return summary
 
 

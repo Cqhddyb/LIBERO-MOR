@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Check the physical judge before comparing controllers.** [Try the portable conformance kit](../experiments/shared/codex-263-rua-judge-conformance/README.md). Ignoring finger contact matched every archived transfer label but failed three boundary cases. Verify release, collateral contact and final user intent independently of `DONE`.
+
 A tool request is not a movement. Returning control is not success. A `DONE` message is a claim that the evaluator must check. Use separate denominators for **scheduled trials**, **completed motions**, **accepted declarations** and **issued grants**.
 
 A transport failure is not a wrong decision. In the [matched report/act audit](../experiments/shared/codex-220-rua-identify-or-act/README.md), one pre-decode refusal leaves 127 of 128 replies. Retain the request, compare only common complete groups and state the bounds for all scheduled groups. Test every menu at the model server, not just in the host serializer.

@@ -104,6 +104,22 @@ class JudgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             card.project('tray',trial,item)
 
+    def test_separate_host(self):
+        import example_judge
+        doc,batches = card.build()
+        for name,challenge in batches.items():
+            actual = example_judge.evaluate(challenge)
+            expected = doc['panels'][name]
+            self.assertEqual(gate.pin(actual),expected['answers'])
+            self.assertTrue(gate.compare(challenge,expected['challenge'],actual)['ok'])
+            def bad(case):
+                _,tolerant,supported = example_judge.verdict(case)
+                return case['report']=='DONE' if case['report'] else None,tolerant,supported
+            broken = gate.compare(challenge,expected['challenge'],example_judge.evaluate(challenge,bad))
+            self.assertFalse(broken['ok'])
+            if name!='fixtures':
+                self.assertEqual(broken['mismatch']['strict'],expected['controls']['believe_report']['wrong'])
+
     def test_duplicate_json(self):
         with TemporaryDirectory() as folder:
             p = Path(folder)/'bad.json'

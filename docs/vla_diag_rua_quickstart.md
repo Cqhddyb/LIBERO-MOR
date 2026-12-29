@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Bringing a Direct or Hybrid evaluator?** [Run the single-placement judge preflight](../experiments/shared/codex-263-rua-judge-conformance/README.md#test-a-host-before-collecting-scores) without a GPU. Replace one callback to check strict, tolerant and supported outcomes against real and synthetic inputs before starting the policy.
+
 **Start with an evidence type, not a single RUA score.** A policy can choose a good
 recovery from a supplied state, fail to reach that state on its own, or finish
 the physical task without recognising success. The three require different checks.
