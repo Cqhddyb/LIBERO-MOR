@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Compare two visual supervisors, then score your own.** [Paired supervisor kit / 双物委托总入口](../experiments/shared/codex-284-rua-paired-routers/README.md): after extraction, run `python -B -I -S verify.py` for the two checkpoints on identical inputs and the same measured tools. Read the split-on-both-layouts column alongside the overall count. See the [operator guide](../experiments/shared/codex-284-rua-paired-routers/portable.md) for the 2B camera ablation, cache fault check and external grading protocol.
+
 **One entry for a stateless supervisor:** [RUA-Flow · 接入与离线复算](../experiments/shared/codex-277-rua-flow-kit/README.md). Extract the kit and run `python -B -I -S flow277.py verify` to check the archived examples without installing a simulator or model. Use a validated private Tree-40 image archive for new workers. Report self-routed, clarification and hand-back scores separately. This is not an online speed test.
 
 **Did the chosen tool actually satisfy the user's goal?** [Re-evaluate the recorded physical branches](../experiments/shared/codex-285-rua-physical-tools/README.md) with `python -B -I -S physical.py verify` inside the portable package. Use `physical.py grade` for an existing sealed 283 answer file. This separates tool mistakes from execution failures without re-querying the supervisor or treating an alternative trajectory as a retry.
