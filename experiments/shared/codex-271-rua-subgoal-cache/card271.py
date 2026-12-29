@@ -65,10 +65,14 @@ def display():
     require(digest(result)==independent271.verify(), 'stale completion evidence')
     learned = result['ordered']['result']['by_order']['all']
     split = result['split']['result']
+    import shared271
+    shared = shared271.check()['shared']['result']
     print('Subgoal cache | learned first at return / continuous / recovered / lost:',
           *(learned[k] for k in ('opportunities','uninterrupted','recovered','lost')),
           '| false accepts if frozen:',learned['rules']['remember_return']['fp'],
-          '| separate split-control misses:',split['rules']['remember_return']['fn'])
+          '| separate split-control misses:',split['rules']['remember_return']['fn'],
+          '| separate shared-control recoveries / latching false accepts:',shared['recovered'],
+          shared['rules']['latch_any_window']['fp'])
 
 
 if __name__=='__main__':
