@@ -141,6 +141,13 @@ class FrontOnly(unittest.TestCase):
         doc['pins']['norm_stats.json'][0] += 1
         self.assertNotEqual(policy.pin(doc['pins']), policy.INTERFACE['revision'])
 
+    def test_incomplete_source_tree(self):
+        manifest = json.loads((HERE/'media.json').read_bytes())
+        manifest['source']['files'] = 81
+        with patch.object(entry, 'load', side_effect=[json.loads((entry.BASE/'entry.json').read_bytes()), manifest]), \
+             self.assertRaisesRegex(ValueError, 'media'):
+            entry.report()
+
     def test_rebuild(self):
         r = entry.report()
         self.assertEqual(r, json.loads((HERE/'entry.json').read_bytes()))

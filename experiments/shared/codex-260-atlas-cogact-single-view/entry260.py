@@ -10,7 +10,7 @@ import audit257 as old
 import vla_diag_atlas_entry as entry
 from vla_diag_atlas_receipts import pin, load, require, trial_key
 
-ADAPTER = 'c4904865c54bfcbd6b586b35b42f4ea78c3d4152170bae05b2b3bdf979bcf940'
+ADAPTER = '1b88be22c956364185cf6e014a598f55ed0b7af9c7fe86d2f36f6819b265f4fc'
 WEIGHTS = '0f028af0d1e4c9490ebf74d5ad48277618806d613e8f896817c8342a65a4f6b5'
 IDENTITY = dict(policy=WEIGHTS, adapter=ADAPTER, reset_seed=60500)
 PARENT = '48162d6b2ab8395985c1704ead661b14fd1ab8be915a4aac7592aab834b3b639'
@@ -21,6 +21,8 @@ def preview(pilot, full, prior, references, media):
     require(pin(prior) == PARENT and prior['models']['cogact']['decision'] == 'candidate', 'review changed')
     require(pin(media['pins']) == WEIGHTS and len(media['pins']) == 13 and len(media['tensors']) == 4
             and sum(media['tensors'].values()) == 844 and media['config']['chunk_size'] == 16
+            and media['source']['files'] == 82 and media['source']['sha256'] ==
+            '7d80b88ec257cf505f7544d2881c7f877f8d512c0d4a6cf41b944aebf467082e'
             and media['config']['action_dim'] == 7 and media['config']['model_type'] == 'dexbotic_cogact', 'media')
     reserved = set()
     for model, label in old.EXISTING.items():

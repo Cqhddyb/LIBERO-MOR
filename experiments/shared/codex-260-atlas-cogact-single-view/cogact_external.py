@@ -17,7 +17,7 @@ import numpy as np
 
 INTERFACE = dict(name='DB-CogACT-LIBERO-external', horizon=16, wrist=False, uses_proprio=False,
                  uses_language=True, revision='0f028af0d1e4c9490ebf74d5ad48277618806d613e8f896817c8342a65a4f6b5')
-SOURCE = '307caff2361c689b408d0f630811bd257caa087eb974c8b0ee8c4193901e17fc'
+SOURCE = '7d80b88ec257cf505f7544d2881c7f877f8d512c0d4a6cf41b944aebf467082e'
 SEED = 60500
 CAM = 'agentview_image'
 FILES = ('config.json', 'added_tokens.json', 'merges.txt', 'vocab.json', 'norm_stats.json',
@@ -49,11 +49,11 @@ def assets(root, source):
         need(p.is_absolute() and p.resolve(strict=True) == p and p.is_dir(), 'absolute real roots required')
     files = {k: [(root/k).stat().st_size, sha(root/k)] for k in FILES}
     need(pin(files) == INTERFACE['revision'], 'checkpoint or preprocessing files changed')
-    paths = [source/'dexbotic/constants.py']
+    paths = [source/'dexbotic/constants.py', source/'dexbotic/exp/utils.py']
     for rel in ('model', 'tokenization', 'config'):
         paths.extend((source/'dexbotic'/rel).rglob('*.py'))
     code = {p.relative_to(source).as_posix(): sha(p) for p in paths}
-    need(len(code) == 81 and pin(code) == SOURCE, 'Dexbotic source changed')
+    need(len(code) == 82 and pin(code) == SOURCE, 'Dexbotic source changed')
     return files, code
 
 
@@ -106,21 +106,33 @@ def load_model(root, source, code):
     cfg.init_llm_weights = False
 
     # Same architecture as the in-repo Dexbotic adapter; both backbones are in the four shards.
+    def clip_config(name):
+        need(name == raw['mm_vision_tower'], 'unexpected backbone')
+        return CLIPVisionConfig(hidden_size=1024, intermediate_size=4096, num_hidden_layers=24,
+                                num_attention_heads=16, image_size=336, patch_size=14, projection_dim=768,
+                                hidden_act='quick_gelu', layer_norm_eps=1e-5)
+
     def local_vision(tower):
-        config = CLIPVisionConfig(hidden_size=1024, intermediate_size=4096, num_hidden_layers=24,
-                                  num_attention_heads=16, image_size=336, patch_size=14, projection_dim=768,
-                                  hidden_act='quick_gelu', layer_norm_eps=1e-5)
-        tower.vision_tower = CLIPVisionModel(config)
+        if not tower._meta_initialized:
+            tower.vision_tower = CLIPVisionModel(clip_config(tower.vision_tower_name))
         tower.image_processor = CLIPImageProcessor(size={'shortest_edge': 336}, crop_size={'height': 336, 'width': 336})
         tower.vision_tower.requires_grad_(False)
         tower.is_loaded = True
 
-    with patch.object(CLIPVisionTower, 'load_model', local_vision):
+    # Some loader versions construct on meta. Supply configuration only in that branch;
+    # never reinitialize the trained vision parameters after loading the state dict.
+    with (patch.object(CLIPVisionTower, 'load_model', local_vision),
+          patch.object(CLIPVisionConfig, 'from_pretrained', side_effect=clip_config)):
         model, info = CogACTForCausalLM.from_pretrained(str(root), config=cfg, torch_dtype=torch.bfloat16,
             low_cpu_mem_usage=True, device_map={'': 'cuda:0'}, local_files_only=True, use_safetensors=True,
             output_loading_info=True)
     for k in ('missing_keys', 'unexpected_keys', 'mismatched_keys', 'error_msgs'):
         need(not info.get(k), 'incomplete model: ' + k)
+    tower = model.model.mm_vision_module
+    if not tower.is_loaded:
+        need(tower._meta_initialized, 'missing vision tower')
+        local_vision(tower)
+    need(all(not p.is_meta and p.device.type == 'cuda' for p in model.parameters()), 'incomplete device placement')
     model.eval()
     tokenizer = AutoTokenizer.from_pretrained(str(root), local_files_only=True, use_fast=False)
 
