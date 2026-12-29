@@ -44,3 +44,11 @@ python -B -I -S experiments/shared/codex-257-atlas-policy-entry/reset257.py nati
 ```
 
 On a separate simulator installation the full 30-tick state commitment and last state matched for 12/12, including both assignments at all six starts. The command checks the recorded evidence, not the physics. In a trusted fresh runtime `--measure NEW_PRIVATE_DIRECTORY` instead of `--read ...` executes one CPU-only reset per direction. Require a verified stack, matching assets, no visible GPU and a reservation that does not repeat a dispatched trial. This check alone gives neither camera parity nor a model score.
+
+**A passing CPU check was not sufficient.** On the first alternate rendering stack, the two main and two kitchen directions matched, then the first living-room external image differed. The wrist image and every state commitment still matched. The checks stopped before loading a policy. No other direction on that stack was evaluated. The hashes cannot measure pixel distance or indicate why the images differed.
+
+```sh
+python -B -I -S experiments/shared/codex-257-atlas-policy-entry/refusal257.py native-pilot
+```
+
+The [five observed inputs](camera-layer-a-partial.json) are a **rejection record**, not a model result. Keep skipped, mismatched and measured views separate. Never relabel an incomplete panel as a smaller successful one.
