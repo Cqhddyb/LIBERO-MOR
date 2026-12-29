@@ -1,5 +1,22 @@
 # Hybrid control: compare like with like
 
+## What to check before attributing a gain to an agent
+
+Keep the initial state, user intent, skill weights, decision boundaries, observation permissions, judge and clocks fixed. Change one interface rule at a time. For a planned interaction, include each single change as well as the joint change. Report individual wins **and** losses on the same requests. Use the checks below to decide what evidence is missing, not as a score for the host.
+
+| Question | First control | Required evidence from the new host |
+|---|---|---|
+| Do both writers receive the same allowed input and preserve the same command? | [Writer switch](../experiments/shared/codex-160-rua-midchunk-handoff/README.md), [action bytes](../experiments/shared/codex-252-rua-learned-command-fidelity/README.md) | Input after preprocessing; requested, decoded and applied values, including signs and the first difference. A matching endpoint is insufficient. |
+| Does every grant return **and** deliver its actions? | [Grant identity](../experiments/shared/codex-259-rua-handback-obligations/README.md), [delivery](../experiments/shared/codex-261-rua-grant-delivery/README.md) | Obligations by episode and grant, due and actual return tick, confirmed ticks and time left. An unknown in-flight result is not permission to resend. |
+| Does a faster camera merely leave more decision time? | [Role-specific camera](../experiments/shared/codex-247-rua-role-camera/README.md), [scheduled trials](../experiments/shared/codex-256-rua-scheduled-outcomes/README.md) | Match pixels, permissions and timestamps first. Report equal-work wall times separately from completed and timely trials at a fixed deadline. |
+| Can parallel instances influence one another? | [Session isolation](../experiments/shared/codex-249-rua-interleaved-hosts/README.md), [serial vs concurrent](../experiments/shared/codex-229-rua-live-fleet-parity/README.md) | Per-episode frame, action, return and state identities; include a reused slot with a fresh session ID. A throughput number does not test isolation. |
+| Who decided the task was complete? | [Judge conformance](../experiments/shared/codex-263-rua-judge-conformance/README.md), [bystander motion](../experiments/shared/codex-267-atlas-tabletop-witness/README.md#why-a-bystander-displacement-check-matters) | Compare physical outcomes against the final **user** goal independently of the chosen tool and agent declaration. Measure bystander pose over the full episode, not just finger contact. |
+| Which decisions remain reliable under perturbation? | [Joint coverage](../experiments/shared/codex-266-rua-update-release-coverage/README.md) | Paired success for each intervention, all conditions per request and both objects at a start. Do not replace a missing condition with another run. |
+
+**Example of a judge blind spot.** In the [two-object robot controls](../experiments/shared/codex-267-atlas-tabletop-witness/README.md), three strict successes exceeded the low-impact movement limits with no recorded direct robot contact with the bystander. These are controlled demonstrations, **not Hybrid agent trials**. A permissive release rule can coexist with a stricter motion criterion: report a two-by-two count, not a presumed subset. This does not attribute the displacement to a specific collision.
+
+## Reading the individual controls
+
 **Can the same instruction survive both an update and a failed release?** [Compare all four conditions at each start](../experiments/shared/codex-266-rua-update-release-coverage/README.md). The kitchen/study agent had 45/64 strict successes, but just 4/16 initial requests passed all four. Nine others failed only when the destination stayed the same and release was blocked. Do not infer family coverage from marginal SR or from `DONE`.
 
 **When a step callback fails, was the command applied?** [Check both sides of the simulator step](../experiments/shared/codex-265-rua-inflight-confirmation/README.md). Identical unknown receipts masked different physical execution in 24 deliberately paired controls. Keep acknowledged ticks, observed motion and permitted continuation separate. Never resend the action to find out.

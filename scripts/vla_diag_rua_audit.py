@@ -222,6 +222,17 @@ def fairness():
     sys.path.insert(0, str(SHARED / 'codex-263-rua-judge-conformance'))
     import card263
     card263.display(card263.verified())
+
+    # Judge control only. Do not count the two-bin demonstrations as live agent trials.
+    sys.path.insert(0, str(SHARED / 'codex-267-atlas-tabletop-witness'))
+    import impacts267
+    check = impacts267.analyze()
+    cells = check['strict_tolerant']
+    moved = check['bystander_beyond_limits']
+    no_touch = sum(r['direct_robot_ticks']==0 for r in moved)
+    print('Two-bin geometry control | NOT agent runs | strict/low-impact (11,10,01,00):',
+          tuple(cells.get(k,0) for k in ('11','10','01','00')),
+          '| above displacement/tilt limits despite no direct robot contact:',no_touch,'of',len(moved))
     # Same trials as 131 and 176. Whole-family coverage, not new starts.
     sys.path.insert(0, str(SHARED / 'codex-266-rua-update-release-coverage'))
     import card266

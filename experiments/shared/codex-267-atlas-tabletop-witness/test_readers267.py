@@ -49,6 +49,16 @@ class Readers(unittest.TestCase):
         with self.assertRaises(ValueError):
             card.summarize(jobs,flags)
 
+    def test_motion_without_direct_touch(self):
+        import impacts267
+        report = impacts267.analyze()
+        self.assertEqual(report['strict_tolerant'],{'00':11,'10':3,'11':336})
+        self.assertEqual(report['missing_supported_goal_on_unwitnessed'],{'a':6,'b':5})
+        out = report['bystander_beyond_limits']
+        self.assertEqual([r['index'] for r in out],[100,102,106,108])
+        self.assertTrue(all(not r['direct_robot_ticks'] and not r['other_run3'] and r['max_mm']>10 for r in out))
+        self.assertEqual([r['strict'] for r in out],[True,True,False,True])
+
     def test_readers(self):
         doc = card.check()
         other = ind.verify(doc['controls']==350)
