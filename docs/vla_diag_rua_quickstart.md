@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**One entry for a stateless supervisor:** [RUA-Flow · 接入与离线复算](../experiments/shared/codex-277-rua-flow-kit/README.md). Extract the kit and run `python -B -I -S flow277.py verify` to check the archived examples without installing a simulator or model. Use a validated private Tree-40 image archive for new workers. Report self-routed, clarification and hand-back scores separately. This is not an online speed test.
+
 **New Hybrid host?** Start with the [six checks before comparing agents](vla_diag_rua_fairness.md#what-to-check-before-attributing-a-gain-to-an-agent). Match a fixed direct command stream and a delegated one first, then test a live agent separately. `python -B scripts/vla_diag_rua_audit.py --fairness` rechecks published controls, **not your integration**. Use the linked host adapters to measure your own system.
 
 **Can your supervisor ask before moving?** [Give it a destination update after pickup](../experiments/shared/codex-275-rua-clarify-destination/README.md). Run your own JSONL worker, then score the same decisions offline. Separate selective clarification, destination choice, recovery on blocked release, and the truth of `DONE`. For a comparison starting **before** pickup, [score Tree-40 answer files together](../experiments/shared/codex-274-rua-tree-moe/README.md) and report the alternate final actions separately.
