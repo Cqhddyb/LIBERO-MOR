@@ -26,6 +26,8 @@ Check each hand-back, both cameras and the motion stream. Keep time waiting for 
 When robots are independent, [send each answer as soon as its own inputs and response are ready](../experiments/shared/codex-230-rua-independent-dispatch/README.md#integrate-the-scheduler).
 The four-way barrier is a stress control, not a requirement for evaluating a new agent.
 
+Before claiming better **skill selection**, [count how often the two actual alternatives disagree](../experiments/shared/codex-250-rua-target-transfer/README.md#what-changed-on-the-248-primary-requests). Report both fixed skills, the one-winner denominator and the effect of misbinding the same feedback. The [portable reader](../scripts/vla_diag_rua_transfer.py) separates dispatch from execution; its target holdout applies to the text dispatcher only.
+
 To measure the **physical cost of misrouting**, [compare paired continuations](../experiments/shared/codex-228-rua-crossed-physical/README.md#recount-or-use-your-own-pairs).
 Swap only the decision, never the robot or the outcome. This requires actual evidence for each alternative at each return.
 
