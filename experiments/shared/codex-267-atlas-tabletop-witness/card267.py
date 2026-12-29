@@ -11,7 +11,7 @@ import run267 as run
 from run267 import encode, need, read, save, sha
 
 PILOT = '3b4abf816b21229c67e6df62bb874a1d87f491ce33c2a86dbfef9f5fa06b8eb7'
-REST = None
+REST = '4caea2abcb7372af36a0b0802e966a7c05d9a788f65199d9748e969b91d5bb07'
 
 
 def totals(jobs,flags,indices):

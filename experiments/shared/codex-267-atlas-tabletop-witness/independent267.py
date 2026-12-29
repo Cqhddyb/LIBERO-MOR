@@ -141,7 +141,7 @@ def verify(full):
     docs = load(HERE/'pilot.json',PILOT)
     require(len(docs)==8)
     if full:
-        docs += load(HERE/'rest.json.gz')
+        docs += load(HERE/'rest.json.gz','4caea2abcb7372af36a0b0802e966a7c05d9a788f65199d9748e969b91d5bb07')
         require(len(docs)==350)
     jobs = roster['jobs'][:len(docs)]
     require(len({r['physical']['states'] for r in docs})==len(docs))
