@@ -29,6 +29,19 @@ All recorded strict and low-impact tolerant patterns coincide here. They have [d
 
 **Do not use a completion message as a judge.** In the living room one of five `DONE` reports was false, and 11/15 physical successes were called `FAILED`. In kitchen/study the counts were 0/10 and 35/45. Two families per panel reported all four verdicts correctly, including correct negatives. Neither panel had a family that both physically passed all four and reported all four as `DONE`. No unmatched transfer or development example has been added. Development alone: 6/8 and 14/16 strict, with 0/2 and 2/4 families passing all four.
 
+## Portable host kit / 中文接入
+
+Build the self-contained [offline kit](portable.md) with Python 3.10+; it includes four worked examples, a plan and receipt generator and the standalone scorer. No NumPy, credentials, network or simulator required. The package does not execute motions.
+
+```sh
+python -B -I -S experiments/shared/codex-266-rua-update-release-coverage/bundle266.py RUA-Joint-Coverage-266.zip
+# Verify the ZIP, then run from a fresh extraction directory:
+python -B -I -S joint.py verify
+python -B -I -S joint.py prepare example.json demo
+```
+
+16 files, 176,198 bytes; SHA-256 `ba8487c5e7d4a66ac9e21a251146bc97666ef0c7509e01bf6aa86d6e77830680`. Python 3.10 and 3.14 produced identical archives. Replace the synthetic specification in a separate file to register your own trials. The blank template has **no result**, not eight failures. See [instructions in Chinese and English](portable.md) for `commit` and `grade`.
+
 ## Recount or evaluate your own verified host
 
 From the root, Python 3.10+ standard library. Use a new export directory:
