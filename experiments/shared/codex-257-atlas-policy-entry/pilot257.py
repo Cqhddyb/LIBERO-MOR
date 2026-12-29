@@ -24,6 +24,7 @@ import native_reset as reset
 IDENTITY = dict(policy=cam.INTERFACE['revision'],adapter=cam.ADAPTER_HASH,reset_seed=60500)
 N, H = 560, 10
 SLOTS = (0,1)
+SUFFIX = tuple(range(2,12))
 
 
 def read(path):
@@ -31,8 +32,9 @@ def read(path):
     return load(path.read_bytes())
 
 
-def job(panel,i):
-    need(type(i) is int and i in SLOTS, 'first pair only')
+def job(panel,i,*,only_suffix=False):
+    need(type(only_suffix) is bool and type(i) is int and i in (SUFFIX if only_suffix else SLOTS),
+         'request outside this release')
     record = list(panel.values())[i]
     t = record['task']
     cls = LowTrial if record['layer']=='low' else sim.Trial
@@ -40,7 +42,7 @@ def job(panel,i):
     key = trial.key(**IDENTITY,budget=N)
     frozen = read(HERE/'entry.json')
     need(pin(frozen)==cpu.ENTRY and frozen['smol']['jobs'][i]==dict(request=t['request_id'],key=key)
-         and trial.prompt==t['instruction'] and t['goal']==('ap-br','ar-bp')[i], 'not the frozen pair')
+         and trial.prompt==t['instruction'] and t['goal']==('ap-br','ar-bp')[i%2], 'not the frozen pair')
     return record,trial,dict(slot=i,request=t['request_id'],key=key,kit=cpu.KIT)
 
 
@@ -87,8 +89,8 @@ class Transport:
         return dict(wire_views=self.wire_views, packets=self.inputs, actions=digest(tape.tobytes()))
 
 
-def handover(folder,panel,i,egl):
-    record,trial,_ = job(panel,i)
+def handover(folder,panel,i,egl,*,only_suffix=False):
+    record,trial,_ = job(panel,i,only_suffix=only_suffix)
     t = record['task']
     path = folder/f'{i:04d}'/'episode.bddl'
     seed = t['seed']
@@ -109,8 +111,8 @@ def handover(folder,panel,i,egl):
         raise
 
 
-def check(panel,i,receipt):
-    record,trial,ticket = job(panel,i)
+def check(panel,i,receipt,*,only_suffix=False):
+    record,trial,ticket = job(panel,i,only_suffix=only_suffix)
     need(set(receipt)=={'ticket','actual','transport','result'} and
          encode(receipt['ticket'])==encode(ticket) and gate.admit(record,receipt['actual'])==trial.prompt,'ticket')
     report = receipt['transport']
@@ -126,15 +128,15 @@ def check(panel,i,receipt):
     return components.validate_events(trial,N,row,H,flags)
 
 
-def playback(folder,root,panel,i):
+def playback(folder,root,panel,i,*,only_suffix=False):
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and 'MUJOCO_EGL_DEVICE_ID' not in os.environ and
          not any(k.startswith('ATLAS_') for k in os.environ),'not CPU-only')
-    _,trial,ticket = job(panel,i)
+    _,trial,ticket = job(panel,i,only_suffix=only_suffix)
     path = root/ticket['key']
     need(encode(read(path/'attempt.json'))==encode(ticket), 'wrong replay')
     write(path/'replay.lock',ticket)
     tape = np.load(path/'actions.npy',allow_pickle=False)
-    env,_ = handover(folder,panel,i,None)
+    env,_ = handover(folder,panel,i,None,only_suffix=only_suffix)
     try:
         cmds,physics,detail,online = sim.episode(env,trial,N,replay=tape)
     finally:
@@ -148,12 +150,12 @@ def playback(folder,root,panel,i):
     write(path/'replay.json',dict(key=ticket['key'],digest=pin(physics)))
 
 
-def issue(a,panel,i,egl,client):
-    record,trial,ticket = job(panel,i)
+def issue(a,panel,i,egl,client,*,only_suffix=False):
+    record,trial,ticket = job(panel,i,only_suffix=only_suffix)
     path = a.out/ticket['key']
     path.mkdir()
     write(path/'attempt.json',ticket)
-    env,actual = handover(a.kit,panel,i,egl)
+    env,actual = handover(a.kit,panel,i,egl,only_suffix=only_suffix)
     try:
         wrapper = Transport(client,record)
         tape,physics,detail,online = sim.episode(env,trial,N,client=wrapper)
@@ -168,7 +170,8 @@ def issue(a,panel,i,egl,client):
     env = {k:v for k,v in os.environ.items() if not k.startswith('ATLAS_') and
            k not in ('MUJOCO_EGL_DEVICE_ID','MUJOCO_GL','PYOPENGL_PLATFORM')}
     env['CUDA_VISIBLE_DEVICES'] = ''
-    subprocess.run([sys.executable,'-B','-S',str(Path(__file__).resolve()),str(a.kit),'--replay',str(a.out),
+    reader = HERE/'suffix257.py' if only_suffix else Path(__file__).resolve()
+    subprocess.run([sys.executable,'-B','-S',str(reader),str(a.kit),'--replay',str(a.out),
                     '--slot',str(i),'--release',a.release],check=True,env=env,timeout=260)
     need(read(path/'replay.json')==dict(key=ticket['key'],digest=pin(physics)), 'bad CPU proof')
     ms = online.pop('worker_ms')
@@ -177,7 +180,7 @@ def issue(a,panel,i,egl,client):
     row = dict(key=ticket['key'],goal=trial.goal,condition='clean',physical=physics,online=online,
                replay=pin(physics),effect=None)
     result = dict(ticket=ticket,actual=actual,transport=transport,result=row)
-    check(panel,i,result)
+    check(panel,i,result,only_suffix=only_suffix)
     write(path/'receipt.json',result)
     return result
 
@@ -191,7 +194,15 @@ def paired(panel,receipts):
 
 
 def run(a,panel,expected):
-    worker.release(HERE/'pair-release.json',expected,a.release,a.out)
+    return measured(a,panel,expected,only_suffix=False,verify=paired)
+
+
+def measured(a,panel,expected,*,only_suffix,verify):
+    grant = HERE/('suffix-release.json' if only_suffix else 'pair-release.json')
+    worker.release(grant,expected,a.release,a.out)
+    slots = SUFFIX if only_suffix else SLOTS
+    need(encode(expected['tickets'])==encode([job(panel,i,only_suffix=only_suffix)[2] for i in slots]),
+         'deployment and requested slots differ')
     need(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.environ['HF_HUB_OFFLINE']=='1' and
          os.environ['TRANSFORMERS_OFFLINE']=='1','host precondition')
     worker.check_launcher(a.worker_python)
@@ -205,12 +216,12 @@ def run(a,panel,expected):
             profile = worker.warm(client,a.gpu)
             need(cam.check_profile(profile)==expected['worker']['profile'],'policy profile changed')
             write(a.out/'profile.json',profile)
-            for i in SLOTS:
+            for i in slots:
                 cam.visible(a.gpu,{client.proc.pid})
-                rows.append(issue(a,panel,i,egl,client))
+                rows.append(issue(a,panel,i,egl,client,only_suffix=only_suffix))
                 cam.visible(a.gpu,{client.proc.pid})
         worker.device(a.gpu,a.device)
-    report = paired(panel,rows)
+    report = verify(panel,rows)
     write(a.out/'receipts.json',rows)
     write(a.out/'complete.json',report)
     return report
