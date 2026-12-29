@@ -77,3 +77,19 @@ python -B -I -S "$D/test_headers260.py"
 ```
 
 The reader uses the config, index, file sizes and 116,312 bytes of length prefixes and headers. It checks that every tensor occupies the advertised interval, including the last byte of each shard. The intervals describe 16,046,414,350 payload bytes; **the probe does not read those bytes**. A changed value with the same header will escape it. Keep the adapter's full-file hashes before loading, and separately require a successful load and actual finite action responses. The checkpoint is not included.
+
+## Check the first action response, not just the inputs
+
+[Action panel](action-plan.json) · [Read-only checker](actions260.py). **No hardware run or action result is included.** Neither command starts the model. The first needs Python 3.10+ and the standard library. The host check also needs NumPy and the existing host dependencies.
+
+```sh
+D=experiments/shared/codex-260-atlas-cogact-single-view
+python -B -I -S "$D/actions260.py"
+python -B -I "$D/actions260.py" --check-host
+```
+
+The same four front-camera and text pairs appear twice, always direct then delegated. The roles and withheld channels must not enter the packet. The worker resets for **each** first-block question, not just when the role changes. One full transcript consists of the model's initial handshake and eight ordered reset/response pairs. Every chunk must be the original 16×7 signed float32 block. A gripper sign change counts even at the last tick. Signed zero affects byte equality but not numeric error. A reply that does not vary with text or image is recorded as such rather than discarded.
+
+For a separately authorized run, the trusted host must verify the original weight files, source, worker, actual device and exclusive use before inference. Keep one request outstanding at a time. Log bytes as actually transmitted, not as later regenerated. Call `actions260.inspect(sent_bytes, raw_stdout, elapsed_ns=elapsed_ns)` on a complete local record; measure elapsed time around the **entire** worker session, including loading. The eight `ms` values are worker-side prediction intervals already inside that duration. Do not add the two clocks. A malformed, missing or excess reply invalidates the panel. Keep the original attempt; never submit another request to fill in the record.
+
+The process protocol has ordered lines but no reply IDs. The checker cannot prove their origin or detect every reassignment by the recorder. `hardware_verified` and `score` remain `null`; equality alone does not show that a real model ran. A role discrepancy blocks equivalence but does not identify which input or run-order effect caused it. The other axes test response variation, not task understanding, real-time behavior or interaction with an actual supervisor.
