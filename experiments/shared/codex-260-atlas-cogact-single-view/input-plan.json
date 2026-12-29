@@ -1,0 +1,64 @@
+{
+  "adapter": "1b88be22c956364185cf6e014a598f55ed0b7af9c7fe86d2f36f6819b265f4fc",
+  "media": "2981247e79170db88297b05573a8c4598aa2c29d8b6ee9e017cbebfc343fdf9b",
+  "rows": [
+    {
+      "image": 0,
+      "packet": "e2ca84bbb76c98b7fd06189688761129d3acae4839545fadff8c9347ab0ec494",
+      "role": "direct",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "text": 0
+    },
+    {
+      "image": 1,
+      "packet": "924d12b1206e2bf047a60e6420f7d96a8a8a735015e6f6bf6526f2148e3704b5",
+      "role": "direct",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "text": 0
+    },
+    {
+      "image": 0,
+      "packet": "76c3ba565c348927af40fc80e0d4720cf2ce3286e8777d428cc2ba76ae0f3620",
+      "role": "direct",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "text": 1
+    },
+    {
+      "image": 1,
+      "packet": "7d79844daa4ddf059d5cda2f348ff351af676f9a8a3a960434932fd9f2dbc431",
+      "role": "direct",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "text": 1
+    },
+    {
+      "image": 0,
+      "packet": "e2ca84bbb76c98b7fd06189688761129d3acae4839545fadff8c9347ab0ec494",
+      "role": "delegated",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "text": 0
+    },
+    {
+      "image": 1,
+      "packet": "924d12b1206e2bf047a60e6420f7d96a8a8a735015e6f6bf6526f2148e3704b5",
+      "role": "delegated",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "text": 0
+    },
+    {
+      "image": 0,
+      "packet": "76c3ba565c348927af40fc80e0d4720cf2ce3286e8777d428cc2ba76ae0f3620",
+      "role": "delegated",
+      "rotated": "13080c66039ac5aeb2a7417239933aa1a973899cf879b42a89fc4332c45dfdbf",
+      "text": 1
+    },
+    {
+      "image": 1,
+      "packet": "7d79844daa4ddf059d5cda2f348ff351af676f9a8a3a960434932fd9f2dbc431",
+      "role": "delegated",
+      "rotated": "203ff7f11a6653eca7cabf2bce0902aa8b8cf85d10d33d4143f950e2767e9b65",
+      "text": 1
+    }
+  ],
+  "schema": "cogact-input-parity-v1",
+  "source": "7d80b88ec257cf505f7544d2881c7f877f8d512c0d4a6cf41b944aebf467082e"
+}
