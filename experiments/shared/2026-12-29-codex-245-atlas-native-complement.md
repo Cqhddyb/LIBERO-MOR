@@ -192,3 +192,9 @@
 - 同步 `091ef99`。`723753d` 原队列在两端各连续空闲 623 秒、21 个样本后各一次签发同一 6 起点各两问。[MolmoAct2](codex-245-atlas-native-complement/molmo-shard6.json.gz) / [TBD-VLA](codex-245-atlas-native-complement/tbd-shard6.json.gz) 各 672 / 564 次调用，两端正常退出。独占、合成、逐条源记录、首包、命令、时钟和逐拍独立回放均核准，无重发。
 - 联合摘要 `3f4320d714ec9e577e3b467b0ffda019459ec7946809dc2604aab6c5733f5aa0`，首包 `faa7bc2e5ef26f6ed2343bddfaccf9784e8485cbfa78166bc1dc4c200dca6acc`，事件 `4953c0079cc1adfa98268562db1d238329d09307cb9d79dbadbb931d9e30353e`。两版本隔离读者单片与延续检查一致，接上 34 的**链摘要** `06bb6810a81522cb76c7ce8dfbecb219c854c7ee3a0b657fa9304e8c9157ff3f`。
 - 含先导计每侧 88/190 个请求，44 起点、80 个不同语义，累计 4,928 / 4,136 调用，尚缺 204 份策略回执，`score=null`。原队列继续独立观察下一对设备。
+
+## 2026-12-29T10:56:34+08:00 | Codex | 36 · 第 7 对分片通过，累计 100 个配对请求而非 100 种任务
+
+- 同步 `7062ba2`。`723753d` 原队列在两端各连续空闲 627 秒、21 个样本后各一次签发同一 6 起点各两问。[MolmoAct2](codex-245-atlas-native-complement/molmo-shard7.json.gz) / [TBD-VLA](codex-245-atlas-native-complement/tbd-shard7.json.gz) 各 672 / 564 次调用，两侧正常退出。独占、权重合成响应、原端逐条凭证、首包、命令、计时及逐拍独立回放均核准，无重发。
+- 联合摘要 `ca38ad9574ed4989838174d46374e9c0c42b1ee9ae3ffbbb80f764709ec124a5`，首包 `811f24ce86494f69546c21e80f208b28fca3c0a75237bbe9da13e418304ff8ce`，事件 `b7b75f4ebc410d079dbd3b950cbec480c3c6b9fb0bfee55096d9398afd8dff54`。两版本隔离读者均通过，接上 35 的**链摘要** `495f49b3e8425851839fec93cde8a82e2b5fffecb3ee93ec9287c24711a97b44`。
+- 含先导共 50 起点、每侧 100/190 请求、90 种独立语义，累计 5,600 / 4,700 调用。尚缺 180 份策略回执，`score=null`，下一对按原门槛独立观察。
