@@ -12,7 +12,7 @@ from audit279 import digest,need,quality,old,read,valid
 
 PLAN = 'd3de706418ec788712eb75c6da9698b32376a5ec424677cae1ca830df220f640'
 PILOT = '52ce22d8bab56bbcbac04df4e71d9563a2fb7fd77babdc3707119b26a4c8e056'
-REST = None
+REST = 'f8129161e9edc28bf40304a5a4f2d8448ba1183590c527352b576fac77dad08e'
 
 
 def load(stem,stamp):

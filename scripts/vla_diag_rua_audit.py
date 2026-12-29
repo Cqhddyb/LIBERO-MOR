@@ -167,6 +167,9 @@ def fairness():
     sys.path.insert(0, str(SHARED / 'codex-279-rua-early-return'))
     import card279
     card279.display(card279.verify())
+    sys.path.insert(0, str(SHARED / 'codex-280-rua-one-second-grace'))
+    import card280
+    card280.display(card280.verify())
 
     sys.path.insert(0, str(SHARED / 'codex-150-rua-live-budget'))
     import card150
