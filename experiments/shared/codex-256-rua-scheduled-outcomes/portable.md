@@ -8,6 +8,21 @@ Use only on the evaluator side. 给评测方使用，不要把裁判、私有状
    用实际执行的命令和状态独立核验每局，不用技能返回值或模型自报判成功。执行中断只核已发生的前段；缺整局或不明执行状态必须停查，不得用占位符或补跑取代。
 3. Score every scheduled pair. 读 `paired.physical` 的上下界、`physical_common` 的共同完整子集、`strict_in_time` 的按时物理达标和 `verified_done` 的按时报对成功。`newly_accepted` 说明多收到的回答中，哪些真正确认了成功。超时不是 `FAILED`。每一项的 `net` 都是右减左的**个数**，除以该项 `n` 才得到比例差。
 
+## Running the offline kit / 离线使用
+
+Python 3.10+, standard library only. Verify the detached archive hash before extracting. Run inside the extracted directory. 仅需 Python 标准库；先核对包外发布的 SHA-256，再解压到新目录。
+
+```sh
+python -B -I -S check_scheduled.py verify
+# Before launching, commit the returned plan_pin / 评测前独立保存题单摘要
+python -B -I -S check_scheduled.py plan my-plan.json
+# After independent physical checks / 宿主独立验真后保存回执摘要
+python -B -I -S check_scheduled.py ledger my-ledger.json
+python -B -I -S check_scheduled.py grade my-plan.json my-ledger.json --plan-pin PLAN_PIN --ledger-pin LEDGER_PIN
+```
+
+Replace `PLAN_PIN` and `LEDGER_PIN` with the earlier saved values. `verify` recounts only the included example. `grade` uses only the two files you supply. Neither command executes a model. Use `transfer-plan.json` and `transfer-ledger.json` to try the command structure. The included transfer example has eight pairs. Its six extra timely answers include one correct success declaration, four missed successes and one correct failure. The two pairs in `development-*` are a different split. 附带结果是固定路由、同一代理、两种相机读取服务的对照，不是新模型的分数，也不是 Direct 和 Hybrid 两种能力的排名。
+
 ## Contract
 
 For a fixed-horizon lockstep evaluation with one live wall deadline including terminal reporting. A policy may not author its own timing, judgment or evidence. Reuse the supplied example as a **schema**, never as evidence for a new agent. For a paired Direct/Hybrid study, predeclare the differing control authority and its service profiles; require the same scene, task, legal observations, common wall and tick budgets, command semantics, judge and platform. Do not mix an offline branch lookup with a live trial. A passing projection does not prove those conditions were met.

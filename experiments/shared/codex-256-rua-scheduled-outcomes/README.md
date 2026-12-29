@@ -43,6 +43,18 @@ Wall, simulation, frame service and blocking waits are reported separately;
 the arms executed different amounts of work. For equal-work timings see the
 [original matched comparison](../codex-150-rua-live-budget/README.md).
 
+## Offline kit
+
+Two Python versions built the same 14-member ZIP, 66,462 bytes, SHA-256 `d2a49818274f0ce0fd0b9f67c42aa909eb559b2c776f79686bb57eeb44a9e278`.
+
+```sh
+python -B -I -S experiments/shared/codex-256-rua-scheduled-outcomes/bundle256.py --out RUA-Scheduled-256.zip
+# After verifying and extracting the ZIP to a fresh directory:
+python -B -I -S check_scheduled.py verify
+```
+
+Use `plan`, `ledger` and `grade` for a new pair of services. See the [English and Chinese guide](portable.md). The verifier uses Python 3.10+ with the standard library only; it does not certify the raw simulator.
+
 ## Recompute or use your own trials
 
 ```sh
