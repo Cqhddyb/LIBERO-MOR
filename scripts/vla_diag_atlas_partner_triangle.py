@@ -105,3 +105,103 @@ def freeze(registrations, profiles):
     levels = graph(kept)
     return dict(schema=VERSION, parents=parents, candidates=len(sites), inputs=digest(sorted(sites.items())),
                 excluded=excluded, levels=levels, count=inventory(levels))
+
+
+def receipts(parts, submissions):
+    """Validate the complete parent manifests, including unused duals and excluded starts."""
+    observed, seals = {}, []
+    for (plan, pin), data in zip(parts, submissions, strict=True):
+        index = core.index(plan, pin)
+        need(set(data) == {'plan_sha256', 'rows'} and data['plan_sha256'] == pin and
+             type(data['rows']) is list and len(data['rows']) == len(index), 'incomplete receipt set')
+        for entry in data['rows']:
+            result = entry['result']
+            need(set(entry) == {'proof', 'result'} and result['key'] in index, 'unknown or repeated key')
+            trial, budget, proof = index.pop(result['key'])
+            need(digest(entry['proof']) == digest(proof), 'different start or response profile')
+            f = core.validate(trial, budget, proof, result, plan)
+            if trial.goal in ATOMS:
+                k = (trial.scene_id, trial.init, trial.goal)
+                need(k not in observed and all(type(f[x]) is bool for x in METRICS), 'duplicate or absent flag')
+                observed[k] = {x: f[x] for x in METRICS}
+        need(not index, 'missing key')
+        seals.append(digest(sorted(data['rows'], key=lambda e: e['result']['key'])))
+    return observed, seals
+
+
+def anchors(successful):
+    """Minimum number of object names meeting every successful edge; never a knowledge estimate."""
+    pairs = {(bank.SCENES[n].a, bank.SCENES[n].b) for n in successful}
+    for size in range(len(bank.TARGETS)+1):
+        matches = [c for c in combinations(bank.TARGETS, size) if all(a in c or b in c for a, b in pairs)]
+        if matches:
+            return dict(edges=len(pairs), minimum=size, optima=len(matches))
+    raise ValueError('object outside vocabulary')
+
+
+def stats(levels, hits):
+    e, tri, swapped, achieved = Counter(), Counter(), defaultdict(Counter), set()
+    for level in levels:
+        i, r = level['layout'], level['symbol']
+        passed = set()
+        for n in level['edges']:
+            cnt = sum((n, i, t+r) in hits for t in 'ab')
+            e[cnt] += 1
+            if cnt == 2:
+                passed.add(n)
+        achieved.update(passed)
+        for names in level['triples']:
+            tri[len(passed.intersection(names))] += 1
+        for kind, pairs in level['swaps'].items():
+            for pair in pairs:
+                swapped[kind][sum((n, i, g) in hits for n, g in pair)] += 1
+    def hist(c, length):
+        return [c[j] for j in range(length)]
+    return dict(passed=e[1]+2*e[2], directions_per_edge=hist(e, 3), bidirectional_edges_per_triple=hist(tri, 4),
+                fixed_slot=hist(swapped['fixed_slot'], 3), changed_slot=hist(swapped['changed_slot'], 3),
+                anchor_cover=anchors(achieved))
+
+
+def summary(levels, hit):
+    def quartets(passed):
+        return {k[:2] for k in passed if all((*k[:2], a) in passed for a in ATOMS)}
+    values = {m: dict(stats(levels, v), complete_quartets=len(quartets(v))) for m, v in hit.items()}
+    return dict(metrics=values, first_object_grasp_correct=None,
+                lost_by_end=len(hit['ever_strict']-hit['strict']),
+                strict_without_target_grip=len(hit['strict']-hit['grasp']),
+                by_level=[{m: stats([g], v) for m, v in hit.items()} for g in levels])
+
+
+def grade(registrations, profiles, submissions, seal):
+    plan = freeze(registrations, profiles)
+    need(digest(plan) == seal and len(registrations) == len(submissions), 'unbound graph or policy count')
+    levels = plan['levels']
+    admitted = {(n, g['layout'], obj+g['symbol']) for g in levels for n in g['edges'] for obj in 'ab'}
+    need(len(admitted) == plan['count']['all']['requests'], 'overlapping inventory')
+    panels, common = [], None
+    for parts, results in zip(registrations, submissions, strict=True):
+        flags, seals = receipts(parts, results)
+        hit = {m: {k for k in admitted if flags[k][m]} for m in METRICS}
+        panels.append(dict(receipts=seals, **summary(levels, hit)))
+        common = hit if common is None else {m: common[m] & hit[m] for m in METRICS}
+    return dict(schema=VERSION, plan=seal, count=plan['count'], policies=panels,
+                common=summary(levels, common) if len(panels) > 1 else None)
+
+
+if __name__ == '__main__':
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('mode', choices=['plan', 'grade'])
+    ap.add_argument('--part', nargs=2, action='append', metavar=('PLAN', 'TRUSTED_PIN'), required=True)
+    ap.add_argument('--profile', required=True)
+    ap.add_argument('--results', action='append')
+    ap.add_argument('--seal')
+    args = ap.parse_args()
+    regs, profiles = [[(parse(p), pin) for p, pin in args.part]], [args.profile]
+    if args.mode == 'plan':
+        need(not args.results and not args.seal, 'plans do not take results')
+        doc = freeze(regs, profiles)
+        print(bank.canonical(dict(plan=doc, seal=digest(doc))))
+    else:
+        need(args.results and args.seal, 'supply registered graph seal and all submissions')
+        print(bank.canonical(grade(regs, profiles, [[parse(p) for p in args.results]], args.seal)))
