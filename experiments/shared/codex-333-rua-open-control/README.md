@@ -49,3 +49,11 @@ On one **generated** kitchen start, each process ran 30 neutral preparation tick
 From the checkout, use `python -B -I experiments/shared/codex-333-rua-open-control/exercise333.py exercise`. No model, GPU or simulator is needed. This launches new processes for both roles in each arm. The 224 synthetic proposals, 1,120 issued commands, input commitments, selections and returns match the in-process example, ignoring only time and the distinct enrollment. The output commitment is `71985d36114d36a894af996cb08873112ebbb990731c9f14e67f9f0a1eef12a2`.
 
 To build the separate 15-file kit run `python -B -I experiments/shared/codex-333-rua-open-control/bundle_pipes333.py two-workers.zip`; add `--verify` to compare an existing file with an allowlisted build without extracting the external file. Check SHA-256 `66f6f6ea34c3bca81c699f8e7057bf7446625c14137c0af8cc2614029aac9efe` independently. This is not the nine-file in-memory exercise above. Passing either self-test is not a physical outcome. The lightweight worker omits the evaluator; local process separation alone is not a sandbox.
+
+## Paired physical check: commands, actuator and outcome are different measurements
+
+[Full diagnostic card and offline commands](j2.md) · [Eight-trial receipt](j2.json.gz) · [Independent reader](pair_j2_333.py) · [Regression checks](test_measured333.py)
+
+In a single generated **living-room** start, a six-tick shoulder torque change moved the end effector by up to **6.04–6.38 mm before the two command streams diverged**. All four same-permission comparisons had identical first 20 commands. At a later midpoint a different delegation proposal did not change the writer. Across permissions, allowing takeover changed both the executed actions and motion, not the placement outcome. This positive control used two height servos and a separate physical replay for each arm, not a learned participant or the two-process synthetic display.
+
+The earlier **kitchen** control enrollment failed during initialization, before any controller call, and was closed without a retry. Reset qualification alone is not a completed control arm. The living-room experiment has a distinct task, actuator intervention and paired registration. No missing trial from one is filled using the other.
