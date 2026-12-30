@@ -1,4 +1,5 @@
 """Split and packaging tests. No physical calls or fabricated full-camera result."""
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -65,6 +66,37 @@ class SortingKit(unittest.TestCase):
         self.assertEqual(len(set(result['keys'].values())),2)
         with self.assertRaises(ValueError):
             k.entry.preview(roster,identity,[next(iter(result['keys'].values()))])
+
+    def test_release(self):
+        saved = json.loads((HERE/'release.json').read_bytes())
+        self.assertEqual(k.pin(saved),'6a870fb241d33f09bed2bb5c92a2678842eb83dd5b9300bde2b3b5ac47178327')
+        rows = {}
+        for part,n in zip(k.PARTS,(8,320,328),strict=True):
+            card,files,roster = k.build(saved['summary']['inputs']['cameras'],part)
+            self.assertEqual(card,saved['summary'])
+            self.assertEqual(k.sha(files['index.json']),saved['index_sha256'][part])
+            self.assertEqual((len(roster),len(files)),(n,2*n+2))
+            self.assertFalse(card['authorized'])
+            self.assertIsNone(card['policy_score'])
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)/'out'
+                k.write_new(root,files)
+                k.check_folder(root,files)
+            rows[part] = roster
+        self.assertEqual(list(rows['full']),list(rows['pilot'])+list(rows['remaining']))
+        self.assertEqual(rows['full'],{**rows['pilot'],**rows['remaining']})
+        good = set(k.optics.read('cpu.json.gz',k.motion.CPU)['passed'])
+        good.intersection_update(k.optics.read('egl.json.gz',card['inputs']['cameras'])['passed'])
+        good.intersection_update(k.motion.verify(True)['summary']['witnessed_slots'])
+        ledger = json.loads(files['screening.json'])
+        self.assertEqual([x['slot'] for x in ledger if x['status']=='admitted'],sorted(good))
+        self.assertEqual([r['slot'] for r in rows['full'].values()],[i for i in sorted(good) for _ in range(2)])
+        identity = dict(policy='1'*40,adapter='2'*64,reset_seed=0)
+        old = k.entry.index_keys(k.entry.inventory('full'),identity)
+        keys = k.entry.preview(rows['full'],identity,list(old.values()))['keys']
+        self.assertEqual(len(set(keys.values())),328)
+        with self.assertRaises(ValueError):
+            k.entry.preview(rows['pilot'],identity,list(keys.values()))
 
     def test_frozen_compiler(self):
         plan = k.optics.read('plan.json',k.motion.PARENT)
