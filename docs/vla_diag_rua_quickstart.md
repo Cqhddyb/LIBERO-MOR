@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Prefer named skills to booleans?** [Run or audit a `wait`/`retry`, then `tray`/`basket` supervisor](../experiments/shared/codex-309-rua-named-skills/README.md). Try `python -B -I -S experiments/shared/codex-309-rua-named-skills/adapter309.py demo`. The supervisor only receives the current images and instruction. The host retains the same fixed skills and 280-tick grants.
+
 **Check an actual two-return run.** [Live 8B result and independent recount](../experiments/shared/codex-300-rua-live-split/README.md): 583/584 second destinations correct but 0/113 recoverable errors repaired. One tied reply stopped the episode; all 584 positions remain in the denominator. [Use the same interface with your worker](../experiments/shared/codex-301-rua-live-entry/README.md).
 
 **For a new matched cohort, you can [keep one renderer per reset](../experiments/shared/codex-305-rua-live-camera/README.md).** Use `scripts/vla_diag_rua_fresh.py` for `freeze`, `run` and `score`. The worker is unchanged. Every hand-back still requires two real pairs and an independent replay. The [four-way control](../experiments/shared/codex-303-rua-camera-cost/README.md) measures software replay cost, not agent speed. Do not change the host for just one participant.

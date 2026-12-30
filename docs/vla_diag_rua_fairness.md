@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Separate return integrity from recovery quality.** [Named skills at two live returns](../experiments/shared/codex-309-rua-named-skills/README.md): in the 12 observed development positions all 36 grants returned on time, yet the worker retried all five already-correct deliveries. Four other positions were quarantined after a host failure; there is no 16-position score. Check complete skill tokenization first, and keep missing host receipts apart from an agent’s explicit refusal.
+
 **Check an actual two-return run.** [Live 8B result and independent recount](../experiments/shared/codex-300-rua-live-split/README.md): 583/584 second destinations correct but 0/113 recoverable errors repaired. One tied reply stopped the episode; all 584 positions remain in the denominator. [Use the same interface with your worker](../experiments/shared/codex-301-rua-live-entry/README.md).
 
 **What does a no-retry decision mean?** [Rebuild a controlled first placement, not a canned final answer](../experiments/shared/codex-301-rua-live-entry/README.md). Hold the language fixed across two first attempts. After 280 ticks check whether the first object is actually in the requested container; after 560 ticks supply fresh images and ask about the second. Report whether a retry would have helped at the *same second destination*, not just whether the final score beat the original plan. An explicit refusal spends its budget and stays in the denominator. A timeout with a delivery in doubt is not a valid scored trial.
