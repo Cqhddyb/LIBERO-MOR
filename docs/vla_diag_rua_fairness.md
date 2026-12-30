@@ -2,6 +2,8 @@
 
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.
 
+**Separate a successful pair from a necessary switch.** [Matched skill controls](../experiments/shared/codex-313-rua-required-switch/README.md) identified 44 same-instruction pairs where only waiting on a correct delivery and retrying a wrong delivery could pass strictly at the requested second route. Both participants achieved 0/44 despite correct second routes on all 44 pairs. Retain all 292 pairs for the unconditional task rate.
+
 **Match inputs only until the first divergent decision.** [Two live interfaces](../experiments/shared/codex-311-rua-live-interface-pairs/README.md) matched at tick 280 in all 584 positions. None followed the same branch to tick 560. Count 117 strict losses and 115 gains, not just the net loss of two; do not label the three later reply changes as disagreement on identical images.
 
 **Separate return integrity from recovery quality.** [Named skills at two live returns](../experiments/shared/codex-309-rua-named-skills/README.md#transfer-every-delivery-was-retried) returned 1,751/1,751 issued blocks on time. Yet the supervisor retried all 291 correct and all 291 wrong initial deliveries. Recovering 113/113 demonstrated opportunities does not establish selective recovery. Of 279 lost action witnesses against waiting with the same second destination, 163 still finished strictly. The separate incomplete development run has no full score.

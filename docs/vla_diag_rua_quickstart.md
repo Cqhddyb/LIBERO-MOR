@@ -2,6 +2,8 @@
 
 **New participant?** [Read a single live diagnostic card / 双交还诊断卡](../experiments/shared/codex-312-rua-live-card/README.md) with `python -B -I -S scripts/vla_diag_rua_live_card.py --example --text`. It checks two existing host self-tests without loading a model. For a completed 301 or 305 run, replace `--example` with `--ledger "$OUT/ledger.json" --plan "$PLAN"`. Omit `--text` for JSON.
 
+**Did the supervisor use feedback?** [Check pairs that require switching / 必须切换动作的配对检验](../experiments/shared/codex-313-rua-required-switch/README.md) with `python -B -I -S scripts/vla_diag_rua_switch_test.py --ledger "$OUT/ledger.json" --plan "$PLAN" --text`. The same two endpoints can sometimes be solved by always retrying. Use the measured controls to distinguish those pairs.
+
 **Compare two completed runs.** [Matched outcome audit / 逐局配对](../experiments/shared/codex-311-rua-live-interface-pairs/README.md): 279 vs 277 strict successes hid 232 changes on 584 matched positions. Reproduce with `python -B -I -S experiments/shared/codex-311-rua-live-interface-pairs/audit311.py verify`, or supply two original ledgers and their frozen plan digests.
 
 **Prefer named skills to booleans?** [Run or audit a `wait`/`retry`, then `tray`/`basket` supervisor](../experiments/shared/codex-309-rua-named-skills/README.md). Try `python -B -I -S experiments/shared/codex-309-rua-named-skills/adapter309.py demo`. The supervisor only receives the current images and instruction. The host retains the same fixed skills and 280-tick grants. [Transfer result](../experiments/shared/codex-309-rua-named-skills/README.md#transfer-every-delivery-was-retried): 584/584 retries, 277 strict finishes, 113 witnessed finishes. Count needless interventions alongside rescues.

@@ -1,0 +1,625 @@
+{
+  "new_model_calls": 0,
+  "new_rollouts": 0,
+  "participants": {
+    "boolean": {
+      "controls": "cf68021f515745ec87e0539dd001bdb0b0450687b17fe97b033297969913cc50",
+      "invalid_first": 0,
+      "invalid_second": 1,
+      "ledger": "d86b9f9ab76b9e62177e46126695cc79993e64c8fd57e29831065f99d935bec7",
+      "outcomes": {
+        "low_impact": {
+          "finished": 278,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 181
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 110
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 110,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 110
+              },
+              "n": 110,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 184
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 44
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 62
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 44,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 44
+              },
+              "n": 44,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "paths": {
+            "either": 163,
+            "neither": 192,
+            "retry_only": 113,
+            "wait_only": 116
+          }
+        },
+        "strict": {
+          "finished": 279,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 180
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 111
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 111,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 111
+              },
+              "n": 111,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 183
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 44
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 63
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 44,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 44
+              },
+              "n": 44,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "paths": {
+            "either": 163,
+            "neither": 190,
+            "retry_only": 114,
+            "wait_only": 117
+          }
+        },
+        "witnessed": {
+          "finished": 279,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 180
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 111
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 111,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 111
+              },
+              "n": 111,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 183
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 107
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 107,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 107
+              },
+              "n": 107,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 0.0,
+                "wait_on_ready": 1.0
+              }
+            }
+          },
+          "paths": {
+            "either": 0,
+            "neither": 191,
+            "retry_only": 113,
+            "wait_only": 280
+          }
+        }
+      },
+      "panel": "transfer",
+      "positions": 584,
+      "resets": 146,
+      "schema": "rua-required-switch-v1"
+    },
+    "named": {
+      "controls": "cf68021f515745ec87e0539dd001bdb0b0450687b17fe97b033297969913cc50",
+      "invalid_first": 0,
+      "invalid_second": 1,
+      "ledger": "877eb2fd0c717c61a7e8a078d5e5042047afedced70f30697acc2f9b19f92ee4",
+      "outcomes": {
+        "low_impact": {
+          "finished": 276,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 181
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 110
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 109,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 110,
+                "wait_on_ready": 0
+              },
+              "n": 110,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 0.990909090909091,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 62,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 184
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 44
+              },
+              "other_feasible": {
+                "both_finished": 62,
+                "n": 62
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 44,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 44,
+                "wait_on_ready": 0
+              },
+              "n": 44,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "paths": {
+            "either": 163,
+            "neither": 192,
+            "retry_only": 113,
+            "wait_only": 116
+          }
+        },
+        "strict": {
+          "finished": 277,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 180
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 111
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 110,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 111,
+                "wait_on_ready": 0
+              },
+              "n": 111,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 0.990990990990991,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 63,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 183
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 44
+              },
+              "other_feasible": {
+                "both_finished": 63,
+                "n": 63
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 44,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 44,
+                "wait_on_ready": 0
+              },
+              "n": 44,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "paths": {
+            "either": 163,
+            "neither": 190,
+            "retry_only": 114,
+            "wait_only": 117
+          }
+        },
+        "witnessed": {
+          "finished": 113,
+          "fixed_images": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 180
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 111
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 1
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 110,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 111,
+                "wait_on_ready": 0
+              },
+              "n": 111,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 0.990990990990991,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "fixed_instruction": {
+            "both_finished": 0,
+            "groups": {
+              "missing_path": {
+                "both_finished": 0,
+                "n": 183
+              },
+              "must_switch": {
+                "both_finished": 0,
+                "n": 107
+              },
+              "other_feasible": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "same_state": {
+                "both_finished": 0,
+                "n": 0
+              },
+              "unresolved": {
+                "both_finished": 0,
+                "n": 2
+              }
+            },
+            "pairs": 292,
+            "required": {
+              "counts": {
+                "both_choices": 0,
+                "both_finished": 0,
+                "both_routes": 107,
+                "choices_routes_and_finishes": 0,
+                "retry_on_wrong": 107,
+                "wait_on_ready": 0
+              },
+              "n": 107,
+              "rates": {
+                "both_choices": 0.0,
+                "both_finished": 0.0,
+                "both_routes": 1.0,
+                "choices_routes_and_finishes": 0.0,
+                "retry_on_wrong": 1.0,
+                "wait_on_ready": 0.0
+              }
+            }
+          },
+          "paths": {
+            "either": 0,
+            "neither": 191,
+            "retry_only": 113,
+            "wait_only": 280
+          }
+        }
+      },
+      "panel": "transfer",
+      "positions": 584,
+      "resets": 146,
+      "schema": "rua-required-switch-v1"
+    }
+  },
+  "prior": "345e9b79e9d6ee6f3a5debc1ac868d91eb103d5439ed3187d4320f6eca2b5919"
+}
