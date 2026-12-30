@@ -25,7 +25,7 @@ def one(root,ticket,receipt):
 def collect(root,phase,seal):
     root = root/'branches'
     rows = []
-    for name in (('pilot','train_rest') if phase=='train' else ('test_pilot','test_rest')):
+    for name in (('pilot','train_rest') if phase=='train' else ('partial_pilot','partial_rest')):
         block = read(root/name/'complete.json')
         tickets = audit.order(name,seal)
         need(read(root/name/'order.json')==tickets,'order drift')
@@ -47,7 +47,7 @@ def collect(root,phase,seal):
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('root',type=Path)
-    ap.add_argument('phase',choices=('train','test'))
+    ap.add_argument('phase',choices=('train','partial'))
     ap.add_argument('--seal',required=True)
     args = ap.parse_args()
     collect(args.root.resolve(),args.phase,args.seal)

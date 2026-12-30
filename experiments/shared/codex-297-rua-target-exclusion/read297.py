@@ -19,13 +19,26 @@ def instructions(phase,decisions,views,seal):
         choices.validate(arm,phase,x['model'],x['decisions'],views)
 
 
+PARTIAL = 'a0b52a46c0b4413ab9c71d2a9df33a03b4179cb14c48d79af6dfd90b80a20e9d'
+
+
+def panel(name):
+    if name in ('partial','partial_pilot','partial_rest'):
+        import missing297
+        jobs,views = missing297.accepted()
+        take = {'partial':jobs,'partial_pilot':jobs[:1],'partial_rest':jobs[1:]}
+        return 'partial',take[name],views
+    need(name in ('train','pilot','train_rest'),'closed or unknown panel')
+    return 'train',p.subset(name),read(HERE/'train-views.json')
+
+
 def order(name,seal):
-    phase = 'test' if name.startswith('test') else 'train'
-    jobs = p.subset(name)
-    views = read(HERE/(phase+'-views.json'))
-    docs = read(HERE/('choices.json' if phase=='test' else 'fit.json'))
+    phase,jobs,views = panel(name)
+    docs = read(HERE/('partial-choices.json' if phase=='partial' else 'fit.json'))
     if phase=='train':
         need(seal==FIT and pin(views)==choices.TRAIN,'training anchor')
+    else:
+        need(seal==PARTIAL,'unapproved partial decisions')
     instructions(phase,docs,views,seal)
     index = {v['key']:v for v in views}
     return [dict(key=j['key'],view=pin(index[j['key']]),side=s,clock=[20,N],

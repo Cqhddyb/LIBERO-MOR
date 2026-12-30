@@ -128,13 +128,17 @@ def one(args):
 
 
 def run(root,name,order,seal,workers):
-    phase = 'test' if name.startswith('test') else 'train'
+    phase,jobs,views = audit.panel(name)
     tickets = audit.order(name,seal)
     need(pin(tickets)==order,'ticket set differs')
-    views = c.collect(root/'views',phase)
-    need(views==read(p.HERE/(phase+'-views.json')),'wrong sensor data')
+    if phase=='partial':
+        import missing297
+        missing297.private_check(root/'views',*missing297.accepted())
+        need(read(root/'choose-partial/complete.json')==read(p.HERE/'partial-choices.json'),'changed choice ledger')
+    else:
+        need(views==c.collect(root/'views',phase),'wrong sensor data')
     vmap = {r['key']:r for r in views}
-    jmap = {j['key']:j for j in p.subset(name)}
+    jmap = {j['key']:j for j in jobs}
     rw.geo.jaw.verify_robot()
     folder = root/'branches'
     phase_dir = folder/name
@@ -157,7 +161,7 @@ def run(root,name,order,seal,workers):
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('root',type=Path)
-    ap.add_argument('phase',choices=('pilot','train_rest','test_pilot','test_rest'))
+    ap.add_argument('phase',choices=('pilot','train_rest','partial_pilot','partial_rest'))
     ap.add_argument('--order',required=True)
     ap.add_argument('--seal',required=True)
     ap.add_argument('--workers',type=int,choices=range(1,5),default=2)
