@@ -55,7 +55,12 @@ def questions(arm,phase,jobs,views):
 
 
 def validate(arm,phase,model,decisions,views):
-    jobs = p.subset(phase)
+    if phase=='partial':
+        import missing297
+        jobs,expected = missing297.accepted()
+        need(views==expected,'changed eligible set')
+    else:
+        jobs = p.subset(phase)
     records = list(questions(arm,phase,jobs,views))
     need(len({query_key(n,v) for _,n,v in records})==len(records),'duplicate packet')
     for (j,name,view),r in zip(records,decisions,strict=True):
@@ -99,11 +104,19 @@ def independent(examples,question,decision):
 
 def run(root,phase,seal):
     train = read(HERE/'train-views.json')
-    views = train if phase=='train' else read(HERE/'test-views.json')
+    if phase=='partial':
+        import missing297, exposure297
+        need(not (root/'choose-test').exists(),'a validation ticket exists')
+        jobs,views = missing297.accepted()
+        missing297.private_check(root/'views',jobs,views)
+        need(exposure297.run(read(HERE/'coverage.json')['rows'])==read(HERE/'exposure.json'),'supervision mismatch')
+    else:
+        need(phase=='train' or not (HERE/'visibility-stop.json').exists(),'full test closed')
+        views = train if phase=='train' else read(HERE/'test-views.json')
+        jobs = p.subset(phase)
     need(pin(views)==seal and pin(train)==TRAIN,'wrong sensor seal')
-    jobs = p.subset(phase)
     cache = input_cache(root,p.subset('train'),train)
-    if phase=='test':
+    if phase in ('test','partial'):
         extra = input_cache(root,jobs,views)
         need(not set(cache)&set(extra),'repeated train view')
         cache.update(extra)
@@ -139,7 +152,7 @@ def run(root,phase,seal):
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('root',type=Path)
-    ap.add_argument('phase',choices=('train','test'))
+    ap.add_argument('phase',choices=('train','partial'))
     ap.add_argument('--seal',required=True)
     args = ap.parse_args()
     run(args.root.resolve(),args.phase,args.seal)

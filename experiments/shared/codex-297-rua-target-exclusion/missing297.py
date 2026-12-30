@@ -39,6 +39,19 @@ def sheet(rows):
                 complete_validation_score=None,order=pin(jobs),previous=STOP)
 
 
+COVERAGE = '8aa7985bccd4d42ad109b8862bb48d355fcf8e933b0919fbaa3bc23cd5e6e66b'
+
+
+def accepted():
+    doc = read(HERE/'coverage.json')
+    need(pin(doc)==COVERAGE and doc==sheet(doc['rows']),'different eligibility')
+    a = [(j,r) for j,r,ok in zip(subset('test'),doc['rows'],doc['eligible'],strict=True) if ok]
+    jobs,views = map(list,zip(*a))
+    need(len(jobs)==45 and pin(jobs)=='3b6f8dc1a1458c25a55022bbfb88f040fc06911813e3628ed89c37a7874813d1',
+         'unapproved subset')
+    return jobs,views
+
+
 def private_check(root,jobs,rows):
     import capture297 as c
     for job,row in zip(jobs,rows,strict=True):

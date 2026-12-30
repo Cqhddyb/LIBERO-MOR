@@ -73,6 +73,8 @@ if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--export',type=Path)
     args = ap.parse_args()
-    result = run(read(HERE/'test-views.json'),args.export)
+    import missing297
+    missing297.accepted()
+    result = run(read(HERE/'coverage.json')['rows'],args.export)
     need(result==read(HERE/'exposure.json'),'wrong evidence')
     print(p.encode(result).decode())
