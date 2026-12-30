@@ -50,3 +50,15 @@ python -B -I -S "$D/score332.py" "$ROOT" --index "$SMALL" --seal "$SMALL_SEAL" \
 Both accept `--verify saved.json`. A missing block, swapped identity or mismatched receipt rejects the panel. The participant report exposes all endpoints, opportunities on both axes, both-wrong cancellations, coverage by object pair and table, first loss of a feasible continuation, control returns, simulated time, host and worker timing. The comparison checks matched calls in addition to end-to-end gains and losses. Do not combine the two views of the same sessions.
 
 **Why count repeated answers?** The first delivery can be labeled on 318 distinct observations: 158 tray, 160 basket. Two remain unresolved. Each observation is used with two requests. Always saying tray gets 158/318 distinct locations right, but never follows the changed position on both deliveries of a resolved reset. These are physical labels and an artificial check, **not** model results. The full task denominator remains 640 even though only 636 positions have confirmed location. The order, answer mapping and thresholds stay fixed after seeing the single-pair pilots.
+
+## Count independent groups before interpreting differences
+
+The 640 positions cover 44 ordered object pairs. **Only 10 of the 44** contribute any of the 57 strict same-instruction switches required by the physical controls. The opportunities span main 15, kitchen 18, living 10 and study 14. It would be misleading to treat these as 57 independent tasks. This count describes the test, not how a participant did.
+
+The [paired interval reader](stats332.py) keeps all 44 clusters in the resampling frame, including those with zero required switches. It samples 44 clusters with replacement 10,000 times (`Random(33220261231)`), carrying each cluster's surfaces, instructions, first deliveries and both participants together. Within a draw, divide summed numerators by summed denominators. Count empty draws separately. The empirical 95% endpoints use nearest ranks; a zero denominator or fewer than five contributing clusters never yields an interval. The `difference` is 8B minus 2B in proportion units. Counts, per-table omissions and the paired changes are also retained. Object pairs can share individual objects; these intervals describe sensitivity within this panel, not extrapolation to unseen objects.
+
+```sh
+# Requires both independent 40-block indices. No model or simulation is run.
+python -B -I -S "$D/stats332.py" "$ROOT" --small-index "$SMALL" --small-seal "$SMALL_SEAL" \
+  --large-index "$LARGE" --large-seal "$LARGE_SEAL"
+```
