@@ -2,6 +2,8 @@
 
 **Check an actual two-return run.** [Live 8B result and independent recount](../experiments/shared/codex-300-rua-live-split/README.md): 583/584 second destinations correct but 0/113 recoverable errors repaired. One tied reply stopped the episode; all 584 positions remain in the denominator. [Use the same interface with your worker](../experiments/shared/codex-301-rua-live-entry/README.md).
 
+**For a new matched cohort, you can [keep one renderer per reset](../experiments/shared/codex-305-rua-live-camera/README.md).** Use `scripts/vla_diag_rua_fresh.py` for `freeze`, `run` and `score`. The worker is unchanged. Every hand-back still requires two real pairs and an independent replay. The [four-way control](../experiments/shared/codex-303-rua-camera-cost/README.md) measures software replay cost, not agent speed. Do not change the host for just one participant.
+
 **Run a new supervisor live, without the original authors’ action tapes.** Start with `python -B -I -S scripts/vla_diag_rua_online.py demo`. The [two-return entry point](../experiments/shared/codex-301-rua-live-entry/README.md) rebuilds the initial skill from standard assets, asks whether to retry at tick 280, then sends fresh images at tick 560 and asks for the second destination. Use `freeze`, `run` and `score` in that order. Hardware-free `demo` is only a dialogue test; the full self-test runs physics but produces no agent score.
 
 **中文接入**：先用上面的 `demo` 检查 JSONL 通信，再按[说明](../experiments/shared/codex-301-rua-live-entry/README.md)用 `selftest` 重新生成两条受控首段。正式接入只需实现外部工作端，读指令与当拍的前、腕两张 RGB，返回对应问题的布尔值或显式拒派。先单独冻结并跑开发 16 个位置，技术验收后再冻结跨组合 584 个位置。两次决策和三次委托各自验收，失败不重发。这个轨道评上层纠错和任务分派，不代替端到端 VLA。
