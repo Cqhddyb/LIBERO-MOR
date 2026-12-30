@@ -1,0 +1,59 @@
+{
+  "attempts": [
+    {
+      "exit": 1,
+      "missing": "jsonlines"
+    },
+    {
+      "exit": 1,
+      "missing": "draccus"
+    },
+    {
+      "exit": 0,
+      "preflight": "6b57d5062cf62e22404bb92c1772c53052d37542e83b6fedc5f71ea226073e6b"
+    }
+  ],
+  "candidate": "A",
+  "comparison_preflight": "6b57d5062cf62e22404bb92c1772c53052d37542e83b6fedc5f71ea226073e6b",
+  "gpu_calls": 0,
+  "kind": "offline-policy-import-only",
+  "lerobot": "0cf864870cf29f4738d3ade893e6fd13fbd7cdb5",
+  "lerobot_manifest": "90f2951b79524d7a9d851b54257bcc532a0136d895d63a39fe3e6f021f896d88",
+  "lerobot_sources": 97,
+  "python": "3.10.6",
+  "score": null,
+  "wheels": {
+    "av": [
+      "17.1.0",
+      "90c49bc9608377d01e82e747377505419a229464873341db18202d5dddecce5a"
+    ],
+    "draccus": [
+      "0.10.0",
+      "90243418ae0e9271c390a59cafb6acfd37001193696ed36fcc8525f791a83282"
+    ],
+    "jsonlines": [
+      "4.0.0",
+      "185b334ff2ca5a91362993f42e83588a360cf95ce4b71a73548502bda52a7c55"
+    ],
+    "mergedeep": [
+      "1.3.4",
+      "70775750742b25c0d8f36c55aed03d24c3384d17c951b3175d898bd778ef0307"
+    ],
+    "mypy-extensions": [
+      "1.2.0",
+      "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768"
+    ],
+    "pyyaml-include": [
+      "1.4.1",
+      "323c7f3a19c82fbc4d73abbaab7ef4f793e146a13383866831631b26ccc7fb00"
+    ],
+    "toml": [
+      "0.10.2",
+      "806143ae5bfb6a3c6e736a764057db0e6a0e05e338b5630894a5f779cabb4f9b"
+    ],
+    "typing-inspect": [
+      "0.9.0",
+      "9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f"
+    ]
+  }
+}
