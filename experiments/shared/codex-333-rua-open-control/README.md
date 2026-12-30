@@ -31,3 +31,13 @@ python -B -I experiments/shared/codex-333-rua-open-control/bundle333.py --verify
 The builder replays the self-test and independently invokes the receipt reader in a temporary directory from its own allowlisted bytes. It does not extract supplied archives. The 9-file ZIP has 77,156 bytes; SHA-256 `e6fdb0730bf90354f5c1666999ae72e95846e9cd69406a4473c603d171e75ef4`. Check that value independently before extraction. No assets, model weights, command tapes or private observations are included.
 
 **Scope.** This is a matched-call lockstep control, not on-demand serving or real-time Pace. Call costs need not match. The transport card has no task score. Verifying recorded packet, action, timing and grant commitments does not establish their origin, physical replay or the success of a manipulation. Keep incomplete and ambiguous sessions in the experiment log, never resubmit their keys and never silently drop them from a comparison.
+
+## Real reset qualification (source checkout only)
+
+[Two independent process records](reset.json) · [Reader / acquisition](reset333.py) · [Negative tests](test_reset333.py). The check is offline and standard-library only:
+
+```sh
+python -B -I -S experiments/shared/codex-333-rua-open-control/reset333.py --verify experiments/shared/codex-333-rua-open-control/reset.json --pin 87d304f35640f5ab19a30a77f00805a3b617be1c672f8173a06a480fb0402d25
+```
+
+On one **generated** kitchen start, each process ran 30 neutral preparation ticks. Both sessions yielded the same state trace and handover packet. Two front/wrist pairs per process agreed within and across processes; reading the cameras did not change the measured state. CUDA was hidden; physics ran on CPU with native GLFW offscreen rendering on Windows. This does **not** establish cross-platform pixel identity or imply CPU-only rendering. The reader validates the paired records against a separately retained commitment, not the origin of the pixels. No participant was called and no task was scored. Do not run acquisition to verify the records. The synthetic ZIP stays unchanged.
