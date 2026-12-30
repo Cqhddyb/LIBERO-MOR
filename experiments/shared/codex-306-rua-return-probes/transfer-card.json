@@ -1,0 +1,143 @@
+{
+  "cells": "2cf48323d6b1bd86ad1039cecf07a9876b6cecbbbd7493ead1655e2727a4eaa6",
+  "fields": {
+    "intent": {
+      "both_correct": 570,
+      "change_goal": {
+        "both_correct_under_both_codes": 278,
+        "opposite_truth": 292,
+        "total": 292
+      },
+      "direct": {
+        "correct": 571,
+        "literal_true": 279,
+        "valid": 583
+      },
+      "literal_same": 13,
+      "one_or_more_invalid": 1,
+      "reverse": {
+        "correct": 583,
+        "literal_true": 293,
+        "valid": 584
+      },
+      "scorable": 584,
+      "total": 584,
+      "unknown": 0
+    },
+    "location": {
+      "both_correct": 70,
+      "change_frame": {
+        "both_correct_under_both_codes": 18,
+        "opposite_truth": 145,
+        "total": 146
+      },
+      "direct": {
+        "correct": 164,
+        "literal_true": 18,
+        "valid": 291
+      },
+      "literal_same": 220,
+      "one_or_more_invalid": 2,
+      "reverse": {
+        "correct": 197,
+        "literal_true": 52,
+        "valid": 291
+      },
+      "scorable": 291,
+      "total": 292,
+      "unknown": 1
+    },
+    "mismatch": {
+      "both_correct": 37,
+      "change_frame": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 290,
+        "total": 292
+      },
+      "change_goal": {
+        "both_correct_under_both_codes": 3,
+        "opposite_truth": 291,
+        "total": 292
+      },
+      "direct": {
+        "correct": 287,
+        "literal_true": 39,
+        "valid": 561
+      },
+      "literal_same": 507,
+      "one_or_more_invalid": 23,
+      "reverse": {
+        "correct": 306,
+        "literal_true": 15,
+        "valid": 584
+      },
+      "scorable": 582,
+      "total": 584,
+      "unknown": 2
+    },
+    "retry": {
+      "both_correct": 118,
+      "change_frame": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 290,
+        "total": 292
+      },
+      "change_goal": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 291,
+        "total": 292
+      },
+      "direct": {
+        "correct": 289,
+        "literal_true": 0,
+        "valid": 582
+      },
+      "literal_same": 325,
+      "one_or_more_invalid": 58,
+      "reverse": {
+        "correct": 304,
+        "literal_true": 201,
+        "valid": 527
+      },
+      "scorable": 582,
+      "total": 584,
+      "unknown": 2
+    }
+  },
+  "host_wait_ns": 324909953732,
+  "images": 292,
+  "intersections": {
+    "ready": {
+      "all_four": 6,
+      "both_inputs": 70,
+      "comparison_not_retry": 9,
+      "inputs_and_comparison": 15,
+      "n": 291,
+      "retry_not_comparison": 112
+    },
+    "unknown": {
+      "all_four": 0,
+      "both_inputs": 0,
+      "comparison_not_retry": 0,
+      "inputs_and_comparison": 0,
+      "n": 2,
+      "retry_not_comparison": 0
+    },
+    "wrong_bin": {
+      "all_four": 0,
+      "both_inputs": 69,
+      "comparison_not_retry": 22,
+      "inputs_and_comparison": 9,
+      "n": 291,
+      "retry_not_comparison": 0
+    }
+  },
+  "new_policy_rollouts": 0,
+  "phase": "transfer",
+  "plan": "c8b0b96f03e7a85351795654ea2c111fe424f56bd2350eee895f42da8cf7c782",
+  "questions": 4088,
+  "receipt": "fc5336cc64dcacafab0e4ae44734fd733af582c178610794cd01d88d0b77e497",
+  "resets": 146,
+  "schema": "rua-handback-two-codes-v1",
+  "worker_ns": 291448015209
+}
