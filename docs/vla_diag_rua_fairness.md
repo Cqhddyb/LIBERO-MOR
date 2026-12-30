@@ -31,6 +31,8 @@ Keep the initial state, user intent, skill weights, decision boundaries, observa
 
 **Does the answer follow the state or the tool label?** In the [paired-coding control](../experiments/shared/codex-306-rua-return-probes/README.md), changing which boolean meant retry changed the number of proposed retries from 0 to 326 on the same 584 inputs. Of these, 138 requested another move on an already correct placement. Log both codes and invalid answers separately, test opposite goals on identical images, and distinguish proposed retries from executed repairs.
 
+**Count subqueries, not just returns.** The [serial two-question bridge](../experiments/shared/codex-316-rua-composed-live/README.md) asks twice on one fresh observation and passes the next return back to the participant. Two returns can cost three model calls. Keep inner waits inside the outer blocking interval; do not charge or credit extra physics time.
+
 **Do two simpler questions fix it?** [The composed rule](../experiments/shared/codex-315-rua-composed-router/README.md) got both first choices right under both answer mappings on 37/107 required switches, versus 0/107 for asking whether to retry. But the two readings cost more, two wrong bins can cancel, and the matched witnessed total still fell below waiting. Do not substitute a prescribed second route for a participant decision.
 
 **Would the extra move help?** Use [paired retry utility](../experiments/shared/codex-308-rua-retry-utility/README.md) only with matched physical continuations. At fixed second-object routing, 133 proposed retries lost action evidence relative to holding, but 80 of those still met the final strict goal. Count task failure, unverified action and invalid response separately. This lookup is not live evaluation.
