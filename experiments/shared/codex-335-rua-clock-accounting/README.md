@@ -35,3 +35,7 @@ python -B -I -S "$D/audit335.py"
 ```
 
 **For a new registered transfer participant**, use the same command without `--verify`, supplying the root containing the participant directories and a trusted accounting index. Each item commits to `block`, `plan`, `receipt` and `report` in order starting at zero. Obtain these from the organizer's independently retained commitments when each block is verified. The report digest and external seal use SHA-256 of canonical JSON (sorted keys, ASCII escapes, no whitespace or trailing newline). Do not derive the trust anchor from an untrusted submission. The reader checks exactly that prefix, not the absence of later reports or the origin of the physical evidence. The index is deliberately incompatible with the scoring index. Use [the full reader](../codex-332-rua-tabletop-transfer/score332.py) only after all 40 receipts are independently verified.
+
+## Tiny standalone kit
+
+[Instructions in Chinese and English](RUN.md) · [Deterministic builder](kit335.py). From this directory run `python -B -I -S kit335.py clock.zip`; use `python -B -I -S kit335.py --verify clock.zip` to byte-check a copy without extracting it. The 13-file archive contains only the reader, instructions, index, card and nine report files (28,295 bytes; SHA-256 `3757c3ae8e87e19fe113d7d74e5c143779b781f8929410ff82c42f362bb798fa`). Obtain the digest independently before opening a supplied file. The Git-history checks are checkout-only.
