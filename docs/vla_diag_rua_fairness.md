@@ -10,6 +10,8 @@
 
 **Can words alone score well?** A [rule committed before opening the target outcomes](../experiments/shared/codex-324-rua-text-baseline/README.md) used only the instruction and finished 384/640 positions strictly. It passed both starts on 69 pairs but none of the 57 that required switching. Its 69-position advantage over waiting became a five-position deficit with transport evidence. Use the same physical controls and endpoint before attributing success to visual feedback.
 
+**Keep retry volume fixed.** [Exchanging which instruction triggers the retry](../experiments/shared/codex-327-rua-intent-exchange/README.md) while holding the number of retries at 154 changed strict finishes from 384 to 248 of 640. Both allocations ignore the images. This checks allocation, not live speed or grounding.
+
 **An endpoint tie can hide opposite physical results.** In the [remaining four-table controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md#remaining-160-resets-an-endpoint-tie-hides-266-reversals), waiting and retrying each succeeded strictly on 313 of 636 confirmed starts at the requested second destination. Retrying repaired 133 and broke 133. With the four unconfirmed positions retained, the totals were 315 and 314 of 640. These are matched skill controls, not an agent comparison.
 
 The [32 matched physical controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md) also show why judge and skill matter: six of eight pairs required switching for strict completion, four for transport-witnessed completion. This pilot uses only one object pair, not a population estimate.
