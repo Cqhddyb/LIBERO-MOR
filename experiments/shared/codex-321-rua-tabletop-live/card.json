@@ -1,0 +1,38 @@
+{
+  "arms": {
+    "both": 4,
+    "keep": 4,
+    "regrasp_a": 4,
+    "reroute_b": 4
+  },
+  "fresh_pair_renders": 64,
+  "grants": {
+    "by_boundary": [
+      16,
+      16,
+      16
+    ],
+    "complete_paths": 16,
+    "first_invalid": 0,
+    "issued": 48,
+    "maximum_blocks": 48,
+    "positions": 16,
+    "returned_on_tick": 48,
+    "second_invalid": 0,
+    "unissued_after_invalid": 0
+  },
+  "independent_replay_pairs": 32,
+  "inner": 48,
+  "ledger": "af7c73169edca83df938111598788b46bb9434d05fe82d62deac4425c5771863",
+  "matched": 16,
+  "model_calls": 0,
+  "model_latency": null,
+  "outer": 32,
+  "plan": "8b319b452e4395334f2edcf60abde21030bf9a711654a1d93279fca33eb183dc",
+  "positions": 16,
+  "reference": "9075439d3e31522cf46ae7d99f0bde9a5c9b5b372d91836e1d18890f6fe50d04",
+  "schema": "tabletop-live-composed-fixture-v1",
+  "score": null,
+  "verified_ticks": 13440,
+  "wrong_second_route_preserved": 8
+}

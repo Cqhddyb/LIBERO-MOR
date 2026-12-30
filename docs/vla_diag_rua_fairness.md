@@ -12,6 +12,8 @@
 
 **Match inputs only until the first divergent decision.** [Two live interfaces](../experiments/shared/codex-311-rua-live-interface-pairs/README.md) matched at tick 280 in all 584 positions. None followed the same branch to tick 560. Count 117 strict losses and 115 gains, not just the net loss of two; do not label the three later reply changes as disagreement on identical images.
 
+**Can a bad answer reach the robot unchanged?** In the [live tabletop qualification](../experiments/shared/codex-321-rua-tabletop-live/README.md), the host delivered all 48 blocks and preserved all eight deliberately incorrect second destinations. All 16 continuous paths and verdicts matched a separately sealed reference. These were scripted answers, not an agent score.
+
 **Separate return integrity from recovery quality.** [Named skills at two live returns](../experiments/shared/codex-309-rua-named-skills/README.md#transfer-every-delivery-was-retried) returned 1,751/1,751 issued blocks on time. Yet the supervisor retried all 291 correct and all 291 wrong initial deliveries. Recovering 113/113 demonstrated opportunities does not establish selective recovery. Of 279 lost action witnesses against waiting with the same second destination, 163 still finished strictly. The separate incomplete development run has no full score.
 
 **Check an actual two-return run.** [Live 8B result and independent recount](../experiments/shared/codex-300-rua-live-split/README.md): 583/584 second destinations correct but 0/113 recoverable errors repaired. One tied reply stopped the episode; all 584 positions remain in the denominator. [Use the same interface with your worker](../experiments/shared/codex-301-rua-live-entry/README.md).
