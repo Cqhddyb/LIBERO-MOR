@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+[One-page report for new participants](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
+
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.
 
 **Separate a successful pair from a necessary switch.** [Matched skill controls](../experiments/shared/codex-313-rua-required-switch/README.md) identified 44 same-instruction pairs where only waiting on a correct delivery and retrying a wrong delivery could pass strictly at the requested second route. Both participants achieved 0/44 despite correct second routes on all 44 pairs. Retain all 292 pairs for the unconditional task rate.

@@ -1,10 +1,24 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
-**New participant?** [Read a single live diagnostic card / 双交还诊断卡](../experiments/shared/codex-312-rua-live-card/README.md) with `python -B -I -S scripts/vla_diag_rua_live_card.py --example --text`. It checks two existing host self-tests without loading a model. For a completed 301 or 305 run, replace `--example` with `--ledger "$OUT/ledger.json" --plan "$PLAN"`. Omit `--text` for JSON.
+## Start here / 从一份报告开始
 
-**Did the supervisor use feedback?** [Check pairs that require switching / 必须切换动作的配对检验](../experiments/shared/codex-313-rua-required-switch/README.md) with `python -B -I -S scripts/vla_diag_rua_switch_test.py --ledger "$OUT/ledger.json" --plan "$PLAN" --text`. The same two endpoints can sometimes be solved by always retrying. Use the measured controls to distinguish those pairs.
+[View the one-page worked example / 查看真实评测报告](../experiments/shared/codex-314-rua-live-report/README.md). One command rechecks a complete 584-position transfer run with the recorded supervisor, no model download, simulator or GPU:
 
-**Compare two completed runs.** [Matched outcome audit / 逐局配对](../experiments/shared/codex-311-rua-live-interface-pairs/README.md): 279 vs 277 strict successes hid 232 changes on 584 matched positions. Reproduce with `python -B -I -S experiments/shared/codex-311-rua-live-interface-pairs/audit311.py verify`, or supply two original ledgers and their frozen plan digests.
+```sh
+python -B -I -S scripts/vla_diag_rua_live_report.py --example --verify experiments/shared/codex-314-rua-live-report/example
+```
+
+| Goal | Entry point |
+|---|---|
+| Check the host without scoring a model | [Two self-tests](../experiments/shared/codex-312-rua-live-card/README.md): `python -B -I -S scripts/vla_diag_rua_live_card.py --example --text` |
+| Run a new upper controller | [Live host](../experiments/shared/codex-305-rua-live-camera/README.md) and [named-skill adapter](../experiments/shared/codex-309-rua-named-skills/README.md#try-an-external-supervisor). Record the trusted plan digest before the run. |
+| Get the report for one complete run | `python -B -I -S scripts/vla_diag_rua_live_report.py --ledger "$OUT/ledger.json" --plan "$PLAN" --out my-report` writes a page and JSON to a **new** directory. |
+| Check if feedback was necessary | [Required-switch test](../experiments/shared/codex-313-rua-required-switch/README.md): first choices, second routes and physical finishes use the same precomputed opportunity sets. |
+| Compare two completed runs | [Matched outcomes](../experiments/shared/codex-311-rua-live-interface-pairs/README.md): 279 vs 277 strict successes hid 232 flips on 584 matched positions. |
+
+A host self-test is not a model result. The controlled two-return task is not a free-form tool-agent ranking. [Check fairness and timing](vla_diag_rua_fairness.md) before comparing participants.
+
+## Live decisions and physical controls
 
 **Prefer named skills to booleans?** [Run or audit a `wait`/`retry`, then `tray`/`basket` supervisor](../experiments/shared/codex-309-rua-named-skills/README.md). Try `python -B -I -S experiments/shared/codex-309-rua-named-skills/adapter309.py demo`. The supervisor only receives the current images and instruction. The host retains the same fixed skills and 280-tick grants. [Transfer result](../experiments/shared/codex-309-rua-named-skills/README.md#transfer-every-delivery-was-retried): 584/584 retries, 277 strict finishes, 113 witnessed finishes. Count needless interventions alongside rescues.
 
