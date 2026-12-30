@@ -1,6 +1,6 @@
 # A placement can pass when the gripper carries the container
 
-[Registration](../2026-12-30-codex-294-rua-receiver-motion.md) · [Why the two checks differ](../2026-12-30-codex-293-rua-split-repair.md) · [Try your evaluator / 自有日志接入](portable.md) · [Development archive digest](dev_archive.json)
+[Registration](../2026-12-30-codex-294-rua-receiver-motion.md) · [Why the two checks differ](../2026-12-30-codex-293-rua-split-repair.md) · [Try your evaluator / 自有日志接入](portable.md) · [Development archive digest](dev_archive_v2.json)
 
 ## Development: what actually moved?
 
@@ -20,7 +20,7 @@ This is a finding about a **fixed privileged controller with one object combinat
 ```sh
 D=experiments/shared/codex-294-rua-receiver-motion
 python -B -I -S "$D/receiver.py" verify
-python -B -I -S "$D/bundle294.py" RUA-Receiver-Motion-294-Dev.zip
+python -B -I -S "$D/bundle294.py" RUA-Receiver-Motion-294-Dev-v2.zip
 ```
 
 No GPU, simulator or third-party dependencies. The archive is self-contained. After extraction use `python -B -I -S receiver.py example` and `measure` as in the [guide](portable.md). Report target transport, container transport, co-transport and final task success separately. Public files contain threshold events and summaries, not raw poses. The host is responsible for its contact and pose measurements; verifying a public digest does not re-run the private physics.

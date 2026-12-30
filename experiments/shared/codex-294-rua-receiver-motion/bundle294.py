@@ -24,6 +24,7 @@ def files(transfer):
                HERE.parent/'codex-288-rua-handback-window':['prefixes.json.gz'],
                HERE.parent/'codex-285-rua-physical-tools':['pilot.json.gz']}
     if transfer:
+        sources[HERE.parent/'codex-282-rua-square-swap'] = ['card.json']
         for path,names in sources.items():
             if 'pilot.json.gz' in names:
                 names.append('rest.json.gz')
@@ -71,7 +72,7 @@ def build(path,transfer):
         run(*verify,ok=False)
     raw = path.read_bytes()
     result = dict(files=len(parts),bytes=len(raw),sha256=sha256(raw).hexdigest(),transfer=transfer)
-    proof = HERE/('archive.json' if transfer else 'dev_archive.json')
+    proof = HERE/('archive.json' if transfer else 'dev_archive_v2.json')
     if proof.exists():
         need(json.loads(proof.read_bytes())==result,'archive digest mismatch')
     return result
