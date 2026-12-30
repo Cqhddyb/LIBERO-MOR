@@ -1,0 +1,139 @@
+{
+  "full": null,
+  "pilot": {
+    "branches": 8,
+    "model_calls": 0,
+    "online_latency": null,
+    "opposite_directions": {
+      "220": {
+        "n": 4,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      },
+      "260": {
+        "n": 4,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      },
+      "280": {
+        "n": 4,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      }
+    },
+    "protocol": "atlas-tabletop-handoff-rgb-v1",
+    "receipts": "66266eb025aa3f57d0e0e4968d7d05ece5a0e2d50402a747560c8658b728bf1f",
+    "repeated_dual_reads": 24,
+    "resets": 4,
+    "score": null,
+    "verified_ticks_per_pass": 4480,
+    "versus_handback": {
+      "220": {
+        "age_ms": 3000,
+        "all": {
+          "agentview": {
+            "abs_sum": 15120336,
+            "changed": 83740,
+            "pixels": 524288
+          },
+          "n": 8,
+          "robot0_eye_in_hand": {
+            "abs_sum": 46684538,
+            "changed": 483657,
+            "pixels": 524288
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "changed_label": {
+          "agentview": {
+            "abs_sum": 15120336,
+            "changed": 83740,
+            "pixels": 524288
+          },
+          "n": 8,
+          "robot0_eye_in_hand": {
+            "abs_sum": 46684538,
+            "changed": 483657,
+            "pixels": 524288
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "same_label": {
+          "agentview": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "n": 0,
+          "robot0_eye_in_hand": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        }
+      },
+      "260": {
+        "age_ms": 1000,
+        "all": {
+          "agentview": {
+            "abs_sum": 202590,
+            "changed": 11229,
+            "pixels": 524288
+          },
+          "n": 8,
+          "robot0_eye_in_hand": {
+            "abs_sum": 756805,
+            "changed": 102358,
+            "pixels": 524288
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "changed_label": {
+          "agentview": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "n": 0,
+          "robot0_eye_in_hand": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "same_label": {
+          "agentview": {
+            "abs_sum": 202590,
+            "changed": 11229,
+            "pixels": 524288
+          },
+          "n": 8,
+          "robot0_eye_in_hand": {
+            "abs_sum": 756805,
+            "changed": 102358,
+            "pixels": 524288
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        }
+      }
+    }
+  },
+  "plan": "342d081ba81267c2990c5c0e6560bdd345a617fcc143e6f734eeca44e7c0eaa0"
+}
