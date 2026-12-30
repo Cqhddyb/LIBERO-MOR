@@ -4,6 +4,8 @@
 
 **What does a no-retry decision mean?** [Rebuild a controlled first placement, not a canned final answer](../experiments/shared/codex-301-rua-live-entry/README.md). Hold the language fixed across two first attempts. After 280 ticks check whether the first object is actually in the requested container; after 560 ticks supply fresh images and ask about the second. Report whether a retry would have helped at the *same second destination*, not just whether the final score beat the original plan. An explicit refusal spends its budget and stays in the denominator. A timeout with a delivery in doubt is not a valid scored trial.
 
+**Did an always-hold agent produce identical scores?** [Compare raw retry preferences on crossed placement and language pairs](../experiments/shared/codex-304-rua-paired-readout/README.md). On 190/290 resolved same-instruction pairs the preference for retry was lower on the wrong placement. Do not infer constant scores from constant actions or change the threshold after seeing outcomes. A worker without comparable scores can still report paired behavior.
+
 ## What to check before attributing a gain to an agent
 
 Keep the initial state, user intent, skill weights, decision boundaries, observation permissions, judge and clocks fixed. Change one interface rule at a time. For a planned interaction, include each single change as well as the joint change. Report individual wins **and** losses on the same requests. Use the checks below to decide what evidence is missing, not as a score for the host.

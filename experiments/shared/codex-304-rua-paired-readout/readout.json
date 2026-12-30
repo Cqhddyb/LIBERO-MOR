@@ -1,0 +1,96 @@
+{
+  "dev": {
+    "crossed_gap": {
+      "median": -1.0,
+      "n": 3,
+      "negative": 3,
+      "positive": 0,
+      "tied": 0
+    },
+    "crossed_resets": 3,
+    "fixed_frames": {
+      "both_actions_correct": 0,
+      "delta": {
+        "median": 0.25,
+        "n": 7,
+        "negative": 3,
+        "positive": 4,
+        "tied": 0
+      },
+      "eligible": 7,
+      "eligible_resets": 3,
+      "pairs": 8,
+      "positive_twice": 0,
+      "same_state": 0,
+      "unresolved": 1
+    },
+    "fixed_instruction": {
+      "both_actions_correct": 0,
+      "delta": {
+        "median": -0.5,
+        "n": 6,
+        "negative": 3,
+        "positive": 3,
+        "tied": 0
+      },
+      "eligible": 6,
+      "eligible_resets": 3,
+      "pairs": 8,
+      "positive_twice": 0,
+      "same_state": 0,
+      "unresolved": 2
+    },
+    "inputs": "ca5ad9b8f995bce0d5d5fcadad4d5e3cafefc5c7db1ec7a8d0002c3be27fdb9f",
+    "parent": "3c9b0470a60b6895871647b6d8888cff8098a6cc4decb28d3eed8f9517da892c",
+    "positions": 16,
+    "readout_available": true,
+    "resets": 4
+  },
+  "transfer": {
+    "crossed_gap": {
+      "median": -1.0,
+      "n": 145,
+      "negative": 131,
+      "positive": 6,
+      "tied": 8
+    },
+    "crossed_resets": 145,
+    "fixed_frames": {
+      "both_actions_correct": 0,
+      "delta": {
+        "median": -0.75,
+        "n": 291,
+        "negative": 158,
+        "positive": 122,
+        "tied": 11
+      },
+      "eligible": 291,
+      "eligible_resets": 145,
+      "pairs": 292,
+      "positive_twice": 0,
+      "same_state": 0,
+      "unresolved": 1
+    },
+    "fixed_instruction": {
+      "both_actions_correct": 0,
+      "delta": {
+        "median": -0.5,
+        "n": 290,
+        "negative": 190,
+        "positive": 62,
+        "tied": 38
+      },
+      "eligible": 290,
+      "eligible_resets": 145,
+      "pairs": 292,
+      "positive_twice": 1,
+      "same_state": 0,
+      "unresolved": 2
+    },
+    "inputs": "105a1f5bcaee12c1bb6cb27c8f79204de57795fb556d8d593e2bd8d9ea4650e3",
+    "parent": "b37f035164a350fdd2366018b4e90e8e613dbe4d235945f0043fbeac67908276",
+    "positions": 584,
+    "readout_available": true,
+    "resets": 146
+  }
+}
