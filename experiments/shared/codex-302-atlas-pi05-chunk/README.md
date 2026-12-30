@@ -12,6 +12,8 @@ Python 3.10+ from the repository root; the trial preview uses only the standard 
 D=experiments/shared/codex-302-atlas-pi05-chunk
 python -B -I -S "$D/entry302.py"
 python -B -I -S "$D/optical302.py" read "$D/optical.json"
+python -B -I -S "$D/paired302.py" pair plan
+python -B -I -S "$D/paired302.py" rest plan
 python -B -I "$D/transport302.py"
 python -B -I "$D/gate302.py" --read
 python -B -I -m unittest discover -s "$D"
@@ -27,6 +29,20 @@ python -B -I -m unittest discover -s "$D"
 **12/12 input checks passed before inference**, on six matched starts in two language directions each. The [native input gate](optical302.py) recorded 360 reset ticks and 24 directly rendered RGB views. It read the existing observation cache before and after direct rendering, without forcing a refresh. Both reads used the real client encoder with the original instruction, ordered front and wrist images, and no state channel. In each of six pairs, reversing the instruction preserved the reset trace and both image digests but changed the packet. [Public commitments](optical.json) have canonical SHA-256 `7b12a071c3c7db5497c3128959c19cecbb0d45e490c72b386801ada950b8a09f`.
 
 This is a separate hardware-rendered input qualification. It does not use the software-rendered supervision images. The offline command checks the stored commitments against the published kit, not the raw image bytes; byte comparison ran on the simulation host. No packet was sent to a policy here. A live evaluation must match the actual first packet again, verify every later action and independently replay the trajectory. Neither this camera check nor the earlier model qualification spends or fills a policy trial.
+
+## Split a simulation host from the worker without changing the inputs
+
+The [simulator](host302.py) and [ordered bridge](paired302.py) have passed local fixture tests and static deployment checks. **No physical policy ticket has been issued.** `pair` covers the first two opposing requests and `rest` is the disjoint remainder of the 12, not the 398 requests outside this pilot. These plan digests do not authorize execution.
+
+| Phase | Ordered positions | Plan SHA-256 |
+|---|---|---|
+| `pair` | 0–1 | `f6b16bfdec2930d5dfe18641347a0ad1e1f5d3de19f54258b958c28ba5d523a1` |
+| `rest` | 2–11 | `31d659f78e08b79d1093a806375fedbc531896979b612dcc74009db604455623` |
+
+1. Use separate trusted environments for physics and policy. The operator provides authenticated duplex binary pipes to `paired302.bridge`, a checked reference kit, a release, device admission, process timeouts and an external spent-key registry. The scripts do not open network listeners or enforce global uniqueness. Keep worker logs off stdout. Never use a public endpoint for observations.
+2. The worker exposes only the standard observation-to-action protocol. The bridge validates the exact reset or instruction header before forwarding the two raw RGB arrays. It checks three synthetic warm-up commands against existing anchors, then admits one request at a time. On every new task, check the first actual request against the pre-policy qualification before passing it to the model. No privileged task or simulator fields are transmitted.
+3. Record a digest of each packet, the combined executed command bytes and worker-reported service durations. The trusted host checks queue exhaustion and replays the real actions in a separate CPU process without querying the policy again. `verify` compares the host receipts and the relay log and recomputes event and clock checks. Total host blocking includes transport, serialization and queueing, so it is not interchangeable with worker time or the difference between simulation and wall time.
+4. Stop on a missing, late, mismatched or extra packet. A partial or uncertain launch is not a reason to issue the same key again. Confirm both directions and both independent replays before authorizing any remaining positions. Keep physical qualification separate from success on the whole panel.
 
 ## Bring the trained policy
 
