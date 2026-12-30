@@ -8,6 +8,8 @@
 python -B -I -S scripts/vla_diag_rua_tabletop_audit.py controls --verify experiments/shared/codex-328-rua-tabletop-audit/controls.json
 ```
 
+[Verify a real 2B supervisor](../experiments/shared/codex-329-rua-tabletop-small-peer/README.md). It finished 4/16 positions. In all four, both first answers were wrong but comparing them gave the right action. The receipt reader distinguishes that pattern from two correct answers.
+
 **Check a new host first / 接入前先验控制权交还**: [test a refusal at either decision point](../experiments/shared/codex-326-rua-return-smoke/README.md). Run `python -B -I -S scripts/vla_diag_rua_return_smoke.py exercise` for a synthetic dialogue or verify the 16 recorded physical stops offline. This does not qualify a model.
 
 [View the one-page worked example / 查看真实评测报告](../experiments/shared/codex-314-rua-live-report/README.md). One command rechecks a complete 584-position transfer run with the recorded supervisor, no model download, simulator or GPU:
