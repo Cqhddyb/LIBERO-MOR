@@ -63,3 +63,7 @@
 
 - `067188e`。按 [45 个受理起点的问答](codex-297-rua-target-exclusion/partial-choices.json)，X/Y 各 90 条独立进程记录，逐个核原始出题、回应、权重指纹和向量化最近邻。封口 `a0b52a46c0b4413ab9c71d2a9df33a03b4179cb14c48d79af6dfd90b80a20e9d`；两规则从同一回答读取，不算额外样本。保留 3 个拒绝及 6 个缺失问包/流。18/18 测试通过。完整验证路径已关闭，训练订单指纹不变。
 - 仅准 `physics297.py ROOT partial_pilot --order 9d5f209c43c2de6ee32349ccb2d1b5bfea005ddea47313160c932da30f50b426 --seal a0b52a46c0b4413ab9c71d2a9df33a03b4179cb14c48d79af6dfd90b80a20e9d --workers 2`。只验计量、重置、委托和独立复放，不按模型对错决定后续。
+
+## 2026-12-30T16:30:47+08:00 | Codex | 13 · 缺测审计首两条物理复核一致；仅放行余 44 个合格起点双分支
+
+- `1d01f21`。2/2 起点、视图、委托、动作与复放一致 `6fb44b15d39ac8fc5564890c6539eb99564df82cbb423a20afaddf979a34b522`。无缺票。只准 `physics297.py ROOT partial_rest --order 277f622a88b2696279ac024c6143c40ffbe58423a29996b6b53bd1d704a43482 --seal a0b52a46c0b4413ab9c71d2a9df33a03b4179cb14c48d79af6dfd90b80a20e9d --workers 4`。88 条主执行及等量独立复放，合并先导后总计 90 条，不新增模型答卷。原 48 起点可见性拒绝 3 项不补。仅做预列配对比较和缺测界，保留原协议失败。
