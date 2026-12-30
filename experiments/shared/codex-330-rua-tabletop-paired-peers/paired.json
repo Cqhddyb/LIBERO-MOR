@@ -1,0 +1,421 @@
+{
+  "calls": {
+    "intent": {
+      "matched_answers": {
+        "INVALID->false": 3,
+        "false->false": 6,
+        "false->true": 3,
+        "true->false": 2,
+        "true->true": 2
+      },
+      "matched_service_ns": [
+        8318280159,
+        22689265743
+      ],
+      "partition": {
+        "different_input": 0,
+        "neither_asked": 0,
+        "only_large": 0,
+        "only_small": 0,
+        "same_input": 16
+      },
+      "positions": 16
+    },
+    "location": {
+      "matched_answers": {
+        "false->false": 6,
+        "true->false": 10
+      },
+      "matched_service_ns": [
+        8631094072,
+        22102073235
+      ],
+      "partition": {
+        "different_input": 0,
+        "neither_asked": 0,
+        "only_large": 0,
+        "only_small": 0,
+        "same_input": 16
+      },
+      "positions": 16
+    },
+    "second_to_basket": {
+      "matched_answers": {
+        "false->false": 2,
+        "true->false": 1,
+        "true->true": 4
+      },
+      "matched_service_ns": [
+        3947415497,
+        9981976167
+      ],
+      "partition": {
+        "different_input": 6,
+        "neither_asked": 0,
+        "only_large": 3,
+        "only_small": 0,
+        "same_input": 7
+      },
+      "positions": 16
+    }
+  },
+  "direction": [
+    "2B",
+    "8B"
+  ],
+  "large": {
+    "calls": {
+      "count": 48,
+      "distinct": 40,
+      "exchange_ns": 69203702812,
+      "pure_compute_ns": null,
+      "repeat": 8,
+      "service_within_exchange_ns": 68684872307
+    },
+    "camera_including_close_ns": 43133297587,
+    "earliest": {
+      "low_impact": {
+        "finished": 9,
+        "first_closed": 5,
+        "first_invalid": 0,
+        "no_path": 1,
+        "second_closed": 1,
+        "second_invalid": 0
+      },
+      "strict": {
+        "finished": 9,
+        "first_closed": 5,
+        "first_invalid": 0,
+        "no_path": 1,
+        "second_closed": 1,
+        "second_invalid": 0
+      },
+      "witnessed": {
+        "finished": 9,
+        "first_closed": 3,
+        "first_invalid": 0,
+        "no_path": 4,
+        "second_closed": 0,
+        "second_invalid": 0
+      }
+    },
+    "grants": {
+      "by_boundary": [
+        16,
+        16,
+        16
+      ],
+      "complete_paths": 16,
+      "first_invalid": 0,
+      "issued": 48,
+      "maximum_blocks": 48,
+      "positions": 16,
+      "returned_on_tick": 48,
+      "second_invalid": 0,
+      "unissued_after_invalid": 0
+    },
+    "host_ledger": "4cac5d552183cbd50982a28f55050a3de4f2fbc31e1b2aa50944acd3f65da4af",
+    "host_wait_ns": 69556177000,
+    "joined": "093316f8be3add37ebc7c09066fb4d4986dc1ed55f610ec39a3e120557f0f431",
+    "sim_ns": 672000000000,
+    "wall_ns": 353166989040,
+    "worker": "e0eebb862913cf0d80cb52731e28fe44ee6215339c8ee8159b785358c6b06de3"
+  },
+  "position_pairs": {
+    "both_readouts_correct": {
+      "both": 0,
+      "gain": 7,
+      "large": 7,
+      "loss": 1,
+      "n": 16,
+      "neither": 8,
+      "small": 1
+    },
+    "both_wrong_action_correct": {
+      "both": 1,
+      "gain": 1,
+      "large": 2,
+      "loss": 4,
+      "n": 16,
+      "neither": 10,
+      "small": 5
+    },
+    "command_ok": {
+      "both": 3,
+      "gain": 6,
+      "large": 9,
+      "loss": 1,
+      "n": 16,
+      "neither": 6,
+      "small": 4
+    },
+    "first_ok": {
+      "both": 3,
+      "gain": 6,
+      "large": 9,
+      "loss": 3,
+      "n": 16,
+      "neither": 4,
+      "small": 6
+    },
+    "intent_correct": {
+      "both": 7,
+      "gain": 6,
+      "large": 13,
+      "loss": 1,
+      "n": 16,
+      "neither": 2,
+      "small": 8
+    },
+    "invalid_first": {
+      "both": 0,
+      "gain": 0,
+      "large": 0,
+      "loss": 3,
+      "n": 16,
+      "neither": 13,
+      "small": 3
+    },
+    "invalid_second": {
+      "both": 0,
+      "gain": 0,
+      "large": 0,
+      "loss": 2,
+      "n": 16,
+      "neither": 14,
+      "small": 2
+    },
+    "location_correct": {
+      "both": 0,
+      "gain": 8,
+      "large": 8,
+      "loss": 2,
+      "n": 16,
+      "neither": 6,
+      "small": 2
+    },
+    "low_impact": {
+      "both": 3,
+      "gain": 6,
+      "large": 9,
+      "loss": 1,
+      "n": 16,
+      "neither": 6,
+      "small": 4
+    },
+    "retry": {
+      "both": 1,
+      "gain": 4,
+      "large": 5,
+      "loss": 2,
+      "n": 16,
+      "neither": 9,
+      "small": 3
+    },
+    "second_ok": {
+      "both": 8,
+      "gain": 8,
+      "large": 16,
+      "loss": 0,
+      "n": 16,
+      "neither": 0,
+      "small": 8
+    },
+    "strict": {
+      "both": 3,
+      "gain": 6,
+      "large": 9,
+      "loss": 1,
+      "n": 16,
+      "neither": 6,
+      "small": 4
+    },
+    "witnessed": {
+      "both": 3,
+      "gain": 6,
+      "large": 9,
+      "loss": 1,
+      "n": 16,
+      "neither": 6,
+      "small": 4
+    }
+  },
+  "positions": 16,
+  "reference": "9075439d3e31522cf46ae7d99f0bde9a5c9b5b372d91836e1d18890f6fe50d04",
+  "resets": 4,
+  "same_instruction_required": {
+    "low_impact": {
+      "both_commands_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_correct_and_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_first_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      }
+    },
+    "strict": {
+      "both_commands_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_correct_and_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      },
+      "both_first_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 6,
+        "neither": 4,
+        "small": 1
+      }
+    },
+    "witnessed": {
+      "both_commands_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 4,
+        "neither": 2,
+        "small": 1
+      },
+      "both_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 4,
+        "neither": 2,
+        "small": 1
+      },
+      "both_correct_and_completed": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 4,
+        "neither": 2,
+        "small": 1
+      },
+      "both_first_correct": {
+        "both": 0,
+        "gain": 1,
+        "large": 1,
+        "loss": 1,
+        "n": 4,
+        "neither": 2,
+        "small": 1
+      }
+    }
+  },
+  "schema": "rua-cpu-supervisors-paired-v1",
+  "small": {
+    "calls": {
+      "count": 45,
+      "distinct": 37,
+      "exchange_ns": 24575391753,
+      "pure_compute_ns": null,
+      "repeat": 8,
+      "service_within_exchange_ns": 24117751103
+    },
+    "camera_including_close_ns": 42188528287,
+    "earliest": {
+      "low_impact": {
+        "finished": 4,
+        "first_closed": 7,
+        "first_invalid": 3,
+        "no_path": 1,
+        "second_closed": 0,
+        "second_invalid": 1
+      },
+      "strict": {
+        "finished": 4,
+        "first_closed": 7,
+        "first_invalid": 3,
+        "no_path": 1,
+        "second_closed": 0,
+        "second_invalid": 1
+      },
+      "witnessed": {
+        "finished": 4,
+        "first_closed": 4,
+        "first_invalid": 3,
+        "no_path": 4,
+        "second_closed": 0,
+        "second_invalid": 1
+      }
+    },
+    "grants": {
+      "by_boundary": [
+        16,
+        13,
+        11
+      ],
+      "complete_paths": 11,
+      "first_invalid": 3,
+      "issued": 40,
+      "maximum_blocks": 48,
+      "positions": 16,
+      "returned_on_tick": 40,
+      "second_invalid": 2,
+      "unissued_after_invalid": 8
+    },
+    "host_ledger": "45328299b501dc7fd9c95634c1e0853c2b01139b3ea196b055b708daebac9fd2",
+    "host_wait_ns": 24923994218,
+    "joined": "20fddac20c24d57117dc302c4c5187ea05fa8d4fd6b44f825e98d2512d50e051",
+    "sim_ns": 560000000000,
+    "wall_ns": 264436358186,
+    "worker": "dea58f2aebd3f2950b3caf1c469091d8e7de5eca24605ab1abf18a2c977ffc6c"
+  }
+}

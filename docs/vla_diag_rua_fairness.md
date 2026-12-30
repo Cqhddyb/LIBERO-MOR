@@ -2,6 +2,8 @@
 
 [Reproduce all four-table controls or audit your pilot](../experiments/shared/codex-328-rua-tabletop-audit/README.md) · [Earlier transfer panel](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
 
+**Compare questions separately from sessions.** In the [paired CPU pilots](../experiments/shared/codex-330-rua-tabletop-paired-peers/README.md), the first inputs matched throughout. Only 7/16 second requests had identical packets and tokens; six saw different images and three were 8B only. All 16 starts still count for completion. Check the distribution of reported bins and the overlap of two wrong readings with successful commands, not just aggregate location accuracy.
+
 **Check both issued and unissued actions.** In the [physical abstention test](../experiments/shared/codex-326-rua-return-smoke/README.md), the host returned 24/24 blocks on time, issued none of the other 24 and kept all 16 positions. A refusal is not a timeout. Count only executed ticks and do not assign a terminal verdict to a truncated path. The test has no participant score.
 
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.

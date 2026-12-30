@@ -8,6 +8,8 @@
 python -B -I -S scripts/vla_diag_rua_tabletop_audit.py controls --verify experiments/shared/codex-328-rua-tabletop-audit/controls.json
 ```
 
+**[Compare two real supervisors / 两个真实上层的配对诊断卡](../experiments/shared/codex-330-rua-tabletop-paired-peers/README.md)**: 2B → 8B strict finishes rose from 4 to 9 of 16. Both passed only 1/6 required same-instruction switches, on different pairs. The 8B supervisor reported the wooden tray on every location call. Four resets, one object pair, not a transfer score.
+
 [Verify a real 2B supervisor](../experiments/shared/codex-329-rua-tabletop-small-peer/README.md). It finished 4/16 positions. In all four, both first answers were wrong but comparing them gave the right action. The receipt reader distinguishes that pattern from two correct answers.
 
 **Check a new host first / 接入前先验控制权交还**: [test a refusal at either decision point](../experiments/shared/codex-326-rua-return-smoke/README.md). Run `python -B -I -S scripts/vla_diag_rua_return_smoke.py exercise` for a synthetic dialogue or verify the 16 recorded physical stops offline. This does not qualify a model.
