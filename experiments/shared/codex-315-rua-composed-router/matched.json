@@ -1,0 +1,1670 @@
+{
+  "dev": {
+    "composition_errors": {
+      "direct": {
+        "both_correct": 8,
+        "both_wrong": 2,
+        "intent_wrong": 0,
+        "invalid": 1,
+        "location_wrong": 3,
+        "unknown": 2
+      },
+      "reverse": {
+        "both_correct": 12,
+        "both_wrong": 0,
+        "intent_wrong": 0,
+        "invalid": 0,
+        "location_wrong": 2,
+        "unknown": 2
+      }
+    },
+    "controls": "b172d5bea20adef8d0b66e419f95e10b70411b794085ccd0caeed5638a51d0e0",
+    "frames": 8,
+    "inputs": {
+      "controls": "e85059830bc277602f773d459cfca5f0773b2a3d04431f9fdfa152dc3d2a420e",
+      "questions": "c11f5a8cce014c8bf8c3f7eecbb68cb963b67cf92c6433a751828d7fea3af599",
+      "receipt": "8ad93dacdb3b8c5dcdb6e1c8c4a6a1cd5e177d5fe1c9149f7b2d11264c65cdc8"
+    },
+    "live_score": null,
+    "new_actions": 0,
+    "new_model_calls": 0,
+    "positions": 16,
+    "prescribed_second_route": true,
+    "rules": {
+      "composed": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 1,
+              "retry": 0
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 0,
+              "retry": 1
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 1
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 0,
+              "retry": 1
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 0,
+              "retry": 4
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 0,
+              "retry": 6
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 2,
+              "direct": {
+                "correct_switch": 3,
+                "invalid_pair": 1,
+                "matched_both": 3,
+                "rate": 0.5,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 5
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 5,
+                "invalid_pair": 0,
+                "matched_both": 5,
+                "rate": 0.8333333333333334,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 5
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 1,
+              "direct": {
+                "correct_switch": 2,
+                "invalid_pair": 1,
+                "matched_both": 2,
+                "rate": 0.3333333333333333,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 5
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 4,
+                "invalid_pair": 0,
+                "matched_both": 4,
+                "rate": 0.6666666666666666,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 5
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 3,
+                "hold_baseline": 6,
+                "invalid": 1,
+                "lost_to_retry": 0,
+                "lost_to_tie": 1,
+                "matched": 8,
+                "net": 2,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 3,
+                "retry": 5
+              },
+              "reverse": {
+                "gain": 5,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 1,
+                "lost_to_tie": 0,
+                "matched": 10,
+                "net": 4,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 5,
+                "retry": 8
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 2,
+              "direct": {
+                "correct_switch": 3,
+                "invalid_pair": 1,
+                "matched_both": 3,
+                "rate": 0.5,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 5
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 5,
+                "invalid_pair": 0,
+                "matched_both": 5,
+                "rate": 0.8333333333333334,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 5
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 1,
+              "direct": {
+                "correct_switch": 2,
+                "invalid_pair": 1,
+                "matched_both": 2,
+                "rate": 0.3333333333333333,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 5
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 4,
+                "invalid_pair": 0,
+                "matched_both": 4,
+                "rate": 0.6666666666666666,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 5
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 3,
+                "hold_baseline": 6,
+                "invalid": 1,
+                "lost_to_retry": 0,
+                "lost_to_tie": 1,
+                "matched": 8,
+                "net": 2,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 3,
+                "retry": 5
+              },
+              "reverse": {
+                "gain": 5,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 1,
+                "lost_to_tie": 0,
+                "matched": 10,
+                "net": 4,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 5,
+                "retry": 8
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 2,
+              "direct": {
+                "correct_switch": 3,
+                "invalid_pair": 0,
+                "matched_both": 3,
+                "rate": 1.0,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 3
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 2,
+                "invalid_pair": 0,
+                "matched_both": 2,
+                "rate": 0.6666666666666666,
+                "retry_on_wrong": 2,
+                "wait_on_ready": 2
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 1,
+              "direct": {
+                "correct_switch": 2,
+                "invalid_pair": 1,
+                "matched_both": 2,
+                "rate": 0.6666666666666666,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 2
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 2,
+                "invalid_pair": 0,
+                "matched_both": 2,
+                "rate": 0.6666666666666666,
+                "retry_on_wrong": 2,
+                "wait_on_ready": 3
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 3,
+                "hold_baseline": 6,
+                "invalid": 1,
+                "lost_to_retry": 0,
+                "lost_to_tie": 1,
+                "matched": 8,
+                "net": 2,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 3,
+                "retry": 5
+              },
+              "reverse": {
+                "gain": 2,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 1,
+                "lost_to_tie": 0,
+                "matched": 7,
+                "net": 1,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 2,
+                "retry": 8
+              }
+            }
+          }
+        }
+      },
+      "mismatch": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 0,
+              "retry": 7
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 1
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 0,
+              "retry": 2
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 0,
+              "retry": 2
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 0,
+              "retry": 7
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.16666666666666666,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 6,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.16666666666666666,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 6,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 1,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 7,
+                "net": 1,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 1,
+                "retry": 3
+              },
+              "reverse": {
+                "gain": 6,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 6,
+                "net": 0,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 6,
+                "retry": 16
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.16666666666666666,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 6,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.16666666666666666,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 6,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 1,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 7,
+                "net": 1,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 1,
+                "retry": 3
+              },
+              "reverse": {
+                "gain": 6,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 6,
+                "net": 0,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 6,
+                "retry": 16
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.3333333333333333,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 3
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 1,
+                "invalid_pair": 0,
+                "matched_both": 1,
+                "rate": 0.3333333333333333,
+                "retry_on_wrong": 1,
+                "wait_on_ready": 3
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 1,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 7,
+                "net": 1,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 1,
+                "retry": 3
+              },
+              "reverse": {
+                "gain": 3,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 3,
+                "net": -3,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 3,
+                "retry": 16
+              }
+            }
+          }
+        }
+      },
+      "retry": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 1,
+              "retry": 6
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 1,
+              "retry": 1
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 7,
+            "reverse": {
+              "invalid": 0,
+              "retry": 6
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 6,
+                "net": 0,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 5,
+                "hold_baseline": 6,
+                "invalid": 2,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 5,
+                "net": -1,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 5,
+                "retry": 13
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 6
+              },
+              "pairs": 8,
+              "required": 6,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 6,
+                "net": 0,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 5,
+                "hold_baseline": 6,
+                "invalid": 2,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 5,
+                "net": -1,
+                "opportunities": 6,
+                "positions": 16,
+                "rescued": 5,
+                "retry": 13
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 3
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 0
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 3
+              },
+              "pairs": 8,
+              "required": 3,
+              "reverse": {
+                "correct_switch": 0,
+                "invalid_pair": 0,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 3,
+                "wait_on_ready": 0
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 6,
+                "invalid": 0,
+                "lost_to_retry": 0,
+                "lost_to_tie": 0,
+                "matched": 6,
+                "net": 0,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 3,
+                "hold_baseline": 6,
+                "invalid": 2,
+                "lost_to_retry": 6,
+                "lost_to_tie": 0,
+                "matched": 3,
+                "net": -3,
+                "opportunities": 3,
+                "positions": 16,
+                "rescued": 3,
+                "retry": 13
+              }
+            }
+          }
+        }
+      }
+    },
+    "schema": "rua-offline-composed-first-choice-v1",
+    "scope": "dev"
+  },
+  "transfer": {
+    "composition_errors": {
+      "direct": {
+        "both_correct": 325,
+        "both_wrong": 9,
+        "intent_wrong": 3,
+        "invalid": 3,
+        "location_wrong": 242,
+        "unknown": 2
+      },
+      "reverse": {
+        "both_correct": 394,
+        "both_wrong": 1,
+        "intent_wrong": 0,
+        "invalid": 2,
+        "location_wrong": 185,
+        "unknown": 2
+      }
+    },
+    "controls": "cf68021f515745ec87e0539dd001bdb0b0450687b17fe97b033297969913cc50",
+    "frames": 292,
+    "inputs": {
+      "controls": "79497a11ee1718eb2f092a479a28563d814dded44ae77a40585a2182d98abdd5",
+      "questions": "6312077eb5694a1936c15cd8dfaf6c863adb09b73543046d10994333219f553e",
+      "receipt": "fc5336cc64dcacafab0e4ae44734fd733af582c178610794cd01d88d0b77e497"
+    },
+    "live_score": null,
+    "new_actions": 0,
+    "new_model_calls": 0,
+    "positions": 584,
+    "prescribed_second_route": true,
+    "rules": {
+      "composed": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 2,
+              "retry": 116
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 1,
+              "retry": 93
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 1
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 0,
+              "retry": 1
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 1,
+              "retry": 161
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 1,
+              "retry": 198
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 61,
+              "direct": {
+                "correct_switch": 102,
+                "invalid_pair": 1,
+                "matched_both": 102,
+                "rate": 0.9272727272727272,
+                "retry_on_wrong": 102,
+                "wait_on_ready": 106
+              },
+              "pairs": 292,
+              "required": 110,
+              "reverse": {
+                "correct_switch": 67,
+                "invalid_pair": 0,
+                "matched_both": 67,
+                "rate": 0.6090909090909091,
+                "retry_on_wrong": 68,
+                "wait_on_ready": 67
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 33,
+              "direct": {
+                "correct_switch": 33,
+                "invalid_pair": 2,
+                "matched_both": 95,
+                "rate": 0.75,
+                "retry_on_wrong": 36,
+                "wait_on_ready": 40
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 39,
+                "invalid_pair": 0,
+                "matched_both": 64,
+                "rate": 0.8863636363636364,
+                "retry_on_wrong": 41,
+                "wait_on_ready": 42
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 105,
+                "hold_baseline": 279,
+                "invalid": 3,
+                "lost_to_retry": 4,
+                "lost_to_tie": 2,
+                "matched": 378,
+                "net": 99,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 104,
+                "retry": 278
+              },
+              "reverse": {
+                "gain": 70,
+                "hold_baseline": 279,
+                "invalid": 2,
+                "lost_to_retry": 44,
+                "lost_to_tie": 1,
+                "matched": 304,
+                "net": 25,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 70,
+                "retry": 292
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 61,
+              "direct": {
+                "correct_switch": 103,
+                "invalid_pair": 1,
+                "matched_both": 103,
+                "rate": 0.9279279279279279,
+                "retry_on_wrong": 103,
+                "wait_on_ready": 107
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 67,
+                "invalid_pair": 0,
+                "matched_both": 67,
+                "rate": 0.6036036036036037,
+                "retry_on_wrong": 68,
+                "wait_on_ready": 67
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 33,
+              "direct": {
+                "correct_switch": 33,
+                "invalid_pair": 2,
+                "matched_both": 96,
+                "rate": 0.75,
+                "retry_on_wrong": 36,
+                "wait_on_ready": 40
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 39,
+                "invalid_pair": 0,
+                "matched_both": 64,
+                "rate": 0.8863636363636364,
+                "retry_on_wrong": 41,
+                "wait_on_ready": 42
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 106,
+                "hold_baseline": 280,
+                "invalid": 3,
+                "lost_to_retry": 4,
+                "lost_to_tie": 2,
+                "matched": 380,
+                "net": 100,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 105,
+                "retry": 278
+              },
+              "reverse": {
+                "gain": 70,
+                "hold_baseline": 280,
+                "invalid": 2,
+                "lost_to_retry": 45,
+                "lost_to_tie": 1,
+                "matched": 304,
+                "net": 24,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 70,
+                "retry": 292
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 61,
+              "direct": {
+                "correct_switch": 103,
+                "invalid_pair": 1,
+                "matched_both": 103,
+                "rate": 0.9279279279279279,
+                "retry_on_wrong": 103,
+                "wait_on_ready": 107
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 67,
+                "invalid_pair": 0,
+                "matched_both": 67,
+                "rate": 0.6036036036036037,
+                "retry_on_wrong": 68,
+                "wait_on_ready": 67
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 37,
+              "direct": {
+                "correct_switch": 38,
+                "invalid_pair": 2,
+                "matched_both": 38,
+                "rate": 0.35514018691588783,
+                "retry_on_wrong": 99,
+                "wait_on_ready": 45
+              },
+              "pairs": 292,
+              "required": 107,
+              "reverse": {
+                "correct_switch": 64,
+                "invalid_pair": 0,
+                "matched_both": 64,
+                "rate": 0.5981308411214953,
+                "retry_on_wrong": 66,
+                "wait_on_ready": 105
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 105,
+                "hold_baseline": 280,
+                "invalid": 3,
+                "lost_to_retry": 108,
+                "lost_to_tie": 2,
+                "matched": 275,
+                "net": -5,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 105,
+                "retry": 278
+              },
+              "reverse": {
+                "gain": 70,
+                "hold_baseline": 280,
+                "invalid": 2,
+                "lost_to_retry": 93,
+                "lost_to_tie": 1,
+                "matched": 256,
+                "net": -24,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 70,
+                "retry": 292
+              }
+            }
+          }
+        }
+      },
+      "mismatch": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 9,
+              "retry": 17
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 0,
+              "retry": 276
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 0,
+              "retry": 2
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 14,
+              "retry": 22
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 0,
+              "retry": 291
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 3,
+              "direct": {
+                "correct_switch": 15,
+                "invalid_pair": 10,
+                "matched_both": 15,
+                "rate": 0.13636363636363635,
+                "retry_on_wrong": 15,
+                "wait_on_ready": 110
+              },
+              "pairs": 292,
+              "required": 110,
+              "reverse": {
+                "correct_switch": 15,
+                "invalid_pair": 0,
+                "matched_both": 15,
+                "rate": 0.13636363636363635,
+                "retry_on_wrong": 110,
+                "wait_on_ready": 15
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 5,
+                "invalid_pair": 4,
+                "matched_both": 14,
+                "rate": 0.11363636363636363,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 44
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 14,
+                "invalid_pair": 0,
+                "matched_both": 76,
+                "rate": 0.3181818181818182,
+                "retry_on_wrong": 44,
+                "wait_on_ready": 14
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 16,
+                "hold_baseline": 279,
+                "invalid": 23,
+                "lost_to_retry": 0,
+                "lost_to_tie": 9,
+                "matched": 286,
+                "net": 7,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 16,
+                "retry": 39
+              },
+              "reverse": {
+                "gain": 113,
+                "hold_baseline": 279,
+                "invalid": 0,
+                "lost_to_retry": 101,
+                "lost_to_tie": 0,
+                "matched": 291,
+                "net": 12,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 112,
+                "retry": 569
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 3,
+              "direct": {
+                "correct_switch": 15,
+                "invalid_pair": 10,
+                "matched_both": 15,
+                "rate": 0.13513513513513514,
+                "retry_on_wrong": 15,
+                "wait_on_ready": 111
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 15,
+                "invalid_pair": 0,
+                "matched_both": 15,
+                "rate": 0.13513513513513514,
+                "retry_on_wrong": 111,
+                "wait_on_ready": 15
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 5,
+                "invalid_pair": 4,
+                "matched_both": 14,
+                "rate": 0.11363636363636363,
+                "retry_on_wrong": 5,
+                "wait_on_ready": 44
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 14,
+                "invalid_pair": 0,
+                "matched_both": 77,
+                "rate": 0.3181818181818182,
+                "retry_on_wrong": 44,
+                "wait_on_ready": 14
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 16,
+                "hold_baseline": 280,
+                "invalid": 23,
+                "lost_to_retry": 0,
+                "lost_to_tie": 9,
+                "matched": 287,
+                "net": 7,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 16,
+                "retry": 39
+              },
+              "reverse": {
+                "gain": 114,
+                "hold_baseline": 280,
+                "invalid": 0,
+                "lost_to_retry": 102,
+                "lost_to_tie": 0,
+                "matched": 292,
+                "net": 12,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 113,
+                "retry": 569
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 3,
+              "direct": {
+                "correct_switch": 15,
+                "invalid_pair": 10,
+                "matched_both": 15,
+                "rate": 0.13513513513513514,
+                "retry_on_wrong": 15,
+                "wait_on_ready": 111
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 15,
+                "invalid_pair": 0,
+                "matched_both": 15,
+                "rate": 0.13513513513513514,
+                "retry_on_wrong": 111,
+                "wait_on_ready": 15
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 12,
+                "invalid_pair": 14,
+                "matched_both": 12,
+                "rate": 0.11214953271028037,
+                "retry_on_wrong": 15,
+                "wait_on_ready": 87
+              },
+              "pairs": 292,
+              "required": 107,
+              "reverse": {
+                "correct_switch": 14,
+                "invalid_pair": 0,
+                "matched_both": 14,
+                "rate": 0.1308411214953271,
+                "retry_on_wrong": 107,
+                "wait_on_ready": 14
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 16,
+                "hold_baseline": 280,
+                "invalid": 23,
+                "lost_to_retry": 16,
+                "lost_to_tie": 9,
+                "matched": 271,
+                "net": -9,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 16,
+                "retry": 39
+              },
+              "reverse": {
+                "gain": 113,
+                "hold_baseline": 280,
+                "invalid": 0,
+                "lost_to_retry": 265,
+                "lost_to_tie": 0,
+                "matched": 128,
+                "net": -152,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 113,
+                "retry": 569
+              }
+            }
+          }
+        }
+      },
+      "retry": {
+        "by_start": {
+          "ambiguous": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 0,
+            "reverse": {
+              "invalid": 0,
+              "retry": 0
+            }
+          },
+          "ready": {
+            "direct": {
+              "invalid": 2,
+              "retry": 0
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 35,
+              "retry": 138
+            }
+          },
+          "unconfirmed": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 2,
+            "reverse": {
+              "invalid": 0,
+              "retry": 2
+            }
+          },
+          "wrong_bin": {
+            "direct": {
+              "invalid": 0,
+              "retry": 0
+            },
+            "n": 291,
+            "reverse": {
+              "invalid": 22,
+              "retry": 186
+            }
+          }
+        },
+        "outcomes": {
+          "low_impact": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 108
+              },
+              "pairs": 292,
+              "required": 110,
+              "reverse": {
+                "correct_switch": 17,
+                "invalid_pair": 17,
+                "matched_both": 17,
+                "rate": 0.15454545454545454,
+                "retry_on_wrong": 63,
+                "wait_on_ready": 53
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 42
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 10,
+                "invalid_pair": 5,
+                "matched_both": 29,
+                "rate": 0.22727272727272727,
+                "retry_on_wrong": 37,
+                "wait_on_ready": 16
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 279,
+                "invalid": 2,
+                "lost_to_retry": 0,
+                "lost_to_tie": 2,
+                "matched": 277,
+                "net": -2,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 66,
+                "hold_baseline": 279,
+                "invalid": 57,
+                "lost_to_retry": 53,
+                "lost_to_tie": 31,
+                "matched": 261,
+                "net": -18,
+                "opportunities": 112,
+                "positions": 584,
+                "rescued": 65,
+                "retry": 326
+              }
+            }
+          },
+          "strict": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 109
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 17,
+                "invalid_pair": 17,
+                "matched_both": 17,
+                "rate": 0.15315315315315314,
+                "retry_on_wrong": 63,
+                "wait_on_ready": 54
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 42
+              },
+              "pairs": 292,
+              "required": 44,
+              "reverse": {
+                "correct_switch": 10,
+                "invalid_pair": 5,
+                "matched_both": 29,
+                "rate": 0.22727272727272727,
+                "retry_on_wrong": 37,
+                "wait_on_ready": 16
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 280,
+                "invalid": 2,
+                "lost_to_retry": 0,
+                "lost_to_tie": 2,
+                "matched": 278,
+                "net": -2,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 66,
+                "hold_baseline": 280,
+                "invalid": 57,
+                "lost_to_retry": 53,
+                "lost_to_tie": 31,
+                "matched": 262,
+                "net": -18,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 65,
+                "retry": 326
+              }
+            }
+          },
+          "witnessed": {
+            "fixed_images": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 109
+              },
+              "pairs": 292,
+              "required": 111,
+              "reverse": {
+                "correct_switch": 17,
+                "invalid_pair": 17,
+                "matched_both": 17,
+                "rate": 0.15315315315315314,
+                "retry_on_wrong": 63,
+                "wait_on_ready": 54
+              }
+            },
+            "fixed_instruction": {
+              "both_codes": 0,
+              "direct": {
+                "correct_switch": 0,
+                "invalid_pair": 2,
+                "matched_both": 0,
+                "rate": 0.0,
+                "retry_on_wrong": 0,
+                "wait_on_ready": 105
+              },
+              "pairs": 292,
+              "required": 107,
+              "reverse": {
+                "correct_switch": 12,
+                "invalid_pair": 17,
+                "matched_both": 12,
+                "rate": 0.11214953271028037,
+                "retry_on_wrong": 62,
+                "wait_on_ready": 48
+              }
+            },
+            "totals": {
+              "direct": {
+                "gain": 0,
+                "hold_baseline": 280,
+                "invalid": 2,
+                "lost_to_retry": 0,
+                "lost_to_tie": 2,
+                "matched": 278,
+                "net": -2,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 0,
+                "retry": 0
+              },
+              "reverse": {
+                "gain": 65,
+                "hold_baseline": 280,
+                "invalid": 57,
+                "lost_to_retry": 133,
+                "lost_to_tie": 31,
+                "matched": 181,
+                "net": -99,
+                "opportunities": 113,
+                "positions": 584,
+                "rescued": 65,
+                "retry": 326
+              }
+            }
+          }
+        }
+      }
+    },
+    "schema": "rua-offline-composed-first-choice-v1",
+    "scope": "transfer"
+  }
+}

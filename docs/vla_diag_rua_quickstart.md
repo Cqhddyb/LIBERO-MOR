@@ -14,6 +14,7 @@ python -B -I -S scripts/vla_diag_rua_live_report.py --example --verify experimen
 | Run a new upper controller | [Live host](../experiments/shared/codex-305-rua-live-camera/README.md) and [named-skill adapter](../experiments/shared/codex-309-rua-named-skills/README.md#try-an-external-supervisor). Record the trusted plan digest before the run. |
 | Get the report for one complete run | `python -B -I -S scripts/vla_diag_rua_live_report.py --ledger "$OUT/ledger.json" --plan "$PLAN" --out my-report` writes a page and JSON to a **new** directory. |
 | Check if feedback was necessary | [Required-switch test](../experiments/shared/codex-313-rua-required-switch/README.md): first choices, second routes and physical finishes use the same precomputed opportunity sets. |
+| Diagnose the first decision offline | [Compare action, mismatch and two-bin questions](../experiments/shared/codex-315-rua-composed-router/README.md). The evaluator fixes the second route; not a live score. |
 | Compare two completed runs | [Matched outcomes](../experiments/shared/codex-311-rua-live-interface-pairs/README.md): 279 vs 277 strict successes hid 232 flips on 584 matched positions. |
 
 A host self-test is not a model result. The controlled two-return task is not a free-form tool-agent ranking. [Check fairness and timing](vla_diag_rua_fairness.md) before comparing participants.
