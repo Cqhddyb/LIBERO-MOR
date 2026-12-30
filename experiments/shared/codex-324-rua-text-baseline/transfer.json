@@ -1,0 +1,727 @@
+{
+  "commitment": "2caf125bab2eb1d843b7e1d25ae2e3359aa08b01f1633af4f815d092af944860",
+  "control_ledger": "dd4d71703f80be5137e066932a28ad1126aff53a20259fab31fcfd87007e8260",
+  "control_report": "11df651e3e0d5190d9ebb3aa35ed317453fe8fcc7c0a3fe37e08d0057262fee0",
+  "decisions": "f12b07e720bfd7c21ed16c1c4c241d198053f9ae5569c81891278a4d4787034c",
+  "groups": {
+    "all": {
+      "instructions": 88,
+      "outcomes": {
+        "low_impact": {
+          "pair_types": {
+            "missing_path": 185,
+            "must_switch": 57,
+            "other_feasible": 74,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 74,
+                "rate": 0.23125
+              },
+              "positions": {
+                "n": 640,
+                "passed": 314,
+                "rate": 0.490625
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 69,
+                "rate": 0.215625
+              },
+              "positions": {
+                "n": 640,
+                "passed": 381,
+                "rate": 0.5953125
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 312,
+                "rate": 0.4875
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 129,
+              "loss": 62,
+              "net": 67,
+              "net_rate": 0.1046875
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.1078125
+            }
+          }
+        },
+        "strict": {
+          "pair_types": {
+            "missing_path": 185,
+            "must_switch": 57,
+            "other_feasible": 74,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 74,
+                "rate": 0.23125
+              },
+              "positions": {
+                "n": 640,
+                "passed": 314,
+                "rate": 0.490625
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 69,
+                "rate": 0.215625
+              },
+              "positions": {
+                "n": 640,
+                "passed": 384,
+                "rate": 0.6
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 315,
+                "rate": 0.4921875
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 132,
+              "loss": 62,
+              "net": 70,
+              "net_rate": 0.109375
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.1078125
+            }
+          }
+        },
+        "witnessed": {
+          "pair_types": {
+            "missing_path": 189,
+            "must_switch": 127,
+            "other_feasible": 0,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 130,
+                "rate": 0.203125
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 310,
+                "rate": 0.484375
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 315,
+                "rate": 0.4921875
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 238,
+              "loss": 58,
+              "net": 180,
+              "net_rate": 0.28125
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 77,
+              "net": -5,
+              "net_rate": -0.0078125
+            }
+          }
+        }
+      },
+      "positions": 640,
+      "retries": 154
+    },
+    "seen": {
+      "instructions": 84,
+      "outcomes": {
+        "low_impact": {
+          "pair_types": {
+            "missing_path": 181,
+            "must_switch": 51,
+            "other_feasible": 70,
+            "pairs": 306,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 306,
+                "passed": 70,
+                "rate": 0.22875816993464052
+              },
+              "positions": {
+                "n": 612,
+                "passed": 300,
+                "rate": 0.49019607843137253
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 306,
+                "passed": 69,
+                "rate": 0.22549019607843138
+              },
+              "positions": {
+                "n": 612,
+                "passed": 367,
+                "rate": 0.5996732026143791
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 306,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 612,
+                "passed": 298,
+                "rate": 0.4869281045751634
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 119,
+              "loss": 52,
+              "net": 67,
+              "net_rate": 0.10947712418300654
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.11274509803921569
+            }
+          }
+        },
+        "strict": {
+          "pair_types": {
+            "missing_path": 181,
+            "must_switch": 51,
+            "other_feasible": 70,
+            "pairs": 306,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 306,
+                "passed": 70,
+                "rate": 0.22875816993464052
+              },
+              "positions": {
+                "n": 612,
+                "passed": 300,
+                "rate": 0.49019607843137253
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 306,
+                "passed": 69,
+                "rate": 0.22549019607843138
+              },
+              "positions": {
+                "n": 612,
+                "passed": 370,
+                "rate": 0.6045751633986928
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 306,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 612,
+                "passed": 301,
+                "rate": 0.4918300653594771
+              },
+              "required": {
+                "n": 51,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 122,
+              "loss": 52,
+              "net": 70,
+              "net_rate": 0.11437908496732026
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.11274509803921569
+            }
+          }
+        },
+        "witnessed": {
+          "pair_types": {
+            "missing_path": 185,
+            "must_switch": 117,
+            "other_feasible": 0,
+            "pairs": 306,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 306,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 612,
+                "passed": 120,
+                "rate": 0.19607843137254902
+              },
+              "required": {
+                "n": 117,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 306,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 612,
+                "passed": 296,
+                "rate": 0.48366013071895425
+              },
+              "required": {
+                "n": 117,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 306,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 612,
+                "passed": 301,
+                "rate": 0.4918300653594771
+              },
+              "required": {
+                "n": 117,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 224,
+              "loss": 48,
+              "net": 176,
+              "net_rate": 0.2875816993464052
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 77,
+              "net": -5,
+              "net_rate": -0.008169934640522876
+            }
+          }
+        }
+      },
+      "positions": 612,
+      "retries": 154
+    },
+    "unseen": {
+      "instructions": 4,
+      "outcomes": {
+        "low_impact": {
+          "pair_types": {
+            "missing_path": 4,
+            "must_switch": 6,
+            "other_feasible": 4,
+            "pairs": 14,
+            "same_state": 0,
+            "unresolved": 0
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 14,
+                "passed": 4,
+                "rate": 0.2857142857142857
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 10,
+              "loss": 10,
+              "net": 0,
+              "net_rate": 0.0
+            },
+            "wait": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "net_rate": 0.0
+            }
+          }
+        },
+        "strict": {
+          "pair_types": {
+            "missing_path": 4,
+            "must_switch": 6,
+            "other_feasible": 4,
+            "pairs": 14,
+            "same_state": 0,
+            "unresolved": 0
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 14,
+                "passed": 4,
+                "rate": 0.2857142857142857
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 6,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 10,
+              "loss": 10,
+              "net": 0,
+              "net_rate": 0.0
+            },
+            "wait": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "net_rate": 0.0
+            }
+          }
+        },
+        "witnessed": {
+          "pair_types": {
+            "missing_path": 4,
+            "must_switch": 10,
+            "other_feasible": 0,
+            "pairs": 14,
+            "same_state": 0,
+            "unresolved": 0
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 10,
+                "rate": 0.35714285714285715
+              },
+              "required": {
+                "n": 10,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 10,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 14,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 28,
+                "passed": 14,
+                "rate": 0.5
+              },
+              "required": {
+                "n": 10,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 14,
+              "loss": 10,
+              "net": 4,
+              "net_rate": 0.14285714285714285
+            },
+            "wait": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "net_rate": 0.0
+            }
+          }
+        }
+      },
+      "positions": 28,
+      "retries": 0
+    }
+  },
+  "model_calls": 0,
+  "new_episodes": 0,
+  "participant_score": null,
+  "policy": "3ce5b19421b69cc72b6e673110d91573a8349c4f9038fb4e3c8f333173a61728",
+  "schema": "locked-text-transfer-v1"
+}
