@@ -1,0 +1,33 @@
+{
+  "decisions": "f12b07e720bfd7c21ed16c1c4c241d198053f9ae5569c81891278a4d4787034c",
+  "first": {
+    "retry": 154,
+    "wait": 486
+  },
+  "fit_counts": "ee75ccf24d7c8c3de1d5829b5318761e47ea9c6b070d942fe7cca739bb07dde5",
+  "inputs": "ea69d4ecc4bdf3b57fa374c822a9d566239acb779900072ef7374cdcc01b29b3",
+  "known_texts": 84,
+  "overlap": {
+    "handback": 0,
+    "prefix": 0,
+    "reset": 0,
+    "rgb": 0
+  },
+  "policy": "3ce5b19421b69cc72b6e673110d91573a8349c4f9038fb4e3c8f333173a61728",
+  "retry_keys": 21,
+  "second": {
+    "basket": 320,
+    "tray": 320
+  },
+  "seen": 612,
+  "source": "79497a11ee1718eb2f092a479a28563d814dded44ae77a40585a2182d98abdd5",
+  "source_positions": 584,
+  "source_texts": 84,
+  "source_ties": 41,
+  "target": "2d137df7d90c283993aeee0eb37f5bd58995609c6fc78c1850b6556b15e0170c",
+  "target_outcomes_read": false,
+  "target_positions": 640,
+  "target_texts": 88,
+  "version": "two-bin-text-lookup-v1",
+  "views": "53752805453ef025b3a78873ce85987eb5ad518f530dc300a1d0d10abd91d719"
+}

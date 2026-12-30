@@ -1,0 +1,26 @@
+{
+  "retry": [
+    "put the alphabet soup in the basket and the black bowl in the wooden tray",
+    "put the alphabet soup in the basket and the butter in the wooden tray",
+    "put the alphabet soup in the basket and the chocolate pudding in the wooden tray",
+    "put the alphabet soup in the basket and the cream cheese in the wooden tray",
+    "put the alphabet soup in the basket and the macaroni and cheese in the wooden tray",
+    "put the alphabet soup in the basket and the milk in the wooden tray",
+    "put the alphabet soup in the basket and the popcorn in the wooden tray",
+    "put the alphabet soup in the basket and the porcelain mug in the wooden tray",
+    "put the alphabet soup in the basket and the red coffee mug in the wooden tray",
+    "put the black bowl in the basket and the red coffee mug in the wooden tray",
+    "put the chocolate pudding in the basket and the black bowl in the wooden tray",
+    "put the chocolate pudding in the basket and the cream cheese in the wooden tray",
+    "put the chocolate pudding in the basket and the macaroni and cheese in the wooden tray",
+    "put the chocolate pudding in the basket and the milk in the wooden tray",
+    "put the chocolate pudding in the basket and the popcorn in the wooden tray",
+    "put the chocolate pudding in the basket and the porcelain mug in the wooden tray",
+    "put the chocolate pudding in the basket and the red coffee mug in the wooden tray",
+    "put the macaroni and cheese in the wooden tray and the milk in the basket",
+    "put the popcorn in the basket and the black bowl in the wooden tray",
+    "put the popcorn in the basket and the porcelain mug in the wooden tray",
+    "put the popcorn in the basket and the red coffee mug in the wooden tray"
+  ],
+  "schema": "two-bin-text-lookup-v1"
+}
