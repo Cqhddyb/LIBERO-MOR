@@ -83,6 +83,21 @@ print(c.pin(w.profile({k:(w.HERE/k).read_bytes() for k in w.NAMES})))'''
         y[0,'location'] = dict(y[0,'location'],packet=pin(3),question=pin(4))
         self.assertRaises(ValueError,pair.matched,x,y,'location')
 
+    def test_scorecard_and_unknown_counts(self):
+        import card330
+        doc = self.compare(self.small,self.large)
+        raw = card330.svg(doc)
+        root = card330.ET.fromstring(raw)
+        self.assertIn(pin(doc)[:16],raw.decode('utf8'))
+        self.assertNotIn('script',raw.decode('utf8'))
+        self.assertEqual(root.attrib['role'],'img')
+        self.assertIn('6 / 16',raw.decode('utf8'))
+        changed = deepcopy(doc)
+        changed['position_pairs']['strict']['both'] += 1
+        self.assertRaises(ValueError,card330.svg,changed)
+        doc['calls']['second_to_basket']['partition']['different_input'] += 1
+        self.assertRaises(ValueError,card330.svg,doc)
+
     def test_gross_transitions(self):
         d = pair.transition([(True,False),(False,True),(True,True),(False,False),(False,True)])
         self.assertEqual(d,dict(n=5,both=1,gain=2,loss=1,neither=1,small=2,large=3))
