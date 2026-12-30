@@ -1,0 +1,1056 @@
+{
+  "dev": {
+    "inputs": {
+      "controls": "e85059830bc277602f773d459cfca5f0773b2a3d04431f9fdfa152dc3d2a420e",
+      "questions": "c11f5a8cce014c8bf8c3f7eecbb68cb963b67cf92c6433a751828d7fea3af599",
+      "receipt": "8ad93dacdb3b8c5dcdb6e1c8c4a6a1cd5e177d5fe1c9149f7b2d11264c65cdc8"
+    },
+    "new_actions": 0,
+    "new_model_calls": 0,
+    "positions": 16,
+    "results": {
+      "direct": {
+        "low_impact": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 6,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 6,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 0,
+            "lost_to_retry": 0,
+            "lost_to_tie": 0,
+            "matched": 6,
+            "net": 0,
+            "opportunities": 6,
+            "positions": 16,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 24,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": 0
+          }
+        },
+        "strict": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 6,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 6,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 0,
+            "lost_to_retry": 0,
+            "lost_to_tie": 0,
+            "matched": 6,
+            "net": 0,
+            "opportunities": 6,
+            "positions": 16,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 24,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": 0
+          }
+        },
+        "witnessed": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 6,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 3,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 0,
+            "lost_to_retry": 0,
+            "lost_to_tie": 0,
+            "matched": 6,
+            "net": 0,
+            "opportunities": 3,
+            "positions": 16,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 24,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": 0
+          }
+        }
+      },
+      "reverse": {
+        "low_impact": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 1,
+              "lost_to_retry": 6,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": -6,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 6
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 1,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 1
+            },
+            "wrong_bin": {
+              "gain": 5,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 5,
+              "net": 5,
+              "opportunities": 6,
+              "positions": 7,
+              "rescued": 5,
+              "retry": 6
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 5,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 2,
+            "lost_to_retry": 6,
+            "lost_to_tie": 0,
+            "matched": 5,
+            "net": -1,
+            "opportunities": 6,
+            "positions": 16,
+            "rescued": 5,
+            "retry": 13
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 18,
+              "invalid": 8,
+              "lost_to_retry": 21,
+              "lost_to_tie": 3,
+              "matched": 18,
+              "retry": 52
+            },
+            "observed_minus_expected_numerator": 2
+          }
+        },
+        "strict": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 1,
+              "lost_to_retry": 6,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": -6,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 6
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 1,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 1
+            },
+            "wrong_bin": {
+              "gain": 5,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 5,
+              "net": 5,
+              "opportunities": 6,
+              "positions": 7,
+              "rescued": 5,
+              "retry": 6
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 5,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 2,
+            "lost_to_retry": 6,
+            "lost_to_tie": 0,
+            "matched": 5,
+            "net": -1,
+            "opportunities": 6,
+            "positions": 16,
+            "rescued": 5,
+            "retry": 13
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 18,
+              "invalid": 8,
+              "lost_to_retry": 21,
+              "lost_to_tie": 3,
+              "matched": 18,
+              "retry": 52
+            },
+            "observed_minus_expected_numerator": 2
+          }
+        },
+        "witnessed": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 6,
+              "invalid": 1,
+              "lost_to_retry": 6,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": -6,
+              "opportunities": 0,
+              "positions": 7,
+              "rescued": 0,
+              "retry": 6
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 1,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 1
+            },
+            "wrong_bin": {
+              "gain": 3,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 3,
+              "net": 3,
+              "opportunities": 3,
+              "positions": 7,
+              "rescued": 3,
+              "retry": 6
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 3,
+            "hold_baseline": 6,
+            "instructions": 8,
+            "invalid": 2,
+            "lost_to_retry": 6,
+            "lost_to_tie": 0,
+            "matched": 3,
+            "net": -3,
+            "opportunities": 3,
+            "positions": 16,
+            "rescued": 3,
+            "retry": 13
+          },
+          "reassigned": {
+            "denominator": 4,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 12,
+              "invalid": 8,
+              "lost_to_retry": 21,
+              "lost_to_tie": 3,
+              "matched": 12,
+              "retry": 52
+            },
+            "observed_minus_expected_numerator": 0
+          }
+        }
+      }
+    },
+    "scope": "dev"
+  },
+  "transfer": {
+    "inputs": {
+      "controls": "79497a11ee1718eb2f092a479a28563d814dded44ae77a40585a2182d98abdd5",
+      "questions": "6312077eb5694a1936c15cd8dfaf6c863adb09b73543046d10994333219f553e",
+      "receipt": "fc5336cc64dcacafab0e4ae44734fd733af582c178610794cd01d88d0b77e497"
+    },
+    "new_actions": 0,
+    "new_model_calls": 0,
+    "positions": 584,
+    "results": {
+      "direct": {
+        "low_impact": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 279,
+              "invalid": 2,
+              "lost_to_retry": 0,
+              "lost_to_tie": 2,
+              "matched": 277,
+              "net": -2,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 112,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 279,
+            "instructions": 292,
+            "invalid": 2,
+            "lost_to_retry": 0,
+            "lost_to_tie": 2,
+            "matched": 277,
+            "net": -2,
+            "opportunities": 112,
+            "positions": 584,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 292,
+              "lost_to_retry": 0,
+              "lost_to_tie": 284,
+              "matched": 40450,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": -8
+          }
+        },
+        "strict": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 280,
+              "invalid": 2,
+              "lost_to_retry": 0,
+              "lost_to_tie": 2,
+              "matched": 278,
+              "net": -2,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 113,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 280,
+            "instructions": 292,
+            "invalid": 2,
+            "lost_to_retry": 0,
+            "lost_to_tie": 2,
+            "matched": 278,
+            "net": -2,
+            "opportunities": 113,
+            "positions": 584,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 292,
+              "lost_to_retry": 0,
+              "lost_to_tie": 286,
+              "matched": 40594,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": -6
+          }
+        },
+        "witnessed": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 280,
+              "invalid": 2,
+              "lost_to_retry": 0,
+              "lost_to_tie": 2,
+              "matched": 278,
+              "net": -2,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 0
+            },
+            "wrong_bin": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 113,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 0
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 0,
+            "gain": 0,
+            "hold_baseline": 280,
+            "instructions": 292,
+            "invalid": 2,
+            "lost_to_retry": 0,
+            "lost_to_tie": 2,
+            "matched": 278,
+            "net": -2,
+            "opportunities": 113,
+            "positions": 584,
+            "rescued": 0,
+            "retry": 0
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 0,
+              "gain": 0,
+              "invalid": 292,
+              "lost_to_retry": 0,
+              "lost_to_tie": 286,
+              "matched": 40594,
+              "retry": 0
+            },
+            "observed_minus_expected_numerator": -6
+          }
+        }
+      },
+      "reverse": {
+        "low_impact": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 1,
+              "hold_baseline": 279,
+              "invalid": 35,
+              "lost_to_retry": 53,
+              "lost_to_tie": 31,
+              "matched": 196,
+              "net": -83,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 138
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 2
+            },
+            "wrong_bin": {
+              "gain": 65,
+              "hold_baseline": 0,
+              "invalid": 22,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 65,
+              "net": 65,
+              "opportunities": 112,
+              "positions": 291,
+              "rescued": 65,
+              "retry": 186
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 29,
+            "gain": 66,
+            "hold_baseline": 279,
+            "instructions": 292,
+            "invalid": 57,
+            "lost_to_retry": 53,
+            "lost_to_tie": 31,
+            "matched": 261,
+            "net": -18,
+            "opportunities": 112,
+            "positions": 584,
+            "rescued": 65,
+            "retry": 326
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 5420,
+              "gain": 9903,
+              "invalid": 8322,
+              "lost_to_retry": 7582,
+              "lost_to_tie": 4890,
+              "matched": 38165,
+              "retry": 47596
+            },
+            "observed_minus_expected_numerator": -59
+          }
+        },
+        "strict": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 1,
+              "hold_baseline": 280,
+              "invalid": 35,
+              "lost_to_retry": 53,
+              "lost_to_tie": 31,
+              "matched": 197,
+              "net": -83,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 138
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 2
+            },
+            "wrong_bin": {
+              "gain": 65,
+              "hold_baseline": 0,
+              "invalid": 22,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 65,
+              "net": 65,
+              "opportunities": 113,
+              "positions": 291,
+              "rescued": 65,
+              "retry": 186
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 29,
+            "gain": 66,
+            "hold_baseline": 280,
+            "instructions": 292,
+            "invalid": 57,
+            "lost_to_retry": 53,
+            "lost_to_tie": 31,
+            "matched": 262,
+            "net": -18,
+            "opportunities": 113,
+            "positions": 584,
+            "rescued": 65,
+            "retry": 326
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 5494,
+              "gain": 9987,
+              "invalid": 8322,
+              "lost_to_retry": 7644,
+              "lost_to_tie": 4909,
+              "matched": 38314,
+              "retry": 47596
+            },
+            "observed_minus_expected_numerator": -62
+          }
+        },
+        "witnessed": {
+          "by_state": {
+            "ambiguous": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 0,
+              "rescued": 0,
+              "retry": 0
+            },
+            "ready": {
+              "gain": 0,
+              "hold_baseline": 280,
+              "invalid": 35,
+              "lost_to_retry": 133,
+              "lost_to_tie": 31,
+              "matched": 116,
+              "net": -164,
+              "opportunities": 0,
+              "positions": 291,
+              "rescued": 0,
+              "retry": 138
+            },
+            "unconfirmed": {
+              "gain": 0,
+              "hold_baseline": 0,
+              "invalid": 0,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 0,
+              "net": 0,
+              "opportunities": 0,
+              "positions": 2,
+              "rescued": 0,
+              "retry": 2
+            },
+            "wrong_bin": {
+              "gain": 65,
+              "hold_baseline": 0,
+              "invalid": 22,
+              "lost_to_retry": 0,
+              "lost_to_tie": 0,
+              "matched": 65,
+              "net": 65,
+              "opportunities": 113,
+              "positions": 291,
+              "rescued": 65,
+              "retry": 186
+            }
+          },
+          "observed": {
+            "both_hold": 0,
+            "both_placements": 12,
+            "gain": 65,
+            "hold_baseline": 280,
+            "instructions": 292,
+            "invalid": 57,
+            "lost_to_retry": 133,
+            "lost_to_tie": 31,
+            "matched": 181,
+            "net": -99,
+            "opportunities": 113,
+            "positions": 584,
+            "rescued": 65,
+            "retry": 326
+          },
+          "reassigned": {
+            "denominator": 146,
+            "numerators": {
+              "both_placements": 1651,
+              "gain": 9910,
+              "invalid": 8322,
+              "lost_to_retry": 19415,
+              "lost_to_tie": 4909,
+              "matched": 26466,
+              "retry": 47596
+            },
+            "observed_minus_expected_numerator": -40
+          }
+        }
+      }
+    },
+    "scope": "transfer"
+  }
+}
