@@ -2,6 +2,8 @@ from pathlib import Path
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit291 import chain,api
+from recount291 import check
+from test_feedback290 import fixture,answers
 
 
 class TestChain(unittest.TestCase):
@@ -41,3 +43,22 @@ class TestChain(unittest.TestCase):
         self.traces.popitem()
         with self.assertRaises(ValueError):
             chain.measure(self.meta,self.choices,self.traces)
+
+    def test_recount(self):
+        items = fixture()
+        first = {}
+        for r,_,_ in items:
+            r.update(order=[1,-1],scene='two-bins--test--pair',room='test')
+            for menu in api.MENUS:
+                q = api.v.question(api.v.text(r['instruction'],menu),r['rgb'][1])
+                first[q] = ('C' if r['goal']=='ap-br' else 'B') if menu=='forward' else 'B'
+        second = answers(items)
+        out = chain.join(items,first,second)
+        def log(choices):
+            return dict(calls=[dict(question=k,logits=[float(c==x) for x in 'ABCD']) for k,c in choices.items()])
+        self.assertEqual(out['fresh']['forward']['joint'],2)
+        self.assertEqual(out['fresh']['reversed']['joint'],1)
+        check(items,log(first),log(second),out)
+        out['fresh']['forward']['joint']=1
+        with self.assertRaises(ValueError):
+            check(items,log(first),log(second),out)
