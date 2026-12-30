@@ -1,0 +1,74 @@
+{
+  "bytes": 12439085481,
+  "candidates": [
+    {
+      "id": "A",
+      "interpreter": "3.10.6",
+      "mismatched_sources": {},
+      "python_sha256": "81dcada62feb737a37faf3d5ef13c3bf2733c6a1250e70a6139aa051ea53e106",
+      "tokenizer": null
+    },
+    {
+      "id": "B",
+      "interpreter": "3.10.12",
+      "mismatched_sources": {
+        "src/openpi/shared/download.py": "d05b05f6e5890dba8ce4246edb8ca6221160ba7fa39ed9a177b1e2a4b3da26ff"
+      },
+      "python_sha256": "cdc14df507b7267d1610dd097c54b781563687f263357c0f0ba3affd8ccdf53c",
+      "tokenizer": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6"
+    }
+  ],
+  "checkpoint": "d9104dfdea46eca2fadf05ec7fc478b19d39b19aa8dfda0e6adedcd6d6b6efac",
+  "files": 16,
+  "local_distributions": {
+    "chex": [
+      "0.1.90"
+    ],
+    "einops": [],
+    "etils": [],
+    "flax": [
+      "0.10.2"
+    ],
+    "fsspec": [
+      "2025.3.0"
+    ],
+    "jax": [
+      "0.5.3"
+    ],
+    "jax-cuda12-pjrt": [
+      "0.5.3"
+    ],
+    "jax-cuda12-plugin": [
+      "0.5.3"
+    ],
+    "jaxlib": [
+      "0.5.3"
+    ],
+    "lerobot": [],
+    "ml-dtypes": [
+      "0.4.1"
+    ],
+    "numpy": [
+      "1.26.4"
+    ],
+    "openpi": [],
+    "openpi-client": [],
+    "optax": [],
+    "orbax-checkpoint": [
+      "0.11.13"
+    ],
+    "pillow": [
+      "11.2.1"
+    ],
+    "sentencepiece": [
+      "0.2.0"
+    ],
+    "torch": [],
+    "transformers": [
+      "4.53.2"
+    ]
+  },
+  "source_files": 68,
+  "source_revision": "215abfb217dbac7d5f1273282331b9b1866c0479",
+  "stage": "static, no model load"
+}
