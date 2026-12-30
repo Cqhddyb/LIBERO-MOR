@@ -428,6 +428,12 @@ only the registered ticks. Never use a last-arrived old frame as a substitute.
 Report missing packets separately. Use the raw unsorted stream, not this
 standardized snapshot, when testing sensitivity to message order.
 
+**Separate the renderer lifetime from the image lifetime.** In the [four-way camera control](../experiments/shared/codex-303-rua-camera-cost/README.md),
+retaining only the renderer within one reset cut total software replay time by 29.54% on the same 16 paths.
+Sharing a pair at the same hand-back saved another 1.98% relative to that setting. A cache hit is not an independent capture.
+Freeze one policy for all entrants and log productions, renderer creations, hits, camera cost and actual model wait separately.
+Always require fresh views at the next hand-back and keep the independent physics replay. These are not model or timeout gains.
+
 **Cache frames, not decisions across sessions.** A worker that never cleared
 its last measurement passed all 16 paired transfer checks with a current
 reading but repeated the preceding action on all 32 missing readings after

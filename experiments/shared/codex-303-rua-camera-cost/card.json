@@ -1,0 +1,166 @@
+{
+  "baseline_tapes": 16,
+  "ledger": "1a89b6b9af30512a2cef694649a4fa4db218082fa8d7f3359ddfbad4547d53d7",
+  "model_calls": 0,
+  "modes": {
+    "both": {
+      "camera": {
+        "median_ns": 3192805092.0,
+        "total_ns": 50663992157
+      },
+      "contexts": 16,
+      "hits": 32,
+      "renders": 32,
+      "wall": {
+        "median_ns": 18753040585.5,
+        "total_ns": 296264596323
+      }
+    },
+    "per_read": {
+      "camera": {
+        "median_ns": 11656144765.5,
+        "total_ns": 183269980187
+      },
+      "contexts": 64,
+      "hits": 0,
+      "renders": 64,
+      "wall": {
+        "median_ns": 26855796701.0,
+        "total_ns": 428984637782
+      }
+    },
+    "shared_pixels": {
+      "camera": {
+        "median_ns": 5772201834.0,
+        "total_ns": 91437846225
+      },
+      "contexts": 32,
+      "hits": 32,
+      "renders": 32,
+      "wall": {
+        "median_ns": 21199635339.0,
+        "total_ns": 337021281107
+      }
+    },
+    "shared_renderer": {
+      "camera": {
+        "median_ns": 3566819073.0,
+        "total_ns": 57252789959
+      },
+      "contexts": 16,
+      "hits": 0,
+      "renders": 64,
+      "wall": {
+        "median_ns": 18863094845.5,
+        "total_ns": 302248334900
+      }
+    }
+  },
+  "new_scored_episodes": 0,
+  "paired": {
+    "per_read_to_both": {
+      "camera": {
+        "faster": 16,
+        "median_paired_ratio": 0.2693303332447801,
+        "median_saving_ns": 8358250571.5,
+        "ratio_of_totals": 0.27644457704041253,
+        "saved_ns": 132605988030,
+        "slower": 0,
+        "tied": 0
+      },
+      "wall": {
+        "faster": 16,
+        "median_paired_ratio": 0.688563147676552,
+        "median_saving_ns": 8413209761.0,
+        "ratio_of_totals": 0.690618195222074,
+        "saved_ns": 132720041459,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "per_read_to_shared_pixels": {
+      "camera": {
+        "faster": 16,
+        "median_paired_ratio": 0.49101452765286463,
+        "median_saving_ns": 5882959690.5,
+        "ratio_of_totals": 0.4989242980858139,
+        "saved_ns": 91832133962,
+        "slower": 0,
+        "tied": 0
+      },
+      "wall": {
+        "faster": 16,
+        "median_paired_ratio": 0.7843247387851778,
+        "median_saving_ns": 5763958018.5,
+        "ratio_of_totals": 0.7856255246097329,
+        "saved_ns": 91963356675,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "per_read_to_shared_renderer": {
+      "camera": {
+        "faster": 16,
+        "median_paired_ratio": 0.31916090234401806,
+        "median_saving_ns": 7911323083.0,
+        "ratio_of_totals": 0.3123958975746162,
+        "saved_ns": 126017190228,
+        "slower": 0,
+        "tied": 0
+      },
+      "wall": {
+        "faster": 16,
+        "median_paired_ratio": 0.707865084743732,
+        "median_saving_ns": 7938031533.5,
+        "ratio_of_totals": 0.7045668032839805,
+        "saved_ns": 126736302882,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "shared_pixels_to_both": {
+      "camera": {
+        "faster": 16,
+        "median_paired_ratio": 0.5423950714736105,
+        "median_saving_ns": 2549027712.0,
+        "ratio_of_totals": 0.5540812065097391,
+        "saved_ns": 40773854068,
+        "slower": 0,
+        "tied": 0
+      },
+      "wall": {
+        "faster": 16,
+        "median_paired_ratio": 0.8800425657474795,
+        "median_saving_ns": 2488173503.0,
+        "ratio_of_totals": 0.8790679192419891,
+        "saved_ns": 40756684784,
+        "slower": 0,
+        "tied": 0
+      }
+    },
+    "shared_renderer_to_both": {
+      "camera": {
+        "faster": 15,
+        "median_paired_ratio": 0.8749919307303775,
+        "median_saving_ns": 479896867.5,
+        "ratio_of_totals": 0.8849174370940108,
+        "saved_ns": 6588797802,
+        "slower": 1,
+        "tied": 0
+      },
+      "wall": {
+        "faster": 14,
+        "median_paired_ratio": 0.979939218218064,
+        "median_saving_ns": 399039046.5,
+        "ratio_of_totals": 0.9802025755444451,
+        "saved_ns": 5983738577,
+        "slower": 2,
+        "tied": 0
+      }
+    }
+  },
+  "physical_replays": 64,
+  "plan": "a5395e7fa1bd1efbb5719e4880e987e4d563379143b2e1bd16906736e4229f91",
+  "score": null,
+  "ticks": 53760
+}
