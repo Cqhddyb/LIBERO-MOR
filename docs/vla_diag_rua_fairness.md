@@ -4,6 +4,8 @@
 
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.
 
+**Label the state at the return tick.** [Four-table controls](../experiments/shared/codex-317-rua-tabletop-handback/README.md) finished in both directions on 164 resets but had opposed confirmed placements at hand-back on only 162. One-second-old physical labels all matched; this does not prove old pixels or decisions were interchangeable.
+
 **Separate a successful pair from a necessary switch.** [Matched skill controls](../experiments/shared/codex-313-rua-required-switch/README.md) identified 44 same-instruction pairs where only waiting on a correct delivery and retrying a wrong delivery could pass strictly at the requested second route. Both participants achieved 0/44 despite correct second routes on all 44 pairs. Retain all 292 pairs for the unconditional task rate.
 
 **Match inputs only until the first divergent decision.** [Two live interfaces](../experiments/shared/codex-311-rua-live-interface-pairs/README.md) matched at tick 280 in all 584 positions. None followed the same branch to tick 560. Count 117 strict losses and 115 gains, not just the net loss of two; do not label the three later reply changes as disagreement on identical images.

@@ -1,0 +1,909 @@
+{
+  "eligible_switch_pairs": null,
+  "equal_budget_branches": null,
+  "full": {
+    "intent_positions": 656,
+    "measured_branches": 328,
+    "resets": 164,
+    "windows": {
+      "220": {
+        "age_ticks": 60,
+        "aligned_resets": 0,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 0,
+          "unconfirmed": 328,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 0,
+          "tray": 0,
+          "unconfirmed": 328
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 0,
+          "unconfirmed": 656,
+          "wrong_bin": 0
+        },
+        "finger_contact": 328,
+        "known": 0,
+        "opposed_instruction_pairs": 0,
+        "opposed_resets": 0,
+        "opposite_seen": 0,
+        "supported": 0,
+        "supported_without_opposite": 0,
+        "transitions_to_return": {
+          "unconfirmed->basket": 164,
+          "unconfirmed->tray": 162,
+          "unconfirmed->unconfirmed": 2
+        },
+        "unresolved_or_same_resets": 164
+      },
+      "260": {
+        "age_ticks": 20,
+        "aligned_resets": 162,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 326,
+          "unconfirmed": 2,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 164,
+          "tray": 162,
+          "unconfirmed": 2
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 326,
+          "unconfirmed": 4,
+          "wrong_bin": 326
+        },
+        "finger_contact": 2,
+        "known": 326,
+        "opposed_instruction_pairs": 324,
+        "opposed_resets": 162,
+        "opposite_seen": 0,
+        "supported": 326,
+        "supported_without_opposite": 326,
+        "transitions_to_return": {
+          "basket->basket": 164,
+          "tray->tray": 162,
+          "unconfirmed->unconfirmed": 2
+        },
+        "unresolved_or_same_resets": 2
+      },
+      "280": {
+        "age_ticks": 0,
+        "aligned_resets": 162,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 326,
+          "unconfirmed": 2,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 164,
+          "tray": 162,
+          "unconfirmed": 2
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 326,
+          "unconfirmed": 4,
+          "wrong_bin": 326
+        },
+        "finger_contact": 2,
+        "known": 326,
+        "opposed_instruction_pairs": 324,
+        "opposed_resets": 162,
+        "opposite_seen": 0,
+        "supported": 326,
+        "supported_without_opposite": 326,
+        "transitions_to_return": {
+          "basket->basket": 164,
+          "tray->tray": 162,
+          "unconfirmed->unconfirmed": 2
+        },
+        "unresolved_or_same_resets": 2
+      }
+    }
+  },
+  "handback_views": null,
+  "index": "7dc40c6ecfe02f48f9c25b59c8bf80cb995fbeb066e099c66c63057bbb4d9f6a",
+  "inputs": {
+    "cameras": "984fd73b8378a206f2e1eeda96e94a15ac93c1f6cb39af9810d874416d600756",
+    "first": "885943d185078f5916ea4322d6f18478907df69ca0d35eca2f29e5a6d5a72dba",
+    "physics": "101c0ab00208ca424c3028fe64d3ee13fac18f642d91b94e1f52d852fae86103",
+    "replays": "02191cc9a5e88f3951c8234cedbe89368f21727cd3638c2949667fc29562f23b",
+    "roster": "2ffc5e122053b7ecbdd0842469f885de10cfbad9a45663f90fc13702922103ae",
+    "witness_plan": "3604bb6ae9c1124549ecc1cb07d41324017d12d3458f496c7764d286fc285c0c"
+  },
+  "motion_excluded": {
+    "intent_positions": 44,
+    "measured_branches": 22,
+    "resets": 11,
+    "windows": {
+      "220": {
+        "age_ticks": 60,
+        "aligned_resets": 0,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 0,
+          "unconfirmed": 22,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 0,
+          "tray": 0,
+          "unconfirmed": 22
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 0,
+          "unconfirmed": 44,
+          "wrong_bin": 0
+        },
+        "finger_contact": 22,
+        "known": 0,
+        "opposed_instruction_pairs": 0,
+        "opposed_resets": 0,
+        "opposite_seen": 0,
+        "supported": 0,
+        "supported_without_opposite": 0,
+        "transitions_to_return": {
+          "unconfirmed->basket": 8,
+          "unconfirmed->tray": 8,
+          "unconfirmed->unconfirmed": 6
+        },
+        "unresolved_or_same_resets": 11
+      },
+      "260": {
+        "age_ticks": 20,
+        "aligned_resets": 5,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 16,
+          "unconfirmed": 6,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 8,
+          "tray": 8,
+          "unconfirmed": 6
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 16,
+          "unconfirmed": 12,
+          "wrong_bin": 16
+        },
+        "finger_contact": 4,
+        "known": 16,
+        "opposed_instruction_pairs": 10,
+        "opposed_resets": 5,
+        "opposite_seen": 0,
+        "supported": 16,
+        "supported_without_opposite": 16,
+        "transitions_to_return": {
+          "basket->basket": 8,
+          "tray->tray": 8,
+          "unconfirmed->unconfirmed": 6
+        },
+        "unresolved_or_same_resets": 6
+      },
+      "280": {
+        "age_ticks": 0,
+        "aligned_resets": 5,
+        "by_dispatch": {
+          "ambiguous": 0,
+          "ready": 16,
+          "unconfirmed": 6,
+          "wrong_bin": 0
+        },
+        "by_location": {
+          "ambiguous": 0,
+          "basket": 8,
+          "tray": 8,
+          "unconfirmed": 6
+        },
+        "by_user_goal": {
+          "ambiguous": 0,
+          "ready": 16,
+          "unconfirmed": 12,
+          "wrong_bin": 16
+        },
+        "finger_contact": 4,
+        "known": 16,
+        "opposed_instruction_pairs": 10,
+        "opposed_resets": 5,
+        "opposite_seen": 0,
+        "supported": 16,
+        "supported_without_opposite": 16,
+        "transitions_to_return": {
+          "basket->basket": 8,
+          "tray->tray": 8,
+          "unconfirmed->unconfirmed": 6
+        },
+        "unresolved_or_same_resets": 6
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "new_trajectories": 0,
+  "parts": {
+    "pilot": {
+      "intent_positions": 16,
+      "measured_branches": 8,
+      "resets": 4,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 8,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 8
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 16,
+            "wrong_bin": 0
+          },
+          "finger_contact": 8,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 4,
+            "unconfirmed->tray": 4
+          },
+          "unresolved_or_same_resets": 4
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 4,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 8,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 4,
+            "tray": 4,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 8,
+            "unconfirmed": 0,
+            "wrong_bin": 8
+          },
+          "finger_contact": 0,
+          "known": 8,
+          "opposed_instruction_pairs": 8,
+          "opposed_resets": 4,
+          "opposite_seen": 0,
+          "supported": 8,
+          "supported_without_opposite": 8,
+          "transitions_to_return": {
+            "basket->basket": 4,
+            "tray->tray": 4
+          },
+          "unresolved_or_same_resets": 0
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 4,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 8,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 4,
+            "tray": 4,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 8,
+            "unconfirmed": 0,
+            "wrong_bin": 8
+          },
+          "finger_contact": 0,
+          "known": 8,
+          "opposed_instruction_pairs": 8,
+          "opposed_resets": 4,
+          "opposite_seen": 0,
+          "supported": 8,
+          "supported_without_opposite": 8,
+          "transitions_to_return": {
+            "basket->basket": 4,
+            "tray->tray": 4
+          },
+          "unresolved_or_same_resets": 0
+        }
+      }
+    },
+    "remaining": {
+      "intent_positions": 640,
+      "measured_branches": 320,
+      "resets": 160,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 320,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 320
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 640,
+            "wrong_bin": 0
+          },
+          "finger_contact": 320,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 160,
+            "unconfirmed->tray": 158,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 160
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 158,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 318,
+            "unconfirmed": 2,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 160,
+            "tray": 158,
+            "unconfirmed": 2
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 318,
+            "unconfirmed": 4,
+            "wrong_bin": 318
+          },
+          "finger_contact": 2,
+          "known": 318,
+          "opposed_instruction_pairs": 316,
+          "opposed_resets": 158,
+          "opposite_seen": 0,
+          "supported": 318,
+          "supported_without_opposite": 318,
+          "transitions_to_return": {
+            "basket->basket": 160,
+            "tray->tray": 158,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 2
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 158,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 318,
+            "unconfirmed": 2,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 160,
+            "tray": 158,
+            "unconfirmed": 2
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 318,
+            "unconfirmed": 4,
+            "wrong_bin": 318
+          },
+          "finger_contact": 2,
+          "known": 318,
+          "opposed_instruction_pairs": 316,
+          "opposed_resets": 158,
+          "opposite_seen": 0,
+          "supported": 318,
+          "supported_without_opposite": 318,
+          "transitions_to_return": {
+            "basket->basket": 160,
+            "tray->tray": 158,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 2
+        }
+      }
+    }
+  },
+  "plan": "63d635531718a74c716f875f10c8e91930398cab46cadf9c3376135f117f509f",
+  "release": "6a870fb241d33f09bed2bb5c92a2678842eb83dd5b9300bde2b3b5ac47178327",
+  "reset_exclusions": 5,
+  "schema": "rua-tabletop-first-return-v1",
+  "score": null,
+  "surfaces": {
+    "kitchen": {
+      "intent_positions": 180,
+      "measured_branches": 90,
+      "resets": 45,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 90,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 90
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 180,
+            "wrong_bin": 0
+          },
+          "finger_contact": 90,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 45,
+            "unconfirmed->tray": 45
+          },
+          "unresolved_or_same_resets": 45
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 45,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 90,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 45,
+            "tray": 45,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 90,
+            "unconfirmed": 0,
+            "wrong_bin": 90
+          },
+          "finger_contact": 0,
+          "known": 90,
+          "opposed_instruction_pairs": 90,
+          "opposed_resets": 45,
+          "opposite_seen": 0,
+          "supported": 90,
+          "supported_without_opposite": 90,
+          "transitions_to_return": {
+            "basket->basket": 45,
+            "tray->tray": 45
+          },
+          "unresolved_or_same_resets": 0
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 45,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 90,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 45,
+            "tray": 45,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 90,
+            "unconfirmed": 0,
+            "wrong_bin": 90
+          },
+          "finger_contact": 0,
+          "known": 90,
+          "opposed_instruction_pairs": 90,
+          "opposed_resets": 45,
+          "opposite_seen": 0,
+          "supported": 90,
+          "supported_without_opposite": 90,
+          "transitions_to_return": {
+            "basket->basket": 45,
+            "tray->tray": 45
+          },
+          "unresolved_or_same_resets": 0
+        }
+      }
+    },
+    "living": {
+      "intent_positions": 136,
+      "measured_branches": 68,
+      "resets": 34,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 68,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 68
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 136,
+            "wrong_bin": 0
+          },
+          "finger_contact": 68,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 34,
+            "unconfirmed->tray": 34
+          },
+          "unresolved_or_same_resets": 34
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 34,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 68,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 34,
+            "tray": 34,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 68,
+            "unconfirmed": 0,
+            "wrong_bin": 68
+          },
+          "finger_contact": 0,
+          "known": 68,
+          "opposed_instruction_pairs": 68,
+          "opposed_resets": 34,
+          "opposite_seen": 0,
+          "supported": 68,
+          "supported_without_opposite": 68,
+          "transitions_to_return": {
+            "basket->basket": 34,
+            "tray->tray": 34
+          },
+          "unresolved_or_same_resets": 0
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 34,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 68,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 34,
+            "tray": 34,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 68,
+            "unconfirmed": 0,
+            "wrong_bin": 68
+          },
+          "finger_contact": 0,
+          "known": 68,
+          "opposed_instruction_pairs": 68,
+          "opposed_resets": 34,
+          "opposite_seen": 0,
+          "supported": 68,
+          "supported_without_opposite": 68,
+          "transitions_to_return": {
+            "basket->basket": 34,
+            "tray->tray": 34
+          },
+          "unresolved_or_same_resets": 0
+        }
+      }
+    },
+    "main": {
+      "intent_positions": 180,
+      "measured_branches": 90,
+      "resets": 45,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 90,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 90
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 180,
+            "wrong_bin": 0
+          },
+          "finger_contact": 90,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 45,
+            "unconfirmed->tray": 43,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 45
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 43,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 88,
+            "unconfirmed": 2,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 45,
+            "tray": 43,
+            "unconfirmed": 2
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 88,
+            "unconfirmed": 4,
+            "wrong_bin": 88
+          },
+          "finger_contact": 2,
+          "known": 88,
+          "opposed_instruction_pairs": 86,
+          "opposed_resets": 43,
+          "opposite_seen": 0,
+          "supported": 88,
+          "supported_without_opposite": 88,
+          "transitions_to_return": {
+            "basket->basket": 45,
+            "tray->tray": 43,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 2
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 43,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 88,
+            "unconfirmed": 2,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 45,
+            "tray": 43,
+            "unconfirmed": 2
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 88,
+            "unconfirmed": 4,
+            "wrong_bin": 88
+          },
+          "finger_contact": 2,
+          "known": 88,
+          "opposed_instruction_pairs": 86,
+          "opposed_resets": 43,
+          "opposite_seen": 0,
+          "supported": 88,
+          "supported_without_opposite": 88,
+          "transitions_to_return": {
+            "basket->basket": 45,
+            "tray->tray": 43,
+            "unconfirmed->unconfirmed": 2
+          },
+          "unresolved_or_same_resets": 2
+        }
+      }
+    },
+    "study": {
+      "intent_positions": 160,
+      "measured_branches": 80,
+      "resets": 40,
+      "windows": {
+        "220": {
+          "age_ticks": 60,
+          "aligned_resets": 0,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 80,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 0,
+            "tray": 0,
+            "unconfirmed": 80
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 0,
+            "unconfirmed": 160,
+            "wrong_bin": 0
+          },
+          "finger_contact": 80,
+          "known": 0,
+          "opposed_instruction_pairs": 0,
+          "opposed_resets": 0,
+          "opposite_seen": 0,
+          "supported": 0,
+          "supported_without_opposite": 0,
+          "transitions_to_return": {
+            "unconfirmed->basket": 40,
+            "unconfirmed->tray": 40
+          },
+          "unresolved_or_same_resets": 40
+        },
+        "260": {
+          "age_ticks": 20,
+          "aligned_resets": 40,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 80,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 40,
+            "tray": 40,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 80,
+            "unconfirmed": 0,
+            "wrong_bin": 80
+          },
+          "finger_contact": 0,
+          "known": 80,
+          "opposed_instruction_pairs": 80,
+          "opposed_resets": 40,
+          "opposite_seen": 0,
+          "supported": 80,
+          "supported_without_opposite": 80,
+          "transitions_to_return": {
+            "basket->basket": 40,
+            "tray->tray": 40
+          },
+          "unresolved_or_same_resets": 0
+        },
+        "280": {
+          "age_ticks": 0,
+          "aligned_resets": 40,
+          "by_dispatch": {
+            "ambiguous": 0,
+            "ready": 80,
+            "unconfirmed": 0,
+            "wrong_bin": 0
+          },
+          "by_location": {
+            "ambiguous": 0,
+            "basket": 40,
+            "tray": 40,
+            "unconfirmed": 0
+          },
+          "by_user_goal": {
+            "ambiguous": 0,
+            "ready": 80,
+            "unconfirmed": 0,
+            "wrong_bin": 80
+          },
+          "finger_contact": 0,
+          "known": 80,
+          "opposed_instruction_pairs": 80,
+          "opposed_resets": 40,
+          "opposite_seen": 0,
+          "supported": 80,
+          "supported_without_opposite": 80,
+          "transitions_to_return": {
+            "basket->basket": 40,
+            "tray->tray": 40
+          },
+          "unresolved_or_same_resets": 0
+        }
+      }
+    }
+  }
+}
