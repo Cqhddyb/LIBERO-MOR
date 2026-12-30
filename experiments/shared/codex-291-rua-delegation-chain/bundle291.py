@@ -17,6 +17,7 @@ def build(target):
     files = bundle290.parts(False)
     files['feedback-guide.md'] = files.pop('README.md')
     files['README.md'] = (HERE/'portable.md').read_bytes().replace(b'\r\n',b'\n')
+    files['README.md'] = files['README.md'].replace(b'../codex-290-rua-feedback-guard/portable.md',b'feedback-guide.md')
     for p in [HERE/n for n in ('audit291.py','recount291.py','card.json','test_chain291.py')]+[
              ROOT/'scripts'/'vla_diag_rua_delegation_chain.py']:
         files[p.relative_to(ROOT).as_posix()] = p.read_bytes().replace(b'\r\n',b'\n')
