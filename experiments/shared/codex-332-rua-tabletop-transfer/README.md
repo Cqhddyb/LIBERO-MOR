@@ -62,3 +62,14 @@ The [paired interval reader](stats332.py) keeps all 44 clusters in the resamplin
 python -B -I -S "$D/stats332.py" "$ROOT" --small-index "$SMALL" --small-seal "$SMALL_SEAL" \
   --large-index "$LARGE" --large-seal "$LARGE_SEAL"
 ```
+
+## First verified transfer block (accounting only)
+
+The [8B block 00 report](receipts/8b-00/report.json) covers indices 0–15 in the remaining panel, not the four pilot resets. Both independent readers verified the same host ledger and worker receipts. This is the first part of one 640-position cohort, not an additional study or a score.
+
+```sh
+python -B -I -S "$D/receive332.py" "$D/receipts/8b-00" \
+  --plan 17e40f82df9872d67cc3d7fec1ce68f85b3df092dacbf3e79d84ee2a5c9d7e32 \
+  --seal edf7fe6adedb294c89a6e47ad2d44a5321241000b4aea9d2561b98afab7b20d5 \
+  --verify "$D/receipts/8b-00/report.json"
+```
