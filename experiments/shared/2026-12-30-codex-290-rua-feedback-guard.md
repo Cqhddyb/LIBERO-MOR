@@ -31,3 +31,8 @@
 
 - [工件锁](codex-290-rua-feedback-guard/own.json) `fb35e732eb8107ec1ee89c1031e14b95ce3c6873e1bff4e10486d455025ff7ee`：38 项 182,071 字节。两版 Python 按 `bundle290.py OUTPUT.zip --own-only` 独立构建字节完全一致。解包后 `python -B -I -S feedback.py smoke` 在临时目录实际验证相机、工作端、去重、回执、计分；换封条、重复写入和尝试读取未随包附带的正式成绩均拒绝。无权重、真实画面、动作或私有路径。
 - 轻量包只为外部接口及自建评测，不能当归档模型结果。尚无跨组合发题许可。
+
+## 2026-12-30T14:04:56+08:00 | Codex | 07 · 图像绑定完成，仅放行 290-transfer-only
+
+- 冻结开发回执 2B `80571e31534f0949bdbef65621e69e80a1500d5ad0a7942240cdb245da2535a8`、8B `bbc2e63e2fac091ad552b230cef6fcc6cc30a378bd0c495bc90fde5d08dc4de3`。289 跨组合 `76da1223a16df6704fdc5ccfed82bbee548abef66ec20f687c6d6ca2878d80ea` 已验；两个工作端使用同一订单 `aff2679d2a4e2a1fba98fd152afed4b8af31b676783f19a49a13e2bab52f8952`，每个 2,920 个唯一问包、3,504 次引用。无开发重叠。
+- 仅准 03 的两个原端工作者按原准入、原子独占实查与权重门禁各执行上述订单一次，合成锚 2B `c3fe9eb5e381fab6e392743e46eaa4d7dc789b5f8c13e9900ceffa83edf8bb9e`、8B `ac7df79e0ddce10afd18d00e0cab6e72d5f316a63c624a0e81ae47ba9644ebe5`。先核开发封口，双端完成存档后再授权计分。不重试、不更新提示词。
