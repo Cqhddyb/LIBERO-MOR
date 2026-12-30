@@ -1,0 +1,143 @@
+{
+  "cells": "e167dc52faf555a7e33a26aa7db60e04363e242ad2cbfe453770d29c72587c9c",
+  "fields": {
+    "intent": {
+      "both_correct": 13,
+      "change_goal": {
+        "both_correct_under_both_codes": 5,
+        "opposite_truth": 8,
+        "total": 8
+      },
+      "direct": {
+        "correct": 13,
+        "literal_true": 5,
+        "valid": 15
+      },
+      "literal_same": 2,
+      "one_or_more_invalid": 1,
+      "reverse": {
+        "correct": 16,
+        "literal_true": 8,
+        "valid": 16
+      },
+      "scorable": 16,
+      "total": 16,
+      "unknown": 0
+    },
+    "location": {
+      "both_correct": 3,
+      "change_frame": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 3,
+        "total": 4
+      },
+      "direct": {
+        "correct": 4,
+        "literal_true": 1,
+        "valid": 8
+      },
+      "literal_same": 4,
+      "one_or_more_invalid": 0,
+      "reverse": {
+        "correct": 6,
+        "literal_true": 3,
+        "valid": 8
+      },
+      "scorable": 7,
+      "total": 8,
+      "unknown": 1
+    },
+    "mismatch": {
+      "both_correct": 2,
+      "change_frame": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 6,
+        "total": 8
+      },
+      "change_goal": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 7,
+        "total": 8
+      },
+      "direct": {
+        "correct": 9,
+        "literal_true": 3,
+        "valid": 16
+      },
+      "literal_same": 13,
+      "one_or_more_invalid": 0,
+      "reverse": {
+        "correct": 7,
+        "literal_true": 0,
+        "valid": 16
+      },
+      "scorable": 14,
+      "total": 16,
+      "unknown": 2
+    },
+    "retry": {
+      "both_correct": 0,
+      "change_frame": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 6,
+        "total": 8
+      },
+      "change_goal": {
+        "both_correct_under_both_codes": 0,
+        "opposite_truth": 7,
+        "total": 8
+      },
+      "direct": {
+        "correct": 7,
+        "literal_true": 0,
+        "valid": 16
+      },
+      "literal_same": 13,
+      "one_or_more_invalid": 2,
+      "reverse": {
+        "correct": 6,
+        "literal_true": 1,
+        "valid": 14
+      },
+      "scorable": 14,
+      "total": 16,
+      "unknown": 2
+    }
+  },
+  "host_wait_ns": 8951418764,
+  "images": 8,
+  "intersections": {
+    "ready": {
+      "all_four": 0,
+      "both_inputs": 3,
+      "comparison_not_retry": 0,
+      "inputs_and_comparison": 0,
+      "n": 7,
+      "retry_not_comparison": 0
+    },
+    "unknown": {
+      "all_four": 0,
+      "both_inputs": 0,
+      "comparison_not_retry": 0,
+      "inputs_and_comparison": 0,
+      "n": 2,
+      "retry_not_comparison": 0
+    },
+    "wrong_bin": {
+      "all_four": 0,
+      "both_inputs": 3,
+      "comparison_not_retry": 2,
+      "inputs_and_comparison": 2,
+      "n": 7,
+      "retry_not_comparison": 0
+    }
+  },
+  "new_policy_rollouts": 0,
+  "phase": "dev",
+  "plan": "945552f3a9466898043b77426143b878badfe2c6f4856087f3c93c8f676b9389",
+  "questions": 112,
+  "receipt": "8ad93dacdb3b8c5dcdb6e1c8c4a6a1cd5e177d5fe1c9149f7b2d11264c65cdc8",
+  "resets": 4,
+  "schema": "rua-handback-two-codes-v1",
+  "worker_ns": 8042050906
+}
