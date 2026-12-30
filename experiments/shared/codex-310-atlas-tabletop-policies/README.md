@@ -38,17 +38,26 @@ D=experiments/shared/codex-310-atlas-tabletop-policies
 python -B -I -S "$D/receipt310.py" pilot_tail "$D/pilot_tail.json.gz" --pin bbcd63b2fe739c2207423e10ec71cb3d3a479b2e828f3c6e4fde492853c8e955
 ```
 
+## Checking a continuation without rerunning the pilot
+
+The remaining 320 positions per policy are four contiguous execution blocks, `[8,88)`, `[88,168)`, `[168,248)`, `[248,328)`, not four independently selected test sets. [The entry point](continue310.py) verifies both preceding policies in place before accepting **one** separately released block. It calls the original episode and isolated replay code. No automatic promotion, retry or replacement of an uncertain key is allowed. Each compact grant commits to the ordered ticket list and the prior joint ledger chain.
+
+[The offline reader](blocks310.py) accepts trusted joint digests in order, one `--pin` per completed block, starting at block 0. With no additional digests it checks only the two pilot ledgers (`positions_per_policy: 8`, `score: null`). `assemble` requires all four blocks and preserves the original `remaining` order for the existing full-panel reader. The local fixtures in [chain tests](test_blocks310.py) and [host tests](check_blocks310.py) are synthetic, not participant trials.
+
 ## Recompute without a simulator or checkpoint
 
-From the repository root, Python 3.10+. The last two commands require NumPy.
+From the repository root, Python 3.10+. The last four commands require NumPy.
 
 ```sh
 D=experiments/shared/codex-310-atlas-tabletop-policies
 python -B -I -S "$D/plan310.py"
 python -B -I -S "$D/events310.py"
+python -B -I -S "$D/blocks310.py"
 python -B -I -S -m unittest discover -s "$D"
 python -B -I "$D/events310.py" --numpy
 python -B -I "$D/checks310.py"
+python -B -I "$D/check_pilot310.py"
+python -B -I "$D/check_blocks310.py"
 ```
 
 [The counter audit](events310.py) uses all 350 physical **control** sequences from [267](../codex-267-atlas-tabletop-witness/README.md), including the 22 directions outside the screened kit. The two legacy readers and the tabletop scorer agree on the shared event fields. 339 controls finished strictly and with transport evidence; 328 belong to a pair with both directions confirmed. The control sequences are not predictions. The extra NumPy check verifies the historical event vocabulary only; neither reference surface is used to reset a table.
