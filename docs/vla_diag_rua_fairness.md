@@ -8,6 +8,8 @@
 
 **Can a host reuse a frame?** In the [four-table camera audit](../experiments/shared/codex-318-rua-tabletop-frames/README.md), all 984 same-tick dual rereads matched. One-second-old labels matched across all 328 branches, yet neither camera was identical on any branch (2.07% of front and 16.57% of wrist pixels changed). Reuse the rendering context, not an old observation. This is a fidelity check, not a model or throughput result.
 
+**An endpoint tie can hide opposite physical results.** In the [remaining four-table controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md#remaining-160-resets-an-endpoint-tie-hides-266-reversals), waiting and retrying each succeeded strictly on 313 of 636 confirmed starts at the requested second destination. Retrying repaired 133 and broke 133. With the four unconfirmed positions retained, the totals were 315 and 314 of 640. These are matched skill controls, not an agent comparison.
+
 The [32 matched physical controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md) also show why judge and skill matter: six of eight pairs required switching for strict completion, four for transport-witnessed completion. This pilot uses only one object pair, not a population estimate.
 
 **Do not blame a planner for an unavailable skill.** Of 305 strict misses in the [boolean transfer run](../experiments/shared/codex-323-rua-decision-limits/README.md), 190 had no success in the four physical controls. On 114 other positions both routes failed after the observed first decision. Only one remaining miss could be fixed by changing the second reply. This is a limit of the measured continuations, not evidence that a new low-level controller would fail.
