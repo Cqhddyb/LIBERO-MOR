@@ -1,6 +1,6 @@
 # Hybrid control: compare like with like
 
-[One-page report for new participants](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
+[Reproduce all four-table controls or audit your pilot](../experiments/shared/codex-328-rua-tabletop-audit/README.md) · [Earlier transfer panel](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
 
 **Check both issued and unissued actions.** In the [physical abstention test](../experiments/shared/codex-326-rua-return-smoke/README.md), the host returned 24/24 blocks on time, issued none of the other 24 and kept all 16 positions. A refusal is not a timeout. Count only executed ticks and do not assign a terminal verdict to a truncated path. The test has no participant score.
 

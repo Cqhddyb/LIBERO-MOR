@@ -1,0 +1,964 @@
+{
+  "camera": {
+    "branches": 328,
+    "model_calls": 0,
+    "online_latency": null,
+    "opposite_directions": {
+      "220": {
+        "n": 164,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      },
+      "260": {
+        "n": 164,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      },
+      "280": {
+        "n": 164,
+        "same_both": 0,
+        "same_front": 0,
+        "same_wrist": 0
+      }
+    },
+    "protocol": "atlas-tabletop-handoff-rgb-v1",
+    "receipts": "efc91f8c0931f66c187e2778788c71daec5b725e33c8d88f187018b89cebdef8",
+    "repeated_dual_reads": 984,
+    "report": "24b306bc41d9e7281cf594134a3aca94ec67a6152704ad3d2b5e4f13f10b6cee",
+    "resets": 164,
+    "score": null,
+    "verified_ticks_per_pass": 183680,
+    "versus_handback": {
+      "220": {
+        "age_ms": 3000,
+        "all": {
+          "agentview": {
+            "abs_sum": 726575285,
+            "changed": 4182150,
+            "pixels": 21495808
+          },
+          "n": 328,
+          "robot0_eye_in_hand": {
+            "abs_sum": 2389380950,
+            "changed": 20591124,
+            "pixels": 21495808
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "changed_label": {
+          "agentview": {
+            "abs_sum": 723035543,
+            "changed": 4151051,
+            "pixels": 21364736
+          },
+          "n": 326,
+          "robot0_eye_in_hand": {
+            "abs_sum": 2377117666,
+            "changed": 20461781,
+            "pixels": 21364736
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "same_label": {
+          "agentview": {
+            "abs_sum": 3539742,
+            "changed": 31099,
+            "pixels": 131072
+          },
+          "n": 2,
+          "robot0_eye_in_hand": {
+            "abs_sum": 12263284,
+            "changed": 129343,
+            "pixels": 131072
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        }
+      },
+      "260": {
+        "age_ms": 1000,
+        "all": {
+          "agentview": {
+            "abs_sum": 9263935,
+            "changed": 445675,
+            "pixels": 21495808
+          },
+          "n": 328,
+          "robot0_eye_in_hand": {
+            "abs_sum": 24008819,
+            "changed": 3562457,
+            "pixels": 21495808
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "changed_label": {
+          "agentview": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "n": 0,
+          "robot0_eye_in_hand": {
+            "abs_sum": 0,
+            "changed": 0,
+            "pixels": 0
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        },
+        "same_label": {
+          "agentview": {
+            "abs_sum": 9263935,
+            "changed": 445675,
+            "pixels": 21495808
+          },
+          "n": 328,
+          "robot0_eye_in_hand": {
+            "abs_sum": 24008819,
+            "changed": 3562457,
+            "pixels": 21495808
+          },
+          "same_both": 0,
+          "same_front": 0,
+          "same_wrist": 0
+        }
+      }
+    }
+  },
+  "host_self_test": {
+    "calls": 40,
+    "camera_including_close_ns": 40925718021,
+    "distinct": 32,
+    "fresh_pairs": 48,
+    "grants": {
+      "by_boundary": [
+        16,
+        8,
+        0
+      ],
+      "complete_paths": 0,
+      "first_invalid": 8,
+      "issued": 24,
+      "maximum_blocks": 48,
+      "positions": 16,
+      "returned_on_tick": 24,
+      "second_invalid": 8,
+      "unissued_after_invalid": 24
+    },
+    "host_wait_ns": 486994817,
+    "inner_exchange_within_wait_ns": 221197182,
+    "ledger": "c169692219ac9b62626695128661c25f096c9cf3732f06fc6a5d9cd6be503070",
+    "model": false,
+    "outer": 24,
+    "plan": "a44b03e1ce43d6ee8bfac51eb8669f85b565514ac03fe36282078cb1a36732ad",
+    "replayed_pairs": 24,
+    "report": "2b9203019f6b0cd04c08401d95d19a4e63f4f3211374b0089cfcfbf3ab915a01",
+    "schema": "tabletop-two-return-abstention-v1",
+    "score": null,
+    "simulated_seconds": 336,
+    "ticks": 6720
+  },
+  "model_calls": 0,
+  "pilot": {
+    "physical": {
+      "control_ticks": 26880,
+      "intent_references": 16,
+      "ledger": "9075439d3e31522cf46ae7d99f0bde9a5c9b5b372d91836e1d18890f6fe50d04",
+      "opportunities": {
+        "coverage": {
+          "low_impact": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 0,
+              "n": 8,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 8,
+              "retry_only": 0,
+              "wait_only": 8
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 8,
+              "neither": 2,
+              "retry_gain": 6,
+              "retry_loss": 0,
+              "retry_only": 6,
+              "wait_only": 0
+            }
+          },
+          "strict": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 0,
+              "n": 8,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 8,
+              "retry_only": 0,
+              "wait_only": 8
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 8,
+              "neither": 2,
+              "retry_gain": 6,
+              "retry_loss": 0,
+              "retry_only": 6,
+              "wait_only": 0
+            }
+          },
+          "witnessed": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 0,
+              "n": 8,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 8,
+              "retry_only": 0,
+              "wait_only": 8
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 8,
+              "neither": 4,
+              "retry_gain": 4,
+              "retry_loss": 0,
+              "retry_only": 4,
+              "wait_only": 0
+            }
+          }
+        },
+        "intent_positions": 16,
+        "model_calls": 0,
+        "pairs": {
+          "fixed_goal": {
+            "low_impact": {
+              "missing_path": 2,
+              "must_switch": 6,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            },
+            "strict": {
+              "missing_path": 2,
+              "must_switch": 6,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            },
+            "witnessed": {
+              "missing_path": 4,
+              "must_switch": 4,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            }
+          },
+          "fixed_observation": {
+            "low_impact": {
+              "missing_path": 2,
+              "must_switch": 6,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            },
+            "strict": {
+              "missing_path": 2,
+              "must_switch": 6,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            },
+            "witnessed": {
+              "missing_path": 4,
+              "must_switch": 4,
+              "other_feasible": 0,
+              "pairs": 8,
+              "same_state": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "participant_score": null,
+        "second_route": "requested"
+      },
+      "physical": 32,
+      "prefixes": 8,
+      "replay_ticks": 26880,
+      "report": "95d3fad4f19df8305d4925e8b741514931f160793ceb5830d7b5516c9495fad0",
+      "starts": 4
+    },
+    "transmission": {
+      "assignments": 192,
+      "ledger": "e417ee5320c23857e7719e2ffc8bd328e5e63616b205fa85ce979617c5e0e029",
+      "modes": {
+        "q127": {
+          "order": [
+            "00",
+            "10",
+            "01",
+            "11"
+          ],
+          "outcomes": {
+            "low_impact": {
+              "completed": {
+                "00": 14,
+                "01": 13,
+                "10": 14,
+                "11": 12
+              },
+              "pairs": 8,
+              "required": {
+                "00": 6,
+                "01": 3,
+                "10": 6,
+                "11": 3
+              }
+            },
+            "strict": {
+              "completed": {
+                "00": 14,
+                "01": 13,
+                "10": 14,
+                "11": 12
+              },
+              "pairs": 8,
+              "required": {
+                "00": 6,
+                "01": 3,
+                "10": 6,
+                "11": 3
+              }
+            },
+            "witnessed": {
+              "completed": {
+                "00": 12,
+                "01": 12,
+                "10": 11,
+                "11": 11
+              },
+              "pairs": 8,
+              "required": {
+                "00": 4,
+                "01": 4,
+                "10": 3,
+                "11": 3
+              }
+            }
+          },
+          "positions": 16
+        },
+        "q7": {
+          "order": [
+            "00",
+            "10",
+            "01",
+            "11"
+          ],
+          "outcomes": {
+            "low_impact": {
+              "completed": {
+                "00": 14,
+                "01": 12,
+                "10": 13,
+                "11": 10
+              },
+              "pairs": 8,
+              "required": {
+                "00": 6,
+                "01": 4,
+                "10": 3,
+                "11": 1
+              }
+            },
+            "strict": {
+              "completed": {
+                "00": 14,
+                "01": 12,
+                "10": 13,
+                "11": 10
+              },
+              "pairs": 8,
+              "required": {
+                "00": 6,
+                "01": 4,
+                "10": 3,
+                "11": 1
+              }
+            },
+            "witnessed": {
+              "completed": {
+                "00": 12,
+                "01": 9,
+                "10": 12,
+                "11": 10
+              },
+              "pairs": 8,
+              "required": {
+                "00": 4,
+                "01": 3,
+                "10": 4,
+                "11": 3
+              }
+            }
+          },
+          "positions": 16
+        }
+      },
+      "new_episodes": 128,
+      "report": "23ea4345232ceba0fc8c486949bcbbeebd5e5b59b2d2dbe4a484be3345ccb7ae"
+    }
+  },
+  "remainder": {
+    "exchange": {
+      "outcomes": {
+        "low_impact": {
+          "both": {
+            "exchanged": 1,
+            "gain": 1,
+            "loss": 69,
+            "n": 320,
+            "original": 69
+          },
+          "positions": {
+            "exchanged": 248,
+            "gain": 9,
+            "loss": 142,
+            "n": 640,
+            "original": 381
+          }
+        },
+        "strict": {
+          "both": {
+            "exchanged": 1,
+            "gain": 1,
+            "loss": 69,
+            "n": 320,
+            "original": 69
+          },
+          "positions": {
+            "exchanged": 248,
+            "gain": 9,
+            "loss": 145,
+            "n": 640,
+            "original": 384
+          }
+        },
+        "witnessed": {
+          "both": {
+            "exchanged": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 320,
+            "original": 0
+          },
+          "positions": {
+            "exchanged": 243,
+            "gain": 79,
+            "loss": 146,
+            "n": 640,
+            "original": 310
+          }
+        }
+      },
+      "report": "8a21e126b52064abc795e977eb1a31a784845c6b1162c2d2cc3b45032db969ed",
+      "retries": 154
+    },
+    "physical": {
+      "control_ticks": 1075200,
+      "intent_references": 640,
+      "ledger": "dd4d71703f80be5137e066932a28ad1126aff53a20259fab31fcfd87007e8260",
+      "opportunities": {
+        "coverage": {
+          "low_impact": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 180,
+              "n": 318,
+              "neither": 8,
+              "retry_gain": 0,
+              "retry_loss": 130,
+              "retry_only": 0,
+              "wait_only": 130
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 4,
+              "neither": 1,
+              "retry_gain": 1,
+              "retry_loss": 2,
+              "retry_only": 1,
+              "wait_only": 2
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 318,
+              "neither": 185,
+              "retry_gain": 133,
+              "retry_loss": 0,
+              "retry_only": 133,
+              "wait_only": 0
+            }
+          },
+          "strict": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 180,
+              "n": 318,
+              "neither": 5,
+              "retry_gain": 0,
+              "retry_loss": 133,
+              "retry_only": 0,
+              "wait_only": 133
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 4,
+              "neither": 1,
+              "retry_gain": 1,
+              "retry_loss": 2,
+              "retry_only": 1,
+              "wait_only": 2
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 318,
+              "neither": 185,
+              "retry_gain": 133,
+              "retry_loss": 0,
+              "retry_only": 133,
+              "wait_only": 0
+            }
+          },
+          "witnessed": {
+            "ambiguous": {
+              "either": 0,
+              "n": 0,
+              "neither": 0,
+              "retry_gain": 0,
+              "retry_loss": 0,
+              "retry_only": 0,
+              "wait_only": 0
+            },
+            "ready": {
+              "either": 0,
+              "n": 318,
+              "neither": 5,
+              "retry_gain": 0,
+              "retry_loss": 313,
+              "retry_only": 0,
+              "wait_only": 313
+            },
+            "unconfirmed": {
+              "either": 0,
+              "n": 4,
+              "neither": 1,
+              "retry_gain": 1,
+              "retry_loss": 2,
+              "retry_only": 1,
+              "wait_only": 2
+            },
+            "wrong_bin": {
+              "either": 0,
+              "n": 318,
+              "neither": 189,
+              "retry_gain": 129,
+              "retry_loss": 0,
+              "retry_only": 129,
+              "wait_only": 0
+            }
+          }
+        },
+        "intent_positions": 640,
+        "model_calls": 0,
+        "pairs": {
+          "fixed_goal": {
+            "low_impact": {
+              "missing_path": 185,
+              "must_switch": 57,
+              "other_feasible": 74,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 4
+            },
+            "strict": {
+              "missing_path": 185,
+              "must_switch": 57,
+              "other_feasible": 74,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 4
+            },
+            "witnessed": {
+              "missing_path": 189,
+              "must_switch": 127,
+              "other_feasible": 0,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 4
+            }
+          },
+          "fixed_observation": {
+            "low_impact": {
+              "missing_path": 188,
+              "must_switch": 127,
+              "other_feasible": 3,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 2
+            },
+            "strict": {
+              "missing_path": 188,
+              "must_switch": 127,
+              "other_feasible": 3,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 2
+            },
+            "witnessed": {
+              "missing_path": 192,
+              "must_switch": 126,
+              "other_feasible": 0,
+              "pairs": 320,
+              "same_state": 0,
+              "unresolved": 2
+            }
+          }
+        },
+        "participant_score": null,
+        "second_route": "requested"
+      },
+      "physical": 1280,
+      "prefixes": 320,
+      "replay_ticks": 1075200,
+      "report": "11df651e3e0d5190d9ebb3aa35ed317453fe8fcc7c0a3fe37e08d0057262fee0",
+      "starts": 160
+    },
+    "text": {
+      "instructions": 88,
+      "outcomes": {
+        "low_impact": {
+          "pair_types": {
+            "missing_path": 185,
+            "must_switch": 57,
+            "other_feasible": 74,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 74,
+                "rate": 0.23125
+              },
+              "positions": {
+                "n": 640,
+                "passed": 314,
+                "rate": 0.490625
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 69,
+                "rate": 0.215625
+              },
+              "positions": {
+                "n": 640,
+                "passed": 381,
+                "rate": 0.5953125
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 312,
+                "rate": 0.4875
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 129,
+              "loss": 62,
+              "net": 67,
+              "net_rate": 0.1046875
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.1078125
+            }
+          }
+        },
+        "strict": {
+          "pair_types": {
+            "missing_path": 185,
+            "must_switch": 57,
+            "other_feasible": 74,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 74,
+                "rate": 0.23125
+              },
+              "positions": {
+                "n": 640,
+                "passed": 314,
+                "rate": 0.490625
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 69,
+                "rate": 0.215625
+              },
+              "positions": {
+                "n": 640,
+                "passed": 384,
+                "rate": 0.6
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 315,
+                "rate": 0.4921875
+              },
+              "required": {
+                "n": 57,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 132,
+              "loss": 62,
+              "net": 70,
+              "net_rate": 0.109375
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 3,
+              "net": 69,
+              "net_rate": 0.1078125
+            }
+          }
+        },
+        "witnessed": {
+          "pair_types": {
+            "missing_path": 189,
+            "must_switch": 127,
+            "other_feasible": 0,
+            "pairs": 320,
+            "same_state": 0,
+            "unresolved": 4
+          },
+          "rules": {
+            "retry": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 130,
+                "rate": 0.203125
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "text": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 310,
+                "rate": 0.484375
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            },
+            "wait": {
+              "pairs": {
+                "n": 320,
+                "passed": 0,
+                "rate": 0.0
+              },
+              "positions": {
+                "n": 640,
+                "passed": 315,
+                "rate": 0.4921875
+              },
+              "required": {
+                "n": 127,
+                "passed": 0,
+                "rate": 0.0
+              }
+            }
+          },
+          "text_minus": {
+            "retry": {
+              "gain": 238,
+              "loss": 58,
+              "net": 180,
+              "net_rate": 0.28125
+            },
+            "wait": {
+              "gain": 72,
+              "loss": 77,
+              "net": -5,
+              "net_rate": -0.0078125
+            }
+          }
+        }
+      },
+      "positions": 640,
+      "report": "1391e948ae192fd90814925fa327ebf8b0e2d6aed0848382f7a1e14289425edc",
+      "retries": 154
+    }
+  },
+  "role": "controls",
+  "schema": "rua-tabletop-audit-v1",
+  "score": null
+}
