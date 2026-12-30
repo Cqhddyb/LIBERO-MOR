@@ -12,6 +12,33 @@
 
 `INVALID` ends the session **before** the next block. It is a measured refusal, not a transport timeout. Use the same fixed 20 Hz lockstep schedule for all participants. Do not compare timings against a host with a different camera or concurrency profile. A renderer may be kept within one reset, but each hand-back needs two independent productions of the ordered image pair. The policy receives one of the two matching pairs, not four views.
 
+## Transfer: every delivery was retried
+
+[Complete receipts and worker routes](transfer.json.gz) · [Verified card](transfer-card.json) · [Physical controls](../codex-293-rua-split-repair/README.md)
+
+**The supervisor chose `retry` on all 584 trials.** This recovered all 113 demonstrated opportunities with a transport witness, but it also requested another move on all 291 already-correct deliveries. The recovery rate by itself cannot distinguish a selective controller from a constant action.
+
+| First delivery at tick 280 | Positions | Retry | Second destination correct | Strict | Low impact | With transport witness |
+|---|---:|---:|---:|---:|---:|---:|
+| Already correct | 291 | 291 | 290 | 164 | 164 | 0 |
+| Confirmed wrong | 291 | 291 | 290 | 113 | 112 | 113 |
+| Unconfirmed | 2 | 2 | 2 | 0 | 0 | 0 |
+| Total | 584 | 584 | 582 | 277 | 276 | 113 |
+
+Each of 146 transfer resets had two first dispatches crossed with two opposing instructions. The second destination was correct on 582/584; one reply selected the wrong bin and another tied (36.75 vs 36.75) at position 52. That tie stopped at tick 560 and stayed in the denominator. This is separate from the incomplete development batch below. Transfer is not the sealed holdout.
+
+- **Task versus skill.** In 164 strict finishes the requested retry lacked a transport witness. All 164 started with a correct placement and ended with exclusive support, first-delivery and second-object transport evidence. A post-hoc count from the recorded outcomes found a confirmed retry grip in 52, but no confirmed retry lift or carry in any of the 164. This is not proof that the first object never moved. Do not reclassify these 164 task completions as physical failures.
+- **Cost of intervention.** For the 583 complete paths, compare against the measured wait path holding the agent's **chosen** second destination fixed. Retrying gained 113 and lost 279 witnessed completions; of the losses, 163 remained strict and 116 lost strict success. With strict itself as the endpoint, retrying gained 114 and lost 116. In contrast, `113/113 rescued` conditions on initial mistakes and fixes the **requested** second destination. Do not subtract counts across these definitions. Neither baseline is another online run.
+- **Paired generalization.** With the same instruction and both first dispatches, 63/292 pairs finished strictly, 62/292 met low impact and 0/292 had a witness on both. A witness was physically demonstrated from both starts for 107 pairs. With the same dispatch and opposite instructions, 0/292 passed both strictly. The first question never changed the selected action across either contrast.
+- **Host integrity.** All 584 sessions were replayed in separate CPU processes. 1,751/1,751 issued blocks returned on the prescribed tick (584 + 584 + 583); one final block was never issued after the tie. 490,280 control ticks, 1,168 real questions, 584 renderer contexts, 2,336 real front/wrist pair productions and zero pixel hits. No replacement trial was issued.
+- **Time.** Per-trial medians: simulation 42.000 s, control wall 17.487 s, paired wall minus simulation −24.508 s. Camera acquisition and verification took 3.266 s and host blocking 0.265 s, both **inside** control. The worker recorded 70.3 ms median local time per call. The host used eight concurrent software simulators; summed trial durations are not batch duration. The older boolean host used a different renderer lifecycle; this does not measure a model speedup.
+
+```sh
+D=experiments/shared/codex-309-rua-named-skills
+python -B -I -S "$D/read309.py" transfer verify
+python -B -I -S "$D/recount309.py" transfer
+```
+
 ## Try an external supervisor
 
 Python 3.10+, from the repository root. The demo uses an actual child process on synthetic images, with no model or simulator.
