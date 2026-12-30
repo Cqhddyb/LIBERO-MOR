@@ -1,0 +1,19 @@
+# Crossed replication / 换面后，能否保持双向成功？
+
+**离线复算**：Python 3.10 及以上，无第三方包。在解压目录按顺序执行下面四条命令。先从发布记录独立确认 ZIP 的 SHA-256；不要只用提交者自己提供的摘要。这里是历史实测的投影，不重跑推理或物理回放。`audit334.py` 独立枚举行对、核查分类与配对计数；后两条命令重新生成全部指标和自举区间并对照原卡。原生与 RUA 不是同一任务或预算，不能跨表排名。
+
+```sh
+python -B -I -S test_crossed334.py
+python -B -I -S audit334.py
+python -B -I -S crossed334.py native-plan.json.gz native-events.json.gz --pin c7b3b64df24ed2e283447bb364fddcee4b9fe2cb1d8318deb8932c6760501999 --seal 8b2ffec1fbca424a3d1dd46ea25931a37bd72ccfdc1375bce42228e659d0f9cd --verify native-card.json
+python -B -I -S crossed334.py rua-plan.json.gz rua-events.json.gz --pin 5e43b594e473f9f9e6f946f3e2e3c109d983b42767e34fc268b6e37a042e379f --seal 3e436fea8dabe310c6574ed7111ab6f4d5bfebc050fbce88e043ec4fbc1043fc --verify rua-card.json
+```
+
+Expected SHA-256 of canonical report JSON: native `9f9e89bb215cd7b5bdceb7c5bdf7073549c93685f4b478ca1de1435d44118175`, RUA `57487626c0a1efbd5c9124b3949bb9389bd85a4f5574ef9dd93babb2318a853a`. Hash the parsed JSON as in `crossed334.pin`, not gzip bytes. The independent audit checks linked records and counts, not the identity of a worker or the resampling implementation. External pins, original receipts, replay and host checks are still required.
+
+## Score a new matched comparison
+
+1. The **evaluator** freezes one complete `crossed-replication-v1` plan before collecting outcomes. Register the parent design digest, two distinct peer names in comparison order, and all rows. Rows contain `objects` (two ordered names), `task` (actual receiver or user assignment), `surface`, `reset` (trusted commitment), `text` (two ordered text digests), and `ids` (two unique evaluator keys). One reset per object pair and surface. Match text across surfaces. Native: change requested object, keep receiver. RUA: repeat the same user request after two forced, opposite dispatches in fixed order. Use the same task grammar, scene semantics and budget within each track. Do not expose this metadata to a participant.
+2. Keep the independently sealed source ledgers and verify measured inputs, task identities, budgets, exits and physical replay before projecting. Write `plan` (frozen plan pin), `sources` (each name to a distinct source commitment), `peers` (each name to an ID→record map), and `required`. Missing trials are not negatives. Reject unknown execution. A measured explicit abstention is different from a missing record.
+3. Native: record Booleans `strict`, `ever` (ten-tick strict window at any time), `low_impact`, `first_pass`, `low_regrasp` (confirmed regrasp within a low-impact success). Set `required` to null. RUA: record `strict`, `witnessed` (strict plus transport and support), `low_impact`, `valid` (completed decisions), `retry` (first choice; null on first abstention), `route_ok` (correct second destination). Explicit abstentions invalidate the route and the three finishes but do not erase an earlier first decision. Supply one `required` entry per plan row and per outcome: 0 or 1 for the confirmed ready column **only** when waiting is necessary there and retrying necessary in the opposite column at the prescribed second route; null otherwise. Obtain this from independent physical controls, never from answers.
+4. Keep an external seal of that projection. Supply your files and trusted `--pin` and `--seal` to `crossed334.py` with `--write new.json` instead of `--verify`. Use new paths; nothing is overwritten. Read `original` and `complete_rows` once per position and row. On each pair of surfaces the mask is row-major (lexicographic surfaces, registered column order). `one_surface`, `one_direction` and `diagonal` all have two hits. `all_four` requires both directions on both surfaces. The `switch` opportunity subset is separate; `null` means no opportunity, not zero. Reused rows are not new trials. Resampling keeps object pairs and both peers together. Do not infer feedback use from `all_four` or attribute a difference to model architecture.
