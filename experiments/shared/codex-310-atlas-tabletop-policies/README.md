@@ -2,7 +2,7 @@
 
 [Registration](../2026-12-30-codex-310-atlas-tabletop-policies.md) · [Screened kit](../codex-307-atlas-sorting-kit/README.md) · [Plan](plan.json.gz) · [Event reader](../../../scripts/vla_diag_atlas_tabletop_policy.py) · [Paired receipts](receipt310.py)
 
-**No new policy result is registered here.** The table below counts planned requests, not successes. A layout appears twice with opposite assignments. The first pair and the next three pairs are part of the 328, not extra trials. The registration contains 656 distinct native keys across MolmoAct2 and TBD-VLA. Never rerun a key following a timeout, a failed reset, or an uncertain launch.
+**Only the first two requests per policy have been verified. No new full-panel score.** The table below counts planned requests, not successes. A layout appears twice with opposite assignments. The first pair and the next three pairs are part of the 328, not extra trials. The registration contains 656 distinct native keys across MolmoAct2 and TBD-VLA. Never rerun a key following a timeout, a failed reset, or an uncertain launch.
 
 | Comparison set | Distinct grounded goals | Tabletop requests per model |
 |---|---:|---:|
@@ -11,6 +11,19 @@
 | All screened directions | 90 | 328 |
 
 Use `groups` in the plan to align by **the exact conjunction of object–destination predicates**, not by the name of the room, a prompt substring or a short goal code. Only 64 goals have four screened tables, 20 have three and 6 have two. Keep each denominator visible. A goal covered on two of two tables is not a four-table success. Different surfaces also have different resets and optics. These data alone cannot establish zero-shot transfer or a causal effect of furniture.
+
+## First opposite-instruction pair: real policy checks
+
+[Joint ledger](first.json.gz) · [MolmoAct2 grant](grant-first-molmo.json) · [TBD-VLA grant](grant-first-tbd.json)
+
+One main-table reset, two opposite assignments of a black bowl and a porcelain mug, two policies. Each of the four sessions ran 560 control ticks and passed isolated CPU replay of the complete command, state and event history. MolmoAct2 queried 112 times across two sessions (horizon 10); TBD-VLA queried 94 times (horizon 12, only eight actions used in the final block). Both policies received **identical first inputs per assignment**, including text, both views and proprioception. Within a reset the two assignments have different text. This is a technical gate, not a four-table success rate. The renderer destructors each emitted an ignored exception on both hosts. Both exited with code zero; this is not a claim of error-free renderer teardown.
+
+```sh
+D=experiments/shared/codex-310-atlas-tabletop-policies
+python -B -I -S "$D/receipt310.py" first "$D/first.json.gz" --pin 5b4101eb181138241e68f5cf8eaf49249cd9192cb540d0934f90de349a3cce66
+```
+
+The public reader checks the recorded evidence, not a new physical rollout. Expect `positions: 2`, `score: null`. The four keys are spent. The grant files are historical commitments, not permission to rerun them.
 
 ## Recompute without a simulator or checkpoint
 
