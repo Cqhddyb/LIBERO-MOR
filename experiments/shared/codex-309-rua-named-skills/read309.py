@@ -54,13 +54,45 @@ def link(rows,routes,calls):
     return dict(calls=len(calls),distinct=len(seen),compute_ns=base.stats([c['local_ns'] for c in calls]))
 
 
+def tail_score(data,auth):
+    """Never pass a partial ledger to the complete-panel score or fill in missing sessions."""
+    plan,rows = auth['plan'],data['records']
+    need(pin(auth)==pin(order('dev')) and set(data)=={'plan','records','digest'} and pin(data['plan'])==pin(plan)
+         and pin(rows)==data['digest'] and [r['index'] for r in rows]==auth['unissued']==list(range(4,16)),
+         'not the unissued complement')
+    app.check_plan(plan,pin(plan))
+    public = app.v1.p.public()
+    need(pin(public)==plan['roster'],'unexpected tickets')
+    bank = base.audit.reference()
+    records,cameras = {},[]
+    for i,r in zip(auth['unissued'],rows,strict=True):
+        q = public[i]
+        app.v1.validate(q,plan,r)
+        cameras.append(app.verify_camera(r))
+        first = 4*(i//2)
+        controls = app.control(q,r,bank[first:first+4])
+        records[q['slot'],q['goal'],q['initial']] = base.flags(q,r,controls)
+    card = base.summarize(records)
+    count = card['total']
+    timing = base.timing(rows,dict(calls=[]))
+    timing.update(renderer_close_ns=base.stats([r['camera']['close_ns'] for r in rows]),
+                  camera_including_close_ns=base.stats(cameras))
+    questions = sum(len(r['receipt']['decisions']) for r in rows)
+    return dict(profile=app.PROFILE,panel='dev-unissued-only',plan=pin(plan),positions=len(rows),digest=pin(rows),
+                scheduled=16,missing_host_positions=[0,1,2,3],full_score=None,
+                possible_full_counts={k:[count[k],count[k]+4] for k in base.OUTCOMES},
+                ticks=sum(r['replay']['ticks'] for r in rows),questions=questions,
+                grants=sum(len(r['receipt']['returns']) for r in rows),timing=timing,
+                primary_camera=dict(contexts=len(rows),productions=2*questions,hits=0),score=card)
+
+
 def report(panel,doc):
     auth = order(panel)
     need(set(doc)=={'order','gate','calls','routes','submission'} and pin(auth)==pin(doc['order']) and
          pin(worker.gate(doc['gate']['checks']))==pin(doc['gate']) and
          doc['gate']['anchor']==auth['peer']['anchor'],'unexpected panel, gate or worker')
     data = doc['submission']
-    result = app.score(data,pin(auth['plan']))
+    result = tail_score(data,auth) if 'unissued' in auth else app.score(data,pin(auth['plan']))
     rows = data['records']
     worker_data = link(rows,doc['routes'],doc['calls'])
     blocks = skill.handbacks(rows)
