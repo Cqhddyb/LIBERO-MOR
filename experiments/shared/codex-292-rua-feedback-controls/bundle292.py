@@ -17,6 +17,7 @@ def build(target):
     files = bundle290.parts(True)
     files['own-guide.md'] = files.pop('README.md')
     files['README.md'] = (HERE/'portable.md').read_bytes().replace(b'\r\n',b'\n')
+    files['README.md'] = files['README.md'].replace(b'../codex-290-rua-feedback-guard/portable.md',b'own-guide.md')
     files['controls.py'] = ("import runpy\nfrom pathlib import Path\nrunpy.run_path(str(Path(__file__).resolve().parent/"
                             +repr((HERE/'exam292.py').relative_to(ROOT).as_posix())+"),run_name='__main__')\n").encode()
     for path in [HERE/k for k in ('exam292.py','test_controls292.py','2B.json.gz','8B.json.gz','card.json')]+[
