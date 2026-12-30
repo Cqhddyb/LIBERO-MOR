@@ -42,3 +42,9 @@ python -B -I -S scripts/vla_diag_atlas_tabletop_policy.py --request "$REQUEST" p
 - Each target also has its own first and terminal ten-tick **directly supported**, released placement. Neither these events nor the joint placement score implies a particular grasp or a transport witness.
 
 The event reader does not authenticate the origin of arbitrary supplied logs. In the [registered host](run310.py) the policy gets only the instruction, two RGB views and declared proprioception. The host checks the first input before and after one direct view comparison, then checks the bytes actually sent. It binds the full float32 action prefix, blocked time, wall and simulation clocks, and independent CPU replay. The host only implements the first pair and requires separate grants; the public registration is not such a grant.
+
+## What is weighted equally?
+
+Run `python -B -I -S experiments/shared/codex-310-atlas-tabletop-policies/card310.py` to verify the 106 lower-surface reference requests per policy. This does not load a tabletop trial. The [full reader](card310.py) requires a verified joint ledger and its separately trusted digest; it refuses a pilot-only score. The top level must contain `first`, `pilot_tail` and `remaining` with both `molmo` and `tbd` arrays in registered order.
+
+For each goal, first average its success indicators over its admitted surfaces. For the historical comparison, subtract the corresponding lower-surface average **for that same goal** and average those 82 differences. A goal measured on two tables has the same weight as a goal measured on four. This is neither per-request SR nor the fraction that succeeds on every table. An unseen reference is not a failure. The paired comparison is descriptive: there is no one-to-one correspondence between physical resets on different surfaces.
