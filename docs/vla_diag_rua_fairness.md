@@ -10,6 +10,8 @@
 
 The [32 matched physical controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md) also show why judge and skill matter: six of eight pairs required switching for strict completion, four for transport-witnessed completion. This pilot uses only one object pair, not a population estimate.
 
+**Do not blame a planner for an unavailable skill.** Of 305 strict misses in the [boolean transfer run](../experiments/shared/codex-323-rua-decision-limits/README.md), 190 had no success in the four physical controls. On 114 other positions both routes failed after the observed first decision. Only one remaining miss could be fixed by changing the second reply. This is a limit of the measured continuations, not evidence that a new low-level controller would fail.
+
 **Separate a successful pair from a necessary switch.** [Matched skill controls](../experiments/shared/codex-313-rua-required-switch/README.md) identified 44 same-instruction pairs where only waiting on a correct delivery and retrying a wrong delivery could pass strictly at the requested second route. Both participants achieved 0/44 despite correct second routes on all 44 pairs. Retain all 292 pairs for the unconditional task rate.
 
 **Match inputs only until the first divergent decision.** [Two live interfaces](../experiments/shared/codex-311-rua-live-interface-pairs/README.md) matched at tick 280 in all 584 positions. None followed the same branch to tick 560. Count 117 strict losses and 115 gains, not just the net loss of two; do not label the three later reply changes as disagreement on identical images.

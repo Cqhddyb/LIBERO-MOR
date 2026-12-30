@@ -1,0 +1,271 @@
+{
+  "new_calls": 0,
+  "new_episodes": 0,
+  "participants": {
+    "boolean": {
+      "bank": "79497a11ee1718eb2f092a479a28563d814dded44ae77a40585a2182d98abdd5",
+      "invalid_first": 0,
+      "invalid_second": 1,
+      "ledger": "d86b9f9ab76b9e62177e46126695cc79993e64c8fd57e29831065f99d935bec7",
+      "outcomes": {
+        "low_impact": {
+          "after_first": 279,
+          "any_arm": 392,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 278,
+            "first_closed": 113,
+            "first_invalid": 0,
+            "no_path": 192,
+            "second_closed": 0,
+            "second_invalid": 1
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 279
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 282
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 392
+              },
+              "per_position": 392,
+              "positions": 584,
+              "retry": 276,
+              "user_only": {
+                "classes": 84,
+                "wins": 348
+              },
+              "wait": 279
+            },
+            "fixed_first": 279,
+            "gains": 1,
+            "losses": 0
+          }
+        },
+        "strict": {
+          "after_first": 280,
+          "any_arm": 394,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 279,
+            "first_closed": 114,
+            "first_invalid": 0,
+            "no_path": 190,
+            "second_closed": 0,
+            "second_invalid": 1
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 280
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 283
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 394
+              },
+              "per_position": 394,
+              "positions": 584,
+              "retry": 277,
+              "user_only": {
+                "classes": 84,
+                "wins": 350
+              },
+              "wait": 280
+            },
+            "fixed_first": 280,
+            "gains": 1,
+            "losses": 0
+          }
+        },
+        "witnessed": {
+          "after_first": 280,
+          "any_arm": 393,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 279,
+            "first_closed": 113,
+            "first_invalid": 0,
+            "no_path": 191,
+            "second_closed": 0,
+            "second_invalid": 1
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 280
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 282
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 393
+              },
+              "per_position": 393,
+              "positions": 584,
+              "retry": 113,
+              "user_only": {
+                "classes": 84,
+                "wins": 286
+              },
+              "wait": 280
+            },
+            "fixed_first": 280,
+            "gains": 1,
+            "losses": 0
+          }
+        }
+      },
+      "panel": "transfer",
+      "positions": 584,
+      "resets": 146,
+      "schema": "rua-first-lost-option-v1"
+    },
+    "named": {
+      "bank": "79497a11ee1718eb2f092a479a28563d814dded44ae77a40585a2182d98abdd5",
+      "invalid_first": 0,
+      "invalid_second": 1,
+      "ledger": "877eb2fd0c717c61a7e8a078d5e5042047afedced70f30697acc2f9b19f92ee4",
+      "outcomes": {
+        "low_impact": {
+          "after_first": 276,
+          "any_arm": 392,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 276,
+            "first_closed": 116,
+            "first_invalid": 0,
+            "no_path": 192,
+            "second_closed": 0,
+            "second_invalid": 0
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 279
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 282
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 392
+              },
+              "per_position": 392,
+              "positions": 584,
+              "retry": 276,
+              "user_only": {
+                "classes": 84,
+                "wins": 348
+              },
+              "wait": 279
+            },
+            "fixed_first": 276,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "strict": {
+          "after_first": 277,
+          "any_arm": 394,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 277,
+            "first_closed": 117,
+            "first_invalid": 0,
+            "no_path": 190,
+            "second_closed": 0,
+            "second_invalid": 0
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 280
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 283
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 394
+              },
+              "per_position": 394,
+              "positions": 584,
+              "retry": 277,
+              "user_only": {
+                "classes": 84,
+                "wins": 350
+              },
+              "wait": 280
+            },
+            "fixed_first": 277,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "witnessed": {
+          "after_first": 113,
+          "any_arm": 393,
+          "off_route_success": 0,
+          "partition": {
+            "finished": 113,
+            "first_closed": 280,
+            "first_invalid": 0,
+            "no_path": 191,
+            "second_closed": 0,
+            "second_invalid": 0
+          },
+          "requested_second": {
+            "bounds": {
+              "constant": {
+                "classes": 1,
+                "wins": 280
+              },
+              "images_only": {
+                "classes": 292,
+                "wins": 282
+              },
+              "joint": {
+                "classes": 584,
+                "wins": 393
+              },
+              "per_position": 393,
+              "positions": 584,
+              "retry": 113,
+              "user_only": {
+                "classes": 84,
+                "wins": 286
+              },
+              "wait": 280
+            },
+            "fixed_first": 113,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "panel": "transfer",
+      "positions": 584,
+      "resets": 146,
+      "schema": "rua-first-lost-option-v1"
+    }
+  },
+  "prior": "641e020a53e3cedd9e6c8be1fd64f5a3ac4edd5d609fc44f4689433aaa700c65"
+}
