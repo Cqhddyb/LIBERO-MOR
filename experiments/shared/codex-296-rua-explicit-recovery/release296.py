@@ -19,7 +19,10 @@ from audit296 import tools,pin,read,dump,require,x
 def parts():
     files = bundle295.parts()
     files['fixed-host.md'] = files.pop('README.md')
-    files['README.md'] = (HERE/'reader.md').read_bytes().replace(b'\r\n',b'\n')
+    guide = (HERE/'reader.md').read_text(encoding='utf8')
+    for name in ('README.md','card.json','portable.md'):
+        guide = guide.replace(']('+name+')',']('+(HERE/name).relative_to(ROOT).as_posix()+')')
+    files['README.md'] = guide.replace('](../codex-295-rua-report-to-repair/portable.md)','](fixed-host.md)').encode()
     folders = {HERE: ('audit296.py recount296.py score296.py exam296.py table296.py test_panel296.py test_live296.py '
                       'test_audit296.py example296.py bundle296.py portable.md archive.json panel.json card.json '
                       'controls.json dev-2B.json.gz dev-8B.json.gz transfer-2B.json.gz transfer-8B.json.gz'),
