@@ -2,7 +2,7 @@
 
 [Registration](../2026-12-30-codex-310-atlas-tabletop-policies.md) · [Screened kit](../codex-307-atlas-sorting-kit/README.md) · [Plan](plan.json.gz) · [Event reader](../../../scripts/vla_diag_atlas_tabletop_policy.py) · [Paired receipts](receipt310.py)
 
-**Only the first two requests per policy have been verified. No new full-panel score.** The table below counts planned requests, not successes. A layout appears twice with opposite assignments. The first pair and the next three pairs are part of the 328, not extra trials. The registration contains 656 distinct native keys across MolmoAct2 and TBD-VLA. Never rerun a key following a timeout, a failed reset, or an uncertain launch.
+**Four pilot resets (eight requests per policy) have been verified. No new full-panel score.** The table below counts planned requests, not successes. A layout appears twice with opposite assignments. The first pair and the next three pairs are part of the 328, not extra trials. The registration contains 656 distinct native keys across MolmoAct2 and TBD-VLA. Never rerun a key following a timeout, a failed reset, or an uncertain launch.
 
 | Comparison set | Distinct grounded goals | Tabletop requests per model |
 |---|---:|---:|
@@ -24,6 +24,19 @@ python -B -I -S "$D/receipt310.py" first "$D/first.json.gz" --pin 5b4101eb181138
 ```
 
 The public reader checks the recorded evidence, not a new physical rollout. Expect `positions: 2`, `score: null`. The four keys are spent. The grant files are historical commitments, not permission to rerun them.
+
+## Remaining three pilot pairs: cross-table input checks
+
+[Joint ledger](pilot_tail.json.gz) · [MolmoAct2 grant](grant-tail-molmo.json) · [TBD-VLA grant](grant-tail-tbd.json) · [Continuation check](pilot310.py)
+
+On kitchen, living and study tables we issued only positions 2–7. Each policy used its own original checkpoint, input contract and replanning horizon. All 12 sessions passed isolated CPU replay (6,720 control ticks). There were 336 and 282 policy calls respectively. Both processes exited normally but each logged two ignored renderer teardown exceptions as in the first pair.
+
+Across the entire pilot, 16 unique sessions completed 8,960 control ticks, with **448 and 376** policy calls. The two policies saw the same first packet for each assignment. Each policy had eight distinct first packets and four distinct initial view pairs. The remaining 320 positions per policy are separate from these eight. Technical checks do not establish success rates or generalization.
+
+```sh
+D=experiments/shared/codex-310-atlas-tabletop-policies
+python -B -I -S "$D/receipt310.py" pilot_tail "$D/pilot_tail.json.gz" --pin bbcd63b2fe739c2207423e10ec71cb3d3a479b2e828f3c6e4fde492853c8e955
+```
 
 ## Recompute without a simulator or checkpoint
 
@@ -54,7 +67,7 @@ python -B -I -S scripts/vla_diag_atlas_tabletop_policy.py --request "$REQUEST" p
 - Low impact (`tolerant`): both final predicates, targets released over the last ten ticks, at most two bystander robot-contact ticks, at most 10 mm and 10° of bystander motion. It can pass a brief brush or reject a large displacement that strict misses. Report both rates, not a union.
 - Each target also has its own first and terminal ten-tick **directly supported**, released placement. Neither these events nor the joint placement score implies a particular grasp or a transport witness.
 
-The event reader does not authenticate the origin of arbitrary supplied logs. In the [registered host](run310.py) the policy gets only the instruction, two RGB views and declared proprioception. The host checks the first input before and after one direct view comparison, then checks the bytes actually sent. It binds the full float32 action prefix, blocked time, wall and simulation clocks, and independent CPU replay. The host only implements the first pair and requires separate grants; the public registration is not such a grant.
+The event reader does not authenticate the origin of arbitrary supplied logs. In the [registered host](run310.py) the policy gets only the instruction, two RGB views and declared proprioception. The host checks the first input before and after one direct view comparison, then checks the bytes actually sent. It binds the full float32 action prefix, blocked time, wall and simulation clocks, and independent CPU replay. The initial host only admits the first pair. Later batches use separate entry points and grants; the public registration is not such a grant.
 
 ## What is weighted equally?
 
