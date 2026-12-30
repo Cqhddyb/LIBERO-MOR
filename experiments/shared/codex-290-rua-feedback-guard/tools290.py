@@ -103,6 +103,23 @@ def synthetic():
     return dict(schema='own-handback-v1',starts=[s]),images
 
 
+def smoke():
+    """Exercise the real JSONL pipes with a bundled constant worker in temporary storage."""
+    from tempfile import TemporaryDirectory
+    worker = e.prior.HERE/'example283.py'
+    profile = sha(worker.read_bytes().replace(b'\r\n',b'\n'))
+    require(profile=='2822b37bb39c37666eede8a24b4e2a9da4c1e956793567f4e8d30f44877b8cd4','changed synthetic worker')
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        example(root/'demo')
+        spec,items = private(parse(root/'demo'/'host.json'))
+        seal = run(spec,profile,root/'demo'/'times.zip',root/'out',[sys.executable,'-B','-I','-S',str(worker)])
+        result = grade(spec,items,profile,parse(root/'out'/'answers.json'),seal)['decision']
+        require((result['queries'],result['references'])==(20,24) and
+                result['correct_under_both_menus']['fresh']['instruction']==0,'unexpected fixture grade')
+        print('PASS: synthetic views, 20 questions, 24 references, 0 paired hits. No model or benchmark score.')
+
+
 def example(folder):
     data,images = synthetic()
     spec,_ = private(data)
@@ -149,6 +166,7 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='action',required=True)
     sub.add_parser('verify').add_argument('--json',action='store_true')
+    sub.add_parser('smoke')
     sub.add_parser('example').add_argument('folder',type=Path)
     for name in ('images','run','grade','own-images','own-run','own-grade'):
         c = sub.add_parser(name)
@@ -170,6 +188,8 @@ if __name__=='__main__':
     if args.action=='verify':
         result = verify()
         print(dump(result).decode()) if args.json else brief(result)
+    elif args.action=='smoke':
+        smoke()
     elif args.action=='example':
         example(args.folder)
     else:

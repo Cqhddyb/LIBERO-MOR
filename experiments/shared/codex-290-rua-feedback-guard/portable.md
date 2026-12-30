@@ -4,6 +4,14 @@ Python 3.10+, standard library, no GPU or model required for verification and th
 
 ## Try the entire interface without private assets
 
+**一分钟检查**：在解压目录运行下面这一行。它会在临时目录生成合成双目及指端事件，启动恒答 A 的示例进程，再验证回执和诊断。预期 20 个独立问题、24 次引用、同文双对为零。无需联网、GPU 或私有图像。若换成真实工作端，请重新登记模型身份及独立输出目录，勿复用已发题。
+
+```sh
+python -B -I -S feedback.py smoke
+```
+
+To retain the inputs and plug in a worker instead:
+
 ```sh
 python -B -I -S feedback.py example fixture
 ```
