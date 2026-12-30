@@ -1,0 +1,32 @@
+{
+  "adapter": "4611101f92a36592f40daad2c2e169a3dca3a08103314900faedb1e2e858cbfb",
+  "checkpoint": "d9104dfdea46eca2fadf05ec7fc478b19d39b19aa8dfda0e6adedcd6d6b6efac",
+  "kind": "import-and-preprocessing-only",
+  "models_loaded": 0,
+  "packages": {
+    "datasets": "5.0.1",
+    "einops": "0.8.2",
+    "etils": "1.12.2",
+    "flax": "0.10.2",
+    "jax": "0.5.3",
+    "jax-cuda12-plugin": "0.5.3",
+    "jaxlib": "0.5.3",
+    "numpy": "1.26.4",
+    "optax": "0.2.8",
+    "orbax-checkpoint": "0.11.13",
+    "pillow": "11.2.1",
+    "sentencepiece": "0.2.0",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.53.2",
+    "typing-extensions": "4.14.1",
+    "tyro": "1.0.15"
+  },
+  "rgb": [
+    "b782e0714fec99b5b74b522ce14bec32b8100fa9caca79198618e02b7a38d771",
+    "acd95cbf2027dcd6b55c8b9f313b719454ac7a5ffc7807df347a4e5d2e957aeb"
+  ],
+  "score": null,
+  "source": "81dcada62feb737a37faf3d5ef13c3bf2733c6a1250e70a6139aa051ea53e106",
+  "text": "0f558685b2dba37d9d86abb8ec0fa6f945bac0693c6b3a145d2e98684b2c82c8",
+  "tokenizer": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6"
+}
