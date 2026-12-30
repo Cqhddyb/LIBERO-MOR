@@ -1,0 +1,107 @@
+{
+  "measured_replies": 24,
+  "roles": {
+    "skill": {
+      "00": {
+        "command_exact": true,
+        "input_exact": true,
+        "matches": 3,
+        "reply_digests": [
+          "a7a30d2b72228a9824b637b61d7fada1f80d12cdb8269417c8f3e10c4d7b788a",
+          "f4f6a0cae404c69f866a2730686ec27dba8f08561b3dfceb657d549ea3ed644f",
+          "5e9cfaeac43bd2c0d073d8be41d0c63bab0898920f28e2869d3b60ad8542b9d1"
+        ],
+        "status": "match",
+        "total": 3
+      },
+      "01": {
+        "command_exact": false,
+        "input_exact": true,
+        "matches": 0,
+        "reply_digests": [
+          "60f2ecceaa77448b77dd69de758574790bfb249201ab937b0618889d4c41a966",
+          "e6cc436a95e7403c62ebd546b013d0ea847db36b5012b13dd1fc16166151bffd",
+          "0b729d82c3054745dcee398c073f53b57e94fff91b3ccb4b5eb22442c612628c"
+        ],
+        "status": "mismatch",
+        "total": 3
+      },
+      "10": {
+        "command_exact": true,
+        "input_exact": false,
+        "matches": 0,
+        "reply_digests": [
+          "60f2ecceaa77448b77dd69de758574790bfb249201ab937b0618889d4c41a966",
+          "e6cc436a95e7403c62ebd546b013d0ea847db36b5012b13dd1fc16166151bffd",
+          "0b729d82c3054745dcee398c073f53b57e94fff91b3ccb4b5eb22442c612628c"
+        ],
+        "status": "mismatch",
+        "total": 3
+      },
+      "11": {
+        "command_exact": false,
+        "input_exact": false,
+        "matches": 3,
+        "reply_digests": [
+          "a7a30d2b72228a9824b637b61d7fada1f80d12cdb8269417c8f3e10c4d7b788a",
+          "f4f6a0cae404c69f866a2730686ec27dba8f08561b3dfceb657d549ea3ed644f",
+          "5e9cfaeac43bd2c0d073d8be41d0c63bab0898920f28e2869d3b60ad8542b9d1"
+        ],
+        "status": "mismatch",
+        "total": 3
+      }
+    },
+    "upper": {
+      "00": {
+        "command_exact": true,
+        "input_exact": true,
+        "matches": 3,
+        "reply_digests": [
+          "ccce01fdb172ab268678827387aca05ee9fb20ac2ce29f08c9d974a0880165f7",
+          "b04384a0b538c9d33fe27b4e1299195ad1c4803295b92de372d494557a4636d9",
+          "630f5cb28a0fd715dc5d8f3e7831d1002dcd016995fdcc6bc06848adc32f045e"
+        ],
+        "status": "match",
+        "total": 3
+      },
+      "01": {
+        "command_exact": false,
+        "input_exact": true,
+        "matches": 0,
+        "reply_digests": [
+          "0abf9b964f8f8031b51d9bcf89f26aacc0f90c76b5fefe575b721991747acd1f",
+          "6534741461c54beb82e1c6c29b4eb263dee78a653ca1998cc1c362b96a44f7d0",
+          "3cd0c9351255dfe14dc3543d38d1149ab4d322190e52198432ff0a76f78099ea"
+        ],
+        "status": "mismatch",
+        "total": 3
+      },
+      "10": {
+        "command_exact": true,
+        "input_exact": false,
+        "matches": 0,
+        "reply_digests": [
+          "0abf9b964f8f8031b51d9bcf89f26aacc0f90c76b5fefe575b721991747acd1f",
+          "6534741461c54beb82e1c6c29b4eb263dee78a653ca1998cc1c362b96a44f7d0",
+          "3cd0c9351255dfe14dc3543d38d1149ab4d322190e52198432ff0a76f78099ea"
+        ],
+        "status": "mismatch",
+        "total": 3
+      },
+      "11": {
+        "command_exact": false,
+        "input_exact": false,
+        "matches": 3,
+        "reply_digests": [
+          "ccce01fdb172ab268678827387aca05ee9fb20ac2ce29f08c9d974a0880165f7",
+          "b04384a0b538c9d33fe27b4e1299195ad1c4803295b92de372d494557a4636d9",
+          "630f5cb28a0fd715dc5d8f3e7831d1002dcd016995fdcc6bc06848adc32f045e"
+        ],
+        "status": "mismatch",
+        "total": 3
+      }
+    }
+  },
+  "schema": "rua-xy-cancellation-v1",
+  "task_score": null
+}

@@ -2,6 +2,8 @@
 
 **中文快速接入**：只给每个工作端 `open_worker333.py` 和各自的策略，不给它模拟器、裁判、控制权、答案或另一方程序。上层和小脑接收同一时刻的图像、本体与指令，两方都要输出连续动作；上层另回是否委托。每轮只有一方可以写入。先运行下方合成验收，确认包内容、动作字节和交还时间点，再替换两个进程。单独记录真实物理终态。自检通过不代表抓放成功、理解指令或符合部署节拍。
 
+**更换模型或技能时，分开验读入与写出。** [三组合成输入和独立命令探针](../experiments/shared/codex-336-rua-adapter-conventions/README.md)可在接入前检查视角、xyzw、本体状态、动作通道和夹爪。回声测试中，读写两处都交换 x、y，6/6 份最终回复仍与正常实现相同。两侧探针能分别定位差异。纯接口自检不计任务成绩。
+
 ## Start here
 
 From the checkout or extracted kit, Python 3.10+ and NumPy only, no simulator, model or network:
