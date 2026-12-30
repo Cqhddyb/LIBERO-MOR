@@ -1,0 +1,16 @@
+{
+  "blocks_each": 112,
+  "command_stream": "e2f54310c59386f8cf3244ae8770ee18caf28ea8b883fd9762965a8738b53e08",
+  "discarded_after_reset": 4,
+  "interrupted_queries": 1,
+  "kind": "synthetic-dual-view-wire",
+  "packet_chain": "d06d0f170e208cfb222c79b471e9709f0d1b4b3bd15ef70d65a9b94a16419f92",
+  "physical_ticks": 0,
+  "real_policy_calls": 0,
+  "roles": [
+    "direct",
+    "delegated"
+  ],
+  "score": null,
+  "ticks_each": 560
+}
