@@ -75,6 +75,24 @@ def previous():
     return len(questions),len(prompts)
 
 
+def verify(q,profile,row):
+    reg,receipt = row['registration'],row['receipt']
+    i = q['index']
+    need(row['index']==i and pin(reg)==pin(registration(q,profile,reg['state'])) and
+         api.verify(reg,receipt) and type(row['elapsed_ns']) is type(row['reset_ns']) is int and
+         row['reset_ns']>0 and row['elapsed_ns']>=row['reset_ns']+receipt['wall_ns']+receipt['judge_ns'],
+         'unbound clocks or registration')
+    decisions = receipt['decisions']
+    need(receipt['returns'][0]['end']['state']==q['handback'] and decisions[0]['rgb']==q['rgb'] and
+         decisions[0]['question']==q['question'] and row['replay']==dict(physical=row['physical'],
+         ticks=280*len(receipt['returns']),images=[d['packet'] for d in decisions]),'invalid replay')
+    for d in decisions:
+        line = wire.encode(dict(answer=d['value'],question=d['question']))+b'\n'
+        need(h.sha(line)==d['reply'],'reply commitment')
+    if profile==CONTROL:
+        need([d['value'] for d in decisions]==synthetic(i),'wrong control schedule')
+
+
 if __name__=='__main__':
     rows = public()
     print('roster',pin(rows),'control',CONTROL,'model',PEER)
