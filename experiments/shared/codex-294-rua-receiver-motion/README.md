@@ -15,6 +15,12 @@ In the three basket cases, the basket rose **151–178 mm** and ended **374–40
 
 This is a finding about a **fixed privileged controller with one object combination**. A passing predicate is not an error in the implementation of that predicate. Moving the container is relevant when the requested operation is to pick and deliver the object. Do not apply the extra transport test to tasks where carrying the container is allowed. The original strict score is unchanged. These are 16 instrumented replays from the [32 development branches](../codex-293-rua-split-repair/pilot.json.gz), not additional trials or an agent success rate.
 
+### Why a conflicting predicate is not a complete detector
+
+![Gripper transports from the same kitchen start, using opposite corrections](development.png)
+
+The [event timeline](case294.py) shows both directions at development slot 1. Both finish without an opposite-bin predicate. In the second case the bowl satisfies the tray predicate but is not in direct contact with the tray during the last ten ticks. The basket's displacement was 373.5 mm. The plotted intervals are individual samples above the motion and contact thresholds, **not** estimated motion paths. These are deliberately chosen counterexamples, not a frequency estimate. Rebuild the illustration with Pillow using `python -B case294.py new.png` in this directory.
+
 ## Reproduce or measure a new host
 
 ```sh
