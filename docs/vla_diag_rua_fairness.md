@@ -6,7 +6,9 @@
 
 **Label the state at the return tick.** [Four-table controls](../experiments/shared/codex-317-rua-tabletop-handback/README.md) finished in both directions on 164 resets but had opposed confirmed placements at hand-back on only 162. One-second-old physical labels all matched; this does not prove old pixels or decisions were interchangeable.
 
-**Can a host reuse a frame?** In the [four-table camera pilot](../experiments/shared/codex-318-rua-tabletop-frames/README.md), all 24 same-tick rereads matched. One-second-old bin labels matched on all eight branches, but no dual image was identical. The [32 matched physical controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md) also show why judge and skill matter: six of eight pairs required switching for strict completion, four for transport-witnessed completion. This pilot uses only one object pair, not a population estimate.
+**Can a host reuse a frame?** In the [four-table camera audit](../experiments/shared/codex-318-rua-tabletop-frames/README.md), all 984 same-tick dual rereads matched. One-second-old labels matched across all 328 branches, yet neither camera was identical on any branch (2.07% of front and 16.57% of wrist pixels changed). Reuse the rendering context, not an old observation. This is a fidelity check, not a model or throughput result.
+
+The [32 matched physical controls](../experiments/shared/codex-319-rua-tabletop-controls/README.md) also show why judge and skill matter: six of eight pairs required switching for strict completion, four for transport-witnessed completion. This pilot uses only one object pair, not a population estimate.
 
 **Separate a successful pair from a necessary switch.** [Matched skill controls](../experiments/shared/codex-313-rua-required-switch/README.md) identified 44 same-instruction pairs where only waiting on a correct delivery and retrying a wrong delivery could pass strictly at the requested second route. Both participants achieved 0/44 despite correct second routes on all 44 pairs. Retain all 292 pairs for the unconditional task rate.
 
