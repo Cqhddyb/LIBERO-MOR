@@ -1,0 +1,26 @@
+# A placement can pass when the gripper carries the container
+
+[Registration](../2026-12-30-codex-294-rua-receiver-motion.md) · [Why the two checks differ](../2026-12-30-codex-293-rua-split-repair.md) · [Try your evaluator / 自有日志接入](portable.md) · [Development archive digest](dev_archive.json)
+
+## Development: what actually moved?
+
+Of eight physical hand-backs, seven had a stable first placement in the wrong container for the opposite user instruction. One was unresolved. In each case we kept the remaining budget at 560 control ticks and redirected the second object. During the first 280 of these ticks we either waited with the gripper open or attempted to move the first object again. We observed both bodies in each replay, without generating new actions.
+
+| Original container, confirmed misdeliveries | Attempts | Final strict | Exclusive support plus transports | Carried target | Carried original container with target, no confirmed target grasp |
+|---|---:|---:|---:|---:|---:|
+| Tray | 4 | 3 | 3 | 3 | 0 |
+| Basket | 3 | 3 | 0 | 0 | 3 |
+
+In the three basket cases, the basket rose **151–178 mm** and ended **374–408 mm** horizontally from its hand-back position. During the recovery window the gripper held the basket, the object was inside and touching it, and both bodies rose ≥30 mm and travelled ≥100 mm horizontally on the same sample. There was no three-sample bilateral grasp of the object. No such case occurred in the matched wait arm. **Two**, not all three, had a competing predicate during the final ten ticks. Checking only whether both bins fired would miss one case. The [independent detector](audit294.py) rechecks each event sample, not just the totals.
+
+This is a finding about a **fixed privileged controller with one object combination**. A passing predicate is not an error in the implementation of that predicate. Moving the container is relevant when the requested operation is to pick and deliver the object. Do not apply the extra transport test to tasks where carrying the container is allowed. The original strict score is unchanged. These are 16 instrumented replays from the [32 development branches](../codex-293-rua-split-repair/pilot.json.gz), not additional trials or an agent success rate.
+
+## Reproduce or measure a new host
+
+```sh
+D=experiments/shared/codex-294-rua-receiver-motion
+python -B -I -S "$D/receiver.py" verify
+python -B -I -S "$D/bundle294.py" RUA-Receiver-Motion-294-Dev.zip
+```
+
+No GPU, simulator or third-party dependencies. The archive is self-contained. After extraction use `python -B -I -S receiver.py example` and `measure` as in the [guide](portable.md). Report target transport, container transport, co-transport and final task success separately. Public files contain threshold events and summaries, not raw poses. The host is responsible for its contact and pose measurements; verifying a public digest does not re-run the private physics.
