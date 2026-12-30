@@ -21,6 +21,12 @@ All 180 pairs matched each other at initialization, over 30 neutral steps and at
 
 The original 58 single-surface meanings now have physical reset candidates on at least three additional tables. They remain single-surface in the [measured inventory](../codex-262-atlas-placement-inventory/README.md) until actual policy trials are available. For matched comparisons use the common eligible meanings, not unequal surface totals. No demonstration, learned prediction, agent call or model score is included here.
 
+## Paired camera qualification
+
+**175/175 physically admitted starts passed the two-view gate.** [First pair](egl_pilot.json) · [Complete camera receipts including that pair once](egl.json.gz) · [Independent reader](check_views264.py). Each of the two instructions per start ran a separate 30-tick reset. All 350 traces and endpoints matched the CPU reference. Both views and segmentation counts were identical across assignments and the front/wrist views differed within each assignment. The smallest of the four required front-view object areas across admitted starts was 166 pixels at 256² (threshold 86). These are 700 recorded RGB hashes, not 700 distinct scenes. The five physics exclusions were not submitted for rendering.
+
+Require **both** [movement witnesses](../codex-267-atlas-tabletop-witness/README.md) as a separate condition before any policy trial. Do not add successes from single directions or infer model coverage from visibility. No camera images are distributed.
+
 ## Independent checks
 
 From the repository root with Python 3.10+, no GPU or network. The first two commands need only the standard library; the tests also use NumPy and Pillow. The optional native parser check requires BDDL 1.0.1.
@@ -31,6 +37,9 @@ python -B -I -S "$D/plan264.py"
 python -B -I -S "$D/independent264.py" 101c0ab00208ca424c3028fe64d3ee13fac18f642d91b94e1f52d852fae86103
 python -B -I -m unittest discover -s "$D"
 python -B -I "$D/plan264.py" --native
+python -B -I -S -c "import sys, runpy; sys.path.insert(0, sys.argv.pop(1)); runpy.run_module('check_views264',run_name='__main__')" "$D" \
+  885943d185078f5916ea4322d6f18478907df69ca0d35eca2f29e5a6d5a72dba \
+  984fd73b8378a206f2e1eeda96e94a15ac93c1f6cb39af9810d874416d600756
 ```
 
 The independent counter does not use the simulator or the decision code. It checks the recorded evidence, not the private state trajectory. Arrays in `by_previous_surfaces` count distinct meanings with 0, 1, 2, 3 or 4 new qualified tables, not new actions. Never pass the plan, reset receipts or privileged state to an agent.
