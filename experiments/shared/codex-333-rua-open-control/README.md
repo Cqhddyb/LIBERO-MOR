@@ -41,3 +41,11 @@ python -B -I -S experiments/shared/codex-333-rua-open-control/reset333.py --veri
 ```
 
 On one **generated** kitchen start, each process ran 30 neutral preparation ticks. Both sessions yielded the same state trace and handover packet. Two front/wrist pairs per process agreed within and across processes; reading the cameras did not change the measured state. CUDA was hidden; physics ran on CPU with native GLFW offscreen rendering on Windows. This does **not** establish cross-platform pixel identity or imply CPU-only rendering. The reader validates the paired records against a separately retained commitment, not the origin of the pixels. No participant was called and no task was scored. Do not run acquisition to verify the records. The synthetic ZIP stays unchanged.
+
+## Two separate controller processes
+
+[Implement one of the two workers](../../../docs/vla_diag_rua_open_control.md) · [Data-only worker module](open_worker333.py) · [Host adapter](open_pipes333.py) · [Reproducible kit](bundle_pipes333.py) · [Release digest](pipes_archive.json)
+
+From the checkout, use `python -B -I experiments/shared/codex-333-rua-open-control/exercise333.py exercise`. No model, GPU or simulator is needed. This launches new processes for both roles in each arm. The 224 synthetic proposals, 1,120 issued commands, input commitments, selections and returns match the in-process example, ignoring only time and the distinct enrollment. The output commitment is `71985d36114d36a894af996cb08873112ebbb990731c9f14e67f9f0a1eef12a2`.
+
+To build the separate 15-file kit run `python -B -I experiments/shared/codex-333-rua-open-control/bundle_pipes333.py two-workers.zip`; add `--verify` to compare an existing file with an allowlisted build without extracting the external file. Check SHA-256 `66f6f6ea34c3bca81c699f8e7057bf7446625c14137c0af8cc2614029aac9efe` independently. This is not the nine-file in-memory exercise above. Passing either self-test is not a physical outcome. The lightweight worker omits the evaluator; local process separation alone is not a sandbox.

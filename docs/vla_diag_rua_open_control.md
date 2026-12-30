@@ -1,0 +1,65 @@
+# Run two controllers without exposing the evaluator
+
+**中文快速接入**：只给每个工作端 `open_worker333.py` 和各自的策略，不给它模拟器、裁判、控制权、答案或另一方程序。上层和小脑接收同一时刻的图像、本体与指令，两方都要输出连续动作；上层另回是否委托。每轮只有一方可以写入。先运行下方合成验收，确认包内容、动作字节和交还时间点，再替换两个进程。单独记录真实物理终态。自检通过不代表抓放成功、理解指令或符合部署节拍。
+
+## Start here
+
+From the checkout or extracted kit, Python 3.10+ and NumPy only, no simulator, model or network:
+
+```sh
+D=experiments/shared/codex-333-rua-open-control
+python -B -I "$D/exercise333.py" exercise
+python -B -I -m unittest discover -s "$D" -p 'test_pipes333.py'
+```
+
+The exercise starts two fresh local CPU processes for each arm. They see a **synthetic display** and reproduce an in-memory example on 112 pairs of calls (224 proposals). Check that first differing writer = 10, first differing command = 13 for Hybrid versus Takeover. This is zero-based indexing. The 1,120 acknowledged ticks are synthetic. The exercise deliberately has `score=null`.
+
+## What to implement
+
+Place `open_worker333.py` beside each trusted worker entry point. Run `serve` once per process. In ordinary Python imports, make sure this file is on the worker's trusted import path. Send only binary protocol data on stdout. Do not start an interpreter in text or interactive mode.
+
+```python
+# Upper process
+from open_worker333 import serve
+
+def predict(obs):
+    front, wrist, state = obs.arrays()
+    delegate, direct = supervisor(obs.text, front, wrist, state)
+    return delegate, direct
+
+serve('upper', predict)
+```
+
+```python
+# Separate skill process
+from open_worker333 import serve
+
+def predict(obs):
+    front, wrist, state = obs.arrays()
+    return controller(obs.text, front, wrist, state)
+
+serve('skill', predict)
+```
+
+Replace `supervisor` and `controller` with your own inference functions. Inputs are read-only: two 256 × 256 × 3 RGB8 arrays and nine little-endian float32 measurements (world position 3, xyzw quaternion 4, gripper joints 2). Do not mix up the view order or the coordinate frame. The upper decision must be a Python `bool` (`True` delegates). Both actions must be NumPy float32 arrays of shape `(10, 7)`, all finite and in `[-1,1]`, six motion channels then gripper. An actor must actually propose its own block even if not selected. A controller that only chooses tools belongs on the named-skill track, not this one.
+
+## Evaluator responsibilities
+
+Use `open_pipes333.execute(store, registration, arm, instruction, initial, step, upper_argv, skill_argv)` in the experiment directory. For a trusted host the setup follows [the in-process contract](../experiments/shared/codex-333-rua-open-control/portable.md). Supply lists of arguments, starting with **absolute paths** to approved executables; use absolute script and asset paths as well. This local launcher uses fresh temporary working directories, a small environment allowlist, no shell and hidden CUDA. It does not allocate devices, find models or isolate hostile code. Restrict filesystem, resources and network separately. Do not give an untrusted process the checkout or assume that a process boundary is a security sandbox. Each executable must be a single owned process, not a process tree.
+
+1. Commit a trial manifest before viewing outcomes. Include worker and dependency versions, reset, prompt, observation transformations, actuator and time budget. Keep one shared, persistent organizer-owned store for an evaluation. Reserve before reset, verify the start separately, and initialize new workers for each arm. Use `oc.order(index)` and all four permissions; changing the ordinal does not unlock spent keys.
+2. `step` must execute exactly one float32 command, return current sensor data and never expose evaluator state. Charge the first camera pair as well as later ones. `DecisionView` in the source-checkout-only `feedback333.py` illustrates lazy loading during observation preparation. A single current pair can serve these two actors with identical permissions. Do not silently reuse last tick's image. Sharing one read is not independent evidence from two captures.
+3. Every 10 ticks propose both blocks. Direct chooses the upper block, Fixed the skill block. Hybrid chooses the writer at a 20-tick opening and keeps that writer in the second half. Takeover can reclaim the **next** ten ticks from a delegated writer if the upper decision changes. No already issued action is retroactively canceled. Record both physical and actionable returns. A final grant with zero ticks left counts only as physical.
+4. The control clock spans acquisition, both synchronous calls and dispatch. The first reply includes any worker initialization not already complete. Process setup and exit checks are separate. The 120-second cap and 280 ticks at 20 Hz define a **matched-call lockstep control**, not deployment throughput. Do not charge capture again on top of packet time, or actor waiting on top of control wall time. External simulation still needs its own hard stop and recovery procedure.
+5. On `oc.Interrupted` or `BadExit`, preserve `exc.record` and the spent marker. Unknown execution remains unknown. Even an abnormal exit **after** 280 acknowledgements is not a valid score. Do not retry. If launch fails before a record exists, preserve the prior organizer reservation. Only release a completed row after clean exits and no unsolicited output. Keep actions and raw observations private. Compare the public receipt with the original registration and seal, then independently replay the full actions and verify the user's requested goal.
+
+## Implementing another worker language
+
+Requests are fixed except for the UTF-8 instruction. Read exactly the indicated bytes even if the pipe delivers fragments. Normal EOF is between requests only.
+
+| Direction | Field order |
+|---|---|
+| Host → actor | ASCII `OCP1`, 16 fresh random bytes, unsigned 16-bit **big-endian** text byte count (1–2,048), text, 196,608 front bytes, 196,608 wrist bytes, 36 state bytes |
+| Actor → host | ASCII `OCR1`, the 16 received bytes, 32 raw bytes of the content digest, one tag byte (0 direct, 1 delegate, 2 skill), 280 action bytes |
+
+The content digest is SHA-256 of the ASCII compact JSON array of four lowercase SHA-256 hex strings for the exact text bytes, front, wrist and state respectively. No spaces or newline. State and command payloads are row-major **little-endian float32**. The digest identifies the content, not the freshness of a request. Equal observations can recur. Respond to the current random challenge even if the content is identical. Keep both fields out of the policy inputs. Neither field proves that the policy used a specific modality or that the worker ran a claimed checkpoint.
