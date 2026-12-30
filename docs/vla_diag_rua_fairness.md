@@ -2,6 +2,8 @@
 
 [One-page report for new participants](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
 
+**Check both issued and unissued actions.** In the [physical abstention test](../experiments/shared/codex-326-rua-return-smoke/README.md), the host returned 24/24 blocks on time, issued none of the other 24 and kept all 16 positions. A refusal is not a timeout. Count only executed ticks and do not assign a terminal verdict to a truncated path. The test has no participant score.
+
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.
 
 **Label the state at the return tick.** [Four-table controls](../experiments/shared/codex-317-rua-tabletop-handback/README.md) finished in both directions on 164 resets but had opposed confirmed placements at hand-back on only 162. One-second-old physical labels all matched; this does not prove old pixels or decisions were interchangeable.

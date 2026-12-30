@@ -2,6 +2,8 @@
 
 ## Start here / 从一份报告开始
 
+**Check a new host first / 接入前先验控制权交还**: [test a refusal at either decision point](../experiments/shared/codex-326-rua-return-smoke/README.md). Run `python -B -I -S scripts/vla_diag_rua_return_smoke.py exercise` for a synthetic dialogue or verify the 16 recorded physical stops offline. This does not qualify a model.
+
 [View the one-page worked example / 查看真实评测报告](../experiments/shared/codex-314-rua-live-report/README.md). One command rechecks a complete 584-position transfer run with the recorded supervisor, no model download, simulator or GPU:
 
 ```sh

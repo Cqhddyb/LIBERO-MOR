@@ -1,0 +1,32 @@
+{
+  "calls": 40,
+  "camera_including_close_ns": 40925718021,
+  "distinct": 32,
+  "fresh_pairs": 48,
+  "grants": {
+    "by_boundary": [
+      16,
+      8,
+      0
+    ],
+    "complete_paths": 0,
+    "first_invalid": 8,
+    "issued": 24,
+    "maximum_blocks": 48,
+    "positions": 16,
+    "returned_on_tick": 24,
+    "second_invalid": 8,
+    "unissued_after_invalid": 24
+  },
+  "host_wait_ns": 486994817,
+  "inner_exchange_within_wait_ns": 221197182,
+  "ledger": "c169692219ac9b62626695128661c25f096c9cf3732f06fc6a5d9cd6be503070",
+  "model": false,
+  "outer": 24,
+  "plan": "a44b03e1ce43d6ee8bfac51eb8669f85b565514ac03fe36282078cb1a36732ad",
+  "replayed_pairs": 24,
+  "schema": "tabletop-two-return-abstention-v1",
+  "score": null,
+  "simulated_seconds": 336,
+  "ticks": 6720
+}
