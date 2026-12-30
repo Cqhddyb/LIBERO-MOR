@@ -2,6 +2,8 @@
 
 **New participant?** [Read a single live diagnostic card / 双交还诊断卡](../experiments/shared/codex-312-rua-live-card/README.md) with `python -B -I -S scripts/vla_diag_rua_live_card.py --example --text`. It checks two existing host self-tests without loading a model. For a completed 301 or 305 run, replace `--example` with `--ledger "$OUT/ledger.json" --plan "$PLAN"`. Omit `--text` for JSON.
 
+**Compare two completed runs.** [Matched outcome audit / 逐局配对](../experiments/shared/codex-311-rua-live-interface-pairs/README.md): 279 vs 277 strict successes hid 232 changes on 584 matched positions. Reproduce with `python -B -I -S experiments/shared/codex-311-rua-live-interface-pairs/audit311.py verify`, or supply two original ledgers and their frozen plan digests.
+
 **Prefer named skills to booleans?** [Run or audit a `wait`/`retry`, then `tray`/`basket` supervisor](../experiments/shared/codex-309-rua-named-skills/README.md). Try `python -B -I -S experiments/shared/codex-309-rua-named-skills/adapter309.py demo`. The supervisor only receives the current images and instruction. The host retains the same fixed skills and 280-tick grants. [Transfer result](../experiments/shared/codex-309-rua-named-skills/README.md#transfer-every-delivery-was-retried): 584/584 retries, 277 strict finishes, 113 witnessed finishes. Count needless interventions alongside rescues.
 
 **Check an actual two-return run.** [Live 8B result and independent recount](../experiments/shared/codex-300-rua-live-split/README.md): 583/584 second destinations correct but 0/113 recoverable errors repaired. One tied reply stopped the episode; all 584 positions remain in the denominator. [Use the same interface with your worker](../experiments/shared/codex-301-rua-live-entry/README.md).
