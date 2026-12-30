@@ -15,6 +15,14 @@ class Crossed(unittest.TestCase):
         for phase,seal in (('pilot',c.pin(jobs)),('rest',None),('rest','0'*64),('partial',None)):
             self.assertRaises(ValueError,r.order,phase,seal)
 
+    def test_sparse_source_slots(self):
+        import audit293
+        slots = audit293.admitted()
+        self.assertEqual(slots,[t['slot'] for t in r.roster()[::8]])
+        self.assertEqual(slots[39],40)
+        self.assertNotIn(85,slots)
+        self.assertEqual(slots[-1],178)
+
     def test_no_answer_oracle(self):
         for k in (0,4):
             a,b = c.GOALS[::1 if not k else -1]

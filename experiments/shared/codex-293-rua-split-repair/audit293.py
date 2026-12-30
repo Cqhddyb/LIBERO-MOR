@@ -36,6 +36,14 @@ def load(path,seal):
     return obj
 
 
+def admitted():
+    doc = load(SHARED/'codex-282-rua-square-swap'/'card.json',
+               '63d04db4caccdf356afa78cf982efd507dec7482b7dd67a6921d627003d4c79a')
+    slots = doc['admitted']
+    need(slots==sorted(set(slots)) and len(slots)==150 and slots[:4]==[0,1,2,3],'wrong source slots')
+    return slots
+
+
 @lru_cache(None)
 def checked(phase,seal):
     need(phase in PHASES and (phase!='pilot' or seal==PILOT),'unknown split')
@@ -46,10 +54,10 @@ def checked(phase,seal):
     frames = load(SHARED/'codex-289-rua-handback-frames'/name,VIEWS[k])
     rows = load(HERE/name,seal)
     need(len(rows)==(32,1168)[k],'missing branches')
+    slots = admitted()[4:] if k else range(4)
     for i,(source,view) in enumerate(zip(tickets[8:] if k else tickets[:8],frames,strict=True)):
         s = source['source']
-        slot = i//2+4*k
-        slot += int(slot>=85)
+        slot = slots[i//2]
         old = raw[s['index']-16*k]
         data = old['physical']
         need(s['index']==i//2*4+i%2+1+16*k and s['key']==old['ticket']['key'] and
