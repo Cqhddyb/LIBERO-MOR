@@ -1,0 +1,44 @@
+# Cross-surface two-bin sorting: first validate the judge
+
+[Registration](../2026-12-30-codex-310-atlas-tabletop-policies.md) · [Screened kit](../codex-307-atlas-sorting-kit/README.md) · [Plan](plan.json.gz) · [Event reader](../../../scripts/vla_diag_atlas_tabletop_policy.py) · [Paired receipts](receipt310.py)
+
+**No new policy result is registered here.** The table below counts planned requests, not successes. A layout appears twice with opposite assignments. The first pair and the next three pairs are part of the 328, not extra trials. The registration contains 656 distinct native keys across MolmoAct2 and TBD-VLA. Never rerun a key following a timeout, a failed reset, or an uncertain launch.
+
+| Comparison set | Distinct grounded goals | Tabletop requests per model |
+|---|---:|---:|
+| Has at least one measured [lower-surface control](../codex-245-atlas-native-complement/README.md) | 82 | 308 |
+| No measured lower-surface counterpart | 8 | 20 |
+| All screened directions | 90 | 328 |
+
+Use `groups` in the plan to align by **the exact conjunction of object–destination predicates**, not by the name of the room, a prompt substring or a short goal code. Only 64 goals have four screened tables, 20 have three and 6 have two. Keep each denominator visible. A goal covered on two of two tables is not a four-table success. Different surfaces also have different resets and optics. These data alone cannot establish zero-shot transfer or a causal effect of furniture.
+
+## Recompute without a simulator or checkpoint
+
+From the repository root, Python 3.10+. The last two commands require NumPy.
+
+```sh
+D=experiments/shared/codex-310-atlas-tabletop-policies
+python -B -I -S "$D/plan310.py"
+python -B -I -S "$D/events310.py"
+python -B -I -S -m unittest discover -s "$D"
+python -B -I "$D/events310.py" --numpy
+python -B -I "$D/checks310.py"
+```
+
+[The counter audit](events310.py) uses all 350 physical **control** sequences from [267](../codex-267-atlas-tabletop-witness/README.md), including the 22 directions outside the screened kit. The two legacy readers and the tabletop scorer agree on the shared event fields. 339 controls finished strictly and with transport evidence; 328 belong to a pair with both directions confirmed. The control sequences are not predictions. The extra NumPy check verifies the historical event vocabulary only; neither reference surface is used to reset a table.
+
+## Score an evaluator packet
+
+Use a trusted ID from the verified 307 index; `packet.json` contains only `request` and `streams`. For an example take `physical.streams` of the first record in [267 pilot](../codex-267-atlas-tabletop-witness/pilot.json) and use the first request ID. Run:
+
+```sh
+python -B -I -S scripts/vla_diag_atlas_tabletop_policy.py --request "$REQUEST" packet.json
+```
+
+`streams.atoms` has four strings `ap,ar,bp,br` with predicate (bit 0) and direct support (bit 1). `streams.fingers` maps each of the five instance names to a two-finger mask string. Each string has 560 digits. `streams.collateral` records robot-contact ticks and maximum displacement and rotation for the one bystander, including motion without direct finger contact. Never derive the latter from finger masks alone.
+
+- Strict: both requested predicates and no observed finger contact for the last ten ticks. The first ten-tick confirmation, survival through the following 20 ticks **if observed**, and loss by the end are distinct. A late confirmation can have `strict20: null`.
+- Low impact (`tolerant`): both final predicates, targets released over the last ten ticks, at most two bystander robot-contact ticks, at most 10 mm and 10° of bystander motion. It can pass a brief brush or reject a large displacement that strict misses. Report both rates, not a union.
+- Each target also has its own first and terminal ten-tick **directly supported**, released placement. Neither these events nor the joint placement score implies a particular grasp or a transport witness.
+
+The event reader does not authenticate the origin of arbitrary supplied logs. In the [registered host](run310.py) the policy gets only the instruction, two RGB views and declared proprioception. The host checks the first input before and after one direct view comparison, then checks the bytes actually sent. It binds the full float32 action prefix, blocked time, wall and simulation clocks, and independent CPU replay. The host only implements the first pair and requires separate grants; the public registration is not such a grant.
