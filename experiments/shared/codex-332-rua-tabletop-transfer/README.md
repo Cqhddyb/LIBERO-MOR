@@ -34,3 +34,19 @@ python -B -I -S "$D/block332.py" plan 2B
 For an isolated organizer installation only, `block332.py prepare NEW_PATH` writes the derived host module to a fresh `host332.py` next to the copied `block332.py`. Its [source](../codex-322-rua-tabletop-participant/host322.py) is pinned. The changes select the transfer roster, identify the panel and check the correct block at each executable check. The actual actions, camera, delivery, replay and collection functions are unmodified. Do not install the offline reference, reader, any historical answers or any other participant in that environment. Separate the participant from the host as in the [pilot protocol](../codex-322-rua-tabletop-participant/README.md).
 
 For each completed block use [the receipt reader](receive332.py) **offline** with its registered plan and the independent final receipt digest. This rechecks the host, eight prefix identities, worker gate, calls and timings, physical proof and replay. It reports accounting, never a partial success rate. No missing or uncertain execution is replaced with a new one.
+
+## Only complete cohorts receive a report
+
+The [full-panel reader](score332.py) is separate from the block checker. It takes an independently recorded, ordered list of **40 unique final receipt digests per participant**. A seal is the SHA-256 of canonical JSON (sorted keys, ASCII escapes, no extra whitespace or trailing newline), not a digest of gzip bytes. An index has the fields `schema` (`transfer-index-v1`), `participant` (`2B` or `8B`), `parent` (above), and `receipts` (in block order 00 to 39). Obtain each digest from the organizer at collection time, never from an untrusted submission. The root contains `8b-00` to `8b-39` or `2b-00` to `2b-39`, each with `ledger.json.gz`, `worker.json.gz`, `receipt.json.gz` and `report.json`.
+
+```sh
+# For a completed cohort only, not a progress command.
+python -B -I -S "$D/score332.py" "$ROOT" --index "$INDEX" --seal "$INDEX_SEAL"
+# Both complete cohorts; always directed from 2B to 8B.
+python -B -I -S "$D/score332.py" "$ROOT" --index "$SMALL" --seal "$SMALL_SEAL" \
+  --large-index "$LARGE" --large-seal "$LARGE_SEAL"
+```
+
+Both accept `--verify saved.json`. A missing block, swapped identity or mismatched receipt rejects the panel. The participant report exposes all endpoints, opportunities on both axes, both-wrong cancellations, coverage by object pair and table, first loss of a feasible continuation, control returns, simulated time, host and worker timing. The comparison checks matched calls in addition to end-to-end gains and losses. Do not combine the two views of the same sessions.
+
+**Why count repeated answers?** The first delivery can be labeled on 318 distinct observations: 158 tray, 160 basket. Two remain unresolved. Each observation is used with two requests. Always saying tray gets 158/318 distinct locations right, but never follows the changed position on both deliveries of a resolved reset. These are physical labels and an artificial check, **not** model results. The full task denominator remains 640 even though only 636 positions have confirmed location. The order, answer mapping and thresholds stay fixed after seeing the single-pair pilots.
