@@ -1,0 +1,2414 @@
+{
+  "assignments": 192,
+  "ledger": "e417ee5320c23857e7719e2ffc8bd328e5e63616b205fa85ce979617c5e0e029",
+  "model_calls": 0,
+  "new_episodes": 128,
+  "new_ticks_per_pass": 107520,
+  "original_aliases": 32,
+  "originals": 32,
+  "plan": "feda0139f7fe8ef9c94931fb46da6d1565b388a222ba6add484a2a20a9818e1c",
+  "results": {
+    "q127": {
+      "errors": {
+        "01": {
+          "blocks": 32,
+          "changed_ticks": 8960,
+          "changed_values": 51187,
+          "max_abs": 0.0039369212463498116,
+          "squared": 0.2428271674675647,
+          "unchanged": 0
+        },
+        "10": {
+          "blocks": 32,
+          "changed_ticks": 4480,
+          "changed_values": 25786,
+          "max_abs": 0.003936655819416046,
+          "squared": 0.12123109508928018,
+          "unchanged": 16
+        }
+      },
+      "order": [
+        "00",
+        "10",
+        "01",
+        "11"
+      ],
+      "outcomes": {
+        "low_impact": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 8,
+                "10": 8,
+                "11": 8
+              },
+              "patterns": {
+                "1111": 8
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 1.0,
+                "10": 1.0,
+                "11": 1.0
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 2,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 5,
+                "10": 6,
+                "11": 4
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.625,
+                "10": 0.75,
+                "11": 0.5
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": -1,
+            "n": 16,
+            "passed": {
+              "00": 14,
+              "01": 13,
+              "10": 14,
+              "11": 12
+            },
+            "patterns": {
+              "0000": 1,
+              "0100": 1,
+              "1010": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 11
+            },
+            "rates": {
+              "00": 0.875,
+              "01": 0.8125,
+              "10": 0.875,
+              "11": 0.75
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 2
+              },
+              "10": {
+                "missing_path -> missing_path": 1,
+                "missing_path -> must_switch": 1,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 1
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "A_given_B": {
+                  "gain": 2,
+                  "loss": 2,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 3,
+                "10": 6,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1100": 1,
+                "1101": 2,
+                "1110": 1,
+                "1111": 1
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.375,
+                "10": 0.75,
+                "11": 0.375
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "10": {
+                "missing_path -> missing_path": 1,
+                "missing_path -> must_switch": 1,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 4
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 2,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 5,
+                "10": 6,
+                "11": 4
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.625,
+                "10": 0.75,
+                "11": 0.5
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              },
+              "AB": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 3,
+                "net": -2
+              },
+              "B": {
+                "gain": 2,
+                "loss": 1,
+                "net": 1
+              },
+              "B_given_A": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              }
+            },
+            "interaction_count": -2,
+            "n": 16,
+            "passed": {
+              "00": 6,
+              "01": 7,
+              "10": 6,
+              "11": 5
+            },
+            "patterns": {
+              "0000": 7,
+              "0010": 1,
+              "0011": 1,
+              "0100": 1,
+              "1010": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.375,
+              "01": 0.4375,
+              "10": 0.375,
+              "11": 0.3125
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 8,
+              "10": 8,
+              "11": 8
+            },
+            "patterns": {
+              "0000": 8,
+              "1111": 8
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.5,
+              "10": 0.5,
+              "11": 0.5
+            }
+          }
+        },
+        "strict": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 8,
+                "10": 8,
+                "11": 8
+              },
+              "patterns": {
+                "1111": 8
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 1.0,
+                "10": 1.0,
+                "11": 1.0
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 2,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 5,
+                "10": 6,
+                "11": 4
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.625,
+                "10": 0.75,
+                "11": 0.5
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": -1,
+            "n": 16,
+            "passed": {
+              "00": 14,
+              "01": 13,
+              "10": 14,
+              "11": 12
+            },
+            "patterns": {
+              "0000": 1,
+              "0100": 1,
+              "1010": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 11
+            },
+            "rates": {
+              "00": 0.875,
+              "01": 0.8125,
+              "10": 0.875,
+              "11": 0.75
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 2
+              },
+              "10": {
+                "missing_path -> missing_path": 1,
+                "missing_path -> must_switch": 1,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 1
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "A_given_B": {
+                  "gain": 2,
+                  "loss": 2,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 3,
+                "10": 6,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1100": 1,
+                "1101": 2,
+                "1110": 1,
+                "1111": 1
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.375,
+                "10": 0.75,
+                "11": 0.375
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "10": {
+                "missing_path -> missing_path": 1,
+                "missing_path -> must_switch": 1,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 4
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 1,
+                  "loss": 1,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 2,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 5,
+                "10": 6,
+                "11": 4
+              },
+              "patterns": {
+                "0000": 1,
+                "0100": 1,
+                "1010": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.625,
+                "10": 0.75,
+                "11": 0.5
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              },
+              "AB": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 3,
+                "net": -2
+              },
+              "B": {
+                "gain": 2,
+                "loss": 1,
+                "net": 1
+              },
+              "B_given_A": {
+                "gain": 1,
+                "loss": 2,
+                "net": -1
+              }
+            },
+            "interaction_count": -2,
+            "n": 16,
+            "passed": {
+              "00": 6,
+              "01": 7,
+              "10": 6,
+              "11": 5
+            },
+            "patterns": {
+              "0000": 7,
+              "0010": 1,
+              "0011": 1,
+              "0100": 1,
+              "1010": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.375,
+              "01": 0.4375,
+              "10": 0.375,
+              "11": 0.3125
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 8,
+              "10": 8,
+              "11": 8
+            },
+            "patterns": {
+              "0000": 8,
+              "1111": 8
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.5,
+              "10": 0.5,
+              "11": 0.5
+            }
+          }
+        },
+        "witnessed": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 8,
+                "10": 8,
+                "11": 8
+              },
+              "patterns": {
+                "1111": 8
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 1.0,
+                "10": 1.0,
+                "11": 1.0
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 4,
+                "10": 3,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 4,
+                "1010": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.5,
+                "10": 0.375,
+                "11": 0.375
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 12,
+              "01": 12,
+              "10": 11,
+              "11": 11
+            },
+            "patterns": {
+              "0000": 4,
+              "1010": 1,
+              "1111": 11
+            },
+            "rates": {
+              "00": 0.75,
+              "01": 0.75,
+              "10": 0.6875,
+              "11": 0.6875
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> must_switch": 4
+              },
+              "10": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              },
+              "11": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 4,
+                "10": 3,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 4,
+                "1010": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.5,
+                "10": 0.375,
+                "11": 0.375
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> must_switch": 4
+              },
+              "10": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              },
+              "11": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 4,
+                "10": 3,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 4,
+                "1010": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.5,
+                "10": 0.375,
+                "11": 0.375
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 4,
+              "01": 4,
+              "10": 3,
+              "11": 3
+            },
+            "patterns": {
+              "0000": 12,
+              "1010": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.25,
+              "01": 0.25,
+              "10": 0.1875,
+              "11": 0.1875
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 8,
+              "10": 8,
+              "11": 8
+            },
+            "patterns": {
+              "0000": 8,
+              "1111": 8
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.5,
+              "10": 0.5,
+              "11": 0.5
+            }
+          }
+        }
+      },
+      "positions": 16,
+      "starts": {
+        "ready": 8,
+        "wrong_bin": 8
+      },
+      "unresolved": 0
+    },
+    "q7": {
+      "errors": {
+        "01": {
+          "blocks": 32,
+          "changed_ticks": 8960,
+          "changed_values": 51187,
+          "max_abs": 0.07142731547355652,
+          "squared": 37.47484487297417,
+          "unchanged": 0
+        },
+        "10": {
+          "blocks": 32,
+          "changed_ticks": 4480,
+          "changed_values": 25786,
+          "max_abs": 0.07142605632543564,
+          "squared": 12.345439622228994,
+          "unchanged": 16
+        }
+      },
+      "order": [
+        "00",
+        "10",
+        "01",
+        "11"
+      ],
+      "outcomes": {
+        "low_impact": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 6,
+                "10": 8,
+                "11": 6
+              },
+              "patterns": {
+                "1100": 2,
+                "1111": 6
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 0.75,
+                "10": 1.0,
+                "11": 0.75
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 3,
+                  "net": -2
+                },
+                "B": {
+                  "gain": 2,
+                  "loss": 2,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 6,
+                "10": 5,
+                "11": 4
+              },
+              "patterns": {
+                "0010": 2,
+                "1000": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.75,
+                "10": 0.625,
+                "11": 0.5
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 4,
+                "net": -4
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 3,
+                "net": -2
+              },
+              "B": {
+                "gain": 2,
+                "loss": 4,
+                "net": -2
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 3,
+                "net": -3
+              }
+            },
+            "interaction_count": -1,
+            "n": 16,
+            "passed": {
+              "00": 14,
+              "01": 12,
+              "10": 13,
+              "11": 10
+            },
+            "patterns": {
+              "0010": 2,
+              "1000": 1,
+              "1100": 2,
+              "1101": 1,
+              "1110": 1,
+              "1111": 9
+            },
+            "rates": {
+              "00": 0.875,
+              "01": 0.75,
+              "10": 0.8125,
+              "11": 0.625
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> must_switch": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 2,
+                "must_switch -> other_feasible": 2
+              },
+              "10": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 2
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 1,
+                "must_switch -> other_feasible": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 5,
+                  "net": -5
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "B": {
+                  "gain": 2,
+                  "loss": 4,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 4,
+                "10": 3,
+                "11": 1
+              },
+              "patterns": {
+                "0010": 2,
+                "1000": 3,
+                "1100": 1,
+                "1110": 1,
+                "1111": 1
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.5,
+                "10": 0.375,
+                "11": 0.125
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> other_feasible": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 4
+              },
+              "10": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 3,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 4,
+                "10": 5,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 2,
+                "1000": 1,
+                "1100": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.5,
+                "10": 0.625,
+                "11": 0.375
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 2,
+                "loss": 1,
+                "net": 1
+              },
+              "AB": {
+                "gain": 3,
+                "loss": 2,
+                "net": 1
+              },
+              "A_given_B": {
+                "gain": 2,
+                "loss": 3,
+                "net": -1
+              },
+              "B": {
+                "gain": 4,
+                "loss": 2,
+                "net": 2
+              },
+              "B_given_A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              }
+            },
+            "interaction_count": -2,
+            "n": 16,
+            "passed": {
+              "00": 6,
+              "01": 8,
+              "10": 7,
+              "11": 7
+            },
+            "patterns": {
+              "0000": 5,
+              "0010": 2,
+              "0011": 1,
+              "0101": 1,
+              "0111": 1,
+              "1000": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.375,
+              "01": 0.5,
+              "10": 0.4375,
+              "11": 0.4375
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 6,
+              "10": 8,
+              "11": 6
+            },
+            "patterns": {
+              "0000": 8,
+              "1100": 2,
+              "1111": 6
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.375,
+              "10": 0.5,
+              "11": 0.375
+            }
+          }
+        },
+        "strict": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 6,
+                "10": 8,
+                "11": 6
+              },
+              "patterns": {
+                "1100": 2,
+                "1111": 6
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 0.75,
+                "10": 1.0,
+                "11": 0.75
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 3,
+                  "net": -2
+                },
+                "B": {
+                  "gain": 2,
+                  "loss": 2,
+                  "net": 0
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                }
+              },
+              "interaction_count": -1,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 6,
+                "10": 5,
+                "11": 4
+              },
+              "patterns": {
+                "0010": 2,
+                "1000": 1,
+                "1101": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.75,
+                "10": 0.625,
+                "11": 0.5
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 4,
+                "net": -4
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 3,
+                "net": -2
+              },
+              "B": {
+                "gain": 2,
+                "loss": 4,
+                "net": -2
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 3,
+                "net": -3
+              }
+            },
+            "interaction_count": -1,
+            "n": 16,
+            "passed": {
+              "00": 14,
+              "01": 12,
+              "10": 13,
+              "11": 10
+            },
+            "patterns": {
+              "0010": 2,
+              "1000": 1,
+              "1100": 2,
+              "1101": 1,
+              "1110": 1,
+              "1111": 9
+            },
+            "rates": {
+              "00": 0.875,
+              "01": 0.75,
+              "10": 0.8125,
+              "11": 0.625
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> must_switch": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 2,
+                "must_switch -> other_feasible": 2
+              },
+              "10": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3,
+                "must_switch -> other_feasible": 2
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 1,
+                "must_switch -> other_feasible": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 5,
+                  "net": -5
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "B": {
+                  "gain": 2,
+                  "loss": 4,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 4,
+                "10": 3,
+                "11": 1
+              },
+              "patterns": {
+                "0010": 2,
+                "1000": 3,
+                "1100": 1,
+                "1110": 1,
+                "1111": 1
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.5,
+                "10": 0.375,
+                "11": 0.125
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> other_feasible": 2,
+                "must_switch -> missing_path": 2,
+                "must_switch -> must_switch": 4
+              },
+              "10": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 5
+              },
+              "11": {
+                "missing_path -> missing_path": 2,
+                "must_switch -> missing_path": 3,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 3,
+                  "net": -3
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 6,
+                "01": 4,
+                "10": 5,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 2,
+                "1000": 1,
+                "1100": 1,
+                "1110": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.75,
+                "01": 0.5,
+                "10": 0.625,
+                "11": 0.375
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 2,
+                "loss": 1,
+                "net": 1
+              },
+              "AB": {
+                "gain": 3,
+                "loss": 2,
+                "net": 1
+              },
+              "A_given_B": {
+                "gain": 2,
+                "loss": 3,
+                "net": -1
+              },
+              "B": {
+                "gain": 4,
+                "loss": 2,
+                "net": 2
+              },
+              "B_given_A": {
+                "gain": 1,
+                "loss": 1,
+                "net": 0
+              }
+            },
+            "interaction_count": -2,
+            "n": 16,
+            "passed": {
+              "00": 6,
+              "01": 8,
+              "10": 7,
+              "11": 7
+            },
+            "patterns": {
+              "0000": 5,
+              "0010": 2,
+              "0011": 1,
+              "0101": 1,
+              "0111": 1,
+              "1000": 1,
+              "1101": 1,
+              "1110": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.375,
+              "01": 0.5,
+              "10": 0.4375,
+              "11": 0.4375
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 6,
+              "10": 8,
+              "11": 6
+            },
+            "patterns": {
+              "0000": 8,
+              "1100": 2,
+              "1111": 6
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.375,
+              "10": 0.5,
+              "11": 0.375
+            }
+          }
+        },
+        "witnessed": {
+          "by_start": {
+            "ready": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 2,
+                  "net": -2
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 8,
+                "01": 6,
+                "10": 8,
+                "11": 6
+              },
+              "patterns": {
+                "1100": 2,
+                "1111": 6
+              },
+              "rates": {
+                "00": 1.0,
+                "01": 0.75,
+                "10": 1.0,
+                "11": 0.75
+              }
+            },
+            "wrong_bin": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "A_given_B": {
+                  "gain": 1,
+                  "loss": 0,
+                  "net": 1
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                }
+              },
+              "interaction_count": 1,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 3,
+                "10": 4,
+                "11": 4
+              },
+              "patterns": {
+                "0000": 4,
+                "1101": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.375,
+                "10": 0.5,
+                "11": 0.5
+              }
+            }
+          },
+          "correct_then_wait_wrong_then_retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 0,
+                "net": 1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 3,
+                "net": -3
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": 1,
+            "n": 16,
+            "passed": {
+              "00": 12,
+              "01": 9,
+              "10": 12,
+              "11": 10
+            },
+            "patterns": {
+              "0000": 4,
+              "1100": 2,
+              "1101": 1,
+              "1111": 9
+            },
+            "rates": {
+              "00": 0.75,
+              "01": 0.5625,
+              "10": 0.75,
+              "11": 0.625
+            }
+          },
+          "fixed_goal": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              },
+              "10": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> must_switch": 4
+              },
+              "11": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 3,
+                "10": 4,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 4,
+                "1100": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.375,
+                "10": 0.5,
+                "11": 0.375
+              }
+            }
+          },
+          "fixed_observation": {
+            "changes": {
+              "01": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              },
+              "10": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> must_switch": 4
+              },
+              "11": {
+                "missing_path -> missing_path": 4,
+                "must_switch -> missing_path": 1,
+                "must_switch -> must_switch": 3
+              }
+            },
+            "required": {
+              "effects": {
+                "A": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "AB": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "A_given_B": {
+                  "gain": 0,
+                  "loss": 0,
+                  "net": 0
+                },
+                "B": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                },
+                "B_given_A": {
+                  "gain": 0,
+                  "loss": 1,
+                  "net": -1
+                }
+              },
+              "interaction_count": 0,
+              "n": 8,
+              "passed": {
+                "00": 4,
+                "01": 3,
+                "10": 4,
+                "11": 3
+              },
+              "patterns": {
+                "0000": 4,
+                "1100": 1,
+                "1111": 3
+              },
+              "rates": {
+                "00": 0.5,
+                "01": 0.375,
+                "10": 0.5,
+                "11": 0.375
+              }
+            }
+          },
+          "retry": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "A_given_B": {
+                "gain": 1,
+                "loss": 0,
+                "net": 1
+              },
+              "B": {
+                "gain": 0,
+                "loss": 1,
+                "net": -1
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              }
+            },
+            "interaction_count": 1,
+            "n": 16,
+            "passed": {
+              "00": 4,
+              "01": 3,
+              "10": 4,
+              "11": 4
+            },
+            "patterns": {
+              "0000": 12,
+              "1101": 1,
+              "1111": 3
+            },
+            "rates": {
+              "00": 0.25,
+              "01": 0.1875,
+              "10": 0.25,
+              "11": 0.25
+            }
+          },
+          "wait": {
+            "effects": {
+              "A": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "AB": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "A_given_B": {
+                "gain": 0,
+                "loss": 0,
+                "net": 0
+              },
+              "B": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              },
+              "B_given_A": {
+                "gain": 0,
+                "loss": 2,
+                "net": -2
+              }
+            },
+            "interaction_count": 0,
+            "n": 16,
+            "passed": {
+              "00": 8,
+              "01": 6,
+              "10": 8,
+              "11": 6
+            },
+            "patterns": {
+              "0000": 8,
+              "1100": 2,
+              "1111": 6
+            },
+            "rates": {
+              "00": 0.5,
+              "01": 0.375,
+              "10": 0.5,
+              "11": 0.375
+            }
+          }
+        }
+      },
+      "positions": 16,
+      "starts": {
+        "ready": 8,
+        "wrong_bin": 8
+      },
+      "unresolved": 0
+    }
+  },
+  "version": "atlas-post-return-command-fidelity-v1"
+}

@@ -6,6 +6,8 @@
 
 **Label the state at the return tick.** [Four-table controls](../experiments/shared/codex-317-rua-tabletop-handback/README.md) finished in both directions on 164 resets but had opposed confirmed placements at hand-back on only 162. One-second-old physical labels all matched; this does not prove old pixels or decisions were interchangeable.
 
+**Recheck the task after changing the motion interface.** In a [four-reset precision pilot](../experiments/shared/codex-325-rua-block-fidelity/README.md), changing just the six motion channels after the first hand-back from float32 to 15 levels changed strict finishes from 14/16 to 10/16 with the same decisions. The number of same-instruction pairs that required switching changed from 6/8 to 1/8. These are fixed commands, not a replanning agent.
+
 **Can a host reuse a frame?** In the [four-table camera audit](../experiments/shared/codex-318-rua-tabletop-frames/README.md), all 984 same-tick dual rereads matched. One-second-old labels matched across all 328 branches, yet neither camera was identical on any branch (2.07% of front and 16.57% of wrist pixels changed). Reuse the rendering context, not an old observation. This is a fidelity check, not a model or throughput result.
 
 **Can words alone score well?** A [rule committed before opening the target outcomes](../experiments/shared/codex-324-rua-text-baseline/README.md) used only the instruction and finished 384/640 positions strictly. It passed both starts on 69 pairs but none of the 57 that required switching. Its 69-position advantage over waiting became a five-position deficit with transport evidence. Use the same physical controls and endpoint before attributing success to visual feedback.
