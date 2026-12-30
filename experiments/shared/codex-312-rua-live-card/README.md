@@ -43,3 +43,24 @@ wall_minus_sim = control − actual_ticks × 50,000,000 ns
 ```
 
 `blocked` is time awaiting replies, including queue and transport. `model_compute` is unknown. The first 305 production at 280 includes renderer creation. There is one renderer per reset, but **two real RGB pair productions per question**, not a cache hit on the second read. Uninstrumented camera details in 301 are `null`, never zero. The residuals are unclassified overheads, not model inference. The primary clock excludes prebuilding and separate replay. Statistics give count, sum, median and nearest-rank P95. Add totals, not medians or percentiles. Durations summed across concurrent trials are not batch wall time. Do not compare host timings from different camera profiles as model speed.
+
+## A real participant: account for camera and response time separately
+
+[Participant card](participant.json) · [Rebuild from the verified archive](transfer312.py) · [Named-skill experiment](../codex-309-rua-named-skills/README.md) · [Matched run](../codex-311-rua-live-interface-pairs/README.md)
+
+```sh
+python -B -I -S experiments/shared/codex-312-rua-live-card/transfer312.py verify
+```
+
+The command reads the host submission from the recorded transfer archive and verifies it against the original plan, host report and hand-back counts. It neither loads the model nor executes the simulator. Expected digest: `716786cde89d7f6b86512b6eb7eec6d3e0031651e53f8d618890d322e0caeb5a`.
+
+Of 584 positions, 583 reached tick 840, and one tied reply ended the path at tick 560. All 1,751 issued blocks returned on time. The 277 strict finishes include 164 without a confirmed retry transport. The supervisor retried every correct delivery (291/291) as well as every wrong one (291/291); two first placements remained unresolved.
+
+| Decision | Questions | Camera median / P95 (s) | Blocked median / P95 (s) |
+|---|---:|---:|---:|
+| Tick 280 | 584 | 2.864 / 3.122 | 0.132 / 0.354 |
+| Tick 560 | 584 | 0.404 / 0.517 | 0.100 / 0.271 |
+
+The first camera charge includes creating a renderer. There were 584 renderer instances, 2,336 actual RGB-pair productions and **zero** pixel cache hits. Per-trial medians were 42.000 s simulated, 17.487 s control wall time and −24.508 s for the paired wall-minus-sim difference. Camera (3.266 s) and blocking (0.265 s) are already inside control. The elapsed median including reset and other overhead was 19.252 s. Compute differences per trial before summarizing. A negative difference in lockstep does not establish real-time deployment performance.
+
+**中文读卡**：先检查交还是否完整，再分开读相机、宿主等待和执行时间。不要把首问建立渲染上下文的开销算成模型慢，也不要把同一局内复用渲染器当作复用旧图。单份宿主日志不含工作端内部计时，故 `model_compute` 是 `null`；另存的工作端日志才支持报告每问本地耗时中位数 70.3 ms。不能用宿主等待替代该值，不能跨相机实现给模型排速度名次。
