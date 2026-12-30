@@ -2,6 +2,8 @@
 
 ## Start here / 从一份报告开始
 
+**[Offline ZIP / 无需完整仓库的复核包](../experiments/shared/codex-331-rua-tabletop-kit/README.md)**: verify the published ZIP digest, extract into an empty folder and run `python -B -I -S verify.py`. This rechecks both CPU pilots, the paired SVG and the benchmark controls. Use `participant --help` for a sealed 322 pilot of your own.
+
 **Four-table RUA / 四桌面统一复核**: [check the benchmark or audit your own 16-position pilot](../experiments/shared/codex-328-rua-tabletop-audit/README.md). The following standard-library command checks the camera, physical choices, action transport, text-only shortcut, retry allocation and early stops. It does not score a model.
 
 ```sh
