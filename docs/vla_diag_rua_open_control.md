@@ -4,6 +4,10 @@
 
 **更换模型或技能时，分开验读入与写出。** [三组合成输入和独立命令探针](../experiments/shared/codex-336-rua-adapter-conventions/README.md)可在接入前检查视角、xyzw、本体状态、动作通道和夹爪。回声测试中，读写两处都交换 x、y，6/6 份最终回复仍与正常实现相同。两侧探针能分别定位差异。纯接口自检不计任务成绩。
 
+**控制权交还之后，任务获救了吗？** [16 次抓放的配对结果与离线复算](../experiments/shared/codex-338-rua-crossed-handback/README.md)展示怎样区分授权、实际改变动作、最终获救和误纠正。直控和固定技能同为 2/4，但所犯的错不同。这是两个物理起点上的规则控制对照，不是视觉大模型成绩。
+
+本页随接口示例更新。要重建首次发布的双进程自检包，请在源码根目录运行 `python -B -I experiments/shared/codex-333-rua-open-control/bundle_pipes333.py kit.zip`（需新文件名），已有包则加 `--verify`。包内保留首版说明，不含后续实验；[发布清单](../experiments/shared/codex-333-rua-open-control/pipes_archive.json)用于核对字节数和 SHA-256。
+
 ## Start here
 
 From the checkout or extracted kit, Python 3.10+ and NumPy only, no simulator, model or network:

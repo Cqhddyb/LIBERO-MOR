@@ -12,8 +12,10 @@ from zipfile import ZipFile, ZipInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bundle333 import ROOT, HERE, DIR, FILES, need
 
+# The published kit shipped this guide at the same path as the evolving online guide.
+GUIDE = 'docs/vla_diag_rua_open_control.md'
 MEMBERS = (*FILES, DIR+'/portable.md', DIR+'/open_worker333.py', DIR+'/open_pipes333.py',
-           DIR+'/exercise333.py', DIR+'/test_pipes333.py', 'docs/vla_diag_rua_open_control.md')
+           DIR+'/exercise333.py', DIR+'/test_pipes333.py', GUIDE)
 INDEX = b'# RUA Open Control: two independent workers\n\n[Start here](docs/vla_diag_rua_open_control.md). Python 3.10+ with NumPy. Synthetic only.\n'
 
 
@@ -24,7 +26,7 @@ def assemble():
             if name == 'README.md':
                 data = INDEX
             else:
-                path = ROOT/name
+                path = HERE/'pipes_guide_v1.md' if name == GUIDE else ROOT/name
                 need(path.resolve(strict=True) == path and path.is_file(), 'unsafe input')
                 data = path.read_bytes().replace(b'\r\n', b'\n')
             entry = ZipInfo(name, (1980,1,1,0,0,0))
