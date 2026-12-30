@@ -18,7 +18,7 @@
 
 **Is a changed opinion evidence of better vision?** [Separate the two camera inputs](../experiments/shared/codex-287-rua-view-control/README.md) on the same split and same-bin requests. Measure tool changes among valid pairs separately from accuracy on all requests, and report the identities of paired gains and losses. The retained view can change the score without restoring spatial consistency.
 
-**Did a recovery actually regrasp the target?** Run `python -B -I -S experiments/shared/codex-294-rua-receiver-motion/receiver.py verify` for eight measured development pairs, or [use `measure` on your own two-body log](../experiments/shared/codex-294-rua-receiver-motion/portable.md). A moving container can satisfy a placement predicate without a confirmed target grasp.
+**Did a recovery actually regrasp the target?** Run `python -B -I -S experiments/shared/codex-294-rua-receiver-motion/receiver.py verify --transfer` for [eight development and 292 transfer pairs](../experiments/shared/codex-294-rua-receiver-motion/README.md), or [use `measure` on your own two-body log](../experiments/shared/codex-294-rua-receiver-motion/portable.md). A moving container can satisfy a placement predicate without a confirmed target grasp.
 
 **New Hybrid host?** Start with the [six checks before comparing agents](vla_diag_rua_fairness.md#what-to-check-before-attributing-a-gain-to-an-agent). Match a fixed direct command stream and a delegated one first, then test a live agent separately. `python -B scripts/vla_diag_rua_audit.py --fairness` rechecks published controls, **not your integration**. Use the linked host adapters to measure your own system.
 

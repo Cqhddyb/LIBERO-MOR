@@ -2,6 +2,27 @@
 
 [Registration](../2026-12-30-codex-294-rua-receiver-motion.md) · [Why the two checks differ](../2026-12-30-codex-293-rua-split-repair.md) · [Try your evaluator / 自有日志接入](portable.md) · [Development archive digest](dev_archive_v2.json)
 
+## Transfer: did the counterexample inflate the repair result?
+
+**No. All 113 strict recoveries on the transfer panel had a confirmed target transport.** The gripper did carry the original container together with the object without a confirmed grip on the object in three other attempts. None of those three passed strict. Report these events separately from the three development examples below, where all three did pass.
+
+| Confirmed misdelivery, by original container | Paired starts and first assignments | Target-carry witnessed finishes | Container carried with target, no confirmed target grip | Of these, final strict |
+|---|---:|---:|---:|---:|
+| Tray | 146 | 91 | 0 | 0 |
+| Basket | 145 | 22 | 3 | 0 |
+| Total | 291 | 113 | 3 | 0 |
+
+Each of 146 starts had two initial assignments, each with a matched wait and a regrasp branch. One of 292 assignments was unconfirmed, not another misdelivery. In the 291 confirmed cases the original container moved at least 10 mm in 19 attempts, versus none in the wait branch. Only three met the much stricter co-transport test. The gripper independently carried the target in 116 attempts, but only 113 finished with the required support and no conflicting predicate. Movement, grasp and task completion are distinct events.
+
+These [584 instrumented replays](rest.json.gz) reuse [the earlier physical branches](../codex-293-rua-split-repair/README.md). No new agent actions were generated. [Full counts](card.json) · [Combined kit digest](archive.json). The transfer panel is not a random sample of real deployments.
+
+```sh
+D=experiments/shared/codex-294-rua-receiver-motion
+python -B -I -S "$D/receiver.py" verify --transfer
+python -B -I -S "$D/bundle294.py" RUA-Receiver-Motion-294.zip --transfer
+# In the extracted archive: python -B -I -S receiver.py verify --transfer
+```
+
 ## Development: what actually moved?
 
 Of eight physical hand-backs, seven had a stable first placement in the wrong container for the opposite user instruction. One was unresolved. In each case we kept the remaining budget at 560 control ticks and redirected the second object. During the first 280 of these ticks we either waited with the gripper open or attempted to move the first object again. We observed both bodies in each replay, without generating new actions.
