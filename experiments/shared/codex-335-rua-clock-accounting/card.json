@@ -1,0 +1,69 @@
+{
+  "calls": {
+    "count": 432,
+    "exchange_ns": 608081801380,
+    "pure_compute_ns": null,
+    "service_within_exchange_ns": 603326434788,
+    "within_block_repeats": 72
+  },
+  "disjoint_ns": {
+    "control_outside_wait": 2412782058480,
+    "exchange_excluding_service": 4755366592,
+    "independent_replay": 2926379872662,
+    "online_outside_control": 285562605144,
+    "other_management": 948814253447,
+    "service": 603326434788,
+    "wait_outside_exchange": 3300633229
+  },
+  "grants": {
+    "by_boundary": [
+      144,
+      144,
+      144
+    ],
+    "complete_paths": 144,
+    "first_invalid": 0,
+    "issued": 432,
+    "maximum_blocks": 432,
+    "positions": 144,
+    "returned_on_tick": 432,
+    "second_invalid": 0,
+    "unissued_after_invalid": 0
+  },
+  "intervals_ns": {
+    "host_and_prefixes": 613305747908,
+    "independent_replay": 2926379872662,
+    "load_and_gate": 314875323535,
+    "online_including_setup": 3309727098233,
+    "peer_exit": 16383106335,
+    "relay_setup": 8198459,
+    "seal_and_close": 4241877210
+  },
+  "participant": "8B",
+  "planned_blocks": 40,
+  "planned_positions": 640,
+  "schema": "rua-clock-accounting-v1",
+  "score": null,
+  "seal": "2974ecb7cc4ecd57053cab61329c5f293e0b19f345af7863aff5fac82894e8da",
+  "sim_ns": 6048000000000,
+  "ticks": 120960,
+  "verified_blocks": 9,
+  "wait_ns": 611382434609,
+  "wall": {
+    "control": {
+      "ns": 3024164493089,
+      "sim_per_wall": 1.9998912141919687,
+      "wall_minus_sim_ns": -3023835506911
+    },
+    "manager_including_verification": {
+      "ns": 7184921224342,
+      "sim_per_wall": 0.8417628824530196,
+      "wall_minus_sim_ns": 1136921224342
+    },
+    "online_including_setup": {
+      "ns": 3309727098233,
+      "sim_per_wall": 1.8273409923219686,
+      "wall_minus_sim_ns": -2738272901767
+    }
+  }
+}

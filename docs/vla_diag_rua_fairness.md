@@ -6,6 +6,8 @@
 
 **Check both issued and unissued actions.** In the [physical abstention test](../experiments/shared/codex-326-rua-return-smoke/README.md), the host returned 24/24 blocks on time, issued none of the other 24 and kept all 16 positions. A refusal is not a timeout. Count only executed ticks and do not assign a terminal verdict to a truncated path. The test has no participant score.
 
+**Report actual waiting even when simulation runs faster than wall time.** [Nine verified blocks, no answers required](../experiments/shared/codex-335-rua-clock-accounting/README.md) took 3,024.164 s of control for 6,048 simulated seconds, yet response blocking consumed 611.382 s (20.22% of control). Counting manager time including independent replay changes simulated / wall from 2.000 to 0.842 without changing the policy. State the scope and never infer latency or deployment success from this ratio.
+
 **Reconcile the clock before comparing scores.** The [single-ledger reader](../experiments/shared/codex-312-rua-live-card/README.md#add-durations-only-within-their-parent) checks every returned block and separates camera work, response blocking and other host time at both decision points. Missing instrumentation is not a zero cost.
 
 **Label the state at the return tick.** [Four-table controls](../experiments/shared/codex-317-rua-tabletop-handback/README.md) finished in both directions on 164 resets but had opposed confirmed placements at hand-back on only 162. One-second-old physical labels all matched; this does not prove old pixels or decisions were interchangeable.
