@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Did the supervisor distinguish two unfamiliar names?** [Target-exclusion control and external log grader](../experiments/shared/codex-297-rua-target-exclusion/README.md). Run `python -B -I -S experiments/shared/codex-297-rua-target-exclusion/score297.py verify`. Two requests on one cached view test the effect of changing the instruction. Keep camera refusals separate from invalid decisions.
+
 **Let a supervisor explicitly request a retry.** The [simulator callback and working example / 仿真接入](../experiments/shared/codex-296-rua-explicit-recovery/portable.md) take one actual decision at hand-back, verify the two delegated blocks tick by tick and check independent physical evidence. Run `python -B -I -S experiments/shared/codex-296-rua-explicit-recovery/example296.py` to test the JSONL path without a simulator. This demonstration is synthetic; it does not count as an agent score.
 
 **Try a hand-back decision without a GPU or private images.** [Feedback worker guide / 自有轨迹接入](../experiments/shared/codex-290-rua-feedback-guard/portable.md). Run `python -B -I -S experiments/shared/codex-290-rua-feedback-guard/tools290.py smoke` from the repository root to test a real JSONL process on synthetic frames. Replace `smoke` with `verify` for [the two archived supervisors](../experiments/shared/codex-290-rua-feedback-guard/README.md). Check wrong placements that went through **and** successful continuations the guard would have interrupted.
