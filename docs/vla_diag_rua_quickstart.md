@@ -12,6 +12,10 @@
 
 ## Start here / 从一份报告开始
 
+**单题正确率接近，动作选择稳定吗？** [双菜单评分包与示例卡](../experiments/shared/codex-396-rua-menu-kit/README.md)把两条工具说明对调，模型从 33/64 到 32/64，但 61 次选择随首项翻转。下载权重之前即可复核，自己的无历史代理只需接两个回调。它只测选择，不给机器人成功分。
+
+**模型何时真的救回任务？** [交还后在线视觉干预](../experiments/shared/codex-394-rua-visual-return/README.md)在同一条件下比较故障与假干预。即使给定正确顺序，已有反馈路径能挽回的 6 次失败，真实上层一次也没救回。两起点、24 次去重物理执行，不是通用代理排名。
+
 **交还成功，动作就执行了吗？** [查看双物顺序与交还后运动损失](../experiments/shared/codex-392-rua-delivery-card/README.md)。同样 1/4 严格成功，一组过早开始第二件，另一组没完成第二件。`python -B -I -S scripts/vla_diag_rua_delivery_card.py --example --out my-return-report` 复核每次权限交还、实际动作和物体轨迹。固定控制器实验，不是代理排名。
 
 **途中反馈与改道 / Feedback under disturbance**：[三张报告的离线包](../experiments/shared/codex-387-rua-feedback-kit/README.md)分开复核在线控制、同图换指令、救回与误改。解压后运行 `python -B -I -S verify.py`。若要问“委托次数相同，换到别的请求上有没有用”，再用仓库里的[干预次数与整组覆盖工具](../experiments/shared/codex-388-rua-intervention-count/README.md)。在已测 Hybrid 分支上，同样委托 11 次、成功 19 次，双向都过的复位可以是 3–9 个；真实控制器为 5 个。
