@@ -146,6 +146,8 @@ if __name__ == '__main__':
     group.add_argument('--verify', type=Path)
     opt = cli.parse_args()
     raw, table, meta = build()
+    for name, expected in [('qualification.csv', table), ('archive.json', meta)]:
+        need((HERE/name).read_bytes().replace(b'\r\n', b'\n') == expected, 'release evidence drift: '+name)
     if opt.build:
         with opt.build.open('xb') as f:
             f.write(raw)

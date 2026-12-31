@@ -14,6 +14,8 @@
 
 **Check whether the right object moved:** [Reciprocal alignment tasks and standalone judge](experiments/shared/codex-367-atlas-depth-alignment/README.md) - 91 matched starts, 182 instructions, 12 ordered meanings. These are physical controls for a new task family, not policy scores.
 
+**Check execution order, not just the end state:** [Ordered alignment kit](experiments/shared/codex-390-atlas-order-kit/README.md) - 32 matched starts, each with two instructions sharing the same goal. [Hybrid actuation after hand-back](experiments/shared/codex-392-rua-delivery-card/README.md) separates permission, delivery and recovery on two of those starts. Physical calibration only.
+
 **Run a new policy:** [Native entry and sample](experiments/shared/codex-257-atlas-policy-entry/README.md) · [410 matched requests](experiments/shared/codex-236-atlas-native-start-kit/README.md) · [Single-object and joint outcomes on two low surfaces](experiments/shared/codex-191-atlas-low-second-policy/README.md). Keep [shared receivers](experiments/shared/codex-244-atlas-joint-breadth/README.md) and the [complement](experiments/shared/codex-245-atlas-native-complement/README.md) separate when reporting scores.
 
 **Check whether two skills combine:** [Matched single and dual tasks](experiments/shared/codex-172-atlas-component-controls/README.md) - score your own model or try six verified requests at one start. Report missing evidence separately from failed attempts.
