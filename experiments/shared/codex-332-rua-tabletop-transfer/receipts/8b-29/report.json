@@ -1,0 +1,48 @@
+{
+  "block": 29,
+  "calls": {
+    "count": 48,
+    "distinct": 40,
+    "exchange_ns": 68606006733,
+    "pure_compute_ns": null,
+    "repeat": 8,
+    "service_within_exchange_ns": 68084697746
+  },
+  "control_wall_ns": 324991223225,
+  "grants": {
+    "by_boundary": [
+      16,
+      16,
+      16
+    ],
+    "complete_paths": 16,
+    "first_invalid": 0,
+    "issued": 48,
+    "maximum_blocks": 48,
+    "positions": 16,
+    "returned_on_tick": 48,
+    "second_invalid": 0,
+    "unissued_after_invalid": 0
+  },
+  "intervals_ns": {
+    "host_and_prefixes": 64728882194,
+    "independent_replay": 303018157245,
+    "load_and_gate": 36346526246,
+    "online_including_setup": 351924897148,
+    "peer_exit": 2015101807,
+    "relay_setup": 728701,
+    "seal_and_close": 455793871
+  },
+  "ledger": "4bb0db4e257d9ab7e3df5343a59d3fb17909ea13a4a87f739877c3bde315fcc8",
+  "parent": "86565b1241432be2df9ad5756d0a6d3ca5da2020ac79ed1736eae5194dec10ff",
+  "participant": "8B",
+  "participant_score": null,
+  "plan": "c9e36277258fa63f41ba56717dd1988389aedffa521c177b59171033f09036a8",
+  "positions": 16,
+  "receipt": "90e13ae84a00f455ebf4bb023b460c1cbdbbf0b6720a018a3c01cfc7cdae23b0",
+  "schema": "tabletop-block-verified-v1",
+  "sim_ns": 672000000000,
+  "ticks": 13440,
+  "wait_ns": 69005612925,
+  "worker": "dcab275d104f9712c24f3517463855eab0b41298b3924807bc120bbcd2b08201"
+}
