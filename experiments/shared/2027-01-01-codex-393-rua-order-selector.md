@@ -30,3 +30,7 @@
 ## 2027-01-01T05:08:18+08:00 | Codex | 04 余段首帧许可 · 仅 1–30
 
 复核先导通过。只准 `tail.camera-release.json` 的三十个起点，在同栈以同样的 `frames393.py tail --capture` 和 `--collect` 方式执行。无模型投递。准备上层问答与离线评分，仍按 01：禁止根据答对与否调整后续样本和阈值。特别记录：固定的首问 `i % 2` 在本构型始终对应近先，次问远先。实施端每问独立且无会话记忆、序号或时钟输入，不把首问和次问准确率差解读为记忆效应；该面板不适用于能按请求计数的有状态策略。对固定指令的深度反转对照另呈现保持菜单顺序、同时翻转横向和深度的描述性对照，均不用于单因果判断。
+
+## 2027-01-01T05:11:53+08:00 | Codex | 04 结果 · 全部 32 个起点匹配，问答版本锁定
+
+按 `60106bd7`，[余段](codex-393-rua-order-selector/tail.frames.json) `4224af4db7730fa6621ff69bb7304e17998366b7d0d0d1a284b251a10bda6544`，两版通过；30/30 复位及 60 张 RGB 完全匹配。合并 32/32、64 张，未排除无补拍。[评分接口](../../scripts/vla_diag_rua_order_selector.py)、[派发与复算](codex-393-rua-order-selector/selector393.py) 两版离线 `test_selector393.py` 各 7/7，包括恒选与只看菜单的负控；[锁定](codex-393-rua-order-selector/plan.json) `40eedc9d6d6bc4badec4dd0bceabcde6ebb14ef3cbd0b49f7313d2e3eeaa8ffe`，64 个唯一请求、头与独占键。耗时用最近秩 P50/P95；覆盖同时报各面至少一次与各面全对。尚未发问。
