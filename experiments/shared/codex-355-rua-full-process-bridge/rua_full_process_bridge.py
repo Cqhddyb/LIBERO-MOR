@@ -93,9 +93,11 @@ def validate_host_receipt(receipt: Mapping[str, Any]) -> dict[str, Any]:
     _need(receipt["receipt_sha256"] == digest(body), "receipt digest drift")
     boundary = receipt["score_boundary"]
     _need(isinstance(boundary, Mapping), "score boundary missing")
+    official_claim = boundary.get("official_score_claimed",
+                                  boundary.get("official_aspire_score_claimed"))
     _need(boundary.get("physical_trials") == 0 and
           boundary.get("model_scores") == 0 and
-          boundary.get("official_score_claimed") is False and
+          official_claim is False and
           boundary.get("native_vla_leaderboard") is False,
           "RUA receipt crossed the zero-score boundary")
     task = receipt["task"]

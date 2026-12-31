@@ -18,6 +18,22 @@ assert card_spec.loader is not None
 sys.modules[card_spec.name] = card
 card_spec.loader.exec_module(card)
 
+LIVE_ROOT = ROOT.parent / "codex-044-rua-roborsibench-live-host"
+sys.path.insert(0, str(LIVE_ROOT))
+live_spec = importlib.util.spec_from_file_location("live044", LIVE_ROOT / "roborsi_live_host.py")
+live = importlib.util.module_from_spec(live_spec)
+assert live_spec.loader is not None
+sys.modules[live_spec.name] = live
+live_spec.loader.exec_module(live)
+
+ASPIRE_ROOT = ROOT.parent / "codex-033-rua-aspire"
+sys.path.insert(0, str(ASPIRE_ROOT))
+external_spec = importlib.util.spec_from_file_location("external033", ASPIRE_ROOT / "aspire_external.py")
+external = importlib.util.module_from_spec(external_spec)
+assert external_spec.loader is not None
+sys.modules[external_spec.name] = external
+external_spec.loader.exec_module(external)
+
 SHA_A = "a" * 64
 SHA_B = "b" * 64
 SHA_C = "c" * 64
@@ -110,6 +126,45 @@ class RUAFullProcessBridgeTest(unittest.TestCase):
         self.assertEqual(row["status"], "not_run")
         self.assertIsNone(row["strict"])
         self.assertTrue(card.validate_episode(row))
+
+    def test_live_host_core_receipt_enters_same_card_contract(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as name:
+            policy = external.synthetic_policy_root(Path(name) / "policy")
+            task = {"suite": "libero_spatial", "task_id": 0,
+                    "seed_index": 0, "init_state_id": 0,
+                    "sealed_holdout_touched": False}
+            keys = ("exam/instruction", "exam/frame", "view/front/rgb")
+
+            def provider(frame, requested):
+                values = {
+                    "exam/instruction": "pick the red block and place it in the bowl",
+                    "exam/frame": frame,
+                    "view/front/rgb": {"format": "png", "frame": frame},
+                }
+                return {key: values[key] for key in requested}
+
+            def executor(payload, admitted):
+                return {"executed_steps": admitted, "simulation_steps": admitted}
+
+            def worker(host):
+                host.read(keys)
+                host.action({"action_type": "joint_delta", "values": [0.0]}, steps=2)
+                # The bridge must use the independent checker, not this declaration.
+                host.give_up(reason="worker declaration is not a score", declaration_source="agent")
+
+            receipt = live.build_live_host_receipt(
+                policy_root=policy, task=task, phase="exam", seed=17,
+                available_keys=keys, step_budget=4,
+                observation_provider=provider, action_executor=executor,
+                worker=worker, independent_check_passed=False, wall_ms=2000.0,
+            )
+            checker = self.checker()
+            checker["episode_id"] = "live-host-e0"
+            checker["condition"] = "live_host_core"
+            row = bridge.to_episode_row(receipt, checker)
+            self.assertEqual(row["status"], "scored")
+            self.assertTrue(card.validate_episode(row))
 
     def test_boundary_and_sealed_task_fail_closed(self):
         with self.assertRaises(bridge.BridgeError):
