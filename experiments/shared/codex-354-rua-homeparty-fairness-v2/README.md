@@ -55,7 +55,7 @@ it does not replace the existing handback ownership checks.
   monotone budget; reset cannot restore budget.
 - Compatibility mismatch returns `NC` with no numeric zero.
 - Unknown execution is terminal, non-retryable and non-scoreable.
-- All tests pass on CPU with no external imports.
+- All tests pass on CPU with no external imports.\n- Manifest preflight emits `admissible_score_free` only when task, action, camera,\n  policy, runtime and service digests agree.
 
 ## Relationship to future physical RUA trials
 
@@ -64,3 +64,4 @@ still register unique trial keys, freeze a task/observation/action manifest,
 run score-free subprocess smoke, collect host/service health receipts, perform
 independent strict/strict20/relaxed/weak physical checks and CPU/no-render
 replay, and append results without reusing unknown trials.
+
