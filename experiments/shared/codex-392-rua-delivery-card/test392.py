@@ -8,7 +8,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'scripts'))
 import vla_diag_rua_delivery_card as card
-from vla_diag_rua_delivery_card import src, path, pin, encode
+from vla_diag_rua_delivery_card import src, pin, encode
+from read391 import path
 
 
 def fixture():
@@ -57,9 +58,12 @@ class Delivery(unittest.TestCase):
         self.assertEqual(data['totals']['mismatched_ticks'],80)
         self.assertIsNone(data['counts'][card.CLEAN]['both_orders'])
         self.assertFalse(data['certified'])
+        self.assertEqual(len(data['absolute_gap_um']), 4)
+        self.assertTrue(all(len(trace) == 560 for trace in data['absolute_gap_um'].values()))
         files = card.files(data)
         self.assertEqual(len(list(csv.DictReader(files['requests.csv'].decode().splitlines()))),5)
         self.assertNotIn('<script',files['report.html'].decode())
+        self.assertEqual(files['report.html'].count(b'<polyline '), 4)
 
     def test_bad_binding(self):
         with self.assertRaises(ValueError):

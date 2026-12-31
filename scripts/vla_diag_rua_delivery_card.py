@@ -13,7 +13,7 @@ SHARED = ROOT/'experiments/shared'
 HERE = SHARED/'codex-392-rua-delivery-card'
 sys.path.insert(0, str(SHARED/'codex-391-rua-post-return-actuation'))
 import read391 as src
-from read391 import CLEAN, FAULTS, encode, need, path, pin, read, sha, valid
+from read391 import CLEAN, FAULTS, encode, need, pin, read, valid
 
 SCHEMA = 'ordered-delivery-card-v1'
 LABELS = {CLEAN:'无故障 · 伺服','first-play':'第一件 · 播放','first-servo':'第一件 · 反馈',
@@ -60,7 +60,7 @@ def line(row, original):
                 second_gap_um=s['events'][k]['final_gap_um'], grants=len(h['grants']),
                 returns=sum(x['returned'] for x in h['grants']), retired_rejections=len(h['retired']),
                 contact1=row['contact_at_return'][0], contact2=row['contact_at_return'][1],
-                disturbed_ticks=0 if h['fault'] is None else path.LENGTH, mismatched_ticks=row['changed'],
+                disturbed_ticks=0 if h['fault'] is None else src.path.LENGTH, mismatched_ticks=row['changed'],
                 first_proposal_delta0=row['first_request_change'], first_post_delta0=row['first_write_change_after'],
                 reads=h['reads'], captures=h['captures'], hits=h['hits'], initial_rgb_diff=row['initial_rgb_differences'],
                 wall_ns=h['wall_ns'], camera_ns=h['camera_ns'], sim_us=m['sim_us'],
@@ -112,11 +112,45 @@ def report(card, records, sources):
         need(all(v[k] == card['comparisons'][stage].get(k,0) for k in ('both','neither','rescued','harmed')),
              'outcome mismatch')
     results['totals']['matched_prefix_rgb_diff'] = sum(sum(x['pixel_differences'].values()) for x in card['contrasts'])
-    return dict(schema=SCHEMA, sources=sources, certified=False, rows=rows, **results)
+    traces = {}
+    parent = src.parent()
+    for row, raw in zip(rows, records, strict=True):
+        if row['arm'] == CLEAN:
+            continue
+        j = row['first'] if row['arm'].startswith('first') else 1-row['first']
+        gap = parent[row['index']]['screens'][0]['start']['gaps_um'][j]
+        curve = [abs(gap+r[8]-r[4*j]) for r in raw['motion']['signals']]
+        column = 'first_gap_um' if row['arm'].startswith('first') else 'second_gap_um'
+        need(len(curve) == 560 and curve[-1] == abs(row[column]), 'error trace drift')
+        traces[row['key']] = curve
+    return dict(schema=SCHEMA, sources=sources, certified=False, rows=rows, absolute_gap_um=traces, **results)
 
 
 def ratio(pair):
     return f"{pair[0]}/{pair[1]}" if pair else '无机会'
+
+
+def chart(play, servo, tick, ymax):
+    """Same scale throughout the card. A filled band denotes commanded motion suppression."""
+    def x(t):
+        return 43+354*t/560
+    def y(um):
+        return 103-90*um/ymax
+    def curve(arr,color,dash):
+        points = ' '.join(f'{x(t):.2f},{y(arr[t-1]):.2f}' for t in [1,*range(4,561,4)])
+        return (f'<polyline points="{points}" stroke="{color}" stroke-dasharray="{dash}" '
+                'stroke-width="2.4" fill="none" stroke-linejoin="round"/>')
+    alt = f'执行第 {tick} 拍后干预。末态绝对进深差：播放 {play[-1]/1000:.1f}，反馈 {servo[-1]/1000:.1f} 毫米'
+    return f'''<svg viewBox="0 0 410 128" role="img" aria-label="{alt}" style="display:block;width:100%;margin:8px 0 13px">
+<rect x="43" y="13" width="354" height="90" fill="#f4f7f5"/>
+<rect x="{x(tick):.2f}" y="13" width="{x(20)-43:.2f}" height="90" fill="#f3d4a3"/>
+<path d="M43 13V103H397" fill="none" stroke="#82938e"/>
+<path d="M43 {y(20000):.2f}H397" stroke="#61797c" stroke-dasharray="3 3"/>
+{curve(servo,'#007467','none')}{curve(play,'#b7471c','6 4')}
+<g fill="#506469" font-size="12" text-anchor="end"><text x="38" y="17">{ymax//1000}</text>
+<text x="38" y="{y(20000)+4:.2f}">20</text><text x="38" y="107">0</text></g>
+<g fill="#506469" font-size="12" text-anchor="middle"><text x="44" y="120">1</text>
+<text x="{x(tick):.2f}" y="120">{tick}</text><text x="390" y="120">560</text></g></svg>'''
 
 
 def render(c):
@@ -144,6 +178,8 @@ def render(c):
         return (f'<span class="{ok}">{label}</span>'
                 f'<small>末态深度差 {a["first_gap_um"]/1000:+.1f} / {a["second_gap_um"]/1000:+.1f} mm</small>')
     requests = sorted({(r['index'], r['first']) for r in c['rows']})
+    traces = c['absolute_gap_um']
+    ymax = max(120000,((max(max(s) for s in traces.values())+19999)//20000)*20000)
     panels = []
     for i,j in requests:
         by_arm = {r['arm']:r for r in c['rows'] if r['index'] == i and r['first'] == j}
@@ -153,6 +189,7 @@ def render(c):
         for stage, tick in [('first',140), ('second',420)]:
             a,b = [by_arm[stage+'-'+s] for s in ('play','servo')]
             lines.append(f'<div class="stage"><b>交还 {tick}</b><div>播放 · {cell(a)}</div><div>反馈 · {cell(b)}</div></div>')
+            lines.append(chart(traces[a['key']],traces[b['key']],tick,ymax))
         panels.append(f'<article><small>{r["surface"].upper()} · 起点 {i} / {r["order"]}</small>'
                       f'<h3>{escape(text)}</h3>{"".join(lines)}</article>')
     query = ' · '.join(f'{key}: {s[:12]}' for key,s in c['sources'].items())
@@ -170,6 +207,9 @@ header{{border-top:4px solid #106259;padding-top:16px}}h1{{font-size:clamp(1.8re
 <p><small>终点、放手各看最后 20 拍；严格还要求按序推移、保持第一件、保护参照物。首件失守越少越好。窄屏可左右滑表。双向严格的分母是起点，并非试次数。</small></p>
 <h2>交还和执行分别核对</h2>
 <p>{t['trials']} 条物理记录，每条 560 拍（28 秒模拟时间）。旧权限写入被拒 {t['retired_rejections']} 次。交还当拍仍接触指定物体：第一件 {t['contact1']}/{t['trials']}，第二件 {t['contact2']}/{t['trials']}。{t['reads']} 次读图、{t['captures']} 次渲染。反馈相对原件出现新提案 {t['proposal_changes']} 条，干预结束后实写不同 {t['output_changes_after']} 条。改令不等于救回。</p>
+<h2>交还后，两条轨迹在哪里分开？</h2>
+<p><b style="color:#b7471c">┄ 播放原动作</b>　<b style="color:#007467">━ 反馈伺服</b>　<span style="background:#f3d4a3">运动置零 20 拍</span></p>
+<small>横轴是物理拍数，纵轴是本次受扰物体与参照物的绝对进深差（毫米）。灰虚线为 20 mm，仅表示深度条件。曲线显示首拍及每 4 拍的实测值；末态数值按两件操作的先后顺序列出。</small>
 <div class="cases">{''.join(panels)}</div>
 <footer><p>交还编号按已执行拍数。深度差按先后两件列出，正值表示相对参照物更靠近底座。反馈使用已知路径与实际 TCP，不读取图片。该对照不评估自主委托、学习模型或实时部署，不认证外部自报证据。</p>
 <a href="requests.csv">逐条数据 CSV</a>　<a href="card.json">完整统计 JSON</a><small>{escape(query)}</small></footer></main></html>'''
