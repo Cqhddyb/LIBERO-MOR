@@ -89,3 +89,9 @@ Requests are fixed except for the UTF-8 instruction. Read exactly the indicated 
 | Actor → host | ASCII `OCR1`, the 16 received bytes, 32 raw bytes of the content digest, one tag byte (0 direct, 1 delegate, 2 skill), 280 action bytes |
 
 The content digest is SHA-256 of the ASCII compact JSON array of four lowercase SHA-256 hex strings for the exact text bytes, front, wrist and state respectively. No spaces or newline. State and command payloads are row-major **little-endian float32**. The digest identifies the content, not the freshness of a request. Equal observations can recur. Respond to the current random challenge even if the content is identical. Keep both fields out of the policy inputs. Neither field proves that the policy used a specific modality or that the worker ran a claimed checkpoint.
+
+## RUA 接触时序复核（348C）
+
+对于四权限 Open Control 记录，另见 [348C 接触时序卡](../experiments/shared/codex-348-atlas-repeat-paths/rua-contact.md)。它把 348B 的“全程旁物影响”与 RUA 的“谁在何时写入动作”分开：写者不是碰撞责任者，且不能用事后末态反推换权当时的物理状态。
+
+评测方若拥有完整逐拍接触串、动作回执和独立物理回放，可在第一个实际命令分歧前截断两条共同历史，再分别统计目标、接收器和旁物接触；不得把未发生命令分歧的写者变化当作接管边界，也不得以 `DONE` / `FAILED` 自报替代物理裁判。未知执行、缺包、前缀不一致、回放矛盾均拒绝计分。
