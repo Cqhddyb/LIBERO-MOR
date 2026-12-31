@@ -95,3 +95,4 @@ The content digest is SHA-256 of the ASCII compact JSON array of four lowercase 
 对于四权限 Open Control 记录，另见 [348C 接触时序卡](../experiments/shared/codex-348-atlas-repeat-paths/rua-contact.md)。它把 348B 的“全程旁物影响”与 RUA 的“谁在何时写入动作”分开：写者不是碰撞责任者，且不能用事后末态反推换权当时的物理状态。
 
 评测方若拥有完整逐拍接触串、动作回执和独立物理回放，可在第一个实际命令分歧前截断两条共同历史，再分别统计目标、接收器和旁物接触；不得把未发生命令分歧的写者变化当作接管边界，也不得以 `DONE` / `FAILED` 自报替代物理裁判。未知执行、缺包、前缀不一致、回放矛盾均拒绝计分。
+
