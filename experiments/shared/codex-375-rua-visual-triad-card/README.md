@@ -12,6 +12,8 @@ This audits all 96 completed runs against the [three independent pins](closed.js
 
 This is **one-look**, not per-tick visual replanning. The host observes end-effector height for hand-back. It measures a narrow control right, not code synthesis, continuous real-time Pace or autonomous recovery. All three modes pay for both endpoints. The task is to slide the named object to the reference object's depth, withdraw, and avoid disturbing the other two objects. Both directions share a reset. Do not pool these requests with other suites or count permutations as new skills.
 
+**当时没交权，交了就一定好吗？** [固定提案和反馈规则，补齐 13 个未知分支](../codex-377-rua-delegation-counterfactual/README.md)：11 条失败转成功，2 条成功转失败。这项补测不加入原卡分母。
+
 **哪些轨迹移动了另一个物体？** 见[反向角色复判](../codex-376-rua-reciprocal-verdicts/README.md)：用相同的 96 局区分两道都对齐、两次做成同一对象、两道都按指令完成。
 
 ## Offline demonstration, Python 3.10+, standard library
