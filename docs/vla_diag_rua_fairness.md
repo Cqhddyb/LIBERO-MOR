@@ -13,6 +13,16 @@ uses fixed coding replies and a non-actuating two-endpoint sink. It is not a sco
 
 **Can both paths deliver the same controls during object contact?** Use the [paired transport check and example](../experiments/shared/codex-368-rua-contact-parity/README.md) after the single-trace check. In two matched MuJoCo replay pairs, all 560 same-tick front inputs matched across paths, and both 30-tick delegations ended during contact. Camera service alone took 38.0% of the control wall. This is a seven-channel scripted OSC calibration, not a learned policy score, autonomous hand-back or continuous-physics Pace test.
 
+## Two different learned proposals, one permission bit
+
+For a **single initial visual decision and one optional delegated prefix**, use the [paired authority card and host export instructions](../experiments/shared/codex-370-rua-paired-diagnostic-card/README.md). The [published host](../experiments/shared/codex-369-rua-alignment-authority/README.md) charges for both actual proposals in both modes. It is a separate one-look control track, not the per-tick or four-permission profile. Recount the card with:
+
+```sh
+python -B -I -S scripts/vla_diag_rua_authority_card.py --example --verify experiments/shared/codex-370-rua-paired-diagnostic-card/kitchen
+```
+
+**Check whether either proposal can solve the task before ranking the supervisor.** Eight initial slot choices improved, yet strict and low-impact success were 0/46 in both arms. The [forced-grant diagnostic](../experiments/shared/codex-371-rua-forced-grant-envelope/README.md) filled only 24 unobserved physical branches and found no strict success available through either choice. Of 43 correctly selected specialist slots, 20 reached the intended depth for at least 20 consecutive samples; none stayed there for 20 samples with release and support. This is evidence about these proposals and their execution, not a model leaderboard or a new family of tasks.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the

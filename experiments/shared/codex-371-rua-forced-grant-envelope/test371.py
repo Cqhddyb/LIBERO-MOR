@@ -60,6 +60,25 @@ class TestLimits(unittest.TestCase):
             self.assertEqual(r.bucket(False,False,x),'no_target_contact')
         self.assertEqual(r.bucket(True,True,0),'strict')
 
+    def test_depth_alone_is_not_release(self):
+        import direction371 as probe
+        data = [[0]*14+[7,0] for _ in range(280)]
+        for row in data[110:130]:
+            row[0] = 120000
+            row[12] = 1
+        x = probe.band(data,0,100000,241)
+        self.assertTrue(x['ever20'])
+        self.assertFalse(x['ever_clear20'] or x['final'])
+        data[129][0] += 1
+        self.assertFalse(probe.band(data,0,100000,None)['ever20'])
+        for row in data[-20:]:
+            row[4] = -80000
+        y = probe.band(data,1,100000,None)
+        self.assertTrue(y['final_clear20'])
+        self.assertEqual(y['signed_um'],-20000)
+        data[-1][14] = 3
+        self.assertFalse(probe.band(data,1,100000,None)['final_clear20'])
+
     def test_public_height_not_simulator_position(self):
         def packet(y):
             return dict(robot0_eef_pos=[0.,0.,y])
