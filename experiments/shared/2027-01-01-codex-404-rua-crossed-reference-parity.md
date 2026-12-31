@@ -11,3 +11,7 @@
 ## 2027-01-01T07:11:34+08:00 | Codex | 01 结果 · 训练四种配对和测试四种配对无重合
 
 按 `54c0cd4d`，[冻结训练与测试清单](codex-404-rua-crossed-reference-parity/training.json) `1fb0676dc8483cca4be2601a2d4903dc6dad411283781d3621534badcd9238de` 两个标准库版本一致。仅使用已封存的 400 资格记录和 402 目录。每侧各含两个移动物（各 8 次）、四个参照（各 4 次）、两种方向（各 8 次），图、语义、原始请求、种子、复位和前视图摘要均无交叉。首次授权前未读取任何示教动作，未执行模型或仿真。反例及模板、整数距离测试 4/4。[拟合器](codex-404-rua-crossed-reference-parity/fit404.py)、[直控](codex-404-rua-crossed-reference-parity/direct.py)、[委托](codex-404-rua-crossed-reference-parity/hybrid.py) 的源码已绑定。
+
+## 2027-01-01T07:11:56+08:00 | Codex | 02 许可 · 只开放八个开发首帧与 16 条旧示教的只读均值拟合
+
+已同步 `80a7733c`。按[开发首帧许可](codex-404-rua-crossed-reference-parity/images.release.json) 每个新键各一次重建第 0 条指令的独立初态、双相机与前视分割，禁止测试采图。使用 403 相同本机 CPU 栈，串行运行，独占私有开发目录，可用内存须 ≥6 GiB、盘 ≥20 GiB。只读先前已实写回放通过的训练 16 条动作，核原始摘要后按原方法一次拟合；各头不得等同单条示教。双版本复验承诺，准备签发文件和核收程序；不授权执行测试或调用策略。
