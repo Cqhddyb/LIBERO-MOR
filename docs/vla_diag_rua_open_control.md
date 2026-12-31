@@ -4,6 +4,8 @@
 
 **更换模型或技能时，分开验读入与写出。** [三组合成输入和独立命令探针](../experiments/shared/codex-336-rua-adapter-conventions/README.md)可在接入前检查视角、xyzw、本体状态、动作通道和夹爪。回声测试中，读写两处都交换 x、y，6/6 份最终回复仍与正常实现相同。两侧探针能分别定位差异。纯接口自检不计任务成绩。
 
+**动作历史相同，输入也相同吗？** [分通道记录器](../experiments/shared/codex-333-rua-open-control/packet_channels333.md)直接核对已收到的文字、前视图、腕视图和本体字节，不增加相机读取。[64 次执行的拒绝样例](../experiments/shared/codex-339-rua-visual-handover/motor.md)说明即使动作回放一致，输入不同仍须拒绝公平性比较。
+
 **控制权交还之后，任务获救了吗？** [16 次抓放的配对结果与离线复算](../experiments/shared/codex-338-rua-crossed-handback/README.md)展示怎样区分授权、实际改变动作、最终获救和误纠正。直控和固定技能同为 2/4，但所犯的错不同。这是两个物理起点上的规则控制对照，不是视觉大模型成绩。
 
 **把两套控制器的结果转为诊断卡。** [通用配对复算器](../experiments/shared/codex-333-rua-open-control/paired333.md)保留全部请求，分别统计改令、获救、损失和原本可成功的机会。例：[首帧视觉对照](../experiments/shared/codex-339-rua-visual-handover/README.md)里，上层直控能做对而文字技能做错的两题中，两种接管方式均只修好一题。可在源码根目录运行 `python -B -I experiments/shared/codex-333-rua-open-control/paired333.py --example 339`。这是小型物理对照，非预训练模型排名。
