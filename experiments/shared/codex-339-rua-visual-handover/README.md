@@ -47,3 +47,7 @@ python -B -I -m unittest discover -s "$D"
 ```
 
 The offline audit checks the recorded first-frame decision, transport, command prefixes, state and replay commitments, contact, release, endpoint windows and clock arithmetic. It cannot recover the original observations, simulator states or model parameters. Bystander pose checks use recorded extrema. The experiment has no overall participant score.
+
+## Follow-up: missing hand feedback
+
+[Paired timing and placement results](hold.md). With one missing y reading both mixed controllers switched at the same boundary. With two, the earlier switch preserved the swapped basket placement. The primary within-D comparison had no gains or losses. These 32 new trials reuse the original 16 only as references.
