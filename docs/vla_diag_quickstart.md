@@ -111,6 +111,8 @@ to verify sampled camera inputs, compare two requests on one reset and compare
 the same request across three supervision conditions. This optional development
 check does not label the original backbone as zero-shot or change the Core card.
 
+For an existing full Core run with an audited training stage, [enroll both requests on each physical start, then score](../experiments/shared/codex-346-core-stage-targets/README.md). The example separates targets absent from one update from pairs with no supervised target on either side. Failed fit is not a target-specific generalization gap.
+
 If supervised examples themselves fail, **stop before claiming OOD**.
 [Check the training and action codec](../experiments/shared/codex-161-fit-contract/README.md),
 [score commands on teacher observations](../experiments/shared/codex-162-fit-actions/README.md),
