@@ -2,6 +2,8 @@
 
 This is a **local self-check**, not a leaderboard submission. It uses the frozen [Core-v1 manifest](../experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json), physical evaluator and scoring rules. You do not need to edit the repository's model registry. The adapter path is separate from the historical paper runs and the older LIBERO-MOR v1 CLI. Pace, tool-agent tracks and training interventions are **not** run here.
 
+**Change only the instruction at a verified reset.** [Build the standalone paired-task kit](../experiments/shared/codex-402-atlas-instruction-pairs/README.md) for three separate tests: which item to move, which reference to match, and which item to move first. It exports 406 requests from 203 qualified pairs, representing 20 distinct directed meanings. This is an extension, not part of the frozen Core denominator.
+
 **Does the same initial slot work across several conditions?** Run `python -B -I scripts/vla_diag_core_overlap.py --out "$MY_COMPLETED_CORE_DIR" --text` after a complete self-check. [The worked examples](../experiments/shared/codex-344-core-overlap/README.md) show a task where every pair of conditions has a successful slot in common, but all three never do. These are separate runs, not simultaneous disturbances.
 
 For **the same task and start under displacement, timing pressure or both**, [recount the ten native policies and the separate pose agent](../experiments/shared/codex-342-pace-displacement/README.md). Compare the four outcomes before interpreting a small overall change. The guide includes a keyed reader for new verified Stage 7 submissions and distinguishes task breadth from passing every start.

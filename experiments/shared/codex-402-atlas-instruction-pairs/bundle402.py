@@ -33,12 +33,15 @@ def inputs(full):
     need(digest(records)==a['ledger'], 'old stopped segment missing')
     b_rows,b = second.all_docs()
     c_rows,c = order.collect()
-    if full:
-        raise ValueError('full assembly not yet released')
-    pilot = wide.verify('pilot')
-    d_rows, d = pilot['records'],pilot['summary']
     pins = dict(PINS)
-    need(list(map(digest,(a,b,c,pilot))) == list(pins.values()), 'wrong closed sources')
+    if full:
+        pins['400'] = '233d50e2a10be973c2cc127788172101e881dd696870f616f5df6989d55d7572'
+        d_rows,d = wide.collect()
+        final_source = d
+    else:
+        final_source = wide.verify('pilot')
+        d_rows,d = final_source['records'],final_source['summary']
+    need(list(map(digest,(a,b,c,final_source))) == list(pins.values()), 'wrong closed sources')
     return pins, [('367',records,a['paired_ids']),('373',b_rows,b['eligible']),('389',c_rows,c['eligible']),
                   ('400',d_rows,d['eligible'])]
 
@@ -149,6 +152,8 @@ if __name__=='__main__':
     else:
         raw,cat,meta = payload()
         meta['synthetic_check'] = smoke(raw,cat,meta)
+        if (HERE/'archive.json').is_file():
+            need(canonical(meta)==canonical(read(HERE/'archive.json')), 'changed publication manifest')
         if a.build:
             with a.build.open('xb') as dst:
                 dst.write(raw)
