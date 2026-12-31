@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLA-Diag · 途中反馈诊断</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,4vw,50px);max-width:1060px;color:#143648;background:#f6f6f1;font:16px/1.65 system-ui,sans-serif}
+header{border-top:5px solid #006d64;padding-top:17px}h1{font-size:clamp(27px,4vw,39px);line-height:1.3;margin:.6em 0 .3em}h2{font-size:20px;line-height:1.45;margin:10px 0}p{margin:10px 0}small,footer{font-size:14px;color:#415c64}a{color:#00645c;text-underline-offset:4px}a:hover{color:#8e351b}a:focus-visible{outline:3px solid #c8770a;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px 0}article{background:white;border-top:4px solid #00756a;padding:17px;display:flex;flex-direction:column}article:nth-child(2){border-color:#416d91}article:nth-child(3){border-color:#aa552a}strong{font-size:32px;display:block;font-variant-numeric:tabular-nums}nav{margin-top:auto;padding-top:15px}nav a{margin-right:12px}aside{border-left:4px solid #bf773c;padding:10px 16px;background:#f6eada}footer{margin-top:22px}code{overflow-wrap:anywhere} @media(max-width:780px){main{grid-template-columns:1fr}article{padding:15px}nav{padding-top:6px}}
+</style>
+<header><small>VLA-DIAG　/　RUA FEEDBACK　·　离线复核</small><h1>物体被挪动后，改道真的有用吗？</h1>
+<p>同一批场景，三个不同问题：有没有救回，是否听对指令，改道会不会反而破坏成功？</p></header>
+<main>
+<article><small>01　在线控制 · 8B</small><h2>机器人实际做到了吗？</h2><strong>36 / 48</strong>严格成功<p>12 次只有改道才能救回的机会，代理一次也没抓住。12 次末帧没有齐平，代理却都说已齐平。</p>
+<nav><a href="experiments/shared/codex-380-rua-midreach-card/report/report.html">在线报告</a><a href="experiments/shared/codex-380-rua-midreach-card/report/requests.csv">逐局 CSV</a></nav></article>
+<article><small>02　同图换指令 · 2B</small><h2>它知道谁要被推吗？</h2><strong>1 / 32</strong>移动双问均正确<p>图像完全相同，只换目标。普通组有 30 对两问都改道。明确告知哪个物体移动后，32 对两问全部改道。</p>
+<nav><a href="experiments/shared/codex-385-rua-schema-constrained/report/report.html">意图报告</a><a href="experiments/shared/codex-385-rua-schema-constrained/report/requests.csv">逐问 CSV</a></nav></article>
+<article><small>03　已测路线查表 · 2B</small><h2>救回与改坏相抵后呢？</h2><strong>−13 / 48</strong>相对全保持的净变化<p>选中 12 条能救回的路线，也把 25 次原本的成功改成失败。只在手与指令同向时查表，不执行新动作。</p>
+<nav><a href="experiments/shared/codex-386-rua-route-consequences/report/report.html">代价报告</a><a href="experiments/shared/codex-386-rua-route-consequences/report/requests.csv">对照 CSV</a></nav></article>
+</main>
+<aside><b>为什么一定要换指令？</b> 不读语言的程序只看后图，在手与指令同向时能选对 48/48。固定同一画面再问相反指令，移动双问就只剩 0/32。<a href="experiments/shared/codex-381-rua-visual-exposure/decisions.csv">查视觉对照</a></aside>
+<footer>共 8 个物理复位，不是 192 个独立任务。2B 采用受限工具语法；额外跟踪器事实只作对照。在线控制暂停物理等待推理。三张报告不合并排名。<br>在包目录执行 <code>python -B -I -S verify.py</code> 从公开回执核对各项，可另验新参与者。详见 README.md。</footer></html>
