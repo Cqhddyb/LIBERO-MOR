@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Need to tell a missed delegation from a weak skill?** Use [three real executions per request](../experiments/shared/codex-375-rua-visual-triad-card/README.md). The [96-episode example](../experiments/shared/codex-374-rua-visual-triad/README.md) separates changed writers, changed commands, corrected selection, task rescue and loss. Both actors pay their actual costs in all three arms. It uses one front frame **per episode** and a fixed feedback return, not the per-tick camera protocol below.
+
 **Choose the evaluator before comparing results.** A supervisor choosing fixed skills can [audit its 16-position pilot](../experiments/shared/codex-366-rua-process-report/README.md) and distinguish an issued retry from a completed, matched repair. A direct writer and a delegating writer instead need the [four-permission Open Control protocol](vla_diag_rua_open_control.md) and [both actors' real wait charges](../experiments/shared/codex-345-rua-hybrid-budget/README.md). An [absolute joint-position segment](../experiments/shared/codex-364-rua-motion-audit/README.md) can diagnose tracking or extra settling ticks, but cannot supply a task verdict. Never pool these three denominators.
 
 **Start with a CPU-only audit:** `python -B -I scripts/vla_diag_rua_fairness_audit.py`

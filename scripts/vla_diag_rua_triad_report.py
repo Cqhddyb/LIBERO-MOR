@@ -191,11 +191,11 @@ header strong{letter-spacing:.09em}h1{font-size:clamp(28px,4vw,39px);line-height
         chunks.append(f'<article>{m.title()}　{NAMES[m]}<br><b>{hits/n:.1%}</b><small>{hits} / {n} 条</small>'
                       f'<div><i style="width:{100*hits/n:.2f}%"></i></div></article>')
     chunks += ['</div><section><h2>01　从选位到完成</h2>',
-               grid(['写入权','选位正确','选对未成','触及目标','碰保护物','曾达标','末尾失守','仅宽松','反向误判','双向均成'],
+               grid(['写入权','选位正确','选对未成','触及目标','碰保护物','曾达标','末尾失守','仅宽松','做成反向','双向均成'],
                     [[m.title(), rate(v['matched'],v['known']), v['correct_but_failed'] if v['known'] else 'NC',
                       v['touched'],v['protected'],v['ever_strict'],v['lost'],v['low_impact_only'],v['swapped'],
                       rate(v['two_roles'],starts)] for m,v in data.items()]),
-               '<p>选位按首段实际写者统计，未报为 NC。严格要求推移、对齐、支撑、安全、无保护物接触和末 20 拍脱离；仅宽松允许安全范围内至多 2 拍保护物接触。反向指令只复判，不加局数。</p></section>',
+               '<p>选位按首段实际写者统计，未报为 NC。严格要求推移、对齐、支撑、安全、无保护物接触和末 20 拍脱离；仅宽松允许安全范围内至多 2 拍保护物接触。做成反向指原轨迹满足相反任务的严格条件，不是裁判出错，不另加局数。</p></section>',
                '<section><h2>02　相同输入，改变写入权</h2>']
     pairs = []
     for a,b in COMPARISONS:

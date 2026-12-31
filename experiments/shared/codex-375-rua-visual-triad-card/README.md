@@ -1,5 +1,13 @@
 # RUA 三轨诊断卡 · Three measured executions per request
 
+[实测报告](triad/report.html) · [逐题 CSV](triad/requests.csv) · [统计 JSON](triad/card.json) · [原始实验、证据边界与分母](../codex-374-rua-visual-triad/README.md)
+
+```sh
+python -B -I -S scripts/vla_diag_rua_triad_card.py --example --verify experiments/shared/codex-375-rua-visual-triad-card/triad
+```
+
+This audits all 96 completed runs against the [three independent pins](closed.json). Direct / Skill / Hybrid strict: 11 / 28 / 19 out of 32. No new inference or simulation is issued.
+
 **想知道该改大脑、小脑还是交权逻辑吗？** 让两端每局都看同一份首帧、指令与公开传感输入，独立给出真实连续动作。保持它们的提案不变，只改变谁有权把动作写给模拟器。每条指令必须实跑 Direct（上层）、Skill（小脑全程）、Hybrid（上层可委托一个前缀）三局。把小脑猜对位置当作小脑完成任务、把交权当成改令、把改令当成任务获救，都会给出错误结论。
 
 This is **one-look**, not per-tick visual replanning. The host observes end-effector height for hand-back. It measures a narrow control right, not code synthesis, continuous real-time Pace or autonomous recovery. All three modes pay for both endpoints. The task is to slide the named object to the reference object's depth, withdraw, and avoid disturbing the other two objects. Both directions share a reset. Do not pool these requests with other suites or count permutations as new skills.
