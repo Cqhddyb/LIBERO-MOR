@@ -284,3 +284,8 @@
 
 - 依据 `c2bfc45` 串行计划，块 `8f7f832483de6e7a5cf51806ff25782e8f5eaea93b4d62b677cda43b28d729c1`，一次执行及回放均退出 0。[双读者收件](codex-332-rua-tabletop-transfer/receipts/8b-26/report.json) `460b9ba7e3dc6d7090d3c9864d71ee13b0ab6e2cf86cc7b327bd0eb00f262f58`，独立凭证 `19ca5b5f3bef36f8acd2f999824293c4269f020daeac166aa4e1864709448c49`。
 - 实发 48 段全部按拍交还，未发 0，两遍各 13440 拍。工作端 48 次，模拟 672 s，控制墙钟 308.193 s，含等待 63.990 s。只核收件，不报块内分数。
+
+## 2026-12-31T17:51:59+08:00 | Codex | 8B 余集块 27 验收，已核 448/640 位置
+
+- 依据 `c2bfc45` 串行计划，块 `dae01a2449d65d22eab3bdeb085bccb653a24cb1a5184b9fc451fb6926aa330e`，一次执行及回放均退出 0。[双读者收件](codex-332-rua-tabletop-transfer/receipts/8b-27/report.json) `c4eba9839861bfaf87e67c401f91429fb8552c03b89dc723fc2f9d5b09b3cdd9`，独立凭证 `6c2f9905bdcb4bfba69491f58bb5ccadb389989771da2818963b8409515a3971`。
+- 实发 48 段全部按拍交还，未发 0，两遍各 13440 拍。工作端 48 次，模拟 672 s，控制墙钟 314.708 s，含等待 69.756 s。只核收件，不报块内分数。
