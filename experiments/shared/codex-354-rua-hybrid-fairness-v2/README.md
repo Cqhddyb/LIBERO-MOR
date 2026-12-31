@@ -1,7 +1,7 @@
-# Codex 354 · HomeParty-informed RUA benchmark protocol v2
+# Codex 354 · Open-RUA Hybrid benchmark protocol v2
 
 This is a **score-free benchmark contract upgrade**, not a physical result and
-not a claim about HomeParty's private implementation.  It absorbs only the
+not a claim about any external implementation.  It absorbs only the
 engineering lessons visible in the user-provided report and the public
 RoboRSIBench/ASPIRE integration surface:
 
@@ -33,7 +33,7 @@ RoboRSIBench/ASPIRE integration surface:
 ## Deliverables
 
 ```text
-experiments/shared/codex-354-rua-homeparty-fairness-v2/
+experiments/shared/codex-354-rua-hybrid-fairness-v2/
   README.md
   rua_benchmark_protocol_v2.py
   test_rua_benchmark_protocol_v2.py
@@ -64,4 +64,3 @@ still register unique trial keys, freeze a task/observation/action manifest,
 run score-free subprocess smoke, collect host/service health receipts, perform
 independent strict/strict20/relaxed/weak physical checks and CPU/no-render
 replay, and append results without reusing unknown trials.
-

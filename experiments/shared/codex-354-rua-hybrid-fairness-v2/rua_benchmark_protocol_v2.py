@@ -1,4 +1,4 @@
-"""HomeParty-informed, score-free RUA benchmark protocol gates.
+"""Score-free RUA benchmark protocol gates.
 
 This module does not run a policy, simulator, GPU job, or external service.  It
 turns four public engineering lessons into benchmark-level, replayable gates:

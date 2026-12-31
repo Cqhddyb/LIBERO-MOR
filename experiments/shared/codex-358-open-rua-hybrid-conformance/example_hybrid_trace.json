@@ -36,7 +36,7 @@
     "policy_class": "Policy",
     "policy_revision": "policy@fixture-v1",
     "reset_policy": "budget_monotone_same_seed_replay",
-    "runtime_revision": "runtime@homeparty-adapter-v1",
+    "runtime_revision": "runtime@fixture-adapter-v1",
     "service_endpoints_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   },
   "instance_id": "inst0",

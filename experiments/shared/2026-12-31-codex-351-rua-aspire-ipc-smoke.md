@@ -4,7 +4,7 @@
 
 ### 目的
 
-Codex 044 已经验证 RoboRSIBench/ASPIRE host API 的进程内语义，但还没有证明一个真实外部 `Policy(BasePolicy)` worker 能在进程边界上被接入。受用户提供的 HomeParty/RoboRSIBench 接入经验启发，本步补齐 score-free 的外部 IPC smoke，重点验证：
+Codex 044 已经验证 RoboRSIBench/ASPIRE host API 的进程内语义，但还没有证明一个真实外部 `Policy(BasePolicy)` worker 能在进程边界上被接入。受用户提供的 外部接口经验与公开的 RoboRSIBench 接入文档启发，本步补齐 score-free 的外部 IPC smoke，重点验证：
 
 - Policy(BasePolicy) / `policy.py` 入口声明；
 - host → worker 只发送 task binding、授权观测和连续动作 schema；

@@ -1,7 +1,7 @@
 # Codex 350 · Open-RUA Hybrid contract and fairness gate
 
 This is a **score-free adapter contract**, not a new model result. It turns the
-useful engineering lessons in the public HomeParty/RoboRSIBench-style
+useful engineering lessons in the external report and the public RoboRSIBench-style
 Open-RUA Hybrid interface into checks that belong in VLA-Diag:
 
 - the brain may write actions directly;
@@ -49,5 +49,3 @@ A passing contract test is not a physical RUA result. A future physical run
 still needs a separately committed manifest, a real worker IPC receipt,
 service-health evidence, independent strict/strict20/relaxed/weak checking,
 terminal replay, and a CPU/no-render replay.
-
-

@@ -2,12 +2,12 @@
 
 - **Date:** 2026-12-31 (UTC+8)
 - **Status:** score-free contract; no model, simulator or GPU run
-- **Input:** user-provided HomeParty Open-RUA Hybrid report plus the public
+- **Input:** user-provided Open-RUA Hybrid report plus the public
   RoboRSIBench/ASPIRE integration surface
 
 ## Rationale
 
-HomeParty's report makes four benchmark-relevant engineering points: whole-body
+The engineering report makes four benchmark-relevant engineering points: whole-body
 continuous actions avoid information loss; a shared camera cache is needed to
 keep the real execution budget honest; direct brain control, delegated
 sub-skills and control hand-back must be observable; and multi-instance /

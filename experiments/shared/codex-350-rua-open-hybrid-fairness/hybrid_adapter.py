@@ -154,5 +154,3 @@ class OpenRUAHybridAdapter:
         normalized = validate_tick(row, self.profile)
         self.trace.append(normalized)
         return normalized
-
-

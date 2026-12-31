@@ -4,7 +4,7 @@
 
 ### 背景
 
-用户提供的 HomeParty Open-RUA Hybrid 阶段报告指出了四个与我们直接相关的风险：动作接口可能丢失连续全身动作信息；相机读取方式会改变实际执行预算；多实例并发需要验证实例隔离与长时稳定；不同小脑/模型的观测、动作和状态接口可能不兼容。这里仅吸收公开方法论和用户提供的工程现象，不复制私有代码、权重、内部数据或公司结论。
+用户提供的 Open-RUA Hybrid 阶段报告指出了四个与我们直接相关的风险：动作接口可能丢失连续全身动作信息；相机读取方式会改变实际执行预算；多实例并发需要验证实例隔离与长时稳定；不同小脑/模型的观测、动作和状态接口可能不兼容。这里仅吸收公开方法论和用户提供的工程现象，不复制私有代码、权重、内部数据或公司结论。
 
 ### 目的
 
@@ -21,7 +21,7 @@
 
 - 本步只做纯 Python contract、离线门禁和单测，不启动仿真、真实外部 worker、GPU 或第三方服务；
 - 不读取、加载、渲染、生成提示或评测封存任务 `libero_object` 7–9；
-- 不把 HomeParty 的成功率、HITCH 数字或私有接口结果写入 VLA-Diag 分母；
+- 不把 其他项目的成功率或私有接口结果写入 VLA-Diag 分母；
 - 不把接口自检、合成回放或适配成功写成模型分数；
 - 真实 Open-RUA Hybrid 物理实验必须另行登记唯一 trial keys、worker 版本、服务健康回执、独立 Check、strict/strict20/relaxed/weak 与 CPU/no-render 回放。
 
@@ -54,5 +54,3 @@ experiments/shared/codex-350-rua-open-hybrid-fairness/
 ### 后续（不在本步自动启动）
 
 只有本门禁合入后，才另行登记真实 Open-RUA Hybrid 试验：先做一个外部 `Policy(BasePolicy)` / Aspire worker 的 score-free IPC smoke，再做固定同题四轨配对，最后才考虑 400 局量级的公平性综合评测。正式实验必须先通过本 profile、codex-044 live-host、codex-349 多实例来源门禁和独立物理回放，不能用接口通过替代任务成绩。
-
-

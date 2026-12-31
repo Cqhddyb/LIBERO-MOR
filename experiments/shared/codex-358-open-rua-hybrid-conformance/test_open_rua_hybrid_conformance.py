@@ -29,7 +29,7 @@ class OpenRuaHybridTests(unittest.TestCase):
             "entrypoint": "policy.py",
             "policy_class": "Policy",
             "base_class": "BasePolicy",
-            "runtime_revision": "runtime@homeparty-adapter-v1",
+            "runtime_revision": "runtime@fixture-adapter-v1",
             "policy_revision": "policy@fixture-v1",
             "observation_keys": ["rgb"],
             "observation_schema_sha256": "a" * 64,

@@ -1,9 +1,9 @@
 # Codex 358 · Open-RUA Hybrid execution conformance
 
 This is the **execution-facing** RUA layer requested after reviewing the
-HomeParty Open-RUA Hybrid report and the public RoboRSIBench/ASPIRE interface.
+Open-RUA Hybrid report and the public RoboRSIBench/ASPIRE interface.
 It is a score-free host contract, not a model result and not a private
-HomeParty implementation.
+third-party implementation.
 
 ## What it fixes
 
