@@ -4,6 +4,8 @@
 
 **新宿主怎么接？** 若上层和小脑有相同的观测权限，先运行[单读四臂示例](../experiments/shared/codex-333-rua-open-control/one_read333.md)。实现 `position / proprio / capture / step` 四个方法即可复用原双进程协议，自动核对回合、时刻、双图与两侧交付，分开统计相机时间、工作端等待和控制墙钟。
 
+**接管时还有没有碰到目标？** [接管前接触卡](../experiments/shared/codex-333-rua-open-control/contact333.md)按首次真正改令切分四条轨迹。可运行 `python -B -I experiments/shared/codex-333-rua-open-control/contact333.py --example 341 --text`。[真实双进程验收](../experiments/shared/codex-341-rua-physical-pipes/README.md)里 143 次委托全部如期交还，但 C/D 实际改令前已连续 2.5 模拟秒无目标接触。换权、改令、接触与任务获救分别报告。
+
 **更换模型或技能时，分开验读入与写出。** [三组合成输入和独立命令探针](../experiments/shared/codex-336-rua-adapter-conventions/README.md)可在接入前检查视角、xyzw、本体状态、动作通道和夹爪。回声测试中，读写两处都交换 x、y，6/6 份最终回复仍与正常实现相同。两侧探针能分别定位差异。纯接口自检不计任务成绩。
 
 **动作历史相同，输入也相同吗？** [分通道记录器](../experiments/shared/codex-333-rua-open-control/packet_channels333.md)直接核对已收到的文字、前视图、腕视图和本体字节，不增加相机读取。[64 次执行的拒绝样例](../experiments/shared/codex-339-rua-visual-handover/motor.md)说明即使动作回放一致，输入不同仍须拒绝公平性比较。
