@@ -10,6 +10,8 @@ To **compare completion, coverage, retention and time** on verified native place
 
 **Do repeated grasps add new goals?** [Recount closure and contact before first confirmation](../experiments/shared/codex-348-atlas-repeat-paths/README.md) on complete single-placement logs. A gripper closure is not a grip, and an action after initial confirmation cannot explain the earlier arrival. Compare strict and low-impact outcomes, equal draws per surface and the cost of each observed path.
 
+**Was the robot brushing a bystander or still touching the basket?** [Separate terminal finger contact from whole-episode motion](../experiments/shared/codex-348-atlas-repeat-paths/contact.md). The same native submission can report strict, receiver-only and low-impact outcomes, paired threshold checks and the measured cost of each covered goal.
+
 For **a new two-object evaluation with initial-state checks and cross-workspace scoring**, [start with the 14-request pilot, then build the 484-request kit](../experiments/shared/codex-244-atlas-joint-breadth/README.md). It covers 238 distinct joint goals on 247 starts. Use the [410-request split-only kit](../experiments/shared/codex-236-atlas-native-start-kit/README.md#build-and-check) only for the earlier two-destination protocol. Its requests are already included in 484. Both checkers run without a model or simulator; testing a new policy still requires both.
 
 For **four destination assignments at the exact same start**, [check both cameras on the 604-request software profile](../experiments/shared/codex-281-atlas-square-cameras/README.md). Test a full group of four handovers before running a new policy. Agreement within the group alone would not detect four copies of the same wrong image.

@@ -1,5 +1,7 @@
 # Does trying again broaden the set of tasks a policy finishes?
 
+[Contact audit](contact.md) · Separate the intended receiver from the three bystanders, and distinguish brief contact from small movement on these same trials.
+
 [Registration](../2026-12-31-codex-348-atlas-repeat-paths.md) · [Card](card.json) · [Scorer](../../../scripts/vla_diag_atlas_repeat_paths.py) · [Archive reader](archive348.py) · [Independent arithmetic](audit348.py)
 
 **有些目标只在重复动作后做成，但再次合爪不等于重新抓住。** MolmoAct2 和 TBD-VLA 都在 30 个目标中完成过 22 个。分别有 5 和 7 个目标，所有成功记录在首次确认时都已出现重复合爪或再次稳定抓握。但其中每次成功都确实发生过再次稳定抓握的目标分别只有 1 和 2 个。不能从这些记录推出关掉重试会损失几题。
