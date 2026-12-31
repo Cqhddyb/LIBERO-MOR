@@ -1,0 +1,17 @@
+index,role,surface,pair,target,different_proposal,mode,direction,strict,low_impact,touched,first_touch,protected,relation20,released20,safe,first_strict,lost,progress_um,world_um,signed_um,stage,changed_ticks,control_ns,replay_ns,sim_us
+8,0,main,butter+akita_black_bowl,butter,True,calibrated,1,True,True,True,117,False,True,True,True,216,False,89590,-4604,-4604,strict,0,4863468800,5517899700,14000000
+8,0,main,butter+akita_black_bowl,butter,True,missing_x,1,False,False,True,180,False,False,False,True,,False,14474,-79720,-79720,short,0,4788846500,4409731200,14000000
+8,0,main,butter+akita_black_bowl,butter,True,attenuated,1,False,False,True,136,False,False,False,True,,False,27155,-67039,-67039,short,100,3767767500,3591533800,14000000
+8,0,main,butter+akita_black_bowl,butter,True,combined,1,False,False,False,,False,False,False,True,,False,0,-94194,-94194,untouched,100,3820412600,4526473900,14000000
+8,1,main,butter+akita_black_bowl,akita_black_bowl,True,calibrated,-1,True,True,True,109,False,True,True,True,223,False,99058,-4864,4864,strict,0,4972763700,5785578600,14000000
+8,1,main,butter+akita_black_bowl,akita_black_bowl,True,missing_x,-1,False,False,True,70,False,False,False,False,,False,133145,-38951,38951,overshoot,0,5575113000,5310795500,14000000
+8,1,main,butter+akita_black_bowl,akita_black_bowl,True,attenuated,-1,False,False,True,127,False,False,False,True,,False,19057,75137,-75137,short,100,3893198400,3947361800,14000000
+8,1,main,butter+akita_black_bowl,akita_black_bowl,True,combined,-1,False,False,True,70,False,False,False,False,,False,51736,42458,-42458,short,100,4709543900,5602905400,14000000
+80,0,study,butter+akita_black_bowl,butter,True,calibrated,1,True,True,True,111,False,True,True,True,217,False,94071,-6208,-6208,strict,0,4685761900,5147486000,14000000
+80,0,study,butter+akita_black_bowl,butter,True,missing_x,1,False,False,True,72,False,False,False,True,,False,35069,-65210,-65210,short,0,4827760300,4539227500,14000000
+80,0,study,butter+akita_black_bowl,butter,True,attenuated,1,False,False,True,117,False,False,False,True,,False,36803,-63476,-63476,short,100,3696350200,3753088200,14000000
+80,0,study,butter+akita_black_bowl,butter,True,combined,1,False,False,True,72,False,False,False,False,,False,16032,-84247,-84247,short,100,4138288700,4891721500,14000000
+80,1,study,butter+akita_black_bowl,akita_black_bowl,True,calibrated,-1,True,True,True,104,False,True,True,True,222,False,101618,-1339,1339,strict,0,4714917200,5460131100,14000000
+80,1,study,butter+akita_black_bowl,akita_black_bowl,True,missing_x,-1,False,False,True,158,True,False,False,False,,False,154,100125,-100125,short,0,4662277700,4422355700,14000000
+80,1,study,butter+akita_black_bowl,akita_black_bowl,True,attenuated,-1,False,False,True,115,False,False,False,True,,False,28498,71781,-71781,short,100,3803697300,3919260300,14000000
+80,1,study,butter+akita_black_bowl,akita_black_bowl,True,combined,-1,False,False,False,,True,False,False,True,,False,0,100279,-100279,untouched,100,3904551400,4611694600,14000000
