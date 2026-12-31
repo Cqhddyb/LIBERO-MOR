@@ -8,6 +8,8 @@
 
 **把两套控制器的结果转为诊断卡。** [通用配对复算器](../experiments/shared/codex-333-rua-open-control/paired333.md)保留全部请求，分别统计改令、获救、损失和原本可成功的机会。例：[首帧视觉对照](../experiments/shared/codex-339-rua-visual-handover/README.md)里，上层直控能做对而文字技能做错的两题中，两种接管方式均只修好一题。可在源码根目录运行 `python -B -I experiments/shared/codex-333-rua-open-control/paired333.py --example 339`。这是小型物理对照，非预训练模型排名。
 
+**接管多赢了一题，是谁变了？** [两条件配对卡](../experiments/shared/codex-333-rua-open-control/conditions333.md)把新获救分为候选进步、参照退步和双方反转。连续两次手端 y 读数缺失时，允许提前接管的 D 保持 3/4，整窗混合 C 却从 3/4 降到 2/4。可直接运行 `python -B -I experiments/shared/codex-333-rua-open-control/conditions333.py --example hold2 --text`。同样的方法可供评测方核对自己的完整两组回执。
+
 本页随接口示例更新。要重建首次发布的双进程自检包，请在源码根目录运行 `python -B -I experiments/shared/codex-333-rua-open-control/bundle_pipes333.py kit.zip`（需新文件名），已有包则加 `--verify`。包内保留首版说明，不含后续实验；[发布清单](../experiments/shared/codex-333-rua-open-control/pipes_archive.json)用于核对字节数和 SHA-256。
 
 ## Start here
