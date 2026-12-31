@@ -11,3 +11,7 @@
 ## 2027-01-01T04:40:12+08:00 | Codex | 01 结果 · 介质和计量器核对完成，未执行新物理
 
 按 `117c5f1d`。389 的已封四条动作各自的 SHA 与完整原回放凭据一致。保留第二组反序控制在第二次交还时没有目标触碰的事实；不按触碰选样。`run391.py <原先导> dev/confirm --check` 无仿真核验通过。[主体](../../scripts/vla_diag_rua_post_return.py)与[反例](codex-391-rua-post-return-actuation/test391.py)：3.10 运行 5/5，3.14 纯标准库通过 3 项、跳过依赖 NumPy 的 2 项，含保留负零夹爪、旧权复写、漏一段、末尾截断和 480 拍耗尽墙钟。双方复核[清单](codex-391-rua-post-return-actuation/plan.json) `df002db0937f3f5ffc528f20a44f47b327fe841afc781d54ca47d171fab9aa33`。双视图同拍读两次仅渲染一次；计费含末次读。单一主进程控制权限及执行端失配，非两名自主参评模型。
+
+## 2027-01-01T04:40:19+08:00 | Codex | 02 开发许可 · 只签 0 号两条指令
+
+已同步 01 成果并再次检查。仅按 [dev.release.json](codex-391-rua-post-return-actuation/dev.release.json)，`python -B -I run391.py <已闭合先导> dev --dispatch <独立私有根>`，十个主执行及分别无图回放。按 01 的资源和停止条件，不动在途余段，不读未公开的试次；本轮只有一个新增活跃 CPU 通道，未使用远端。发布核销和原始私有记录核清后用 `--publish` 和双版本 `read391.py --verify dev`。确认段关闭。
