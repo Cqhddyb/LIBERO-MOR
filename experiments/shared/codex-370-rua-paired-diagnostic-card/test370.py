@@ -117,6 +117,40 @@ class CardTests(unittest.TestCase):
         trial['replay'] = pin(trial['motion'])
         self.assertRaises(ValueError,check,doc)
 
+    def test_splice_byte_check(self):
+        import struct
+        brain = bytes(7840)
+        skill = struct.pack('<7f',-0.,.5,-.25,1.,0.,0.,-1.)*280
+        owners = 'S'*180+'B'*100
+        applied = skill[:5040]+brain[5040:]
+        verdict = app.inspect_actions(owners,brain,skill,applied)
+        self.assertEqual((verdict['first_change'],verdict['changed_ticks']),(0,180))
+        self.assertEqual(app.inspect_actions(owners,brain,brain,brain)['changed_ticks'],0)
+        for bad in (brain,skill,applied[28:],bytes(4)+applied[4:]):
+            self.assertRaises(ValueError,app.inspect_actions,owners,brain,skill,bad)
+        for v in (float('nan'),float('inf'),-2.0):
+            self.assertRaises(ValueError,app.inspect_actions,'B'*280,brain,struct.pack('<f',v)+skill[4:],brain)
+
+    def test_packet_and_replay_check(self):
+        from hashlib import sha256
+        from copy import deepcopy
+        plan = demo()['plan']
+        frame = bytes(256*256*3)
+        # Synthetic fixture only. A modified enrollment is rejected at card registration.
+        plan['roster'][0]['front'] = sha256(frame).hexdigest()
+        packet = app.task.generate(0,0)[0]['instruction'].encode()+b'\n'+frame
+        motion = demo()['trials'][0]['motion']
+        tape = bytes(7840)
+        motion['commands'] = sha256(tape).hexdigest()
+        opts = dict(front=frame,reads=1,received=[packet,packet],proposals=[tape,tape],quadrants=[None,None],
+                    requested=False,owners='B'*280,reason=None,clock=demo()['trials'][0]['clock'],
+                    applied=tape,motion=motion,replayed=deepcopy(motion))
+        inst = app.project_trial(plan,0,0,'direct',**opts)
+        self.assertEqual(inst['replay'],pin(motion))
+        for changed in [dict(received=[packet,packet[:-1]]),dict(reads=2),dict(replayed=motion),
+                        dict(replayed=dict(motion,raw='e'*64)),dict(owners='S'*240+'B'*40)]:
+            self.assertRaises(ValueError,app.project_trial,plan,0,0,'direct',**dict(opts,**changed))
+
     def test_external_pin_and_duplicate_keys(self):
         doc = demo()
         self.assertRaises(ValueError,app.pairs,doc,'0'*64,pin(doc))

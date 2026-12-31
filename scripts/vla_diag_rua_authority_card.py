@@ -101,6 +101,52 @@ def arm(record,mode,plan,start,j):
                 at_return=bool(m['signals'][back-1][12]) if back else None,clock=record['clock'])
 
 
+def inspect_actions(owners,brain,skill,applied):
+    """Trusted host only. Compare bytes (even signed zero) before any digest is published."""
+    import struct
+    from hashlib import sha256
+    need(type(owners) is str and len(owners)==task.TICKS and set(owners)<={'S','B'} and
+         owners=='S'*owners.count('S')+'B'*owners.count('B') and owners[-1]=='B','unreturned grant')
+    width = struct.calcsize('<7f')
+    for data in (brain,skill,applied):
+        need(type(data) is bytes and len(data)==task.TICKS*width and
+             all(-1<=x<=1 for (x,) in struct.iter_unpack('<f',data)),'invalid native action')
+    cut = owners.count('S')*width
+    need(applied==skill[:cut]+brain[cut:],'not the actual authorized splice')
+    changed = [t for t in range(task.TICKS) if applied[t*width:(t+1)*width]!=brain[t*width:(t+1)*width]]
+    return dict(proposals=[sha256(b).hexdigest() for b in (brain,skill)],applied=sha256(applied).hexdigest(),
+                changed_ticks=len(changed),first_change=changed[0] if changed else None)
+
+
+def project_trial(plan,index,role,mode,*,front,reads,received,proposals,quadrants,requested,owners,
+                  reason,clock,applied,motion,replayed):
+    """Construct a 370 row from a completed physical run, not from policy declarations.
+
+    The caller owns acquisition and each receipt. Pass the independently replayed
+    motion object, not a reference to the original. This helper never steps physics.
+    """
+    from hashlib import sha256
+    need(type(index) is int and type(role) is int and role in (0,1) and mode in MODES,'bad task binding')
+    items = [s for s in plan['roster'] if s['index']==index]
+    need(len(items)==1,'unregistered reset')
+    start = items[0]
+    text = task.generate(index,role)[0]['instruction']
+    need(type(front) is bytes and len(front)==256*256*3 and sha256(front).hexdigest()==start['front'],'changed front')
+    packet = text.encode('ascii')+b'\n'+front
+    need(len(received)==2 and all(type(x) is bytes and x==packet for x in received),'actor delivery mismatch')
+    need(len(proposals)==len(quadrants)==2,'missing offer')
+    proof = inspect_actions(owners,*proposals,applied)
+    need(proof['applied']==motion['commands'] and replayed is not motion and encode(motion)==encode(replayed),
+         'unverified dispatch or replay')
+    row = dict(mode=mode,request=start['requests'][role],policy=plan['policy'],front=sha256(front).hexdigest(),
+               reads=reads,packets=[sha256(x).hexdigest() for x in received],
+               proposals=[dict(commands=h,quadrant=q) for h,q in zip(proof['proposals'],quadrants,strict=True)],
+               request_grant=requested,owners=owners,return_reason=reason,clock=clock,status='executed',
+               motion=motion,replay=pin(replayed))
+    arm(row,mode,plan,start,role)
+    return row
+
+
 def pairs(doc,plan_pin,seal):
     need(type(doc) is dict and set(doc)=={'plan','trials'} and pin(doc)==seal and pin(doc['plan'])==plan_pin,
          'wrong independent plan or ledger seal')

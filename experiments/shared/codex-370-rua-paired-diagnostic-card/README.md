@@ -43,3 +43,21 @@ python -B -I -S scripts/vla_diag_rua_authority_card.py --ledger toy.json --plan 
 ```
 
 The toy has one request in each transition cell: both marginal strict rates are 2/4 yet one rescue cancels one harm. Its wall times, contacts and trajectories are fabricated for schema checks only.
+
+### Check the actual continuous controls before export
+
+Import `vla_diag_rua_authority_card` from `scripts/` in the **host**, not the policy. `inspect_actions(owners, brain, skill, applied)` validates three independent little-endian float32 byte arrays, each 7,840 bytes: the two endpoint outputs and the sequence actually written. Even signed-zero changes are caught. Each row must use the same continuous OSC contract, not a quantized variant. `project_trial` additionally binds the received payloads, application receipt and the independent non-rendered replay to a single submitted row. Example after successful execution:
+
+```python
+trial = card.project_trial(
+    registered_plan, index, role, mode,
+    front=front_rgb8, reads=physical_read_count,
+    received=(brain_received, skill_received),  # actual ASCII instruction + b'\n' + RGB bytes
+    proposals=(brain_bytes, skill_bytes), quadrants=(brain_slot, skill_slot),
+    requested=upper_requested_grant, owners=actual_writers, reason=return_reason,
+    clock=clock_ns, applied=actual_dispatch_bytes,
+    motion=host_motion, replayed=independent_replay_motion,
+)
+```
+
+Never fill the two `received` fields with copies of the outgoing manager packet, or set `applied` from a proposal. Use separate process or hardware receipts and actual clock measurements. This code is a validator, not a sandbox or hardware attestation. [`private370.py`](private370.py) is a narrower second pass used by the original host: it checks the archived applied action files against both fitted proposal digests and all selected bytes, not original evaluation pixels. It is **not needed** to reproduce the public card.
