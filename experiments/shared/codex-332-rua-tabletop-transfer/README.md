@@ -73,3 +73,60 @@ python -B -I -S "$D/receive332.py" "$D/receipts/8b-00" \
   --seal edf7fe6adedb294c89a6e47ad2d44a5321241000b4aea9d2561b98afab7b20d5 \
   --verify "$D/receipts/8b-00/report.json"
 ```
+
+## Full Qwen3-VL-8B-Instruct result · 40/40 blocks
+
+[Complete report](report-8b.json) · [Pre-score index](index-8b.json) · [Acceptance log reader](index332.py) · [Checkpoint](../codex-030-benchmark-execution/router8_pin.json)
+
+**Primary:** 422/640 strict finishes (65.94%). At the 57 same-instruction pairs where success required changing the first decision, both commands and the strict finish were correct on both sides in **39/57 (68.42%)**. Only ten ordered object pairs contribute to those 57. These are paired development cases, not 640 independent tasks or a held-out training split. No second participant is included.
+
+At tick 280 the upper model receives two RGB views, answers where A is and where A belongs, and the fixed adapter retries A on disagreement. At tick 560 it must choose B's destination from fresh views. A tied first answer stops the episode and stays in the denominator. A supervisor selecting among bounded skills is not direct joint control or an unrestricted code agent.
+
+| Criterion | Positions | Both initial deliveries, same instruction | Both instructions, same delivery | All four per reset | Required switch: same instruction | Required switch: same observation |
+|---|---:|---:|---:|---:|---:|---:|
+| Strict | 422/640 | 111/320 | 113/320 | 18/160 | 39/57 | 113/127 |
+| Low impact | 419/640 | 111/320 | 113/320 | 18/160 | 39/57 | 113/127 |
+| Transport witnessed | 302/640 | 46/320 | 113/320 | 18/160 | 45/127 | 113/126 |
+
+The first four columns test physical outcomes. The last two require **both commands and outcomes** on both sides of the [precomputed opportunity sets](../codex-319-rua-tabletop-controls/README.md). The sets differ across endpoints. Strict is the task-specific joint goal with no monitored finger contact in the final ten samples. The additional 20-step follow-up succeeded on 422; 0 of 422 ever-complete positions lost completion. The low-impact criterion is separate; not every strict outcome has transport and exclusive support evidence. **120 strict completions lacked that witness**; this does not prove no object moved.
+
+### Where does the gap arise?
+
+- **Readouts.** The requested destination of A was right on 630/640; current location on 374/636 with confirmed labels (187/318 distinct). The four unconfirmed positions remain in the 640. At the 158 resets with both initial placements confirmed, the location answer stayed the same 130 times. Both placements were read correctly on 28. On 320 distinct images the worker answered tray 289 times and basket 31 times. These counts describe answers, not a causal test of visual attention.
+- **Actions.** Both initial answers were correct 367 times (298 strict finishes). Another two times both were wrong but the first action was correct (both strict). Of 640 positions, 328 waits, 310 retries and two first abstentions. A retry occurred on 129/318 already correct and 180/318 wrong placements. B was sent to the requested destination on 633/640 (638 asked). On the 133 confirmed wrong placements where retry alone worked at the requested B, the model rescued 116. Recovery coverage and unnecessary retries must both be shown.
+- **Measured alternatives.** For the observed retries compare waiting with **the same chosen B**: 116 strict gains and nine losses, but 116 witnessed gains and 129 losses. This uses fixed measured continuations, not a rerun of the supervisor on different images. It cannot diagnose training coverage versus architecture.
+
+| First point at which no tested option remained | No continuation worked initially | First abstention | First choice | Second abstention | Second choice | Finished |
+|---|---:|---:|---:|---:|---:|---:|
+| Strict | 191 | 1 | 25 | 0 | 1 | 422 |
+| Low impact | 194 | 1 | 25 | 0 | 1 | 419 |
+| Transport witnessed | 195 | 1 | 142 | 0 | 0 | 302 |
+
+Of 218 strict misses, 191 had no strict success in the four continuations, not necessarily a planner error. The first-loss partition is exclusive: one of two first abstentions was already in the no-path group. Do not equate no path under the measured skills with an impossible task.
+
+| Work surface | Resets | Strict | Low impact | Transport witnessed |
+|---|---:|---:|---:|---:|
+| Main | 44 | 118/176 | 118/176 | 85/176 |
+| Kitchen | 44 | 122/176 | 122/176 | 89/176 |
+| Living | 33 | 77/132 | 74/132 | 51/132 |
+| Study | 39 | 105/156 | 105/156 | 77/156 |
+
+`by_group` includes each of the 44 ordered object pairs. Surface and object breakdowns reuse the same trial positions.
+
+### Accounting, not a real-time ranking
+
+- 1,916/1,916 issued skill segments handed back on their scheduled ticks (640, 638, 638). The two stops left four segments unissued; they are neither returns nor missing executions. 536,480 control ticks and as many replay ticks. The 1,918 model requests include 320 exact repeats which were not removed from costs.
+- 20 Hz simulation accumulated 26,824 s. Summed per-trial control wall time 12,628.366 s includes 1,583.825 s camera and 2,650.691 s blocked. Within that wait, exchange 2,635.977 s includes worker service 2,614.630 s. **Do not add nested clocks.** Total episode wall time including reset, judge and close was 13,682.456 s. No isolated model compute time. Median control 19.765 s; median wait 4.136 s. CPU BF16 with lockstep simulation, not continuous-physics Pace. Setup and separate replay are in `block_intervals_ns`.
+
+### Reproduce the full report only
+
+```sh
+D=experiments/shared/codex-332-rua-tabletop-transfer
+# Optional history check: requires the original Git history through c13433f.
+python -B -I -S "$D/index332.py"
+# Requires the full working-tree evidence, no Git history, weights, GPU or service.
+python -B -I -S "$D/score332.py" "$D/receipts" --index "$D/index-8b.json" \
+  --seal 9d06cd8b2537820e9537657a98b80856ff68925544a31c2d5c625f0c1ce5e309 --verify "$D/report-8b.json"
+```
+
+Python 3.14 and 3.10 produced the same canonical bytes (`192ebe31dd9246671ab3f07bf6e99adb84945b110761a3f3da92b89d8d72ea95`). This verifies the complete recorded evidence, not a new rollout.

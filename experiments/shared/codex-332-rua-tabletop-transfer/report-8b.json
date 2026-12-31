@@ -1,0 +1,6683 @@
+{
+  "adapter": {
+    "calls_by_field": {
+      "intent": 640,
+      "location": 640,
+      "second_to_basket": 638
+    },
+    "evidence": "b625a21d7d53030f641a939438e11fe8c87886c1209f38ba39b2cb9cff65225f",
+    "host_wait_ns": 2650690977609,
+    "identity": "6640381f791786970b9ba07966c77b9e7d44ca17810db41e4ff2f4f2792585a3",
+    "model_compute_ns": null,
+    "outer_questions": 1278,
+    "peer_calls": 1918,
+    "peer_exchange_within_wait_ns": 2635976836750
+  },
+  "block_intervals_ns": {
+    "host_and_prefixes": 2583943693877,
+    "independent_replay": 12217351268117,
+    "load_and_gate": 1383241269953,
+    "online_including_setup": 13809939211628,
+    "peer_exit": 70554208010,
+    "relay_setup": 32340602,
+    "seal_and_close": 18988111029
+  },
+  "by_group": {
+    "objects:akita_black_bowl--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.1875,
+          "yes": 3
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.25,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.125,
+          "yes": 1
+        },
+        "second_asked": 15,
+        "second_destination": {
+          "n": 16,
+          "rate": 0.9375,
+          "yes": 15
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 7,
+            "rate": 0.14285714285714285,
+            "yes": 1
+          },
+          "retry_gain_at_chosen_destination": 1,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.125,
+            "yes": 1
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.125,
+            "yes": 1
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 7,
+            "rate": 0.14285714285714285,
+            "yes": 1
+          },
+          "retry_gain_at_chosen_destination": 1,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.125,
+            "yes": 1
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.125,
+            "yes": 1
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "retry_gain_at_chosen_destination": 1,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.125,
+            "yes": 1
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 1
+    },
+    "objects:alphabet_soup--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 9,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5,
+            "yes": 6
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 3
+    },
+    "objects:alphabet_soup--butter": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.625,
+            "yes": 10
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:alphabet_soup--chocolate_pudding": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.625,
+            "yes": 10
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:alphabet_soup--cream_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:alphabet_soup--macaroni_and_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 9,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5,
+            "yes": 6
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 3
+    },
+    "objects:alphabet_soup--milk": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.4166666666666667,
+            "yes": 5
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 3
+    },
+    "objects:alphabet_soup--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.625,
+            "yes": 10
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:alphabet_soup--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 9,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5,
+            "yes": 6
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 3
+    },
+    "objects:alphabet_soup--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 7,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.1875,
+            "yes": 3
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--chocolate_pudding": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--cream_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--macaroni_and_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--milk": {
+      "decisions": {
+        "retry": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_ready": {
+          "n": 4,
+          "rate": 0.5,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 4,
+          "rate": 0.5,
+          "yes": 2
+        },
+        "second_asked": 8,
+        "second_destination": {
+          "n": 8,
+          "rate": 1.0,
+          "yes": 8
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 4,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.25,
+            "yes": 2
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 2,
+      "strict_without_witness": 2
+    },
+    "objects:butter--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 0.9375,
+          "yes": 15
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:butter--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:chocolate_pudding--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:chocolate_pudding--cream_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:chocolate_pudding--macaroni_and_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.25,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.75,
+          "yes": 6
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.625,
+            "yes": 10
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.25,
+            "yes": 2
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 2
+    },
+    "objects:chocolate_pudding--milk": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.3333333333333333,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.6666666666666666,
+          "yes": 4
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 9,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.75,
+            "yes": 9
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5833333333333334,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.16666666666666666,
+            "yes": 1
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 2
+    },
+    "objects:chocolate_pudding--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:chocolate_pudding--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:chocolate_pudding--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:cream_cheese--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 7,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.1875,
+            "yes": 3
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:cream_cheese--macaroni_and_cheese": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:cream_cheese--milk": {
+      "decisions": {
+        "retry": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_ready": {
+          "n": 4,
+          "rate": 0.5,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 4,
+          "rate": 0.5,
+          "yes": 2
+        },
+        "second_asked": 8,
+        "second_destination": {
+          "n": 8,
+          "rate": 1.0,
+          "yes": 8
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 4,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 2,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 8,
+            "rate": 0.25,
+            "yes": 2
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 2,
+      "strict_without_witness": 2
+    },
+    "objects:cream_cheese--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 0.9375,
+          "yes": 15
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:cream_cheese--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 7,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 3
+    },
+    "objects:cream_cheese--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.25,
+            "yes": 4
+          },
+          "rescued_at_requested_destination": {
+            "n": 0,
+            "rate": null,
+            "yes": 0
+          },
+          "retry_gain_at_chosen_destination": 0,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:macaroni_and_cheese--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 1.0,
+          "yes": 6
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 0
+    },
+    "objects:macaroni_and_cheese--milk": {
+      "decisions": {
+        "retry": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_ready": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "retry_when_wrong": {
+          "n": 4,
+          "rate": 1.0,
+          "yes": 4
+        },
+        "second_asked": 8,
+        "second_destination": {
+          "n": 8,
+          "rate": 1.0,
+          "yes": 8
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 2,
+            "rate": 1.0,
+            "yes": 2
+          },
+          "overall": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 2,
+            "rate": 1.0,
+            "yes": 2
+          },
+          "overall": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 2,
+            "rate": 1.0,
+            "yes": 2
+          },
+          "overall": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          }
+        }
+      },
+      "resets": 2,
+      "strict_without_witness": 0
+    },
+    "objects:macaroni_and_cheese--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 1.0,
+          "yes": 8
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 16,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "overall": {
+            "n": 16,
+            "rate": 1.0,
+            "yes": 16
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "retry_gain_at_chosen_destination": 8,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "overall": {
+            "n": 16,
+            "rate": 1.0,
+            "yes": 16
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "retry_gain_at_chosen_destination": 8,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "overall": {
+            "n": 16,
+            "rate": 1.0,
+            "yes": 16
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "retry_gain_at_chosen_destination": 8,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 1.0,
+            "yes": 8
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 0
+    },
+    "objects:macaroni_and_cheese--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.25,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.75,
+          "yes": 6
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 0
+    },
+    "objects:macaroni_and_cheese--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.4375,
+          "yes": 7
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.125,
+          "yes": 1
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.75,
+          "yes": 6
+        },
+        "second_asked": 15,
+        "second_destination": {
+          "n": 16,
+          "rate": 0.9375,
+          "yes": 15
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 13,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.8125,
+            "yes": 13
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.625,
+            "yes": 5
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.8125,
+            "yes": 13
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.625,
+            "yes": 5
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.5,
+            "yes": 2
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.8125,
+            "yes": 13
+          },
+          "rescued_at_requested_destination": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.75,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.625,
+            "yes": 5
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 0
+    },
+    "objects:milk--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.3333333333333333,
+          "yes": 4
+        },
+        "retry_when_ready": {
+          "n": 5,
+          "rate": 0.2,
+          "yes": 1
+        },
+        "retry_when_wrong": {
+          "n": 5,
+          "rate": 0.6,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 2
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 5,
+            "rate": 0.6,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 5,
+            "rate": 0.6,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 5,
+            "rate": 0.6,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 0
+    },
+    "objects:milk--popcorn": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 5,
+          "rate": 0.2,
+          "yes": 1
+        },
+        "retry_when_wrong": {
+          "n": 5,
+          "rate": 0.8,
+          "yes": 4
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 2
+      },
+      "lost_after_joint_completion": {
+        "n": 8,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.6666666666666666,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 0
+    },
+    "objects:milk--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.5,
+          "yes": 6
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 1.0,
+          "yes": 6
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 1.0,
+            "yes": 3
+          },
+          "overall": {
+            "n": 12,
+            "rate": 1.0,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "retry_gain_at_chosen_destination": 6,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 1.0,
+            "yes": 6
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 0
+    },
+    "objects:milk--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 12,
+          "rate": 0.4166666666666667,
+          "yes": 5
+        },
+        "retry_when_ready": {
+          "n": 6,
+          "rate": 0.3333333333333333,
+          "yes": 2
+        },
+        "retry_when_wrong": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "second_asked": 12,
+        "second_destination": {
+          "n": 12,
+          "rate": 1.0,
+          "yes": 12
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 7,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5833333333333334,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5833333333333334,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "yes": 1
+          },
+          "overall": {
+            "n": 12,
+            "rate": 0.5833333333333334,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 6,
+            "rate": 0.5,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 6,
+            "rate": 0.3333333333333333,
+            "yes": 2
+          }
+        }
+      },
+      "resets": 3,
+      "strict_without_witness": 0
+    },
+    "objects:popcorn--akita_black_bowl": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.4375,
+            "yes": 7
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:popcorn--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:popcorn--red_coffee_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.5,
+          "yes": 8
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.5,
+          "yes": 4
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 1.0,
+          "yes": 16
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 12,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.75,
+            "yes": 12
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.5,
+            "yes": 8
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 1.0,
+            "yes": 4
+          },
+          "retry_gain_at_chosen_destination": 4,
+          "retry_loss_at_chosen_destination": 4,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.5,
+            "yes": 4
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.0,
+            "yes": 0
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 4
+    },
+    "objects:red_coffee_mug--porcelain_mug": {
+      "decisions": {
+        "retry": {
+          "n": 16,
+          "rate": 0.4375,
+          "yes": 7
+        },
+        "retry_when_ready": {
+          "n": 8,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "retry_when_wrong": {
+          "n": 8,
+          "rate": 0.875,
+          "yes": 7
+        },
+        "second_asked": 16,
+        "second_destination": {
+          "n": 16,
+          "rate": 0.8125,
+          "yes": 13
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 11,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 4,
+            "rate": 0.0,
+            "yes": 0
+          },
+          "overall": {
+            "n": 16,
+            "rate": 0.6875,
+            "yes": 11
+          },
+          "rescued_at_requested_destination": {
+            "n": 4,
+            "rate": 0.75,
+            "yes": 3
+          },
+          "retry_gain_at_chosen_destination": 3,
+          "retry_loss_at_chosen_destination": 0,
+          "same_dispatch_both_instructions": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          },
+          "same_instruction_both_dispatches": {
+            "n": 8,
+            "rate": 0.375,
+            "yes": 3
+          }
+        }
+      },
+      "resets": 4,
+      "strict_without_witness": 0
+    },
+    "surface:kitchen": {
+      "decisions": {
+        "retry": {
+          "n": 176,
+          "rate": 0.48295454545454547,
+          "yes": 85
+        },
+        "retry_when_ready": {
+          "n": 88,
+          "rate": 0.38636363636363635,
+          "yes": 34
+        },
+        "retry_when_wrong": {
+          "n": 88,
+          "rate": 0.5795454545454546,
+          "yes": 51
+        },
+        "second_asked": 176,
+        "second_destination": {
+          "n": 176,
+          "rate": 1.0,
+          "yes": 176
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 122,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.13636363636363635,
+            "yes": 6
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.6931818181818182,
+            "yes": 122
+          },
+          "rescued_at_requested_destination": {
+            "n": 39,
+            "rate": 0.8974358974358975,
+            "yes": 35
+          },
+          "retry_gain_at_chosen_destination": 35,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.3977272727272727,
+            "yes": 35
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.38636363636363635,
+            "yes": 34
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.13636363636363635,
+            "yes": 6
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.6931818181818182,
+            "yes": 122
+          },
+          "rescued_at_requested_destination": {
+            "n": 39,
+            "rate": 0.8974358974358975,
+            "yes": 35
+          },
+          "retry_gain_at_chosen_destination": 35,
+          "retry_loss_at_chosen_destination": 1,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.3977272727272727,
+            "yes": 35
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.38636363636363635,
+            "yes": 34
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.13636363636363635,
+            "yes": 6
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.5056818181818182,
+            "yes": 89
+          },
+          "rescued_at_requested_destination": {
+            "n": 38,
+            "rate": 0.9210526315789473,
+            "yes": 35
+          },
+          "retry_gain_at_chosen_destination": 35,
+          "retry_loss_at_chosen_destination": 34,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.3977272727272727,
+            "yes": 35
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.17045454545454544,
+            "yes": 15
+          }
+        }
+      },
+      "resets": 44,
+      "strict_without_witness": 33
+    },
+    "surface:living": {
+      "decisions": {
+        "retry": {
+          "n": 132,
+          "rate": 0.49242424242424243,
+          "yes": 65
+        },
+        "retry_when_ready": {
+          "n": 66,
+          "rate": 0.4393939393939394,
+          "yes": 29
+        },
+        "retry_when_wrong": {
+          "n": 66,
+          "rate": 0.5454545454545454,
+          "yes": 36
+        },
+        "second_asked": 132,
+        "second_destination": {
+          "n": 132,
+          "rate": 0.9772727272727273,
+          "yes": 129
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 77,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 33,
+            "rate": 0.06060606060606061,
+            "yes": 2
+          },
+          "overall": {
+            "n": 132,
+            "rate": 0.5606060606060606,
+            "yes": 74
+          },
+          "rescued_at_requested_destination": {
+            "n": 22,
+            "rate": 0.8181818181818182,
+            "yes": 18
+          },
+          "retry_gain_at_chosen_destination": 18,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 66,
+            "rate": 0.24242424242424243,
+            "yes": 16
+          },
+          "same_instruction_both_dispatches": {
+            "n": 66,
+            "rate": 0.24242424242424243,
+            "yes": 16
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 33,
+            "rate": 0.06060606060606061,
+            "yes": 2
+          },
+          "overall": {
+            "n": 132,
+            "rate": 0.5833333333333334,
+            "yes": 77
+          },
+          "rescued_at_requested_destination": {
+            "n": 22,
+            "rate": 0.8181818181818182,
+            "yes": 18
+          },
+          "retry_gain_at_chosen_destination": 18,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 66,
+            "rate": 0.24242424242424243,
+            "yes": 16
+          },
+          "same_instruction_both_dispatches": {
+            "n": 66,
+            "rate": 0.24242424242424243,
+            "yes": 16
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 33,
+            "rate": 0.06060606060606061,
+            "yes": 2
+          },
+          "overall": {
+            "n": 132,
+            "rate": 0.38636363636363635,
+            "yes": 51
+          },
+          "rescued_at_requested_destination": {
+            "n": 21,
+            "rate": 0.8571428571428571,
+            "yes": 18
+          },
+          "retry_gain_at_chosen_destination": 18,
+          "retry_loss_at_chosen_destination": 29,
+          "same_dispatch_both_instructions": {
+            "n": 66,
+            "rate": 0.24242424242424243,
+            "yes": 16
+          },
+          "same_instruction_both_dispatches": {
+            "n": 66,
+            "rate": 0.09090909090909091,
+            "yes": 6
+          }
+        }
+      },
+      "resets": 33,
+      "strict_without_witness": 26
+    },
+    "surface:main": {
+      "decisions": {
+        "retry": {
+          "n": 176,
+          "rate": 0.48863636363636365,
+          "yes": 86
+        },
+        "retry_when_ready": {
+          "n": 86,
+          "rate": 0.4186046511627907,
+          "yes": 36
+        },
+        "retry_when_wrong": {
+          "n": 86,
+          "rate": 0.5697674418604651,
+          "yes": 49
+        },
+        "second_asked": 175,
+        "second_destination": {
+          "n": 176,
+          "rate": 0.9886363636363636,
+          "yes": 174
+        },
+        "unresolved": 4
+      },
+      "lost_after_joint_completion": {
+        "n": 118,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.09090909090909091,
+            "yes": 4
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.6704545454545454,
+            "yes": 118
+          },
+          "rescued_at_requested_destination": {
+            "n": 38,
+            "rate": 0.868421052631579,
+            "yes": 33
+          },
+          "retry_gain_at_chosen_destination": 33,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.375,
+            "yes": 33
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.3522727272727273,
+            "yes": 31
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.09090909090909091,
+            "yes": 4
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.6704545454545454,
+            "yes": 118
+          },
+          "rescued_at_requested_destination": {
+            "n": 38,
+            "rate": 0.868421052631579,
+            "yes": 33
+          },
+          "retry_gain_at_chosen_destination": 33,
+          "retry_loss_at_chosen_destination": 3,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.375,
+            "yes": 33
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.3522727272727273,
+            "yes": 31
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 44,
+            "rate": 0.09090909090909091,
+            "yes": 4
+          },
+          "overall": {
+            "n": 176,
+            "rate": 0.48295454545454547,
+            "yes": 85
+          },
+          "rescued_at_requested_destination": {
+            "n": 37,
+            "rate": 0.8918918918918919,
+            "yes": 33
+          },
+          "retry_gain_at_chosen_destination": 33,
+          "retry_loss_at_chosen_destination": 36,
+          "same_dispatch_both_instructions": {
+            "n": 88,
+            "rate": 0.375,
+            "yes": 33
+          },
+          "same_instruction_both_dispatches": {
+            "n": 88,
+            "rate": 0.13636363636363635,
+            "yes": 12
+          }
+        }
+      },
+      "resets": 44,
+      "strict_without_witness": 33
+    },
+    "surface:study": {
+      "decisions": {
+        "retry": {
+          "n": 156,
+          "rate": 0.47435897435897434,
+          "yes": 74
+        },
+        "retry_when_ready": {
+          "n": 78,
+          "rate": 0.38461538461538464,
+          "yes": 30
+        },
+        "retry_when_wrong": {
+          "n": 78,
+          "rate": 0.5641025641025641,
+          "yes": 44
+        },
+        "second_asked": 155,
+        "second_destination": {
+          "n": 156,
+          "rate": 0.9871794871794872,
+          "yes": 154
+        },
+        "unresolved": 0
+      },
+      "lost_after_joint_completion": {
+        "n": 105,
+        "rate": 0.0,
+        "yes": 0
+      },
+      "outcomes": {
+        "low_impact": {
+          "all_four": {
+            "n": 39,
+            "rate": 0.15384615384615385,
+            "yes": 6
+          },
+          "overall": {
+            "n": 156,
+            "rate": 0.6730769230769231,
+            "yes": 105
+          },
+          "rescued_at_requested_destination": {
+            "n": 34,
+            "rate": 0.8823529411764706,
+            "yes": 30
+          },
+          "retry_gain_at_chosen_destination": 30,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 78,
+            "rate": 0.3717948717948718,
+            "yes": 29
+          },
+          "same_instruction_both_dispatches": {
+            "n": 78,
+            "rate": 0.38461538461538464,
+            "yes": 30
+          }
+        },
+        "strict": {
+          "all_four": {
+            "n": 39,
+            "rate": 0.15384615384615385,
+            "yes": 6
+          },
+          "overall": {
+            "n": 156,
+            "rate": 0.6730769230769231,
+            "yes": 105
+          },
+          "rescued_at_requested_destination": {
+            "n": 34,
+            "rate": 0.8823529411764706,
+            "yes": 30
+          },
+          "retry_gain_at_chosen_destination": 30,
+          "retry_loss_at_chosen_destination": 2,
+          "same_dispatch_both_instructions": {
+            "n": 78,
+            "rate": 0.3717948717948718,
+            "yes": 29
+          },
+          "same_instruction_both_dispatches": {
+            "n": 78,
+            "rate": 0.38461538461538464,
+            "yes": 30
+          }
+        },
+        "witnessed": {
+          "all_four": {
+            "n": 39,
+            "rate": 0.15384615384615385,
+            "yes": 6
+          },
+          "overall": {
+            "n": 156,
+            "rate": 0.4935897435897436,
+            "yes": 77
+          },
+          "rescued_at_requested_destination": {
+            "n": 33,
+            "rate": 0.9090909090909091,
+            "yes": 30
+          },
+          "retry_gain_at_chosen_destination": 30,
+          "retry_loss_at_chosen_destination": 30,
+          "same_dispatch_both_instructions": {
+            "n": 78,
+            "rate": 0.3717948717948718,
+            "yes": 29
+          },
+          "same_instruction_both_dispatches": {
+            "n": 78,
+            "rate": 0.16666666666666666,
+            "yes": 13
+          }
+        }
+      },
+      "resets": 39,
+      "strict_without_witness": 28
+    }
+  },
+  "clocks": {
+    "aggregation": "per-trial, not batch elapsed",
+    "by_return": {
+      "280": {
+        "charges": {
+          "blocked": {
+            "median": 2695840258.0,
+            "n": 640,
+            "p95": 3159775537,
+            "total": 1740935737530
+          },
+          "camera": {
+            "median": 2183097716.0,
+            "n": 640,
+            "p95": 2389343456,
+            "total": 1398503570478
+          },
+          "decision_other": {
+            "median": 2809052.5,
+            "n": 640,
+            "p95": 3566630,
+            "total": 1901906346
+          }
+        },
+        "inside_camera": {
+          "camera_other": {
+            "median": 897916.5,
+            "n": 640,
+            "p95": 1018752,
+            "total": 592155677
+          },
+          "production_1": {
+            "median": 2043918519.5,
+            "n": 640,
+            "p95": 2235774140,
+            "total": 1307416725136
+          },
+          "production_2": {
+            "median": 136274218.5,
+            "n": 640,
+            "p95": 176701160,
+            "total": 90494689665
+          }
+        },
+        "questions": 640
+      },
+      "560": {
+        "charges": {
+          "blocked": {
+            "median": 1405535738.5,
+            "n": 638,
+            "p95": 1707432228,
+            "total": 909755240079
+          },
+          "camera": {
+            "median": 281587866.5,
+            "n": 638,
+            "p95": 362660974,
+            "total": 185321384517
+          },
+          "decision_other": {
+            "median": 2719467.5,
+            "n": 638,
+            "p95": 3481476,
+            "total": 1820228511
+          }
+        },
+        "inside_camera": {
+          "camera_other": {
+            "median": 886976.5,
+            "n": 638,
+            "p95": 986862,
+            "total": 578401023
+          },
+          "production_1": {
+            "median": 145075910.5,
+            "n": 638,
+            "p95": 188495986,
+            "total": 95079091386
+          },
+          "production_2": {
+            "median": 134518012.0,
+            "n": 638,
+            "p95": 175072797,
+            "total": 89663892108
+          }
+        },
+        "questions": 638
+      }
+    },
+    "elapsed": {
+      "median": 21116981455.0,
+      "n": 640,
+      "p95": 26004006966,
+      "total": 13682455600433
+    },
+    "inside_control": {
+      "blocked": {
+        "median": 4136016285.0,
+        "n": 640,
+        "p95": 4707075549,
+        "total": 2650690977609
+      },
+      "blocks": {
+        "median": 13176930937.5,
+        "n": 640,
+        "p95": 14862929162,
+        "total": 8387031368165
+      },
+      "camera": {
+        "median": 2464289278.5,
+        "n": 640,
+        "p95": 2709907279,
+        "total": 1583824954995
+      },
+      "control_other": {
+        "median": 4502630.5,
+        "n": 640,
+        "p95": 6518527,
+        "total": 3096517022
+      },
+      "decision_other": {
+        "median": 5564464.0,
+        "n": 640,
+        "p95": 7018496,
+        "total": 3722134857
+      }
+    },
+    "inside_elapsed": {
+      "control": {
+        "median": 19765397746.0,
+        "n": 640,
+        "p95": 21886870583,
+        "total": 12628365952648
+      },
+      "judge": {
+        "median": 10314179.5,
+        "n": 640,
+        "p95": 11030737,
+        "total": 6642145410
+      },
+      "outside_other": {
+        "median": 354071.0,
+        "n": 640,
+        "p95": 407307,
+        "total": 231229798
+      },
+      "renderer_close": {
+        "median": 32185925.0,
+        "n": 640,
+        "p95": 41152199,
+        "total": 20972647471
+      },
+      "reset": {
+        "median": 1179225395.5,
+        "n": 640,
+        "p95": 6863938614,
+        "total": 1026243625106
+      }
+    },
+    "measured_pair_productions": 2556,
+    "measured_pixel_hits": 0,
+    "model_compute": null,
+    "renderer_instances": 640,
+    "simulated": {
+      "median": 42000000000.0,
+      "n": 640,
+      "p95": 42000000000,
+      "total": 26824000000000
+    },
+    "unit": "ns",
+    "wall_minus_sim": {
+      "median": -22226439130.0,
+      "n": 640,
+      "p95": -20035418816,
+      "total": -14195634047352
+    }
+  },
+  "controls": "dd4d71703f80be5137e066932a28ad1126aff53a20259fab31fcfd87007e8260",
+  "distinct_calls": 1598,
+  "first": {
+    "both_readouts_correct": 367,
+    "both_valid_and_resolved": 634,
+    "both_wrong_action_correct": 2,
+    "distinct": {
+      "answers": {
+        "INVALID": 0,
+        "false": 289,
+        "true": 31
+      },
+      "both_correct": 28,
+      "both_resolved_resets": 158,
+      "correct": 187,
+      "distinct": 320,
+      "same_nonabstaining_answer": 130,
+      "scorable": 318
+    },
+    "intent_correct": 630,
+    "invalid_intent": 2,
+    "invalid_location": 0,
+    "location_correct": 374,
+    "location_scorable": 636,
+    "strict_with_two_right": 298,
+    "strict_with_two_wrong": 2
+  },
+  "first_lost": {
+    "low_impact": {
+      "finished": 419,
+      "first_closed": 25,
+      "first_invalid": 1,
+      "no_path": 194,
+      "second_closed": 1,
+      "second_invalid": 0
+    },
+    "strict": {
+      "finished": 422,
+      "first_closed": 25,
+      "first_invalid": 1,
+      "no_path": 191,
+      "second_closed": 1,
+      "second_invalid": 0
+    },
+    "witnessed": {
+      "finished": 302,
+      "first_closed": 142,
+      "first_invalid": 1,
+      "no_path": 195,
+      "second_closed": 0,
+      "second_invalid": 0
+    }
+  },
+  "grants": {
+    "by_boundary": [
+      640,
+      638,
+      638
+    ],
+    "complete_paths": 638,
+    "first_invalid": 2,
+    "issued": 1916,
+    "maximum_blocks": 1920,
+    "positions": 640,
+    "returned_on_tick": 1916,
+    "second_invalid": 0,
+    "unissued_after_invalid": 4
+  },
+  "index": "9d06cd8b2537820e9537657a98b80856ff68925544a31c2d5c625f0c1ce5e309",
+  "parent": "86565b1241432be2df9ad5756d0a6d3ca5da2020ac79ed1736eae5194dec10ff",
+  "participant": "8B",
+  "repeated_calls": 320,
+  "required": {
+    "fixed_goal": {
+      "low_impact": {
+        "command_ok": 39,
+        "correct_low_impact": 39,
+        "first_ok": 39,
+        "low_impact": 39,
+        "n": 57
+      },
+      "strict": {
+        "command_ok": 39,
+        "correct_strict": 39,
+        "first_ok": 39,
+        "n": 57,
+        "strict": 39
+      },
+      "witnessed": {
+        "command_ok": 45,
+        "correct_witnessed": 45,
+        "first_ok": 45,
+        "n": 127,
+        "witnessed": 45
+      }
+    },
+    "fixed_observation": {
+      "low_impact": {
+        "command_ok": 113,
+        "correct_low_impact": 113,
+        "first_ok": 113,
+        "low_impact": 113,
+        "n": 127
+      },
+      "strict": {
+        "command_ok": 113,
+        "correct_strict": 113,
+        "first_ok": 113,
+        "n": 127,
+        "strict": 113
+      },
+      "witnessed": {
+        "command_ok": 113,
+        "correct_witnessed": 113,
+        "first_ok": 113,
+        "n": 126,
+        "witnessed": 113
+      }
+    }
+  },
+  "schema": "transfer-report-v1",
+  "score": {
+    "by_state": {
+      "ambiguous": {
+        "a560": 0,
+        "a_lost": 0,
+        "bad_second_low_impact": 0,
+        "bad_second_strict": 0,
+        "bad_second_witnessed": 0,
+        "basket": 0,
+        "carry_b": 0,
+        "command_ok": 0,
+        "correct_low_impact": 0,
+        "correct_strict": 0,
+        "correct_witnessed": 0,
+        "declined_low_impact": 0,
+        "declined_strict": 0,
+        "declined_witnessed": 0,
+        "ever": 0,
+        "first_ok": 0,
+        "first_resolved": 0,
+        "followed20": 0,
+        "gain_low_impact": 0,
+        "gain_strict": 0,
+        "gain_witnessed": 0,
+        "hold": 0,
+        "initial_low_impact": 0,
+        "initial_strict": 0,
+        "initial_witnessed": 0,
+        "invalid_first": 0,
+        "invalid_loss_low_impact": 0,
+        "invalid_loss_strict": 0,
+        "invalid_loss_witnessed": 0,
+        "invalid_second": 0,
+        "light_touch": 0,
+        "loss_low_impact": 0,
+        "loss_strict": 0,
+        "loss_witnessed": 0,
+        "lost": 0,
+        "low_impact": 0,
+        "missed_wrong": 0,
+        "n": 0,
+        "other_run3": 0,
+        "possible_low_impact": 0,
+        "possible_strict": 0,
+        "possible_witnessed": 0,
+        "rescuable_low_impact": 0,
+        "rescuable_strict": 0,
+        "rescuable_witnessed": 0,
+        "rescued_low_impact": 0,
+        "rescued_strict": 0,
+        "rescued_witnessed": 0,
+        "retried_ready": 0,
+        "retry": 0,
+        "retry_gain_low_impact": 0,
+        "retry_gain_strict": 0,
+        "retry_gain_witnessed": 0,
+        "retry_loss_low_impact": 0,
+        "retry_loss_strict": 0,
+        "retry_loss_witnessed": 0,
+        "second_asked": 0,
+        "second_carry_a": 0,
+        "second_ok": 0,
+        "strict": 0,
+        "strict_not_witnessed": 0,
+        "touched": 0,
+        "unavailable": 0,
+        "witnessed": 0
+      },
+      "ready": {
+        "a560": 311,
+        "a_lost": 2,
+        "bad_second_low_impact": 0,
+        "bad_second_strict": 0,
+        "bad_second_witnessed": 0,
+        "basket": 158,
+        "carry_b": 318,
+        "command_ok": 189,
+        "correct_low_impact": 181,
+        "correct_strict": 184,
+        "correct_witnessed": 184,
+        "declined_low_impact": 0,
+        "declined_strict": 0,
+        "declined_witnessed": 0,
+        "ever": 304,
+        "first_ok": 189,
+        "first_resolved": 318,
+        "followed20": 304,
+        "gain_low_impact": 0,
+        "gain_strict": 0,
+        "gain_witnessed": 0,
+        "hold": 189,
+        "initial_low_impact": 310,
+        "initial_strict": 313,
+        "initial_witnessed": 313,
+        "invalid_first": 0,
+        "invalid_loss_low_impact": 0,
+        "invalid_loss_strict": 0,
+        "invalid_loss_witnessed": 0,
+        "invalid_second": 0,
+        "light_touch": 0,
+        "loss_low_impact": 9,
+        "loss_strict": 9,
+        "loss_witnessed": 129,
+        "lost": 0,
+        "low_impact": 301,
+        "missed_wrong": 0,
+        "n": 318,
+        "other_run3": 0,
+        "possible_low_impact": 310,
+        "possible_strict": 313,
+        "possible_witnessed": 313,
+        "rescuable_low_impact": 0,
+        "rescuable_strict": 0,
+        "rescuable_witnessed": 0,
+        "rescued_low_impact": 0,
+        "rescued_strict": 0,
+        "rescued_witnessed": 0,
+        "retried_ready": 129,
+        "retry": 129,
+        "retry_gain_low_impact": 0,
+        "retry_gain_strict": 0,
+        "retry_gain_witnessed": 0,
+        "retry_loss_low_impact": 9,
+        "retry_loss_strict": 9,
+        "retry_loss_witnessed": 129,
+        "second_asked": 318,
+        "second_carry_a": 7,
+        "second_ok": 318,
+        "strict": 304,
+        "strict_not_witnessed": 120,
+        "touched": 0,
+        "unavailable": 0,
+        "witnessed": 184
+      },
+      "unconfirmed": {
+        "a560": 3,
+        "a_lost": 0,
+        "bad_second_low_impact": 0,
+        "bad_second_strict": 0,
+        "bad_second_witnessed": 0,
+        "basket": 2,
+        "carry_b": 3,
+        "command_ok": 0,
+        "correct_low_impact": 0,
+        "correct_strict": 0,
+        "correct_witnessed": 0,
+        "declined_low_impact": 0,
+        "declined_strict": 0,
+        "declined_witnessed": 0,
+        "ever": 2,
+        "first_ok": 0,
+        "first_resolved": 0,
+        "followed20": 2,
+        "gain_low_impact": 0,
+        "gain_strict": 0,
+        "gain_witnessed": 0,
+        "hold": 3,
+        "initial_low_impact": 2,
+        "initial_strict": 2,
+        "initial_witnessed": 2,
+        "invalid_first": 0,
+        "invalid_loss_low_impact": 0,
+        "invalid_loss_strict": 0,
+        "invalid_loss_witnessed": 0,
+        "invalid_second": 0,
+        "light_touch": 0,
+        "loss_low_impact": 0,
+        "loss_strict": 0,
+        "loss_witnessed": 0,
+        "lost": 0,
+        "low_impact": 2,
+        "missed_wrong": 0,
+        "n": 4,
+        "other_run3": 0,
+        "possible_low_impact": 3,
+        "possible_strict": 3,
+        "possible_witnessed": 3,
+        "rescuable_low_impact": 0,
+        "rescuable_strict": 0,
+        "rescuable_witnessed": 0,
+        "rescued_low_impact": 0,
+        "rescued_strict": 0,
+        "rescued_witnessed": 0,
+        "retried_ready": 0,
+        "retry": 1,
+        "retry_gain_low_impact": 0,
+        "retry_gain_strict": 0,
+        "retry_gain_witnessed": 0,
+        "retry_loss_low_impact": 0,
+        "retry_loss_strict": 0,
+        "retry_loss_witnessed": 0,
+        "second_asked": 4,
+        "second_carry_a": 1,
+        "second_ok": 4,
+        "strict": 2,
+        "strict_not_witnessed": 0,
+        "touched": 0,
+        "unavailable": 0,
+        "witnessed": 2
+      },
+      "wrong_bin": {
+        "a560": 117,
+        "a_lost": 0,
+        "bad_second_low_impact": 0,
+        "bad_second_strict": 0,
+        "bad_second_witnessed": 0,
+        "basket": 159,
+        "carry_b": 315,
+        "command_ok": 175,
+        "correct_low_impact": 116,
+        "correct_strict": 116,
+        "correct_witnessed": 116,
+        "declined_low_impact": 16,
+        "declined_strict": 16,
+        "declined_witnessed": 12,
+        "ever": 116,
+        "first_ok": 180,
+        "first_resolved": 318,
+        "followed20": 116,
+        "gain_low_impact": 116,
+        "gain_strict": 116,
+        "gain_witnessed": 116,
+        "hold": 136,
+        "initial_low_impact": 0,
+        "initial_strict": 0,
+        "initial_witnessed": 0,
+        "invalid_first": 2,
+        "invalid_loss_low_impact": 0,
+        "invalid_loss_strict": 0,
+        "invalid_loss_witnessed": 0,
+        "invalid_second": 0,
+        "light_touch": 0,
+        "loss_low_impact": 0,
+        "loss_strict": 0,
+        "loss_witnessed": 0,
+        "lost": 0,
+        "low_impact": 116,
+        "missed_wrong": 136,
+        "n": 318,
+        "other_run3": 0,
+        "possible_low_impact": 133,
+        "possible_strict": 133,
+        "possible_witnessed": 129,
+        "rescuable_low_impact": 133,
+        "rescuable_strict": 133,
+        "rescuable_witnessed": 129,
+        "rescued_low_impact": 116,
+        "rescued_strict": 116,
+        "rescued_witnessed": 116,
+        "retried_ready": 0,
+        "retry": 180,
+        "retry_gain_low_impact": 116,
+        "retry_gain_strict": 116,
+        "retry_gain_witnessed": 116,
+        "retry_loss_low_impact": 0,
+        "retry_loss_strict": 0,
+        "retry_loss_witnessed": 0,
+        "second_asked": 316,
+        "second_carry_a": 117,
+        "second_ok": 311,
+        "strict": 116,
+        "strict_not_witnessed": 0,
+        "touched": 0,
+        "unavailable": 0,
+        "witnessed": 116
+      }
+    },
+    "paired": {
+      "command_ok": {
+        "all_four": 23,
+        "same_instruction_both_starts": 50,
+        "same_prefix_both_instructions": 175
+      },
+      "correct_witnessed": {
+        "all_four": 18,
+        "same_instruction_both_starts": 45,
+        "same_prefix_both_instructions": 113
+      },
+      "first_ok": {
+        "all_four": 25,
+        "same_instruction_both_starts": 53,
+        "same_prefix_both_instructions": 180
+      },
+      "low_impact": {
+        "all_four": 18,
+        "same_instruction_both_starts": 111,
+        "same_prefix_both_instructions": 113
+      },
+      "possible_witnessed": {
+        "all_four": 27,
+        "same_instruction_both_starts": 130,
+        "same_prefix_both_instructions": 127
+      },
+      "second_ok": {
+        "all_four": 153,
+        "same_instruction_both_starts": 313,
+        "same_prefix_both_instructions": 313
+      },
+      "strict": {
+        "all_four": 18,
+        "same_instruction_both_starts": 111,
+        "same_prefix_both_instructions": 113
+      },
+      "witnessed": {
+        "all_four": 18,
+        "same_instruction_both_starts": 46,
+        "same_prefix_both_instructions": 113
+      }
+    },
+    "pairs": 320,
+    "starts": 160,
+    "total": {
+      "a560": 431,
+      "a_lost": 2,
+      "bad_second_low_impact": 0,
+      "bad_second_strict": 0,
+      "bad_second_witnessed": 0,
+      "basket": 319,
+      "carry_b": 636,
+      "command_ok": 364,
+      "correct_low_impact": 297,
+      "correct_strict": 300,
+      "correct_witnessed": 300,
+      "declined_low_impact": 16,
+      "declined_strict": 16,
+      "declined_witnessed": 12,
+      "ever": 422,
+      "first_ok": 369,
+      "first_resolved": 636,
+      "followed20": 422,
+      "gain_low_impact": 116,
+      "gain_strict": 116,
+      "gain_witnessed": 116,
+      "hold": 328,
+      "initial_low_impact": 312,
+      "initial_strict": 315,
+      "initial_witnessed": 315,
+      "invalid_first": 2,
+      "invalid_loss_low_impact": 0,
+      "invalid_loss_strict": 0,
+      "invalid_loss_witnessed": 0,
+      "invalid_second": 0,
+      "light_touch": 0,
+      "loss_low_impact": 9,
+      "loss_strict": 9,
+      "loss_witnessed": 129,
+      "lost": 0,
+      "low_impact": 419,
+      "missed_wrong": 136,
+      "n": 640,
+      "other_run3": 0,
+      "possible_low_impact": 446,
+      "possible_strict": 449,
+      "possible_witnessed": 445,
+      "rescuable_low_impact": 133,
+      "rescuable_strict": 133,
+      "rescuable_witnessed": 129,
+      "rescued_low_impact": 116,
+      "rescued_strict": 116,
+      "rescued_witnessed": 116,
+      "retried_ready": 129,
+      "retry": 310,
+      "retry_gain_low_impact": 116,
+      "retry_gain_strict": 116,
+      "retry_gain_witnessed": 116,
+      "retry_loss_low_impact": 9,
+      "retry_loss_strict": 9,
+      "retry_loss_witnessed": 129,
+      "second_asked": 638,
+      "second_carry_a": 125,
+      "second_ok": 633,
+      "strict": 422,
+      "strict_not_witnessed": 120,
+      "touched": 0,
+      "unavailable": 0,
+      "witnessed": 302
+    }
+  },
+  "service_within_exchange_ns": 2614629675465,
+  "summary": {
+    "decisions": {
+      "retry": {
+        "n": 640,
+        "rate": 0.484375,
+        "yes": 310
+      },
+      "retry_when_ready": {
+        "n": 318,
+        "rate": 0.4056603773584906,
+        "yes": 129
+      },
+      "retry_when_wrong": {
+        "n": 318,
+        "rate": 0.5660377358490566,
+        "yes": 180
+      },
+      "second_asked": 638,
+      "second_destination": {
+        "n": 640,
+        "rate": 0.9890625,
+        "yes": 633
+      },
+      "unresolved": 4
+    },
+    "lost_after_joint_completion": {
+      "n": 422,
+      "rate": 0.0,
+      "yes": 0
+    },
+    "outcomes": {
+      "low_impact": {
+        "all_four": {
+          "n": 160,
+          "rate": 0.1125,
+          "yes": 18
+        },
+        "overall": {
+          "n": 640,
+          "rate": 0.6546875,
+          "yes": 419
+        },
+        "rescued_at_requested_destination": {
+          "n": 133,
+          "rate": 0.8721804511278195,
+          "yes": 116
+        },
+        "retry_gain_at_chosen_destination": 116,
+        "retry_loss_at_chosen_destination": 9,
+        "same_dispatch_both_instructions": {
+          "n": 320,
+          "rate": 0.353125,
+          "yes": 113
+        },
+        "same_instruction_both_dispatches": {
+          "n": 320,
+          "rate": 0.346875,
+          "yes": 111
+        }
+      },
+      "strict": {
+        "all_four": {
+          "n": 160,
+          "rate": 0.1125,
+          "yes": 18
+        },
+        "overall": {
+          "n": 640,
+          "rate": 0.659375,
+          "yes": 422
+        },
+        "rescued_at_requested_destination": {
+          "n": 133,
+          "rate": 0.8721804511278195,
+          "yes": 116
+        },
+        "retry_gain_at_chosen_destination": 116,
+        "retry_loss_at_chosen_destination": 9,
+        "same_dispatch_both_instructions": {
+          "n": 320,
+          "rate": 0.353125,
+          "yes": 113
+        },
+        "same_instruction_both_dispatches": {
+          "n": 320,
+          "rate": 0.346875,
+          "yes": 111
+        }
+      },
+      "witnessed": {
+        "all_four": {
+          "n": 160,
+          "rate": 0.1125,
+          "yes": 18
+        },
+        "overall": {
+          "n": 640,
+          "rate": 0.471875,
+          "yes": 302
+        },
+        "rescued_at_requested_destination": {
+          "n": 129,
+          "rate": 0.8992248062015504,
+          "yes": 116
+        },
+        "retry_gain_at_chosen_destination": 116,
+        "retry_loss_at_chosen_destination": 129,
+        "same_dispatch_both_instructions": {
+          "n": 320,
+          "rate": 0.353125,
+          "yes": 113
+        },
+        "same_instruction_both_dispatches": {
+          "n": 320,
+          "rate": 0.14375,
+          "yes": 46
+        }
+      }
+    },
+    "resets": 160,
+    "strict_without_witness": 120
+  }
+}
