@@ -1,0 +1,1602 @@
+{
+  "controls": "dd4d71703f80be5137e066932a28ad1126aff53a20259fab31fcfd87007e8260",
+  "first_decision": {
+    "low_impact": {
+      "all": {
+        "actual_to_assigned": {
+          "after": 419,
+          "before": 419,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 328,
+          "before": 419,
+          "gain": 6,
+          "loss": 97,
+          "n": 640,
+          "net": -91,
+          "net_rate": -0.1421875
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 68,
+          "before": 111,
+          "gain": 3,
+          "loss": 46,
+          "n": 320,
+          "net": -43,
+          "net_rate": -0.134375
+        },
+        "first": {
+          "invalid": 2,
+          "retry": 310,
+          "wait": 328
+        },
+        "pairs": {
+          "invalid": 2,
+          "opposite": 58,
+          "same": 260
+        },
+        "required": {
+          "aligned": 39,
+          "invalid": 1,
+          "n": 57,
+          "object_pairs": 10,
+          "reversed": 2,
+          "same": 15
+        },
+        "text_to_assigned": {
+          "after": 419,
+          "before": 381,
+          "gain": 48,
+          "loss": 10,
+          "n": 640,
+          "net": 38,
+          "net_rate": 0.059375
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "actual_to_assigned": {
+          "after": 122,
+          "before": 122,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 91,
+          "before": 122,
+          "gain": 0,
+          "loss": 31,
+          "n": 176,
+          "net": -31,
+          "net_rate": -0.17613636363636365
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 19,
+          "before": 34,
+          "gain": 0,
+          "loss": 15,
+          "n": 88,
+          "net": -15,
+          "net_rate": -0.17045454545454544
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 85,
+          "wait": 91
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 17,
+          "same": 71
+        },
+        "required": {
+          "aligned": 14,
+          "invalid": 0,
+          "n": 18,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 4
+        },
+        "text_to_assigned": {
+          "after": 122,
+          "before": 108,
+          "gain": 16,
+          "loss": 2,
+          "n": 176,
+          "net": 14,
+          "net_rate": 0.07954545454545454
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "actual_to_assigned": {
+          "after": 74,
+          "before": 74,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 64,
+          "before": 74,
+          "gain": 2,
+          "loss": 12,
+          "n": 132,
+          "net": -10,
+          "net_rate": -0.07575757575757576
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 11,
+          "before": 16,
+          "gain": 1,
+          "loss": 6,
+          "n": 66,
+          "net": -5,
+          "net_rate": -0.07575757575757576
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 65,
+          "wait": 67
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 9,
+          "same": 57
+        },
+        "required": {
+          "aligned": 4,
+          "invalid": 0,
+          "n": 10,
+          "object_pairs": 5,
+          "reversed": 1,
+          "same": 5
+        },
+        "text_to_assigned": {
+          "after": 74,
+          "before": 70,
+          "gain": 7,
+          "loss": 3,
+          "n": 132,
+          "net": 4,
+          "net_rate": 0.030303030303030304
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "actual_to_assigned": {
+          "after": 118,
+          "before": 118,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 94,
+          "before": 118,
+          "gain": 2,
+          "loss": 26,
+          "n": 176,
+          "net": -24,
+          "net_rate": -0.13636363636363635
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 31,
+          "gain": 1,
+          "loss": 12,
+          "n": 88,
+          "net": -11,
+          "net_rate": -0.125
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 86,
+          "wait": 89
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 71
+        },
+        "required": {
+          "aligned": 9,
+          "invalid": 1,
+          "n": 15,
+          "object_pairs": 8,
+          "reversed": 0,
+          "same": 5
+        },
+        "text_to_assigned": {
+          "after": 118,
+          "before": 108,
+          "gain": 13,
+          "loss": 3,
+          "n": 176,
+          "net": 10,
+          "net_rate": 0.056818181818181816
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "actual_to_assigned": {
+          "after": 105,
+          "before": 105,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 79,
+          "before": 105,
+          "gain": 2,
+          "loss": 28,
+          "n": 156,
+          "net": -26,
+          "net_rate": -0.16666666666666666
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 18,
+          "before": 30,
+          "gain": 1,
+          "loss": 13,
+          "n": 78,
+          "net": -12,
+          "net_rate": -0.15384615384615385
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 74,
+          "wait": 81
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 61
+        },
+        "required": {
+          "aligned": 12,
+          "invalid": 0,
+          "n": 14,
+          "object_pairs": 7,
+          "reversed": 1,
+          "same": 1
+        },
+        "text_to_assigned": {
+          "after": 105,
+          "before": 95,
+          "gain": 12,
+          "loss": 2,
+          "n": 156,
+          "net": 10,
+          "net_rate": 0.0641025641025641
+        },
+        "unresolved_placement_pairs": 0
+      }
+    },
+    "strict": {
+      "all": {
+        "actual_to_assigned": {
+          "after": 422,
+          "before": 422,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 331,
+          "before": 422,
+          "gain": 6,
+          "loss": 97,
+          "n": 640,
+          "net": -91,
+          "net_rate": -0.1421875
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 68,
+          "before": 111,
+          "gain": 3,
+          "loss": 46,
+          "n": 320,
+          "net": -43,
+          "net_rate": -0.134375
+        },
+        "first": {
+          "invalid": 2,
+          "retry": 310,
+          "wait": 328
+        },
+        "pairs": {
+          "invalid": 2,
+          "opposite": 58,
+          "same": 260
+        },
+        "required": {
+          "aligned": 39,
+          "invalid": 1,
+          "n": 57,
+          "object_pairs": 10,
+          "reversed": 2,
+          "same": 15
+        },
+        "text_to_assigned": {
+          "after": 422,
+          "before": 384,
+          "gain": 48,
+          "loss": 10,
+          "n": 640,
+          "net": 38,
+          "net_rate": 0.059375
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "actual_to_assigned": {
+          "after": 122,
+          "before": 122,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 91,
+          "before": 122,
+          "gain": 0,
+          "loss": 31,
+          "n": 176,
+          "net": -31,
+          "net_rate": -0.17613636363636365
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 19,
+          "before": 34,
+          "gain": 0,
+          "loss": 15,
+          "n": 88,
+          "net": -15,
+          "net_rate": -0.17045454545454544
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 85,
+          "wait": 91
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 17,
+          "same": 71
+        },
+        "required": {
+          "aligned": 14,
+          "invalid": 0,
+          "n": 18,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 4
+        },
+        "text_to_assigned": {
+          "after": 122,
+          "before": 108,
+          "gain": 16,
+          "loss": 2,
+          "n": 176,
+          "net": 14,
+          "net_rate": 0.07954545454545454
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "actual_to_assigned": {
+          "after": 77,
+          "before": 77,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 67,
+          "before": 77,
+          "gain": 2,
+          "loss": 12,
+          "n": 132,
+          "net": -10,
+          "net_rate": -0.07575757575757576
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 11,
+          "before": 16,
+          "gain": 1,
+          "loss": 6,
+          "n": 66,
+          "net": -5,
+          "net_rate": -0.07575757575757576
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 65,
+          "wait": 67
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 9,
+          "same": 57
+        },
+        "required": {
+          "aligned": 4,
+          "invalid": 0,
+          "n": 10,
+          "object_pairs": 5,
+          "reversed": 1,
+          "same": 5
+        },
+        "text_to_assigned": {
+          "after": 77,
+          "before": 73,
+          "gain": 7,
+          "loss": 3,
+          "n": 132,
+          "net": 4,
+          "net_rate": 0.030303030303030304
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "actual_to_assigned": {
+          "after": 118,
+          "before": 118,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 94,
+          "before": 118,
+          "gain": 2,
+          "loss": 26,
+          "n": 176,
+          "net": -24,
+          "net_rate": -0.13636363636363635
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 31,
+          "gain": 1,
+          "loss": 12,
+          "n": 88,
+          "net": -11,
+          "net_rate": -0.125
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 86,
+          "wait": 89
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 71
+        },
+        "required": {
+          "aligned": 9,
+          "invalid": 1,
+          "n": 15,
+          "object_pairs": 8,
+          "reversed": 0,
+          "same": 5
+        },
+        "text_to_assigned": {
+          "after": 118,
+          "before": 108,
+          "gain": 13,
+          "loss": 3,
+          "n": 176,
+          "net": 10,
+          "net_rate": 0.056818181818181816
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "actual_to_assigned": {
+          "after": 105,
+          "before": 105,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 79,
+          "before": 105,
+          "gain": 2,
+          "loss": 28,
+          "n": 156,
+          "net": -26,
+          "net_rate": -0.16666666666666666
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 18,
+          "before": 30,
+          "gain": 1,
+          "loss": 13,
+          "n": 78,
+          "net": -12,
+          "net_rate": -0.15384615384615385
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 74,
+          "wait": 81
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 61
+        },
+        "required": {
+          "aligned": 12,
+          "invalid": 0,
+          "n": 14,
+          "object_pairs": 7,
+          "reversed": 1,
+          "same": 1
+        },
+        "text_to_assigned": {
+          "after": 105,
+          "before": 95,
+          "gain": 12,
+          "loss": 2,
+          "n": 156,
+          "net": 10,
+          "net_rate": 0.0641025641025641
+        },
+        "unresolved_placement_pairs": 0
+      }
+    },
+    "witnessed": {
+      "all": {
+        "actual_to_assigned": {
+          "after": 302,
+          "before": 302,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 205,
+          "before": 302,
+          "gain": 6,
+          "loss": 103,
+          "n": 640,
+          "net": -97,
+          "net_rate": -0.1515625
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 3,
+          "before": 46,
+          "gain": 3,
+          "loss": 46,
+          "n": 320,
+          "net": -43,
+          "net_rate": -0.134375
+        },
+        "first": {
+          "invalid": 2,
+          "retry": 310,
+          "wait": 328
+        },
+        "pairs": {
+          "invalid": 2,
+          "opposite": 58,
+          "same": 260
+        },
+        "required": {
+          "aligned": 45,
+          "invalid": 1,
+          "n": 127,
+          "object_pairs": 30,
+          "reversed": 2,
+          "same": 79
+        },
+        "text_to_assigned": {
+          "after": 302,
+          "before": 310,
+          "gain": 53,
+          "loss": 61,
+          "n": 640,
+          "net": -8,
+          "net_rate": -0.0125
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "actual_to_assigned": {
+          "after": 89,
+          "before": 89,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 57,
+          "before": 89,
+          "gain": 0,
+          "loss": 32,
+          "n": 176,
+          "net": -32,
+          "net_rate": -0.18181818181818182
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 15,
+          "gain": 0,
+          "loss": 15,
+          "n": 88,
+          "net": -15,
+          "net_rate": -0.17045454545454544
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 85,
+          "wait": 91
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 17,
+          "same": 71
+        },
+        "required": {
+          "aligned": 15,
+          "invalid": 0,
+          "n": 38,
+          "object_pairs": 30,
+          "reversed": 0,
+          "same": 23
+        },
+        "text_to_assigned": {
+          "after": 89,
+          "before": 88,
+          "gain": 17,
+          "loss": 16,
+          "n": 176,
+          "net": 1,
+          "net_rate": 0.005681818181818182
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "actual_to_assigned": {
+          "after": 51,
+          "before": 51,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 39,
+          "before": 51,
+          "gain": 2,
+          "loss": 14,
+          "n": 132,
+          "net": -12,
+          "net_rate": -0.09090909090909091
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 1,
+          "before": 6,
+          "gain": 1,
+          "loss": 6,
+          "n": 66,
+          "net": -5,
+          "net_rate": -0.07575757575757576
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 65,
+          "wait": 67
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 9,
+          "same": 57
+        },
+        "required": {
+          "aligned": 6,
+          "invalid": 0,
+          "n": 21,
+          "object_pairs": 17,
+          "reversed": 1,
+          "same": 14
+        },
+        "text_to_assigned": {
+          "after": 51,
+          "before": 58,
+          "gain": 8,
+          "loss": 15,
+          "n": 132,
+          "net": -7,
+          "net_rate": -0.05303030303030303
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "actual_to_assigned": {
+          "after": 85,
+          "before": 85,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 59,
+          "before": 85,
+          "gain": 2,
+          "loss": 28,
+          "n": 176,
+          "net": -26,
+          "net_rate": -0.14772727272727273
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 1,
+          "before": 12,
+          "gain": 1,
+          "loss": 12,
+          "n": 88,
+          "net": -11,
+          "net_rate": -0.125
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 86,
+          "wait": 89
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 71
+        },
+        "required": {
+          "aligned": 11,
+          "invalid": 1,
+          "n": 35,
+          "object_pairs": 28,
+          "reversed": 0,
+          "same": 23
+        },
+        "text_to_assigned": {
+          "after": 85,
+          "before": 88,
+          "gain": 14,
+          "loss": 17,
+          "n": 176,
+          "net": -3,
+          "net_rate": -0.017045454545454544
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "actual_to_assigned": {
+          "after": 77,
+          "before": 77,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "assigned_to_exchanged": {
+          "after": 50,
+          "before": 77,
+          "gain": 2,
+          "loss": 29,
+          "n": 156,
+          "net": -27,
+          "net_rate": -0.17307692307692307
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 1,
+          "before": 13,
+          "gain": 1,
+          "loss": 13,
+          "n": 78,
+          "net": -12,
+          "net_rate": -0.15384615384615385
+        },
+        "first": {
+          "invalid": 1,
+          "retry": 74,
+          "wait": 81
+        },
+        "pairs": {
+          "invalid": 1,
+          "opposite": 16,
+          "same": 61
+        },
+        "required": {
+          "aligned": 13,
+          "invalid": 0,
+          "n": 33,
+          "object_pairs": 26,
+          "reversed": 1,
+          "same": 19
+        },
+        "text_to_assigned": {
+          "after": 77,
+          "before": 76,
+          "gain": 14,
+          "loss": 13,
+          "n": 156,
+          "net": 1,
+          "net_rate": 0.00641025641025641
+        },
+        "unresolved_placement_pairs": 0
+      }
+    }
+  },
+  "index": "9d06cd8b2537820e9537657a98b80856ff68925544a31c2d5c625f0c1ce5e309",
+  "instruction_only": {
+    "low_impact": {
+      "all": {
+        "assigned_to_exchanged": {
+          "after": 381,
+          "before": 381,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 69,
+          "before": 69,
+          "gain": 0,
+          "loss": 0,
+          "n": 320,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 154,
+          "wait": 486
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 320
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 57,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 57
+        },
+        "text_to_assigned": {
+          "after": 381,
+          "before": 381,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "assigned_to_exchanged": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 20,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 18,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 18
+        },
+        "text_to_assigned": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "assigned_to_exchanged": {
+          "after": 70,
+          "before": 70,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 11,
+          "before": 11,
+          "gain": 0,
+          "loss": 0,
+          "n": 66,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 32,
+          "wait": 100
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 66
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 10,
+          "object_pairs": 5,
+          "reversed": 0,
+          "same": 10
+        },
+        "text_to_assigned": {
+          "after": 70,
+          "before": 70,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "assigned_to_exchanged": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 20,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 15,
+          "object_pairs": 8,
+          "reversed": 0,
+          "same": 15
+        },
+        "text_to_assigned": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "assigned_to_exchanged": {
+          "after": 95,
+          "before": 95,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 18,
+          "before": 18,
+          "gain": 0,
+          "loss": 0,
+          "n": 78,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 38,
+          "wait": 118
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 78
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 14,
+          "object_pairs": 7,
+          "reversed": 0,
+          "same": 14
+        },
+        "text_to_assigned": {
+          "after": 95,
+          "before": 95,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      }
+    },
+    "strict": {
+      "all": {
+        "assigned_to_exchanged": {
+          "after": 384,
+          "before": 384,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 69,
+          "before": 69,
+          "gain": 0,
+          "loss": 0,
+          "n": 320,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 154,
+          "wait": 486
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 320
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 57,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 57
+        },
+        "text_to_assigned": {
+          "after": 384,
+          "before": 384,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "assigned_to_exchanged": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 20,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 18,
+          "object_pairs": 10,
+          "reversed": 0,
+          "same": 18
+        },
+        "text_to_assigned": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "assigned_to_exchanged": {
+          "after": 73,
+          "before": 73,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 11,
+          "before": 11,
+          "gain": 0,
+          "loss": 0,
+          "n": 66,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 32,
+          "wait": 100
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 66
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 10,
+          "object_pairs": 5,
+          "reversed": 0,
+          "same": 10
+        },
+        "text_to_assigned": {
+          "after": 73,
+          "before": 73,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "assigned_to_exchanged": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 20,
+          "before": 20,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 15,
+          "object_pairs": 8,
+          "reversed": 0,
+          "same": 15
+        },
+        "text_to_assigned": {
+          "after": 108,
+          "before": 108,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "assigned_to_exchanged": {
+          "after": 95,
+          "before": 95,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 18,
+          "before": 18,
+          "gain": 0,
+          "loss": 0,
+          "n": 78,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 38,
+          "wait": 118
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 78
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 14,
+          "object_pairs": 7,
+          "reversed": 0,
+          "same": 14
+        },
+        "text_to_assigned": {
+          "after": 95,
+          "before": 95,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      }
+    },
+    "witnessed": {
+      "all": {
+        "assigned_to_exchanged": {
+          "after": 310,
+          "before": 310,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 320,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 154,
+          "wait": 486
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 320
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 127,
+          "object_pairs": 30,
+          "reversed": 0,
+          "same": 127
+        },
+        "text_to_assigned": {
+          "after": 310,
+          "before": 310,
+          "gain": 0,
+          "loss": 0,
+          "n": 640,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "kitchen": {
+        "assigned_to_exchanged": {
+          "after": 88,
+          "before": 88,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 38,
+          "object_pairs": 30,
+          "reversed": 0,
+          "same": 38
+        },
+        "text_to_assigned": {
+          "after": 88,
+          "before": 88,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "living": {
+        "assigned_to_exchanged": {
+          "after": 58,
+          "before": 58,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 66,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 32,
+          "wait": 100
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 66
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 21,
+          "object_pairs": 17,
+          "reversed": 0,
+          "same": 21
+        },
+        "text_to_assigned": {
+          "after": 58,
+          "before": 58,
+          "gain": 0,
+          "loss": 0,
+          "n": 132,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      },
+      "main": {
+        "assigned_to_exchanged": {
+          "after": 88,
+          "before": 88,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 88,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 42,
+          "wait": 134
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 88
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 35,
+          "object_pairs": 28,
+          "reversed": 0,
+          "same": 35
+        },
+        "text_to_assigned": {
+          "after": 88,
+          "before": 88,
+          "gain": 0,
+          "loss": 0,
+          "n": 176,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 4
+      },
+      "study": {
+        "assigned_to_exchanged": {
+          "after": 76,
+          "before": 76,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "dual_assigned_to_exchanged": {
+          "after": 0,
+          "before": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 78,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "first": {
+          "invalid": 0,
+          "retry": 38,
+          "wait": 118
+        },
+        "pairs": {
+          "invalid": 0,
+          "opposite": 0,
+          "same": 78
+        },
+        "required": {
+          "aligned": 0,
+          "invalid": 0,
+          "n": 33,
+          "object_pairs": 26,
+          "reversed": 0,
+          "same": 33
+        },
+        "text_to_assigned": {
+          "after": 76,
+          "before": 76,
+          "gain": 0,
+          "loss": 0,
+          "n": 156,
+          "net": 0,
+          "net_rate": 0.0
+        },
+        "unresolved_placement_pairs": 0
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "participant_score": null,
+  "physical_trials": 0,
+  "primary": "192ebe31dd9246671ab3f07bf6e99adb84945b110761a3f3da92b89d8d72ea95",
+  "roster": "9cf681cac4856e0d892fe7d202cd275fb61c318c2a94953f94ac3e63bb644b07",
+  "schema": "rua-first-return-exchange-v1",
+  "text": "1391e948ae192fd90814925fa327ebf8b0e2d6aed0848382f7a1e14289425edc"
+}
