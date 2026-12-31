@@ -12,6 +12,8 @@
 
 ## Start here / 从一份报告开始
 
+**途中反馈与改道 / Feedback under disturbance**：[三张报告的离线包](../experiments/shared/codex-387-rua-feedback-kit/README.md)分开复核在线控制、同图换指令、救回与误改。解压后运行 `python -B -I -S verify.py`。若要问“委托次数相同，换到别的请求上有没有用”，再用仓库里的[干预次数与整组覆盖工具](../experiments/shared/codex-388-rua-intervention-count/README.md)。在已测 Hybrid 分支上，同样委托 11 次、成功 19 次，双向都过的复位可以是 3–9 个；真实控制器为 5 个。
+
 **[Offline ZIP / 无需完整仓库的复核包](../experiments/shared/codex-331-rua-tabletop-kit/README.md)**: verify the published ZIP digest, extract into an empty folder and run `python -B -I -S verify.py`. This rechecks both CPU pilots, the paired SVG and the benchmark controls. Use `participant --help` for a sealed 322 pilot of your own.
 
 **Four-table RUA / 四桌面统一复核**: [check the benchmark or audit your own 16-position pilot](../experiments/shared/codex-328-rua-tabletop-audit/README.md). The following standard-library command checks the camera, physical choices, action transport, text-only shortcut, retry allocation and early stops. It does not score a model.
