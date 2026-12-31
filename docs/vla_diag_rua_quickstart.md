@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**上层会纠错，还是不管发生什么都改道？** 先看[同图换指令](../experiments/shared/codex-385-rua-schema-constrained/report/report.html)，再看[改道收益与代价](../experiments/shared/codex-386-rua-route-consequences/report/report.html)。2B 语法受限选择器在普通视觉组只答对 1/32 对移动双问。仅对手与请求相符的 48 格查两条实跑路线：救回 12/12，同时改坏 25/27。**这不是 2B 在线机器人成功率。** 用 `python -B -I -S scripts/vla_diag_rua_route_consequences.py --example --out my-route-card` 生成报告，或[接入自己的独立账本](../experiments/shared/codex-386-rua-route-consequences/README.md)。
+
 **[打开一页 RUA 过程卡](../experiments/shared/codex-366-rua-process-report/transfer-8b/report.html)** · [用自己的四桌面上层账本生成同款报告](../experiments/shared/codex-366-rua-process-report/README.md) · [逐位置追查](../experiments/shared/codex-366-rua-process-report/transfer-8b/positions.csv)。`python -B -I -S scripts/vla_diag_rua_process_report.py --example transfer-8b --out my-report` 从原件生成 HTML、JSON 和 CSV。固定技能上层的结果只在本协议内比较；拥有连续动作写入权限的 Direct / Hybrid 走 [Open Control](vla_diag_rua_open_control.md)。
 
 **Open-RUA Hybrid / 先查接口再看成绩**：在仓库根目录用 Python 3.12（NumPy、Pillow）运行 `python -B -I scripts/vla_diag_rua_fairness_audit.py`，复核[读取权限、超时、交还及模型误报](../experiments/shared/codex-360-rua-fairness-audit/README.md)。[官方 ASPIRE Worker 实际 IPC](../experiments/shared/codex-359-rua-aspire-wire/README.md)使用固定回复和双端点动作，仅检验传输，不证明单臂控制或物理成功。新接入的 [044 Exam 收据与独立裁判如何生成诊断卡](../experiments/shared/codex-355-rua-full-process-bridge/README.md)另列，不能直接把 IPC 记录当作物理结果。

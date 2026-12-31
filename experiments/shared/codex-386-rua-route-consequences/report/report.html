@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改道的收益与代价 · VLA-Diag</title><style>
+body{margin:auto;max-width:960px;padding:24px clamp(16px,4vw,52px);font:16px/1.6 system-ui,sans-serif;color:#153745;background:#fbfaf5}
+header{border-top:5px solid #126957;padding-top:14px}h1,h2{line-height:1.35}h1{font-size:clamp(26px,4vw,36px)}h2{font-size:21px;margin:28px 0 12px}
+.scroll{overflow:auto}table{border-collapse:collapse;background:white;white-space:nowrap;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:10px;text-align:right;border-bottom:1px solid #d4dfdc}td:first-child,th:first-child{text-align:left}th{background:#163e4a;color:white}
+section td:nth-child(2){color:#08684c;background:#e0f2ea;font-weight:bold}section td:nth-child(3){color:#973e19;background:#ffebdc;font-weight:bold}
+small,footer{font-size:14px;color:#425e62}code{overflow-wrap:anywhere}b{color:#8a3a1f}@media print{body{padding:0}td,th{padding:4px;font-size:10px}h2{break-after:avoid}}</style>
+<header><small>VLA-DIAG　/　Qwen3-VL-2B-Instruct · 语法受限工具选择</small><h1>改道救回了几次，又改坏了几次？</h1>
+<p><b>已测路线查表，不是新的机器人执行。</b> 同一条接近轨迹在第 16 拍分成保持和改道，两条都由固定小脑实跑过。这里只查手正朝请求物体伸去的 48 格。另 48 格问的是另一件物体，不能借用这条轨迹。</p></header>
+<h2>01　与全部保持相比 · 每行 48 格</h2><section><div class="scroll"><table><thead><tr><th>输入权限</th><th>救回 / 可救</th><th>改坏 / 有风险</th><th>严格通过数</th><th>低影响通过数</th><th>未选</th><th>净变化</th></tr></thead><tbody><tr><td>仅图像与指令</td><td>12/12</td><td>25/27</td><td>23</td><td>23</td><td>0</td><td>-13</td></tr><tr><td>另给移动事实（特权）</td><td>12/12</td><td>25/27</td><td>23</td><td>23</td><td>0</td><td>-13</td></tr></tbody></table></div></section>
+<p>救回指原路线失败、选择改道后通过。改坏恰好相反。净变化按严格判据计算。未选不代填，存在未选则不报净变化。两行使用相同的 48 格，不能相加。</p>
+<p>严格通过数：全保持 <strong>36</strong>，全改道 <strong>21</strong>，按目标是否移动选路 <strong>47</strong>，事后挑成功路线的上界 <strong>48</strong>。最后一项事先知道结局，不是可部署的策略。</p>
+<h2>02　哪些变化触发了误改？ · 每行 16 格</h2><div class="scroll"><table><thead><tr><th>输入权限</th><th>环境</th><th>救回 / 可救</th><th>改坏 / 有风险</th><th>严格通过数</th><th>低影响通过数</th><th>未选</th><th>净变化</th></tr></thead><tbody><tr><td>仅图像与指令</td><td>目标移动</td><td>12/12</td><td>1/1</td><td>15</td><td>15</td><td>0</td><td>+11</td></tr><tr><td>仅图像与指令</td><td>只动参照物</td><td>—</td><td>12/13</td><td>4</td><td>4</td><td>0</td><td>-12</td></tr><tr><td>仅图像与指令</td><td>没有移动</td><td>—</td><td>12/13</td><td>4</td><td>4</td><td>0</td><td>-12</td></tr><tr><td>另给移动事实（特权）</td><td>目标移动</td><td>12/12</td><td>1/1</td><td>15</td><td>15</td><td>0</td><td>+11</td></tr><tr><td>另给移动事实（特权）</td><td>只动参照物</td><td>—</td><td>13/13</td><td>3</td><td>3</td><td>0</td><td>-13</td></tr><tr><td>另给移动事实（特权）</td><td>没有移动</td><td>—</td><td>11/13</td><td>5</td><td>5</td><td>0</td><td>-11</td></tr></tbody></table></div>
+<p>另给移动事实后，严格结果有 1 格由败转胜，1 格由胜转败，22 格都过，24 格都未过，0 格缺少选择。特权输入只用于对照。</p>
+<h2>03　回到完整的同图双问 · 每行 96 问</h2><div class="scroll"><table><thead><tr><th>输入权限</th><th>单问正确 /96</th><th>移动双问均对 /32</th><th>静止双问均对 /16</th><th>往返总秒数</th></tr></thead><tbody><tr><td>仅图像与指令</td><td>34</td><td>1</td><td>0</td><td>134.342</td></tr><tr><td>另给移动事实（特权）</td><td>35</td><td>0</td><td>0</td><td>136.178</td></tr></tbody></table></div>
+<p>只有 8 个复位。对每对前后图先后独立询问两个目标，画面相同。移动时两问应选相反工具，静止时都应保持。往返包含生成，不计机器人执行、复制分支时间或部署节拍。</p>
+<footer>逐项核对：requests.csv　·　可复算摘要：card.json<br>报告摘要 <code>cfab02a96407cfc7802bf21609ebbc0154485ee66d70078e637e99b38657597a</code></footer></html>

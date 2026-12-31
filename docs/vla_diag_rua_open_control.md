@@ -1,5 +1,7 @@
 # Run two controllers without exposing the evaluator
 
+**手的方向可能泄露用户意图。** [无语言对照](../experiments/shared/codex-381-rua-visual-exposure/README.md)只看后图就能在同向的 48 格全选对。用[同图双问接口](../experiments/shared/codex-382-rua-same-view-intent/README.md)固定像素和菜单，只换第一行指令；[普通与特权输入分开计分](../experiments/shared/codex-385-rua-schema-constrained/README.md)。[两路代价复核](../experiments/shared/codex-386-rua-route-consequences/README.md)只给手与请求同向的选择查已测路线，手指向别的物体时绝不借用旧轨迹。此处仅选工具，不授予连续动作写权限。
+
 **要接入会调用工具的视觉上层？** 按[双回合接入步骤](../experiments/shared/codex-380-rua-midreach-card/README.md)先跑无模型自检，再注册独立策略。第 16 拍根据两张图选工具，最后看图报告是否齐平；物理裁判独立计分。[48 局示例报告](../experiments/shared/codex-380-rua-midreach-card/report/report.html)把 36 次严格通过、12 次错失救援与 12 次终局误报分开列，附逐行证据和控制时间。固定技能知道初始目标，不测冷启动寻物或部署节拍。
 
 **如何区分技能不行和该交权时没交权？** 用[三轨诊断卡](../experiments/shared/codex-375-rua-visual-triad-card/README.md)在每道题上分别实跑直控、小脑全程、按需委托。[96 局实测](../experiments/shared/codex-374-rua-visual-triad/README.md)里，直控失败但小脑成功的 19 道题中，Hybrid 做成 8 道，余下 11 道未发起委托。三轨各收两端往返成本，单首帧、停表物理；不与逐拍重规划或部署节拍混算。
