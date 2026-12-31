@@ -28,3 +28,22 @@ python -B -I -S scripts/vla_diag_rua_execution_card.py --example --verify experi
 ```
 
 第二条命令是完整数据准入入口，示例仅含事先指定的 [16 局先导](pilot/report.html)。不要用它替代第一条命令的全量区间。公开承诺只支持复算和一致性审查，不替代原始动作、环境与独立进程的真实性审计。
+
+## 两个单扰动各自失败，合起来却成功，是恢复吗？
+
+**不是。** 这是事后回查。以原生、缺失 x、推移减半、二者叠加的顺序记严格成败，`1001` 表示两个单扰动分别失败、叠加后与原生一样成功。全部 30 条中恰有两条 `1001`，都在主桌、同一物体组合、要求朝世界负 x 推奶油奶酪。按指令方向计算终态误差（mm；正为过冲，负为未到）：
+
+| 起点 / 角色 | 原生 | 缺失 x | 推移减半 | 叠加 |
+|---|---:|---:|---:|---:|
+| 12 / 1 | −0.844 | +49.801 | −66.868 | −16.747 |
+| 14 / 1 | −7.091 | +49.294 | −70.686 | −18.273 |
+
+两种单扰动下都接触过目标，误差越出 ±20 mm 的相反边界。双扰动下两次都进入容差且通过其他判据，符合误差抵消的表现，但不是证明动力学可线性相加。控制员没有收到动作后的反馈，也没有机会主动纠错。**任务成功仍计入主表，恢复能力不予判定。** 四条件全过 `1111` 为 0/30。唯一未知签名 `10?0` 只可能是 `1000` 或 `1010`，不影响前两个数。
+
+[逐请求表](contrasts/requests.csv) · [按方向和物体组合分组](contrasts/signatures.json) · [开环交叉读者](../../../scripts/vla_diag_rua_execution_contrasts.py) · [与有真实重试机会的对照区分](../codex-365-rua-retry-witness/README.md)
+
+```sh
+python -B -I -S scripts/vla_diag_rua_execution_contrasts.py --example --verify experiments/shared/codex-372-rua-frame-transfer/contrasts
+```
+
+第三方可用与[完整卡相同的输入](guide.md)，将 `--example` 换成 `--ledger trials.json.gz --plan PLAN_SHA256 --seal PROJECTION_SHA256`，将 `--verify ...` 换成 `--out 新目录`。同一请求四臂必须完整。仅内置、已锁的一个缺口允许报告界限，不能用自报未知绕过准入。
