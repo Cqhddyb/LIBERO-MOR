@@ -1,0 +1,1156 @@
+{
+  "all_positions": {
+    "complete": {
+      "actions": {
+        "retry": 310,
+        "wait": 328
+      },
+      "by_start": {
+        "ready": 318,
+        "unconfirmed": 4,
+        "wrong_bin": 316
+      },
+      "counts": {
+        "b_carry": 636,
+        "contact": 185,
+        "exclusive": 421,
+        "first_carry": 638,
+        "held_560": 431,
+        "held_840": 429,
+        "low_impact": 419,
+        "strict": 422,
+        "strict_only": 120,
+        "uninterrupted": 313,
+        "unsupported": 0,
+        "wait_strict": 315,
+        "wait_witnessed": 315,
+        "witnessed": 302
+      },
+      "matched": {
+        "strict": {
+          "both": 306,
+          "gain": 116,
+          "loss": 9,
+          "neither": 207
+        },
+        "witnessed": {
+          "both": 186,
+          "gain": 116,
+          "loss": 129,
+          "neither": 207
+        }
+      },
+      "n": 638,
+      "stages": {
+        "carry": 125,
+        "grasp_only": 56,
+        "no_confirmed_grasp": 129,
+        "not_requested": 328
+      }
+    },
+    "n": 640,
+    "recovered_with_carry": 116,
+    "retained_uninterrupted": 120,
+    "retained_without_confirmed_carry": 120,
+    "retry": {
+      "actions": {
+        "retry": 310
+      },
+      "by_start": {
+        "ready": 129,
+        "unconfirmed": 1,
+        "wrong_bin": 180
+      },
+      "counts": {
+        "b_carry": 308,
+        "contact": 185,
+        "exclusive": 235,
+        "first_carry": 310,
+        "held_560": 240,
+        "held_840": 239,
+        "low_impact": 236,
+        "strict": 236,
+        "strict_only": 120,
+        "uninterrupted": 122,
+        "unsupported": 0,
+        "wait_strict": 129,
+        "wait_witnessed": 129,
+        "witnessed": 116
+      },
+      "matched": {
+        "strict": {
+          "both": 120,
+          "gain": 116,
+          "loss": 9,
+          "neither": 65
+        },
+        "witnessed": {
+          "gain": 116,
+          "loss": 129,
+          "neither": 65
+        }
+      },
+      "n": 310,
+      "stages": {
+        "carry": 125,
+        "grasp_only": 56,
+        "no_confirmed_grasp": 129
+      }
+    },
+    "retry_by_start": {
+      "ready": {
+        "actions": {
+          "retry": 129
+        },
+        "by_start": {
+          "ready": 129
+        },
+        "counts": {
+          "b_carry": 129,
+          "contact": 7,
+          "exclusive": 119,
+          "first_carry": 129,
+          "held_560": 122,
+          "held_840": 121,
+          "low_impact": 120,
+          "strict": 120,
+          "strict_only": 120,
+          "uninterrupted": 122,
+          "unsupported": 0,
+          "wait_strict": 129,
+          "wait_witnessed": 129,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "both": 120,
+            "loss": 9
+          },
+          "witnessed": {
+            "loss": 129
+          }
+        },
+        "n": 129,
+        "stages": {
+          "carry": 7,
+          "no_confirmed_grasp": 122
+        }
+      },
+      "unconfirmed": {
+        "actions": {
+          "retry": 1
+        },
+        "by_start": {
+          "unconfirmed": 1
+        },
+        "counts": {
+          "b_carry": 0,
+          "contact": 1,
+          "exclusive": 0,
+          "first_carry": 1,
+          "held_560": 1,
+          "held_840": 1,
+          "low_impact": 0,
+          "strict": 0,
+          "strict_only": 0,
+          "uninterrupted": 0,
+          "unsupported": 0,
+          "wait_strict": 0,
+          "wait_witnessed": 0,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "neither": 1
+          },
+          "witnessed": {
+            "neither": 1
+          }
+        },
+        "n": 1,
+        "stages": {
+          "carry": 1
+        }
+      },
+      "wrong_bin": {
+        "actions": {
+          "retry": 180
+        },
+        "by_start": {
+          "wrong_bin": 180
+        },
+        "counts": {
+          "b_carry": 179,
+          "contact": 177,
+          "exclusive": 116,
+          "first_carry": 180,
+          "held_560": 117,
+          "held_840": 117,
+          "low_impact": 116,
+          "strict": 116,
+          "strict_only": 0,
+          "uninterrupted": 0,
+          "unsupported": 0,
+          "wait_strict": 0,
+          "wait_witnessed": 0,
+          "witnessed": 116
+        },
+        "matched": {
+          "strict": {
+            "gain": 116,
+            "neither": 64
+          },
+          "witnessed": {
+            "gain": 116,
+            "neither": 64
+          }
+        },
+        "n": 180,
+        "stages": {
+          "carry": 117,
+          "grasp_only": 56,
+          "no_confirmed_grasp": 7
+        }
+      }
+    },
+    "stopped": 2,
+    "strict_without_witness": {
+      "actions": {
+        "retry": 120
+      },
+      "by_start": {
+        "ready": 120
+      },
+      "counts": {
+        "b_carry": 120,
+        "contact": 0,
+        "exclusive": 119,
+        "first_carry": 120,
+        "held_560": 120,
+        "held_840": 120,
+        "low_impact": 120,
+        "strict": 120,
+        "strict_only": 120,
+        "uninterrupted": 120,
+        "unsupported": 0,
+        "wait_strict": 120,
+        "wait_witnessed": 120,
+        "witnessed": 0
+      },
+      "matched": {
+        "strict": {
+          "both": 120
+        },
+        "witnessed": {
+          "loss": 120
+        }
+      },
+      "n": 120,
+      "stages": {
+        "no_confirmed_grasp": 120
+      }
+    }
+  },
+  "by_surface": {
+    "kitchen": {
+      "complete": {
+        "actions": {
+          "retry": 85,
+          "wait": 91
+        },
+        "by_start": {
+          "ready": 88,
+          "wrong_bin": 88
+        },
+        "counts": {
+          "b_carry": 175,
+          "contact": 52,
+          "exclusive": 122,
+          "first_carry": 176,
+          "held_560": 123,
+          "held_840": 123,
+          "low_impact": 122,
+          "strict": 122,
+          "strict_only": 33,
+          "uninterrupted": 87,
+          "unsupported": 0,
+          "wait_strict": 88,
+          "wait_witnessed": 88,
+          "witnessed": 89
+        },
+        "matched": {
+          "strict": {
+            "both": 87,
+            "gain": 35,
+            "loss": 1,
+            "neither": 53
+          },
+          "witnessed": {
+            "both": 54,
+            "gain": 35,
+            "loss": 34,
+            "neither": 53
+          }
+        },
+        "n": 176,
+        "stages": {
+          "carry": 37,
+          "grasp_only": 15,
+          "no_confirmed_grasp": 33,
+          "not_requested": 91
+        }
+      },
+      "n": 176,
+      "recovered_with_carry": 35,
+      "retained_uninterrupted": 33,
+      "retained_without_confirmed_carry": 33,
+      "retry": {
+        "actions": {
+          "retry": 85
+        },
+        "by_start": {
+          "ready": 34,
+          "wrong_bin": 51
+        },
+        "counts": {
+          "b_carry": 84,
+          "contact": 52,
+          "exclusive": 68,
+          "first_carry": 85,
+          "held_560": 69,
+          "held_840": 69,
+          "low_impact": 68,
+          "strict": 68,
+          "strict_only": 33,
+          "uninterrupted": 33,
+          "unsupported": 0,
+          "wait_strict": 34,
+          "wait_witnessed": 34,
+          "witnessed": 35
+        },
+        "matched": {
+          "strict": {
+            "both": 33,
+            "gain": 35,
+            "loss": 1,
+            "neither": 16
+          },
+          "witnessed": {
+            "gain": 35,
+            "loss": 34,
+            "neither": 16
+          }
+        },
+        "n": 85,
+        "stages": {
+          "carry": 37,
+          "grasp_only": 15,
+          "no_confirmed_grasp": 33
+        }
+      },
+      "retry_by_start": {
+        "ready": {
+          "actions": {
+            "retry": 34
+          },
+          "by_start": {
+            "ready": 34
+          },
+          "counts": {
+            "b_carry": 34,
+            "contact": 1,
+            "exclusive": 33,
+            "first_carry": 34,
+            "held_560": 33,
+            "held_840": 33,
+            "low_impact": 33,
+            "strict": 33,
+            "strict_only": 33,
+            "uninterrupted": 33,
+            "unsupported": 0,
+            "wait_strict": 34,
+            "wait_witnessed": 34,
+            "witnessed": 0
+          },
+          "matched": {
+            "strict": {
+              "both": 33,
+              "loss": 1
+            },
+            "witnessed": {
+              "loss": 34
+            }
+          },
+          "n": 34,
+          "stages": {
+            "carry": 1,
+            "no_confirmed_grasp": 33
+          }
+        },
+        "wrong_bin": {
+          "actions": {
+            "retry": 51
+          },
+          "by_start": {
+            "wrong_bin": 51
+          },
+          "counts": {
+            "b_carry": 50,
+            "contact": 51,
+            "exclusive": 35,
+            "first_carry": 51,
+            "held_560": 36,
+            "held_840": 36,
+            "low_impact": 35,
+            "strict": 35,
+            "strict_only": 0,
+            "uninterrupted": 0,
+            "unsupported": 0,
+            "wait_strict": 0,
+            "wait_witnessed": 0,
+            "witnessed": 35
+          },
+          "matched": {
+            "strict": {
+              "gain": 35,
+              "neither": 16
+            },
+            "witnessed": {
+              "gain": 35,
+              "neither": 16
+            }
+          },
+          "n": 51,
+          "stages": {
+            "carry": 36,
+            "grasp_only": 15
+          }
+        }
+      },
+      "stopped": 0,
+      "strict_without_witness": {
+        "actions": {
+          "retry": 33
+        },
+        "by_start": {
+          "ready": 33
+        },
+        "counts": {
+          "b_carry": 33,
+          "contact": 0,
+          "exclusive": 33,
+          "first_carry": 33,
+          "held_560": 33,
+          "held_840": 33,
+          "low_impact": 33,
+          "strict": 33,
+          "strict_only": 33,
+          "uninterrupted": 33,
+          "unsupported": 0,
+          "wait_strict": 33,
+          "wait_witnessed": 33,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "both": 33
+          },
+          "witnessed": {
+            "loss": 33
+          }
+        },
+        "n": 33,
+        "stages": {
+          "no_confirmed_grasp": 33
+        }
+      }
+    },
+    "living": {
+      "complete": {
+        "actions": {
+          "retry": 65,
+          "wait": 67
+        },
+        "by_start": {
+          "ready": 66,
+          "wrong_bin": 66
+        },
+        "counts": {
+          "b_carry": 132,
+          "contact": 37,
+          "exclusive": 77,
+          "first_carry": 132,
+          "held_560": 82,
+          "held_840": 81,
+          "low_impact": 74,
+          "strict": 77,
+          "strict_only": 26,
+          "uninterrupted": 64,
+          "unsupported": 0,
+          "wait_strict": 62,
+          "wait_witnessed": 62,
+          "witnessed": 51
+        },
+        "matched": {
+          "strict": {
+            "both": 59,
+            "gain": 18,
+            "loss": 3,
+            "neither": 52
+          },
+          "witnessed": {
+            "both": 33,
+            "gain": 18,
+            "loss": 29,
+            "neither": 52
+          }
+        },
+        "n": 132,
+        "stages": {
+          "carry": 20,
+          "grasp_only": 13,
+          "no_confirmed_grasp": 32,
+          "not_requested": 67
+        }
+      },
+      "n": 132,
+      "recovered_with_carry": 18,
+      "retained_uninterrupted": 26,
+      "retained_without_confirmed_carry": 26,
+      "retry": {
+        "actions": {
+          "retry": 65
+        },
+        "by_start": {
+          "ready": 29,
+          "wrong_bin": 36
+        },
+        "counts": {
+          "b_carry": 65,
+          "contact": 37,
+          "exclusive": 44,
+          "first_carry": 65,
+          "held_560": 45,
+          "held_840": 44,
+          "low_impact": 44,
+          "strict": 44,
+          "strict_only": 26,
+          "uninterrupted": 27,
+          "unsupported": 0,
+          "wait_strict": 29,
+          "wait_witnessed": 29,
+          "witnessed": 18
+        },
+        "matched": {
+          "strict": {
+            "both": 26,
+            "gain": 18,
+            "loss": 3,
+            "neither": 18
+          },
+          "witnessed": {
+            "gain": 18,
+            "loss": 29,
+            "neither": 18
+          }
+        },
+        "n": 65,
+        "stages": {
+          "carry": 20,
+          "grasp_only": 13,
+          "no_confirmed_grasp": 32
+        }
+      },
+      "retry_by_start": {
+        "ready": {
+          "actions": {
+            "retry": 29
+          },
+          "by_start": {
+            "ready": 29
+          },
+          "counts": {
+            "b_carry": 29,
+            "contact": 2,
+            "exclusive": 26,
+            "first_carry": 29,
+            "held_560": 27,
+            "held_840": 26,
+            "low_impact": 26,
+            "strict": 26,
+            "strict_only": 26,
+            "uninterrupted": 27,
+            "unsupported": 0,
+            "wait_strict": 29,
+            "wait_witnessed": 29,
+            "witnessed": 0
+          },
+          "matched": {
+            "strict": {
+              "both": 26,
+              "loss": 3
+            },
+            "witnessed": {
+              "loss": 29
+            }
+          },
+          "n": 29,
+          "stages": {
+            "carry": 2,
+            "no_confirmed_grasp": 27
+          }
+        },
+        "wrong_bin": {
+          "actions": {
+            "retry": 36
+          },
+          "by_start": {
+            "wrong_bin": 36
+          },
+          "counts": {
+            "b_carry": 36,
+            "contact": 35,
+            "exclusive": 18,
+            "first_carry": 36,
+            "held_560": 18,
+            "held_840": 18,
+            "low_impact": 18,
+            "strict": 18,
+            "strict_only": 0,
+            "uninterrupted": 0,
+            "unsupported": 0,
+            "wait_strict": 0,
+            "wait_witnessed": 0,
+            "witnessed": 18
+          },
+          "matched": {
+            "strict": {
+              "gain": 18,
+              "neither": 18
+            },
+            "witnessed": {
+              "gain": 18,
+              "neither": 18
+            }
+          },
+          "n": 36,
+          "stages": {
+            "carry": 18,
+            "grasp_only": 13,
+            "no_confirmed_grasp": 5
+          }
+        }
+      },
+      "stopped": 0,
+      "strict_without_witness": {
+        "actions": {
+          "retry": 26
+        },
+        "by_start": {
+          "ready": 26
+        },
+        "counts": {
+          "b_carry": 26,
+          "contact": 0,
+          "exclusive": 26,
+          "first_carry": 26,
+          "held_560": 26,
+          "held_840": 26,
+          "low_impact": 26,
+          "strict": 26,
+          "strict_only": 26,
+          "uninterrupted": 26,
+          "unsupported": 0,
+          "wait_strict": 26,
+          "wait_witnessed": 26,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "both": 26
+          },
+          "witnessed": {
+            "loss": 26
+          }
+        },
+        "n": 26,
+        "stages": {
+          "no_confirmed_grasp": 26
+        }
+      }
+    },
+    "main": {
+      "complete": {
+        "actions": {
+          "retry": 86,
+          "wait": 89
+        },
+        "by_start": {
+          "ready": 86,
+          "unconfirmed": 4,
+          "wrong_bin": 85
+        },
+        "counts": {
+          "b_carry": 174,
+          "contact": 52,
+          "exclusive": 117,
+          "first_carry": 175,
+          "held_560": 119,
+          "held_840": 119,
+          "low_impact": 118,
+          "strict": 118,
+          "strict_only": 33,
+          "uninterrupted": 85,
+          "unsupported": 0,
+          "wait_strict": 88,
+          "wait_witnessed": 88,
+          "witnessed": 85
+        },
+        "matched": {
+          "strict": {
+            "both": 85,
+            "gain": 33,
+            "loss": 3,
+            "neither": 54
+          },
+          "witnessed": {
+            "both": 52,
+            "gain": 33,
+            "loss": 36,
+            "neither": 54
+          }
+        },
+        "n": 175,
+        "stages": {
+          "carry": 37,
+          "grasp_only": 15,
+          "no_confirmed_grasp": 34,
+          "not_requested": 89
+        }
+      },
+      "n": 176,
+      "recovered_with_carry": 33,
+      "retained_uninterrupted": 33,
+      "retained_without_confirmed_carry": 33,
+      "retry": {
+        "actions": {
+          "retry": 86
+        },
+        "by_start": {
+          "ready": 36,
+          "unconfirmed": 1,
+          "wrong_bin": 49
+        },
+        "counts": {
+          "b_carry": 85,
+          "contact": 52,
+          "exclusive": 65,
+          "first_carry": 86,
+          "held_560": 67,
+          "held_840": 67,
+          "low_impact": 66,
+          "strict": 66,
+          "strict_only": 33,
+          "uninterrupted": 33,
+          "unsupported": 0,
+          "wait_strict": 36,
+          "wait_witnessed": 36,
+          "witnessed": 33
+        },
+        "matched": {
+          "strict": {
+            "both": 33,
+            "gain": 33,
+            "loss": 3,
+            "neither": 17
+          },
+          "witnessed": {
+            "gain": 33,
+            "loss": 36,
+            "neither": 17
+          }
+        },
+        "n": 86,
+        "stages": {
+          "carry": 37,
+          "grasp_only": 15,
+          "no_confirmed_grasp": 34
+        }
+      },
+      "retry_by_start": {
+        "ready": {
+          "actions": {
+            "retry": 36
+          },
+          "by_start": {
+            "ready": 36
+          },
+          "counts": {
+            "b_carry": 36,
+            "contact": 3,
+            "exclusive": 32,
+            "first_carry": 36,
+            "held_560": 33,
+            "held_840": 33,
+            "low_impact": 33,
+            "strict": 33,
+            "strict_only": 33,
+            "uninterrupted": 33,
+            "unsupported": 0,
+            "wait_strict": 36,
+            "wait_witnessed": 36,
+            "witnessed": 0
+          },
+          "matched": {
+            "strict": {
+              "both": 33,
+              "loss": 3
+            },
+            "witnessed": {
+              "loss": 36
+            }
+          },
+          "n": 36,
+          "stages": {
+            "carry": 3,
+            "no_confirmed_grasp": 33
+          }
+        },
+        "unconfirmed": {
+          "actions": {
+            "retry": 1
+          },
+          "by_start": {
+            "unconfirmed": 1
+          },
+          "counts": {
+            "b_carry": 0,
+            "contact": 1,
+            "exclusive": 0,
+            "first_carry": 1,
+            "held_560": 1,
+            "held_840": 1,
+            "low_impact": 0,
+            "strict": 0,
+            "strict_only": 0,
+            "uninterrupted": 0,
+            "unsupported": 0,
+            "wait_strict": 0,
+            "wait_witnessed": 0,
+            "witnessed": 0
+          },
+          "matched": {
+            "strict": {
+              "neither": 1
+            },
+            "witnessed": {
+              "neither": 1
+            }
+          },
+          "n": 1,
+          "stages": {
+            "carry": 1
+          }
+        },
+        "wrong_bin": {
+          "actions": {
+            "retry": 49
+          },
+          "by_start": {
+            "wrong_bin": 49
+          },
+          "counts": {
+            "b_carry": 49,
+            "contact": 48,
+            "exclusive": 33,
+            "first_carry": 49,
+            "held_560": 33,
+            "held_840": 33,
+            "low_impact": 33,
+            "strict": 33,
+            "strict_only": 0,
+            "uninterrupted": 0,
+            "unsupported": 0,
+            "wait_strict": 0,
+            "wait_witnessed": 0,
+            "witnessed": 33
+          },
+          "matched": {
+            "strict": {
+              "gain": 33,
+              "neither": 16
+            },
+            "witnessed": {
+              "gain": 33,
+              "neither": 16
+            }
+          },
+          "n": 49,
+          "stages": {
+            "carry": 33,
+            "grasp_only": 15,
+            "no_confirmed_grasp": 1
+          }
+        }
+      },
+      "stopped": 1,
+      "strict_without_witness": {
+        "actions": {
+          "retry": 33
+        },
+        "by_start": {
+          "ready": 33
+        },
+        "counts": {
+          "b_carry": 33,
+          "contact": 0,
+          "exclusive": 32,
+          "first_carry": 33,
+          "held_560": 33,
+          "held_840": 33,
+          "low_impact": 33,
+          "strict": 33,
+          "strict_only": 33,
+          "uninterrupted": 33,
+          "unsupported": 0,
+          "wait_strict": 33,
+          "wait_witnessed": 33,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "both": 33
+          },
+          "witnessed": {
+            "loss": 33
+          }
+        },
+        "n": 33,
+        "stages": {
+          "no_confirmed_grasp": 33
+        }
+      }
+    },
+    "study": {
+      "complete": {
+        "actions": {
+          "retry": 74,
+          "wait": 81
+        },
+        "by_start": {
+          "ready": 78,
+          "wrong_bin": 77
+        },
+        "counts": {
+          "b_carry": 155,
+          "contact": 44,
+          "exclusive": 105,
+          "first_carry": 155,
+          "held_560": 107,
+          "held_840": 106,
+          "low_impact": 105,
+          "strict": 105,
+          "strict_only": 28,
+          "uninterrupted": 77,
+          "unsupported": 0,
+          "wait_strict": 77,
+          "wait_witnessed": 77,
+          "witnessed": 77
+        },
+        "matched": {
+          "strict": {
+            "both": 75,
+            "gain": 30,
+            "loss": 2,
+            "neither": 48
+          },
+          "witnessed": {
+            "both": 47,
+            "gain": 30,
+            "loss": 30,
+            "neither": 48
+          }
+        },
+        "n": 155,
+        "stages": {
+          "carry": 31,
+          "grasp_only": 13,
+          "no_confirmed_grasp": 30,
+          "not_requested": 81
+        }
+      },
+      "n": 156,
+      "recovered_with_carry": 30,
+      "retained_uninterrupted": 28,
+      "retained_without_confirmed_carry": 28,
+      "retry": {
+        "actions": {
+          "retry": 74
+        },
+        "by_start": {
+          "ready": 30,
+          "wrong_bin": 44
+        },
+        "counts": {
+          "b_carry": 74,
+          "contact": 44,
+          "exclusive": 58,
+          "first_carry": 74,
+          "held_560": 59,
+          "held_840": 59,
+          "low_impact": 58,
+          "strict": 58,
+          "strict_only": 28,
+          "uninterrupted": 29,
+          "unsupported": 0,
+          "wait_strict": 30,
+          "wait_witnessed": 30,
+          "witnessed": 30
+        },
+        "matched": {
+          "strict": {
+            "both": 28,
+            "gain": 30,
+            "loss": 2,
+            "neither": 14
+          },
+          "witnessed": {
+            "gain": 30,
+            "loss": 30,
+            "neither": 14
+          }
+        },
+        "n": 74,
+        "stages": {
+          "carry": 31,
+          "grasp_only": 13,
+          "no_confirmed_grasp": 30
+        }
+      },
+      "retry_by_start": {
+        "ready": {
+          "actions": {
+            "retry": 30
+          },
+          "by_start": {
+            "ready": 30
+          },
+          "counts": {
+            "b_carry": 30,
+            "contact": 1,
+            "exclusive": 28,
+            "first_carry": 30,
+            "held_560": 29,
+            "held_840": 29,
+            "low_impact": 28,
+            "strict": 28,
+            "strict_only": 28,
+            "uninterrupted": 29,
+            "unsupported": 0,
+            "wait_strict": 30,
+            "wait_witnessed": 30,
+            "witnessed": 0
+          },
+          "matched": {
+            "strict": {
+              "both": 28,
+              "loss": 2
+            },
+            "witnessed": {
+              "loss": 30
+            }
+          },
+          "n": 30,
+          "stages": {
+            "carry": 1,
+            "no_confirmed_grasp": 29
+          }
+        },
+        "wrong_bin": {
+          "actions": {
+            "retry": 44
+          },
+          "by_start": {
+            "wrong_bin": 44
+          },
+          "counts": {
+            "b_carry": 44,
+            "contact": 43,
+            "exclusive": 30,
+            "first_carry": 44,
+            "held_560": 30,
+            "held_840": 30,
+            "low_impact": 30,
+            "strict": 30,
+            "strict_only": 0,
+            "uninterrupted": 0,
+            "unsupported": 0,
+            "wait_strict": 0,
+            "wait_witnessed": 0,
+            "witnessed": 30
+          },
+          "matched": {
+            "strict": {
+              "gain": 30,
+              "neither": 14
+            },
+            "witnessed": {
+              "gain": 30,
+              "neither": 14
+            }
+          },
+          "n": 44,
+          "stages": {
+            "carry": 30,
+            "grasp_only": 13,
+            "no_confirmed_grasp": 1
+          }
+        }
+      },
+      "stopped": 1,
+      "strict_without_witness": {
+        "actions": {
+          "retry": 28
+        },
+        "by_start": {
+          "ready": 28
+        },
+        "counts": {
+          "b_carry": 28,
+          "contact": 0,
+          "exclusive": 28,
+          "first_carry": 28,
+          "held_560": 28,
+          "held_840": 28,
+          "low_impact": 28,
+          "strict": 28,
+          "strict_only": 28,
+          "uninterrupted": 28,
+          "unsupported": 0,
+          "wait_strict": 28,
+          "wait_witnessed": 28,
+          "witnessed": 0
+        },
+        "matched": {
+          "strict": {
+            "both": 28
+          },
+          "witnessed": {
+            "loss": 28
+          }
+        },
+        "n": 28,
+        "stages": {
+          "no_confirmed_grasp": 28
+        }
+      }
+    }
+  },
+  "controls": "dd4d71703f80be5137e066932a28ad1126aff53a20259fab31fcfd87007e8260",
+  "exchange": "4bb6518bbbf09d7e49f5e9e3ecddd4039b3d92723be371686b5899d6daaff01d",
+  "new_model_calls": 0,
+  "new_trials": 0,
+  "primary": "192ebe31dd9246671ab3f07bf6e99adb84945b110761a3f3da92b89d8d72ea95",
+  "schema": "rua-retry-event-card-v1",
+  "trace": "c195993f54933587fb19f392130ba6cb21f2e4bcb165cea0ec930776c78343db"
+}

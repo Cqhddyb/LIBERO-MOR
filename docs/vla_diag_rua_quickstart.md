@@ -18,7 +18,13 @@ python -B -I -S scripts/vla_diag_rua_tabletop_audit.py controls --verify experim
 
 **[Compare two real supervisors / 两个真实上层的配对诊断卡](../experiments/shared/codex-330-rua-tabletop-paired-peers/README.md)**: 2B → 8B strict finishes rose from 4 to 9 of 16. Both passed only 1/6 required same-instruction switches, on different pairs. The 8B supervisor reported the wooden tray on every location call. Four resets, one object pair, not a transfer score.
 
-**[Four-table transfer / 跨物体扩测与整板复核](../experiments/shared/codex-332-rua-tabletop-transfer/README.md)**: 44 ordered object pairs, 160 resets, 640 positions per participant. Block reports verify delivery and timing only. Only 10 object pairs contribute to the 57 strict required switches. Keep the transfer panel separate from the single-pair pilots.
+**真实上层迁移评测 / Four-table transfer**: run `python -B -I -S scripts/vla_diag_rua_retry_trace.py` to verify all three reports below. Add `--position 5 7 449` to inspect a recovery, a retained success and an abstention. These are three views of the **same** Qwen3-VL-8B-Instruct run, not separate trials.
+
+| Question | Evidence |
+|---|---|
+| 最终完成了吗？ | [332: 422/640 strict](../experiments/shared/codex-332-rua-tabletop-transfer/README.md#full-qwen3-vl-8b-instruct-result--4040-blocks), 39/57 necessary same-instruction switches passed on both sides. 160 resets, 44 ordered object pairs, only ten contribute to those switches. |
+| 重试分给谁有影响吗？ | [361: exchange first choices](../experiments/shared/codex-361-rua-return-exchange/README.md). With B supplied as requested, exchanging choices within pairs changes strict finishes from 422 to 331. Offline lookup, not another policy run. |
+| 重试真的救回任务了吗？ | [365: retry versus waiting](../experiments/shared/codex-365-rua-retry-witness/README.md). With B fixed to the **executed** destination, 116 retries rescued wrong placements, 120 retained existing successes, nine lost successes and 65 failed either way. |
 
 [Verify a real 2B supervisor](../experiments/shared/codex-329-rua-tabletop-small-peer/README.md). It finished 4/16 positions. In all four, both first answers were wrong but comparing them gave the right action. The receipt reader distinguishes that pattern from two correct answers.
 
