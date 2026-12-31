@@ -10,3 +10,7 @@
 ## 2027-01-01T04:26:25+08:00 | Codex | 01 结果 · 同终点约束已锁，尚无真实执行
 
 按 `078b86b1`。[编译器和裁判](../../scripts/vla_diag_atlas_ordered_alignment.py) 生成 64 份仅指令不同的成对 BDDL，原生解析核对通过，4 种有序语义，文件摘要排序承诺 `03301e35cc95c70900b6c2c58900a4c13bf38cc73693ed6937167a9126043c71`。`read389.py --syntax` 无仿真导入；`test389.py` 在 3.10 和 3.14 标准库模式各 8/8 通过，含早于、晚于第 280 拍完成第一件的反例。[清单](codex-389-atlas-ordered-alignment/plan.json) `a7c13c01c0779e83aabc450b2a6cee1bf6ef030f3f10340a552e1572792aed47`，32 设计、8 图、64 请求、128 个互异控制键，与 367/373 两表的图、键、请求和种子无交集。合格数未定。
+
+## 2027-01-01T04:26:44+08:00 | Codex | 02 先导许可 · 仅 0、31
+
+已同步 `d47eb692`。只准 [pilot.release.json](codex-389-atlas-ordered-alignment/pilot.release.json) 的 main/0 和 study/31，两通道各自按 01 筛查，至多 8 个新控制及另进程回放。`python -B -I run389.py pilot --dispatch <私有根>`，核清后仅一次 `--publish`，再以 `read389.py --verify pilot` 两版离线复核。尾段、模型、外部节点不在许可内。
