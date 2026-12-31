@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT))
 spec = importlib.util.spec_from_file_location("preflight354", ROOT / "preflight.py")
 preflight = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
