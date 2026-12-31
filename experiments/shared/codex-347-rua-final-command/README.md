@@ -51,3 +51,30 @@ python -B -I -S scripts/vla_diag_rua_final_command.py --text \
 ```
 
 This does not apply to a new skill, changed camera or response protocol, a larger transfer set, or an open controller replanning during the final block. Record and verify a new matched control bank in those cases. Neither extra inference time nor additional deployment performance can be inferred.
+
+## Which branches changed? A post-hoc check
+
+[All eight pairs, 32 participant positions and contact counts](branches.json) · [Reader](trace347.py) · [Independent check](check_trace347.py)
+
+Each string shows four strict outcomes at the **requested** destination for the second object. Read left to right: wait after a good delivery, retry after a good delivery, wait after a wrong delivery, retry after a wrong delivery. Only `1001` makes the feedback switch necessary. This table checks *available* behavior; the individual participant rows instead preserve the actual destination, even if wrong.
+
+| Reset | Request | Continuous | 255 levels | 15 levels |
+|---:|---|---|---|---|
+| 0 | ap-br | 1000 | 1000 | 1001 |
+| 0 | ar-bp | 1001 | 1101 | 1101 |
+| 1 | ap-br | 1000 | 1000 | 1001 |
+| 1 | ar-bp | 1001 | 1101 | 1101 |
+| 2 | ap-br | 1001 | 1001 | 1001 |
+| 2 | ar-bp | 1001 | 1001 | 1001 |
+| 3 | ap-br | 1001 | 1000 | 0000 |
+| 3 | ar-bp | 1001 | 1001 | 0000 |
+
+**Two opposite changes remove a question from the test.** At 255 levels, retrying even an already correct first delivery now works in two cases (`1001` → `1101`). One of these, reset 1 / `ar-bp`, was 8B's original pass. It no longer requires the participant to distinguish the two initial deliveries. In the third case retrying a wrong delivery no longer works (`1001` → `1000`); there is no successful solution for that start among the two measured branches to the requested second destination. Do not label all three as worsening control.
+
+**The two actual lost finishes at 15 levels** were different. In both the supervisor had selected the correct first decision and mug route. The bowl predicate still held for 10/10 final samples. The mug predicate fell from 10/10 to 0/10; samples with no finger contact anywhere also fell from 10/10 to 0/10. These measurements do not say which contact caused the miss or whether replanning could fix it. At this reset both goals have `0000` at 15 levels. With these fixed skills there is no measured strict finish at the requested mug destination, even with the right switch.
+
+```sh
+D=experiments/shared/codex-347-rua-final-command
+python -B -I -S "$D/trace347.py"
+python -B -I -S "$D/check_trace347.py"
+```
