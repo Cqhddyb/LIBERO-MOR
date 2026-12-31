@@ -7,6 +7,8 @@ uses fixed coding replies and a non-actuating two-endpoint sink. It is not a sco
 
 **[单主臂实测 / One arm, two fingers](../experiments/shared/codex-363-rua-single-arm-settling/README.md)**：正式 ASPIRE Worker + 固定程序 + MuJoCo 伺服台。一个预定控制拍实际占用了 11 拍；另一例工具返回 OK 时指端仍差 32.55 mm。单列计划拍、实际拍、工具返回、夹爪到位和任务裁判，不把它们相互替代。这不是 LIBERO 抓放成绩。
 
+**[Audit your own actuator log](../experiments/shared/codex-364-rua-motion-audit/README.md)**: `python -B -I -S scripts/vla_diag_rua_motion_audit.py --input segment.json`. Compare planned, written and measured absolute positions. Use `--example fingers` to see the input or `--published` to recount all four probes. No GPU or simulator needed.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the
