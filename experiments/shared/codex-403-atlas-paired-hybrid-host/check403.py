@@ -10,6 +10,8 @@ sys.path.insert(0,str(HERE.parents[2]/'scripts'))
 import vla_diag_pair_host as h
 
 PINS = {
+    'others': ('46387cfac814c40ff1abc6df50d4410d190858d9c1a7fba1b3017db072550ede',
+               '32f8284c739b215c771c6ee8ceaa8f2dc1111d85718aa4b1cd29e01271718b8d'),
     'pilot': ('0e8287b22194b68f17f2beb919c6affdfd7333b88b0efda5e1e1a89afd4fd361',
               'ca94c868f5d7f7e5fd59e3c3d93f213551012b8e0a283f9d38b2943e1b082f32'),
 }
