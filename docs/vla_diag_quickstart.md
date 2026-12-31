@@ -2,6 +2,8 @@
 
 This is a **local self-check**, not a leaderboard submission. It uses the frozen [Core-v1 manifest](../experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json), physical evaluator and scoring rules. You do not need to edit the repository's model registry. The adapter path is separate from the historical paper runs and the older LIBERO-MOR v1 CLI. Pace, tool-agent tracks and training interventions are **not** run here.
 
+**Does the same initial slot work across several conditions?** Run `python -B -I scripts/vla_diag_core_overlap.py --out "$MY_COMPLETED_CORE_DIR" --text` after a complete self-check. [The worked examples](../experiments/shared/codex-344-core-overlap/README.md) show a task where every pair of conditions has a successful slot in common, but all three never do. These are separate runs, not simultaneous disturbances.
+
 For **the same task and start under displacement, timing pressure or both**, [recount the ten native policies and the separate pose agent](../experiments/shared/codex-342-pace-displacement/README.md). Compare the four outcomes before interpreting a small overall change. The guide includes a keyed reader for new verified Stage 7 submissions and distinguishes task breadth from passing every start.
 
 To **compare completion, coverage, retention and time** on verified native placement logs, [recount the 1,494-request matched panel](../experiments/shared/codex-278-atlas-outcome-coverage/README.md). Use `--goals` to inspect each concrete goal and surface. The two archived policies each finish 22 of 30 single-object goals at least once, but 10 and zero respectively have a finish on every tested surface. This is a separate clean Atlas comparison, not Core or live Pace.
