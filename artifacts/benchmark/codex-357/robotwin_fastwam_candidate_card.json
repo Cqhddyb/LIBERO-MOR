@@ -1,0 +1,251 @@
+{
+  "admission": {
+    "candidate_score_eligible": false,
+    "main_denominator_included": false,
+    "model_scores": 0,
+    "native_vla_leaderboard": false,
+    "official_score_imported": false,
+    "physical_trials": 0,
+    "reason": "one clean RoboTwin extension episode; no perturbation battery or multi-task WAM release",
+    "sealed_holdout_touched": false
+  },
+  "card": {
+    "by_condition": {
+      "clean::demo_clean": {
+        "episodes": 1,
+        "relaxed": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "status_counts": {
+          "NC": 0,
+          "invalid": 0,
+          "not_run": 0,
+          "scored": 1
+        },
+        "strict": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "strict20": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        },
+        "weak_success": {
+          "denominator": 1,
+          "numerator": 1,
+          "rate": 1.0
+        }
+      }
+    },
+    "card_sha256": "5a46cb7fc51bd69702ac5129d32eabc00633c4fe45d885de1947b38c3deaaae0",
+    "coverage": {
+      "episodes": 1,
+      "manifest_task_coverage": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "manifest_tasks": 1,
+      "scored_episodes": 1,
+      "unique_suites": 1,
+      "unique_tasks": 1
+    },
+    "event_eligibility": {
+      "drop": [],
+      "first_grasp": [],
+      "recovery": [],
+      "regrasp": [],
+      "release": [],
+      "route": [],
+      "terminal_hold": [
+        "robotwin2::fastwam::lift_pot::demo_clean::seed0"
+      ],
+      "transport": []
+    },
+    "evidence": {
+      "cpu_no_render_replay": "codex-106",
+      "independent_checker": "codex-052",
+      "main_benchmark_admission": false,
+      "not_a_new_trial": true,
+      "replay_projection_match": true,
+      "training_exposure_ledger": "absent; seen_status remains unknown"
+    },
+    "identity": {
+      "backend": "robotwin-wam",
+      "candidate_extension_only": true,
+      "main_denominator_included": false,
+      "model": "FastWAM",
+      "native_vla_leaderboard": false,
+      "official_aspire_score_claimed": false,
+      "run_id": "codex-052-canonical-expert-check-plus-codex-106-replay",
+      "sealed_holdout_touched": false
+    },
+    "ood": {
+      "all": {},
+      "by_axis": {}
+    },
+    "outcomes": {
+      "relaxed": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "strict": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "strict20": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "weak_success": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      }
+    },
+    "process_events": {
+      "drop": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "first_grasp": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "first_grasp_given_route": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "recovery": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "regrasp": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "release": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "release_given_transport": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "route": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "terminal_hold": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "terminal_hold_given_release": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "transport": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      },
+      "transport_given_first_grasp": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate": null
+      }
+    },
+    "protocol": "vla-diag-full-process-card-v1",
+    "schema_version": "vla-diag-full-process-card-v1",
+    "source_artifacts": [
+      {
+        "path": "experiments\\shared\\codex-052-robotwin-fastwam-independent-check\\provenance_receipt.json",
+        "sha256": "7d0db890b9aa5a19d73ae4d3f9a965e1e29fc98cb19c9a8964ac6e57c6f5c9b9"
+      },
+      {
+        "path": "experiments\\shared\\codex-052-robotwin-fastwam-independent-check\\trace_lift_pot_seed0_expertcheck_20261226.json",
+        "sha256": "b711fc43dc7162f04b989285f32da453d3f3bfd65112eecbd929ecd3d865c567"
+      },
+      {
+        "path": "experiments\\shared\\codex-106-robotwin-fastwam-replay\\receipt.json",
+        "sha256": "91033b638b9267dd71e34ee7382ea9dedc61de67c64333b07feb1652f3099fa3"
+      }
+    ],
+    "status_counts": {
+      "NC": 0,
+      "invalid": 0,
+      "not_run": 0,
+      "scored": 1
+    },
+    "timing": {
+      "available_episodes": 0,
+      "episodes": 1,
+      "p50_latency_ms": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "p95_latency_ms": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "policy_wait_s": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "rtf": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "sim_s": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "wall_s": {
+        "count": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "protocol": "vla-diag-robotwin-candidate-card-v1",
+  "source_audit": {
+    "codex052_provenance_sha256": "7d0db890b9aa5a19d73ae4d3f9a965e1e29fc98cb19c9a8964ac6e57c6f5c9b9",
+    "codex052_trace_sha256": "b711fc43dc7162f04b989285f32da453d3f3bfd65112eecbd929ecd3d865c567",
+    "codex106_archive_sha256": "3c7a5e352cd84933bccfd3d93aef61508cfb4594041873e32a896779cf2c6a3a",
+    "codex106_replay_receipt_sha256": "91033b638b9267dd71e34ee7382ea9dedc61de67c64333b07feb1652f3099fa3",
+    "matched_physical_checks": 8058,
+    "replay_actions_sha256": "a7602f07a1bf64a7d644acbfa16dca08023bddaf5f47eff14d902abd3668e38c",
+    "replay_geometry_sha256": "0980fc82cde5dbed5fa2e2bd22ce4cb64251a3ea88104022ce6073c12687a7cf",
+    "strict20_hold_frames": 20,
+    "terminal_hold_first_physical_frame": 8039
+  },
+  "status": "candidate_extension_card"
+}

@@ -1,0 +1,21 @@
+{
+  "protocol": "vla-diag-rua-349c-physical-pilot-v1",
+  "source": "codex-349-rua-concurrent-host/transfer-screen.json",
+  "selected_candidates": [0, 9, 22],
+  "fitted_libraries": ["bank1_butter", "bank2_chocolate_pudding"],
+  "host_modes": ["serial", "concurrent_3host"],
+  "planned_cells": 24,
+  "runtime": {
+    "rate_hz": 20,
+    "max_ticks": 280,
+    "wall_budget_ms": 120000,
+    "one_capture_shared_packet": true,
+    "instance_source_stamp": true,
+    "independent_replay_required": true,
+    "unknown_execution_policy": "preserve_and_do_not_retry"
+  },
+  "physical_trials": 0,
+  "simulation_issued": false,
+  "scores_eligible": false,
+  "sealed_holdout_touched": false
+}

@@ -1,0 +1,12 @@
+{
+  "protocol": "vla-diag-robotwin-candidate-card-v1",
+  "experiment": "codex-357-robotwin-candidate-card",
+  "status": "candidate_extension_card",
+  "candidate_score_eligible": false,
+  "main_denominator_included": false,
+  "physical_trials": 0,
+  "model_scores": 0,
+  "official_score_imported": false,
+  "sealed_holdout_touched": false,
+  "source_experiments": ["codex-052", "codex-106", "codex-041"]
+}

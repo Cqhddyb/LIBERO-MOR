@@ -1,0 +1,19 @@
+# Codex 360 · Close the Direct/Hybrid admission gaps and check the real camera evidence
+
+## Before regression and recount · 2026-12-31
+
+The 359 real-worker packet test made the distinction between an observation and a camera request concrete. Review of 358 also found that two absent pair fields could compare equal, camera hits could be inflated and frame identities recycled, and ticks were not tied to the lifecycle cost. Tighten the existing gate **in place**, without regrading any score. Preserve the original example, non-score status, withheld tasks and the 352/356 execution prohibition. Check that missing/invalid metadata, stale views, duplicated handoff IDs, terminal contradictions, overdrawn clocks and wrong widths fail. Keep actual unknown attempts visible, never imply retries. Document which checks are accounting identities rather than sensor attestation.
+
+Before spending any trial, use the existing, already published evidence rather than running a duplicate camera test. Bind the original readers and transfer receipts at the current tree for 150 (eight matched live deadline pairs), 247 (16 matched distinct-publication pairs), and 349 (three host pairs). Re-run their integrity gates, independently tabulate outcomes by admission stage, and report the **range** of strict physical differences still possible when motions were truncated. Count scheduled, fully observed and reportable cases separately. Do not impute physical outcomes, treat a late declaration as a negative answer, estimate a speed gain from unequal workloads, or pool these panels. Include the new 359 wire recount as its own nonphysical scope. A single offline command should reject changed input, expose the limits of the checks, and require no simulator or model. No inspection of active transfer results, new inference, GPU, or change to the plan, scoring rules, denominators or sealed split.
+
+## 01 · Gate correction and Windows archive portability
+
+- Tightened the existing 358 reader. The unmodified four-tick example passes; all 17 tests pass, including missing-on-both-sides, stale identity, grant reuse, phantom lifecycle credit, terminal contradiction and loss of action channels. The normalized trace is still score-free; exact cost alignment by attempt and genuine physical sensor provenance require host instrumentation.
+- Original 247 preflight initially rejected the local 147 `pilot.json`. Confirmed that the registered SHA-256 matches the Git blob, and only the final CRLF on Windows differed. Normalize only a terminal CRLF of `.json` to LF in the reader, never binary archives; no source ledger or expected digest was changed. The original 247 transfer check and 9/9 tests now pass. Original 256 projection + independent enumeration and both 349 validators also passed. 256 already implements the scheduled bounds; reuse and cross-check it rather than invent a competing outcome metric.
+
+## 02 · Rebuild existing host evidence with one command
+
+[Audit guide](codex-360-rua-fairness-audit/README.md) · [Report](codex-360-rua-fairness-audit/report.json)
+
+- Pinned inputs `f2084b3ac2f1c43b760d3e7bb9c06f166f6c1df084fab15955ce3e9e50202add`. Original 150 via 256 source projection and independent reader, 247 transfer, 349 host readers and 359 recount pass. Five new negative and accounting checks pass. No additional trials or model calls.
+- At the measured 14-second limit, four late answers had 0.437–1.307 s left after motion; all eight cached answers had 5.238–8.011 s. On six identical workloads, shared minus repeated service sums: camera −28.851 s, model round-trip +4.109 s, residual −0.040 s, elapsed −24.782 s. Physical labels agree on the six; the other two are censored on one side. Net physical change is bounded at 0–2 of eight, not the six extra timely replies. All panels stay separate.

@@ -1,0 +1,11 @@
+{
+  "protocol": "vla-diag-rua-349c-execution-gate-v1",
+  "experiment": "codex-356-rua-execution-gate",
+  "status": "ledger_only",
+  "planned_cells": 24,
+  "physical_trials": 0,
+  "simulation_issued": false,
+  "scores_eligible": false,
+  "sealed_holdout_touched": false,
+  "authorization_scope": "codex-356-rua-349c-physical-execution"
+}

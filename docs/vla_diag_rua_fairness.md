@@ -1,5 +1,30 @@
 # Hybrid control: compare like with like
 
+**Start with a CPU-only audit:** `python -B -I scripts/vla_diag_rua_fairness_audit.py`
+rebuilds the [live deadline, per-role camera, concurrent host, and official Worker evidence](../experiments/shared/codex-360-rua-fairness-audit/README.md).
+The [official ASPIRE IPC example](../experiments/shared/codex-359-rua-aspire-wire/README.md)
+uses fixed coding replies and a non-actuating two-endpoint sink. It is not a scored policy.
+
+**[单主臂实测 / One arm, two fingers](../experiments/shared/codex-363-rua-single-arm-settling/README.md)**：正式 ASPIRE Worker + 固定程序 + MuJoCo 伺服台。一个预定控制拍实际占用了 11 拍；另一例工具返回 OK 时指端仍差 32.55 mm。单列计划拍、实际拍、工具返回、夹爪到位和任务裁判，不把它们相互替代。这不是 LIBERO 抓放成绩。
+
+**[Audit your own actuator log](../experiments/shared/codex-364-rua-motion-audit/README.md)**: `python -B -I -S scripts/vla_diag_rua_motion_audit.py --input segment.json`. Compare planned, written and measured absolute positions. Use `--example fingers` to see the input or `--published` to recount all four probes. No GPU or simulator needed.
+
+## External Open-RUA Hybrid adapter gate
+
+For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the
+[Open-RUA Hybrid execution conformance gate](../experiments/shared/codex-358-open-rua-hybrid-conformance/README.md)
+before collecting physical RUA trials. It is the execution-facing complement
+to the older host checks: it requires one fresh camera read shared by brain and
+cerebellum, continuous full-body actions, explicit brain→cerebellum delegation
+and cerebellum→brain hand-back, and an end-to-end acquisition + inference +
+dispatch clock. Playground `revise`/`repeat` and Exam append-only behavior are
+kept separate, and `unknown_execution` is terminal and non-scoreable.
+
+This gate is **not** an ASPIRE score and does not certify a model. The physical
+checker and CPU/no-render replay remain the admission gates. Direct versus
+Hybrid must still be issued as matched cells with the same task, initial state,
+permissions, schemas, revisions, camera policy and wall budget.
+
 [Reproduce all four-table controls or audit your pilot](../experiments/shared/codex-328-rua-tabletop-audit/README.md) · [Earlier transfer panel](../experiments/shared/codex-314-rua-live-report/README.md) · [How to run your own supervisor](vla_diag_rua_quickstart.md)
 
 **Compare questions separately from sessions.** In the [paired CPU pilots](../experiments/shared/codex-330-rua-tabletop-paired-peers/README.md), the first inputs matched throughout. Only 7/16 second requests had identical packets and tokens; six saw different images and three were 8B only. All 16 starts still count for completion. Check the distribution of reported bins and the overlap of two wrong readings with successful commands, not just aggregate location accuracy.

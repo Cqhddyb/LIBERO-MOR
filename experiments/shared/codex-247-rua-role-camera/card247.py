@@ -29,8 +29,14 @@ def pin(obj):
     return hashlib.sha256(encode(obj)).hexdigest()
 
 
-def read(path):
+def archive_bytes(path):
+    # Git may check out canonical one-line JSON as CRLF. Never normalize compressed bytes.
     data = path.read_bytes()
+    return data[:-2]+b'\n' if path.suffix=='.json' and data.endswith(b'\r\n') else data
+
+
+def read(path):
+    data = archive_bytes(path)
     if path.suffix=='.gz':
         data = gzip.decompress(data)
     value = json.loads(data)
@@ -40,7 +46,7 @@ def read(path):
 
 def roster():
     for file, digest in ARCHIVES.items():
-        need(hashlib.sha256((REF/file).read_bytes()).hexdigest()==digest,'changed reference archive')
+        need(hashlib.sha256(archive_bytes(REF/file)).hexdigest()==digest,'changed reference archive')
     ref = [read(REF/'pilot.json'),*read(REF/'pairs.json.gz')]
     need(len(ref)==20,'wrong route count')
     entries = []

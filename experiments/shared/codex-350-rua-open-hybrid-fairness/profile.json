@@ -1,0 +1,40 @@
+{
+  "protocol": "vla-diag-open-rua-hybrid-v1",
+  "revision": "c350001",
+  "tracks": [
+    "direct",
+    "delegated",
+    "hybrid_commit",
+    "hybrid_reclaim"
+  ],
+  "writers": ["brain", "cerebellum"],
+  "action_schema": {
+    "representation": "continuous_vector",
+    "dtype": "float32",
+    "dimension": 7,
+    "low": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0],
+    "high": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    "frame": "eef_local_gripper"
+  },
+  "observation_policy": {
+    "capture": "one_fresh_capture_per_tick",
+    "sharing": "same_immutable_packet_to_both_workers",
+    "instance_lineage": ["instance_id", "source_stamp.instance_id", "source_stamp.tick"],
+    "keys": ["front_rgb", "wrist_rgb", "proprio"]
+  },
+  "clock": {
+    "basis": "acquire+brain+cerebellum+dispatch",
+    "schedule": "serial",
+    "rate_hz": 20,
+    "block_ticks": 10,
+    "max_ticks": 280,
+    "wall_budget_ms": 120000
+  },
+  "unknown_execution": "preserve_and_do_not_retry",
+  "independent_scorer": "vla-diag-physical-check",
+  "score_boundary": {
+    "physical_trials": 0,
+    "model_scores": 0,
+    "official_aspire_score_claimed": false
+  }
+}

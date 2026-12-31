@@ -1,0 +1,10 @@
+{
+  "protocol": "vla-diag-rua-full-process-bridge-v1",
+  "experiment": "codex-355-rua-full-process-bridge",
+  "status": "contract_only",
+  "physical_trials": 0,
+  "model_scores": 0,
+  "official_score_claimed": false,
+  "native_vla_leaderboard": false,
+  "sealed_holdout_touched": false
+}

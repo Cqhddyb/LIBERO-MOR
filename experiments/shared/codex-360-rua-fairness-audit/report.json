@@ -1,0 +1,173 @@
+{
+  "concurrent_hosts_349": {
+    "common_ns": 3681037000,
+    "host_pairs": 3,
+    "indistinguishable": {
+      "parallel": {
+        "equal": {
+          "front": 0,
+          "instruction": 28,
+          "packet": 0,
+          "state": 84,
+          "wrist": 0
+        },
+        "pairs": 84
+      },
+      "serial": {
+        "equal": {
+          "front": 0,
+          "instruction": 28,
+          "packet": 0,
+          "state": 84,
+          "wrist": 0
+        },
+        "pairs": 84
+      }
+    },
+    "matched_states": 843,
+    "returns": {
+      "parallel": 63,
+      "serial": 63
+    }
+  },
+  "inputs": "f2084b3ac2f1c43b760d3e7bb9c06f166f6c1df084fab15955ce3e9e50202add",
+  "live_deadline_150_via_256": {
+    "accepted_repeat_then_cache": {
+      "01": 6,
+      "11": 2
+    },
+    "cache": {
+      "counts": {
+        "accepted": 8,
+        "control_expired": 0,
+        "false_done": 0,
+        "grants": 220,
+        "motion_complete": 8,
+        "physical_strict": 6,
+        "physical_unknown": 0,
+        "report_expired": 0,
+        "returns": 220,
+        "scheduled": 8,
+        "strict_called_failed": 5,
+        "strict_with_timely_done": 1,
+        "strict_without_accepted_answer": 0
+      },
+      "remaining_at_motion_end": {
+        "received": {
+          "n": 8,
+          "range_ns": [
+            5238257251,
+            8011353376
+          ]
+        },
+        "reply_expired": {
+          "n": 0,
+          "range_ns": null
+        }
+      }
+    },
+    "deadline_ns": 14000000000,
+    "newly_accepted": {
+      "missed_success": 4,
+      "true_done": 1,
+      "true_failed": 1
+    },
+    "physical_net_count_bounds": [
+      0,
+      2
+    ],
+    "repeat": {
+      "counts": {
+        "accepted": 2,
+        "control_expired": 2,
+        "false_done": 0,
+        "grants": 216,
+        "motion_complete": 6,
+        "physical_strict": 4,
+        "physical_unknown": 2,
+        "report_expired": 4,
+        "returns": 216,
+        "scheduled": 8,
+        "strict_called_failed": 1,
+        "strict_with_timely_done": 0,
+        "strict_without_accepted_answer": 3
+      },
+      "remaining_at_motion_end": {
+        "received": {
+          "n": 2,
+          "range_ns": [
+            3854101924,
+            4379365690
+          ]
+        },
+        "reply_expired": {
+          "n": 4,
+          "range_ns": [
+            437079957,
+            1307450851
+          ]
+        }
+      }
+    },
+    "same_work": {
+      "higher_call_wait": 5,
+      "lower_wall": 6,
+      "n": 6,
+      "strict_each": 4,
+      "sum_cache_minus_repeat": {
+        "call_ns": 4109454881,
+        "camera_ns": -28851254793,
+        "other_ns": -40016803,
+        "wall_ns": -24781816715
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "new_trials": 0,
+  "pooled_score": null,
+  "role_publication_247": {
+    "fanout": {
+      "captures": 928,
+      "published": 1856,
+      "requests": 3712,
+      "returns": 432,
+      "wait_ns": 47714966036,
+      "wall_ns": 74988827665
+    },
+    "faster": 16,
+    "median_wall_reduction_pct": 35.631233846393705,
+    "pairs": 16,
+    "separate": {
+      "captures": 1856,
+      "published": 1856,
+      "requests": 3712,
+      "returns": 432,
+      "wait_ns": 92015560261,
+      "wall_ns": 119406511999
+    }
+  },
+  "schema": "rua-fairness-audit-v1",
+  "scripted_worker_359": {
+    "archive_channels": 1554,
+    "archive_commands": 111,
+    "archive_feedback": 111,
+    "archive_gripper_values": 222,
+    "cache_hits": 3,
+    "captures": 11,
+    "counts": {
+      "action": 115,
+      "done": 2,
+      "finish": 1,
+      "give_up": 3,
+      "model.coding": 15,
+      "model.open": 6,
+      "policy.record": 21,
+      "read": 271,
+      "reset": 1
+    },
+    "model_score": null,
+    "physical_score": null,
+    "rgb_reads": 14,
+    "rpc": 435
+  }
+}

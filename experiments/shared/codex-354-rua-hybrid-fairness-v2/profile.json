@@ -1,0 +1,19 @@
+{
+  "experiment_id": "codex-354",
+  "protocol": "vla-diag-rua-benchmark-v2",
+  "revision": "c354001",
+  "status": "contract_only",
+  "physical_trials": 0,
+  "model_scores": 0,
+  "simulation_issued": false,
+  "sealed_holdout_touched": false,
+  "official_score_claimed": false,
+  "features": [
+    "continuous_full_body_action",
+    "one_capture_shared_packet",
+    "end_to_end_control_clock",
+    "external_policy_lifecycle",
+    "compatibility_nc_boundary",
+    "multi_instance_isolation"
+  ]
+}
