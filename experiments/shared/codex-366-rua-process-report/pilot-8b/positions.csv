@@ -1,0 +1,17 @@
+position,surface,start,ticks,stop_at,middle,stage,contact_a,held_560,b_route_correct,strict,low_impact,witnessed,wait_strict,matched,recovered_with_carry,retained_uninterrupted,control_ns,camera_ns,blocked_ns,sim_ns
+0,main,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,21826893444,2836257268,4368142846,42000000000
+1,main,wrong_bin,840,,wait,not_requested,0,0,1,0,0,0,,,,,21223810117,2620289970,3998450272,42000000000
+2,main,wrong_bin,840,,wait,not_requested,0,0,1,0,0,0,,,,,20969972261,2606522499,4338802502,42000000000
+3,main,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,21260073302,2770439662,4439714133,42000000000
+4,kitchen,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,23155024983,2817734818,4412480753,42000000000
+5,kitchen,wrong_bin,840,,retry,carry,1,1,1,1,1,1,0,gain,1,0,23169668754,2706248717,4319290301,42000000000
+6,kitchen,wrong_bin,840,,wait,not_requested,0,0,1,0,0,0,,,,,23072084144,2758264019,4538766144,42000000000
+7,kitchen,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,22937581907,2810473505,4416762825,42000000000
+8,living,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,21286307860,2586085938,3834972693,42000000000
+9,living,wrong_bin,840,,retry,carry,1,1,1,1,1,1,0,gain,1,0,21539358677,2626393160,3777609277,42000000000
+10,living,wrong_bin,840,,wait,not_requested,0,0,1,0,0,0,,,,,22360457108,2636371653,4890243516,42000000000
+11,living,ready,840,,retry,no_confirmed_grasp,0,1,1,0,0,0,1,loss,0,0,22812965246,2609828470,4445623771,42000000000
+12,study,ready,840,,wait,not_requested,0,1,1,1,1,1,,,,,21836772636,2520591500,4928632059,42000000000
+13,study,wrong_bin,840,,retry,carry,1,1,1,1,1,1,0,gain,1,0,21913113986,2511641067,4799200949,42000000000
+14,study,wrong_bin,840,,wait,not_requested,0,0,1,0,0,0,,,,,21848081148,2569502678,4195571928,42000000000
+15,study,ready,840,,retry,no_confirmed_grasp,0,1,1,0,0,0,1,loss,0,0,21954823467,2572106591,3851913031,42000000000

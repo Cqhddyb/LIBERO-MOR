@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**[打开一页 RUA 过程卡](../experiments/shared/codex-366-rua-process-report/transfer-8b/report.html)** · [用自己的四桌面上层账本生成同款报告](../experiments/shared/codex-366-rua-process-report/README.md) · [逐位置追查](../experiments/shared/codex-366-rua-process-report/transfer-8b/positions.csv)。`python -B -I -S scripts/vla_diag_rua_process_report.py --example transfer-8b --out my-report` 从原件生成 HTML、JSON 和 CSV。固定技能上层的结果只在本协议内比较；拥有连续动作写入权限的 Direct / Hybrid 走 [Open Control](vla_diag_rua_open_control.md)。
+
 **Open-RUA Hybrid / 先查接口再看成绩**：在仓库根目录用 Python 3.12（NumPy、Pillow）运行 `python -B -I scripts/vla_diag_rua_fairness_audit.py`，复核[读取权限、超时、交还及模型误报](../experiments/shared/codex-360-rua-fairness-audit/README.md)。[官方 ASPIRE Worker 实际 IPC](../experiments/shared/codex-359-rua-aspire-wire/README.md)使用固定回复和双端点动作，仅检验传输，不证明单臂控制或物理成功。新接入的 [044 Exam 收据与独立裁判如何生成诊断卡](../experiments/shared/codex-355-rua-full-process-bridge/README.md)另列，不能直接把 IPC 记录当作物理结果。
 
 **[物理完成与自主声明 / Check versus DONE](../experiments/shared/codex-343-rua-claim-gate/README.md)**：在 32 个相同条件上，2B 比 8B 少做成 3 次，却多拿到 8 次自主确认，因为它每次都报完成。分列实测完成、确认、误报和漏报。可用单文件标准库工具核对新结果。

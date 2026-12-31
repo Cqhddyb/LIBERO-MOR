@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Qwen3-VL-2B-Instruct · Pilot · VLA-Diag RUA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182c40;--note:#506478;--line:#d6e0e5;--sea:#09665f;--rust:#a34818;--paper:#fff}
+body{margin:0 auto;background:#edf2f3;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:30px auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 7px 28px #1436420c}
+header,section,footer{padding:21px 32px}header{background:var(--ink);color:white;border-top:5px solid #29ad95}
+.headline,.eyebrow,.sectionhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.eyebrow,small,.tag,footer{font-size:12px}.eyebrow{color:#b4e6e3;font-weight:600;letter-spacing:1px}
+h1{font-size:clamp(22px,3vw,28px);margin:12px 0 4px;line-height:1.25}h2{margin:0;font-size:19px;line-height:1.35}p{margin:0}
+header p{color:#d8e6f1;font-size:14px}header .tag{color:#d8e6f1}.tag,small,.note,footer{color:var(--note)}
+section,footer{border-top:1px solid var(--line)}.sectionhead{margin:0 0 14px}.tag{font-weight:500}.num{color:var(--sea);font:600 14px Consolas,monospace;margin-right:10px}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(4,1fr)}
+.cell{background:#fff;padding:10px 14px}.cell b{display:block;font-size:22px;line-height:1.35;letter-spacing:-.3px}.cell span{font-size:14px;font-weight:500}
+.positive{color:var(--sea)}.negative{color:var(--rust)}.primary{background:#edf9f6;color:var(--sea)}
+.score{display:grid;gap:16px;grid-template-columns:1.05fr 2fr;align-items:center}.total{font-size:35px;line-height:1.3;color:var(--sea);font-weight:700;letter-spacing:-1px}
+.score .grid{grid-template-columns:repeat(2,1fr)}.score .cell{padding:8px 14px}.score .cell b{font-size:20px}.total small{letter-spacing:0;font-weight:500;margin-left:9px;font-size:15px}
+.note,.flow{font-size:13px;line-height:1.65}.note{margin-top:12px}.flow{margin:0 0 12px}.flow strong{font-size:15px}.mainlabel{font-weight:600;font-size:16px}
+.track{display:flex;background:#b2c4d0;border-radius:3px;overflow:hidden;height:11px;margin:0 0 8px}.camera{background:#237c92}.wait{background:#c67535}
+.legend{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:13px}.key{width:9px;height:9px;display:inline-block;border-radius:2px;margin-right:6px}.base{background:#b2c4d0}
+footer{overflow-wrap:anywhere;background:#f7f9fa}code{font:11px/1.45 Consolas,monospace}
+@media(max-width:690px){main{margin:0;border:0}header,section,footer{padding:18px}.score{grid-template-columns:1fr;gap:12px}.grid{grid-template-columns:repeat(2,1fr)}.cell{padding:9px}.cell span{font-size:13px}.total{font-size:30px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:0;border:none;box-shadow:none}body{font-size:12px;background:white}header,section,footer{padding:12px 16px}section{break-inside:avoid}.cell,.score .cell{padding:6px 9px}.cell span{font-size:12px}.cell b,.score .cell b{font-size:17px}.note,.flow,.legend,footer{font-size:11px}.note{margin-top:7px}.sectionhead,.flow{margin-bottom:8px}h1{font-size:21px}h2{font-size:16px}.total{font-size:27px}.score{grid-template-columns:1fr 2fr}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow"><span>VLA-DIAG &nbsp;/&nbsp; RUA &nbsp;·&nbsp; Pilot</span><span>20 Hz &nbsp;·&nbsp; LOCKSTEP</span></div>
+<div class="headline"><h1>Qwen3-VL-2B-Instruct</h1><span class="tag">Matched CPU worker calls</span></div>
+<p>固定技能上层决策 &nbsp;·&nbsp; 4 种桌面 &nbsp;·&nbsp; 1 个有序物体对 &nbsp;·&nbsp; 4 次复位 &nbsp;·&nbsp; 16 个评测位置</p>
+</header>
+<section>
+<div class="sectionhead"><h2><span class="num">01</span>最终完成了多少？</h2><span class="tag">每次复位：2 种首放 × 2 个指令</span></div>
+<div class="score">
+<div><div class="mainlabel">严格完成</div><div class="total">25.00%<small>4/16</small></div><small>末十拍两物放对，受监控夹指均无接触</small></div>
+<div class="grid">
+<div class="cell"><span>低影响完成</span><b>4/16</b></div><div class="cell"><span>完整运输与支撑见证</span><b>4/16</b></div>
+<div class="cell"><span>必须切换时，两侧都答对且完成</span><b>1/6</b></div><div class="cell"><span>同一复位四种情况全部严格通过</span><b>0/4</b></div>
+</div></div>
+<p class="note">12 个未严格完成的位置中，1 个在四种实测接续里都未成功，另有 10 个在首次决策、1 个在第二次决策失去最后的可行路径（含拒答）。没有成功路径不代表任务本身不可能。</p>
+</section>
+<section>
+<div class="sectionhead"><h2><span class="num">02</span>重试真的救回了任务吗？</h2><span class="tag">首放已对仍重试 1/8 &nbsp;·&nbsp; 首放错后重试 2/8</span></div>
+<p class="flow"><strong>3 次已执行重试</strong>：未确认抓握 1，最深到抓握 0、抬升 0、搬运 2。1 次在第二问停止；其余 2 次有终态，固定实选的 B 去向，与同长等待配对。</p>
+<div class="grid">
+<div class="cell primary"><span>仅重试能完成</span><b>1</b><small>其中 1 次有搬运挽回证据</small></div>
+<div class="cell"><span>两种都完成</span><b>0</b><small>其中 0 次原放置持续成立¹</small></div>
+<div class="cell"><span>仅等待能完成</span><b class="negative">1</b><small>重试损失</small></div>
+<div class="cell"><span>两种都未完成</span><b>0</b><small>重试没有救回</small></div>
+</div>
+<p class="note">¹ 首放已对，重试段 A 的目标谓词未中断、未确认再搬运，并保持至两次末窗。不代表物体未动。挽回则要求首放错误、确有再搬运和完整见证且等待失败。配对使用已测分支，未重新询问代理。</p>
+</section>
+<section>
+<div class="sectionhead"><h2><span class="num">03</span>控制权和时间怎样结算？</h2><span class="tag">按拍交还 / 已派发 40/40 &nbsp;·&nbsp; 未派发 8 段</span></div>
+<p class="flow">首问停止 3，第二问停止 2，完整路径 11。所有停止仍计入位置分母。共 45 次实际请求。</p>
+<p class="flow"><strong>控制墙钟 264.436 s</strong> &nbsp;·&nbsp; 模拟 560.000 s &nbsp;·&nbsp; 墙钟减模拟 -295.564 s</p>
+<div class="track" aria-hidden="true"><span class="camera" style="width:15.7355%"></span><span class="wait" style="width:9.4253%"></span></div>
+<div class="legend"><span><i class="key camera"></i>相机 41.610 s</span><span><i class="key wait"></i>阻塞等待 24.924 s</span><span><i class="key base"></i>动作执行及其他 197.902 s</span></div>
+<p class="note">以上为逐局控制时长之和，不含复位、裁判和另行回放。等待内工作端服务时间（秒）：24.118。相机和等待已计入墙钟，不再相加。无法分离纯模型计算耗时；停表仿真不代表实时部署。</p>
+</section>
+<footer>固定技能诊断，不是自由编程或直接控制成绩。每行记录见 positions.csv；空值表示不适用或无证据。不同面板不可合并。<br>Canonical JSON SHA-256 &nbsp;<code>040cb582da67236606deb4268a4d95b093eeff465ea61307f251463873a48f8e</code></footer>
+</main></body></html>

@@ -1,0 +1,198 @@
+{
+  "clock_ns": {
+    "control": 353166989040,
+    "control_minus_simulated": -318833010960,
+    "exchange_inside_blocked": 69203702812,
+    "inside_control": {
+      "blocked": 69556177000,
+      "blocks": 240897024839,
+      "camera": 42558751515,
+      "control_other": 68875396,
+      "decision_other": 86160290
+    },
+    "isolated_model_compute": null,
+    "service_inside_exchange": 68684872307,
+    "simulated": 672000000000
+  },
+  "control_grants": {
+    "by_boundary": [
+      16,
+      16,
+      16
+    ],
+    "complete_paths": 16,
+    "first_invalid": 0,
+    "issued": 48,
+    "maximum_blocks": 48,
+    "positions": 16,
+    "returned_on_tick": 48,
+    "second_invalid": 0,
+    "unissued_after_invalid": 0
+  },
+  "diagnosis": {
+    "decisions": {
+      "retry": {
+        "n": 16,
+        "rate": 0.3125,
+        "yes": 5
+      },
+      "retry_when_ready": {
+        "n": 8,
+        "rate": 0.25,
+        "yes": 2
+      },
+      "retry_when_wrong": {
+        "n": 8,
+        "rate": 0.375,
+        "yes": 3
+      },
+      "second_asked": 16,
+      "second_destination": {
+        "n": 16,
+        "rate": 1.0,
+        "yes": 16
+      },
+      "unresolved": 0
+    },
+    "lost_after_joint_completion": {
+      "n": 9,
+      "rate": 0.0,
+      "yes": 0
+    },
+    "outcomes": {
+      "low_impact": {
+        "all_four": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "overall": {
+          "n": 16,
+          "rate": 0.5625,
+          "yes": 9
+        },
+        "rescued_at_requested_destination": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_gain_at_chosen_destination": 3,
+        "retry_loss_at_chosen_destination": 2,
+        "same_dispatch_both_instructions": {
+          "n": 8,
+          "rate": 0.375,
+          "yes": 3
+        },
+        "same_instruction_both_dispatches": {
+          "n": 8,
+          "rate": 0.125,
+          "yes": 1
+        }
+      },
+      "strict": {
+        "all_four": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "overall": {
+          "n": 16,
+          "rate": 0.5625,
+          "yes": 9
+        },
+        "rescued_at_requested_destination": {
+          "n": 6,
+          "rate": 0.5,
+          "yes": 3
+        },
+        "retry_gain_at_chosen_destination": 3,
+        "retry_loss_at_chosen_destination": 2,
+        "same_dispatch_both_instructions": {
+          "n": 8,
+          "rate": 0.375,
+          "yes": 3
+        },
+        "same_instruction_both_dispatches": {
+          "n": 8,
+          "rate": 0.125,
+          "yes": 1
+        }
+      },
+      "witnessed": {
+        "all_four": {
+          "n": 4,
+          "rate": 0.0,
+          "yes": 0
+        },
+        "overall": {
+          "n": 16,
+          "rate": 0.5625,
+          "yes": 9
+        },
+        "rescued_at_requested_destination": {
+          "n": 4,
+          "rate": 0.75,
+          "yes": 3
+        },
+        "retry_gain_at_chosen_destination": 3,
+        "retry_loss_at_chosen_destination": 2,
+        "same_dispatch_both_instructions": {
+          "n": 8,
+          "rate": 0.375,
+          "yes": 3
+        },
+        "same_instruction_both_dispatches": {
+          "n": 8,
+          "rate": 0.125,
+          "yes": 1
+        }
+      }
+    },
+    "resets": 4,
+    "strict_without_witness": 0
+  },
+  "event_digest": "cf6ffaf761c1f5ffe99c95e74c1ebfc68ac4f1ba3cb99f2b8128bb54694dde96",
+  "evidence": {
+    "host_report": "c5fd06d9ac85a427e7f043173b460dc3533a8a94392c9ddf64ff6c5a61395d3b",
+    "joined": "093316f8be3add37ebc7c09066fb4d4986dc1ed55f610ec39a3e120557f0f431",
+    "ledger": "4cac5d552183cbd50982a28f55050a3de4f2fbc31e1b2aa50944acd3f65da4af",
+    "participant": "d972f88db94291f64cc80418fdb426bba3a12e47f93ae13d6fdee57233ac6504",
+    "plan": "db4ab3ba20a06d22c670eb3fed4b1894756acec622ad16d4b2f07a336f18dfb1",
+    "proof": "matched_cpu_calls",
+    "worker": "e0eebb862913cf0d80cb52731e28fe44ee6215339c8ee8159b785358c6b06de3"
+  },
+  "first_loss_strict": {
+    "finished": 9,
+    "first_closed": 5,
+    "first_invalid": 0,
+    "no_path": 1,
+    "second_closed": 1,
+    "second_invalid": 0
+  },
+  "issued_stages": {
+    "carry": 3,
+    "no_confirmed_grasp": 2
+  },
+  "matched_strict": {
+    "gain": 3,
+    "loss": 2
+  },
+  "new_calls": 0,
+  "new_trials": 0,
+  "object_pairs": 1,
+  "paired_retries": 5,
+  "position_digest": "85a4e486aaa455b729f101365d43b5720d84e9be0b639166606fc855cad112ed",
+  "positions": 16,
+  "recovered_with_carry": 3,
+  "requests": 48,
+  "required_switch_strict": {
+    "n": 6,
+    "rate": 0.16666666666666666,
+    "yes": 1
+  },
+  "retained_uninterrupted": 0,
+  "retries_issued": 5,
+  "retries_without_endpoint": 0,
+  "schema": "rua-four-table-process-v1",
+  "source": "pilot-8b"
+}
