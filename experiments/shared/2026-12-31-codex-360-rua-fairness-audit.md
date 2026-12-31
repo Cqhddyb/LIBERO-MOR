@@ -10,3 +10,10 @@ Before spending any trial, use the existing, already published evidence rather t
 
 - Tightened the existing 358 reader. The unmodified four-tick example passes; all 17 tests pass, including missing-on-both-sides, stale identity, grant reuse, phantom lifecycle credit, terminal contradiction and loss of action channels. The normalized trace is still score-free; exact cost alignment by attempt and genuine physical sensor provenance require host instrumentation.
 - Original 247 preflight initially rejected the local 147 `pilot.json`. Confirmed that the registered SHA-256 matches the Git blob, and only the final CRLF on Windows differed. Normalize only a terminal CRLF of `.json` to LF in the reader, never binary archives; no source ledger or expected digest was changed. The original 247 transfer check and 9/9 tests now pass. Original 256 projection + independent enumeration and both 349 validators also passed. 256 already implements the scheduled bounds; reuse and cross-check it rather than invent a competing outcome metric.
+
+## 02 · Rebuild existing host evidence with one command
+
+[Audit guide](codex-360-rua-fairness-audit/README.md) · [Report](codex-360-rua-fairness-audit/report.json)
+
+- Pinned inputs `f2084b3ac2f1c43b760d3e7bb9c06f166f6c1df084fab15955ce3e9e50202add`. Original 150 via 256 source projection and independent reader, 247 transfer, 349 host readers and 359 recount pass. Five new negative and accounting checks pass. No additional trials or model calls.
+- At the measured 14-second limit, four late answers had 0.437–1.307 s left after motion; all eight cached answers had 5.238–8.011 s. On six identical workloads, shared minus repeated service sums: camera −28.851 s, model round-trip +4.109 s, residual −0.040 s, elapsed −24.782 s. Physical labels agree on the six; the other two are censored on one side. Net physical change is bounded at 0–2 of eight, not the six extra timely replies. All panels stay separate.

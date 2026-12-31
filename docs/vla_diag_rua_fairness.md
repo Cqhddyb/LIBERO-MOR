@@ -1,5 +1,10 @@
 # Hybrid control: compare like with like
 
+**Start with a CPU-only audit:** `python -B -I scripts/vla_diag_rua_fairness_audit.py`
+rebuilds the [live deadline, per-role camera, concurrent host, and official Worker evidence](../experiments/shared/codex-360-rua-fairness-audit/README.md).
+The [official ASPIRE IPC example](../experiments/shared/codex-359-rua-aspire-wire/README.md)
+uses fixed coding replies and a non-actuating two-endpoint sink. It is not a scored policy.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the
