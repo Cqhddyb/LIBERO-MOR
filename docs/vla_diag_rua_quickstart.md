@@ -12,6 +12,8 @@
 
 ## Start here / 从一份报告开始
 
+**交还后，下一块是谁写的？** [看实测对照卡](../experiments/shared/codex-405-rua-paired-path-card/example/report.html) · [用自己的直控和分块委托记录生成报告](../experiments/shared/codex-405-rua-paired-path-card/README.md)。160 次交还里，144 次下一块仍是委托，16 次才转为上层直控，其中 12 次在接触中完成切换。这是同一学习策略的路径校准，不是两个模型的排行榜。
+
 **先测指令执行还是固定动作？** [下载后可独立使用的三类任务对照包](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)可导出同一起点的两条任务，并将两次真实轨迹逐一按原要求和反向要求重判。三类共 203 对、406 条请求，跨类去重 20 种语义。 想直接测自己的策略？[只写 `Policy.predict` 与 `reset`，让宿主完成复位、缓存、委托、逐拍测量和回放](../experiments/shared/codex-403-atlas-paired-hybrid-host/README.md)。
 
 **换菜单后答对更多，等于听懂了吗？** [比较两个真实上层的同图同题结果](../experiments/shared/codex-397-rua-menu-8b/README.md)。8B 两版均答对的 18 题全是远处先动，2B 的 2 题全是近处先动。同图两种相反指令、两版菜单四格全对：两者均为 0/32。建议同时保留换指令与换菜单两个对照。

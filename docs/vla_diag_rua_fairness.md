@@ -25,6 +25,8 @@ python -B -I -S scripts/vla_diag_rua_authority_card.py --example --verify experi
 
 **Check whether either proposal can solve the task before ranking the supervisor.** Eight initial slot choices improved, yet strict and low-impact success were 0/46 in both arms. The [forced-grant diagnostic](../experiments/shared/codex-371-rua-forced-grant-envelope/README.md) filled only 24 unobserved physical branches and found no strict success available through either choice. Of 43 correctly selected specialist slots, 20 reached the intended depth for at least 20 consecutive samples; none stayed there for 20 samples with release and support. This is evidence about these proposals and their execution, not a model leaderboard or a new family of tasks.
 
+**A hand-back is not necessarily a takeover.** The [paired control-path card](../experiments/shared/codex-405-rua-paired-path-card/README.md) checks every hand-back against the next actual writer. In [one matched transfer example](../experiments/shared/codex-405-rua-paired-path-card/example/report.html), 160 grants ended, but only 16 were followed by upper-level commands; 12 of those transitions occurred during contact. All 16 requests matched in both paths. This checks delivery, not autonomous recovery or a speed advantage.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the

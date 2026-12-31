@@ -108,6 +108,17 @@ class Card(unittest.TestCase):
         self.assertEqual((m['unchanged_verdict_different_path'],m['matched']),(1,1))
         self.assertEqual([c.outcome(x) for x in ((0,0),(0,1),(1,0),(1,1))],['neither','gain','loss','kept'])
 
+    def test_return_not_always_takeover(self):
+        signals = [[0]*16 for _ in range(5)]
+        signals[1][12] = 4
+        trace = dict(blocks=[dict(at=i,writer=k) for i,k in enumerate(('skill','skill','direct','direct','skill'))],
+                     grants=[dict(end=i,physical_can_act=i<5) for i in (1,2,5)])
+        self.assertEqual(c.handbacks(trace,signals),dict(returns_touching=1,takeovers=1,takeovers_touching=1,
+                                                         redelegations=1,exhausted=1))
+        trace['blocks'].pop(2)
+        with self.assertRaises(ValueError):
+            c.handbacks(trace,signals)
+
     def test_output(self):
         card = self.compare(self.groups)
         with TemporaryDirectory() as tmp:

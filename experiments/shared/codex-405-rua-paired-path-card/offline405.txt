@@ -1,0 +1,19 @@
+VLA-Diag | 同题两条控制路径 · 独立审计示例
+
+先向发布方核对整个压缩包的 SHA-256。解压后直接打开 report.html 阅读结论。
+requests.csv 每一行是一条有两次实际执行的请求；card.json 保存完整计数和承诺。
+
+在解压目录用 Python 3.10+ 标准库运行：
+    python -B -I -S verify.py
+
+校验器按固定的两个原始证据摘要核对 32 次执行，重新按原指令和相反指令评分，
+从实际相邻写入者独立计数，再同报告中的权限交还与接管数比较。无需模型、GPU、
+仿真器或网络。它不重放原始动作，也不认证外部自报；本包不含任何原始图像或动作带。
+
+范围：只有 study 工作面，4 种留出的移动物与参照物配对，8 个复位，16 条指令。
+两种控制路径用相同的学习策略，不是两个大模型。每局 14 个块，Hybrid 前 10 块
+委托，后 4 块直接写入。固定控制权限对照，不是自主恢复、实时速度或排行榜结论。
+
+接入自己的策略请在 LIBERO-MOR 的 v2-dev 源码中参照以下文档；本包只复算已封示例。
+    experiments/shared/codex-403-atlas-paired-hybrid-host/README.md
+    experiments/shared/codex-405-rua-paired-path-card/README.md

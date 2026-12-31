@@ -4,6 +4,25 @@
 
 这是**按需委托**的同任务对照。直控组只有上层，Hybrid 上层可以在每个块开始时选择自己控制，或者向独立技能请求该块。两组实际等待分别计入各自预算。若要固定两个端点始终同时提案，请用[双提案对照协议](../codex-370-rua-paired-diagnostic-card/README.md)。
 
+## 实测示例：160 次交还，有几次真的换了写入者？
+
+**[打开诊断卡](example/report.html)** · [逐条 CSV](example/requests.csv) · [完整 JSON](example/card.json) · [训练与重组划分](../codex-404-rua-crossed-reference-parity/README.md)
+
+只有 **16 次**。技能在每个委托块末端交权，之后 144 次又委托，另 16 次下一块改由上层直接写入。交还时 61 次仍接触物体，实际转上层的边界中有 12 次处于接触。两组使用同一学习策略，各自实跑 16 次，16 条请求的对应输入、实写动作、状态、接触和信号完全一致。上层直控与前段分块委托均严格通过 16/16。这是一个使用四种留出组合的传输校准，不是给模型排名，也不能由此推断自主选择委托的价值。
+
+### 从 Git 复核或构建可转发的离线示例
+
+若已有核实的 402 ZIP，跳过第一行。第二行同时复核来源、原判据与报告。最后两行重建和检查一份全新的独立只读包，目标文件必须不存在。`--verify` 比对给定归档与本地重建字节，不执行传入 ZIP 内的任何文件。
+
+```sh
+python -B -I -S experiments/shared/codex-402-atlas-instruction-pairs/bundle402.py --build pairs.zip
+python -B -I -S scripts/vla_diag_rua_pair_paths.py pairs.zip --example --verify experiments/shared/codex-405-rua-paired-path-card/example
+python -B -I -S experiments/shared/codex-405-rua-paired-path-card/bundle405.py pairs.zip --build rua-path-audit-405.zip
+python -B -I -S experiments/shared/codex-405-rua-paired-path-card/bundle405.py pairs.zip --verify rua-path-audit-405.zip
+```
+
+`rua-path-audit-405.zip`：432,710 字节，SHA-256 `1ff92a9a5fb316e7fdd7706410635ab20ad3cb95e261ee7588d99ac53dbce5a4`。用户核对独立摘要后将可信归档解压到空目录，打开 `report.html`，或在该目录运行 `python -B -I -S verify.py`。离线核查从相邻块的实际写入者独立计算切换次数，不依赖上层自报。它重判已封记录，不启动新试次。
+
 ## 用自己的策略做一次比较
 
 1. 按 [403 指南](../codex-403-atlas-paired-hybrid-host/README.md)用同一个 `pairs.zip`、相同起点、相同块长度独立冻结并执行 Direct（不指定技能）和 Hybrid（指定技能）。固定且事先记录权重、接口、角色、技能可见信息、调用策略和批次顺序。两条路径各保管 `freeze` 给出的计划摘要和 `run` 的原始证据摘要。不能用 `receipts.json` 替代含实际交还和回放证据的 `evidence.json`。
