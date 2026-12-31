@@ -27,3 +27,30 @@ python -B -I -S "$D/read382.py" --controls
 ```
 
 主办端把每个独立工作端的 JSON 严格解析为 `keep`、`redirect` 或 `None`（格式不合格），仅在核验全体已登记回执和输入后，把 `(权限, 复位, 手的接近方向, 事件, 用户角色)` 到解析值的完整映射输入 `score`。工作端不得收到这些键。缺失回执不得计作 `None`。主指标是移动双问均对，辅报静止对、同指令三环境、两条指令六问、整复位十二问、误改道以及两权限间成败变化。这些是决策诊断，不是新任务或执行成功率。公开复算不涉及真实图、模拟器和模型。
+
+## 第三方真实接入
+
+[主办端回调](../../../scripts/vla_diag_rua_intent_host.py) · [报告命令](../../../scripts/vla_diag_rua_intent_report.py) · [不使用真实图的完整演练](test_external382.py)
+
+1. 在隔离端固定模型、预处理、贪心解码（至多 24 个新词元）、资源、环境和传输方式。由主办者独立保存配置摘要、权限与消费登记，不要仅信参与者自报。注册摘要不是运行授权。不得给同一被试换名重试。
+2. 用 [380 的工作端协议](../codex-380-rua-midreach-card/README.md)接收 `packet` 并返回带词元、原始文本和计时的字典。这里每次都只需回答一个工具，且必须无状态，不能按提问顺序记忆答案。传输必须在外部隔离并限制超时；不要在主办进程加载第三方模型或执行输出。
+3. 主办端在全新私有目录按下例发题。`admit(policy, key)` 只有在已获准且全局独占消费新键后才返回 `True`。`load(source)` 从主办端**已授权**的本地帧库返回第 12、16 拍两份 `bytes`，均为 256×256×3、行优先 RGB8。每对只取一次，同对四问共享这份不可变输入。`exchange(packet, seconds)` 只把字节包交给隔离端。三个回调和大写变量均为主办者提供的受信输入；Git 包不含原图、密钥或调度器。
+
+```python
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path('scripts').resolve()))
+import vla_diag_rua_intent_host as host
+
+plan = host.register(POLICY_SHA256)
+assert host.pin(plan) == PREVIOUSLY_PUBLISHED_PLAN_SHA256
+seal = host.run(plan, PREVIOUSLY_PUBLISHED_PLAN_SHA256, PRIVATE_REGISTRY, admit, load, exchange)
+```
+
+也可先用 `python -B -I -S scripts/vla_diag_rua_intent_report.py --register "$POLICY_SHA256"` 查看登记内容和摘要。私有目录及其 `intent-<计划摘要>` 子目录均支持 `STOP`。超时、停机、错图或中断不自动恢复。原始文件留在主办端，保存独立的计划摘要和结束摘要。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_intent_report.py --ledger "$LEDGER" --plan "$PLAN" --seal "$SEAL" --out new-report
+```
+
+`LEDGER` 指上述子目录的 `ledger.json`。将 `--out new-report` 换为 `--verify new-report` 可逐字节核验 HTML、卡片 JSON 和逐问 CSV。公开记录证明计数与已封回执一致，不能单凭摘要证明硬件、摄像头或不可信宿主的真实性。
