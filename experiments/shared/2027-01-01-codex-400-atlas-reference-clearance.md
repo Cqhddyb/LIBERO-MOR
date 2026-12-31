@@ -9,3 +9,7 @@
 ## 2027-01-01T06:24:50+08:00 | Codex | 01 结果 · 同种子双区域变更核准
 
 按 `62d87f86`，[生成器](../../scripts/vla_diag_atlas_reference_clearance.py) 每份 BDDL 相对 398 的差异恰好为两行，逐项核对只有参照横向改变。独立 128 份原生解析通过，摘要 `e45129a3455be2f68963fee9a40f1cc6654584d76cf5fe3242b8db74e9f894f8`。128 个请求与 192 个控制键均新；16 个工作面三物图与 8 种语义均非新增。复用 398 原始控制器、裁判和筛查，不能引入旧记录冒充实测。3.10/3.14 标准库各 4/4 测试通过，[计划](codex-400-atlas-reference-clearance/plan.json) `d36c178d4f22daa81d8af1536cec46a5a6d666ce73da87f37062786d51717a60`。未实测。
+
+## 2027-01-01T06:24:58+08:00 | Codex | 02 许可 · 仅横向 215 mm 的四组先导
+
+按 [pilot.release.json](codex-400-atlas-reference-clearance/pilot.release.json) 做四组复位筛查、最多 12 条控制和另进程回放。沿用 01 门禁，`run400.py pilot --dispatch` 后独立 `--publish`、两版 `read400.py --verify pilot`。不重发 398，不对尾段、策略或模型签发。
