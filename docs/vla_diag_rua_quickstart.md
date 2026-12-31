@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**[物理完成与自主声明 / Check versus DONE](../experiments/shared/codex-343-rua-claim-gate/README.md)**：在 32 个相同条件上，2B 比 8B 少做成 3 次，却多拿到 8 次自主确认，因为它每次都报完成。分列实测完成、确认、误报和漏报。可用单文件标准库工具核对新结果。
+
 ## Start here / 从一份报告开始
 
 **[Offline ZIP / 无需完整仓库的复核包](../experiments/shared/codex-331-rua-tabletop-kit/README.md)**: verify the published ZIP digest, extract into an empty folder and run `python -B -I -S verify.py`. This rechecks both CPU pilots, the paired SVG and the benchmark controls. Use `participant --help` for a sealed 322 pilot of your own.

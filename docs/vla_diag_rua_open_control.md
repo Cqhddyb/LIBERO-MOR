@@ -1,5 +1,7 @@
 # Run two controllers without exposing the evaluator
 
+**是否有终局声明？** [声明与物理完成配对卡](../experiments/shared/codex-343-rua-claim-gate/README.md)支持未设置声明环节的四权限实验。原双进程验收没有问过 DONE，必须登记 `reports=false`，不能把按时交还、代答或无记录当成自主报告。
+
 **中文快速接入**：只给每个工作端 `open_worker333.py` 和各自的策略，不给它模拟器、裁判、控制权、答案或另一方程序。上层和小脑接收同一时刻的图像、本体与指令，两方都要输出连续动作；上层另回是否委托。每轮只有一方可以写入。先运行下方合成验收，确认包内容、动作字节和交还时间点，再替换两个进程。单独记录真实物理终态。自检通过不代表抓放成功、理解指令或符合部署节拍。
 
 **新宿主怎么接？** 若上层和小脑有相同的观测权限，先运行[单读四臂示例](../experiments/shared/codex-333-rua-open-control/one_read333.md)。实现 `position / proprio / capture / step` 四个方法即可复用原双进程协议，自动核对回合、时刻、双图与两侧交付，分开统计相机时间、工作端等待和控制墙钟。
