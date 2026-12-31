@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'scripts'))
-import vla_diag_rua_takeover as q
+import vla_diag_rua_contact_decision as q
 
 
 def cases():
