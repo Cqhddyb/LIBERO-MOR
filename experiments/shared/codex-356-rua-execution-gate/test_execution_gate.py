@@ -72,7 +72,7 @@ class ExecutionGateTest(unittest.TestCase):
                    preflight={"status": "passed"}, ipc={"status": "passed"})
         row = gate.close(self.ledger, self.key,
                          execution_status="executed", receipt_sha256="d" * 64,
-                         checker_sha256="e" * 64, score_eligible=True)
+                         checker_sha256="e" * 64, score_eligible=False)
         self.assertEqual(row["state"], "closed")
         self.assertFalse(self.ledger["scores_eligible"])
         self.assertEqual(self.ledger["physical_trials"], 1)

@@ -139,6 +139,8 @@ def validate_ledger(ledger: Mapping[str, Any], *, plan: Mapping[str, Any] | None
         if row["state"] in TERMINAL:
             need(row["execution_status"] in EXECUTION_STATUSES,
                  "terminal cell lacks execution status")
+            need(row["score_eligible"] is False,
+                 "execution gate cannot open score eligibility")
             need(isinstance(row["receipt_sha256"], str) and len(row["receipt_sha256"]) == 64,
                  "terminal cell lacks receipt hash")
             if row["state"] == "unknown_execution":
@@ -199,8 +201,8 @@ def close(ledger: dict[str, Any], trial_key: str, *, execution_status: str,
     if checker_sha256 is not None:
         need(isinstance(checker_sha256, str) and len(checker_sha256) == 64,
              "invalid checker hash")
-    need(execution_status == "executed" or score_eligible is False,
-         "unknown/rejected execution cannot be score eligible")
+    need(score_eligible is False,
+         "execution gate cannot open score eligibility; use the card bridge")
     row["execution_status"] = execution_status
     row["receipt_sha256"] = receipt_sha256
     row["checker_sha256"] = checker_sha256
