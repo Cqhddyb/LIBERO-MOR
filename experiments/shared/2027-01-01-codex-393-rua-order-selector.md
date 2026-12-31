@@ -34,3 +34,7 @@
 ## 2027-01-01T05:11:53+08:00 | Codex | 04 结果 · 全部 32 个起点匹配，问答版本锁定
 
 按 `60106bd7`，[余段](codex-393-rua-order-selector/tail.frames.json) `4224af4db7730fa6621ff69bb7304e17998366b7d0d0d1a284b251a10bda6544`，两版通过；30/30 复位及 60 张 RGB 完全匹配。合并 32/32、64 张，未排除无补拍。[评分接口](../../scripts/vla_diag_rua_order_selector.py)、[派发与复算](codex-393-rua-order-selector/selector393.py) 两版离线 `test_selector393.py` 各 7/7，包括恒选与只看菜单的负控；[锁定](codex-393-rua-order-selector/plan.json) `40eedc9d6d6bc4badec4dd0bceabcde6ebb14ef3cbd0b49f7313d2e3eeaa8ffe`，64 个唯一请求、头与独占键。耗时用最近秩 P50/P95；覆盖同时报各面至少一次与各面全对。尚未发问。
+
+## 2027-01-01T05:12:04+08:00 | Codex | 05 真模型先导许可 · 4 问，0 和 31
+
+仅 `pilot.release.json` 的 4 个近远工具请求。原 02 实测灰图门、01 资源门；独立无状态进程复验，核销后发题，无上下文、无场景标识。外部调度器版本 `f4591ba7305eae7a3f623d18273674d8467451ff2ccd9a661f5b3c14d67f3b1b`，私存原包与答复。完全正常退出、4 次原始核销、请求与回执精确一致、双版本核收后才可另签后段，不以回答正确数为准入门。无机器人动作。可并行准备下一项的技术设计。
