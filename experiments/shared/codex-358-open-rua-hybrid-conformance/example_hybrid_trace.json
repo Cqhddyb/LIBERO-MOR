@@ -1,0 +1,313 @@
+{
+  "action_spec": {
+    "channel_names": [
+      "left_x",
+      "right_x"
+    ],
+    "dtype": "float32",
+    "high": [
+      1.0,
+      1.0
+    ],
+    "low": [
+      -1.0,
+      -1.0
+    ],
+    "representation": "continuous_vector"
+  },
+  "camera_spec": {
+    "count_acquisition_in_control_clock": true,
+    "max_physical_reads_per_tick": 1,
+    "mode": "one_capture_shared_packet"
+  },
+  "compatibility": {
+    "reasons": [],
+    "status": "pass"
+  },
+  "external_policy": {
+    "action_schema_sha256": "e4ee44cb052b64786f219f30559a8a6d2c545203c4cd6de710cf722e38f1cc02",
+    "base_class": "BasePolicy",
+    "camera_policy_sha256": "f1f9c4f9252fdf0243e5a04cdabdbcc0e1f64ccf110430765bd752d669f6afbe",
+    "entrypoint": "policy.py",
+    "observation_keys": [
+      "rgb"
+    ],
+    "observation_schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "policy_class": "Policy",
+    "policy_revision": "policy@fixture-v1",
+    "reset_policy": "budget_monotone_same_seed_replay",
+    "runtime_revision": "runtime@homeparty-adapter-v1",
+    "service_endpoints_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "instance_id": "inst0",
+  "lifecycle": [
+    {
+      "operation": "append",
+      "remaining_budget_after": 900,
+      "remaining_budget_before": 1000
+    },
+    {
+      "operation": "done",
+      "remaining_budget_after": 890,
+      "remaining_budget_before": 900
+    }
+  ],
+  "max_attempts": 10,
+  "max_ticks": 20,
+  "mode": "exam",
+  "protocol": "vla-diag-open-rua-hybrid-conformance-v1",
+  "rate_hz": 20,
+  "task": {
+    "init_state_id": 0,
+    "seed_index": 0,
+    "suite": "libero_spatial",
+    "task_id": 1
+  },
+  "ticks": [
+    {
+      "action": [
+        0.1,
+        -0.1
+      ],
+      "clock": {
+        "acquisition_ms": 1.0,
+        "brain_ms": 2.0,
+        "cerebellum_ms": 3.0,
+        "clock_basis": "acquisition+brain+cerebellum+dispatch",
+        "control_ms": 10.0,
+        "dispatch_ms": 4.0
+      },
+      "control_path": "direct",
+      "execution_status": "executed",
+      "handoff": null,
+      "observation": {
+        "available_keys": [
+          "rgb"
+        ],
+        "camera": {
+          "cache_hits": 1,
+          "capture_id": "capture-0",
+          "charged_to_control_clock": true,
+          "frame_ids": [
+            "frame-0",
+            "frame-0"
+          ],
+          "fresh_capture": true,
+          "physical_read_id": "physical-0",
+          "physical_reads": 1,
+          "read_requests": 2,
+          "tick": 0
+        },
+        "consumers": {
+          "brain": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-0",
+            "source_stamp": "source-0",
+            "tick": 0
+          },
+          "cerebellum": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-0",
+            "source_stamp": "source-0",
+            "tick": 0
+          }
+        },
+        "instance_id": "inst0",
+        "observation_schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "snapshot_id": "snapshot-0",
+        "source_stamp": "source-0",
+        "tick": 0
+      },
+      "owner": "brain",
+      "request_id": "request-0",
+      "source_stamp": "source-0",
+      "tick": 0
+    },
+    {
+      "action": [
+        0.1,
+        -0.1
+      ],
+      "clock": {
+        "acquisition_ms": 1.0,
+        "brain_ms": 2.0,
+        "cerebellum_ms": 3.0,
+        "clock_basis": "acquisition+brain+cerebellum+dispatch",
+        "control_ms": 10.0,
+        "dispatch_ms": 4.0
+      },
+      "control_path": "delegated",
+      "execution_status": "executed",
+      "handoff": {
+        "direction": "brain_to_cerebellum",
+        "expected_return": true,
+        "token": "skill-1"
+      },
+      "observation": {
+        "available_keys": [
+          "rgb"
+        ],
+        "camera": {
+          "cache_hits": 1,
+          "capture_id": "capture-1",
+          "charged_to_control_clock": true,
+          "frame_ids": [
+            "frame-1",
+            "frame-1"
+          ],
+          "fresh_capture": true,
+          "physical_read_id": "physical-1",
+          "physical_reads": 1,
+          "read_requests": 2,
+          "tick": 1
+        },
+        "consumers": {
+          "brain": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-1",
+            "source_stamp": "source-1",
+            "tick": 1
+          },
+          "cerebellum": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-1",
+            "source_stamp": "source-1",
+            "tick": 1
+          }
+        },
+        "instance_id": "inst0",
+        "observation_schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "snapshot_id": "snapshot-1",
+        "source_stamp": "source-1",
+        "tick": 1
+      },
+      "owner": "cerebellum",
+      "request_id": "request-1",
+      "source_stamp": "source-1",
+      "tick": 1
+    },
+    {
+      "action": [
+        0.1,
+        -0.1
+      ],
+      "clock": {
+        "acquisition_ms": 1.0,
+        "brain_ms": 2.0,
+        "cerebellum_ms": 3.0,
+        "clock_basis": "acquisition+brain+cerebellum+dispatch",
+        "control_ms": 10.0,
+        "dispatch_ms": 4.0
+      },
+      "control_path": "delegated",
+      "execution_status": "executed",
+      "handoff": null,
+      "observation": {
+        "available_keys": [
+          "rgb"
+        ],
+        "camera": {
+          "cache_hits": 1,
+          "capture_id": "capture-2",
+          "charged_to_control_clock": true,
+          "frame_ids": [
+            "frame-2",
+            "frame-2"
+          ],
+          "fresh_capture": true,
+          "physical_read_id": "physical-2",
+          "physical_reads": 1,
+          "read_requests": 2,
+          "tick": 2
+        },
+        "consumers": {
+          "brain": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-2",
+            "source_stamp": "source-2",
+            "tick": 2
+          },
+          "cerebellum": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-2",
+            "source_stamp": "source-2",
+            "tick": 2
+          }
+        },
+        "instance_id": "inst0",
+        "observation_schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "snapshot_id": "snapshot-2",
+        "source_stamp": "source-2",
+        "tick": 2
+      },
+      "owner": "cerebellum",
+      "request_id": "request-2",
+      "source_stamp": "source-2",
+      "tick": 2
+    },
+    {
+      "action": [
+        0.1,
+        -0.1
+      ],
+      "clock": {
+        "acquisition_ms": 1.0,
+        "brain_ms": 2.0,
+        "cerebellum_ms": 3.0,
+        "clock_basis": "acquisition+brain+cerebellum+dispatch",
+        "control_ms": 10.0,
+        "dispatch_ms": 4.0
+      },
+      "control_path": "direct",
+      "execution_status": "executed",
+      "handoff": {
+        "direction": "cerebellum_to_brain",
+        "expected_return": true,
+        "token": "skill-1"
+      },
+      "observation": {
+        "available_keys": [
+          "rgb"
+        ],
+        "camera": {
+          "cache_hits": 1,
+          "capture_id": "capture-3",
+          "charged_to_control_clock": true,
+          "frame_ids": [
+            "frame-3",
+            "frame-3"
+          ],
+          "fresh_capture": true,
+          "physical_read_id": "physical-3",
+          "physical_reads": 1,
+          "read_requests": 2,
+          "tick": 3
+        },
+        "consumers": {
+          "brain": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-3",
+            "source_stamp": "source-3",
+            "tick": 3
+          },
+          "cerebellum": {
+            "instance_id": "inst0",
+            "snapshot_id": "snapshot-3",
+            "source_stamp": "source-3",
+            "tick": 3
+          }
+        },
+        "instance_id": "inst0",
+        "observation_schema_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "snapshot_id": "snapshot-3",
+        "source_stamp": "source-3",
+        "tick": 3
+      },
+      "owner": "brain",
+      "request_id": "request-3",
+      "source_stamp": "source-3",
+      "tick": 3
+    }
+  ],
+  "wall_budget_ms": 1000
+}

@@ -1,0 +1,22 @@
+{
+  "protocol": "vla-diag-open-rua-hybrid-conformance-v1",
+  "experiment": "codex-358-open-rua-hybrid-conformance",
+  "status": "score_free_contract",
+  "candidate_score_eligible": false,
+  "main_denominator_included": false,
+  "physical_trials": 0,
+  "model_scores": 0,
+  "official_score_claimed": false,
+  "sealed_object_tasks": [7, 8, 9],
+  "playground_operations": ["append", "revise", "repeat", "done", "give_up"],
+  "exam_operations": ["append", "done", "give_up"],
+  "camera_policy": "one_capture_shared_packet",
+  "action_representation": "continuous_vector",
+  "clock_basis": "acquisition+brain+cerebellum+dispatch",
+  "unknown_execution_policy": "terminal_non_retryable_non_scoreable",
+  "physical_admission": [
+    "independent_checker",
+    "strict20_hold",
+    "cpu_no_render_replay"
+  ]
+}
