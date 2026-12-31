@@ -205,6 +205,7 @@ header{{border-top:4px solid #106259;padding-top:16px}}h1{{font-size:clamp(1.8re
 <div class="scroller"><table><thead><tr><th>条件</th><th>终点齐平</th><th>放手末窗</th><th>顺序正确</th><th>首件失守</th><th>低影响</th><th>严格</th><th>双向严格</th></tr></thead>
 <tbody>{''.join(row(a) for a in FAULTS)}</tbody></table></div>
 <p><small>终点、放手各看最后 20 拍；严格还要求按序推移、保持第一件、保护参照物。首件失守越少越好。窄屏可左右滑表。双向严格的分母是起点，并非试次数。</small></p>
+<p><b>第一件还没有放手稳住，就开始了第二件：</b>第一件受扰后继续播放为 {count['first-play']['premature']}/{n}，第二件受扰后继续播放为 {count['second-play']['premature']}/{n}。反馈伺服分别为 {count['first-servo']['premature']}/{n}、{count['second-servo']['premature']}/{n}。</p>
 <h2>交还和执行分别核对</h2>
 <p>{t['trials']} 条物理记录，每条 560 拍（28 秒模拟时间）。旧权限写入被拒 {t['retired_rejections']} 次。交还当拍仍接触指定物体：第一件 {t['contact1']}/{t['trials']}，第二件 {t['contact2']}/{t['trials']}。{t['reads']} 次读图、{t['captures']} 次渲染。反馈相对原件出现新提案 {t['proposal_changes']} 条，干预结束后实写不同 {t['output_changes_after']} 条。改令不等于救回。</p>
 <h2>交还后，两条轨迹在哪里分开？</h2>
