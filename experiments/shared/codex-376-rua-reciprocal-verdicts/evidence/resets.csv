@@ -1,0 +1,17 @@
+index,surface,graph,A,B,direct_A,direct_B,direct_code,direct_same_actions,skill_A,skill_B,skill_code,skill_same_actions,hybrid_A,hybrid_B,hybrid_code,hybrid_same_actions,direct_to_hybrid_changed_A,direct_to_hybrid_changed_B,direct_to_skill_changed_A,direct_to_skill_changed_B,skill_to_hybrid_changed_A,skill_to_hybrid_changed_B
+0,main,main--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,unaligned,unaligned,--,False,requested,requested,AB,False,unaligned,requested,-B,False,False,True,True,True,True,True
+1,main,main--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,requested,reverse,AA,False,reverse,unaligned,B-,False,requested,unaligned,A-,False,False,True,True,True,True,True
+2,main,main--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,reverse,requested,BB,False,requested,requested,AB,False,requested,requested,AB,False,True,False,True,False,True,False
+3,main,main--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,requested,unaligned,A-,False,reverse,requested,BB,False,requested,unaligned,A-,False,False,False,True,True,True,True
+4,main,main--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,unaligned,unaligned,--,False,requested,requested,AB,False,requested,unaligned,A-,False,True,False,True,True,True,True
+5,main,main--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,requested,reverse,AA,False,requested,reverse,AA,False,requested,reverse,AA,False,False,False,False,False,False,False
+6,main,main--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,reverse,requested,BB,False,requested,requested,AB,False,requested,requested,AB,False,True,False,True,False,True,False
+7,main,main--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,requested,unaligned,A-,False,requested,requested,AB,False,requested,requested,AB,False,False,True,False,True,False,True
+8,study,study--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,unaligned,unaligned,--,False,requested,requested,AB,False,unaligned,requested,-B,False,False,True,True,True,True,True
+9,study,study--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,requested,requested,AB,False,requested,requested,AB,False,requested,requested,AB,False,False,False,False,False,False,False
+10,study,study--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,reverse,requested,BB,False,requested,requested,AB,False,reverse,requested,BB,False,False,False,True,False,True,False
+11,study,study--butter--akita_black_bowl--cream_cheese,butter,akita_black_bowl,unaligned,unaligned,--,False,requested,requested,AB,False,unaligned,unaligned,--,False,False,False,True,True,True,True
+12,study,study--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,unaligned,unaligned,--,False,requested,requested,AB,False,unaligned,unaligned,--,False,False,False,True,True,True,True
+13,study,study--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,requested,reverse,AA,False,requested,requested,AB,False,requested,reverse,AA,False,False,False,False,True,False,True
+14,study,study--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,reverse,requested,BB,False,requested,requested,AB,False,requested,requested,AB,False,True,False,True,False,True,False
+15,study,study--chocolate_pudding--cream_cheese--butter,chocolate_pudding,cream_cheese,unaligned,unaligned,--,False,requested,requested,AB,False,requested,unaligned,A-,False,True,False,True,True,True,True
