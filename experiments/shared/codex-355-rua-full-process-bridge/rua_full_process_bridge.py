@@ -9,12 +9,18 @@ RoboRSIBench scorer.
 """
 from __future__ import annotations
 
-from hashlib import sha256
-import json
+from pathlib import Path
+import sys
+import math
 from typing import Any, Mapping
 
-PROTOCOL = "vla-diag-rua-full-process-bridge-v1"
-HOST_PROTOCOL = "vla-diag-rua-aspire-live-host-v1"
+SHARED = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(SHARED / "codex-044-rua-roborsibench-live-host"),
+                str(SHARED / "codex-041-full-process-diagnostic-card")]
+import roborsi_live_host as live
+import full_process_card as card
+
+PROTOCOL = "vla-diag-rua-full-process-bridge-v2"
 OUTCOMES = ("strict", "strict20", "relaxed", "weak_success")
 EVENTS = (
     "route", "first_grasp", "transport", "release", "drop", "regrasp",
@@ -33,14 +39,8 @@ def _need(condition: bool, message: str) -> None:
         raise BridgeError(message)
 
 
-def canonical(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False, allow_nan=False).encode("utf-8")
-
-
-def digest(value: Any) -> str:
-    raw = value if isinstance(value, bytes) else canonical(value)
-    return sha256(raw).hexdigest()
+# Receipt identity belongs to the host; in particular, preserve its Unicode escaping.
+canonical, digest = live.encode, live.digest
 
 
 def _text(value: Any, name: str) -> str:
@@ -65,55 +65,82 @@ def _finite_or_none(value: Any, name: str) -> None:
           f"{name} must be finite")
 
 
-def _unknown_execution(receipt: Mapping[str, Any]) -> bool:
-    trace = receipt["trace"]
-    if trace.get("execution_state") == "unknown_execution":
-        return True
-    events = trace.get("events", [])
-    requests = receipt.get("request_receipts", [])
-    return any(
-        isinstance(item, Mapping) and item.get("execution_state") == "unknown_execution"
-        for item in list(events) + list(requests)
-    )
+def _account(receipt: Mapping[str, Any]) -> tuple[bool, bool]:
+    """Check the ordered 044 action receipts, independently of the declaration."""
+    events = receipt["trace"]["events"]
+    requests = receipt["request_receipts"]
+    seen = {}
+    unknown = False
+    complete = bool(requests)
+    remaining = None
+    frame = 0
+    for i, event in enumerate(events):
+        op = event["op"]
+        if op in ("done", "give_up"):
+            _need(i == len(events) - 1, "early declaration")
+        if op in ("action", "robot.move_joints", "plan_ee", "plan_motion",
+                  "navigation.map", "robot.get_state"):
+            frame += 1  # 044 increments even for an unexecuted request.
+        if "frame" in event:
+            _need(event["frame"] == frame, "host frame sequence drift")
+        if op in ("action", "robot.move_joints"):
+            _need(not unknown, "execution continued after an unresolved request")
+            _need(len(seen) < len(requests), "missing action receipt")
+            req = requests[len(seen)]
+            _need(isinstance(req, Mapping), "invalid action receipt")
+            request_id = _text(req.get("request_id"), "request_id")
+            _need(request_id not in seen, "duplicate action receipt")
+            seen[request_id] = req
+            before = event["budget_before"]
+            _need((remaining is None or remaining == before) and
+                  event["admitted_steps"] == min(event["requested_steps"], before),
+                  "action budget discontinuity")
+            remaining = event["budget_after"]
+            n = event["executed_steps"]
+            if event["observation_ref"] is not None:
+                ref = live._reference("obs", {"frame": frame, "request_id": request_id})
+                _need(n > 0 and event["observation_ref"] == ref, "action reference drift")
+            expected = {k: event[k] for k in ("requested_steps", "admitted_steps", "executed_steps", "observation_ref")}
+            state = ("not_executed" if not n else
+                     "executed" if n == event["requested_steps"] else "partially_executed")
+            expected.update(request_id=f"action-{len(seen):04d}", execution_state=state,
+                            start_frame=event["frame"] - int(n > 0), end_frame=event["frame"] if n else None)
+            # 044 only emits "unknown" on a status lookup, not as an action receipt.
+            _need(event["status"] == state and canonical(req) == canonical(expected),
+                  "event and request accounting differ")
+            complete = complete and state == "executed"
+        elif op == "request.status":
+            if event["status"] != "completed" or event["execution_state"] == "unknown":
+                unknown = True
+            else:
+                req = seen.get(event["request_id"])
+                _need(req is not None and all(event[k] == req[k] for k in
+                      ("execution_state", "executed_steps")), "unbound status query")
+    _need(len(seen) == len(requests), "extra action receipt")
+    return unknown, complete
 
 
 def validate_host_receipt(receipt: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate the zero-score RUA host envelope and return detached data."""
-    _need(isinstance(receipt, Mapping), "host receipt must be an object")
-    required = {"protocol", "manifest_sha256", "task", "trace", "trace_sha256",
-                "request_receipts", "score_boundary", "manifest", "receipt_sha256"}
-    _need(set(receipt) == required, "host receipt fields drift")
-    _need(receipt["protocol"] == HOST_PROTOCOL, "host protocol drift")
-    _sha(receipt["manifest_sha256"], "manifest_sha256")
-    _sha(receipt["trace_sha256"], "trace_sha256")
-    _sha(receipt["receipt_sha256"], "receipt_sha256")
-    _need(receipt["trace_sha256"] == digest(receipt["trace"]),
-          "trace digest drift")
-    body = {key: receipt[key] for key in receipt if key != "receipt_sha256"}
-    _need(receipt["receipt_sha256"] == digest(body), "receipt digest drift")
-    boundary = receipt["score_boundary"]
-    _need(isinstance(boundary, Mapping), "score boundary missing")
-    official_claim = boundary.get("official_score_claimed",
-                                  boundary.get("official_aspire_score_claimed"))
-    _need(boundary.get("physical_trials") == 0 and
-          boundary.get("model_scores") == 0 and
-          official_claim is False and
-          boundary.get("native_vla_leaderboard") is False,
-          "RUA receipt crossed the zero-score boundary")
-    task = receipt["task"]
-    _need(isinstance(task, Mapping), "receipt task missing")
-    _need(not task.get("sealed_holdout_touched", False),
-          "sealed holdout touched")
-    trace = receipt["trace"]
-    _need(isinstance(trace, Mapping) and isinstance(trace.get("events"), list),
-          "trace events missing")
-    _need(isinstance(receipt["request_receipts"], list),
-          "request receipts must be a list")
-    return {"task": dict(task), "trace": dict(trace), "manifest_sha256": receipt["manifest_sha256"],
-            "unknown_execution": _unknown_execution(receipt)}
+    """Use 044 itself; a self-rehashed minimal dictionary is not an official receipt."""
+    try:
+        live.validate_receipt(receipt)
+        _need(canonical(receipt["score_boundary"]) == canonical(live.SCORE_BOUNDARY),
+              "changed score boundary")
+        trace = receipt["trace"]
+        _need(trace["phase"] == "exam", "practice must not enter an Exam card")
+        allowed = receipt["manifest"]["surface_manifest"]["observation"]["policy_available_keys"]
+        _need(set(trace["available_keys"]) == set(allowed), "changed Exam view")
+        _need(trace["timing"]["inference_wait_ms"] <= trace["timing"]["wall_ms"],
+              "host inference wait exceeds wall clock")
+        unknown, complete = _account(receipt)
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        raise BridgeError(f"invalid host receipt: {exc}") from exc
+    return {"task": dict(receipt["task"]), "trace": dict(trace),
+            "manifest_sha256": receipt["manifest_sha256"], "unknown_execution": unknown,
+            "complete_execution": complete}
 
 
-def _timing(checker: Mapping[str, Any]) -> dict[str, Any]:
+def _timing(checker: Mapping[str, Any], host_time: Mapping[str, Any]) -> dict[str, Any]:
     available = checker.get("timing_available")
     _need(isinstance(available, bool), "checker.timing_available must be boolean")
     if not available:
@@ -126,8 +153,14 @@ def _timing(checker: Mapping[str, Any]) -> dict[str, Any]:
         _finite_or_none(value, f"timing.{field}")
         _need(value is not None, f"timing.{field} missing")
         out[field] = value
-    _need(out["wall_s"] > 0 and out["sim_s"] >= 0 and out["rtf"] >= 0,
+    _need(out["wall_s"] > 0 and out["sim_s"] >= 0 and
+          0 <= out["policy_wait_s"] <= out["wall_s"] and
+          0 <= out["p50_latency_ms"] <= out["p95_latency_ms"] and
+          math.isclose(out["rtf"], out["sim_s"]/out["wall_s"], rel_tol=1e-6, abs_tol=1e-9),
           "invalid timing values")
+    for field, source in (("wall_s", "wall_ms"), ("policy_wait_s", "inference_wait_ms")):
+        _need(math.isclose(out[field], host_time[source]/1000, rel_tol=1e-6, abs_tol=1e-9),
+              f"checker and host disagree on {field}")
     return out
 
 
@@ -158,7 +191,8 @@ def _checker_fields(checker: Mapping[str, Any]) -> None:
     _need(isinstance(ood["is_ood"], bool) and isinstance(ood["axes"], list) and
           isinstance(ood["seen_status"], str), "checker OOD values invalid")
     reasons = checker.get("weak_success_reasons", [])
-    _need(isinstance(reasons, list) and len(reasons) == len(set(reasons)),
+    _need(isinstance(reasons, list) and all(type(x) is str for x in reasons) and
+          len(reasons) == len(set(reasons)),
           "checker weak-success reasons invalid")
 
 
@@ -166,6 +200,8 @@ def to_episode_row(receipt: Mapping[str, Any], checker: Mapping[str, Any]) -> di
     """Create one canonical full-process-card row from host + independent check."""
     host = validate_host_receipt(receipt)
     _checker_fields(checker)
+    _need(checker.get("host_receipt_sha256") == receipt["receipt_sha256"],
+          "independent checker is not bound to this host receipt")
     task = host["task"]
     suite = _text(task.get("suite"), "task.suite")
     task_id = task.get("task_id")
@@ -177,24 +213,26 @@ def to_episode_row(receipt: Mapping[str, Any], checker: Mapping[str, Any]) -> di
     scored = checker["status"] == "scored" and not unknown
     status = "scored" if scored else ("NC" if unknown else checker["status"])
     if status == "scored":
+        _need(host["complete_execution"] and checker["replay_sha256"] is not None,
+              "scored row requires executed commands and an independent replay")
         for field in OUTCOMES:
             if field != "strict20":
-                _need(checker[field] is not None,
+                _need(checker.get(field) is not None,
                       f"scored checker missing {field}")
         _need(checker["trajectory_sha256"] is not None and
               checker["checker_sha256"] is not None,
               "scored checker missing evidence digests")
         weak_reasons = list(checker.get("weak_success_reasons", []))
-        outcomes = {field: checker[field] for field in OUTCOMES}
+        outcomes = {field: checker.get(field) for field in OUTCOMES}
     else:
         weak_reasons = []
         outcomes = {field: None for field in OUTCOMES}
 
     ood = checker["ood"]
-    return {
+    row = {
         "episode_id": checker["episode_id"],
         "suite": suite,
-        "task_id": f"{suite}::{task_id}",
+        "task_id": str(task_id),  # 041 joins suite and task_id once.
         "split": checker["split"],
         "condition": checker["condition"] if not unknown else
                      f"unknown_execution::{checker['condition']}",
@@ -202,19 +240,23 @@ def to_episode_row(receipt: Mapping[str, Any], checker: Mapping[str, Any]) -> di
         **outcomes,
         "weak_success_reasons": weak_reasons,
         "events": dict(checker["events"]) if scored else {name: None for name in EVENTS},
-        "timing": _timing(checker),
+        "timing": _timing(checker, host["trace"]["timing"]),
         "ood": {
             "is_ood": bool(ood["is_ood"]),
             "axes": list(ood["axes"]),
             "seen_status": ood["seen_status"],
         },
         "provenance": {
-            "trajectory_sha256": checker["trajectory_sha256"] if status == "scored" else None,
-            "checker_sha256": checker["checker_sha256"] if status == "scored" else None,
+            "trajectory_sha256": checker["trajectory_sha256"] if status in {"scored", "invalid"} else None,
+            "checker_sha256": checker["checker_sha256"] if status in {"scored", "invalid"} else None,
             "manifest_sha256": host["manifest_sha256"],
-            "replay_sha256": checker["replay_sha256"],
+            "replay_sha256": checker["replay_sha256"] if status in {"scored", "invalid"} else None,
         },
     }
+    try:
+        return card.validate_episode(row)
+    except (card.CardError, TypeError) as exc:
+        raise BridgeError(f"not a valid 041 row: {exc}") from exc
 
 
 __all__ = ["BridgeError", "PROTOCOL", "digest", "to_episode_row", "validate_host_receipt"]

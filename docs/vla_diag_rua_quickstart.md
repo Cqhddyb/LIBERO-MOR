@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**Open-RUA Hybrid / 先查接口再看成绩**：在仓库根目录用 Python 3.12（NumPy、Pillow）运行 `python -B -I scripts/vla_diag_rua_fairness_audit.py`，复核[读取权限、超时、交还及模型误报](../experiments/shared/codex-360-rua-fairness-audit/README.md)。[官方 ASPIRE Worker 实际 IPC](../experiments/shared/codex-359-rua-aspire-wire/README.md)使用固定回复和双端点动作，仅检验传输，不证明单臂控制或物理成功。新接入的 [044 Exam 收据与独立裁判如何生成诊断卡](../experiments/shared/codex-355-rua-full-process-bridge/README.md)另列，不能直接把 IPC 记录当作物理结果。
+
 **[物理完成与自主声明 / Check versus DONE](../experiments/shared/codex-343-rua-claim-gate/README.md)**：在 32 个相同条件上，2B 比 8B 少做成 3 次，却多拿到 8 次自主确认，因为它每次都报完成。分列实测完成、确认、误报和漏报。可用单文件标准库工具核对新结果。
 
 ## Start here / 从一份报告开始
