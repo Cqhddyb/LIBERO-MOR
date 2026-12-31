@@ -61,7 +61,7 @@ def digest(value: Any) -> str:
 
 
 def text(value: Any, name: str) -> str:
-    need(isinstance(value, str) and bool(value) and "\x00" not in value,
+    need(isinstance(value, str) and bool(value.strip()) and "\x00" not in value,
          f"{name} must be non-empty text")
     return value
 
@@ -91,10 +91,10 @@ class ActionSpec:
 
     def __post_init__(self) -> None:
         need(1 <= len(self.channel_names) <= 256, "invalid action dimension")
+        need(all(isinstance(x, str) and x.strip() for x in self.channel_names),
+             "action channel names must be non-empty")
         need(len(set(self.channel_names)) == len(self.channel_names),
              "action channels must be unique")
-        need(all(isinstance(x, str) and x for x in self.channel_names),
-             "action channel names must be non-empty")
         need(len(self.low) == len(self.channel_names) and
              len(self.high) == len(self.channel_names),
              "action bounds dimension mismatch")
@@ -102,13 +102,15 @@ class ActionSpec:
         need(self.representation == "continuous_vector",
              "Open-RUA Hybrid actions must be continuous vectors")
         for index, (lo, hi) in enumerate(zip(self.low, self.high)):
-            need(math.isfinite(float(lo)) and math.isfinite(float(hi)),
-                 f"non-finite action bound at {index}")
+            need(all(type(x) in (int, float) and -3.4028234663852886e38 <= x <= 3.4028234663852886e38
+                     for x in (lo, hi)), f"invalid float32 bound at {index}")
             need(float(lo) <= float(hi), f"action bound order drift at {index}")
 
     @classmethod
     def from_mapping(cls, value: Mapping[str, Any]) -> "ActionSpec":
-        need(isinstance(value, Mapping), "action_spec must be a mapping")
+        vectors = ("channel_names", "low", "high")
+        need(isinstance(value, Mapping) and set(value) == {*vectors, "dtype", "representation"}
+             and all(isinstance(value[k], (list, tuple)) for k in vectors), "invalid action_spec")
         return cls(
             tuple(value.get("channel_names", ())),
             tuple(value.get("low", ())),
@@ -146,8 +148,9 @@ def validate_action(action: Any, spec: ActionSpec) -> tuple[float, ...]:
     for index, raw in enumerate(action):
         if not isinstance(raw, (int, float)) or isinstance(raw, bool):
             raise ConformanceError(f"action[{index}] must be numeric")
+        need(-3.4028234663852886e38 <= raw <= 3.4028234663852886e38,
+             f"action[{index}] outside finite float32 range")
         value = float(raw)
-        need(math.isfinite(value), f"action[{index}] must be finite")
         need(float(spec.low[index]) <= value <= float(spec.high[index]),
              f"action[{index}] outside bounds")
         output.append(value)
@@ -168,9 +171,11 @@ def validate_action_spec_and_manifest(manifest: Mapping[str, Any],
     need(manifest["entrypoint"] == "policy.py", "external entrypoint must be policy.py")
     need(manifest["policy_class"] == "Policy" and manifest["base_class"] == "BasePolicy",
          "external policy must declare Policy(BasePolicy)")
+    for field in ("runtime_revision", "policy_revision"):
+        text(manifest[field], f"manifest.{field}")
     keys = manifest["observation_keys"]
-    need(isinstance(keys, list) and keys and len(set(keys)) == len(keys) and
-         all(isinstance(x, str) and x for x in keys),
+    need(isinstance(keys, list) and keys and all(isinstance(x, str) and x.strip() for x in keys)
+         and len(set(keys)) == len(keys),
          "invalid observation allowlist")
     for field in ("observation_schema_sha256", "action_schema_sha256",
                   "camera_policy_sha256", "service_endpoints_sha256"):
@@ -193,10 +198,11 @@ def validate_camera(ledger: Mapping[str, Any], *, tick: int,
         "physical_read_id", "frame_ids", "fresh_capture", "charged_to_control_clock",
     }
     need(set(ledger) == required, "camera ledger fields drift")
-    need(ledger["tick"] == tick, "camera ledger tick mismatch")
+    need(type(ledger["tick"]) is int and ledger["tick"] == tick, "camera ledger tick mismatch")
     need(camera_spec.get("mode") == "one_capture_shared_packet",
          "only one_capture_shared_packet is admissible for the baseline cell")
-    need(camera_spec.get("max_physical_reads_per_tick") == 1 and
+    need(type(camera_spec.get("max_physical_reads_per_tick")) is int and
+         camera_spec["max_physical_reads_per_tick"] == 1 and
          camera_spec.get("count_acquisition_in_control_clock") is True,
          "camera policy is not the pinned one-read clocked policy")
     reads = ledger["physical_reads"]
@@ -204,7 +210,7 @@ def validate_camera(ledger: Mapping[str, Any], *, tick: int,
     requests = ledger["read_requests"]
     need(type(reads) is int and reads == 1, "exactly one fresh physical read is required")
     need(type(hits) is int and hits >= 0, "invalid cache hit count")
-    need(type(requests) is int and requests >= 1 and reads + hits >= requests,
+    need(type(requests) is int and requests >= 2 and reads + hits == requests,
          "camera requests are not fully accounted for")
     capture_id = text(ledger["capture_id"], "capture_id")
     physical_read_id = text(ledger["physical_read_id"], "physical_read_id")
@@ -212,7 +218,8 @@ def validate_camera(ledger: Mapping[str, Any], *, tick: int,
     need(physical_read_id not in seen_physical_reads,
          "physical_read_id reused across ticks")
     frame_ids = ledger["frame_ids"]
-    need(isinstance(frame_ids, list) and frame_ids and len(set(frame_ids)) == 1,
+    need(isinstance(frame_ids, list) and len(frame_ids) == requests and
+         all(isinstance(f, str) and f.strip() and f == frame_ids[0] for f in frame_ids),
          "brain and cerebellum must observe one frame")
     need(ledger["fresh_capture"] is True and ledger["charged_to_control_clock"] is True,
          "camera read must be fresh and clocked")
@@ -232,16 +239,16 @@ def validate_observation(packet: Mapping[str, Any], *, instance_id: str, tick: i
     required = {"instance_id", "tick", "source_stamp", "snapshot_id",
                 "observation_schema_sha256", "available_keys", "consumers", "camera"}
     need(set(packet) == required, "observation packet fields drift")
-    need(packet["instance_id"] == instance_id and packet["tick"] == tick,
+    need(packet["instance_id"] == instance_id and type(packet["tick"]) is int and packet["tick"] == tick,
          "observation instance/tick mismatch")
     for field in ("source_stamp", "snapshot_id", "observation_schema_sha256"):
         text(packet[field], f"observation.{field}")
     need(packet["observation_schema_sha256"] == observation_schema_sha256,
          "observation schema digest mismatch")
     available = packet["available_keys"]
-    need(isinstance(available, list) and len(set(available)) == len(available) and
-         all(isinstance(x, str) and x in allowed_keys for x in available),
-         "observation key outside the external-policy allowlist")
+    need(isinstance(available, list) and all(isinstance(x, str) for x in available)
+         and len(available) == len(allowed_keys) and set(available) == set(allowed_keys),
+         "baseline packet does not match the declared observation keys")
     consumers = packet["consumers"]
     need(isinstance(consumers, Mapping) and set(consumers) == {"brain", "cerebellum"},
          "brain and cerebellum must share one observation packet")
@@ -249,7 +256,7 @@ def validate_observation(packet: Mapping[str, Any], *, instance_id: str, tick: i
         need(isinstance(receipt, Mapping), f"invalid {role} observation receipt")
         need(set(receipt) == {"instance_id", "tick", "snapshot_id", "source_stamp"},
              f"{role} observation receipt fields drift")
-        need(receipt["instance_id"] == instance_id and receipt["tick"] == tick and
+        need(receipt["instance_id"] == instance_id and type(receipt["tick"]) is int and receipt["tick"] == tick and
              receipt["snapshot_id"] == packet["snapshot_id"] and
              receipt["source_stamp"] == packet["source_stamp"],
              f"{role} received a different observation")
@@ -292,6 +299,7 @@ def validate_lifecycle(events: Sequence[Mapping[str, Any]], *, mode: str,
     need(isinstance(events, Sequence) and not isinstance(events, (str, bytes)) and events,
          "lifecycle must be a non-empty sequence")
     remaining = float(wall_budget_ms)
+    debit = []
     attempts = 0
     terminal = None
     last_operation = None
@@ -310,12 +318,14 @@ def validate_lifecycle(events: Sequence[Mapping[str, Any]], *, mode: str,
              f"lifecycle[{index}] budget exceeds run budget")
         need(after <= before + 1e-9,
              f"lifecycle[{index}] replenishes the budget")
+        debit.append(before - after)
         remaining = after
         last_operation = operation
         if operation in {"append", "revise", "repeat"}:
             attempts += 1
             need(attempts <= max_attempts, "lifecycle attempt budget exceeded")
         if operation in {"revise", "repeat"}:
+            need(attempts > 1, "a revision or repeat requires a prior program")
             need(mode == "playground", "Exam cannot revise or repeat a program")
             need(event.get("same_seed") is True,
                  "Playground revise/repeat must declare same_seed")
@@ -327,6 +337,7 @@ def validate_lifecycle(events: Sequence[Mapping[str, Any]], *, mode: str,
             terminal = operation
     need(terminal is not None, "lifecycle must end with done/give_up/terminal failure")
     return {"attempts": attempts, "remaining_budget_ms": remaining,
+            "operation_debit_ms": math.fsum(debit),
             "terminal_operation": terminal, "last_operation": last_operation}
 
 
@@ -386,8 +397,9 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
     need(isinstance(ticks, Sequence) and not isinstance(ticks, (str, bytes)),
          "ticks must be a sequence")
     if compatibility_status != "pass":
-        need(len(ticks) == 0,
-             "NC/error compatibility traces cannot contain executable ticks")
+        need(not ticks and compatibility["reasons"] and not lifecycle["attempts"] and
+             lifecycle["terminal_operation"] == "give_up",
+             "NC/error must give a reason and give up without execution")
         return {
             "status": compatibility_status, "score_eligible": False,
             "unknown_execution": False, "ticks": 0, "delegated_ticks": 0,
@@ -400,7 +412,11 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
     seen_captures: set[str] = set()
     seen_physical_reads: set[str] = set()
     seen_source_stamps: set[str] = set()
+    need(not compatibility["reasons"], "compatible trace cannot have exclusion reasons")
     seen_requests: set[str] = set()
+    seen_snapshots, seen_frames, seen_grants = set(), set(), set()
+    camera_requests = cache_hits = 0
+    costs = []
     active_token: str | None = None
     expected_return = False
     delegated_ticks = 0
@@ -434,7 +450,15 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
         )
         need(observation["source_stamp"] == source_stamp,
              "tick source_stamp differs from observation")
-        validate_clock(tick_record["clock"])
+        snapshot = observation_summary["snapshot_id"]
+        frame = observation_summary["camera"]["frame_id"]
+        need(snapshot not in seen_snapshots and frame not in seen_frames,
+             "snapshot or frame identity reused across ticks")
+        seen_snapshots.add(snapshot)
+        seen_frames.add(frame)
+        camera_requests += observation["camera"]["read_requests"]
+        cache_hits += observation_summary["camera"]["cache_hits"]
+        costs.append(validate_clock(tick_record["clock"])["control_ms"])
         status = tick_record["execution_status"]
         need(status in EXECUTION, "invalid tick execution_status")
         path = tick_record["control_path"]
@@ -450,6 +474,8 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
                 need(owner == "cerebellum",
                      "delegated control must belong to cerebellum")
                 active_token = _validate_handoff(handoff, direction="brain_to_cerebellum")
+                need(active_token not in seen_grants, "delegation token reused")
+                seen_grants.add(active_token)
                 expected_return = bool(handoff["expected_return"])
                 handoffs += 1
         else:
@@ -476,17 +502,16 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
     need(len(ticks) > 0 or compatibility_status != "pass",
          "compatible trace must contain at least one tick")
     terminal = lifecycle["terminal_operation"]
-    if unknown:
-        need(terminal == "unknown_execution",
-             "unknown execution must close with unknown_execution lifecycle receipt")
-    elif rejected:
-        need(terminal == "rejected",
-             "rejected execution must close with rejected lifecycle receipt")
-    elif terminal == "done":
-        need(active_token is None,
-             "done is invalid while an expected hand-back is outstanding")
-    if active_token is not None:
-        need(not expected_return and terminal in {"give_up", "rejected"},
+    need(unknown == (terminal == "unknown_execution") and rejected == (terminal == "rejected"),
+         "terminal status contradicts the last dispatch")
+    need(lifecycle["attempts"] or (len(ticks) == 1 and (unknown or rejected)),
+         "executed commands require a program")
+    # Unassigned gaps between lifecycle events cannot cover uncharged tick costs.
+    control_ms = math.fsum(costs)
+    need(control_ms <= lifecycle["operation_debit_ms"] + 1e-9,
+         "control exceeds explicit lifecycle debit")
+    if active_token is not None and not (unknown or rejected):
+        need(not expected_return and terminal == "give_up",
              "delegation without return cannot close as a successful episode")
     return {
         "status": "pass", "score_eligible": False, "unknown_execution": unknown,
@@ -494,6 +519,8 @@ def validate_trace(trace: Mapping[str, Any]) -> dict[str, Any]:
         "ticks": len(ticks), "delegated_ticks": delegated_ticks,
         "handoffs": handoffs, "handbacks": handbacks,
         "camera_reads": len(seen_physical_reads), "task_sha256": task_digest,
+        "camera_requests": camera_requests, "camera_hits": cache_hits, "control_ms": control_ms,
+        "outstanding_expected_return": active_token is not None and expected_return,
         **manifest_info, "lifecycle": lifecycle,
         "score_boundary": {"physical_trials": 0, "model_scores": 0,
                            "official_score_claimed": False},
@@ -509,8 +536,26 @@ def compare_direct_hybrid(direct: Mapping[str, Any], hybrid: Mapping[str, Any]) 
         "policy_revision", "service_endpoints_sha256", "wall_budget_ms",
         "max_ticks", "rate_hz", "initial_state_sha256",
     )
-    reasons = [f"{field}_mismatch" for field in fields
-               if direct.get(field) != hybrid.get(field)]
+    need(isinstance(direct, Mapping) and isinstance(hybrid, Mapping), "pair must contain two cells")
+    reasons = []
+    for field in fields:
+        if field not in direct or field not in hybrid:
+            reasons.append(f"{field}_missing")
+            continue
+        values = direct[field], hybrid[field]
+        if field in ("seed_index", "init_state_id", "wall_budget_ms", "max_ticks", "rate_hz"):
+            minimum = 0 if field in ("seed_index", "init_state_id") else 1
+            valid = all(type(v) is int and v >= minimum for v in values)
+        elif field.endswith("_sha256"):
+            valid = all(isinstance(v, str) and len(v) == 64 and not set(v) - HEX for v in values)
+        else:
+            valid = all(isinstance(v, str) and v.strip() and "\x00" not in v for v in values)
+        if not valid:
+            reasons.append(f"{field}_invalid")
+        elif values[0] != values[1]:
+            reasons.append(f"{field}_mismatch")
+    if (set(direct) | set(hybrid)) - {*fields, "control_path"}:
+        reasons.append("unregistered_cell_fields")
     if direct.get("control_path") != "direct":
         reasons.append("left_cell_not_direct")
     if hybrid.get("control_path") != "hybrid":
@@ -525,6 +570,7 @@ def score_free_receipt(summary: Mapping[str, Any]) -> dict[str, Any]:
         "protocol": PROTOCOL, "status": summary.get("status"),
         "score_eligible": False,
         "unknown_execution": bool(summary.get("unknown_execution", False)),
+        "rejected_execution": bool(summary.get("rejected_execution", False)),
         "physical_trials": 0, "model_scores": 0,
         "official_score_claimed": False,
         "reason": "interface conformance only; independent physical check and replay required",

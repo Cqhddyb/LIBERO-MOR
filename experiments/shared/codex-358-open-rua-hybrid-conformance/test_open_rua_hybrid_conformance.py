@@ -246,6 +246,79 @@ class OpenRuaHybridTests(unittest.TestCase):
         self.assertTrue(mod.compare_direct_hybrid(direct, hybrid)["comparable"])
         changed = {**hybrid, "camera_policy_sha256": "d" * 64}
         self.assertFalse(mod.compare_direct_hybrid(direct, changed)["comparable"])
+        for field in common:
+            for kind in ("absent", "null", "empty"):
+                with self.subTest(field=field, kind=kind):
+                    left, right = dict(direct), dict(hybrid)
+                    for cell in (left, right):
+                        if kind == "absent":
+                            cell.pop(field)
+                        else:
+                            cell[field] = None if kind == "null" else " "
+                    self.assertFalse(mod.compare_direct_hybrid(left, right)["comparable"])
+        self.assertFalse(mod.compare_direct_hybrid({**direct, "seed_index": False}, hybrid)["comparable"])
+        self.assertFalse(mod.compare_direct_hybrid(direct, {**hybrid, "privileged": True})["comparable"])
+
+    def test_camera_budget_and_freshness(self):
+        original = self.trace([self.tick(0), self.tick(1)])
+        result = mod.validate_trace(original)
+        self.assertEqual((result["camera_reads"], result["camera_hits"], result["camera_requests"]), (2,2,4))
+        for change in ({"cache_hits": 2}, {"read_requests": 3}, {"frame_ids": ["frame-1"]},
+                       {"frame_ids": ["frame-0"]*2}, {"frame_ids": [None]*2}, {"tick": True}):
+            bad = copy.deepcopy(original)
+            bad["ticks"][1]["observation"]["camera"].update(change)
+            with self.assertRaises(mod.ConformanceError):
+                mod.validate_trace(bad)
+        obs = original["ticks"][1]["observation"]
+        for packet in [obs, *obs["consumers"].values()]:
+            packet["snapshot_id"] = "snapshot-0"
+        with self.assertRaises(mod.ConformanceError):
+            mod.validate_trace(original)
+
+    def test_budget_gap_is_not_a_tick_charge(self):
+        trace = self.trace([self.tick(0), self.tick(1)])
+        trace["lifecycle"][0]["remaining_budget_after"] = 995
+        # 110 ms elapsed but only 5+10 explicitly charged; two 10 ms ticks cannot fit.
+        with self.assertRaises(mod.ConformanceError):
+            mod.validate_trace(trace)
+        trace["lifecycle"][0]["remaining_budget_after"] = 990
+        self.assertEqual(mod.validate_trace(trace)["control_ms"], 20)
+
+    def test_terminal_needs_corresponding_last_dispatch(self):
+        for terminal in ("unknown_execution", "rejected"):
+            trace = self.trace([self.tick(0)])
+            trace["lifecycle"][-1]["operation"] = terminal
+            with self.assertRaises(mod.ConformanceError):
+                mod.validate_trace(trace)
+            trace["ticks"][0] = self.tick(0, path="delegated", owner="cerebellum", status=terminal,
+                handoff=dict(direction="brain_to_cerebellum", token="grant", expected_return=True))
+            result = mod.validate_trace(trace)
+            self.assertTrue(result["outstanding_expected_return"])
+            self.assertEqual(result["handbacks"], 0)
+            self.assertFalse(mod.score_free_receipt(result)["score_eligible"])
+
+    def test_grant_identity_not_reusable(self):
+        ticks = [self.tick(i, path="direct" if i%2 else "delegated", owner="brain" if i%2 else "cerebellum",
+                  handoff=dict(direction="cerebellum_to_brain" if i%2 else "brain_to_cerebellum",
+                               token="grant", expected_return=True)) for i in range(4)]
+        with self.assertRaises(mod.ConformanceError):
+            mod.validate_trace(self.trace(ticks))
+
+    def test_incomplete_permission_and_action_views(self):
+        for change in (lambda t: t["ticks"][0]["observation"].update(available_keys=[]),
+                       lambda t: t["ticks"][0].update(action=[0.1]),
+                       lambda t: t["action_spec"].update(extra="field"),
+                       lambda t: t["action_spec"].update(high=[True, 1]),
+                       lambda t: t["external_policy"].update(policy_revision=""),
+                       lambda t: t["external_policy"].update(runtime_revision=None)):
+            trace = self.trace([self.tick(0)])
+            change(trace)
+            with self.assertRaises(mod.ConformanceError):
+                mod.validate_trace(trace)
+
+    def test_distributed_example_is_still_valid(self):
+        result = mod.validate_trace(mod.load_json(HERE/"example_hybrid_trace.json"))
+        self.assertEqual((result["ticks"], result["handoffs"], result["handbacks"]), (4,1,1))
 
 
 if __name__ == "__main__":

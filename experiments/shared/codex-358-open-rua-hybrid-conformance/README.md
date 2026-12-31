@@ -75,3 +75,11 @@ python experiments/shared/codex-358-open-rua-hybrid-conformance/open_rua_hybrid_
 The module never starts a model, simulator, service or GPU job. A conforming
 trace is still **not** a benchmark score: the existing independent physical
 checker, strict/strict20 replay and CPU/no-render replay gates remain mandatory.
+
+### Admission correction (360)
+
+`compare_direct_hybrid` takes **only** the cell metadata fields listed in that function plus `control_path`, not a full trace. It now rejects missing, blank, null, mistyped, unknown and unequal bindings, including two identical omissions. The comparison is a necessary metadata check, not authority to run. The organizer must separately freeze phase, attempts, model and skill identities, reset conditions, actual visibility, units, controller and checker.
+
+For the shared-packet baseline, one physical read plus cache hits equals the number of requests exactly. Supply a frame ID per request, identical inside a tick and fresh across ticks, and one common snapshot and source stamp for both roles. Equal **pixel content** at different times is permitted; reusing the **identity** is not. Packet keys must match the declared baseline. Grant tokens are single use. Unknown or rejected final dispatches and their lifecycle terminals must agree in both directions. An unresolved delegated dispatch records any outstanding expected return; it cannot be counted as a return, a task outcome or permission to retry.
+
+`sum(control_ms)` must fit the sum of explicit lifecycle debits (`before − after`), not elapsed gaps. The clock is for disjoint intervals, not for summing overlapping execution. This checks aggregate accounting, not event-by-event clock authenticity. See [the real Worker qualification](../codex-359-rua-aspire-wire/README.md) for a different, snapshot-based protocol. Do not relabel its logical steps as shared-camera physical ticks.
