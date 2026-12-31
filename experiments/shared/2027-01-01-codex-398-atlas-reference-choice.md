@@ -10,3 +10,7 @@
 ## 2027-01-01T06:13:34+08:00 | Codex | 01 结果 · 128 份独立 BDDL 可解析，首帧尚未采样
 
 按 `198ee615`，[生成器与过程判定](../../scripts/vla_diag_atlas_reference_choice.py) 的 128 份 BDDL 经原生解析逐项通过，排序摘要 `7c25bc38cee407a2763aaeddab01ba55fc1f50370f7910daebf2d7fe6152bbe3`；八种指令语义在设计中各有近/远 8+8 个位置。与三份既有名单的无序图、种子、请求和控制键无交集。沿用 367 原始连续控制、物理信号与安全判定，只重排目标和参照，外报接触掩码恢复为物理索引。[计划](codex-398-atlas-reference-choice/plan.json) `5d530ac75f957ad269ccb272e0d24d88231e5587cfdfa73b8ac63f33728ba84d`。3.10/3.14 标准库各 8/8 反例通过，含错误换参照、两侧误碰和失守。未做复位或模型试次。
+
+## 2027-01-01T06:13:42+08:00 | Codex | 02 许可 · 仅四个预定先导起点
+
+[先导许可](codex-398-atlas-reference-choice/pilot.release.json) 限编号 0/21/42/63，按 01 筛查并执行，至多 12 条资格控制与独立回放，`run398.py pilot --dispatch`；封口后一次 `--publish`，双版本 `read398.py --verify pilot`。不调远端，其他组、新策略问答或动作不在本次许可。
