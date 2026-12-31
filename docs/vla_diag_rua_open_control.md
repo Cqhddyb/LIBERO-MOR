@@ -6,7 +6,7 @@
 
 **新宿主怎么接？** 若上层和小脑有相同的观测权限，先运行[单读四臂示例](../experiments/shared/codex-333-rua-open-control/one_read333.md)。实现 `position / proprio / capture / step` 四个方法即可复用原双进程协议，自动核对回合、时刻、双图与两侧交付，分开统计相机时间、工作端等待和控制墙钟。
 
-**多实例真的同时工作吗？** [三实例并发验收](../experiments/shared/codex-349-rua-concurrent-host/README.md)比较串行与并发的实收包、提案、逐拍物理状态与交还。共同控制区间中各实例完成 26、27、27 段。不同实例同拍的 84 对本体输入全部相同，单凭数值相等无法排除串线。该例不测模型成功率。
+**多实例真的同时工作吗？** [三实例并发验收](../experiments/shared/codex-349-rua-concurrent-host/README.md)比较串行与并发的实收包、提案、逐拍物理状态与交还。共同控制区间中各实例完成 26、27、27 段。不同实例同拍的 84 对本体输入全部相同，单凭数值相等无法排除串线。该例不测模型成功率。可用[采集时绑定本体来源](../experiments/shared/codex-349-rua-concurrent-host/origin.md)在交付前拒绝同值跨实例样本。此项为合成负控，不给旧的物理实验补签。
 
 **没写动作的一方也可能在做决定。** 用[双进程等待分解](../experiments/shared/codex-345-rua-hybrid-budget/README.md)核对四臂单读记录。提前接管臂中，上层未写入但有权选择写入者的 43 份回复占该臂工作端等待的 80.2%。不要把它们当成闲置开销。相机时间在打包内，真实阻塞全计入限时，不减出假想部署速度。
 
