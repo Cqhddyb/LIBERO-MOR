@@ -1,5 +1,7 @@
 # Run two controllers without exposing the evaluator
 
+**要接入会调用工具的视觉上层？** 按[双回合接入步骤](../experiments/shared/codex-380-rua-midreach-card/README.md)先跑无模型自检，再注册独立策略。第 16 拍根据两张图选工具，最后看图报告是否齐平；物理裁判独立计分。[48 局示例报告](../experiments/shared/codex-380-rua-midreach-card/report/report.html)把 36 次严格通过、12 次错失救援与 12 次终局误报分开列，附逐行证据和控制时间。固定技能知道初始目标，不测冷启动寻物或部署节拍。
+
 **如何区分技能不行和该交权时没交权？** 用[三轨诊断卡](../experiments/shared/codex-375-rua-visual-triad-card/README.md)在每道题上分别实跑直控、小脑全程、按需委托。[96 局实测](../experiments/shared/codex-374-rua-visual-triad/README.md)里，直控失败但小脑成功的 19 道题中，Hybrid 做成 8 道，余下 11 道未发起委托。三轨各收两端往返成本，单首帧、停表物理；不与逐拍重规划或部署节拍混算。
 
 **先区分权限、选位和执行。** [同提案的直控 / 委托卡](../experiments/shared/codex-370-rua-paired-diagnostic-card/README.md)统计改令、救回和损坏。[给对目标后的动作探针](../experiments/shared/codex-372-rua-frame-transfer/guide.md)则固定上游，交叉缺失本体输入与单通道命令衰减。[120 局报告](../experiments/shared/codex-372-rua-frame-transfer/README.md)保留一次独立回放失败的结果区间。二者不合并计分。

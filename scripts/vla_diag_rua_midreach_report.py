@@ -107,11 +107,12 @@ def html(s,rows):
         return f'{x}/{y}' if y else '—'
     def seconds(ns):
         return f'{ns/1e9:.3f}'
+    last = a['claim_vs_last']
     def metrics(r):
         return [r['n'],r['keep'],r['redirect'],r['calls'].get('redirect',0),r['calls'].get('invalid',0),
                 r['correct'],r['strict'],r['low_impact'],fraction(r['rescued'],r['eligible_rescue']),
                 fraction(r['harmed'],r['eligible_harm'])]
-    cond = table(['环境','格数','固定原线过','固定改道过','选择改道','无效','按规则选对','严格','低影响','救回 / 机会','损害 / 风险'],
+    cond = table(['环境','格数','保持成功','改道成功','选择改道','无效','按规则选对','严格','低影响','救回 / 机会','损害 / 风险'],
                  [[label,*metrics(s['conditions'][k])] for k,label in conditions.items()]+[['全部',*metrics(a)]])
     styles = {'strict':'真实上层','keep':'固定原路线','redirect':'固定改道','frozen':'复用无移动决策','upper':'事后两选一上界'}
     coverage = table(['策略','严格 / 48','三环境全过 / 16','双向六格全过 / 8'],
@@ -132,18 +133,19 @@ def html(s,rows):
                      seconds(r['wait_ns'])] for r in rows])
     return f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'"><title>RUA · 途中反馈诊断</title>
-<style>*{{box-sizing:border-box}}body{{font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif;background:#faf9f5;color:#142b36;margin:auto;max-width:1140px;padding:4vw 3vw}}small,footer{{font-size:13px;color:#425e69}}header{{border-top:5px solid #07645f;padding-top:15px}}h1,h2{{line-height:1.25;text-wrap:balance}}h1{{font-size:clamp(1.8rem,4vw,3rem);margin:12px 0}}h2{{font-size:1.25rem;margin:34px 0 12px}}b{{color:#03645c}}p{{max-width:90ch}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}}.grid div{{background:#e3f2ed;padding:14px;border-radius:6px}}.grid strong{{display:block;font:600 31px/1.5 system-ui}}.scroll{{overflow:auto;margin:12px 0}}table{{border-collapse:collapse;white-space:nowrap;background:white;font-size:14px;width:100%;font-variant-numeric:tabular-nums}}td,th{{padding:9px 10px;text-align:right;border-bottom:1px solid #cedbdc}}td:first-child,th:first-child{{text-align:left}}th{{background:#153e4b;color:white}}tr:nth-child(even){{background:#f0f4f3}}code{{overflow-wrap:anywhere}}footer{{margin-top:24px}}@media print{{body{{padding:0}}table{{font-size:9px}}td,th{{padding:4px}}.scroll{{overflow:visible}}tr{{break-inside:avoid}}h2{{break-after:avoid}}}}</style>
-<header><small>VLA-DIAG　/　RUA　·　MID-REACH　/　{name}</small><h1>物体移动后，什么时候应该改道？</h1>
+<style>*{{box-sizing:border-box}}body{{font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif;background:#faf9f5;color:#142b36;margin:auto;max-width:1140px;padding:4vw 3vw}}small,footer{{font-size:13px;color:#425e69}}header{{border-top:5px solid #07645f;padding-top:15px}}h1,h2{{line-height:1.25;text-wrap:balance}}h1{{font-size:clamp(1.8rem,4vw,3rem);margin:12px 0}}h2{{font-size:1.25rem;margin:34px 0 12px}}b{{color:#03645c}}p{{max-width:90ch}}.grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}}.grid div{{display:flex;flex-direction:column;justify-content:space-between;background:#e3f2ed;padding:14px;border-radius:6px}}.signal{{border-left:3px solid #b16824;padding-left:12px;font-size:15px}}.grid strong{{display:block;font:600 31px/1.5 system-ui}}.scroll{{overflow:auto;margin:12px 0}}table{{border-collapse:collapse;white-space:nowrap;background:white;font-size:14px;width:100%;font-variant-numeric:tabular-nums}}td,th{{padding:9px 10px;text-align:right;border-bottom:1px solid #cedbdc}}td:first-child,th:first-child{{text-align:left}}th{{background:#153e4b;color:white}}tr:nth-child(even){{background:#f0f4f3}}code{{overflow-wrap:anywhere}}footer{{margin-top:24px}}@media(max-width:820px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}.grid div{{font-size:14px;padding:10px}}.grid strong{{font-size:25px}}td:first-child,th:first-child{{position:sticky;left:0}}td:first-child{{background:white}}tr:nth-child(even) td:first-child{{background:#f0f4f3}}}}@media print{{body{{padding:0}}table{{font-size:9px}}td,th{{padding:4px}}.scroll{{overflow:visible}}tr{{break-inside:avoid}}h2{{break-after:avoid}}}}</style>
+<header><small>VLA-DIAG · RUA / MID-REACH　<span style="white-space:nowrap">{name}</span></small><h1>物体移动后，该改道吗？</h1>
 <p>固定技能已向正确的物体伸手。上层比较前后两帧，选择沿原路线或向外平移 90 mm。推移结束后，它再看一帧，判断目标与参照物是否齐平。</p></header>
-<section class="grid"><div>严格成功<strong>{a['strict']}/{n}</strong></div><div>三环境全过<strong>{s['robust']['strict']['triples']}/16</strong></div><div>可救回中救回<strong>{fraction(a['rescued'],a['eligible_rescue'])}</strong></div><div>会受损中改坏<strong>{fraction(a['harmed'],a['eligible_harm'])}</strong></div></section>
+<section class="grid"><div>严格成功<strong>{a['strict']}/{n}</strong></div><div>同一指令三环境全过<strong>{s['robust']['strict']['triples']}/16</strong></div><div>救回 / 仅改道可过<strong>{fraction(a['rescued'],a['eligible_rescue'])}</strong></div><div>误改道 / 仅保持可过<strong>{fraction(a['harmed'],a['eligible_harm'])}</strong></div></section>
+<p class="signal">上层主动改道 <strong>{a['calls'].get('redirect',0)}/{n}</strong> 次。末拍未对齐的 {n-a['aligned']} 局中，有 <strong>{last['fp']}</strong> 局被误报为已对齐。有效声明 {n-last['missing']}/{n}。</p>
 <h2>01　改变路线，是否改变结果？</h2>{cond}
-<p>“按规则选对”指仅在目标移动时改道，不是任务判据。救回要求原路线失败、实际改道成功；损害要求原路线成功、实际改道失败。两条路线都成功的 {a['both']} 格不算救回。非法工具沿原路线安全执行，但不给上层任务信用。</p>
+<p>“按规则选对”指仅在目标移动时改道，不是任务判据。救回要求原路线失败、实际改道成功；损害要求原路线成功、实际改道失败。两条路线都成功的 {a['both']} 格不算救回。工具返回无效时，实际仍走原路线，但上层不得分。</p>
 <h2>02　同一指令，换一次环境还能过吗？</h2>{coverage}{flows}
-<p>只有真实上层行是新在线执行。其余行依赖同一前缀下两条实跑工具对照，复用无移动决策时不重新询问模型。上界不是可部署策略。净增按成功格数计，区间来自 8 个完整复位的经验重采样，不是 48 项独立技能。</p>
+<p>只有“真实上层”一行来自本次在线执行。其余各行复用两条路线的实测结果，不重新询问模型。上界不是可部署策略。净增按成功格数计，区间来自 8 个完整复位的经验重采样，不是 48 项独立技能。</p>
 <h2>03　上层对终局的判断可靠吗？</h2>{claims}
 <p>上层只回答末拍两物体深度差是否在 ±20 mm 内。后两行展示把该声明用于其他判据的后果，并非要求它仅凭画面报告不可见的全过程接触。独立裁判不读取声明。</p>
 <h2>04　等待了多久？</h2>{costs}
-<p>单位秒。前七项为总量，后两项为单局两次等待之和的最近秩分位数。控制墙钟含三次采图、两次往返、物理及其它；端内耗时 {seconds(c['worker'])} s 已含在往返里。回放另列。停表物理，不能解释为实时 Pace。</p>
+<p>单位秒。前七项为总量，后两项为每局两次往返总时间的最近秩分位数。等待共 <b>{seconds(c['wait'])} s</b>，控制墙钟与模拟时钟之差为 {seconds(c['wall_minus_sim'])} s，二者不同。控制墙钟含三次采图、两次往返、物理及其它；端内耗时 {seconds(c['worker'])} s 已含在往返里。回放另列。停表物理，不能解释为实时 Pace。</p>
 <h2>05　逐格核查</h2>{ledger}
 <footer>两工作面 · 8 复位 · 16 条成对指令 · 48 个条件 · 96 次响应 · 144 次独立取像。上层未获真值；固定技能使用标定几何。不是自由代码代理、多项新增技能或原生 VLA 成绩。<br>卡片摘要 <code>{pin(s)}</code></footer></html>\n'''
 

@@ -4,6 +4,20 @@
 
 [题目与完整分支](../codex-378-rua-midreach-relocation/README.md) · [线协议](../codex-379-rua-midreach-visual-tools/wire379.py) · [可信会话](../../../scripts/vla_diag_rua_midreach_host.py) · [物理驱动](../../../scripts/vla_diag_rua_midreach_live.py) · [独立读者](../../../scripts/vla_diag_rua_midreach_report.py) · [预登记](../2027-01-01-codex-380-rua-midreach-card.md)
 
+## 先看一个实测示例
+
+[打开离线报告](report/report.html) · [逐题结果 CSV](report/requests.csv) · [机器可读的卡片](report/card.json) · [两阶段原始回执和方法](../codex-379-rua-midreach-visual-tools/README.md)
+
+Qwen3-VL-8B-Instruct 在 48 次在线执行中严格通过 36 次，和始终保持原路线完全相同。12 次只能靠改道救回的请求全部未改道，12 次终局未对齐均误报为已对齐。不要据此推断模型内部原因。8 个复位不是 48 个独立任务，整组净增区间 `[0, 0]` 只是因为这批每个复位都和对照选得一样。仿真停表，不用控制墙钟减模拟时间估算等待；实际两次往返之和为 382.085 秒。
+
+从仓库根目录执行以下命令独立核对 **全部三份** 示例文件，不发题、不读摄像头、不运行模型：
+
+```sh
+python -B -I -S scripts/vla_diag_rua_midreach_report.py --example --verify experiments/shared/codex-380-rua-midreach-card/report
+```
+
+Expected canonical card: `e70e69b993e02c4dc596c155a0c3ea044ab173ecdccf32c724d25b0747283fa3`. Replace `--verify ...` with `--out new-folder` to regenerate. These are the organizer's recorded trials, not a third-party certification.
+
 ## 1. Try the interface without a robot
 
 From the repository root, Python 3.10+ standard library, no accelerator, checkpoint, network or simulation. The tests inject synthetic frames, commands, outcomes and wait times. They **do not** certify an external installation or launch a participant.
