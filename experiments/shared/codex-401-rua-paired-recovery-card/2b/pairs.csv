@@ -1,0 +1,9 @@
+index,first,slot,decision_at,behavior,sham_switch,outage_switch,changed,sham_strict,playback,servo,strict,nominal,released,opportunity,rescue,harmed,sham_wait_ns,outage_wait_ns
+0,0,0,160,always_off,False,False,False,True,False,True,False,False,False,True,False,False,1859101600,1489491900
+0,0,1,440,always_off,False,False,False,True,False,True,False,True,False,True,False,False,1381829000,1583234900
+0,1,0,160,always_off,False,False,False,True,False,True,False,False,False,True,False,False,1507944500,1443044300
+0,1,1,440,always_off,False,False,False,True,False,True,False,True,False,True,False,False,1326949600,1536613400
+31,0,0,160,always_off,False,False,False,True,False,True,False,True,False,True,False,False,1695327400,1749145700
+31,0,1,440,always_on,True,True,True,True,True,True,True,True,True,False,False,False,1688887400,1622050900
+31,1,0,160,always_off,False,False,False,True,True,True,True,True,True,False,False,False,1601252700,1675281000
+31,1,1,440,always_off,False,False,False,True,False,True,False,True,False,True,False,False,1770193800,1641033900
