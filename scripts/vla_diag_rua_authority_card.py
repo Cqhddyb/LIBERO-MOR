@@ -313,6 +313,17 @@ def html(c,rows):
     paid = c['paired']
     kind = ('Qwen3-VL-8B-Instruct · 视觉原型小脑 · 示教动作头 · kitchen 留出'
             if c['host_seal'] else '评测方提供的配对记录 · 未独立认证模型身份')
+    no_success = paid['both_fail']==n
+    title = f'允许委托后，{paid["rescue"]} 条由失败变成功，<br>{paid["harm"]} 条由成功变失败'
+    if no_success:
+        title = f'两种权限下，{n} 个请求都未严格通过'
+        if d['selection']['reported']==h['selection']['reported']==n and h['selection']['correct']>d['selection']['correct']:
+            title = (f'选对位置的请求从 {d["selection"]["correct"]} 个增加到 {h["selection"]["correct"]} 个，'
+                     '<br>但仍没有一次严格成功')
+    note = f'配对 95% 区间 [{points(ci["lower"],n)}, {points(ci["upper"],n)}]'
+    if paid['rescue']+paid['harm']==0:
+        note = '没有成功与失败的翻转，不能据此判定等效'
+
     def td(values):
         return '<tr>'+''.join('<td>'+escape(str(x))+'</td>' for x in values)+'</tr>'
 
@@ -339,36 +350,39 @@ summary{cursor:pointer;color:#006659;font-weight:bold;padding:10px 0}footer{bord
 @media(max-width:620px){body{padding:15px 4%}th,td{padding:7px}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics div:last-child{grid-column:span 2}.metrics b{font-size:26px}}
 @media print{body{background:white;padding:0;font-size:11pt}table,header,.metrics{break-inside:avoid}th{color:black}th,td{font-size:9pt;padding:5px}h2{break-after:avoid}.wrap{overflow:visible}details{display:none}}
 </style><body><header><div class="brand"><span>VLA-DIAG &nbsp;/&nbsp; RUA</span><span>RECIPROCAL ALIGNMENT &nbsp;·&nbsp; 20 Hz</span></div>''',
-        f'<h1>允许委托后，{paid["rescue"]} 条由失败变成功，<br>{paid["harm"]} 条由成功变失败</h1>',
+        f'<h1>{title}</h1>',
         f'<p>{kind}</p><p class="muted">{reset} 个起点各交换一次目标，合计 {n} 个请求、{2*n} 次物理执行。两种权限都为大脑和小脑的独立提案付费。每个请求只改变是否允许交权。</p></header>',
         '<div class="metrics">']
     for name,x in [('Direct · 仅直控',d),('Hybrid · 可委托',h)]:
         parts.append(f'<div>{name}<b>{fraction(x["strict"],n)}</b><small>严格成功率 {percent(x["strict"],n)}</small></div>')
-    parts.append(f'<div>严格成功率差 · 百分点<b>{points(ci["change"],n)}</b><small>配对 95% 区间 [{points(ci["lower"],n)}, {points(ci["upper"],n)}]</small></div></div>')
+    parts.append(f'<div>严格成功率差 · 百分点<b>{points(ci["change"],n)}</b><small>{note}</small></div></div>')
     colors = [('both_pass','均通过','#234951'),('rescue','救回','#0e8973'),('harm','破坏','#c35a32'),('both_fail','均失败','#bfcac6')]
     parts.append('<div class="trail">'+''.join(f'<span style="flex:{paid[k]};background:{col}"></span>' for k,_,col in colors if paid[k])+ '</div>')
     parts.append('<div class="key">'+''.join(f'<span><i style="background:{col}"></i>{name} {paid[k]}</span>' for k,name,col in colors)+'</div>')
     grants,changes = c['grants']['n'],c['changes']['n']
     returns = c['return_counts']
-    parts.append(f'<h2>交还是接口事件，救回才是任务结果</h2><p>{n} 个请求中授权 {grants} 次，{returns["feedback"]} 次按反馈退手，{returns["scheduled"]} 次按预定拍退手，{returns["cap"]} 次触及上限。{changes} 次实际改变命令，{fraction(c["changes"]["rescue"],changes)} 由失败变成功。交还前一拍有机器人触碰物体 {fraction(c["contact_at_return"],grants)}。</p>')
+    parts.append(f'<h2>交还控制权后，任务结果改变了吗？</h2><p>{n} 个请求中授权 {grants} 次，{returns["feedback"]} 次按反馈退手，{returns["scheduled"]} 次按预定拍退手，{returns["cap"]} 次触及上限。{changes} 次实际改变命令，{fraction(c["changes"]["rescue"],changes)} 由失败变成功。交还前仍有接触：{fraction(c["contact_at_return"],grants)}。</p>')
     parts.append(start(['物理诊断','Direct','Hybrid']))
     def route(x):
         p = x['selection']
         return fraction(p['correct'],p['reported'])
+    def contacted(x):
+        p = x['selection']
+        return fraction(p['touched_if_correct'],p['correct'])
     def converted(x):
         p = x['selection']
         return fraction(p['strict_if_correct'],p['correct'])
-    for label,get in [('初始选位正确 / 已报告',route),('选位正确后严格通过',converted),
+    for label,get in [('初始选位正确 / 已报告',route),('选对后接触目标',contacted),('选对后严格通过',converted),
                       ('第一触点只有目标',lambda x:fraction(x['first']['target'],n)),
                       ('全过程未碰到目标',lambda x:fraction(n-x['touched'],n)),
-                      ('曾碰保护物',lambda x:fraction(x['protected'],n)),('仅对齐但不严格',lambda x:fraction(x['aligned_not_strict'],n)),
+                      ('曾碰保护物',lambda x:fraction(x['protected'],n)),('末窗对齐（不区分移动对象）',lambda x:fraction(x['relation'],n)),
                       ('换成相反指令才会通过',lambda x:fraction(x['swapped'],n)),
                       ('曾严格通过但最终失守',lambda x:fraction(x['lost'],n)),
                       ('低影响通过（含严格）',lambda x:fraction(x['low_impact'],n)),
                       ('同初态双向严格通过',lambda x:fraction(x['both_roles'],reset))]:
         parts.append(td([label,get(d),get(h)]))
     parts.extend([end,'<p class="muted">不同诊断可重叠。对齐不区分移动了哪件物品；严格还要求目标接触推进、保护物不被触碰或明显移动、无过度抬升和末窗释放。低影响仅放宽至最多 2 拍保护物接触。相反指令是同一轨迹的重新判读，不是新试次。</p>'])
-    parts.append('<h2>结果是否只来自某一对物体？</h2>')
+    parts.append('<h2>按物体组合查看结果</h2>')
     parts.append(start(['工作面 / 物体对','Direct','Hybrid','救回','破坏','去掉这组后差值 (pp)']))
     for g in c['graphs']:
         group = g['graph'].split('--')
@@ -377,7 +391,7 @@ summary{cursor:pointer;color:#006659;font-weight:bold;padding:10px 0}footer{bord
                          points(*g['leave_out']) if g['leave_out'] else '—']))
     parts.extend([end,'<p class="muted">区间按初态整组重采样 10,000 次，保留两种指令与两种权限。它描述这批初态的波动，不代表跨场地或全预训练分布。若没有任何翻转，退化区间不证明等效。</p>'])
     parts.append('<h2>控制墙钟与仿真时钟</h2>')
-    parts.append(start(['累计秒数','仿真','控制墙钟','采集与分包','大脑往返','小脑往返','落地','单次等待 P95']))
+    parts.append(start(['累计秒数','仿真','控制墙钟','采集与分包','大脑往返','小脑往返','执行与记账','单次等待 P95']))
     for mode in MODES:
         t = c['modes'][mode]['timing']
         parts.append(td([mode.title(),*(f'{x/1e9:.3f}' for x in [t['sim_ns'],*(t['total_ns'][k] for k in DURATIONS[:5]),t['wait_p95_ns']])]))

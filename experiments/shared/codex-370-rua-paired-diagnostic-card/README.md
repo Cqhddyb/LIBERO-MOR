@@ -4,6 +4,18 @@
 
 这张卡只回答一个问题：**相同大脑和小脑都发出原生动作提案后，允许大脑交权，任务结果改变了吗？** 比较的两条路径都要付双方的等待成本。委托次数、按时交还、命令改变、真正救回和破坏原成功是五个不同的数。分母是请求数；一对物体的两种相反指令共用一个起点，绝不是四个独立场景。需要工具调用与失败重试的监督代理请改用 [366](../codex-366-rua-process-report/README.md)。
 
+## 真实样例：留出 kitchen，46 对权限对照
+
+[打开离线报告](kitchen/report.html) · [逐请求 CSV](kitchen/requests.csv) · [汇总 JSON](kitchen/card.json) · [369 物理与模型证据](../codex-369-rua-alignment-authority/README.md)
+
+首帧视觉大脑 + 示教动作头，与同一大脑可选择委托给视觉原型小脑的版本。10 次授权中只有 8 次真的改变命令，全部纠正了选位。选对且实际触到目标从 10/46 变为 17/46，但末窗对齐、低影响和严格成功都为 0/46 对 0/46。这是**两套配置都没有完成任务**，不是两者等效。若把末窗对齐单独放宽到不区分移动对象，仍然为零。两端已在控制预算内顺序计费，不能把脑端自身计算耗时重复加到往返时间上。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_authority_card.py --example --verify experiments/shared/codex-370-rua-paired-diagnostic-card/kitchen
+```
+
+这条命令会重新校验 369 双阶段证据而不是把 `card.json` 当输入。收据投影 `dfa62acb003327fb9656920d814cc1e41c5a3ec045c1d1456d634185051adf6c`，规范卡 `8a7039567fcb14258fd7880d38e6f150492b78d702e2611145c6079926f95dbf`。私有原件检查、离线投影和原物理台账分别封存，摘要并不相同。
+
 ## Use with another controller
 
 Python 3.10+, repository root, no external packages. This narrow comparison is for **one shared initial frame, two deterministic full-horizon proposals, one optional delegated prefix and a single hand-back**. It is not the per-tick camera track, a general code agent, a test of network security or the continuous-physics Pace track. To assess strategies that replan from different post-action observations, do not force their later proposals to match. Use [Open Control](../../../docs/vla_diag_rua_open_control.md) instead.
