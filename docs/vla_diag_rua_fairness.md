@@ -11,6 +11,8 @@ uses fixed coding replies and a non-actuating two-endpoint sink. It is not a sco
 
 **[Audit your own actuator log](../experiments/shared/codex-364-rua-motion-audit/README.md)**: `python -B -I -S scripts/vla_diag_rua_motion_audit.py --input segment.json`. Compare planned, written and measured absolute positions. Use `--example fingers` to see the input or `--published` to recount all four probes. No GPU or simulator needed.
 
+**Can both paths deliver the same controls during object contact?** Use the [paired transport check and example](../experiments/shared/codex-368-rua-contact-parity/README.md) after the single-trace check. In two matched MuJoCo replay pairs, all 560 same-tick front inputs matched across paths, and both 30-tick delegations ended during contact. Camera service alone took 38.0% of the control wall. This is a seven-channel scripted OSC calibration, not a learned policy score, autonomous hand-back or continuous-physics Pace test.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the
