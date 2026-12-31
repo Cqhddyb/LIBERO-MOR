@@ -51,3 +51,7 @@ The offline audit checks the recorded first-frame decision, transport, command p
 ## Follow-up: missing hand feedback
 
 [Paired timing and placement results](hold.md). With one missing y reading both mixed controllers switched at the same boundary. With two, the earlier switch preserved the swapped basket placement. The primary within-D comparison had no gains or losses. These 32 new trials reuse the original 16 only as references.
+
+## Follow-up: changing the motion demonstrations
+
+[Why the 64-execution comparison has no score](motor.md). Even with independent checks on the executed trajectories, earlier input packets differed on shared action histories. The public negative example reproduces the refusal without rerunning an actor. This does not change the earlier clean or missing-feedback panels.
