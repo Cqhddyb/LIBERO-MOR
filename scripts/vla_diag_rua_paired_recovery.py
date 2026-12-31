@@ -24,8 +24,13 @@ SMALL = '8292045dd97f200fd8299e49736f3f770dff7754f3311d41715b704060292a47'
 
 @lru_cache(maxsize=2)
 def archived(size):
-    need(size == '2b', 'unknown closed panel')
-    audit, expected = base, SMALL
+    need(size in ('2b','8b'), 'unknown closed panel')
+    if size == '2b':
+        audit, expected = base, SMALL
+    else:
+        sys.path.insert(0,str(SHARED/'codex-399-rua-matched-visual-return'))
+        import read399 as audit
+        expected = 'f7c293d4d5e6b94f2b5559b1ba5cae98a5e74fcc78766418ea74b4a8ae40a3c4'
     docs = [audit.verify(p) for p in audit.PHASES]
     records = [r for doc in docs for r in doc['records']]
     jobs = sum(audit.plan()['phases'].values(), [])
@@ -162,7 +167,7 @@ def score(ledger, actor, commitment, seal):
     # a replay hygiene check, NOT proof of execution by an untrusted host.
     def evidence(r):
         return pin([r['turn'], r['host']['wall_ns'], r['replay_ns']])
-    old = {evidence(project(r)) for _,r in archived('2b')[0]}
+    old = {evidence(project(r)) for size in ('2b','8b') for _,r in archived(size)[0]}
     need(not old.intersection(evidence(r) for r in ledger['records']), 'borrowed reference receipt')
     return card(reg['jobs'],ledger['records'],'external',seal)
 
@@ -177,7 +182,7 @@ def display(out):
         return f'{x}/8'
     def sec(k):
         return f'{total[k]/1e9:.2f} 秒'
-    names = {'2b':'Qwen3-VL-2B-Instruct','external':'外部受测端'}
+    names = {'2b':'Qwen3-VL-2B-Instruct','8b':'Qwen3-VL-8B-Instruct','external':'外部受测端'}
     labels = {'always_on':'两次都开','always_off':'两次都关','selective':'仅失速开','inverted':'仅正常开'}
     def mark(value):
         return '<span class="ok">通过</span>' if value else '<span class="fail">失败</span>'
@@ -241,7 +246,7 @@ def export(out,folder,verify=False):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     kind = cli.add_mutually_exclusive_group(required=True)
-    kind.add_argument('--example',choices=('2b',))
+    kind.add_argument('--example',choices=('2b','8b'))
     kind.add_argument('--register',action='store_true')
     kind.add_argument('--ledger',type=Path)
     for k in ('actor','commitment','seal'):

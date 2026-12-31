@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交还后的视觉纠偏 · Qwen3-VL-8B-Instruct</title><style>body{color:#152e39;background:#f4f6f2;margin:0;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:30px 5vw}h1,h2{line-height:1.3}h1{font-size:clamp(25px,4vw,38px)}
+small,.meta{color:#506570}section{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+article,aside{padding:18px;background:white;border-top:3px solid #187566}b{display:block;font-size:33px}
+.ok,a{color:#09675a}.fail{color:#a33519}div{overflow:auto}table{background:white;width:100%;border-collapse:collapse;
+white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d4dfdd;padding:10px 13px;text-align:left}
+th{background:#143b49;color:white}code{font-size:12px;overflow-wrap:anywhere}aside{border-color:#ce8826;margin-top:22px}</style><main>
+<header class="meta">VLA-Diag　/　Hybrid　·　Qwen3-VL-8B-Instruct　·　给定正确顺序</header>
+<h1>控制权交还后，代理能否认出失速并救回任务？</h1>
+<p>两个已知起点，每个起点两条相反指令、两个交还位置。每格对照正常执行与失速一秒，共 8 对、16 条物理记录。</p>
+<section><article>失速后严格完成<b>2/8</b><small>继续原动作 2/8 · 反馈 8/8</small></article><article>有机会时实际救回<b>0/6</b><small>原动作失败，反馈能完成</small></article><article>仅在失速时切换<b>0/8</b><small>同条件正常时不切换</small></article><article>无故障误触发<b>0/8</b><small>失速时未触发 8/8</small></article></section><h2>相同条件下，切换是否有用？</h2>
+<p>第1次交还后救回 0/3；第2次交还后救回 0/3。失速时触发 0 次，实际改变后续动作 0 次，本可完成却被改坏 0/2。</p>
+<div><table><thead><tr><th>起点 · 顺序</th><th>交还 / 决策拍</th><th>正常与失速</th><th>继续播放</th><th>反馈对照</th><th>实际完成</th><th>结果</th></tr></thead>
+<tbody><tr><td>0 · AB</td><td>1 / 160</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr><tr><td>0 · AB</td><td>2 / 440</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr><tr><td>0 · BA</td><td>1 / 160</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr><tr><td>0 · BA</td><td>2 / 440</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr><tr><td>31 · AB</td><td>1 / 160</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr><tr><td>31 · AB</td><td>2 / 440</td><td>两次都关</td><td><span class="ok">通过</span></td><td><span class="ok">通过</span></td><td><span class="ok">通过</span></td><td>本可完成</td></tr><tr><td>31 · BA</td><td>1 / 160</td><td>两次都关</td><td><span class="ok">通过</span></td><td><span class="ok">通过</span></td><td><span class="ok">通过</span></td><td>本可完成</td></tr><tr><td>31 · BA</td><td>2 / 440</td><td>两次都关</td><td><span class="fail">失败</span></td><td><span class="ok">通过</span></td><td><span class="fail">失败</span></td><td>未救回</td></tr></tbody></table></div>
+<p class="meta">后三种完成情况均按失速后的原指令严格判定。正常时严格完成 8/8。AB 与 BA 只换先后；决策拍从 0 开始。</p>
+<h2>接口和预算</h2><p>实际交还 32 次，旧权限拒绝 32 次；读取相机 576 次，实际采集 288 次。</p>
+<p>累计控制墙钟 256.59 秒 = 其中模型往返 74.75 秒 + 相机服务 6.53 秒 + 其余控制 175.31 秒。模拟 448.00 秒。显示值四舍五入。</p>
+<aside>只测试顺序已知时的恢复。决策等待计入墙钟，物理暂停；不是实时部署、完整自主成功率或新试次。复核公开记录不能认证外部执行身份。</aside>
+<p><a href="pairs.csv">逐对 CSV</a>　<a href="card.json">完整 JSON</a></p><code>SHA-256 · 68ecba01a6e08591a42b42ab9000983173ff34ce59619b121e2996c50345b732</code></main></html>

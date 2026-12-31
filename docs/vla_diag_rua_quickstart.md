@@ -16,6 +16,8 @@
 
 **单题正确率接近，动作选择稳定吗？** [双菜单评分包与示例卡](../experiments/shared/codex-396-rua-menu-kit/README.md)把两条工具说明对调，模型从 33/64 到 32/64，但 61 次选择随首项翻转。下载权重之前即可复核，自己的无历史代理只需接两个回调。它只测选择，不给机器人成功分。
 
+**有控制权，能识别什么时候该接管吗？** [同一套 16 个输入的 2B 与 8B 诊断卡及外部接入](../experiments/shared/codex-401-rua-paired-recovery-card/README.md)。在给定顺序的 8 对正常/失速实测中，两模型都没救回 6 个可挽回的失败，但误触发和实际动作改变不同。`python -B -I -S scripts/vla_diag_rua_paired_recovery.py --example 8b --out my-recovery`
+
 **模型何时真的救回任务？** [交还后在线视觉干预](../experiments/shared/codex-394-rua-visual-return/README.md)在同一条件下比较故障与假干预。即使给定正确顺序，已有反馈路径能挽回的 6 次失败，真实上层一次也没救回。两起点、24 次去重物理执行，不是通用代理排名。
 
 **交还成功，动作就执行了吗？** [查看双物顺序与交还后运动损失](../experiments/shared/codex-392-rua-delivery-card/README.md)。同样 1/4 严格成功，一组过早开始第二件，另一组没完成第二件。`python -B -I -S scripts/vla_diag_rua_delivery_card.py --example --out my-return-report` 复核每次权限交还、实际动作和物体轨迹。固定控制器实验，不是代理排名。

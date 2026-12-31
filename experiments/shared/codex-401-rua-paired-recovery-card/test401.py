@@ -46,6 +46,19 @@ class Paired(unittest.TestCase):
         self.assertEqual(card['totals']['sim_ns'],448_000_000_000)
         self.assertFalse(card['certified'] or card['new_rollouts'])
 
+    def test_identical_visual_inputs(self):
+        small,large = (a.example(size) for size in ('2b','8b'))
+        self.assertEqual(large['overall']['behaviors']['always_off'],8)
+        self.assertEqual(large['overall']['rescue_rate'],a.rate(0,6))
+        self.assertEqual(a.pin(small),'9901b324956781fc815df235ef28b6886abe9993d38c31567ac6b2385352e391')
+        for x,y in zip(small['pairs'],large['pairs'],strict=True):
+            for k in ('index','first','slot','playback','servo','strict','opportunity'):
+                self.assertEqual(x[k],y[k])
+        d = deepcopy(self.correct)
+        d['records'][0] = a.project(a.archived('8b')[0][0][1])
+        with self.assertRaisesRegex(ValueError,'borrowed'):
+            run(d)
+
     def test_unconditional_is_not_selective(self):
         for rule,switch,fp,n in ((lambda x:x,8,0,8),(lambda x:True,8,8,0),(lambda x:False,0,0,0),
                                  (lambda x:not x,0,8,0)):
