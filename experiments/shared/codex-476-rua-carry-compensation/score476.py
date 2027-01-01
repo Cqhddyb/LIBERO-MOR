@@ -1,6 +1,5 @@
 """Join decisions to actual, closed pairs only. Standard library; no policy execution."""
 import argparse
-from itertools import groupby
 from pathlib import Path
 import sys
 
@@ -125,6 +124,8 @@ def external(response, expected_actor, expected_inputs, expected_support):
 
 
 def text_card(report):
+    def rate(num, den):
+        return f'{num}/{den}' if den else 'n/a'
     lines = ['Qwen3-VL-2B-Instruct | 4 starts, 16 requests, 32 handoffs, 64 physical branches.',
              'Offline visual choice on a known demonstration skill. Not a deployment or autonomous score.']
     for name in POLARITY.values():
@@ -132,8 +133,8 @@ def text_card(report):
         s = g['strict']
         lines.append(f"{name}: progress {g['progress_correct']}/32; strict {s['chosen']}/32; "
                      f"no patch {s['no']}/32; always patch {s['yes']}/32; threshold {s['measured_threshold']}/32; "
-                     f"upper bound {s['possible']}/32. Rescues {s['rescue']}/{s['patch_only']}, "
-                     f"harms {s['harm']}/{s['no_patch_only']}, roundtrip within 350 ms {g['roundtrip_in_time']}/32.")
+                     f"upper bound {s['possible']}/32. Rescues {rate(s['rescue'],s['patch_only'])}, "
+                     f"harms {rate(s['harm'],s['no_patch_only'])}, roundtrip within 350 ms {g['roundtrip_in_time']}/32.")
     lines.append(f"Changing wording changed the command {report['wording_action_flips']}/32 times.")
     return '\n'.join(lines)
 
