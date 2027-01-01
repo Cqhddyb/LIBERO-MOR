@@ -40,6 +40,17 @@ These are requests on four work surfaces, **not** room counts or extra training 
 python -B -I -S scripts/vla_diag_atlas_process_coverage.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out coverage.json
 ```
 
+### 1.1 带载交还与提举四联 / Lift and hand-back
+
+另外 16 个起点 × 4 条指令可用同一个 `Policy` 协议，通过独立入口执行，不传给上面的 `contacts` 或 `pairs`。目标是把指定物体垂直提起 6 或 12 厘米，保持一秒后放回、松手并撤离。见[完整运行命令](../experiments/shared/codex-439-rua-loaded-handback/README.md)和[无仿真器导出与判分包](../experiments/shared/codex-440-atlas-process-quartet-kit/README.md)。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_lift.py list
+python -B -I -S experiments/shared/codex-439-rua-loaded-handback/handback439.py --verify ca8d4bbb4a434b7a89269543cfcf2cbd8380bc2cf7c6d68842f70a5d17f89cea
+```
+
+第二行只读已封工程对照。先看 `returned → next_direct → loaded_takeovers`：两条含技能路径合计 120 次交还，8 次下一拍直控，实际带载 0 次。此时“交还后掉物率”没有分母，不能填成 0%。不要用交还次数代替任务成功，也不要把本面板合并到旧表。
+
 ## 2. 接策略 / Implement the policy
 
 用同一套 `Policy` 文件。没有参数的构造函数、`reset(self)`、`predict(self, obs)`。一次直接给出一个动作块或将该块交给技能。只需直控时不指定 `--skill`。Do not import the simulator or read the evaluator's files. Only the current instruction, two camera frames and three proprioception fields are visible.
