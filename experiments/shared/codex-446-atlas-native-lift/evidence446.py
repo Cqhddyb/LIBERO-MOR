@@ -83,7 +83,7 @@ def fresh(data,model,phase,store):
 
 def check(data,model,phase,store):
     prior = pilot.original(data,store)
-    units = [inspect(store[j['key']],data[0]['starts'][0],j,data[1]['profiles'][model]['horizon'])
+    units = [inspect(store/j['key'],data[0]['starts'][0],j,data[1]['profiles'][model]['horizon'])
              for j in pilot.remaining(data[1],model)]
     doc = dict(plan=pilot.PIN,model=model,phase=phase,interrupted=prior if model=='molmo' else None,units=units)
     assess(data,model,phase,doc)

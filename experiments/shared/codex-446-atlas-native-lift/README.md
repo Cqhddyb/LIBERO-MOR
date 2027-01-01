@@ -13,3 +13,24 @@ python -B -I -S experiments/shared/codex-446-atlas-native-lift/first446.py
 - 停表时钟：280 拍 / 20 Hz = 14 s 模拟时间，25.341 s 墙钟，差值 +11.341 s。策略重置与请求阻塞合计 20.347 s，包含工作端计时 13.277 s。两者之差还包括协议、进程、重置和传输，不是纯网络耗时。服务装载在局外，本局无本进程单独热身。没有部署态的实时分数。
 
 No score is imputed for an interrupted host. Only the disclosed cell can be regraded. A second grasp, dwell or eventual release alone does not constitute a successful return. See [the append-only execution history](../2027-01-01-codex-446-atlas-native-lift.md) for resource and admission status.
+
+## TBD-VLA：同一初态，换目标和高度
+
+```bash
+python -B -I -S experiments/shared/codex-446-atlas-native-lift/tbd446.py
+python -B -I -S experiments/shared/codex-446-atlas-native-lift/test_tbd446.py
+```
+
+[本端原件投影](tbd-pilot.json.gz) · [封条](tbd-pilot.seal.json) · [单端复算](tbd446.py)。预期摘要 `3433cbcdbb644ce2978e944232f8f3a683ef5f96def4caa4cf0d90e7a359e344`。同一工作面的一组指令，不是四个独立场景。全部原生策略实写，**不是** RUA 决策。图像、动作、私有日志不上库。
+
+| 要求提起后放回的物体与高度 | 名义末窗 | 碰到目标 | 两个候选中的首抓 | 另一候选峰值 | 严格 / 宽松 |
+|---|---|---|---|---:|---|
+| 黄油 6 cm | 是 | 否 | 均未抓住 | 0 | 否 / 否 |
+| 黄油 12 cm | 是 | 否 | 均未抓住 | 0 | 否 / 否 |
+| 巧克力布丁 6 cm | 否 | 否 | 黄油，第 52–280 拍 | 241.024 mm | 否 / 否 |
+| 巧克力布丁 12 cm | 否 | 否 | 黄油，第 53–280 拍 | 234.400 mm | 否 / 否 |
+
+两条黄油题的名义末窗均成立，但目标从未被碰到。第一条另有 20 拍旁物接触，第二条没有旁物接触。布丁题是持续抓住另一个候选，不是按错高度完成了另一条指令。这里不能从失败推断训练覆盖或架构缺陷。
+
+- 4 × 280 = 1,120 拍，96 次原生查询，H=12；每条末块只写 4 拍，四条共舍去 32 拍提案。合计模拟 56 s、锁步墙钟 42.297 s、复位及请求阻塞 25.534 s，其中模型工作进程 15.199 s；不能把锁步时间当作实时 Pace 成绩。
+- 4 个位置各自在实写后已经独立物理复放并通过检查。原调度器在最后合并时把 `Path` 当下标容器而停止。修正的只读核收器按每个已用键打开原目录，复核每个包、完整响应、实际前缀和旧回放凭据；不重做任何推理或回放，也不补写原进程退出收据。原计划仍只有 5/8 有结果（另 1 个未知、2 个未签），没有配对排名或 120 格扩测授权。
