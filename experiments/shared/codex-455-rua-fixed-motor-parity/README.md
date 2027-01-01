@@ -36,3 +36,18 @@ python -B -I scripts/vla_diag_rua_motor_parity.py --ledger private.json --policy
 ```
 
 The work directory is a new local temporary folder with only trusted repository code and a data-only lookup; use a private machine. The JSON report does not include the images, instruction packets or actions. A seal checks consistency, not provenance. `proposed` covers every native row, `applied` covers only the 280 rows acknowledged by the sink. Only the last block can be truncated. Every grant, successor, capture and cache hit is reconciled by the [mixed-width host](../codex-447-rua-unequal-horizons/README.md) and matched against a separately calculated schedule. All routes must also match the native stream, not just each other. Timings are checked for completeness but excluded from the deterministic report: lookup cost is not inference latency. `success` and `pace` are null by construction.
+
+## A learned motor, not an autonomous agent
+
+[Plan](commission.json) · [OFT deployment profile](../codex-449-atlas-oft-transfer/README.md) · [Public receipt](oft.json) · [Audit](receipt455.py)
+
+```sh
+python -B -I experiments/shared/codex-455-rua-fixed-motor-parity/receipt455.py
+python -B -I -m unittest discover -s experiments/shared/codex-455-rua-fixed-motor-parity
+```
+
+One offline BF16 OpenVLA-OFT worker, one reset, no warmup, **35 distinct synthetic dual-view inputs × 8 rows**. The producer returned 280 normalized seven-component float32 rows (7,840 bytes). All three RUA routes matched the native proposals and applied bytes at every row. In the mixed route, 18 returns led to 17 direct writes and one end of budget. In the skill-only route, all 34 nonterminal returns led to redelegation. Both had 70 actual sensor captures, plus 36 and 70 same-tick cache hits respectively. No model was called during lookup.
+
+This checks delivery **after** the native motor adapter. Its gripper helper binarizes the gripper before the transport boundary; no intermediate grip values were observed. The ramps above check that the channel can also carry those values. Neither test is evidence of correct physical execution, task understanding, autonomous routing, or latency gains. The synthetic inputs are not Atlas trials.
+
+The default audit reconstructs the frozen plan, checks the public seal, source identities, schedules and reported byte commitments. It cannot recover private commands or authenticate a producer from a digest. Only an organizer with the original trusted store can use `--store ABSOLUTE_PRIVATE_DIRECTORY` to check the worker receipts and feed those answers through the three lookup routes. This does not start a policy producer or repeat inference. `commission455.py` only checks the plan: its `issued_by_planner=0` is not an idle or retry signal. The registered service and all 35 requests have been spent.

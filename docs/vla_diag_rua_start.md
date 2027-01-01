@@ -140,6 +140,8 @@ python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-wid
 
 **同一小脑换控制路径时，会丢动作或多拍图吗？** 运行 `python -B -I scripts/vla_diag_rua_motor_parity.py --demo --width 8 --text`。同一份原生输出经过全直控、全委托、交替接手三路真实工作进程，逐包核双图、本体、连续动作、截尾和交还。全委托有 35 次交还，但没有一次下一块转直控。用 `--width 12` 验证最后 12 拍只写 4 拍；[接自己的已封原生答卷](../experiments/shared/codex-455-rua-fixed-motor-parity/README.md)无需重复推理。这是接口一致性测试，不是三份模型成绩。
 
+**真实小脑的例子。** [OpenVLA-OFT 验收](../experiments/shared/codex-455-rua-fixed-motor-parity/README.md#a-learned-motor-not-an-autonomous-agent)用合成观测只推理 35 次。同一份 280 拍连续指令三路送达完全一致。夹爪在模型原生适配器内已经二值化，所以另保留上面的连续夹爪哨兵。`python -B -I experiments/shared/codex-455-rua-fixed-motor-parity/receipt455.py` 核对公开承诺与计数，不会运行模型，也不能凭摘要恢复私有动作。
+
 ### 先测等待期间的控制权 / Test the live clock without a robot
 
 ```sh
