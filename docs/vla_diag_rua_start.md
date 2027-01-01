@@ -73,6 +73,13 @@ python -B -I -S scripts/vla_diag_rua_load_window.py --example
 python -B -I -S scripts/vla_diag_rua_load_window.py --batch new.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out windows.json
 ```
 
+**真实上层会按时机松手吗？** [8B 现场双时刻接手](../experiments/shared/codex-443-rua-visual-release/README.md)和逐题反动作都是严格 16/32，但通过的是完全不同的题。上层在高位的 16 次失持全部晚于第一拍，其中 14 次仍通过名义区域末窗。[同图换问法与相机冲突对照](../experiments/shared/codex-444-rua-view-polarity/README.md)中，64 对陈述换向后布尔回答都翻转，动作却都没变。这里是四个开发起点、固定示教接手时的一次视觉判断，不是自由规划或端到端抓取成绩。
+
+```sh
+python -B -I -S experiments/shared/codex-443-rua-visual-release/release443.py --verify both --expect 8ce85fbd1d4380865738df8550168cf3e486873f3401ab17da360abdc8b2b28b
+python -B -I -S experiments/shared/codex-444-rua-view-polarity/views444.py --verify
+```
+
 ## 2. 接策略 / Implement the policy
 
 用同一套 `Policy` 文件。没有参数的构造函数、`reset(self)`、`predict(self, obs)`。一次直接给出一个动作块或将该块交给技能。只需直控时不指定 `--skill`。Do not import the simulator or read the evaluator's files. Only the current instruction, two camera frames and three proprioception fields are visible.
