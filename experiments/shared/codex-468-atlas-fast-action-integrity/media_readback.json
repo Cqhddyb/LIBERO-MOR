@@ -1,0 +1,11 @@
+{
+  "authorized": false,
+  "checkpoint": "f2168490fe46ec4084a81d300613458f375c5ac7aefa62d1295f5ab935fb6968",
+  "models_loaded": 0,
+  "objects": 14,
+  "policy_calls": 0,
+  "preflight": "1e7e893f5eba323648ad2097f9401d6d0319103dc00fa80843464f14388dece4",
+  "preflight_manifest": "cb6bcfa7dd9d13593185ce143b5a4f96b232beb3c7ecd9e9979cab93d39ecab5",
+  "readback": true,
+  "size": 10849709967
+}
