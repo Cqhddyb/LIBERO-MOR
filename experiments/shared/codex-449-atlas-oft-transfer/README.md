@@ -63,3 +63,25 @@ python -B -I -S "$D/exports449.py" oft-export fork-export/src/transformers
 ```
 
 Keep these exports outside version control. The checker compares the aggregate of path, size and Git blob ID to the previously pinned inventories, checks the eleven additional SHA-256 values and distinguishes the proposed policy identity from five prior or pending identities. This does not inspect private attempt journals, prove camera parity, or authorize a pilot. It does **not** verify the Python environment or load a policy.
+
+## Runtime preflight: a candidate environment, not a loaded policy
+
+[Dependency lock](runtime.json) · [Offline checks](runtime449.py) · [Record](../2027-01-01-codex-449-atlas-oft-transfer.md)
+
+Use a separate inspector (Python 3.10+, `packaging` 26.4 for this check). None of these commands installs packages, executes the exports, deserializes a checkpoint, reserves a GPU or creates an attempt. The inspector uses **target** CPython 3.10.22, Linux x86-64, manylinux 2.28 markers even on Windows. Leave the upstream code outside the inspector's Python path.
+
+```bash
+D=experiments/shared/codex-449-atlas-oft-transfer
+python -B -I "$D/runtime449.py"
+python -B -I "$D/test_runtime449.py"
+# Optional checks when the corresponding exact artifacts are available:
+python -B -I "$D/runtime449.py" --sources oft-export fork-export/src/transformers
+python -B -I "$D/runtime449.py" --metadata /path/to/metadata
+python -B -I "$D/runtime449.py" --wheels /path/to/exact-wheelhouse
+python -B -I "$D/runtime449.py" --layer /path/to/isolated-target
+```
+
+- The default checks 62 distribution identities, 80 active dependency edges and 12 guards from the pinned fork. `--sources` additionally checks both export inventories and reads the fork guards as syntax, not code. `--metadata` expects the selected filenames with `.metadata` appended. It checks the raw metadata digests, re-evaluates the target environment markers from the original bytes and checks the active requirements against the lock. The two PyTorch index entries lack sizes, not SHA-256 commitments.
+- `--wheels` requires an exclusive directory, verifies every wheel **before** opening its internal metadata, and does not install it. `--layer` checks the names and metadata in a dedicated unpacked target and rejects duplicate distributions, a second Transformers tree and conflicting package names. It **cannot** establish that all installed bytes are correct. Never add an untrusted target to the inspector environment. Before any approved loading test, independently verify the actual installed files, packages, credentials isolation, offline settings, device and import paths. Run the worker with isolated, bytecode-free Python and no site initialization; use only vetted, explicit import paths. No `.pth` hooks or host packages.
+- This is **not** an installation of the training project. Its `pyproject.toml` at `e4287e9…` (SHA-256 `f0c820b3ee1dc9e4d379d1d28b3558c6cb0c5106fb6fb5ecb4abb46e377125cc`) specifies Torch 2.2.0, torchvision 0.17.0 and a different Transformers source. This candidate uses Torch 2.7.1+cu128 and torchvision 0.22.1+cu128 with the explicit 4.40.1 OFT fork above, **not** a generic Transformers wheel. No TensorFlow training stack is present. The existing adapter provides import placeholders and PIL resize/crop. Use an isolated process: the robot helper changes JSON serialization on import, and the platform constants inspect the command line. A generic package named `experiments` can capture the namespace even if the OFT directory was prepended. Only `transformers` should be present in its exported parent directory.
+- `timm` 0.9.10, `tokenizers` 0.19.1, `draccus` 0.8.0 and `sentencepiece` 0.1.99 are fixed. `diffusers` is present because the action-head module imports its scheduler even on the L1 path. Hub metadata must satisfy the fork without the adapter's version workaround. The reported metadata checks are not a binary compatibility test, proof of identical historical preprocessing, a successful CUDA import, or a third model on the common panel.
