@@ -43,7 +43,7 @@ def save(p,obj):
 
 def cases(panel,anchor):
     need(valid(anchor) and pin(panel)==anchor and panel['version']==q.VERSION and
-         valid(panel['plan']) and valid(panel['example']) and valid(panel['archived']), 'different panel')
+         valid(panel['plan']) and valid(panel['example']) and valid(panel['answers']) and valid(panel['archived']), 'different panel')
     rows = panel['rows']
     index = {r['observation']['packets'][1]:r for r in rows}
     request = {(r['pair'],r['side'],r['condition']) for r in rows}
@@ -86,6 +86,10 @@ def outcomes(rows,actions):
     return report
 
 
+def receipts(doc):
+    return pin(sorted(pin(x) for x in doc['records']))
+
+
 def score(panel,anchor,doc,actor,seal,commitment=None):
     sample = actor==panel['archived']
     need(valid(actor) and set(doc)=={'actor','panel','records'} and type(doc['records']) is list and
@@ -94,6 +98,7 @@ def score(panel,anchor,doc,actor,seal,commitment=None):
         need(commitment is None and seal==panel['example'],'archived ledger differs')
     else:
         need(pin(register(panel,anchor,actor))==commitment,'bad registration')
+    need((receipts(doc)==panel['answers'])==sample, 'copied example or changed archive')
     index = dict(cases(panel,anchor))
     answers,elapsed = {},[]
     for r in doc['records']:

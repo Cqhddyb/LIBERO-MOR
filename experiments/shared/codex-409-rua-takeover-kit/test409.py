@@ -29,7 +29,7 @@ def fixture():
                 h = enc(dict(prompt=q.prompt(text,v,m,obs['dx_um']),frames=images))+b'\n'
                 probes[sha(h)] = sha(h+b''.join(rgb))
     keys = sorted(probes,key=lambda h:pin([q.VERSION,h]))
-    return dict(version=q.VERSION,plan=pin('plan'),archived=pin('example'),example=pin('example ledger'),
+    return dict(version=q.VERSION,plan=pin('plan'),archived=pin('example'),example=pin('example ledger'),answers=pin('answer set'),
                 rows=rows,packets=[probes[k] for k in keys]),cache
 
 
