@@ -2,6 +2,8 @@
 
 **交还之后，目标物什么时候才有反应？** [逐拍看换权、改令与任务效果](../experiments/shared/codex-467-rua-handover-effect/README.md)。在既有 8B 在环实验中，执行端半增益时 160 次技能交还全部正常，16 个可救机会却都没有提前接管。单看交还率会漏掉这一点。运行 `python -B -I -S scripts/vla_diag_rua.py example handover --text` 查看完整诊断；已有本地三支执行记录可用 [handover-score](../experiments/shared/codex-467-rua-handover-effect/README.md#handover-score)。
 
+**如何判断接手的是策略还是回退控制？** `python -B -I scripts/vla_diag_rua.py example origin --text`（需要 NumPy）。[八拍动作来源审计和 `origin-score`](../experiments/shared/codex-469-rua-action-origin/README.md)分开记录委托位、直控与技能提案、实际写入。合成例中一次技能回退对应四次交付、三次实写；另一次只交付未实写。没有分支记录就报告未知，不从七维动作推测来源。
+
 **在发第一张票之前**，请先做[四环境容量检查](../experiments/shared/codex-466-rua-world-capacity/README.md)。单环境启动通过不代表四环境能同时运行。资源中止单独出收据，没有任务分。
 
 **如何公平比较直控、技能、整窗委托和提前接手？** [八拍同步四权限接入与复算](../experiments/shared/codex-464-rua-matched-live-fanout/README.md)用四个独立环境、相同的观测权限和双端提案，分别看交还、换权、改令及物理获救。可运行 `python -B -I experiments/shared/codex-464-rua-matched-live-fanout/exercise464.py`（需要 NumPy）。示例只做合成验收，不是模型分数。

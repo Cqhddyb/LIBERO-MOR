@@ -1,0 +1,472 @@
+{
+  "cases": {
+    "blind": {
+      "calls": {
+        "brain": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 102,
+          "unknown": 102
+        },
+        "choice": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 102,
+          "unknown": 102
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 102,
+          "unknown": 102
+        }
+      },
+      "delivered": {
+        "fallback": 0,
+        "policy": 0,
+        "total": 280,
+        "unknown": 280
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "unknown",
+        "motion": "unknown",
+        "opening": "unknown",
+        "path": "unknown",
+        "previous_motor": "unknown",
+        "tick": 8
+      },
+      "plan": "824bbf8914a4063652d14edd3e821a1004e7fd8c72e23cc4b6aa35507cfd9072",
+      "reclaims": {
+        "fallback": 0,
+        "policy": 0,
+        "total": 17,
+        "unknown": 17
+      },
+      "seal": "ea93171fedead47ae782f43f9af214b346596b4fa382e6faee2424c27247d1ba",
+      "unused": {
+        "fallback": 0,
+        "policy": 0,
+        "total": 140,
+        "unknown": 140
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 35,
+          "unknown": 35
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 35,
+          "unknown": 35
+        },
+        "fixed": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 35,
+          "unknown": 35
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 0,
+          "total": 35,
+          "unknown": 35
+        }
+      }
+    },
+    "choice": {
+      "calls": {
+        "brain": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "choice": {
+          "fallback": 1,
+          "policy": 101,
+          "total": 102,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        }
+      },
+      "delivered": {
+        "fallback": 0,
+        "policy": 280,
+        "total": 280,
+        "unknown": 0
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "fallback",
+        "motion": "policy",
+        "opening": "policy",
+        "path": "fallback",
+        "previous_motor": "policy",
+        "tick": 8
+      },
+      "plan": "65c45328193bfae0e2aca367c75bdd2ea6b68cc75a82474f52ab7666082a492d",
+      "reclaims": {
+        "fallback": 1,
+        "policy": 16,
+        "total": 17,
+        "unknown": 0
+      },
+      "seal": "30bf1077131106ad3b7cda606eb6db58d238085bbe799b9b697a3b69d1e90ac5",
+      "unused": {
+        "fallback": 0,
+        "policy": 140,
+        "total": 140,
+        "unknown": 0
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "fixed": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        }
+      }
+    },
+    "direct": {
+      "calls": {
+        "brain": {
+          "fallback": 1,
+          "policy": 101,
+          "total": 102,
+          "unknown": 0
+        },
+        "choice": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        }
+      },
+      "delivered": {
+        "fallback": 3,
+        "policy": 277,
+        "total": 280,
+        "unknown": 0
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "policy",
+        "motion": "fallback",
+        "opening": "policy",
+        "path": "fallback",
+        "previous_motor": "policy",
+        "tick": 8
+      },
+      "plan": "65c45328193bfae0e2aca367c75bdd2ea6b68cc75a82474f52ab7666082a492d",
+      "reclaims": {
+        "fallback": 1,
+        "policy": 16,
+        "total": 17,
+        "unknown": 0
+      },
+      "seal": "289b0d7308054ea3d691d2a6735100390bb7b32727f6919991a8670654c8480d",
+      "unused": {
+        "fallback": 2,
+        "policy": 138,
+        "total": 140,
+        "unknown": 0
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 1,
+          "policy": 34,
+          "total": 35,
+          "unknown": 0
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "fixed": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        }
+      }
+    },
+    "policy": {
+      "calls": {
+        "brain": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "choice": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        }
+      },
+      "delivered": {
+        "fallback": 0,
+        "policy": 280,
+        "total": 280,
+        "unknown": 0
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "policy",
+        "motion": "policy",
+        "opening": "policy",
+        "path": "policy",
+        "previous_motor": "policy",
+        "tick": 8
+      },
+      "plan": "65c45328193bfae0e2aca367c75bdd2ea6b68cc75a82474f52ab7666082a492d",
+      "reclaims": {
+        "fallback": 0,
+        "policy": 17,
+        "total": 17,
+        "unknown": 0
+      },
+      "seal": "2f3ff65340d3cb12b4bde1cf528cfaec1781bf2db596cd0f097c02a8463d2e82",
+      "unused": {
+        "fallback": 0,
+        "policy": 140,
+        "total": 140,
+        "unknown": 0
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "fixed": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        }
+      }
+    },
+    "skill": {
+      "calls": {
+        "brain": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "choice": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 1,
+          "policy": 101,
+          "total": 102,
+          "unknown": 0
+        }
+      },
+      "delivered": {
+        "fallback": 4,
+        "policy": 276,
+        "total": 280,
+        "unknown": 0
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "policy",
+        "motion": "policy",
+        "opening": "policy",
+        "path": "fallback",
+        "previous_motor": "fallback",
+        "tick": 8
+      },
+      "plan": "65c45328193bfae0e2aca367c75bdd2ea6b68cc75a82474f52ab7666082a492d",
+      "reclaims": {
+        "fallback": 1,
+        "policy": 16,
+        "total": 17,
+        "unknown": 0
+      },
+      "seal": "460c0af21737648a9e051dc9a810bbec94ff4cce52a6590f2df29f96e8d22f55",
+      "unused": {
+        "fallback": 1,
+        "policy": 139,
+        "total": 140,
+        "unknown": 0
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 1,
+          "policy": 34,
+          "total": 35,
+          "unknown": 0
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "fixed": {
+          "fallback": 1,
+          "policy": 34,
+          "total": 35,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 1,
+          "policy": 34,
+          "total": 35,
+          "unknown": 0
+        }
+      }
+    },
+    "unused": {
+      "calls": {
+        "brain": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "choice": {
+          "fallback": 0,
+          "policy": 102,
+          "total": 102,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 1,
+          "policy": 101,
+          "total": 102,
+          "unknown": 0
+        }
+      },
+      "delivered": {
+        "fallback": 1,
+        "policy": 279,
+        "total": 280,
+        "unknown": 0
+      },
+      "first_reclaim": {
+        "changed": true,
+        "decision": "policy",
+        "motion": "policy",
+        "opening": "policy",
+        "path": "policy",
+        "previous_motor": "policy",
+        "tick": 8
+      },
+      "plan": "65c45328193bfae0e2aca367c75bdd2ea6b68cc75a82474f52ab7666082a492d",
+      "reclaims": {
+        "fallback": 0,
+        "policy": 17,
+        "total": 17,
+        "unknown": 0
+      },
+      "seal": "261b017589ff608ad211244ac64e5ac5465c672d91ebecf3ceffd1937672121b",
+      "unused": {
+        "fallback": 1,
+        "policy": 139,
+        "total": 140,
+        "unknown": 0
+      },
+      "writes": {
+        "adaptive": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "brain": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "fixed": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        },
+        "motor": {
+          "fallback": 0,
+          "policy": 35,
+          "total": 35,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "models": 0,
+  "pace": null,
+  "physical_trials": 0,
+  "score": null,
+  "synthetic": true,
+  "trace": "1adfc8820e7d58ed3821211b40d147dbdf2f41a43bc65d41bd7a178aa58a1116"
+}

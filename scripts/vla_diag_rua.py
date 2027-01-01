@@ -421,6 +421,9 @@ def release_text(card):
 
 
 def text_card(card):
+    if card['panel']=='origin':
+        import vla_diag_rua_action_origin as origin
+        return origin.text_card(card)
     if card['panel']=='handover':
         return handover_reader().text_card(card)
     if card['panel']=='fidelity':
@@ -493,6 +496,7 @@ def main(argv=None):
     tool = commands.add_parser('tool-score',help='audit a complete offline RGB-tool answer ledger')
     fc = commands.add_parser('forecast-score',help='audit 128 independent offline handback answers')
     ho = commands.add_parser('handover-score',help='compare three measured 400 reference-push branches; read-only')
+    org = commands.add_parser('origin-score',help='audit action versus routing fallbacks in a 464 session; NumPy')
     for x in (tool,fc):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
@@ -500,7 +504,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -510,22 +514,36 @@ def main(argv=None):
     for x in (f,r):
         x.add_argument('--upper',type=Path,required=True)
         x.add_argument('--skill',type=Path)
-    for x in (f,r,s,ho):
+    for x in (f,r,s,ho,org):
         x.add_argument('--plan',type=Path,required=True)
-    for x in (r,s,ho):
+    for x in (r,s,ho,org):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho):
+    for x in (s,ex,tool,fc,ho,org):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
     r.add_argument('--asset',type=Path,help='lift only: check a single private asset against --config')
     ho.add_argument('--store',type=Path,required=True,help='absolute organizer-only 403 evidence store (no replays)')
-    for x in (s,ho):
+    for x in (s,ho,org):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
     if a.cmd=='list':
         answer = inventory(catalog(a.panel,a.pairs_zip))
+    elif a.cmd=='origin-score' or a.cmd=='example' and a.panel=='origin':
+        need(not sys.flags.no_site, 'origin uses NumPy: run with -B -I, not -S')
+        import vla_diag_rua_action_origin as origin
+        if a.cmd=='example':
+            need(a.pairs_zip is None,'origin is a synthetic control, not a physical catalog')
+            sys.path.insert(0,str(SHARED/'codex-469-rua-action-origin'))
+            import probe469
+            spec,ev = probe469.fixture_run('direct')
+            answer = origin.audit(spec,origin.pin(spec),ev,origin.pin(ev))
+            answer['synthetic'] = True
+        else:
+            answer = origin.audit(read(a.plan),a.pin,read(a.evidence),a.seal)
+        if a.out:
+            save(a.out,answer)
     elif a.cmd=='handover-score':
         answer = handover_reader().score(a)
     elif a.cmd=='example' and a.panel=='handover':
