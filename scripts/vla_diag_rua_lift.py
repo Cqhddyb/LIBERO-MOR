@@ -107,8 +107,12 @@ def summarize(rows):
         if completed is not None and completed != role:
             wrong[{1:'height', 2:'object', 3:'both'}[role ^ completed]] += 1
         groups.setdefault(r['quartet'], []).append(g['strict'])
-        metrics.update({k:int(bool(g[k])) for k in ('strict', 'tolerant', 'nominal20', 'grips', 'first_hold',
-                        'first_lowered', 'final20', 'lost_after_done', 'high_loss_ticks', 'regrasp', 'other_ticks')})
+        metrics.update({k:int(g[k]) for k in ('strict', 'tolerant', 'nominal20', 'final20', 'lost_after_done', 'regrasp')})
+        metrics.update(tolerant_only=int(g['tolerant'] and not g['strict']),
+                       nominal_but_not_strict=int(g['nominal20'] and not g['strict']),
+                       grasped=int(bool(g['grips'])), held=int(g['first_hold'] is not None),
+                       lowered=int(g['first_lowered'] is not None), high_loss=int(g['high_loss_ticks'] > 0),
+                       other_contact=int(g['other_ticks'] > 0))
     handbacks = [h for r in rows for h in r['handbacks']]
     takeovers = [h for h in handbacks if h['next'] == 'direct']
     loaded = [h for h in takeovers if h['loaded']]
