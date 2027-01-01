@@ -1,0 +1,34 @@
+{
+  "config": {
+    "complete_checkout_verified": false,
+    "config": {
+      "action_dimensions": 7,
+      "index_entries": 982,
+      "proprio_dimensions": 8,
+      "shards": {
+        "model-00001-of-00004.safetensors": 760,
+        "model-00002-of-00004.safetensors": 109,
+        "model-00003-of-00004.safetensors": 112,
+        "model-00004-of-00004.safetensors": 1
+      },
+      "statistics": "libero_object_no_noops"
+    },
+    "differences": {
+      "configuration_prismatic.py": "byte_identical",
+      "modeling_prismatic.py": "diffusion_only_scheduler_setup",
+      "processing_prismatic.py": "five_additional_blank_lines"
+    },
+    "snapshot": "1ffc021a607353511d14bd99cdc1312b16154c80ad3ecab1b0d1d963131a7157",
+    "source": "a2624dc2bb75752121bb844ec03952f36980dbaf4df5cee72cc9915eaf64da96",
+    "weight_tensors_loaded": false
+  },
+  "files": {
+    "checked_payloads": 25,
+    "declared_bytes": 15939168050,
+    "executed_model": false,
+    "files": 25,
+    "manifest": "1ffc021a607353511d14bd99cdc1312b16154c80ad3ecab1b0d1d963131a7157",
+    "matches_007": 8,
+    "revision": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7"
+  }
+}
