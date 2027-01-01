@@ -42,6 +42,14 @@ python -B -I -S scripts/vla_diag_rua.py tool-score --ledger experiments/shared/c
 
 新策略的摘要不显示历史 `unaided` 或跨策略增益；`--out` 写完整原生复算报告，若 `same_actor=false`，其中 `unaided` 仅是标明来源的 452 参考，不属于提交者，`add_tool=null`。核对摘要不等于认证策略。没有获准原图也可以跑公开示例，但不能据此生成新的真实策略成绩。
 
+### 小脑提议继续，大脑该批准还是接手？ / Approve or veto
+
+```sh
+python -B -I -S scripts/vla_diag_rua_skill_veto.py example
+```
+
+[交还提案对照](../experiments/shared/codex-458-rua-skill-veto/README.md)在同一张现场画面上分别给保持和打开两种提案。**恒批准和恒否决都能得到 32/64，但前者既不救回也不改坏，后者把两者都做满。** 所以看 `rescued / rescuable` 的同时也要看 `harmed / at_risk`。再看 `both_proposals`（同现场两提案均选对）和 `all_four`（同一指令两时刻均做到）。2B 上层无建议时救回 15/32、改坏 16/32，四格全过 0/16。只加前视工具的动作建议后为 12/32、16/32、0/16。这是 32 个现场的离线判断，严格结果来自已有两条实测后续，不是新仿真或自主技能调用。用 `--full` 看每个决定，换策略用上述链接的 `score` 协议。
+
 ## 1. 选择问题 / Choose one panel
 
 | 面板 | 同一复位下改变什么？ | 可评测规模 | 示例组 |

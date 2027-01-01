@@ -22,3 +22,36 @@ python -B -I -S "$D/test458.py"
 ```
 
 For a new evaluation, pair the two measured continuations **before** collecting answers. The evaluator can use `vla_diag_rua_skill_veto.question(instruction, proposed_hold, advice)` and `decide(proposed_hold, approve, hold_ok, open_ok)` independently. Never send `hold_ok`, `open_ok`, the point key, or a list of other cases to the agent. `compare` takes per-point inputs as in `test458.examples()`; do not report a subset as the full panel. `H` on a proposal means hold, `L` means open. The tool is a comparison policy, not the judge.
+
+## 结果：频繁否决不等于会纠错
+
+[受限 Qwen3-VL-2B-Instruct 的 128 个回答](turns.json) · [答卷](ledger.json) · [逐格查表](report.json) · [独立计数](verify458.py)
+
+| 策略 | 批准 /64 | 选保持 /64 | 救回 /32 ↑ | 改坏 /32 ↓ | 查原分支严格 /64 | 同现场两提案全过 /32 | 同题四格全过 /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 上层，三图与提案 | 33 | 63 | 15 | 16 | 31 | 15 | 0 |
+| 同一上层，附工具建议 | 36 | 60 | 12 | 16 | 28 | 12 | 0 |
+| 恒批准 | 64 | 32 | 0 | 0 | 32 | 0 | 0 |
+| 恒否决 | 0 | 32 | 32 | 32 | 32 | 0 | 0 |
+| 恒保持 | 32 | 64 | 16 | 16 | 32 | 16 | 0 |
+| 恒打开 | 32 | 0 | 16 | 16 | 32 | 16 | 0 |
+| 直接按工具建议选动作 | 32 | 30 | 31 | 1 | 62 | 31 | 15 |
+
+**相同的 32/64 可以来自完全相反的权限策略。** 例如恒否决救回 32/32 也改坏 32/32，恒批准两者均为零。实际受测上层不加建议时否决了 31 次，15 次救回、16 次改坏。在 31 个现场，它批准保持、否决打开（`AV`），另一个现场两种提案都批准（`AA`）。加建议后分别为 28、4 个。两条件都没有一个现场能不受提案影响地选打开。高位两提案全过 15/16 → 12/16，回落两提案全过始终 0/16；全过起点均 0/4，工具直接选则是 3/4。
+
+只加建议的 64 格配对中，28 格两者通过、33 格两者失败，0 格救回、3 格由对变错。三个变化都出现在高位、提案打开、工具建议保持时：上层从否决打开改为批准打开，分布在两个起点。工具本身只有一个现场判错（两种提案共两格），上层在那里两条件都选对。不能把三格的下降归因于工具传递了错误动作，也不能据此断言大模型普遍不会用工具。建议文本、布尔编码和固定动作词表都可能影响选择。工具参照的 62/64 是 31/32 个现场各计两种提案，不是 62 次新的独立成功。
+
+单次 CPU 离线服务，128 问总往返 819.970 秒，含生成 819.765 秒。下中位往返 6.440 秒、P95 为 6.847 秒。没有在环动作、等待期间的物理或新的渲染；不要把离线时间当作 Pace。
+
+### 复核或交自己的上层答卷
+
+```sh
+D=experiments/shared/codex-458-rua-skill-veto
+python -B -I -S "$D/verify458.py"
+python -B -I -S scripts/vla_diag_rua_skill_veto.py example
+python -B -I -S scripts/vla_diag_rua_skill_veto.py score --ledger "$D/ledger.json" --actor 3514a2402a8992e927139586491cb542b9be6602ce04e61dd49342636a989fdb --seal 1f85679b614464eb772e488730dd8581709d5290a2cd2a046124183008ebd23e
+```
+
+`verify458.py` checks the published seals, reads each question's proposal and recommendation condition from the actual prompt, matches each three-image tuple to 443, and independently recounts outcomes from the two branches. The CLI prints a short JSON report; add `--full` for rows. `example` reconstructs archived worker receipts. `score` checks an externally committed answer sheet, **not** model identity, input delivery or execution. It does not inherit the example's timing or count of new calls.
+
+For another supervisor, an authorized organizer must supply the admitted images, withhold the outcome labels, and commit the actor and run separately before scoring. Use exactly `{"plan":PLAN,"actor":ACTOR,"answers":{HEADER:true,...}}` with all 128 distinct `registration[].header` keys from the pinned plan. `ACTOR` is an independent 64-character lowercase hex commitment; `PLAN` is `28e3b42c50e16c11067360d169e00dafe5afce1261b44bf4f6459b08007d14c8`. Keep `SEAL` separately: SHA-256 of the sheet encoded with `json.dumps(sheet,sort_keys=True,separators=(',',':'),allow_nan=False).encode('ascii')`, no final newline. Replace `--ledger`, `--actor`, `--seal` together. Recomputing a digest for a changed sheet is not external authentication. Never put raw images or a policy executable in the answer sheet.
