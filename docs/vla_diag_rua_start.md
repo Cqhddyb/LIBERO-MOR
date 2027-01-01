@@ -76,6 +76,16 @@ python -B -I -S scripts/vla_diag_rua.py score --plan my-plan.json --pin PIN --ev
 
 ## 4. 看结果 / Read the card
 
+**一条命令生成自己的诊断卡。** 用第 3 节的原件，或先看[已生成的示例页面](../experiments/shared/codex-427-rua-user-report/example/index.html)。目录必须是新的。第一条只重建已封的 8B 受阻示例；其余两条分别生成和独立重建你交的材料。不加载策略或仿真器。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_report.py --example --out example-card
+python -B -I -S scripts/vla_diag_rua_report.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out my-card
+python -B -I -S scripts/vla_diag_rua_report.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --verify my-card
+```
+
+打开 `my-card/index.html`。同时得到 `card.json`、`requests.csv`。多个完整批次可按同一顺序重复 `--batch`，只接受同一策略承诺、同一面板、互不重叠的起点。[批次合并、逐题读法和证据限制](../experiments/shared/codex-427-rua-user-report/README.md)。
+
 - 先看 `strict / requests` 和 `all_in_group`（一组中的每条指令都做对）。再看[四联接触](../experiments/shared/codex-412-atlas-contact-hybrid-host/README.md)的 `nominal_only`、`both_counts`、`both_objects`、`limited_brush`，或[成对推移](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)的 `opposite` 与分轴结果。两个裁判的宽松标准不同。
 - `returned` 是交还次数，`actionable` 是还有预算的交还，`switch_to_direct` 是下一块确由上层写入。三者都不等于挽救任务。`captures` 是采样，`hits` 是复用；缓存命中本身不能证明提速。`wait_ns` 是上层与技能阻塞往返之和，`wall_minus_sim_ns` 可以为负。20 Hz 锁步不等于部署实时；初始化、复位与回放不在控制墙钟内。
 - 如果模型仅选工具而不写连续动作，转到[受限工具与上层判断](vla_diag_rua_quickstart.md)。若要核查[超时、权限与自主声明](vla_diag_rua_fairness.md)，或[接已有 ASPIRE 接口](vla_diag_rua_quickstart.md#connect-the-official-plugin-separately)，请使用对应通路，不把传输验收当物理成功。
