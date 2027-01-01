@@ -1,0 +1,92 @@
+{
+  "adapter": "21a17ceaa2b36f10feea1152e1c480a995913fe81e8f4b1d92cda23064bfb81a",
+  "authorized": false,
+  "checkpoint": "f2168490fe46ec4084a81d300613458f375c5ac7aefa62d1295f5ab935fb6968",
+  "generator": "54f967308544c7f29f6f30b979aef3b723649be13e9539e43aff106f08962883",
+  "physical_trials": 0,
+  "requests": [
+    {
+      "key": "6e54a4b4f8d9977e881a5f9b395487c7854ea883edf56e0da833c916b1a28f99",
+      "name": "base",
+      "ref": {
+        "episode": 0,
+        "index": 0,
+        "input": "d965485c0d9c9d711237bde213a972d3dcb9492440d2139b8276f82309e96288"
+      }
+    },
+    {
+      "key": "c426cd22939f9a7ea368c8dbf2d98dadd28f58735b60959a8da6b020f826eb99",
+      "name": "next",
+      "ref": {
+        "episode": 0,
+        "index": 1,
+        "input": "aa3153f3d037d104026e3119b11255e5ca831f58ac5bc43582bd1084d9a1fca8"
+      }
+    },
+    {
+      "key": "1d98ac131d878873b2f516318bcc83c6b756cbf7e45ac50dd1e4ce00d226cd2a",
+      "name": "base",
+      "ref": {
+        "episode": 1,
+        "index": 0,
+        "input": "d965485c0d9c9d711237bde213a972d3dcb9492440d2139b8276f82309e96288"
+      }
+    },
+    {
+      "key": "df3dd271a9c286f88ac0fa47902253bc427509726293372b1d5f119a959a9e68",
+      "name": "next",
+      "ref": {
+        "episode": 1,
+        "index": 1,
+        "input": "aa3153f3d037d104026e3119b11255e5ca831f58ac5bc43582bd1084d9a1fca8"
+      }
+    },
+    {
+      "key": "3bd26c1ed26e8e32e1b0f92aa6dc3e0f86fdb61b2287d796754f04689f20fe75",
+      "name": "front",
+      "ref": {
+        "episode": 2,
+        "index": 0,
+        "input": "32857ae08e7fc79a023695450816ac07ffcd916f1595b247d6d287ab24add5be"
+      }
+    },
+    {
+      "key": "99f16b9f57558ab072eb49a4a5c074111e2f02e350af6c7c03dd6931f6696a9a",
+      "name": "wrist",
+      "ref": {
+        "episode": 3,
+        "index": 0,
+        "input": "cf8767b7cf9c4e219cf0436975ff4a3da528e5de4e3f6db3b62ac8dc649ce23f"
+      }
+    },
+    {
+      "key": "67eddd0cab536333d394aa1dfb2353afb178881c0434bf39649fc48ecb6ad403",
+      "name": "language",
+      "ref": {
+        "episode": 4,
+        "index": 0,
+        "input": "0f4e4e8cda0a23c1db4a5e492cd7d1f0fe13b667509dda97457f4a95d2cd6b9c"
+      }
+    },
+    {
+      "key": "edc1a46f32557aba19d768895cbd7c7604fd0e0e86bfbfda8a1787e776128190",
+      "name": "position",
+      "ref": {
+        "episode": 5,
+        "index": 0,
+        "input": "7251c134056daf2b8f2738d439e451c493d8a294a9bb1dd89a014b61ba75f118"
+      }
+    }
+  ],
+  "resets": [
+    "b6ae018f79b710335d9b9cde295c3e8046d3f103cff1e6c115d278637fbf1b0c",
+    "ba0cfeb0b9fd6dc2408456c0c331ed20c4a4de82b681cadcf758a0cbc3000e43",
+    "52b61a16320b37fd272405a222fcc0acd2cbeaaf38ce5252b998baa71b7925ef",
+    "47d4e554a03e07e4dfb8f617153a24143502038d05831060f69b4e46e992296a",
+    "5598d87868d0847db510314294c2e5b99ba19e6b2c9266324a03a3d0709882c0",
+    "bde34c979697b1d326e670955480a9b1f1129aa29c383a4c67aebeb294924653"
+  ],
+  "seed": 60500,
+  "service": "5377377a9d1ae77a8624a7b850b19b6b37c4c3658941069517fe91bbe0ae5f55",
+  "version": "atlas-fast-synthetic-gate-1"
+}
