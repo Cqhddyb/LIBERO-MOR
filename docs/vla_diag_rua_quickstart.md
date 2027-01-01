@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**[什么时候应当收回控制权？](../experiments/shared/codex-409-rua-takeover-kit/README.md)** [看 8B 接管卡](../experiments/shared/codex-409-rua-takeover-kit/report.html)或在无 GPU 的机器复算。对同一批可挽回的失败，附本体时换个工具编码，救回从 15/15 变成 2/15。同时看正常改坏、实际机会以及跨编码的一致性。离线选工具后查两条已实跑的后续，不是实时闭环；新策略须由可信评测端另供原始观测。
+
 **上层会纠错，还是不管发生什么都改道？** 先看[同图换指令](../experiments/shared/codex-385-rua-schema-constrained/report/report.html)，再看[改道收益与代价](../experiments/shared/codex-386-rua-route-consequences/report/report.html)。2B 语法受限选择器在普通视觉组只答对 1/32 对移动双问。仅对手与请求相符的 48 格查两条实跑路线：救回 12/12，同时改坏 25/27。**这不是 2B 在线机器人成功率。** 用 `python -B -I -S scripts/vla_diag_rua_route_consequences.py --example --out my-route-card` 生成报告，或[接入自己的独立账本](../experiments/shared/codex-386-rua-route-consequences/README.md)。
 
 **[打开一页 RUA 过程卡](../experiments/shared/codex-366-rua-process-report/transfer-8b/report.html)** · [用自己的四桌面上层账本生成同款报告](../experiments/shared/codex-366-rua-process-report/README.md) · [逐位置追查](../experiments/shared/codex-366-rua-process-report/transfer-8b/positions.csv)。`python -B -I -S scripts/vla_diag_rua_process_report.py --example transfer-8b --out my-report` 从原件生成 HTML、JSON 和 CSV。固定技能上层的结果只在本协议内比较；拥有连续动作写入权限的 Direct / Hybrid 走 [Open Control](vla_diag_rua_open_control.md)。

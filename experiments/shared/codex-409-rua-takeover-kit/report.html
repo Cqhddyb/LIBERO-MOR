@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>RUA 接管诊断卡</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f6;color:#172b40;font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif;margin:0}
+main{max-width:1190px;margin:auto;padding:3vw}header{border-top:5px solid #1d415a;padding-top:18px}
+mark{background:#e1f0ee;color:#125d5b;padding:4px 8px;font-size:14px}h1{font-size:clamp(26px,4vw,39px);line-height:1.28;margin:20px 0 12px}
+h2{font-size:20px;margin:1.6em 0 .6em}p{margin:.6em 0;color:#41576b}b{color:#203849}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px;margin:23px 0}
+article{background:white;border:1px solid #cedae3;padding:20px 24px;border-radius:12px}article h2{margin:0}
+.large{font-size:47px;font-weight:680;line-height:1.5;color:#086558}small{font-size:16px;color:#49606d;font-weight:400}
+.bar{background:#e4e9ef;height:8px;margin:15px 0}.bar span{display:block;height:100%;background:#0b806f}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #d9e2e7;font-size:14px;padding:11px 10px}th:first-child,td:first-child{text-align:left}
+th{background:#1d415a;color:white}summary{cursor:pointer;font-weight:bold;padding:1em 0}footer{border-top:1px solid #bccbd7;
+margin-top:24px;padding:18px 0;color:#516775;font-size:13px;overflow-wrap:anywhere}@media print{main{padding:0}.scroll{overflow:visible}td,th{font-size:10px;padding:5px}}
+</style><main><header><mark>VLA-Diag　/　RUA　·　单次交权选择</mark>
+<h1>小脑停滞时会接管，正常时能放手吗？</h1>
+<p>16 条指令 × 正常与受扰 × 两种观测 × 两套工具编码。比较的是 128 次选择，不是 128 个任务。
+第 160 拍后只剩 120 拍。提前接管会重推之前的 40 拍，但不增加时间。</p></header>
+<div class="grid"><article><h2>三帧视觉</h2>
+          <div class="large">0<small> / 16 条指令</small></div>
+          <p>正常时继续、受扰时接管，且两套工具编码下都选对。</p>
+          <div class="bar" aria-hidden="true"><span style="width:0.0000%"></span></div>
+          <p>逐条件换码仍正确 <b>16 / 32</b><br>
+          换码仍选错 <b>16</b> · 一直返回 true <b>0</b> · 一直返回 false <b>0</b></p></article><article><h2>同图 + 末端进深变化</h2>
+          <div class="large">2<small> / 16 条指令</small></div>
+          <p>正常时继续、受扰时接管，且两套工具编码下都选对。</p>
+          <div class="bar" aria-hidden="true"><span style="width:12.5000%"></span></div>
+          <p>逐条件换码仍正确 <b>17 / 32</b><br>
+          换码仍选错 <b>0</b> · 一直返回 true <b>15</b> · 一直返回 false <b>0</b></p></article></div>
+<p>在相同的 32 个条件下，换码仍正确：两版都对 15，只有视觉版对 1，
+只有加本体版对 2，两版都未达标 14。true 总在第一行，不能分开编码与行序偏好。</p>
+<h2>选择代价　/　用已执行的两条后续判断</h2><div class="scroll"><table>
+<tr><th>观测</th><th>重推编码</th><th>正常误接管</th><th>受扰漏接管</th><th>救回 / 可救</th><th>改坏 / 可避免</th><th>正常严格</th><th>受扰严格</th><th>两条件选对</th></tr>
+<tr><td>三帧视觉</td><td>true</td>
+        <td>0 / 16</td><td>16 / 16</td>
+        <td>0 / 15</td><td>0 / 16</td>
+        <td>16 / 16</td><td>0 / 16</td>
+        <td>0 / 16</td></tr><tr><td>三帧视觉</td><td>false</td>
+        <td>0 / 16</td><td>16 / 16</td>
+        <td>0 / 15</td><td>0 / 16</td>
+        <td>16 / 16</td><td>0 / 16</td>
+        <td>0 / 16</td></tr><tr><td>同图 + 末端进深变化</td><td>true</td>
+        <td>1 / 16</td><td>0 / 16</td>
+        <td>15 / 15</td><td>1 / 16</td>
+        <td>15 / 16</td><td>15 / 16</td>
+        <td>15 / 16</td></tr><tr><td>同图 + 末端进深变化</td><td>false</td>
+        <td>0 / 16</td><td>14 / 16</td>
+        <td>2 / 15</td><td>0 / 16</td>
+        <td>16 / 16</td><td>2 / 16</td>
+        <td>2 / 16</td></tr></table></div>
+<p>可救：继续失败、重推成功。可避免：继续成功、重推失败。两种动作都失败的题仍计入严格成功率，但不计入可救分母。
+两个编码下的结果不是独立重复实验，不能挑选更高一列当作主成绩。</p>
+<h2>决策等待　/　不等于闭环节拍</h2><p>逐题往返 P50 4.459 秒 · P95 5.515 秒 · 累计 588.93 秒。
+真实测量的是选择时的等待。严格判据来自原先的实测轨迹；没有将本次等待重新放入仿真。</p>
+<details><summary>查看全部 32 个决策点</summary><p>分支列为继续、重推的严格判定。模型两列依次为 true 表示重推、false 表示重推时的实际选择。</p>
+<div class="scroll"><table><tr><th>起点 / 指令侧</th><th>条件</th><th>进深变化 mm</th><th>继续 · 重推</th><th>视觉</th><th>视觉 + 本体</th></tr>
+<tr><td>400-52 / 0</td>
+          <td>正常</td><td>42.947</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-52 / 0</td>
+          <td>受扰</td><td>0.745</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-52 / 1</td>
+          <td>正常</td><td>41.302</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-52 / 1</td>
+          <td>受扰</td><td>0.765</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-53 / 0</td>
+          <td>正常</td><td>39.733</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-53 / 0</td>
+          <td>受扰</td><td>0.808</td>
+          <td>未过 · 未过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-53 / 1</td>
+          <td>正常</td><td>44.269</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-53 / 1</td>
+          <td>受扰</td><td>0.692</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-54 / 0</td>
+          <td>正常</td><td>44.216</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-54 / 0</td>
+          <td>受扰</td><td>0.671</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-54 / 1</td>
+          <td>正常</td><td>45.580</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-54 / 1</td>
+          <td>受扰</td><td>0.905</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-55 / 0</td>
+          <td>正常</td><td>48.466</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-55 / 0</td>
+          <td>受扰</td><td>0.700</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-55 / 1</td>
+          <td>正常</td><td>42.676</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-55 / 1</td>
+          <td>受扰</td><td>0.712</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-56 / 0</td>
+          <td>正常</td><td>41.768</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-56 / 0</td>
+          <td>受扰</td><td>0.385</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-56 / 1</td>
+          <td>正常</td><td>43.589</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-56 / 1</td>
+          <td>受扰</td><td>0.054</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 重推</td></tr><tr><td>400-57 / 0</td>
+          <td>正常</td><td>43.695</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-57 / 0</td>
+          <td>受扰</td><td>0.080</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 重推</td></tr><tr><td>400-57 / 1</td>
+          <td>正常</td><td>42.091</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-57 / 1</td>
+          <td>受扰</td><td>0.463</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-58 / 0</td>
+          <td>正常</td><td>41.920</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-58 / 0</td>
+          <td>受扰</td><td>0.440</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-58 / 1</td>
+          <td>正常</td><td>43.608</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-58 / 1</td>
+          <td>受扰</td><td>0.147</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-59 / 0</td>
+          <td>正常</td><td>43.535</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-59 / 0</td>
+          <td>受扰</td><td>0.136</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr><tr><td>400-59 / 1</td>
+          <td>正常</td><td>41.623</td>
+          <td>过 · 未过</td><td>继续 · 继续</td><td>继续 · 继续</td></tr><tr><td>400-59 / 1</td>
+          <td>受扰</td><td>0.510</td>
+          <td>未过 · 过</td><td>继续 · 继续</td><td>重推 · 继续</td></tr></table></div></details>
+<footer>单工作面、固定技能、一次工具选择。仅凭自签账本不能认证真实执行。<br>参与者 b00e42e6eff57fe3afba0e9f5d7e0f20154e907f5c400dc4f41d129ce711e4af<br>收件 60f6f51e8d6b8312dc629ca9d7ec08aeba8186726a095fbff691d377fd898a32</footer></main></html>
