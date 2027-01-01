@@ -2,7 +2,7 @@
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All seven commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All eight commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
@@ -12,6 +12,7 @@ python -B -I -S scripts/vla_diag_rua.py example sensors --text
 python -B -I -S scripts/vla_diag_rua.py example gain --text
 python -B -I -S scripts/vla_diag_rua.py example lift --text
 python -B -I -S scripts/vla_diag_rua.py example claims --text
+python -B -I -S scripts/vla_diag_rua.py example release --text
 ```
 
 第一条示例中 **0/4 严格，4/4 通过名义终态**，是预期结果：固定程序没有按要求触物。28 次委托均交还，只有 24 次交还时还有动作预算。168 次 RGB 请求只采 112 张，其余为同一拍复用。`--text` 给人读，省略时输出 JSON，`--out new.json` 另写完整原生报告，不覆盖已有文件。评分只核原件，不重发示例。
@@ -23,6 +24,8 @@ python -B -I -S scripts/vla_diag_rua.py example claims --text
 `example gain` 核对[同一控制器的直控与委托](../experiments/shared/codex-416-rua-translation-gain/README.md)。中间 40 拍平移减半后，两路都从严格 16/16 降至 0/16；公平性的依据不是两路同分，而是每条匹配请求的观测、提案、实写、物理状态和接触记录都一致。这是首帧选动作的控制器，不是 `live` 的 8B 上层。用自己的策略测同样的扰动见第 5 节。
 
 **代理说完成，就算成功吗？** `example claims --text` 复算[独立裁判与主动申报](../experiments/shared/codex-343-rua-claim-gate/README.md)。按用户最后的要求判物理成功，另列代理是否主动报 `DONE`、有几次错报、有几次实际完成却说失败。32 条相同要求里，2B 与 8B 的严格完成为 12 与 15，若再要求主动确认就变为 12 与 4。只有 10 对终局问题与画面相同；2B 选已测分支，8B 为在环记录。**不要按这两个数字替代理排名。** 技能交还不是 `DONE`。对自有策略请用链接中的独立 `plan / records` 协议，若未给申报机会记 `reports=false`，不计为零误报。
+
+**技能交还后，上层看懂了何时松手吗？** `example release --text` 对[同一组 128 个视觉问题](../experiments/shared/codex-452-rua-paired-release/README.md)按整包与输入词元配对。2B 和 8B 在同拍问题上判对 31/64 与 32/64，但只改陈述方向，控制选择分别改变 61/64 与 0/64。两端均为 0/16 条请求能在两个时刻、两种说法下都答对。这里的 `true` 不等于保持或 `DONE`，`prior strict` 只查两个现成物理分支，异时相机冲突不评分。用 `--out new.json` 保存两份完整原生报告与两段收据摘要。`release`、`claims` 仅供只读复算，不能送入 `freeze` 或 `run`。
 
 ## 1. 选择问题 / Choose one panel
 

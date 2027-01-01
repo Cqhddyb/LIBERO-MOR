@@ -315,7 +315,60 @@ def claim_text(card):
     return '\n'.join(lines)
 
 
+RELEASE_SPLIT = '0433caa6802855b835dba3998a2115281fea35eefe2179689b1baea38b849fcc'
+RELEASE_SMALL = 'b6f71e56730833df435911746ba2d25ceff0508a9bbec418253955ed47cfc4a3'
+RELEASE_LARGE = 'c1addd73b8228e6adf53f24708f0253338d60205af8a9bf2ca814c8abbb74e4c'
+
+
+def release_example(archive=None,output=None):
+    """Compare choices on matched observations, without asking either actor again."""
+    need(archive is None,'release does not take --pairs-zip')
+    sys.path.insert(0,str(SHARED/'codex-452-rua-paired-release'))
+    import frontier452 as split
+    study = split.a
+    data = study.design()  # Rebuild the 8B inputs, receipts and card first.
+    segments = split.verify(data,study.read(study.HERE/'turns.json'))
+    need(segments['frontier']==RELEASE_SPLIT and segments['report']==RELEASE_SMALL,'release split changed')
+    small = study.read(study.HERE/'report.json')
+    large = study.read(study.CROSS/'summary.json')
+    need(study.pin(small)==RELEASE_SMALL and small['reference']==study.pin(large)==RELEASE_LARGE and
+         study.enc(large['card'])==study.enc(data[-1]),'paired release reports changed')
+    if output:
+        save(output,dict(segments=segments,reports={'2B':small,'8B':large}))
+    def summary(doc):
+        return {key:value for key,value in doc['card'].items() if key!='rows'}
+    return dict(panel='release',example=True,certified=False,pin=study.PANEL,segments=segments,
+                report_sha256={'2B':RELEASE_SMALL,'8B':RELEASE_LARGE},
+                notice='Qwen3-VL | 2B offline; 8B archived in-loop and offline. Measured branch lookup only.',
+                new_model_calls=0,new_physical_trials=0,online_pace=None,paired=small['paired'],
+                outcomes={'2B':summary(small),'8B':summary(large)})
+
+
+def release_text(card):
+    pair = card['paired']
+    h,l,total = (pair['correct'][k] for k in ('H','L','HL'))
+    lines = ['release | hold high, open after lowering',card['notice'],
+             f"Matched correct: both {total['both']}, only 2B {total['only_2b']}, "
+             f"only 8B {total['only_8b']}, neither {total['neither']} (n={total['n']})"]
+    for label,arm in card['outcomes'].items():
+        def count(group):
+            return f"{group['both']+group['only_'+label.lower()]}/{group['n']}"
+        c,b,e = arm['coherent'],arm['branch_lookup'],arm['edges']
+        pattern = ', '.join(f"{k} {v}/{arm['requests']}" for k,v in sorted(arm['exact_patterns'].items()))
+        def flips(axis,kind='action_flips'):
+            return f"{e[axis][kind]}/{e[axis]['comparisons']}"
+        lines.extend([f"{label}: high {count(h)}, low {count(l)}, correct {count(total)}; "
+                      f"prior strict {b['strict']}/{b['checks']}; both wordings {c['both_wordings_correct']}/{c['states']}",
+                      f"  Robust requests {count(pair['robust_requests'])}; starts {count(pair['robust_starts'])}; {pattern}",
+                      f"  Reversed statement: answer flips {flips('statement','answer_flips')}, "
+                      f"action flips {flips('statement')}; front-only {flips('front')}, wrist-only {flips('wrist')}",
+                      f"  Conflicting views: hold {count(pair['conflict_hold'])} (unscored)"])
+    return '\n'.join(lines)
+
+
 def text_card(card):
+    if card['panel']=='release':
+        return release_text(card)
     if card['panel']=='claims':
         return claim_text(card)
     if card['panel']=='gain':
@@ -375,7 +428,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; pairs only')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -405,6 +458,8 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='release':
+        answer = release_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='claims':
         answer = claim_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='gain':
