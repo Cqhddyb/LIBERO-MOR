@@ -1,0 +1,23 @@
+{
+  "identity": {
+    "adapter": "f1a2ea283d7690578868a2dd3d392ae05a557d13000440828b31b4ebeff34745",
+    "policy": "caef5df5a94f1473f13b4a67549d43779dc63472a085b47cb411c813c2476369",
+    "reset_seed": 60500
+  },
+  "issued": 0,
+  "prior_five": "8f98564253441c2d721705072b6bea664e09a4562a6f342ed576bd5055b13b91",
+  "runtime_verified": false,
+  "score": null,
+  "sources": {
+    "openvla-oft": {
+      "bytes": 572502,
+      "files": 85,
+      "inventory": "d9ce0b56d038a2edcd49914bc142f4891a5ac96a50b973e63f19bedd8a1fda0e"
+    },
+    "transformers-openvla-oft": {
+      "bytes": 40080754,
+      "files": 1669,
+      "inventory": "12429794ddad376ddccb3aec93454a60a8d6b34d9fe95d9b0a568e7ce3264260"
+    }
+  }
+}
