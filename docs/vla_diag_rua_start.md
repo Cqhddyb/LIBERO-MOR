@@ -71,6 +71,17 @@ python -B -I scripts/vla_diag_rua_stream_clock.py --upper brain-test.py --skill 
 
 只用可信人工测试适配器。与上一项锁步检查不同，这里每 50 ms 接收一条命令，工作端未准备好时按上拍夹爪保持，**仍扣一拍**。对照 `holds`、`while_pending`、`next_tick`、`truncated`，检查交还后是谁先实际写入。只接无设备字节接收器，不是物理评分。[时间线、核验和停止条件](../experiments/shared/codex-428-rua-stream-clock/README.md)。
 
+### 先检查 20 Hz 宿主 / Check the host before blaming a policy
+
+[双相机快照](../experiments/shared/codex-430-rua-physical-clock/README.md) → [等待抖动](../experiments/shared/codex-432-rua-host-jitter/README.md) → [有负载的人工联调](../experiments/shared/codex-433-rua-loaded-admission/README.md)。在 Windows 上可按下面两步实测本机；第二步需要 3.10.22、MuJoCo 3.4.0、GLFW 和 NumPy。也可按链接在其他平台只用标准库核验已有记录。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_host_jitter.py --new my-jitter.json
+python -B -I experiments/shared/codex-433-rua-loaded-admission/load433.py --new my-loaded.json
+```
+
+`pending` 表示错过动作接受点时正在做什么；`min_slack_ns` 是最紧一拍实际确认后剩余时间。**工作端迟到会扣策略动作预算；物理宿主错过确认窗则整局无资格，不给模型记零，也不重发。** 参见[真实机械臂仿真里的缺失案例](../experiments/shared/codex-431-rua-online-feedback-parity/README.md)。以上是接入自检，不自动切换第 3 节的锁步评测，不能混报为 Stage 7 Pace。
+
 ## 3. 登记、执行、复算 / Freeze, run, score
 
 ```sh
