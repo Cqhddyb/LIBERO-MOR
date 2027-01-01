@@ -2,7 +2,7 @@
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All ten commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All eleven commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
@@ -11,6 +11,7 @@ python -B -I -S scripts/vla_diag_rua.py example live --text
 python -B -I -S scripts/vla_diag_rua.py example sensors --text
 python -B -I -S scripts/vla_diag_rua.py example gain --text
 python -B -I -S scripts/vla_diag_rua.py example recovery --text
+python -B -I -S scripts/vla_diag_rua.py example forecast --text
 python -B -I -S scripts/vla_diag_rua.py example lift --text
 python -B -I -S scripts/vla_diag_rua.py example claims --text
 python -B -I -S scripts/vla_diag_rua.py example release --text
@@ -26,6 +27,8 @@ python -B -I -S scripts/vla_diag_rua.py example tool --text
 `example gain` 核对[同一控制器的直控与委托](../experiments/shared/codex-416-rua-translation-gain/README.md)。中间 40 拍平移减半后，两路都从严格 16/16 降至 0/16；公平性的依据不是两路同分，而是每条匹配请求的观测、提案、实写、物理状态和接触记录都一致。这是首帧选动作的控制器，不是 `live` 的 8B 上层。用自己的策略测同样的扰动见第 5 节。
 
 **交还成功，但上层救回来了吗？** `example recovery --text` 复算[部分执行的现场接管](../experiments/shared/codex-460-rua-recovery-dose/README.md)。同一 8B 在末端平移减半的 16 局中，160 次委托均正常交还，却没有一次提前纠正，严格 0/16；同一决策点实测长纠正能救回 16/16，却会改坏 16/16 正常指令。只看接口是否交还、或只测受扰条件，都会漏判。`live` 的完全停滞在技能端注入，两组不能当成只改强度的响应曲线。用 `--out recovery.json` 保存逐题与时钟证据；[自己的分支清单和诊断规则](../experiments/shared/codex-460-rua-recovery-dose/README.md#score-another-controllers-recovery-choices)将「能救却选错」「菜单外才有解」「已测动作均无解」分开，不把未测计成失败。
+
+**总分一样，接管理由也一样吗？** `example forecast --text` 复算[进展描述与继续执行的判断](../experiments/shared/codex-461-rua-progress-sufficiency/README.md)。同一 32 个交还现场，四种问法的严格查表分都是 16/32。然而「按原计划继续就够了」和「按原计划继续还不够」均获 32 次肯定。按预先规定的正反映射，前者正常误伤、受扰救回各 0/16，后者各 16/16；动作翻转 32/32。这是 32 个已归档回答与 96 个新离线回答，对照已有实测分支，**不是**新跑 128 局。用 `forecast-score --ledger answers.json --actor ACTOR_SHA256 --seal ANSWERS_SHA256 --text` 复算[自有上层的完整答卷](../experiments/shared/codex-461-rua-progress-sufficiency/README.md#score-a-different-supervisor)。必须自答 128 题，不继承示例模型的回答。没有匹配原图只能复算或做合成接线测试，不可给新模型计实验分。两个命令均不执行策略。
 
 **代理说完成，就算成功吗？** `example claims --text` 复算[独立裁判与主动申报](../experiments/shared/codex-343-rua-claim-gate/README.md)。按用户最后的要求判物理成功，另列代理是否主动报 `DONE`、有几次错报、有几次实际完成却说失败。32 条相同要求里，2B 与 8B 的严格完成为 12 与 15，若再要求主动确认就变为 12 与 4。只有 10 对终局问题与画面相同；2B 选已测分支，8B 为在环记录。**不要按这两个数字替代理排名。** 技能交还不是 `DONE`。对自有策略请用链接中的独立 `plan / records` 协议，若未给申报机会记 `reports=false`，不计为零误报。
 

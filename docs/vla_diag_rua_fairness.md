@@ -29,6 +29,8 @@ python -B -I -S scripts/vla_diag_rua_authority_card.py --example --verify experi
 
 **Audit the quality of control after return.** Run `python -B -I -S scripts/vla_diag_rua.py example recovery --text` for [a matched live intervention and alternative continuations](../experiments/shared/codex-460-rua-recovery-dose/README.md). Track strict rescue and normal harm separately. Returning a skill block, switching writers on schedule, detecting insufficient progress and actually recovering are four different events. A successful audit-only branch does not count toward an agent's reachable score. Use the separate [manifest-driven reader](../scripts/vla_diag_rua_recovery_menu.py) only after validating the same decision prefix, budget, delivered actions and independent physical outcomes.
 
+**Test both senses of a feedback question.** In the [progress vs sufficiency crossover](../experiments/shared/codex-461-rua-progress-sufficiency/README.md), both “enough” and “not enough” received affirmative answers at every matched handback. Both mapped to 16/32 successful continuations, with opposite choices. Require the same sensor bytes, a registered polarity-to-action rule, harm on normal inputs and rescue on impaired inputs. Report the fraction of requests that pass both conditions under both wordings. Do not turn the best phrasing or a lookup into live success.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the

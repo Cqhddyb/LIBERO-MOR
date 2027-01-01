@@ -122,6 +122,24 @@ GAIN_REPORT = 'b6c6281be46062425f56b722938ab06b36c62841834221d60058062d8a5707cb'
 RECOVERY_REPORT = '3ab3e918a72552487a0baf406544f6a03783964f4f4b4821bec0aa3bc68c0bb9'
 
 
+def forecast_reader():
+    location = str(SHARED/'codex-461-rua-progress-sufficiency')
+    if location not in sys.path:
+        sys.path.insert(0,location)
+    import feedback461
+    return feedback461
+
+
+def forecast(archive=None,output=None,*,ledger=None,actor=None,seal=None):
+    """No simulator, policy import or inference, including for external answers."""
+    reader = forecast_reader()
+    with archive402(archive) as path:
+        report = reader.evaluate(path,ledger,actor,seal)
+    if output:
+        save(output,report)
+    return reader.card(report)
+
+
 def recovery_reader():
     location = str(SHARED/'codex-460-rua-recovery-dose')
     if location not in sys.path:
@@ -387,6 +405,8 @@ def release_text(card):
 
 
 def text_card(card):
+    if card['panel']=='forecast':
+        return forecast_reader().text_card(card)
     if card['panel']=='recovery':
         return recovery_reader().text_card(card)
     if card['panel']=='tool':
@@ -451,13 +471,15 @@ def main(argv=None):
     r = commands.add_parser('run',help='execute an audited local adapter once (real simulation)')
     s = commands.add_parser('score',help='verify a full receipt from its independent pin and seal')
     tool = commands.add_parser('tool-score',help='audit a complete offline RGB-tool answer ledger')
-    tool.add_argument('--ledger',type=Path,required=True)
-    tool.add_argument('--actor',required=True)
-    tool.add_argument('--seal',required=True)
-    for x in (show,ex,f,r,s):
-        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; pairs only')
+    fc = commands.add_parser('forecast-score',help='audit 128 independent offline handback answers')
+    for x in (tool,fc):
+        x.add_argument('--ledger',type=Path,required=True)
+        x.add_argument('--actor',required=True)
+        x.add_argument('--seal',required=True)
+    for x in (show,ex,f,r,s,fc):
+        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -471,7 +493,7 @@ def main(argv=None):
         x.add_argument('--plan',type=Path,required=True)
     for x in (r,s):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool):
+    for x in (s,ex,tool,fc):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -487,6 +509,10 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='forecast-score':
+        answer = forecast(a.pairs_zip,a.out,ledger=a.ledger,actor=a.actor,seal=a.seal)
+    elif a.cmd=='example' and a.panel=='forecast':
+        answer = forecast(a.pairs_zip,a.out)
     elif a.cmd=='tool-score':
         import vla_diag_rua_tool_score as tools
         answer = tools.report(a.ledger,a.actor,a.seal,a.out)
