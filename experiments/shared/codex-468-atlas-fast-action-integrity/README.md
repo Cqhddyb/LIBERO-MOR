@@ -88,3 +88,17 @@ CUDA_VISIBLE_DEVICES='' JAX_PLATFORMS=cpu JAX_ENABLE_X64=0 HF_HUB_OFFLINE=1 TRAN
 `python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/gate468.py` 只在本地重算[候选身份](gate_plan.json)，并不加载权重。该命令需要 NumPy 和 Pillow。若有评测端提供的完整独立收据，加 `--read receipt.json` 可重算接口判据。仍需另核原收据承诺、设备和服务身份。不要把自行生成的 JSON 当作实测。
 
 首次和复位后各给同一段两步人工输入，角色不进模型，比较策略归一化、七轴命令、裁剪和夹爪；随后四次独立复位，各改变一个输入。第二步同时换语言和 X，第一步锚定 06 基准。没有额外热身。6 个重置和 8 个提案各自有预定次序和身份；一旦调用不得补发。按真实解码分支报告异常，不从最终动作是否非零猜测。所有比较通过也只说明这组人工输入可区分，不说明策略真的理解、执行或完成了任务。`authorized` 不会被本工具设为真。
+
+## 原生整局接线：解码、交付和实写 / FAST native transport
+
+[受信侧客户端](native468.py)按 `vla_diag_atlas_session.episode` 的 `queue/reset/predict` 协议工作。构造时须先独立核角色、准入、环境和完整名册。提供全局 slot、固定请求、真实重置证据、握手原字节、当前工作器内的零起局号、历史禁发集合、受信的 `exchange_once(keys, blob)`。它**不能**自己启动服务，也不授予试验许可。
+
+1. `exchange_once` 必须在发送前将全部键与输入持久排他记录。一次重置一个键；每次预测同时认原始 float32 输入和旋转、姿态变换后的入口输入两个键。任一出现过都拒发。不能用换主机、换局号或改变 JSON 精度获取第二次机会。两种身份都不等于神经网络最终词元身份。内存集合只用于提前拒绝。
+2. 执行器独立记录 560×7 小端 float32。由独立监督器封存并核对实际工作器整份私有日志（首行 `interface` 和所有局的连续边界），给本局 `finish(applied, segment, expected)` 的 `segment` 是从该次 reset 行到最后一次 receipt 行的原始 113 行，保留 LF；`expected` 是该段独立 SHA-256。切片本身不认证来源，也不能排除其他地方有额外调用。
+3. `finish` 给出 56 块实际返回与实写的次序、完整字节和事件统计。`fallback_ticks` 是解码没有正常完成的**命令拍**，`nonzero_grip_on_fallback` 是其中夹爪命令非零的拍数，不是实际夹持或任务成败。计时和可达性仍需完整评测宿主，动作合格不代替回放或任务裁判。
+
+```sh
+python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/test_native468.py
+```
+
+In-memory tests only. A fixture delivers 55 decoded chunks and one missing-header fallback. All ten fallback gripper commands are nonzero. The client keeps the full 560-tick denominator and rejects either zeroing those commands or changing a negative zero in the last tick. This is not a measurement of a deployed checkpoint.
