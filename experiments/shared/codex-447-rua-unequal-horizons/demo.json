@@ -1,0 +1,188 @@
+{
+  "delegate": {
+    "applied": "4438de408e780de731b2dbb554f7982db0ed6d34b3c87a4842f0b26ee9029b56",
+    "camera": {
+      "captures": 48,
+      "hits": 48,
+      "requests": 96
+    },
+    "can_act_after_return": 23,
+    "certified": false,
+    "continuous_grip_ticks": 278,
+    "counts": {
+      "direct": {
+        "blocks": 0,
+        "delivered": 0,
+        "discarded": 0,
+        "proposed": 0
+      },
+      "skill": {
+        "blocks": 24,
+        "delivered": 280,
+        "discarded": 8,
+        "proposed": 288
+      }
+    },
+    "decisions": 24,
+    "delegated_again": 23,
+    "last": {
+      "used": 4,
+      "writer": "skill"
+    },
+    "next_direct": 0,
+    "physical_trials": 0,
+    "proposed": "8292d801158258147e0aa7ba287acab60d86a3eab465b9b4388d3c17d4c6b6b5",
+    "protocol": "rua-mixed-native-window-check-v1",
+    "returns": 24,
+    "sources": {
+      "direct": "8be7f46797a361d6e8582894fd1902574ad09a5d34b03dbeabb77df14ed221cd",
+      "skill": "c6fd070060f6ff0c7f5ad846e2e22d1d0e55583b0f215d820e316178a117388e"
+    },
+    "synthetic": true,
+    "terminal_returns": 1,
+    "ticks": 280,
+    "widths": {
+      "direct": 10,
+      "skill": 12
+    }
+  },
+  "direct": {
+    "applied": "4438de408e780de731b2dbb554f7982db0ed6d34b3c87a4842f0b26ee9029b56",
+    "camera": {
+      "captures": 56,
+      "hits": 0,
+      "requests": 56
+    },
+    "can_act_after_return": 0,
+    "certified": false,
+    "continuous_grip_ticks": 278,
+    "counts": {
+      "direct": {
+        "blocks": 28,
+        "delivered": 280,
+        "discarded": 0,
+        "proposed": 280
+      },
+      "skill": {
+        "blocks": 0,
+        "delivered": 0,
+        "discarded": 0,
+        "proposed": 0
+      }
+    },
+    "decisions": 28,
+    "delegated_again": 0,
+    "last": {
+      "used": 10,
+      "writer": "direct"
+    },
+    "next_direct": 0,
+    "physical_trials": 0,
+    "proposed": "4438de408e780de731b2dbb554f7982db0ed6d34b3c87a4842f0b26ee9029b56",
+    "protocol": "rua-mixed-native-window-check-v1",
+    "returns": 0,
+    "sources": {
+      "direct": "62bf15ca1276e194a85d4d771b291d808e2cabac90517ea4a0cee810ff18b8c1"
+    },
+    "synthetic": true,
+    "terminal_returns": 0,
+    "ticks": 280,
+    "widths": {
+      "direct": 10
+    }
+  },
+  "direct_first": {
+    "applied": "4438de408e780de731b2dbb554f7982db0ed6d34b3c87a4842f0b26ee9029b56",
+    "camera": {
+      "captures": 52,
+      "hits": 26,
+      "requests": 78
+    },
+    "can_act_after_return": 12,
+    "certified": false,
+    "continuous_grip_ticks": 278,
+    "counts": {
+      "direct": {
+        "blocks": 13,
+        "delivered": 130,
+        "discarded": 0,
+        "proposed": 130
+      },
+      "skill": {
+        "blocks": 13,
+        "delivered": 150,
+        "discarded": 6,
+        "proposed": 156
+      }
+    },
+    "decisions": 26,
+    "delegated_again": 0,
+    "last": {
+      "used": 6,
+      "writer": "skill"
+    },
+    "next_direct": 12,
+    "physical_trials": 0,
+    "proposed": "d11c8a04565dd7d647028258e076559058cf2f17538ad67ed242015305d55291",
+    "protocol": "rua-mixed-native-window-check-v1",
+    "returns": 13,
+    "sources": {
+      "direct": "18ba484984e506e35c24d97bdd22a4d6a3f871fc3dda1d6d0626bf6193c57ff7",
+      "skill": "c6fd070060f6ff0c7f5ad846e2e22d1d0e55583b0f215d820e316178a117388e"
+    },
+    "synthetic": true,
+    "terminal_returns": 1,
+    "ticks": 280,
+    "widths": {
+      "direct": 10,
+      "skill": 12
+    }
+  },
+  "skill_first": {
+    "applied": "4438de408e780de731b2dbb554f7982db0ed6d34b3c87a4842f0b26ee9029b56",
+    "camera": {
+      "captures": 52,
+      "hits": 26,
+      "requests": 78
+    },
+    "can_act_after_return": 13,
+    "certified": false,
+    "continuous_grip_ticks": 278,
+    "counts": {
+      "direct": {
+        "blocks": 13,
+        "delivered": 124,
+        "discarded": 6,
+        "proposed": 130
+      },
+      "skill": {
+        "blocks": 13,
+        "delivered": 156,
+        "discarded": 0,
+        "proposed": 156
+      }
+    },
+    "decisions": 26,
+    "delegated_again": 0,
+    "last": {
+      "used": 4,
+      "writer": "direct"
+    },
+    "next_direct": 13,
+    "physical_trials": 0,
+    "proposed": "d11c8a04565dd7d647028258e076559058cf2f17538ad67ed242015305d55291",
+    "protocol": "rua-mixed-native-window-check-v1",
+    "returns": 13,
+    "sources": {
+      "direct": "35cbf744dba7da12a42c35a1c64ab5e6016d40c360ea51ed54dfa991bf0669c4",
+      "skill": "c6fd070060f6ff0c7f5ad846e2e22d1d0e55583b0f215d820e316178a117388e"
+    },
+    "synthetic": true,
+    "terminal_returns": 0,
+    "ticks": 280,
+    "widths": {
+      "direct": 10,
+      "skill": 12
+    }
+  }
+}

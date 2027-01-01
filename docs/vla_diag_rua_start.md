@@ -102,6 +102,15 @@ python -B -I scripts/vla_diag_rua_preflight.py --upper brain.py --skill motor.py
 
 需 NumPy。第一行是数值哨兵，预期 4 次交还，2 次下一块直写，1 次再次委托，1 次已无预算。第二行**会运行你给的可信代码**，请使用不访问硬件、正式服务或一次性预算的测试版本。仅直控时去掉 `--skill motor.py --require-hybrid`。合成双相机和本体经过正式工作进程与权限窗，接收端只核字节、不接机器人。不能生成分数、证明实时性或替代物理回放。[解释各字段、负控与限制](../experiments/shared/codex-423-rua-adapter-preflight/README.md)。
 
+**两端原生块长不同，或 280 拍不能整除块长？** 用下面的独立自检，不要改 checkpoint 的重规划间隔来凑整。
+
+```sh
+python -B -I scripts/vla_diag_rua_native_window.py --demo --text
+python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-width 10 --skill motor.py --skill-width 12 --require-hybrid --text --out check.json
+```
+
+每次回复先验证整块，只有末块按剩余预算截尾。只调用可信的离线测试适配器。`returns` 包括终拍交还，`next_direct` 只计交还后真的写入了直控动作。此处是[异长块接线检查](../experiments/shared/codex-447-rua-unequal-horizons/README.md)，不改变已有正式 `run` 的等宽要求。
+
 ### 先测等待期间的控制权 / Test the live clock without a robot
 
 ```sh
