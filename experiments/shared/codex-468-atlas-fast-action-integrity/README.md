@@ -56,3 +56,15 @@ python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/prompts468
 ### 检查词表版本差异
 
 在上述环境分别使用 `sentencepiece==0.2.0` 和 `0.2.1`，将 `prompts468.py` 换成 [parity468.py](parity468.py)，省略 `--pilot`。对每个版本，按相同次序将每个 180 位的词元、有效位、因果位和损失位一并纳入承诺。1,640 份的完整结果均为 `02d08b47d8aa2f7beb503e48f9415d3b0a7ee76829f12fd5d68fe5f02979b054`。部署候选只核三个独立人工文本，和两个本地版本的 `sentinel` 一致；这不能担保任意指令、动作 BPE 或推理环境一致。
+
+## 检查点承诺与离线候选身份
+
+[14 件完整 SHA-256](checkpoint.json) 对应 [同一组固定发布代次](sources.json)，共 10,849,709,967 字节；每件分别通过发布长度、MD5、CRC32C 和独立 SHA-256 重读。适配器在实载前仍重核本地完整集合。CPU 候选的实际解释器 3.10.6 在已核离线环境中复算 18 组人工解码结果与本机一致；这不涉及模型加载或机器人任务。
+
+```sh
+# 仅核 236 已发布清单中的请求元数据；无需权重或仿真
+python -B -I -S experiments/shared/codex-468-atlas-fast-action-integrity/entry468.py \
+  /absolute/pilot /absolute/full
+```
+
+[预览](entry.json)规范摘要 `be630abc9d8e3c3cd87b5ba658233a8b5e16fb051a913b0b1369baca2be66e12`。12 个先导在 410 内，不另加。六个历史模型空间共有 2,460 个候选身份，**不是 2,460 个已完成样本**。私有评测方可加 `--claims /absolute/blocked.json`，传单一 JSON 数组，含既有、已发、失败和未知键（SHA-256 小写十六进制）。本机另核既有 OFT 的 148 个占位，检查新请求、重置、物理重置与回放键在登记库中不冲突。公开脚本不含私有历史，不能验证外部存储是否完整。计数和预览不能替代服务预占、逐次输入核准、模型门禁、实时资源准入或物理执行。`authorized=false`、`gate_passed=false`、`score=null`。

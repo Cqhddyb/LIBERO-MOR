@@ -1,0 +1,72 @@
+[
+  {
+    "path": "assets/physical-intelligence/libero/norm_stats.json",
+    "sha256": "4ece6c43f425c3769b85819a7a4bb025d214dc263a13a6dbeb02cd36dc2cee5e",
+    "size": 1964
+  },
+  {
+    "path": "params/_METADATA",
+    "sha256": "862056bfecfe1164b1248c102654e12cb2f8404f37923fcda578e8e93864ed5f",
+    "size": 14869
+  },
+  {
+    "path": "params/_sharding",
+    "sha256": "812a902cf471a4aa15a6eda2e96b6e70302de6aa2366908d27ce83f27fb7f1d0",
+    "size": 9765
+  },
+  {
+    "path": "params/d/f70eac857b610a2c116400cfedfa588c",
+    "sha256": "7106a51cbb0671df12b2dfc8fbe6204fb570592046957c5342c7dd76f20a3cee",
+    "size": 2332
+  },
+  {
+    "path": "params/manifest.ocdbt",
+    "sha256": "ad3c9e229aa130f854f99ac07e4277f28f5c9d9cd585ad6b75e9e6aa8e1a7e85",
+    "size": 118
+  },
+  {
+    "path": "params/ocdbt.process_0/d/9276759a8aafcfc5545bb4649225697b",
+    "sha256": "31acbf5b96be8b2c16fb24eab8e087d7ca5696f422718dcc040662ac208aab30",
+    "size": 1920413692
+  },
+  {
+    "path": "params/ocdbt.process_0/d/a46b8c37d2c760bfd69712581a5eeee5",
+    "sha256": "6be04e61ca72af2c2874b4c3a5cc1f65fe89a17320c372c39f70f44db4674084",
+    "size": 1120148884
+  },
+  {
+    "path": "params/ocdbt.process_0/d/a93187d9f18cfd87b5f56f11aabe9926",
+    "sha256": "6e4dc679fa37ec622fe7b26d8684e1d88a12cc40e8bd4f56ccd11416b5aef87e",
+    "size": 2729929080
+  },
+  {
+    "path": "params/ocdbt.process_0/d/d3c89481ee40e6f0a836ae8379ab0b57",
+    "sha256": "b38971585ddef3a8d6286893f2929c64c0e2e0f6d637947b5b6a58f1af7933a5",
+    "size": 217
+  },
+  {
+    "path": "params/ocdbt.process_0/d/d8f1ef73f8da406e533a023c732403ec",
+    "sha256": "104f2885eb23958cf401bbcc94fd68ff19d72ea81130149a0e9f395aab67f370",
+    "size": 5350
+  },
+  {
+    "path": "params/ocdbt.process_0/d/db082b3905a209cab65911b2f7414c02",
+    "sha256": "84a988c0f8c9dfdc08e2186ab0409d80e70033c2d359d4e42fbdc9496e167abf",
+    "size": 2588606522
+  },
+  {
+    "path": "params/ocdbt.process_0/d/e63ea29c26c5e1fd6a659ec8df021d03",
+    "sha256": "db3a79c8cdadfbc87321c7dfcd26c824a9fa9ef32989766215ad372bf082ba4f",
+    "size": 250288589
+  },
+  {
+    "path": "params/ocdbt.process_0/d/f4ccb793199c3534ef87a39ccc7fee3a",
+    "sha256": "8811b72860b095d32c90f2ac0142263f4688538eab0c782e5a1f8db77c8a5d15",
+    "size": 2240288264
+  },
+  {
+    "path": "params/ocdbt.process_0/manifest.ocdbt",
+    "sha256": "d71812c52635f26414e3b02a78c637d291da4613e679315839483b54dfbe21ea",
+    "size": 321
+  }
+]

@@ -22,7 +22,7 @@ import vla_diag_fast_integrity as integrity
 import vla_diag_pi05_chunk as files  # generic pinned OpenPI file utilities only
 from vla_diag_fast_integrity import check
 
-CHECKPOINT = None  # fail closed until a complete 14-object snapshot is verified
+CHECKPOINT = 'f2168490fe46ec4084a81d300613458f375c5ac7aefa62d1295f5ab935fb6968'
 INTERFACE = dict(name='pi0-fast-libero-JAX', wrist=True, uses_language=True, uses_proprio=True,
                  horizon=10, revision=CHECKPOINT)
 SEED = 60500
