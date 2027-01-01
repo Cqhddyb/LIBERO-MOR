@@ -1,10 +1,33 @@
-# OpenVLA-OFT on the native dual-instruction panel: admission only
+# OpenVLA-OFT on the native dual-instruction panel: first admission pair
 
 [Registration](../2027-01-01-codex-459-atlas-oft-native-pairs.md) · [Fixed transfer rule](../codex-449-atlas-oft-transfer/README.md) · [Panel](plan.json) · [Input witnesses](optics.json) · [Transport checks](transport459.py)
 
-**No OFT trial on this panel has been run here.** The plan is an evaluator-only preview, not a release, a leaderboard row or a claim of OOD transfer. The 35 synthetic-input predictions in [455](../codex-455-rua-fixed-motor-parity/README.md) and the stopped service in [456](../codex-456-rua-physical-motor/README.md) are not attempts on these tasks. We block both service identities, all 35 old typed packets, and the four separate lift requests and their reset identities. We also check the 410 request keys against 2,050 positions in five other policy namespaces. A reserved position is **not** necessarily a completed episode.
+**Slots 0 and 1 are complete; 408 requests are unmeasured.** The original plan is an evaluator-only preview, not a release, a leaderboard row or a claim of OOD transfer. The 35 synthetic-input predictions in [455](../codex-455-rua-fixed-motor-parity/README.md) and the stopped service in [456](../codex-456-rua-physical-motor/README.md) are not attempts on these tasks. We block both service identities, all 35 old typed packets, and the four separate lift requests and their reset identities. We also check the 410 request keys against 2,050 positions in five other policy namespaces. A reserved position is **not** necessarily a completed episode.
 
-## Reproduce locally
+## First two opposite instructions at one physical start
+
+[Release log, step 08](../2027-01-01-codex-459-atlas-oft-native-pairs.md) · [Released evidence](pair.json) · [Reader](first459.py) · [Timeout supervision](deadline459.py)
+
+This is one admission pair, **not** a score for the 12-request pilot or the 410-request panel. The fixed joint OpenVLA-OFT adapter has one declared normalization. No RUA planner made these decisions. The initial state and both raw RGB views of the first policy request matched across directions while the requested assignments differed. Each policy reset used 60500. Each of the 140 predictions delivered all eight 7-D action rows. Both 560-tick tapes passed separate-process replay under the corresponding goal.
+
+Neither episode reached both placements or a stable target grasp. No confirmed strict completion means `strict20` is unobserved, not a failed retention opportunity. Two directions at a single start cannot establish a training, architecture, instruction or controller cause.
+
+| Direction | Strict / tolerant | Stable target grips | Control wall s | Sim s | Blocked s | Relay round trips s | Worker s |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `ap-br` | no / no | 0 | 43.770 | 28 | 32.704 | 18.257 | 9.546 |
+| `ar-bp` | no / no | 0 | 42.503 | 28 | 31.777 | 17.514 | 8.764 |
+
+At 20 Hz **lockstep**, the simulator pauses during requests. Blocked time includes transport, verification, recording and waiting, not just model execution. The relay and worker report durations from their own clocks inside these request windows; do not sum the columns or infer deployment Pace. Control time excludes initialization, reset and replay. Two service claims, two executions, two resets, 140 typed inputs and two replays reconcile to 148 unique entries. Both services exited normally.
+
+Use Python 3.10+ with NumPy from the repository root:
+
+```sh
+python -I -B experiments/shared/codex-459-atlas-oft-native-pairs/first459.py
+```
+
+The reader rebuilds the public full kit (or accepts its verified directory as a positional argument), checks both assignments and the recorded process signals, and rebuilds clocks and model percentiles. The canonical document SHA-256 is `de14f4c7e2f9230a0f5a5c5ed2d9ee1ef65207224911a6a4900295857dbda03a`. Public verification checks consistency. It cannot re-attest the private endpoints or reconstruct sensor or action bytes. The original input, action and independent replay checks require the private records. Do not rerun either measured slot.
+
+## Reproduce the pre-run roster locally
 
 From the repository root, use Python 3.10+ and fresh output directories for the kit exports. The two offline readers need only the standard library. NumPy is required for the synthetic client tests. None of the commands opens a simulator, loads a model, or requests a device.
 
