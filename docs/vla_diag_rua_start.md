@@ -92,6 +92,8 @@ python -B -I -S scripts/vla_diag_rua_parallel_clock.py --verify experiments/shar
 
 ## 3. 登记、执行、复算 / Freeze, run, score
 
+**先选时钟，再登记。** 下面原生 `contacts` 和 `pairs` 都是锁步。若要在等待时持续推进 20 Hz 机械臂仿真，用[接触四联独立入口](../experiments/shared/codex-436-rua-clocked-contact/README.md)，不要再执行下面相同策略和题目的锁步命令。两入口使用相同的永久键，不得借换时钟重发。持续时钟示例第四条首图不符，无整组成绩；只能复核前三条传输和第四条拒绝，不可给第 4 节的锁步报告器当作完整批次。
+
 ```sh
 python -B -I -S scripts/vla_diag_rua.py freeze contacts --group 410-00 --upper brain.py --skill motor.py --chunk 20 --config CONFIG --plan my-plan.json
 python -B -I scripts/vla_diag_rua.py run --plan my-plan.json --pin PIN --upper brain.py --skill motor.py --store PRIVATE
