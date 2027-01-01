@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**在发第一张票之前**，请先做[四环境容量检查](../experiments/shared/codex-466-rua-world-capacity/README.md)。单环境启动通过不代表四环境能同时运行。资源中止单独出收据，没有任务分。
+
 **如何公平比较直控、技能、整窗委托和提前接手？** [八拍同步四权限接入与复算](../experiments/shared/codex-464-rua-matched-live-fanout/README.md)用四个独立环境、相同的观测权限和双端提案，分别看交还、换权、改令及物理获救。可运行 `python -B -I experiments/shared/codex-464-rua-matched-live-fanout/exercise464.py`（需要 NumPy）。示例只做合成验收，不是模型分数。
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
