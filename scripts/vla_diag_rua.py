@@ -423,12 +423,23 @@ def release_text(card):
     return '\n'.join(lines)
 
 
-def release_deadline_reader():
-    path = str(SHARED/'codex-472-rua-release-deadline')
-    if path not in sys.path:
-        sys.path.insert(0,path)
-    import reader472
-    return reader472
+SCHEDULES = {
+    'release-deadline': ('codex-472-rua-release-deadline', 'reader472',
+                         '9125c342b9867a56ee0857cfef3d724269eea7c066153e3396af916efedd0ebf'),
+    'expiring-authority': ('codex-473-rua-expiring-authority', 'reader473',
+                           'e7a9543028314c7e941d56e278b6834d2b8e756d2ba9dae7f47e89661cb24a90'),
+}
+
+
+def schedule_reader(panel):
+    from importlib import import_module
+    folder,name,_ = SCHEDULES[panel]
+    path = SHARED/folder
+    if str(path) not in sys.path:
+        sys.path.insert(0,str(path))
+    reader = import_module(name)
+    need(Path(reader.__file__).resolve()==path/(name+'.py'),'unexpected reader')
+    return reader
 
 
 def block_time_reader():
@@ -441,8 +452,8 @@ def block_time_reader():
 
 
 def text_card(card):
-    if card['panel']=='release-deadline':
-        return release_deadline_reader().text_card(card)
+    if card['panel'] in SCHEDULES:
+        return schedule_reader(card['panel']).text_card(card)
     if card['panel']=='block-time':
         return block_time_reader().text_card(card)
     if card['panel']=='origin':
@@ -533,7 +544,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time','release-deadline'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time',*SCHEDULES),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -584,11 +595,11 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
-    elif a.cmd=='example' and a.panel=='release-deadline':
-        need(a.pairs_zip is None,'release-deadline uses registered 443 controls only')
-        answer = release_deadline_reader().example()
-        need(digest(answer)=='9125c342b9867a56ee0857cfef3d724269eea7c066153e3396af916efedd0ebf',
-             'release deadline summary differs from the release')
+    elif a.cmd=='example' and a.panel in SCHEDULES:
+        need(a.pairs_zip is None,'schedule examples use registered release controls only')
+        answer = schedule_reader(a.panel).example()
+        need(answer['panel']==a.panel and digest(answer)==SCHEDULES[a.panel][2],
+             'schedule summary differs from the release')
         if a.out:
             save(a.out,answer)
     elif a.cmd=='example' and a.panel=='block-time':
