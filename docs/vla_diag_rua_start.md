@@ -116,4 +116,6 @@ python -B -I -S scripts/vla_diag_rua_surface.py --plan my-plan.json --pin PIN --
 - 第一条接受 `pairs` 或 `contacts`。[同起点交叉重判](../experiments/shared/codex-419-rua-cross-judgment/README.md)把目标分成“原题通过 / 仅另一条轨迹满足 / 这一组从未做出”。不会把重排结果记成策略成功。不要混合不同协议或不同策略。
 - 第二条只接受 `pairs` 的 `400-xx` 参照选择组。[工作面分层](../experiments/shared/codex-417-rua-surface-transfer/README.md)列每个工作面、每种指令的实际分母；未知训练暴露不会变成 OOD 标签，缺测不是零分。
 
+[等量示教对照与缺失审计](../experiments/shared/codex-420-rua-coverage-by-motor/README.md)：在同样见过目标工作面的两种小控制器中，方向和目标接触都为 48/48，但两种动作表示严格完成为 5/48 和 47/48。四格整体有一条首图拒绝，始终按未知保留。这是校验诊断是否能定位不同阶段的对照，不是通用大模型架构结论。
+
 [兼容性测试与实验登记](../experiments/shared/2027-01-01-codex-414-rua-entry.md) · [统一命令](../scripts/vla_diag_rua.py)
