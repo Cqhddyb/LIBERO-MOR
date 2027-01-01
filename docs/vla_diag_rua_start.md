@@ -138,6 +138,8 @@ python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-wid
 
 **把原生 VLA 接成技能时**，先核对前视和腕视的行序、本体类型及夹爪约定。[转换示例与已录原生数据检验](../experiments/shared/codex-448-rua-native-interop/README.md)只适用于 Atlas RUA 顶行在前、原生 LIBERO 线格式底行在前这两种约定。若输入已是原生方向，不要再翻一次。
 
+**同一小脑换控制路径时，会丢动作或多拍图吗？** 运行 `python -B -I scripts/vla_diag_rua_motor_parity.py --demo --width 8 --text`。同一份原生输出经过全直控、全委托、交替接手三路真实工作进程，逐包核双图、本体、连续动作、截尾和交还。全委托有 35 次交还，但没有一次下一块转直控。用 `--width 12` 验证最后 12 拍只写 4 拍；[接自己的已封原生答卷](../experiments/shared/codex-455-rua-fixed-motor-parity/README.md)无需重复推理。这是接口一致性测试，不是三份模型成绩。
+
 ### 先测等待期间的控制权 / Test the live clock without a robot
 
 ```sh
