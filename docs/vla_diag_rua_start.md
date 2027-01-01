@@ -34,6 +34,12 @@ python -B -I -S scripts/vla_diag_rua.py list pairs
 
 These are requests on four work surfaces, **not** room counts or extra training tasks. Submit whole groups. Never pool the two success rates. `pairs` 从 Git 证据重建；有[核过的 402 ZIP](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)时可在命令后加 `--pairs-zip pairs.zip`。用户提供的压缩包不会作为代码运行。
 
+其中 47 个起点、124 条请求在同组内除了指令以外，任务文件完全相同。先后互换和触碰计数需要过程裁判。[复算覆盖清单](../experiments/shared/codex-425-atlas-process-coverage/README.md)，或在第 3 节执行后运行下面的命令，区分“做过几题”“同一组至少成功一题”和“整组全对”：
+
+```sh
+python -B -I -S scripts/vla_diag_atlas_process_coverage.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out coverage.json
+```
+
 ## 2. 接策略 / Implement the policy
 
 用同一套 `Policy` 文件。没有参数的构造函数、`reset(self)`、`predict(self, obs)`。一次直接给出一个动作块或将该块交给技能。只需直控时不指定 `--skill`。Do not import the simulator or read the evaluator's files. Only the current instruction, two camera frames and three proprioception fields are visible.

@@ -12,7 +12,7 @@
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
 
-**Count distinct tasks before comparing panels:** [Atlas cross-panel census](experiments/shared/codex-408-atlas-cross-panel-census/README.md) - distinguish 2,252 requests, 378 grounded instructions and six work surfaces. Includes a CPU subset checker; physical witnesses are not native model scores.
+**Count distinct tasks before comparing panels:** [Four-panel process inventory](experiments/shared/codex-425-atlas-process-coverage/README.md) - 2,312 requests, 386 grounded instructions and six work surfaces. Of 466 continuous-control requests, 124 differ only in their instructions within each group. Check complete native receipts or inspect the [earlier three-panel snapshot](experiments/shared/codex-408-atlas-cross-panel-census/README.md); qualification is not a model score.
 
 **Audit measured task coverage:** [Six-workspace Atlas inventory](experiments/shared/codex-262-atlas-placement-inventory/README.md) - 1,518 measured clean placement requests cover 350 distinct goals, 306 start designs and 302 workspace–object graphs, not 302 rooms. TBD-VLA and MolmoAct2 share 1,494 requests. Recount the evidence or check a subset without a GPU.
 
