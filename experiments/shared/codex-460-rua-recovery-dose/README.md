@@ -28,3 +28,23 @@ Low-impact success equals strict here. S costs four normal successes and rescues
 | L half | 106.013 | 224 | 0.738 | 11.928 | 448 + 256 | 128/128 |
 
 Times are sums over 16 instructions per row. Camera time and policy wait are already in wall time; independent replay is not. Prior matched results are read from 404 (K normal), 406 (L normal) and 416 (K half); other fixed rows are 48 new physical runs with 48 independent replays. These are not contemporaneous speed comparisons, a cache on/off intervention, a real-time deployment test, or a comparison of six models. `dose460.check(data, phase)['timing'][arm][condition]` gives the timing components in ns (`condition` = `clean` or `gain`). The reader checks public evidence and seals, not private raw images or a new execution.
+
+## Score another controller's recovery choices
+
+Use one matched condition and one success definition per call. This **measurement reader** does not run a model, choose a branch, or certify physical equivalence. First verify the same world, instruction, observation/command prefix, budget, writer transitions, live reply, delivered actions and independent replay. A stochastic rollout that differs from the branch actually selected must not be explained by this deterministic decomposition.
+
+1. Register the request order and branch sets before running. Example `manifest.json`:
+
+```json
+{"expected":["example"],"default":"continue","options":["continue","repeat"],"audit_only":["short"]}
+```
+
+2. Give the host's measured branch results and the actual executed choice and outcome in `rows.json`. These illustrative values are not experiment results.
+
+```json
+[{"request":"example","options":{"continue":false,"repeat":false},"audit_only":{"short":true},"selected":"repeat","actual":false}]
+```
+
+3. Run `python -I -S -B scripts/vla_diag_rua_recovery_menu.py manifest.json rows.json`. The example returns `outside_menu`, not `choice_miss`: neither authorized action worked. The auditor-only action never counts as live success. Missing, reordered, duplicate, non-boolean or inconsistent results are invalid, not failures. Use `score(manifest, rows)` for the same checks on Python objects.
+
+`choice_miss` means some allowed action succeeded but the executed one failed. `unresolved` means all tested actions failed; it does **not** imply that no possible policy could succeed. `informative` is success on trials with both a successful and a failing available action. `rescue` is success among these trials when the default failed; `harm` is failure when the default succeeded. No opportunity gives `rate: null`. Keep each numerator and denominator. Branch attribution does not identify a training or architecture cause.
