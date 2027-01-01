@@ -99,6 +99,8 @@ python -B -I -S scripts/vla_diag_rua_block_wait.py --batch my-plan.json PIN PRIV
 
 按控制块列出工作端等待、首次超过本块模拟时长的位置、是否正好转为直写。8B 正常组有 15/16 局整局墙钟不超过模拟时长，但 16/16 的第 9 块等待都超过了该块代表的 1 秒。[示例与界限](../experiments/shared/codex-424-rua-block-wait/README.md)。只读已有完整 `pairs` 或 `contacts` 收据，并非实时持续推进的 Pace 成绩。
 
+[只扣一次真实反馈等待的物理对照](../experiments/shared/codex-426-rua-measured-wait-intervention/README.md)：沿用已选动作、不补时、不重新规划。仅扣模型往返时，正常 16/16、受阻 15/16 的锁步严格成功均降到 0/16；正常仍有 14/16 满足名义终点。这项压力测试不是持续时钟下的在线模型成绩。
+
 ## 5. 给同一个策略加执行扰动 / Matched execution stress
 
 先用第 3 节的 `pairs` 注册并完成常规评测，保留原目录及独立核验过的 `PIN`、`SEAL`。下面的扩展只新跑扰动，不再跑正常臂。不能用 `contacts`、示例或另一策略的收据作基线。**Only the middle line below actuates.**
