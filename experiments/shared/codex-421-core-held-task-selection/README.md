@@ -2,6 +2,8 @@
 
 [Registration](../2027-01-01-codex-421-core-held-task-selection.md) · [Every decision](folds.json) · [Ten native policies](../codex-024-b3/README.md) · [Reader](../../../scripts/vla_diag_policy_selection.py) · [Independent audit](audit421.py)
 
+**If the policy must accept instructions**, use `--require-language`. The [restricted cohort and candidate sensitivity](../codex-422-required-input-selection/README.md) show why this matters for wrist blackout and why the timing result survives removing any single eligible candidate.
+
 **先选模型再看留出的题。** 在 20 Hz Pace 上，按其余源任务的锁步成绩选，留出部分合计完成 **7/39**；按其余源任务的实测 Pace 选则是 **28/39**。在八个任务上七胜一平，没有并列选型。换为留整个任务族，结果是 8/39 对 28/39。反过来，子目标打断时按分项选只有 **13/25**，低于按总体干净表现选的 **16/25**。分项不是在所有条件下都更好。这里是重读已经公开的结果，不是新测的部署成绩。
 
 ### What the decision means

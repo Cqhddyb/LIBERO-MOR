@@ -107,7 +107,7 @@ def panel(suites,clean_n,target_n,clean,matched,target):
     return dict(result,status='eligible',**{u:folds_for(u,suites,sizes,matrices) for u in ('task','suite')})
 
 
-def analyze(episodes,policies,sources,pace=None):
+def analyze(episodes,policies,sources,pace=None,*,language=None):
     need(len(policies)>=2 and sources.keys()==policies.keys() and len(set(sources.values()))==len(policies),
          'need distinct policies and receipts')
     suites,denom = {},defaultdict(Counter)
@@ -118,24 +118,41 @@ def analyze(episodes,policies,sources,pace=None):
     need(len(suites)==20 and len(episodes)==560 and len(denom)==12 and
          all(set(d.values())=={5} for d in denom.values()),'not the full Core manifest')
     clean = {m:v['s0'] for m,v in policies.items()}
+    if language is not None:
+        need(language.keys()==policies.keys() and all(type(x) is bool for x in language.values()),
+             'incomplete or non-boolean input declaration')
+    blocked = {m for m in policies if language is not None and not language[m]}
+    def admissible(counts,matched,target):
+        if language is None:
+            return panel(suites,denom['s0'],counts,clean,matched,target)
+        def keep(table):
+            return {m:v for m,v in table.items() if m not in blocked}
+        result = panel(suites,denom['s0'],counts,keep(clean),keep(matched),keep(target))
+        # Separate the two masks: a policy may fail both tests.
+        result.update(nc=sorted(set(clean)-set(target)),missing_language=sorted(blocked))
+        return result
     panels = {}
     for probe in sorted(set(denom)-{'s0'}):
         target = {m:v[probe] for m,v in policies.items() if probe in v}
         matched = {m:{t:clean[m][t] for t in denom[probe]} for m in target}
-        panels[probe] = panel(suites,denom['s0'],denom[probe],clean,matched,target)
+        panels[probe] = admissible(denom[probe],matched,target)
     if pace is not None:
         counts,lock,live = pace
         need(live.keys()==clean.keys() and sum(counts.values())==39 and len(counts)==8,'wrong Pace cohort')
-        panels['Pace'] = panel(suites,denom['s0'],counts,clean,lock,live)
-    return dict(schema=SCHEMA,sources=sources,panels=panels)
+        panels['Pace'] = admissible(counts,lock,live)
+    report = dict(schema=SCHEMA,sources=sources,panels=panels)
+    if language is not None:
+        report.update(requires='language',language=language)
+    return report
 
 
-def local(paths):
+def local(paths,require_language=False):
+    need(len(paths)>=2 and len({p.resolve() for p in paths})==len(paths),'need distinct run directories')
     sys.path.insert(0,str(BASE/'scripts'))
     import vla_diag_core_overlap as overlap
     episodes = overlap.manifest()
     overlap.index(episodes)
-    policies,sources = {},{}
+    policies,sources,flags = {},{},{}
     for path in paths:
         card,rows = overlap.verified(path)
         meta = overlap.from_verified(card,rows)
@@ -143,13 +160,16 @@ def local(paths):
         name = identity['name']+'@'+identity['revision']
         need(name not in policies,'duplicate participant')
         sources[name] = meta['source_card']
+        flags[name] = identity['uses_language']
         policies[name] = project(episodes,((r['episode_id'],r['score']['strict']) for r in rows),set(meta['nc']))
-    return analyze(episodes,policies,sources)
+    return analyze(episodes,policies,sources,language=flags if require_language else None)
 
 
 def text(report):
     lines = ['Each row is separate. Held outcomes: general Clean | matched Clean (Pace: Lockstep) | same condition.',
              'Exact expected hits, averaging over tied choices once per fold. W/D/L versus matched, by fold.']
+    if report.get('requires')=='language':
+        lines.append('Requires declared language input; this does not establish language following.')
     for name,p in report['panels'].items():
         for unit in ('task','suite'):
             x = p[unit]
@@ -169,11 +189,12 @@ if __name__=='__main__':
     source.add_argument('--core',nargs='+',type=Path,help='two or more complete Core self-check directories')
     source.add_argument('--example',action='store_true',help='recompute the public cohort from both verified releases')
     cli.add_argument('--text',action='store_true')
+    cli.add_argument('--require-language',action='store_true',help='restrict every rule to language-consuming interfaces')
     args = cli.parse_args()
     if args.example:
         sys.path.insert(0,str(EXAMPLE))
         from recount421 import check
-        report = check()
+        report = check(require_language=args.require_language)
     else:
-        report = local(args.core)
+        report = local(args.core,args.require_language)
     print(text(report) if args.text else json.dumps(report,sort_keys=True,allow_nan=False))

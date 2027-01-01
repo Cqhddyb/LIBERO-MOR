@@ -71,6 +71,8 @@ class PolicyChoice(unittest.TestCase):
             self.skipTest('native verifier requires numpy')
         smoke = HERE.parent/'codex-030-benchmark-execution/smoke'
         with self.assertRaisesRegex(ValueError,'complete Core'):
+            c.local([smoke,smoke.parent/'motion_smoke'])
+        with self.assertRaisesRegex(ValueError,'distinct run'):
             c.local([smoke,smoke])
 
 

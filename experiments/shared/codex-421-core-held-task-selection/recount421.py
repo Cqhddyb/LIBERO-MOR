@@ -12,7 +12,7 @@ import recount342 as r
 from vla_diag_policy_selection import need
 
 
-def build():
+def inputs(with_language=False):
     episodes = core.manifest()
     core.index(episodes)
     timetable = r.paired_matrix.build_matrix()['rows']
@@ -27,7 +27,7 @@ def build():
     pace = r.joint.schedule()[0]
     need(r.native.specs()==(episodes,pace) and summary['core_n']==5255 and summary['pace_n']==1560,'native scope')
     contracts = r.native.contracts()['models']
-    policies,sources,lock,live = {},{},{},{}
+    policies,sources,lock,live,flags = {},{},{},{},{}
     for mid in (*r.native.BASE,*r.native.SHARDS):
         z = original['models'][mid]
         card = r.load(r.RELEASE/f'diagnostic_card_{mid}.json')
@@ -37,6 +37,11 @@ def build():
         need(set(bits)<=set('01-'),'bad label')
         records = [(e['episode_id'],b=='1') for e,b in zip(episodes,bits,strict=True) if b!='-']
         info = core.analyze(records,contracts[mid],card['card_sha256'])
+        if with_language:
+            flag = card['interface_contract']['uses_language']
+            need(type(flag) is bool and flag is contracts[mid].get('uses_language',True) and
+                 flag==('C2_rebind' not in info['nc']),'language contract mismatch')
+            flags[mid] = flag
         sources[mid] = info['source_card']
         policies[mid] = choice.project(episodes,records,set(info['nc']))
         for track,out in ((r.LOCK,lock),(r.LIVE,live)):
@@ -48,13 +53,20 @@ def build():
             out[mid] = dict(totals)
         ref = summary['pace_paired'][mid]
         need((sum(lock[mid].values()),sum(live[mid].values()))==(ref['lockstep'],ref['realtime']),'timing audit')
-    return dict(choice.analyze(episodes,policies,sources,(Counter(e['task_uid'] for e in pace),lock,live)),
-                manifest=r.joint.IDENTITY,ledger=r.LEDGER)
+    return (episodes,policies,sources,(Counter(e['task_uid'] for e in pace),lock,live)),flags
 
 
-def check():
-    report = build()
+def build():
+    data,_ = inputs()
+    return dict(choice.analyze(*data),manifest=r.joint.IDENTITY,ledger=r.LEDGER)
+
+
+def check(require_language=False):
+    data,flags = inputs(require_language)
+    report = dict(choice.analyze(*data),manifest=r.joint.IDENTITY,ledger=r.LEDGER)
     need((HERE/'folds.json').read_bytes().replace(b'\r\n',b'\n')==r.encode(report)+b'\n','different folds')
+    if require_language:
+        return dict(choice.analyze(*data,language=flags),manifest=r.joint.IDENTITY,ledger=r.LEDGER)
     return report
 
 
