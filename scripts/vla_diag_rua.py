@@ -67,6 +67,90 @@ def live_example(archive=None,output=None):
                 exchange=report['exchange'],transport=report['transport'])
 
 
+SENSOR_REPORT = '8040eef4a37ac1c2ae73664bc2424e34e8b178478d07fce16c39a6468359ce43'
+
+
+def sensor_example(archive=None,output=None):
+    """One measured live panel and three sets of decisions. None of these examples may actuate."""
+    sys.path.insert(0,str(SHARED/'codex-415-rua-live-sensor-controls'))
+    import sensors415 as s
+    with archive402(archive) as path:
+        spec,subjects,jobs = s.locked(path)
+    release = read(s.HERE/'release.json')
+    need(release==s.authorize(spec,release['issuer']) and spec['prior']==LIVE_REPORT, 'sensor release mismatch')
+    ledger,report = s.measured(spec,subjects,jobs,read(s.HERE/'turns.json'))
+    need(canonical(ledger)==canonical(read(s.HERE/'ledger.json')) and digest(report)==SENSOR_REPORT and
+         canonical(report)==canonical(read(s.HERE/'summary.json')), 'sensor decisions differ from release')
+    if output:
+        save(output,report)
+    c = report['card']
+    modes = {}
+    for mode,record in c['modes'].items():
+        clean,stall = (record['physical'][k] for k in ('clean','stall'))
+        modes[mode] = dict(evidence='in_loop' if mode=='live' else 'branch_lookup',
+                           correct=record['correct'],paired=record['paired'],changed=record['changed'],
+                           takeover=sum(record['takeover']),damage=clean['damage'],rescue=stall['rescue'],
+                           strict=clean['strict']+stall['strict'])
+    return dict(panel='sensors',example=True,protocol=s.VERSION,pin=digest(spec),certified=False,
+                notice='Qwen3-VL-8B-Instruct | Only live actuated. The three controls use measured branch lookup.',
+                report_sha256=SENSOR_REPORT,prior=LIVE_REPORT,clock='offline_controls',online_pace=None,
+                new_calls=report['new_calls'],new_rollouts=report['new_rollouts'],wait=report['wait'],
+                outcomes=dict(modes=modes,decisions=c['decisions'],requests=c['requests'],follow_swapped=c['follow_swapped']))
+
+
+def sensor_text(card):
+    c = card['outcomes']
+    n = c['decisions']
+    def ratio(pair):
+        return 'n/a' if pair is None else f'{pair[0]}/{pair[1]}'
+    lines = [card['notice'], 'Input    | Choice | Both conditions | Rescue | Damage | Strict | Evidence']
+    for mode in ('live','gray','missing','crossed'):
+        r = c['modes'][mode]
+        lines.append(f"{mode:8} | {r['correct']}/{n} | {r['paired']}/{c['requests']} | {ratio(r['rescue'])} | "
+                     f"{ratio(r['damage'])} | {r['strict']}/{n} | {r['evidence']}")
+    lines.extend([f"Followed swapped readout: {c['follow_swapped']}/{n}   "
+                  f"New choices: {card['new_calls']}   New rollouts: {card['new_rollouts']}",
+                  'Report SHA-256: '+card['report_sha256']])
+    return '\n'.join(lines)
+
+
+GAIN_REPORT = 'b6c6281be46062425f56b722938ab06b36c62841834221d60058062d8a5707cb'
+
+
+def gain_example(archive=None,output=None):
+    """Paired physical calibration. Not the 8B supervisor and not a ranking across models."""
+    sys.path.insert(0,str(SHARED/'codex-416-rua-translation-gain'))
+    import read416 as study
+    cat = catalog('pairs',archive)
+    design = study.design(cat)
+    report = study.summarize([study.check(cat,design,k) for k in ('pilot','rest')])
+    need(digest(report)==GAIN_REPORT, 'gain calibration differs from release')
+    if output:
+        save(output,report)
+    return dict(panel='gain',example=True,protocol=report['protocol'],pin=digest(design[1]),certified=False,
+                notice='Same fitted motor, two command paths. Lockstep, not real-time Pace.',clock='lockstep',
+                report_sha256=GAIN_REPORT,all_equal=report['all_equal'],paired=report['paired'],
+                outcomes={a:r['card'] for a,r in report['arms'].items()},
+                transport={a:r['transport'] for a,r in report['arms'].items()})
+
+
+def gain_text(card):
+    counts = card['outcomes']
+    n = counts['direct']['requests']
+    lines = [card['notice'], f"Matched physical requests across paths: {card['all_equal']}/{n}"]
+    for arm in ('direct','hybrid'):
+        c = counts[arm]
+        t = card['transport'][arm]['gain']
+        lines.extend([f"{arm}: strict {c['clean']['strict']}/{n} clean -> {c['gain']['strict']}/{n} half gain; "
+                      f"original proposals unchanged: {c['unchanged_proposals']}/{n}",
+                      f"  Altered ticks by writer: direct {c['changed_ticks']['direct']}, skill {c['changed_ticks']['skill']}; "
+                      f"returns: {t['returned']}, next direct: {t['switch_to_direct']}, replays: {t['replays']}/{n}",
+                      f"  Wall: {t['wall_ns']/1e9:.3f}s   Simulation: {t['sim_ns']/1e9:.3f}s   "
+                      f"Worker wait: {t['wait_ns']/1e9:.3f}s   Camera hits/reads: {t['hits']}/{t['reads']}"])
+    lines.append('Report SHA-256: '+card['report_sha256'])
+    return '\n'.join(lines)
+
+
 def route(plan,pin):
     need(digest(plan)==pin,'wrong plan pin')
     if plan.get('protocol')==contacts.VERSION and 'registration' not in plan:
@@ -142,6 +226,10 @@ def execute(plan,pin,upper,skill,store,archive=None):
 
 
 def text_card(card):
+    if card['panel']=='gain':
+        return gain_text(card)
+    if card['panel']=='sensors':
+        return sensor_text(card)
     o,t = card['outcomes'],card['transport']
     n = o['requests']
     seconds = lambda name:t[name+'_ns']/1e9
@@ -181,14 +269,14 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
     show = commands.add_parser('list',help='enumerate complete qualified groups')
-    ex = commands.add_parser('example',help='audit a transport control or a measured in-loop example')
+    ex = commands.add_parser('example',help='read-only audit of transport, live control or matched interventions')
     f = commands.add_parser('freeze',help='write a new native plan without importing a policy')
     r = commands.add_parser('run',help='execute an audited local adapter once (real simulation)')
     s = commands.add_parser('score',help='verify a full receipt from its independent pin and seal')
     for x in (show,ex,f,r,s):
-        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pairs or example live')
+        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; not for contacts')
     show.add_argument('panel',choices=HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*HOSTS,'live'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*HOSTS,'live','sensors','gain'),nargs='?',default='contacts')
     f.add_argument('panel',choices=HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -213,6 +301,10 @@ def main(argv=None):
         answer = inventory(catalog(a.panel,a.pairs_zip))
     elif a.cmd=='example' and a.panel=='live':
         answer = live_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='sensors':
+        answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='gain':
+        answer = gain_example(a.pairs_zip,a.out)
     elif a.cmd=='freeze':
         cat = catalog(a.panel,a.pairs_zip)
         plan = HOSTS[a.panel].freeze(cat,a.group,source(a.upper),source(a.skill) if a.skill else None,a.config,a.chunk)

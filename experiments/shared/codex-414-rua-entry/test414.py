@@ -105,6 +105,80 @@ class Entry(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             cli(app.__file__,'example','live','--pairs-zip',wrong)
 
+    def test_sensors_are_counterfactual_not_more_live_episodes(self):
+        path = self.root/'sensor.json'
+        c = json.loads(cli(app.__file__,'example','sensors','--pairs-zip',self.archives['pairs'],'--out',path))
+        self.assertEqual(digest(read(path)),app.SENSOR_REPORT)
+        self.assertEqual(c['prior'],app.LIVE_REPORT)
+        self.assertEqual((c['new_calls'],c['new_rollouts'],c['online_pace']),(96,0,None))
+        d = c['outcomes']['modes']
+        self.assertEqual(d['live']['evidence'],'in_loop')
+        for name in ('gray','missing','crossed'):
+            self.assertEqual(d[name]['evidence'],'branch_lookup')
+        self.assertEqual((d['missing']['takeover'],d['missing']['rescue'],d['missing']['damage']),(32,[15,15],[16,16]))
+        self.assertEqual((d['gray']['changed'],d['crossed']['changed']),(0,32))
+        self.assertIn('New rollouts: 0',app.text_card(c))
+        self.assertNotIn('sensors',HOSTS)
+        with self.assertRaises(subprocess.CalledProcessError):
+            cli(app.__file__,'example','sensors','--pairs-zip',self.upper)
+        with self.assertRaises(subprocess.CalledProcessError):
+            cli(app.__file__,'freeze','sensors','--all','--upper',self.upper,'--config',CONFIG,
+                '--chunk',20,'--plan',self.root/'forbidden-sensors')
+        self.assertFalse((self.root/'forbidden-sensors').exists())
+
+    def test_gain_cli_on_real_archived_pair_receipts_without_run(self):
+        import gzip
+        sys.path.insert(0,str(HERE.parent/'codex-416-rua-translation-gain'))
+        import read416 as study
+        cat = self.catalogs['pairs']
+        base,plans = study.design(cat)
+        clean,pin,ev,seal = base['pilot']['hybrid']
+        post = json.loads(gzip.decompress((study.HERE/'pilot.json.gz').read_bytes()))['hybrid']
+        plan = plans['pilot']['hybrid']
+        for k,v in [('normal',clean),('prior',ev),('affected',post)]:
+            app.save(self.root/(k+'.json'),v)
+        cmd = SCRIPTS/'vla_diag_rua_gain.py'
+        args = ['--pairs-zip',self.archives['pairs'],'--clean-plan',self.root/'normal.json','--clean-pin',pin,
+                '--clean-evidence',self.root/'prior.json','--clean-seal',seal,'--plan',self.root/'stress.json']
+        frozen = json.loads(cli(cmd,'freeze',*args))
+        self.assertEqual(frozen['pin'],digest(plan))
+        self.assertEqual(read(self.root/'stress.json'),plan)
+        scored = json.loads(cli(cmd,'score',*args,'--pin',frozen['pin'],'--evidence',self.root/'affected.json',
+                                '--seal',digest(post)))
+        self.assertEqual(scored['card']['matched_prefix'],4)
+        self.assertEqual(scored['transport']['gain']['switch_to_direct'],4)
+        with self.assertRaises(ValueError):
+            app.route(plan,frozen['pin'])
+        for trial in [base['pilot']['direct'],base['rest']['hybrid']]:
+            with self.assertRaises(ValueError):
+                study.g.check(cat,trial,plan,frozen['pin'])
+        broken = deepcopy(post)
+        broken['proposals'][0]['blocks'][0]['changed'] = 1
+        with self.assertRaises(ValueError):
+            study.g.verify(cat,base['pilot']['hybrid'],plan,frozen['pin'],broken,digest(broken))
+
+    def test_gain_is_a_matched_calibration(self):
+        path = self.root/'gain.json'
+        c = json.loads(cli(app.__file__,'example','gain','--pairs-zip',self.archives['pairs'],'--out',path))
+        self.assertEqual(digest(read(path)),app.GAIN_REPORT)
+        self.assertFalse(c['certified'])
+        self.assertEqual(c['all_equal'],16)
+        for arm,writer in (('direct','direct'),('hybrid','skill')):
+            r = c['outcomes'][arm]
+            self.assertEqual((r['clean']['strict'],r['requests'],r['starts']),(16,16,8))
+            self.assertEqual((r['matched_prefix'],r['unchanged_proposals']),(16,16))
+            self.assertEqual(sum(r['transitions'].values()),16)
+            self.assertEqual(r['changed_ticks'][writer],640)
+            self.assertEqual(c['transport'][arm]['gain']['replays'],16)
+        self.assertIn('Same fitted motor',app.text_card(c))
+        self.assertNotIn('gain',HOSTS)
+        with self.assertRaises(subprocess.CalledProcessError):
+            cli(app.__file__,'example','gain','--pairs-zip',self.upper)
+        with self.assertRaises(subprocess.CalledProcessError):
+            cli(app.__file__,'freeze','gain','--all','--upper',self.upper,'--config',CONFIG,
+                '--chunk',20,'--plan',self.root/'forbidden-gain')
+        self.assertFalse((self.root/'forbidden-gain').exists())
+
     def test_refuse_mixed_and_incomplete(self):
         p,pin,e,seal = example('contacts')
         bad = dict(p,registration={})

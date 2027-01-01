@@ -1,11 +1,13 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。Run these from the repository root. The first two audit physical transport controls. The third checks a real, previously measured supervisor without making any calls.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All five commands are read-only. Use `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
 python -B -I -S scripts/vla_diag_rua.py example pairs --text
 python -B -I -S scripts/vla_diag_rua.py example live --text
+python -B -I -S scripts/vla_diag_rua.py example sensors --text
+python -B -I -S scripts/vla_diag_rua.py example gain --text
 ```
 
 第一条示例中 **0/4 严格，4/4 通过名义终态**，是预期结果：固定程序没有按要求触物。28 次委托均交还，只有 24 次交还时还有动作预算。168 次 RGB 请求只采 112 张，其余为同一拍复用。`--text` 给人读，省略时输出 JSON，`--out new.json` 另写完整原生报告，不覆盖已有文件。评分只核原件，不重发示例。
@@ -13,6 +15,8 @@ python -B -I -S scripts/vla_diag_rua.py example live --text
 `example live` 只读复算[8B 在环接管](../experiments/shared/codex-413-rua-live-takeover/README.md)。32 局各有一次真实受限进度判断；正常严格 16/16，受阻严格 15/16，**可救的 15 条救回 15 条**，正常改坏 0/16。288 次技能交还后只有 32 次下一块由上层写入，其中 16 次是提前接管。位置读数本身就足以分开两种情况，不是视觉理解证明。`live` 不能用来 `freeze` 或 `run`；它是锁步现场数据的离线审计，也不是部署实时成绩。
 
 **为什么还要测正常时会不会误接管？** [同一批决策点的传感器对照](../experiments/shared/codex-415-rua-live-sensor-controls/README.md)中，三图遮灰仍判对 32/32；图像不变但换成另一条件的读数，32/32 都跟随了错误数字。缺读数时一律重推：按实测后续查表，能救回 15/15，也会改坏 16/16。这里新增的是 96 次模型判断，不是新执行的机器人轨迹。
+
+`example gain` 核对[同一控制器的直控与委托](../experiments/shared/codex-416-rua-translation-gain/README.md)。中间 40 拍平移减半后，两路都从严格 16/16 降至 0/16；公平性的依据不是两路同分，而是每条匹配请求的观测、提案、实写、物理状态和接触记录都一致。这是首帧选动作的控制器，不是 `live` 的 8B 上层。用自己的策略测同样的扰动见第 5 节。
 
 ## 1. 选择问题 / Choose one panel
 
@@ -58,5 +62,20 @@ python -B -I -S scripts/vla_diag_rua.py score --plan my-plan.json --pin PIN --ev
 - 先看 `strict / requests` 和 `all_in_group`（一组中的每条指令都做对）。再看[四联接触](../experiments/shared/codex-412-atlas-contact-hybrid-host/README.md)的 `nominal_only`、`both_counts`、`both_objects`、`limited_brush`，或[成对推移](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)的 `opposite` 与分轴结果。两个裁判的宽松标准不同。
 - `returned` 是交还次数，`actionable` 是还有预算的交还，`switch_to_direct` 是下一块确由上层写入。三者都不等于挽救任务。`captures` 是采样，`hits` 是复用；缓存命中本身不能证明提速。`wait_ns` 是上层与技能阻塞往返之和，`wall_minus_sim_ns` 可以为负。20 Hz 锁步不等于部署实时；初始化、复位与回放不在控制墙钟内。
 - 如果模型仅选工具而不写连续动作，转到[受限工具与上层判断](vla_diag_rua_quickstart.md)。若要核查[超时、权限与自主声明](vla_diag_rua_fairness.md)，或[接已有 ASPIRE 接口](vla_diag_rua_quickstart.md#connect-the-official-plugin-separately)，请使用对应通路，不把传输验收当物理成功。
+
+## 5. 给同一个策略加执行扰动 / Matched execution stress
+
+先用第 3 节的 `pairs` 注册并完成常规评测，保留原目录及独立核验过的 `PIN`、`SEAL`。下面的扩展只新跑扰动，不再跑正常臂。不能用 `contacts`、示例或另一策略的收据作基线。**Only the middle line below actuates.**
+
+```sh
+python -B -I -S scripts/vla_diag_rua_gain.py freeze --clean-plan my-plan.json --clean-pin PIN --clean-evidence PRIVATE/batch-PIN/evidence.json --clean-seal SEAL --plan gain.json
+python -B -I scripts/vla_diag_rua_gain.py run --clean-plan my-plan.json --clean-pin PIN --clean-evidence PRIVATE/batch-PIN/evidence.json --clean-seal SEAL --plan gain.json --pin GAIN_PIN --store PRIVATE --upper brain.py --skill motor.py
+python -B -I -S scripts/vla_diag_rua_gain.py score --clean-plan my-plan.json --clean-pin PIN --clean-evidence PRIVATE/batch-PIN/evidence.json --clean-seal SEAL --plan gain.json --pin GAIN_PIN --evidence PRIVATE/batch-GAIN_PIN/evidence.json --seal GAIN_SEAL --out paired-report.json
+```
+
+- `GAIN_PIN` 取第一行的 `pin`，`GAIN_SEAL` 取第二行的 `seal`，路径中的占位符也要替换。原来没有委托技能的，第二行删去 `--skill motor.py`。不改适配器、权重或动作块长。执行前仍须核实外部权重与注册配置一致。三条命令均可指定 `--pairs-zip` 复用已核验的题册。和原评测共用永久目录 `PRIVATE`，中断、失败或未知绝不重发。
+- **控制了什么？** 每局第 121–160 拍，将当拍写入者的 XYZ 连续平移提案乘 0.5，再进入权限窗口；其余拍、旋转和夹爪不变。委托不重复扣拍，交权不重置时钟。不是将执行时间或物体位移减半，也不是关节锁死。位置、相机和指令仍是当前实际观测。策略可以根据后续观测自行调整。
+- **怎么读？** `card.transitions` 分开统计两次都成、只在正常时成功、只在扰动时成功、两次都失败（`retained / lost / gained / neither`）。`gained` 不是主动救回的证明。`matched_prefix` 检查干预前逐拍信号和当时可见的输入包；若小于 `requests`，须披露正常与扰动在干预前已分歧。`unchanged_proposals` 覆盖全局原提案，反馈策略调整后可以下降。`changed_ticks` 按真正写入者数发生数值改变的拍，零平移不冒计。分任务轴看 `by_axis`，钟表、委托和切换看 `transport`。
+- **证据边界。** 评测端保留施加增益前后的动作带，用独立实现核对每个浮点分量，对实际送达带另进程回放。公开收据只含承诺和信号，能核对相互一致性，不能由摘要恢复动作或证明第三方身份。`clean` 与 `gain` 是同一批指令，两种写入路径也不能增加任务数。
 
 [兼容性测试与实验登记](../experiments/shared/2027-01-01-codex-414-rua-entry.md) · [统一命令](../scripts/vla_diag_rua.py)
