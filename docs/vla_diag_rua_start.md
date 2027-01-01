@@ -111,6 +111,8 @@ python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-wid
 
 每次回复先验证整块，只有末块按剩余预算截尾。只调用可信的离线测试适配器。`returns` 包括终拍交还，`next_direct` 只计交还后真的写入了直控动作。此处是[异长块接线检查](../experiments/shared/codex-447-rua-unequal-horizons/README.md)，不改变已有正式 `run` 的等宽要求。
 
+**把原生 VLA 接成技能时**，先核对前视和腕视的行序、本体类型及夹爪约定。[转换示例与已录原生数据检验](../experiments/shared/codex-448-rua-native-interop/README.md)只适用于 Atlas RUA 顶行在前、原生 LIBERO 线格式底行在前这两种约定。若输入已是原生方向，不要再翻一次。
+
 ### 先测等待期间的控制权 / Test the live clock without a robot
 
 ```sh
