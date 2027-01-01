@@ -82,6 +82,8 @@ python -B -I experiments/shared/codex-433-rua-loaded-admission/load433.py --new 
 
 `pending` 表示错过动作接受点时正在做什么；`min_slack_ns` 是最紧一拍实际确认后剩余时间。**工作端迟到会扣策略动作预算；物理宿主错过确认窗则整局无资格，不给模型记零，也不重发。** 参见[真实机械臂仿真里的缺失案例](../experiments/shared/codex-431-rua-online-feedback-parity/README.md)。以上是接入自检，不自动切换第 3 节的锁步评测，不能混报为 Stage 7 Pace。
 
+**首图不一致时不要重拍。** 新登记宿主可在取景前接入[首帧分项收据](../experiments/shared/codex-437-rua-first-view-receipt/README.md)，按初态、前视、腕视、分割及可见像素数分别记录差异。未产出的通道单列 `missing`。收据有效不等于画面被接受；看 `admitted`。该扩展不改变旧宿主或追填既往故障。
+
 ### 多实例共用宿主前 / Check concurrent sensor and control isolation
 
 [三实例人工预检](../experiments/shared/codex-435-rua-parallel-clock/README.md)把同样的等待分别放在渲染、上层和技能。三路都保持了 4 拍，按到期时所处环节拆开却是 `4/0/0`、`1/3/0`、`1/0/3`。比较 `pending`，不要把总等待都记在模型头上。`overlap` 按实际写入和确认计，不按进程在线计。仅短时合成检查，不替代机械臂试次或长期稳定性验证。
