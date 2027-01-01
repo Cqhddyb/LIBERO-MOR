@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**上层根据画面补偿，还是跟着问法走？** `python -B -I -S scripts/vla_diag_rua.py example carry-compensation --text`。在[带载平移不足对照](../experiments/shared/codex-476-rua-carry-compensation/README.md)中，2B 上层的两种问法都只通过 16/32 个现场。换成互补问法，32/32 次改令；固定问法改变实际位移，两个版本各 0/16 次改令。64 次 CPU 调用均未赶上 350 ms。这里是离线选择两条已实写的分支，不计在线接管得分。
+
 **换了写入方，动作也变了吗？** `python -B -I -S scripts/vla_diag_rua.py compare --example --text`。拿自己的两份 `lift` 或两份 `carry` 记录做[交付对照](../experiments/shared/codex-479-rua-matched-delivery/README.md)，分开检查观测、六轴、夹爪、接触和结果第一次不同的位置。示例中同样在第 150 拍后改为开夹爪，空手组两路都没完成，带载组则从 4/4 降至 0/4。两组起点不同，不能把它当成只改变负载的实验。
 
 **搬回原处就算完成吗？** `python -B -I -S scripts/vla_diag_rua.py example carry --text`。在 16 个同起点四指令对照中，所有 96 条控制都过了原终态，过程裁判只接受 64 条按要求运送的执行。另 32 条只垂直举放或不动。这里验证的是裁判，不是模型表现。用 `list carry` 查看题目，按[第三方 Direct / Hybrid 接入示例](../experiments/shared/codex-477-rua-carry-entry/README.md)登记自有策略，逐项查看搬运方向、交还、带载接管、重抓和失守。
