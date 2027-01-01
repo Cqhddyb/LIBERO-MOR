@@ -142,6 +142,10 @@ python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-wid
 
 **真实小脑的例子。** [OpenVLA-OFT 验收](../experiments/shared/codex-455-rua-fixed-motor-parity/README.md#a-learned-motor-not-an-autonomous-agent)用合成观测只推理 35 次。同一份 280 拍连续指令三路送达完全一致。夹爪在模型原生适配器内已经二值化，所以另保留上面的连续夹爪哨兵。`python -B -I experiments/shared/codex-455-rua-fixed-motor-parity/receipt455.py` 核对公开承诺与计数，不会运行模型，也不能凭摘要恢复私有动作。
 
+**换成真实仿真记录。** [MolmoAct2 和 TBD-VLA 的五条记录](../experiments/shared/codex-456-rua-physical-motor/README.md)共 124 个决策块，三种控制路径都保留了完整提案的 1,432 拍和实际执行的 1,400 拍。交替路径的 62 次交还后都由直控接手。三路复用同一组记录，不是 15 次独立试验。运行 `python -B -I experiments/shared/codex-456-rua-physical-motor/physical456.py` 核对。
+
+**动作数值变了，物体就会动吗？** [夹爪物理对照](../experiments/shared/codex-457-rua-gripper-semantics/README.md)固定六轴，只取夹爪符号改变了 1,392/1,400 个值，但这款夹爪的五条物理轨迹全部不变；反转极性则令唯一一次规定高度持满消失，单看末窗却从 2/5 变为 5/5。严格和宽松成功均仍为 0/5。接入时分别核对命令、运动与任务过程，不能把物体从未离桌当成成功放回。`python -B -I experiments/shared/codex-457-rua-gripper-semantics/reader457.py` 只复算记录，不重跑物理。这是单起点固定动作对照，不是闭环模型排名。
+
 ### 先测等待期间的控制权 / Test the live clock without a robot
 
 ```sh
