@@ -6,6 +6,8 @@
 
 **Test your own model:** [VLA-Diag Core self-check](docs/vla_diag_quickstart.md) - run the CPU example, implement one adapter, then verify a physical smoke run and read the diagnostic card.
 
+**Test a continuous Direct or Hybrid policy:** [RUA quickstart](docs/vla_diag_rua_start.md) - start with `python -B -I -S scripts/vla_diag_rua.py example --text`. Use the same adapter to test paired pushes or counted touches, then audit both clocks and who actually wrote each action.
+
 **Compare process robustness:** [Atlas matched card](experiments/shared/codex-109-atlas-matched-process-card/README.md) - verify seven native perturbations against the same clean requests, or score your own verified events. Set-valued instructions are reported separately.
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.
