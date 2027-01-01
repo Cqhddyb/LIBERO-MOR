@@ -1,0 +1,30 @@
+{
+  "interpreter": {
+    "aliases": "cb16177137c62244bd484ce2c5c04fb8c00ef3fe1c1389350a598c0bda6164e7",
+    "archive": {
+      "artifact": "cpython-3.10.22+20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "bytes": 29319438,
+      "inventory": "1938af2abff3209664973c568757ac5c8be0d20edac54acbd8438cb19a52fd85",
+      "sha256": "caa66b308e10f35b8114054df7d927903f971f631cfa3237b84c40d5d5f35549",
+      "uv": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d"
+    },
+    "omitted_links": 1049,
+    "tree": {
+      "bytes": 76056093,
+      "coalesced": 0,
+      "executable": 52,
+      "files": 3823,
+      "sha256": "376101c3fd174d921c59936e2a8ab5568dc36e0fb491d95cbbb2136bcd8f845a"
+    }
+  },
+  "layer": {
+    "bytes": 6762721722,
+    "coalesced": 12,
+    "executable": 120,
+    "files": 17889,
+    "sha256": "b365b1cc7e4b6d0ffeff85742012ea0c35acccea634a5da80b064b0ae2e57baf"
+  },
+  "runtime": "e2716ceb15166a5ed3e0eadfd1e68902860c85855b541716a943f4f7b7933c2f",
+  "wheel_bytes": 3895851283,
+  "wheel_count": 62
+}

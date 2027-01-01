@@ -69,6 +69,24 @@ class Target(unittest.TestCase):
             (folder/'transformers').mkdir()
             self.assertRaisesRegex(ValueError,'competing',r.check_layer,spec,folder)
 
+    def test_vendored_metadata_is_not_a_second_root(self):
+        from io import BytesIO
+        from zipfile import ZipInfo
+        main = 'pkg-1.0.dist-info/METADATA'
+        for extra in (None,'other-1.0.dist-info/METADATA','../bad','/bad','pkg/../hidden','link'):
+            with ZipFile(BytesIO(),'w') as z:
+                z.writestr(main,b'root')
+                z.writestr('pkg/_vendor/other-1.0.dist-info/METADATA',b'nested')
+                if extra:
+                    i = ZipInfo(extra)
+                    if extra=='link':
+                        i.external_attr = 0o120777<<16
+                    z.writestr(i,b'wrong')
+                    self.assertRaises(ValueError,r.archive_paths,z,'pkg-1.0-py3-none-any.whl')
+                else:
+                    self.assertEqual(r.archive_paths(z,'pkg-1.0-py3-none-any.whl').filename,main)
+                    self.assertRaises(ValueError,r.archive_paths,z,'other-1.0-py3-none-any.whl')
+
     def test_wheel_read_without_execution(self):
         fake = b'Name: example\nVersion: 1.0\nRequires-Dist: numpy>=1\n\n'
         with TemporaryDirectory() as tmp:

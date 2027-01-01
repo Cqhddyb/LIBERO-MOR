@@ -19,6 +19,7 @@ from packaging.version import Version
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
+from binary449 import archive_paths
 from code449 import need, pin, sha, plain, pinned, OFT, TRANSFORMERS
 
 LOCK = 'e2716ceb15166a5ed3e0eadfd1e68902860c85855b541716a943f4f7b7933c2f'
@@ -118,9 +119,9 @@ def wheel_metadata(path,item):
         need(h.hexdigest()==item['sha256'],'wheel hash: '+item['filename'])
         stream.seek(0)
         with zipfile.ZipFile(stream) as z:
-            members = [i for i in z.infolist() if i.filename.endswith('.dist-info/METADATA')]
-            need(len(members)==1 and members[0].file_size<=8_000_000,'ambiguous metadata')
-            return z.read(members[0])
+            member = archive_paths(z,item['filename'])
+            need(member.file_size<=8_000_000,'oversize metadata')
+            return z.read(member)
 
 
 def inspect(doc,folder,wheels=False):
