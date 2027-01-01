@@ -2,7 +2,7 @@
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All eight commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All nine commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
@@ -13,6 +13,7 @@ python -B -I -S scripts/vla_diag_rua.py example gain --text
 python -B -I -S scripts/vla_diag_rua.py example lift --text
 python -B -I -S scripts/vla_diag_rua.py example claims --text
 python -B -I -S scripts/vla_diag_rua.py example release --text
+python -B -I -S scripts/vla_diag_rua.py example tool --text
 ```
 
 第一条示例中 **0/4 严格，4/4 通过名义终态**，是预期结果：固定程序没有按要求触物。28 次委托均交还，只有 24 次交还时还有动作预算。168 次 RGB 请求只采 112 张，其余为同一拍复用。`--text` 给人读，省略时输出 JSON，`--out new.json` 另写完整原生报告，不覆盖已有文件。评分只核原件，不重发示例。
@@ -26,6 +27,20 @@ python -B -I -S scripts/vla_diag_rua.py example release --text
 **代理说完成，就算成功吗？** `example claims --text` 复算[独立裁判与主动申报](../experiments/shared/codex-343-rua-claim-gate/README.md)。按用户最后的要求判物理成功，另列代理是否主动报 `DONE`、有几次错报、有几次实际完成却说失败。32 条相同要求里，2B 与 8B 的严格完成为 12 与 15，若再要求主动确认就变为 12 与 4。只有 10 对终局问题与画面相同；2B 选已测分支，8B 为在环记录。**不要按这两个数字替代理排名。** 技能交还不是 `DONE`。对自有策略请用链接中的独立 `plan / records` 协议，若未给申报机会记 `reports=false`，不计为零误报。
 
 **技能交还后，上层看懂了何时松手吗？** `example release --text` 对[同一组 128 个视觉问题](../experiments/shared/codex-452-rua-paired-release/README.md)按整包与输入词元配对。2B 和 8B 在同拍问题上判对 31/64 与 32/64，但只改陈述方向，控制选择分别改变 61/64 与 0/64。两端均为 0/16 条请求能在两个时刻、两种说法下都答对。这里的 `true` 不等于保持或 `DONE`，`prior strict` 只查两个现成物理分支，异时相机冲突不评分。用 `--out new.json` 保存两份完整原生报告与两段收据摘要。`release`、`claims` 仅供只读复算，不能送入 `freeze` 或 `run`。
+
+### 工具本身有效，代理就能用好吗？ / When does a readout change the action?
+
+`example tool --text` 拆开[工具与策略](../experiments/shared/codex-454-rua-rgb-tool/README.md)。单看工具，去掉受测工作面再标定的 RGB 变化量能判对 31/32 个交还时刻。对同一 2B，每个时刻各问两次，接入同拍读数后从 31/64 变为 34/64；只换成另一时刻的读数则是 32/64。工具建议相反的 60 对里，代理改变动作 4 次。**不要把错配跌幅小直接解释成鲁棒。** 这里没有重跑物理或测量自主选工具的能力。
+
+**用已核收的答卷复算**（仓库根目录，标准库，只读）。以下示例完整保留原策略身份、计划与封条：
+
+```sh
+python -B -I -S scripts/vla_diag_rua.py tool-score --ledger experiments/shared/codex-454-rua-rgb-tool/ledger.json --actor 3514a2402a8992e927139586491cb542b9be6602ce04e61dd49342636a989fdb --seal 27e669a569216949cead8c52bba8fdcbcc0a9867da66401f7b6cc9f267a157f3 --text
+```
+
+**换自己的上层**：由有权访问匹配观测的评测方按链接协议独立登记、交付 128 个问题并保管身份与封条。工具只读 JSON，不执行策略；不传图片、轨迹或模型代码。把上面三项值替换为自己的答卷路径、策略摘要与答卷摘要。答卷只含 `plan`（`dfbeea703bc63cd69efc8871fd1de82b009a52a1553c14f1cd44f69831358347`）、`actor`（独立承诺的 64 位小写十六进制身份）、`answers`（128 个头摘要 → JSON 布尔值）。`seal` 是这个对象的规范 JSON 的 SHA-256（`sort_keys=True, separators=(',',':'), ensure_ascii=True`，不含末尾换行），不得写入答卷再自证。相同身份更换答案、漏项和重复字段均拒收。
+
+新策略的摘要不显示历史 `unaided` 或跨策略增益；`--out` 写完整原生复算报告，若 `same_actor=false`，其中 `unaided` 仅是标明来源的 452 参考，不属于提交者，`add_tool=null`。核对摘要不等于认证策略。没有获准原图也可以跑公开示例，但不能据此生成新的真实策略成绩。
 
 ## 1. 选择问题 / Choose one panel
 
