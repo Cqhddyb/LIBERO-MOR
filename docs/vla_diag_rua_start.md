@@ -1,13 +1,16 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。Run these from the repository root. They audit real transport controls, not model scores.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。Run these from the repository root. The first two audit physical transport controls. The third checks a real, previously measured supervisor without making any calls.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
 python -B -I -S scripts/vla_diag_rua.py example pairs --text
+python -B -I -S scripts/vla_diag_rua.py example live --text
 ```
 
 第一条示例中 **0/4 严格，4/4 通过名义终态**，是预期结果：固定程序没有按要求触物。28 次委托均交还，只有 24 次交还时还有动作预算。168 次 RGB 请求只采 112 张，其余为同一拍复用。`--text` 给人读，省略时输出 JSON，`--out new.json` 另写完整原生报告，不覆盖已有文件。评分只核原件，不重发示例。
+
+`example live` 只读复算[8B 在环接管](../experiments/shared/codex-413-rua-live-takeover/README.md)。32 局各有一次真实受限进度判断；正常严格 16/16，受阻严格 15/16，**可救的 15 条救回 15 条**，正常改坏 0/16。288 次技能交还后只有 32 次下一块由上层写入，其中 16 次是提前接管。位置读数本身就足以分开两种情况，不是视觉理解证明。`live` 不能用来 `freeze` 或 `run`；它是锁步现场数据的离线审计，也不是部署实时成绩。
 
 ## 1. 选择问题 / Choose one panel
 

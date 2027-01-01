@@ -85,6 +85,26 @@ class Entry(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 app.score(*example(k),z,path)
 
+    def test_live_is_read_only(self):
+        path = self.root/'live.json'
+        result = json.loads(cli(app.__file__,'example','live','--pairs-zip',self.archives['pairs'],'--out',path))
+        self.assertEqual(digest(read(path)),app.LIVE_REPORT)
+        self.assertEqual(result['report_sha256'],app.LIVE_REPORT)
+        text = app.text_card(result)
+        self.assertIn('Rescued: 15/15',text)
+        self.assertIn('Replay receipts: 32/32',text)
+        self.assertNotIn('live',HOSTS)
+        self.assertNotIn('Not a model score',text)
+        for args in [('list','live'),('freeze','live','--all','--upper',self.upper,'--config',CONFIG,
+                                     '--chunk',20,'--plan',self.root/'forbidden')]:
+            with self.assertRaises(subprocess.CalledProcessError):
+                cli(app.__file__,*args)
+        self.assertFalse((self.root/'forbidden').exists())
+        wrong = self.root/'untrusted.zip'
+        wrong.write_bytes(b'unrelated content')
+        with self.assertRaises(subprocess.CalledProcessError):
+            cli(app.__file__,'example','live','--pairs-zip',wrong)
+
     def test_refuse_mixed_and_incomplete(self):
         p,pin,e,seal = example('contacts')
         bad = dict(p,registration={})
