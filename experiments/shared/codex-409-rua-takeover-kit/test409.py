@@ -63,7 +63,12 @@ class TestKit(unittest.TestCase):
         self.assertEqual(len(set(self.calls)),16)
         self.assertEqual(len(self.reads),4)
         data = t.read(ledger)
-        card = t.score(self.panel,self.anchor,data,self.actor,seal,pin(self.res))['card']
+        report = t.score(self.panel,self.anchor,data,self.actor,seal,pin(self.res))
+        card = report['card']
+        view = t.html(report)
+        self.assertNotIn('<script',view)
+        self.assertIn(self.actor,view)
+        self.assertEqual(view.count('<tr>'),10)
         self.assertEqual(card['views']['rgb']['fixed_false'],4)
         for key in ('packet','value','wait_ns'):
             corrupt = deepcopy(data)
