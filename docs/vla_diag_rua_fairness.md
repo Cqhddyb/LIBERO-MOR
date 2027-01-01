@@ -27,6 +27,8 @@ python -B -I -S scripts/vla_diag_rua_authority_card.py --example --verify experi
 
 **A hand-back is not necessarily a takeover.** The [paired control-path card](../experiments/shared/codex-405-rua-paired-path-card/README.md) checks every hand-back against the next actual writer. In [one matched transfer example](../experiments/shared/codex-405-rua-paired-path-card/example/report.html), 160 grants ended, but only 16 were followed by upper-level commands; 12 of those transitions occurred during contact. All 16 requests matched in both paths. This checks delivery, not autonomous recovery or a speed advantage.
 
+**Audit the quality of control after return.** Run `python -B -I -S scripts/vla_diag_rua.py example recovery --text` for [a matched live intervention and alternative continuations](../experiments/shared/codex-460-rua-recovery-dose/README.md). Track strict rescue and normal harm separately. Returning a skill block, switching writers on schedule, detecting insufficient progress and actually recovering are four different events. A successful audit-only branch does not count toward an agent's reachable score. Use the separate [manifest-driven reader](../scripts/vla_diag_rua_recovery_menu.py) only after validating the same decision prefix, budget, delivered actions and independent physical outcomes.
+
 ## External Open-RUA Hybrid adapter gate
 
 For a third-party `policy.py` / `Policy(BasePolicy)` adapter, run the

@@ -2,12 +2,21 @@
 
 [Protocol and dated results](../2027-01-01-codex-460-rua-recovery-dose.md) · [fixed design](plan.json)
 
-Recompute from the repository root offline with Python 3.10+ (standard library). Skip the first line if you already have an independently verified 402 ZIP and use its path instead.
+**One command from a fresh checkout** (Python 3.10+, standard library only):
+
+```sh
+python -B -I -S scripts/vla_diag_rua.py example recovery --text
+```
+
+The [entry](recovery460.py) uses the 402 compiler in this repository, checks both original releases, the same observation and command prefixes and all measured branches. It neither contacts an endpoint nor loads a simulator. Add `--out recovery.json` to save a new native report. Canonical JSON SHA-256: `3ab3e918a72552487a0baf406544f6a03783964f4f4b4821bec0aa3bc68c0bb9` (not the hash of the file with a terminal newline).
+
+For an independent recount, first save the native report as above, then run the commands below. Skip the build step if you already have the verified ZIP. [recount460.py](recount460.py) uses no project imports: it reads the registered requests and the recorded 280-tick signals, recomputes the final 20-sample window in physical object order, contact-signed progress, release, safety and nominal checks, then compares choices, actual actions and clocks with the native export. This second implementation is a check on the archived signals, not a new raw-state replay or independent certification of the party that recorded them.
 
 ```sh
 python -B -I -S experiments/shared/codex-402-atlas-instruction-pairs/bundle402.py --build pairs.zip
 python -B -I -S experiments/shared/codex-460-rua-recovery-dose/dose460.py pairs.zip both
 python -B -I -S experiments/shared/codex-460-rua-recovery-dose/live460.py pairs.zip both
+python -B -I -S experiments/shared/codex-460-rua-recovery-dose/recount460.py pairs.zip recovery.json
 ```
 
 The unit is an **instruction**, paired across conditions and controls. Two opposite instructions share each of eight starting states. These are known development cases, not independent tasks. Each run has 280 ticks, 20 Hz simulated time, a single 120 s wall budget and no simulated progress during policy waits. In the half-gain condition, the actuator scales XYZ commands by 0.5 for ticks 121–160 *after* selecting the writer. Rotations and gripper commands are not attenuated. The controllers use the same fitted visual/trajectory skill. A fixed offset shifts a suffix, not the clock or the deadline.

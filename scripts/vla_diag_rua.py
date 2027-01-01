@@ -119,6 +119,26 @@ def sensor_text(card):
 
 
 GAIN_REPORT = 'b6c6281be46062425f56b722938ab06b36c62841834221d60058062d8a5707cb'
+RECOVERY_REPORT = '3ab3e918a72552487a0baf406544f6a03783964f4f4b4821bec0aa3bc68c0bb9'
+
+
+def recovery_reader():
+    location = str(SHARED/'codex-460-rua-recovery-dose')
+    if location not in sys.path:
+        sys.path.insert(0,location)
+    import recovery460
+    return recovery460
+
+
+def recovery_example(archive=None,output=None):
+    """Compare delivered corrections and actual supervision; never issue a new attempt."""
+    reader = recovery_reader()
+    with archive402(archive) as path:
+        report = reader.report(path)
+    need(digest(report)==RECOVERY_REPORT,'recovery card differs from release')
+    if output:
+        save(output,report)
+    return reader.card(report)
 
 
 def gain_example(archive=None,output=None):
@@ -367,6 +387,8 @@ def release_text(card):
 
 
 def text_card(card):
+    if card['panel']=='recovery':
+        return recovery_reader().text_card(card)
     if card['panel']=='tool':
         import vla_diag_rua_tool_score as tools
         return tools.text_card(card)
@@ -435,7 +457,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; pairs only')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -476,6 +498,8 @@ def main(argv=None):
         answer = release_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='claims':
         answer = claim_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='recovery':
+        answer = recovery_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='gain':
         answer = gain_example(a.pairs_zip,a.out)
     elif a.cmd=='freeze':
