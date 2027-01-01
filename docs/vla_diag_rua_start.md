@@ -2,7 +2,7 @@
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All five commands are read-only. Use `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All six commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
@@ -10,6 +10,7 @@ python -B -I -S scripts/vla_diag_rua.py example pairs --text
 python -B -I -S scripts/vla_diag_rua.py example live --text
 python -B -I -S scripts/vla_diag_rua.py example sensors --text
 python -B -I -S scripts/vla_diag_rua.py example gain --text
+python -B -I -S scripts/vla_diag_rua.py example lift --text
 ```
 
 第一条示例中 **0/4 严格，4/4 通过名义终态**，是预期结果：固定程序没有按要求触物。28 次委托均交还，只有 24 次交还时还有动作预算。168 次 RGB 请求只采 112 张，其余为同一拍复用。`--text` 给人读，省略时输出 JSON，`--out new.json` 另写完整原生报告，不覆盖已有文件。评分只核原件，不重发示例。
@@ -25,16 +26,18 @@ python -B -I -S scripts/vla_diag_rua.py example gain --text
 | 面板 | 同一复位下改变什么？ | 可评测规模 | 示例组 |
 |---|---|---|---|
 | `contacts` | 只换目标、指尖接触一次或两次；物体须留在原位 | 15 个起点 × 4 条指令，8 种语义 | `410-00` |
+| `lift` | 只换目标、提举 6 或 12 厘米；悬停一秒再放回 | 16 个起点 × 4 条指令，8 种语义 | `438-00` |
 | `pairs` | 换要推的物体、对齐参照或先后次序 | 203 个起点 × 2 条指令，20 种语义 | `367-00`、`373-00`、`400-00`、`389-00` |
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py list contacts
+python -B -I -S scripts/vla_diag_rua.py list lift
 python -B -I -S scripts/vla_diag_rua.py list pairs
 ```
 
-These are requests on four work surfaces, **not** room counts or extra training tasks. Submit whole groups. Never pool the two success rates. `pairs` 从 Git 证据重建；有[核过的 402 ZIP](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)时可在命令后加 `--pairs-zip pairs.zip`。用户提供的压缩包不会作为代码运行。
+These are requests on four work surfaces, **not** room counts or extra training tasks. Submit whole groups. Keep the three success rates separate. `pairs` 从 Git 证据重建；有[核过的 402 ZIP](../experiments/shared/codex-402-atlas-instruction-pairs/README.md)时可在命令后加 `--pairs-zip pairs.zip`。用户提供的压缩包不会作为代码运行。
 
-其中 47 个起点、124 条请求在同组内除了指令以外，任务文件完全相同。先后互换和触碰计数需要过程裁判。[复算覆盖清单](../experiments/shared/codex-425-atlas-process-coverage/README.md)，或在第 3 节执行后运行下面的命令，区分“做过几题”“同一组至少成功一题”和“整组全对”：
+其中 63 个起点、188 条请求在同组内除了指令以外，任务文件完全相同（[含提举的去重清单](../experiments/shared/codex-440-atlas-process-quartet-kit/README.md)）。下面的旧覆盖工具只接 `contacts` 和 `pairs`，两者中有 47 个这样的起点、124 条请求。先后互换、触碰计数和提举归位都需要过程裁判。[复算覆盖清单](../experiments/shared/codex-425-atlas-process-coverage/README.md)，或在第 3 节执行后运行下面的命令，区分“做过几题”“同一组至少成功一题”和“整组全对”：
 
 ```sh
 python -B -I -S scripts/vla_diag_atlas_process_coverage.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out coverage.json
@@ -42,7 +45,19 @@ python -B -I -S scripts/vla_diag_atlas_process_coverage.py --batch my-plan.json 
 
 ### 1.1 带载交还与提举四联 / Lift and hand-back
 
-另外 16 个起点 × 4 条指令可用同一个 `Policy` 协议，通过独立入口执行，不传给上面的 `contacts` 或 `pairs`。目标是把指定物体垂直提起 6 或 12 厘米，保持一秒后放回、松手并撤离。见[完整运行命令](../experiments/shared/codex-439-rua-loaded-handback/README.md)和[无仿真器导出与判分包](../experiments/shared/codex-440-atlas-process-quartet-kit/README.md)。
+`lift` 使用同一个 `Policy` 协议和统一命令，但保留独立的提举裁判、收据和统计分母。目标是把指定物体垂直提起 6 或 12 厘米，保持一秒后放回、松手并撤离。见[完整运行命令](../experiments/shared/codex-439-rua-loaded-handback/README.md)和[无仿真器导出与判分包](../experiments/shared/codex-440-atlas-process-quartet-kit/README.md)。
+
+```sh
+# For your own trusted policy only. Only run actuates. See §3 before execution.
+S=scripts/vla_diag_rua.py
+python -B -I -S "$S" freeze lift --group 438-00 --upper brain.py --skill motor.py --config CONFIG --chunk 10 --plan new.json
+python -B -I "$S" run --plan new.json --pin PIN --upper brain.py --skill motor.py --store PRIVATE
+python -B -I -S "$S" score --plan new.json --pin PIN --evidence PRIVATE/batch-PIN/evidence.json --seal SEAL --text
+```
+
+**不要和旧入口各跑一遍。** 第 3 节的一次性约束同样适用；两个入口用同一份原生计划、永久键和收据。已有 439 批次只需 `score`。若 `CONFIG` 是单个资源文件的字节 SHA-256，运行时可加 `--asset FILE` 核对。去掉 `--text` 可获取含逐局 `windows` 的 JSON，`--out new-report.json` 仍单独保存 439 原生结果。[列解释及旧样例复核](../experiments/shared/codex-445-rua-lift-entry/README.md)。
+
+`example lift` 只读误开夹爪校准，不是新模型成绩。实际带载转直控 4 次，第一拍高处失持 0 次，第 2–10 拍 4 次。若没有完整的带载窗口则显示 `n/a`。下面两条是原生清单和另一个没有带载机会的对照：
 
 ```sh
 python -B -I -S scripts/vla_diag_rua_lift.py list
@@ -112,7 +127,7 @@ python -B -I -S scripts/vla_diag_rua_parallel_clock.py --verify experiments/shar
 
 ## 3. 登记、执行、复算 / Freeze, run, score
 
-**先选时钟，再登记。** 下面原生 `contacts` 和 `pairs` 都是锁步。若要在等待时持续推进 20 Hz 机械臂仿真，用[接触四联独立入口](../experiments/shared/codex-436-rua-clocked-contact/README.md)，不要再执行下面相同策略和题目的锁步命令。两入口使用相同的永久键，不得借换时钟重发。持续时钟示例第四条首图不符，无整组成绩；只能复核前三条传输和第四条拒绝，不可给第 4 节的锁步报告器当作完整批次。
+**先选时钟，再登记。** 下面原生 `contacts`、`pairs` 和 `lift` 都是锁步。若要在等待时持续推进 20 Hz 机械臂仿真，用[接触四联独立入口](../experiments/shared/codex-436-rua-clocked-contact/README.md)，不要再执行下面相同策略和题目的锁步命令。两入口使用相同的永久键，不得借换时钟重发。持续时钟示例第四条首图不符，无整组成绩；只能复核前三条传输和第四条拒绝，不可给第 4 节的锁步报告器当作完整批次。
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py freeze contacts --group 410-00 --upper brain.py --skill motor.py --chunk 20 --config CONFIG --plan my-plan.json
@@ -126,7 +141,7 @@ python -B -I -S scripts/vla_diag_rua.py score --plan my-plan.json --pin PIN --ev
 
 ## 4. 看结果 / Read the card
 
-**一条命令生成自己的诊断卡。** 用第 3 节的原件，或先看[已生成的示例页面](../experiments/shared/codex-427-rua-user-report/example/index.html)。目录必须是新的。第一条只重建已封的 8B 受阻示例；其余两条分别生成和独立重建你交的材料。不加载策略或仿真器。
+**`contacts` 和 `pairs`：一条命令生成自己的诊断卡。** `lift` 直接用第 1.1 节的 `score`，不要交给此处的旧图表生成器。用第 3 节的原件，或先看[已生成的示例页面](../experiments/shared/codex-427-rua-user-report/example/index.html)。目录必须是新的。第一条只重建已封的 8B 受阻示例；其余两条分别生成和独立重建你交的材料。不加载策略或仿真器。
 
 ```sh
 python -B -I -S scripts/vla_diag_rua_report.py --example --out example-card

@@ -10,10 +10,14 @@ SHARED = SCRIPTS.parent/'experiments/shared'
 sys.path.insert(0,str(SCRIPTS))
 import vla_diag_contact_host as contacts
 import vla_diag_pair_host as pairs
+import vla_diag_rua_lift as lift
+import vla_diag_rua_load_window as load_window
 from vla_diag_pair_host import canonical, digest, need, read, save, source
 
 PROBE = '184d649ed14f4f8a04f5149859f8bacd47eb80b1c13d722a04f208e9c2d40376'
+# Existing cross-judgment and coverage tools only support the original two native schemas.
 HOSTS = {'contacts':contacts, 'pairs':pairs}
+CLI_HOSTS = {**HOSTS, 'lift':lift}
 EXAMPLES = {
     'contacts': ('codex-412-atlas-contact-hybrid-host/transport',
                  'e1e2827af50137c70ede700c669c83fa9f2339113c1fc488d29e4ccede9935d5',
@@ -37,9 +41,9 @@ def archive402(archive=None):
 
 
 def catalog(panel,archive=None):
-    if panel=='contacts':
+    if panel in ('contacts','lift'):
         need(archive is None,'--pairs-zip is only valid for pairs')
-        return contacts.catalog()
+        return CLI_HOSTS[panel].catalog()
     need(panel=='pairs','unknown panel')
     with archive402(archive) as path:
         return pairs.catalog(path)
@@ -160,19 +164,50 @@ def route(plan,pin):
     raise ValueError('unknown or mixed control protocols')
 
 
+def panel_for(plan,pin):
+    if plan.get('protocol')==lift.VERSION:
+        need(digest(plan)==pin and 'registration' not in plan and 'protocol' not in plan['actor'],
+             'wrong lift pin or mixed protocol')
+        return 'lift'
+    return route(plan,pin)
+
+
+def lift_study(upper):
+    """Never dispatch the archived commissioning and visual-study participants from the user CLI."""
+    for name, expected, _ in load_window.EXAMPLES.values():
+        doc = read(SHARED/name/'release.json')
+        need(digest(doc)==expected, 'lift example registration drift')
+        if any(p['actor']['upper']==upper for p in doc['plans'].values()):
+            return True
+    doc = read(SHARED/'codex-443-rua-visual-release/plan.json')
+    need(digest(doc)=='db557c230ead8eb919d6caaf55e40050d0cf7269f55cec782fe273bce9c3c262', 'visual study drift')
+    return any(p['actor']['upper']==upper for b in doc['batches'].values() for p in b['plans'].values())
+
+
+def lift_example(archive=None,output=None):
+    name, expected, summary_pin = load_window.EXAMPLES['441']
+    folder = SHARED/name
+    release, report = read(folder/'release.json'),read(folder/'report.json')
+    need(digest(release)==expected==report['release'] and digest(report)==summary_pin,'changed controls')
+    plan = release['plans']['open']
+    ev = contacts.ref.read(folder/'open.json.gz')
+    return score(plan,digest(plan),ev,report['routes']['open']['seal'],archive,output)
+
+
 def inventory(cat):
     starts = cat['starts']
     return dict(catalog=digest(cat),starts=len(starts),requests=sum(len(s['requests']) for s in starts),
                 work_surfaces=len({s['room'] for s in starts}),
                 meanings=len({tuple(m) for s in starts for m in s['meanings']}),
-                groups=[dict(id=s['id'],axis=s.get('axis','count'),surface=s['room'],
+                groups=[dict(id=s['id'],axis=s.get('axis','lift_return' if s['id'].startswith('438-') else 'count'),surface=s['room'],
                              objects=s['items'],meanings=s['meanings'],ticks=s['ticks']) for s in starts])
 
 
 def summary(panel,result,ev):
     """Display a shared transport vocabulary; task judges and denominators remain separate."""
     t = result['transport']
-    switches = sum(a['writer']=='skill' and b['writer']=='direct' for trace in ev['traces']
+    traces = (u['trace'] for u in ev['units']) if panel=='lift' else ev['traces']
+    switches = sum(a['writer']=='skill' and b['writer']=='direct' for trace in traces
                    for a,b in zip(trace['blocks'],trace['blocks'][1:]))
     need(t['episodes']==t['replays'] and t['delegated']==t['returned'] and
          switches<=t['actionable']<=t['returned'] and t['reads']==t['captures']+t['hits'] and
@@ -184,6 +219,11 @@ def summary(panel,result,ev):
         outcomes = {k:c[k] for k in ('requests','strict','inclusive','limited_brush','nominal_only',
                                      'both_counts','both_objects','meanings_any','meanings_all','meanings')}
         outcomes['all_in_group'] = [c['all_four'],c['quartets']]
+    elif panel=='lift':
+        c = result['card']
+        need(switches==c['next_direct']==t['switch_to_direct'], 'different lift switching count')
+        outcomes = dict(c['episodes'],requests=c['requests'],all_in_group=[c['all_four'],c['quartets']],
+                        loaded_takeovers=c['loaded_takeovers'],wrong_instruction=c['wrong_instruction'])
     else:
         report = result['report']
         axes = report['axes']
@@ -200,24 +240,37 @@ def summary(panel,result,ev):
 
 
 def score(plan,pin,evidence,seal,archive=None,output=None):
-    panel = route(plan,pin)
+    panel = panel_for(plan,pin)
     need(digest(evidence)==seal,'wrong evidence seal')
     cat = catalog(panel,archive)
-    result = HOSTS[panel].verify(cat,plan,pin,evidence,seal)
+    result = CLI_HOSTS[panel].verify(cat,plan,pin,evidence,seal)
     short = summary(panel,result,evidence)
+    if panel=='lift':
+        # Preserve the exact native report hash. Keep the extra post-return diagnostic distinct.
+        windows = load_window.card(cat,plan,pin,evidence,seal)
+        need(windows['switched']==short['transport']['switch_to_direct'] and
+             windows['all_events']['loaded']==short['outcomes']['loaded_takeovers'], 'window denominator drift')
+        short.update(windows=windows,windows_sha256=digest(windows),example=lift_study(plan['actor']['upper']))
+        if short['example']:
+            short['notice'] = 'Archived lift study. Not a standalone model score.'
     if output:
         save(output,result)
     return short
 
 
-def execute(plan,pin,upper,skill,store,archive=None):
-    panel = route(plan,pin)
+def execute(plan,pin,upper,skill,store,archive=None,asset=None):
+    panel = panel_for(plan,pin)
+    need(asset is None or panel=='lift','--asset is only valid for lift')
     actor = plan['actor']
     need(source(upper)==actor['upper'] and (source(skill) if skill else None)==actor['skill'],
          'actor mismatch: use the registered adapters')
     need(actor['upper']!=PROBE, 'published transport probe is score-only; do not reissue it')
     cat = catalog(panel,archive)
-    HOSTS[panel].check_plan(cat,plan,pin)
+    CLI_HOSTS[panel].check_plan(cat,plan,pin)
+    if panel=='lift':
+        need(not lift_study(actor['upper']), 'archived lift participant is score-only')
+        from vla_diag_rua_lift_runtime import dispatch
+        return dispatch(cat,plan,pin,store,upper,skill,asset)
     if panel=='pairs':
         from vla_diag_pair_runtime import dispatch
     else:
@@ -253,6 +306,13 @@ def text_card(card):
             lines.append(f"Including brief brushes: {o['inclusive']}/{n}   Terminal pass but strict fail: {o['nominal_only']}/{n}")
             lines.append(f"Meanings passing at least once: {o['meanings_any']}/{o['meanings']}   On every tested start: "
                          f"{o['meanings_all']}/{o['meanings']}")
+        elif card['panel']=='lift':
+            x = card['windows']['all_events']
+            loss = f"{x['high_loss']}/{x['observed']}" if x['observed'] else 'n/a'
+            lines.extend([f"Tolerant: {o['tolerant']}/{n}   Terminal pass but strict fail: {o['nominal_but_not_strict']}/{n}",
+                          f"Loaded takeovers: {x['loaded']}   Complete 10-tick windows: {x['observed']}   Censored: {x['censored']}",
+                          f"High loss: {loss}   First tick: {x['immediate']}   Ticks 2-10: {x['delayed']}",
+                          'Window SHA-256: '+card['windows_sha256']])
         else:
             lines.append(f"Low impact: {o['low_impact']}/{n}   Other instruction passed instead: {o['opposite']}/{n}")
     lines.extend([f"Direct blocks: {t['direct']}   Delegations: {t['delegated']}   Returned: {t['returned']}   "
@@ -274,10 +334,10 @@ def main(argv=None):
     r = commands.add_parser('run',help='execute an audited local adapter once (real simulation)')
     s = commands.add_parser('score',help='verify a full receipt from its independent pin and seal')
     for x in (show,ex,f,r,s):
-        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; not for contacts')
-    show.add_argument('panel',choices=HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*HOSTS,'live','sensors','gain'),nargs='?',default='contacts')
-    f.add_argument('panel',choices=HOSTS)
+        x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; pairs only')
+    show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain'),nargs='?',default='contacts')
+    f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
     scope.add_argument('--all',action='store_true')
@@ -294,11 +354,14 @@ def main(argv=None):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
+    r.add_argument('--asset',type=Path,help='lift only: check a single private asset against --config')
     s.add_argument('--evidence',type=Path,required=True)
     s.add_argument('--seal',required=True)
     a = p.parse_args(argv)
     if a.cmd=='list':
         answer = inventory(catalog(a.panel,a.pairs_zip))
+    elif a.cmd=='example' and a.panel=='lift':
+        answer = lift_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='live':
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
@@ -307,13 +370,13 @@ def main(argv=None):
         answer = gain_example(a.pairs_zip,a.out)
     elif a.cmd=='freeze':
         cat = catalog(a.panel,a.pairs_zip)
-        plan = HOSTS[a.panel].freeze(cat,a.group,source(a.upper),source(a.skill) if a.skill else None,a.config,a.chunk)
+        plan = CLI_HOSTS[a.panel].freeze(cat,a.group,source(a.upper),source(a.skill) if a.skill else None,a.config,a.chunk)
         save(a.plan,plan)
         answer = dict(panel=a.panel,pin=digest(plan),groups=len(plan['ids']),requests=len(plan.get('registration',plan)['jobs']))
     elif a.cmd=='run':
         need(not sys.flags.no_site and sys.flags.isolated and sys.flags.dont_write_bytecode,
              'run needs python -B -I with site packages; omit -S')
-        return execute(read(a.plan),a.pin,a.upper,a.skill,a.store,a.pairs_zip)
+        return execute(read(a.plan),a.pin,a.upper,a.skill,a.store,a.pairs_zip,a.asset)
     else:
         if a.cmd=='example':
             name,a.pin,a.seal = EXAMPLES[a.panel]
@@ -321,9 +384,10 @@ def main(argv=None):
         doc = contacts.ref.read(a.evidence) if a.evidence.suffix=='.gz' else read(a.evidence)
         plan = read(a.plan)
         answer = score(plan,a.pin,doc,a.seal,a.pairs_zip,a.out)
-        answer['example'] = plan['actor']['upper']==PROBE
-        if answer['example']:
-            answer['notice'] = 'Fixed transport control. Not a model score.'
+        if answer['panel']!='lift':
+            answer['example'] = plan['actor']['upper']==PROBE
+            if answer['example']:
+                answer['notice'] = 'Fixed transport control. Not a model score.'
     print(text_card(answer) if getattr(a,'text',False) else canonical(answer))
 
 
