@@ -1,0 +1,19 @@
+{
+  "audit": "e5263640861100ab3341e501925d1e549e5d1b6b4dcaa7b2d9e899cb9bb02915",
+  "calls_each": 56,
+  "commands": "65411b0a4b952e227b088b7def2926a3b1d43032f4e9bada1d20b85d017cd23e",
+  "kind": "synthetic-worker",
+  "packets": "359f474a6db7aacedbc4ad1c988efd49cda226975fc53f13ad4cb29259c30812",
+  "physical_trials": 0,
+  "real_policy_calls": 0,
+  "roles": [
+    "direct",
+    "delegated"
+  ],
+  "score": null,
+  "statuses": {
+    "decoded": 110,
+    "missing_header": 2
+  },
+  "ticks_each": 560
+}

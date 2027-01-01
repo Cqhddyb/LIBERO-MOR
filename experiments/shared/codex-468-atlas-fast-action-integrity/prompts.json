@@ -1,0 +1,22 @@
+{
+  "distinct_per_pattern": [
+    180,
+    180,
+    180,
+    180
+  ],
+  "distinct_texts": 180,
+  "encodings": 1640,
+  "full": "a214d9c5ae1ff10519a9673b3e01998e5c733e87719a884a09604b8823936b35",
+  "kind": "cpu-fast-tokenizer-only",
+  "max_tokens": 57,
+  "min_tokens": 36,
+  "pilot": "4d9f7b34aef4aaa3ca81898fe29245f6f4458b402f61a39b50e492aa7424c672",
+  "pilot_included": 12,
+  "prefix_budget": 180,
+  "real_policy_calls": 0,
+  "requests": 410,
+  "score": null,
+  "synthetic_state_patterns": 4,
+  "truncated": 0
+}

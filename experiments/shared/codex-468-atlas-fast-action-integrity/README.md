@@ -34,3 +34,21 @@ python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/codec468.p
 在独占的单线程受信策略进程中，用 `ObservedDecoder(original)` 只包住 `ExtractFASTActions` 的输出 tokenizer。一次实际推理后调用 `sent, event = observer.finish(result['actions'])`。不得为了审计重问模型或重新推理。记录提案来源、是否被选用、`event` 和实际执行器收据，独立核对 `sent_sha256`。`native_sha256` 是裁剪前的本机 float32 命令，`normalized_sha256` 仅为转换成小端 float32 后的摘要。若实际部署没有解码分支观测，只能填未知。回退块仍占预算，不能改成静止、排除任务或更改独立裁判。观察器丢弃上游异常打印的词元；其计时开销须留在服务时间里。
 
 本版本为十拍 FAST，不可截成八拍给另一条 RUA 轨道顶替。若用于代理，委托、实际换写者、提案解码和应用动作是四件事。不能把回退归因为上层主动控制，也不能因此自动扣掉物理成功。
+
+## 共同面板接线核查（不构成模型准入）
+
+[策略适配器](../../../scripts/vla_diag_pi0_fast_chunk.py)只接收原始双 RGB、末端位置、xyzw 四元数、两指读数与指令，不能传场景号、答案或成功信号。和旧 002 一样，两图翻双轴后由上游处理调整大小；3+4+2 转成 3+3+2，128 个随机单位四元数和两个极点逐位一致。每次重置将 JAX 随机键设为 60500。每条 560 拍，每 10 拍一次提案，没有策略端第二个动作队列。对照的是相同观测下的**传输**，不是不同传感器或写者的真实动作表现。
+
+| 核查 | 结果 | 不说明什么 |
+|---|---|---|
+| [410 条任务文字 × 4 种人工归一化状态](prompts.json) | 1,640 次编码，36–57 / 180 词元，每组都保留 180 个不同指令，零截断 | 不等于语言理解、执行或状态辨识；仅查这四种状态 |
+| [标准子进程与人工模型](transport.json) | 两流各 56 个块、560 拍，命令与包摘要均相同；各含一次人工缺头回退 | 不等于真实模型、RUA 运行或接入后的故障率 |
+
+运行 `python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/transport468.py` 复核标准子进程；用 `python -B -I -m unittest discover -s experiments/shared/codex-468-atlas-fast-action-integrity -p 'test*468.py'` 运行无模型测试。使用上一节的隔离依赖及离线环境，加上[236 已发布的 pilot 与 full](../codex-236-atlas-native-start-kit/README.md)可复核文字：
+
+```sh
+python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/prompts468.py \
+  --openpi /absolute/openpi --assets /absolute/extracted --pilot /absolute/pilot --full /absolute/full
+```
+
+真实部署必须由受信评测方提供受限工作进程、独立预占和永久消费记录。`VLA_FAST_AUDIT` 指向仓库外新文件，动作尝试先落盘，输出摘要在返回前写入；审计开销在真实阻塞内，日志缺失、输入变更或推理失败不能按未发重试。该文件不是集群锁，也不认证模型。仅校准/合成验证通过时，不能授权真实推理、发题或填补结果。
