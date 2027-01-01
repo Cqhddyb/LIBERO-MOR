@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**如何公平比较直控、技能、整窗委托和提前接手？** [八拍同步四权限接入与复算](../experiments/shared/codex-464-rua-matched-live-fanout/README.md)用四个独立环境、相同的观测权限和双端提案，分别看交还、换权、改令及物理获救。可运行 `python -B -I experiments/shared/codex-464-rua-matched-live-fanout/exercise464.py`（需要 NumPy）。示例只做合成验收，不是模型分数。
+
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
 **先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All twelve commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
