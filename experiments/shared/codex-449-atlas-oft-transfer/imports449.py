@@ -1,6 +1,7 @@
 """CPU import and image-path probe for a pre-verified private OFT stage. Never loads weights."""
 import contextlib
 import hashlib
+import importlib.machinery
 import importlib.metadata as metadata
 import importlib.util
 import json
@@ -43,10 +44,27 @@ def restricted(event,args,root):
             raise PermissionError('unexpected host or hardware input')
 
 
+def exact(paths,root):
+    items = list(paths or [])
+    need(len(items)==1 and os.fspath(items[0])==str(root),'non-unique or unexpected package path')
+    return type(items[0]).__name__
+
+
 def routes(repo,fork):
+    kinds = {}
     for name,root in [('experiments',repo/'experiments'),('prismatic',repo/'prismatic'),('transformers',fork)]:
         spec = importlib.util.find_spec(name)
-        need(spec is not None and list(spec.submodule_search_locations or [])==[str(root)],'shadowed '+name)
+        need(spec is not None,'missing '+name)
+        kinds[name] = exact(spec.submodule_search_locations,root)
+        fresh = importlib.machinery.PathFinder.find_spec(name,sys.path)
+        need(fresh is not None,'unresolvable '+name)
+        exact(fresh.submodule_search_locations,root)
+        if name in sys.modules:
+            mod = sys.modules[name]
+            exact(mod.__path__,root)
+            if name!='experiments':
+                need(os.fspath(mod.__file__)==str(root/'__init__.py'),'wrong root module: '+name)
+    return kinds
 
 
 def check_origin(modules,repo,fork,layer):
@@ -145,7 +163,7 @@ def probe(root):
     import binary449
     import external449 as ext
     sys.path[:0] = [str(repo),str(fork.parent)]
-    routes(repo,fork)
+    initial_types = routes(repo,fork)
     search = tuple(sys.path)
     versions = json.loads((kit/'runtime.json').read_bytes())
     binary449.inputs()
@@ -181,7 +199,7 @@ def probe(root):
     need(not torch.cuda.is_initialized(),'CUDA initialized during native imports')
     extra = check_tail(search,sys.path,sys.modules,layer,home)
     del sys.path[len(search):]
-    routes(repo,fork)
+    final_types = routes(repo,fork)
     need(tuple(sys.path)==search and all(metadata.version(k)==v['version']
          for k,v in versions['dependencies'].items()),'resolution changed after imports')
     need(sys.modules['tensorflow'].__file__=='/stub/tensorflow.py' and
@@ -189,7 +207,8 @@ def probe(root):
     selected = ('torch','torchvision','tokenizers','timm','diffusers','huggingface-hub','numpy','pillow')
     return dict(python='3.10.22',versions={k:metadata.version(k) for k in selected},fork=transformers.__version__,
                 verified_distributions=62,checked_modules=n,platform=constants,synthetic_pil=image_hashes,
-                derived_search_tail=extra,cutoff_calls=cutoff.call_count,cuda_initialized=False,checkpoint_loaded=False,issued=0)
+                derived_search_tail=extra,route_types=[initial_types,final_types],
+                cutoff_calls=cutoff.call_count,cuda_initialized=False,checkpoint_loaded=False,issued=0)
 
 
 if __name__=='__main__':

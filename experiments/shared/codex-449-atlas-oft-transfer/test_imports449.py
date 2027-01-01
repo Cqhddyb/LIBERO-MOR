@@ -34,6 +34,12 @@ class Controls(unittest.TestCase):
         obj = probe.FrozenMetadata('example')
         self.assertRaises(ValueError,setattr,obj,'version',lambda name:'1.0')
 
+    def test_path_types(self):
+        for same in (self.root,str(self.root)):
+            self.assertEqual(probe.exact([same],self.root),type(same).__name__)
+        for other in ([],[self.root,self.root],[self.root/'other'],[str(self.root)+'/'],[str(self.root)+'/./']):
+            self.assertRaises(ValueError,probe.exact,other,self.root)
+
     def test_shadow(self):
         for paths in ([],[str(self.root/'other')],[str(self.root/'experiments'),str(self.root/'other')]):
             with patch.object(probe.importlib.util,'find_spec',return_value=SimpleNamespace(submodule_search_locations=paths)):

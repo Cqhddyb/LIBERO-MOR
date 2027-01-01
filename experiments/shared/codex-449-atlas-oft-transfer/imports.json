@@ -1,0 +1,46 @@
+{
+  "checked_modules": 15,
+  "checkpoint_loaded": false,
+  "cuda_initialized": false,
+  "cutoff_calls": 1,
+  "derived_search_tail": [
+    "torch_template"
+  ],
+  "fork": "4.40.1",
+  "issued": 0,
+  "platform": [
+    "LIBERO",
+    8,
+    7,
+    8,
+    "bounds_q99"
+  ],
+  "python": "3.10.22",
+  "route_types": [
+    {
+      "experiments": "str",
+      "prismatic": "str",
+      "transformers": "str"
+    },
+    {
+      "experiments": "str",
+      "prismatic": "str",
+      "transformers": "PosixPath"
+    }
+  ],
+  "synthetic_pil": {
+    "full_image": "aaee319b5ae9cf0af5c962339b1e4e2b1df16e9702f7c5a807f7d9a63592d362",
+    "wrist_image": "68f084927269584c63e0c39e707c6a3b83a4596c57f3e4b999dc8e5847055a0d"
+  },
+  "verified_distributions": 62,
+  "versions": {
+    "diffusers": "0.30.3",
+    "huggingface-hub": "0.24.7",
+    "numpy": "1.26.4",
+    "pillow": "10.4.0",
+    "timm": "0.9.10",
+    "tokenizers": "0.19.1",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128"
+  }
+}
