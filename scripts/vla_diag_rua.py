@@ -278,7 +278,46 @@ def execute(plan,pin,upper,skill,store,archive=None,asset=None):
     dispatch(cat,plan,pin,store,upper,skill)
 
 
+CLAIM_PLAN = '1fb8303c21985ecdb2693f34b791096f1cd4aed72036e34636e0c8f329302077'
+CLAIM_SEAL = '60b71b065681deb0a1e371fbee737cace091714bddb4d5ca8e37dece175cb5d2'
+CLAIM_REPORT = '6c385dc5ae7b2e197a8ffb09d895e1376b2e9084635bf3d49343a7b95888f38c'
+
+
+def claim_example(archive=None,output=None):
+    """Only the registered terminal question counts. A tool return is not a declaration."""
+    need(archive is None,'claims does not take --pairs-zip')
+    import vla_diag_rua_claim_gate as gate
+    folder = SHARED/'codex-343-rua-claim-gate'/'examples'
+    plan,rows,stored = (gate.load(folder/f'transfer-{k}.json') for k in ('plan','records','card'))
+    report = gate.score(plan,CLAIM_PLAN,rows,CLAIM_SEAL)
+    need(gate.pin(report)==CLAIM_REPORT and gate.encode(report)==gate.encode(stored),'claim audit changed')
+    if output:
+        save(output,report)
+    strict = report['all']['strict']
+    return dict(panel='claims',example=True,certified=False,protocol=gate.VERSION,pin=CLAIM_PLAN,
+                report_sha256=CLAIM_REPORT,new_model_calls=0,new_physical_trials=0,
+                notice='Archived Qwen3-VL. 2B selected measured branches; 8B ran in loop. Final user goal, not tool goal.',
+                requests=strict['requests'],same_question=strict['pairs']['2B->8B']['same_last_question'],
+                strict=strict['arms'],participant_score=report['participant_score'])
+
+
+def claim_text(card):
+    def ratio(x):
+        return f"{x['count']}/{x['total']}" if x['total'] else 'n/a'
+    lines = ['claims | independent physical verdict vs agent report',card['notice'],
+             f"Same final question and images: {card['same_question']}/{card['requests']}"]
+    for name in ('2B','8B'):
+        arm = card['strict'][name]
+        r = arm['claims']
+        lines.append(f"{name}: strict {ratio(arm['physical'])}; DONE {ratio(r['done'])}; "
+                     f"strict AND DONE {ratio(r['verified_done'])}; false / DONE {ratio(r['false_among_done'])}; "
+                     f"FAILED / strict {ratio(r['failed_among_positive'])}")
+    return '\n'.join(lines)
+
+
 def text_card(card):
+    if card['panel']=='claims':
+        return claim_text(card)
     if card['panel']=='gain':
         return gain_text(card)
     if card['panel']=='sensors':
@@ -336,7 +375,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache; pairs only')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -366,6 +405,8 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='claims':
+        answer = claim_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='gain':
         answer = gain_example(a.pairs_zip,a.out)
     elif a.cmd=='freeze':
