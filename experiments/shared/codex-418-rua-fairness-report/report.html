@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>VLA-Diag · 混合代理评测</title><style>:root{color-scheme:light;--ink:#102f3c;--body:#294751;--soft:#516970;--line:#dbe6e6;--aqua:#006e67;--wash:#e2f4ef;--paper:#f0f4f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.66 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--body);font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:36px auto 3rem}
+header,section{border-radius:16px;padding:28px 34px}
+header{background:linear-gradient(110deg,#102f3c,#0b4445);color:#fff;padding:32px 38px}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#8be3cc;letter-spacing:.13em;font-size:13px;font-weight:700}
+.eyebrow span{letter-spacing:.08em;color:#b5dad6;font-weight:500}
+h1{font-size:clamp(32px,4.45vw,50px);letter-spacing:.025em;margin:20px 0 4px;line-height:1.36}
+header p{margin:0;color:#d3ece8}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);margin-top:25px;border-top:1px solid #40716e;padding-top:20px;gap:18px}
+.hero div{color:#cfe8e4;font-size:14px}
+.hero b{display:block;font-size:clamp(26px,3.2vw,35px);font-weight:600;line-height:1.2;letter-spacing:.025em;color:white;margin-bottom:4px}
+section{background:white;border:1px solid var(--line);margin-top:18px}
+.title{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.num{font-weight:700;color:var(--aqua);border:1px solid #bedad4;padding:1px 9px;border-radius:8px;line-height:1.6}
+h2{margin:0;font-size:clamp(19px,2.3vw,24px);line-height:1.45;color:var(--ink);font-weight:690}
+small{margin-left:auto;border-radius:5px;background:var(--wash);padding:2px 9px;color:#005a53;font-weight:600}
+p{margin:12px 0}
+p:last-child{margin-bottom:0}
+.scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0 12px}
+.scroll:focus-visible,summary:focus-visible{outline:3px solid #018e7b;outline-offset:2px}
+table{width:100%;text-align:right;border-spacing:0;white-space:nowrap;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{font-size:13px;font-weight:600;background:#f4f7f7;color:var(--soft)}
+tbody th{font-weight:550;color:var(--ink)}
+tbody tr:last-child>*{border-bottom:none}
+tbody tr:hover{background:#f2faf7}
+.measure{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:122px;color:var(--ink);font-weight:620}
+.track{background:#e1eae8;width:60px;height:7px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#008571}
+.clock{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:14px;margin-top:14px;color:var(--soft)}
+.clock strong{color:var(--aqua)}
+aside{margin-top:16px;padding:12px 16px;background:#fff6e5;color:#734014;border-left:4px solid #d88b30;border-radius:0 6px 6px 0;font-size:15px}
+footer{margin:22px 12px;color:var(--soft);font-size:14px}
+pre,code{font:13px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:#204b52}
+pre{border:1px solid #d4e0de;border-radius:6px;background:#e8efed;padding:12px 16px}
+details summary{cursor:pointer;font-weight:600;width:fit-content;color:var(--aqua)}
+ul{list-style:none;margin:8px 0;padding:0}
+li strong{display:inline-block;min-width:100px}
+@media(max-width:720px){body{font-size:15px}main{margin:12px auto 25px}header,section{padding:20px 16px;border-radius:12px}.hero{grid-template-columns:repeat(2,1fr)}.title{gap:9px}.title h2{order:3;width:100%}section{margin-top:12px}th,td{padding:8px 10px}table{font-size:14px}.measure{width:auto}.track{display:none}footer{margin:20px 5px}.clock{gap:4px 14px}}
+@media print{@page{size:A4;margin:11mm}body{background:white;font-size:10pt;print-color-adjust:exact}main{width:100%;margin:0}header,section{padding:13px 17px;border-radius:8px;break-inside:avoid}section{margin-top:9px}h1{font-size:24pt;margin:8px 0}h2{font-size:13pt}.hero{margin-top:12px;padding-top:8px}.hero b{font-size:16pt}.hero div,.clock,aside,table,footer,pre{font-size:9pt}thead th{font-size:8pt}th,td{padding:5px}.measure{width:auto}.track{display:none}.scroll{overflow:visible}#s3{break-before:page}details{display:none}}
+</style></head>
+<body><main><header><div class="eyebrow">VLA-DIAG &nbsp; / &nbsp; HYBRID RUA <span>公开复算 · 01</span></div>
+<h1>什么时候该接管？</h1><p>把判断、动作送达和物理完成分开核对。四组证据有重叠，不合并成一个分数。</p>
+<div class="hero"><div><b>31/32</b>在环严格完成</div>
+<div><b>15/16</b>正常与受阻都完成</div>
+<div><b>15/15</b>受阻时救回</div><div><b>0/16</b>正常时改坏</div></div></header>
+<section id="s1"><div class="title"><span class="num">01</span><h2>按时交还，不等于上层救回了任务</h2><small>现场闭环 · 413</small></div><p>第 160 拍后，Qwen3-VL-8B-Instruct 收到三帧图像和手端位移，只判断一次运动进度。判断决定接管重推还是继续委托，剩余动作预算相同。</p><div class="scroll" tabindex="0" role="region" aria-label="在环判断与实际执行"><table><thead><tr><th scope="col">技能状态</th><th scope="col">选择接管</th><th scope="col">严格完成</th><th scope="col">原可完成却改坏 ↓</th><th scope="col">可救回且救回 ↑</th></tr></thead><tbody><tr><th scope="row">正常推进</th><td>0</td><td><span class="measure"><span class="track"><i style="width:100.000%"></i></span>16/16</span></td><td>0/16</td><td>不适用</td></tr><tr><th scope="row">中途受阻</th><td>16</td><td><span class="measure"><span class="track"><i style="width:93.750%"></i></span>15/16</span></td><td>不适用</td><td>15/15</td></tr></tbody></table></div><p>技能交还 <b>288</b> 次，下一块由上层写入 <b>32</b> 次，
+其中提前接管 <b>16</b> 次。受阻后有一条在两种已测后续中都无法通过。它计入成功率的分母，但不算可救机会。</p>
+<div class="clock"><strong>20 Hz 锁步</strong><span>模拟 448.000 s</span><span>控制墙钟 394.704 s</span>
+<span>其中策略等待 197.080 s</span><span>等待中模型往返 128.035 s</span></div></section><section id="s2"><div class="title"><span class="num">02</span><h2>保留原图，只换读数，选择会变吗？</h2><small>输入对照 · 415</small></div><p>同一批 32 个决策点。新增 96 次模型判断、0 次物理执行。
+只有第一行是真实在环结果；另三行用模型的实际选择查两条已执行的后续。</p><div class="scroll" tabindex="0" role="region" aria-label="输入对照"><table><thead><tr><th scope="col">当前输入</th><th scope="col">判断正确</th><th scope="col">两条件都对</th><th scope="col">救回 ↑</th><th scope="col">改坏 ↓</th><th scope="col">后果来源</th></tr></thead><tbody><tr><th scope="row">原图 · 真实读数</th><td><span class="measure"><span class="track"><i style="width:100.000%"></i></span>32/32</span></td><td>16/16</td><td>15/15</td><td>0/16</td><td>在环</td></tr><tr><th scope="row">灰图 · 真实读数</th><td><span class="measure"><span class="track"><i style="width:100.000%"></i></span>32/32</span></td><td>16/16</td><td>15/15</td><td>0/16</td><td>查表</td></tr><tr><th scope="row">原图 · 读数缺失</th><td><span class="measure"><span class="track"><i style="width:50.000%"></i></span>16/32</span></td><td>0/16</td><td>15/15</td><td>16/16</td><td>查表</td></tr><tr><th scope="row">原图 · 读数对调</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/32</span></td><td>0/16</td><td>0/15</td><td>16/16</td><td>查表</td></tr></tbody></table></div><aside>对调同一指令在正常与受阻时的读数后，<b>32/32</b> 次选择跟随了错误读数。
+读数缺失时接管 32 次。只看救回数，会把无条件接管当成好策略。</aside></section><section id="s3"><div class="title"><span class="num">03</span><h2>同一个控制器，换写入者会改变结果吗？</h2><small>传输校准 · 416</small></div><p>这里不使用 8B 上层。固定一个只看首帧选动作的学习控制器，在第 121–160 拍将 XYZ 平移提案减半。旋转和夹爪保持不变。</p><div class="scroll" tabindex="0" role="region" aria-label="动作通道"><table><thead><tr><th scope="col">路径</th><th scope="col">正常严格</th><th scope="col">减半严格</th><th scope="col">减半名义末窗</th><th scope="col">RGB 请求 / 实采</th><th scope="col">回放一致</th></tr></thead><tbody><tr><th scope="row">直控</th><td>16/16</td><td>0/16</td><td>6/16</td><td>448 / 448</td><td>16/16</td></tr><tr><th scope="row">分块委托</th><td>16/16</td><td>0/16</td><td>6/16</td><td>768 / 448</td><td>16/16</td></tr></tbody></table></div><p><b>16/16</b> 条匹配请求的两路观测、原提案、送达动作、物理状态、接触与判决全部一致。
+不是只比较总分。名义目标区也不等于物体实际对齐；同拍复用不等于已经证明提速。</p></section><section id="s4"><div class="title"><span class="num">04</span><h2>换到未参与拟合的工作面，还能完成吗？</h2><small>组合迁移 · 417</small></div><p>同一个小控制器只在 study 工作面拟合。以下全部采用正常增益和分块委托。配对指移动物与参照物的有向组合。每个工作面均测试四种训练配对与四种未见配对。</p><div class="scroll" tabindex="0" role="region" aria-label="分面与训练配对"><table><thead><tr><th scope="col">工作面 · 配对</th><th scope="col">严格完成</th><th scope="col">同起点双过</th><th scope="col">方向对</th><th scope="col">方向对但未触</th><th scope="col">方向对且触后失败</th></tr></thead><tbody><tr><th scope="row">main · 训练配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>4/16</td><td>2</td><td>2</td></tr><tr><th scope="row">main · 未见配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>4/16</td><td>2</td><td>2</td></tr><tr><th scope="row">kitchen · 训练配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>4/16</td><td>2</td><td>2</td></tr><tr><th scope="row">kitchen · 未见配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>4/16</td><td>2</td><td>2</td></tr><tr><th scope="row">living · 训练配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>14/16</td><td>0</td><td>14</td></tr><tr><th scope="row">living · 未见配对</th><td><span class="measure"><span class="track"><i style="width:0.000%"></i></span>0/16</span></td><td>0/8</td><td>16/16</td><td>0</td><td>16</td></tr></tbody></table></div><p><b>严格完成 0/96。</b>方向正确：main 8/32、kitchen 8/32、living 30/32。其中 8 条方向对却未触到目标，另有 38 条方向对且触到目标仍未完成。</p><p>共 96 条请求，48 个起点，8 种操作语义。至少成功一次的语义 <b>0/8</b>，
+三个面都至少成功一次 <b>0/8</b>。方向由这个控制器的动作头核对；未获训练历史的外部模型不推定为未见。</p>
+<aside>初态与成像也会随工作面改变。以上是受限控制器的诊断，不是大型 VLA、8B 上层或所有混合代理的泛化成绩，不能据此断定架构或训练的因果作用。</aside></section><footer><strong>如何核验</strong> · 仓库根目录执行，Python 3.10+ 标准库，不运行模型或仿真。
+<pre>python -B -I -S experiments/shared/codex-418-rua-fairness-report/report418.py --check</pre>
+<details><summary>四份原生报告的 SHA-256</summary><ul><li><strong>live</strong><code>fde44eba7d86b084d179bdcc56714b1172ca921f8f74b104ed11cf8f20273222</code></li><li><strong>sensors</strong><code>8040eef4a37ac1c2ae73664bc2424e34e8b178478d07fce16c39a6468359ce43</code></li><li><strong>gain</strong><code>b6c6281be46062425f56b722938ab06b36c62841834221d60058062d8a5707cb</code></li><li><strong>transfer</strong><code>58c0f4bb07eb339863507e1770cc2139b097f8bd03500c33b0a3ae53d0289fd5</code></li></ul></details>
+<p>锁步会等待模型，不是持续推进的部署成绩。公开摘要可以复算，不独立认证私有原件。</p></footer></main></body></html>

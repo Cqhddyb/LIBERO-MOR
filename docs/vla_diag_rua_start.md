@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+[打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
+
 **先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All five commands are read-only. Use `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
@@ -77,5 +79,17 @@ python -B -I -S scripts/vla_diag_rua_gain.py score --clean-plan my-plan.json --c
 - **控制了什么？** 每局第 121–160 拍，将当拍写入者的 XYZ 连续平移提案乘 0.5，再进入权限窗口；其余拍、旋转和夹爪不变。委托不重复扣拍，交权不重置时钟。不是将执行时间或物体位移减半，也不是关节锁死。位置、相机和指令仍是当前实际观测。策略可以根据后续观测自行调整。
 - **怎么读？** `card.transitions` 分开统计两次都成、只在正常时成功、只在扰动时成功、两次都失败（`retained / lost / gained / neither`）。`gained` 不是主动救回的证明。`matched_prefix` 检查干预前逐拍信号和当时可见的输入包；若小于 `requests`，须披露正常与扰动在干预前已分歧。`unchanged_proposals` 覆盖全局原提案，反馈策略调整后可以下降。`changed_ticks` 按真正写入者数发生数值改变的拍，零平移不冒计。分任务轴看 `by_axis`，钟表、委托和切换看 `transport`。
 - **证据边界。** 评测端保留施加增益前后的动作带，用独立实现核对每个浮点分量，对实际送达带另进程回放。公开收据只含承诺和信号，能核对相互一致性，不能由摘要恢复动作或证明第三方身份。`clean` 与 `gain` 是同一批指令，两种写入路径也不能增加任务数。
+
+## 6. 区分指令错配与工作面迁移 / Read-only diagnostics
+
+不再提交模型，保留 `PIN` 和 `SEAL`，用已完成的原生收据做两种只读检查：
+
+```sh
+python -B -I -S scripts/vla_diag_rua_cross_judge.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out cross.json
+python -B -I -S scripts/vla_diag_rua_surface.py --plan my-plan.json --pin PIN --evidence PRIVATE/batch-PIN/evidence.json --seal SEAL --out transfer.json
+```
+
+- 第一条接受 `pairs` 或 `contacts`。[同起点交叉重判](../experiments/shared/codex-419-rua-cross-judgment/README.md)把目标分成“原题通过 / 仅另一条轨迹满足 / 这一组从未做出”。不会把重排结果记成策略成功。不要混合不同协议或不同策略。
+- 第二条只接受 `pairs` 的 `400-xx` 参照选择组。[工作面分层](../experiments/shared/codex-417-rua-surface-transfer/README.md)列每个工作面、每种指令的实际分母；未知训练暴露不会变成 OOD 标签，缺测不是零分。
 
 [兼容性测试与实验登记](../experiments/shared/2027-01-01-codex-414-rua-entry.md) · [统一命令](../scripts/vla_diag_rua.py)
