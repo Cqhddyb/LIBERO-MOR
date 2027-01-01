@@ -301,6 +301,9 @@ def score(plan,pin,evidence,seal,archive=None,output=None):
     short = summary(panel,result,evidence)
     if panel=='lift':
         # Preserve the exact native report hash. Keep the extra post-return diagnostic distinct.
+        import vla_diag_rua_lift_progress as progress
+        stages = progress.from_verified(result,evidence)
+        short.update(progress=stages,progress_sha256=digest(stages))
         windows = load_window.card(cat,plan,pin,evidence,seal)
         need(windows['switched']==short['transport']['switch_to_direct'] and
              windows['all_events']['loaded']==short['outcomes']['loaded_takeovers'], 'window denominator drift')
@@ -484,6 +487,11 @@ def text_card(card):
                           f"Loaded takeovers: {x['loaded']}   Complete 10-tick windows: {x['observed']}   Censored: {x['censored']}",
                           f"High loss: {loss}   First tick: {x['immediate']}   Ticks 2-10: {x['delayed']}",
                           'Window SHA-256: '+card['windows_sha256']])
+            if 'progress' in card:
+                import vla_diag_rua_lift_progress as progress
+                need(digest(card['progress'])==card['progress_sha256'] and
+                     card['progress']['source_report']==card['report_sha256'], 'progress card mismatch')
+                lines.extend(progress.text(card['progress']))
         else:
             lines.append(f"Low impact: {o['low_impact']}/{n}   Other instruction passed instead: {o['opposite']}/{n}")
     lines.extend([f"Direct blocks: {t['direct']}   Delegations: {t['delegated']}   Returned: {t['returned']}   "
