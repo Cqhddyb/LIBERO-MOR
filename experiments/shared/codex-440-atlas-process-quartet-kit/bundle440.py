@@ -179,6 +179,7 @@ if __name__ == '__main__':
     how = cli.add_mutually_exclusive_group(required=True)
     how.add_argument('--build', type=Path)
     how.add_argument('--verify', type=Path)
+    how.add_argument('--export', type=Path, help='Write a new copy only after checking the committed receipt')
     how.add_argument('--check', action='store_true')
     args = cli.parse_args()
     data, card = build()
@@ -192,4 +193,7 @@ if __name__ == '__main__':
     if args.verify:
         need(data == args.verify.read_bytes(), 'wrong archive')
     need(receipt.read_bytes().replace(b'\r\n', b'\n') == bytes_of(card), 'changed public release')
+    if args.export:
+        with args.export.open('xb') as out:
+            out.write(data)
     print(pin(card), canonical(card))
