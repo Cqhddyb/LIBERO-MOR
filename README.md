@@ -16,6 +16,8 @@
 
 **Check whether the right object moved:** [Reciprocal alignment tasks and standalone judge](experiments/shared/codex-367-atlas-depth-alignment/README.md) - 91 matched starts, 182 instructions, 12 ordered meanings. These are physical controls for a new task family, not policy scores.
 
+**Check who was touched and how often:** [Counted-contact Direct / Hybrid evaluator](experiments/shared/codex-412-atlas-contact-hybrid-host/README.md) - 15 matched starts with four instructions each, one terminal predicate and a process judge. Score a real transport negative control on CPU or plug in a policy.
+
 **Check execution order, not just the end state:** [Ordered alignment kit](experiments/shared/codex-390-atlas-order-kit/README.md) - 32 matched starts, each with two instructions sharing the same goal. [Hybrid actuation after hand-back](experiments/shared/codex-392-rua-delivery-card/README.md) separates permission, delivery and recovery on two of those starts. Physical calibration only.
 
 **Check a visual tool agent:** [Paired menu kit](experiments/shared/codex-396-rua-menu-kit/README.md) compares the same images and instructions under two tool orders. [Online recovery after hand-back](experiments/shared/codex-394-rua-visual-return/README.md) separately measures false triggers, missed faults and actual rescues in simulation.
