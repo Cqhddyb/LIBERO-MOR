@@ -109,7 +109,9 @@ python -B -I scripts/vla_diag_rua_native_window.py --demo --text
 python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-width 10 --skill motor.py --skill-width 12 --require-hybrid --text --out check.json
 ```
 
-每次回复先验证整块，只有末块按剩余预算截尾。只调用可信的离线测试适配器。`returns` 包括终拍交还，`next_direct` 只计交还后真的写入了直控动作。此处是[异长块接线检查](../experiments/shared/codex-447-rua-unequal-horizons/README.md)，不改变已有正式 `run` 的等宽要求。
+每次回复先验证整块，只有末块按剩余预算截尾。只调用可信的离线测试适配器。`returns` 包括终拍交还，`next_direct` 只计交还后真的写入了直控动作。此处是[异长块接线检查](../experiments/shared/codex-447-rua-unequal-horizons/README.md)，不产生物理结果。`vla_diag_rua.py run` 仍用原等宽协议。
+
+**异长提举实测**用[独立 `freeze / preflight / run / score` 入口](../experiments/shared/codex-450-rua-mixed-transport/README.md)。例如上层一次发 10 拍、技能发 12 拍，先委托 144 拍、直写 20 拍再委托：最终只执行技能提案的前 8 拍，剩余 4 拍不计分。按实际物理偏移而非调用次数定位交还、带载接手和十拍内失持；复用原资格与永久库，不能借换块长重测旧键。
 
 **把原生 VLA 接成技能时**，先核对前视和腕视的行序、本体类型及夹爪约定。[转换示例与已录原生数据检验](../experiments/shared/codex-448-rua-native-interop/README.md)只适用于 Atlas RUA 顶行在前、原生 LIBERO 线格式底行在前这两种约定。若输入已是原生方向，不要再翻一次。
 
