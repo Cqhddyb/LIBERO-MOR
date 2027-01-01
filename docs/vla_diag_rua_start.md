@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**搬回原处就算完成吗？** `python -B -I -S scripts/vla_diag_rua.py example carry --text`。在 16 个同起点四指令对照中，所有 96 条控制都过了原终态，过程裁判只接受 64 条按要求运送的执行。另 32 条只垂直举放或不动。这里验证的是裁判，不是模型表现。用 `list carry` 查看题目，按[第三方 Direct / Hybrid 接入示例](../experiments/shared/codex-477-rua-carry-entry/README.md)登记自有策略，逐项查看搬运方向、交还、带载接管、重抓和失守。
+
 **总分一样，上层到底帮了忙还是添了乱？** `python -B -I -S scripts/vla_diag_rua.py example answer-credit --text`。[2B、8B 贡献卡与第三方答卷入口](../experiments/shared/codex-474-rua-answer-credit/README.md)。在停表且后备保持上一拍夹爪的对照中，8B 和沉默都通过 32/64 个问法格，实际却一边救回 32 格，另一边损害 32 格。64 格来自 16 条指令的重复测量，不是 64 次新增执行。查表没有精确对应的物理证据时不补分。
 
 **成功是谁的贡献？** `python -B -I -S scripts/vla_diag_rua.py example expiring-authority --text`。[让上层保持沉默，再逐题比较](../experiments/shared/codex-473-rua-expiring-authority/README.md)。固定示教继续执行时，原往返下 32/32 个决策点对应的任务都严格通过，但上层 0/32 赶上授权窗口。分别列出可接管、实际改令、物理变化、相对沉默救回或损害。另见[两套答卷和真实时钟](../experiments/shared/codex-474-rua-answer-credit/README.md)。

@@ -11,13 +11,14 @@ sys.path.insert(0,str(SCRIPTS))
 import vla_diag_contact_host as contacts
 import vla_diag_pair_host as pairs
 import vla_diag_rua_lift as lift
+import vla_diag_rua_carry as carry
 import vla_diag_rua_load_window as load_window
 from vla_diag_pair_host import canonical, digest, need, read, save, source
 
 PROBE = '184d649ed14f4f8a04f5149859f8bacd47eb80b1c13d722a04f208e9c2d40376'
 # Existing cross-judgment and coverage tools only support the original two native schemas.
 HOSTS = {'contacts':contacts, 'pairs':pairs}
-CLI_HOSTS = {**HOSTS, 'lift':lift}
+CLI_HOSTS = {**HOSTS, 'lift':lift, 'carry':carry}
 EXAMPLES = {
     'contacts': ('codex-412-atlas-contact-hybrid-host/transport',
                  'e1e2827af50137c70ede700c669c83fa9f2339113c1fc488d29e4ccede9935d5',
@@ -41,7 +42,7 @@ def archive402(archive=None):
 
 
 def catalog(panel,archive=None):
-    if panel in ('contacts','lift'):
+    if panel in ('contacts','lift','carry'):
         need(archive is None,'--pairs-zip is only valid for pairs')
         return CLI_HOSTS[panel].catalog()
     need(panel=='pairs','unknown panel')
@@ -219,6 +220,10 @@ def route(plan,pin):
 
 
 def panel_for(plan,pin):
+    if plan.get('protocol')==carry.VERSION:
+        need(digest(plan)==pin and 'registration' not in plan and 'protocol' not in plan['actor'],
+             'wrong carry pin or mixed protocol')
+        return 'carry'
     if plan.get('protocol')==lift.VERSION:
         need(digest(plan)==pin and 'registration' not in plan and 'protocol' not in plan['actor'],
              'wrong lift pin or mixed protocol')
@@ -260,7 +265,7 @@ def inventory(cat):
 def summary(panel,result,ev):
     """Display a shared transport vocabulary; task judges and denominators remain separate."""
     t = result['transport']
-    traces = (u['trace'] for u in ev['units']) if panel=='lift' else ev['traces']
+    traces = (u['trace'] for u in ev['units']) if panel in ('lift','carry') else ev['traces']
     switches = sum(a['writer']=='skill' and b['writer']=='direct' for trace in traces
                    for a,b in zip(trace['blocks'],trace['blocks'][1:]))
     need(t['episodes']==t['replays'] and t['delegated']==t['returned'] and
@@ -273,11 +278,13 @@ def summary(panel,result,ev):
         outcomes = {k:c[k] for k in ('requests','strict','inclusive','limited_brush','nominal_only',
                                      'both_counts','both_objects','meanings_any','meanings_all','meanings')}
         outcomes['all_in_group'] = [c['all_four'],c['quartets']]
-    elif panel=='lift':
+    elif panel in ('lift','carry'):
         c = result['card']
-        need(switches==c['next_direct']==t['switch_to_direct'], 'different lift switching count')
+        need(switches==c['next_direct']==t['switch_to_direct'], 'different loaded switching count')
         outcomes = dict(c['episodes'],requests=c['requests'],all_in_group=[c['all_four'],c['quartets']],
                         loaded_takeovers=c['loaded_takeovers'],wrong_instruction=c['wrong_instruction'])
+        if panel=='carry':
+            outcomes.update({k:c[k] for k in ('meanings','meanings_any','meanings_all','not_loaded_next','matrix')})
     else:
         report = result['report']
         axes = report['axes']
@@ -317,13 +324,17 @@ def score(plan,pin,evidence,seal,archive=None,output=None):
 
 def execute(plan,pin,upper,skill,store,archive=None,asset=None):
     panel = panel_for(plan,pin)
-    need(asset is None or panel=='lift','--asset is only valid for lift')
+    need(asset is None or panel in ('lift','carry'),'--asset needs lift or carry')
     actor = plan['actor']
     need(source(upper)==actor['upper'] and (source(skill) if skill else None)==actor['skill'],
          'actor mismatch: use the registered adapters')
     need(actor['upper']!=PROBE, 'published transport probe is score-only; do not reissue it')
     cat = catalog(panel,archive)
     CLI_HOSTS[panel].check_plan(cat,plan,pin)
+    if panel=='carry':
+        need(not lift_study(actor['upper']), 'archived lift participant is score-only')
+        from vla_diag_rua_carry_runtime import dispatch
+        return dispatch(cat,plan,pin,store,upper,skill,asset)
     if panel=='lift':
         need(not lift_study(actor['upper']), 'archived lift participant is score-only')
         from vla_diag_rua_lift_runtime import dispatch
@@ -454,6 +465,8 @@ def block_time_reader():
 
 
 def text_card(card):
+    if card.get('panel')=='carry' and card.get('qualification_not_policy'):
+        return carry.example_text(card)
     if card['panel'] in SCHEDULES:
         return schedule_reader(card['panel']).text_card(card)
     if card['panel']=='block-time':
@@ -503,6 +516,14 @@ def text_card(card):
             lines.append(f"Including brief brushes: {o['inclusive']}/{n}   Terminal pass but strict fail: {o['nominal_only']}/{n}")
             lines.append(f"Meanings passing at least once: {o['meanings_any']}/{o['meanings']}   On every tested start: "
                          f"{o['meanings_all']}/{o['meanings']}")
+        elif card['panel']=='carry':
+            lines.extend([f"Tolerant: {o['tolerant']}/{n}   Terminal pass but strict fail: {o['nominal_but_not_strict']}/{n}",
+                          f"Grasp / raise / dwell / back / lower / first finish: {o['grasped']} / {o['lifted']} / "
+                          f"{o['held']} / {o['back']} / {o['low']} / {o['first_done']}",
+                          f"Regrasp: {o['regrasp']}   High loss: {o['high_loss']}   Lost finish: {o['lost_after_done']}",
+                          f"Other instruction: {o['wrong_instruction']}   Loaded takeovers: {o['loaded_takeovers']}",
+                          f"Meanings passing at least once: {o['meanings_any']}/{o['meanings']}   "
+                          f"On every tested start: {o['meanings_all']}/{o['meanings']}"])
         elif card['panel']=='lift':
             x = card['windows']['all_events']
             loss = f"{x['high_loss']}/{x['observed']}" if x['observed'] else 'n/a'
@@ -530,6 +551,9 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    export = commands.add_parser('carry-export',help='write a new evaluator-only carry quartet directory')
+    export.add_argument('group')
+    export.add_argument('out',type=Path)
     show = commands.add_parser('list',help='enumerate complete qualified groups')
     ex = commands.add_parser('example',help='read-only audit of transport, live control or matched interventions')
     f = commands.add_parser('freeze',help='write a new native plan without importing a policy')
@@ -564,13 +588,20 @@ def main(argv=None):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
-    r.add_argument('--asset',type=Path,help='lift only: check a single private asset against --config')
+    r.add_argument('--asset',type=Path,help='lift or carry: check a single private asset against --config')
     ho.add_argument('--store',type=Path,required=True,help='absolute organizer-only 403 evidence store (no replays)')
     for x in (s,ho,org):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
-    if a.cmd=='list':
+    if a.cmd=='carry-export':
+        answer = carry.export(carry.catalog(),a.group,a.out)
+    elif a.cmd=='example' and a.panel=='carry':
+        need(a.pairs_zip is None,'carry does not take a pair archive')
+        answer = carry.example()
+        if a.out:
+            save(a.out,answer)
+    elif a.cmd=='list':
         answer = inventory(catalog(a.panel,a.pairs_zip))
     elif a.cmd=='origin-score' or a.cmd=='example' and a.panel=='origin':
         need(not sys.flags.no_site, 'origin uses NumPy: run with -B -I, not -S')
