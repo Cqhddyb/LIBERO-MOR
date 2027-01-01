@@ -2,13 +2,14 @@
 
 [打开离线诊断页](../experiments/shared/codex-418-rua-fairness-report/report.html) · [核验页面和四份来源](../experiments/shared/codex-418-rua-fairness-report/README.md) · [工作面迁移](../experiments/shared/codex-417-rua-surface-transfer/README.md)
 
-**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All eleven commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
+**先验证工具，再交策略。** 仓库根目录，Python 3.10+；这些命令只用标准库，不加载策略、不启动模拟器、不要求 GPU。All twelve commands are read-only. Use `lift` for loaded hand-backs, `live` for in-loop results, `sensors` for offline decisions and `gain` for command delivery.
 
 ```sh
 python -B -I -S scripts/vla_diag_rua.py example --text
 python -B -I -S scripts/vla_diag_rua.py example pairs --text
 python -B -I -S scripts/vla_diag_rua.py example live --text
 python -B -I -S scripts/vla_diag_rua.py example sensors --text
+python -B -I -S scripts/vla_diag_rua.py example fidelity --text
 python -B -I -S scripts/vla_diag_rua.py example gain --text
 python -B -I -S scripts/vla_diag_rua.py example recovery --text
 python -B -I -S scripts/vla_diag_rua.py example forecast --text
@@ -23,6 +24,8 @@ python -B -I -S scripts/vla_diag_rua.py example tool --text
 `example live` 只读复算[8B 在环接管](../experiments/shared/codex-413-rua-live-takeover/README.md)。32 局各有一次真实受限进度判断；正常严格 16/16，受阻严格 15/16，**可救的 15 条救回 15 条**，正常改坏 0/16。288 次技能交还后只有 32 次下一块由上层写入，其中 16 次是提前接管。位置读数本身就足以分开两种情况，不是视觉理解证明。`live` 不能用来 `freeze` 或 `run`；它是锁步现场数据的离线审计，也不是部署实时成绩。
 
 **为什么还要测正常时会不会误接管？** [同一批决策点的传感器对照](../experiments/shared/codex-415-rua-live-sensor-controls/README.md)中，三图遮灰仍判对 32/32；图像不变但换成另一条件的读数，32/32 都跟随了错误数字。缺读数时一律重推：按实测后续查表，能救回 15/15，也会改坏 16/16。这里新增的是 96 次模型判断，不是新执行的机器人轨迹。
+
+**委托交还了，下一拍真的由大脑写入吗？** `example fidelity --text` 用[两条已实测的 OpenVLA-OFT 指令](../experiments/shared/codex-462-rua-native-pair-fidelity/README.md)检查 560 拍完整传输。全委托 140 次交还，138 次又委托，2 次已经到终局，转直控 **0** 次；固定交替只交还 70 次，却有 **70** 次转直控。三路每条都与原生动作逐字节一致，源画面读取也一样。这里用已记录输入查表，不是 3 个策略、6 局新仿真或自动恢复。用 `python -B -I scripts/vla_diag_rua_stream_audit.py --demo --text` 在人工数据上实跑本机传输（需 NumPy）；[自有动作流接入说明](../experiments/shared/codex-462-rua-native-pair-fidelity/README.md#use-a-different-recorded-motor)。
 
 `example gain` 核对[同一控制器的直控与委托](../experiments/shared/codex-416-rua-translation-gain/README.md)。中间 40 拍平移减半后，两路都从严格 16/16 降至 0/16；公平性的依据不是两路同分，而是每条匹配请求的观测、提案、实写、物理状态和接触记录都一致。这是首帧选动作的控制器，不是 `live` 的 8B 上层。用自己的策略测同样的扰动见第 5 节。
 

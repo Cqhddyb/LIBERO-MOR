@@ -122,6 +122,14 @@ GAIN_REPORT = 'b6c6281be46062425f56b722938ab06b36c62841834221d60058062d8a5707cb'
 RECOVERY_REPORT = '3ab3e918a72552487a0baf406544f6a03783964f4f4b4821bec0aa3bc68c0bb9'
 
 
+def fidelity_reader():
+    location = str(SHARED/'codex-462-rua-native-pair-fidelity')
+    if location not in sys.path:
+        sys.path.insert(0,location)
+    import card462
+    return card462
+
+
 def forecast_reader():
     location = str(SHARED/'codex-461-rua-progress-sufficiency')
     if location not in sys.path:
@@ -405,6 +413,8 @@ def release_text(card):
 
 
 def text_card(card):
+    if card['panel']=='fidelity':
+        return fidelity_reader().text_card(card)
     if card['panel']=='forecast':
         return forecast_reader().text_card(card)
     if card['panel']=='recovery':
@@ -479,7 +489,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -509,6 +519,11 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='fidelity':
+        need(a.pairs_zip is None,'fidelity uses the native 236 catalog, not the 402 pairs zip')
+        answer,evidence = fidelity_reader().example()
+        if a.out:
+            save(a.out,evidence)
     elif a.cmd=='forecast-score':
         answer = forecast(a.pairs_zip,a.out,ledger=a.ledger,actor=a.actor,seal=a.seal)
     elif a.cmd=='example' and a.panel=='forecast':
