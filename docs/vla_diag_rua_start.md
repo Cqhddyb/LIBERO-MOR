@@ -74,6 +74,15 @@ python -B -I -S scripts/vla_diag_rua.py score --plan my-plan.json --pin PIN --ev
 - `returned` 是交还次数，`actionable` 是还有预算的交还，`switch_to_direct` 是下一块确由上层写入。三者都不等于挽救任务。`captures` 是采样，`hits` 是复用；缓存命中本身不能证明提速。`wait_ns` 是上层与技能阻塞往返之和，`wall_minus_sim_ns` 可以为负。20 Hz 锁步不等于部署实时；初始化、复位与回放不在控制墙钟内。
 - 如果模型仅选工具而不写连续动作，转到[受限工具与上层判断](vla_diag_rua_quickstart.md)。若要核查[超时、权限与自主声明](vla_diag_rua_fairness.md)，或[接已有 ASPIRE 接口](vla_diag_rua_quickstart.md#connect-the-official-plugin-separately)，请使用对应通路，不把传输验收当物理成功。
 
+### 整局很快，单块也来得及吗？ / Check local stalls
+
+```sh
+python -B -I -S scripts/vla_diag_rua_block_wait.py --example --text
+python -B -I -S scripts/vla_diag_rua_block_wait.py --batch my-plan.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out waits.json --text
+```
+
+按控制块列出工作端等待、首次超过本块模拟时长的位置、是否正好转为直写。8B 正常组有 15/16 局整局墙钟不超过模拟时长，但 16/16 的第 9 块等待都超过了该块代表的 1 秒。[示例与界限](../experiments/shared/codex-424-rua-block-wait/README.md)。只读已有完整 `pairs` 或 `contacts` 收据，并非实时持续推进的 Pace 成绩。
+
 ## 5. 给同一个策略加执行扰动 / Matched execution stress
 
 先用第 3 节的 `pairs` 注册并完成常规评测，保留原目录及独立核验过的 `PIN`、`SEAL`。下面的扩展只新跑扰动，不再跑正常臂。不能用 `contacts`、示例或另一策略的收据作基线。**Only the middle line below actuates.**
