@@ -5,6 +5,7 @@ No simulator or task is opened. Adapter code actually executes: this is not a sa
 import argparse
 from contextlib import ExitStack
 from pathlib import Path
+import struct
 import sys
 from time import perf_counter_ns
 import numpy as np
@@ -50,16 +51,31 @@ class Sink:
         return rgb
 
 
+def expected_packet(t):
+    """Reconstruct the synthetic wire independently, outside the measured loop."""
+    text = TEST.encode('utf8')
+    y,x = np.indices((256,256),dtype=np.uint8)
+    images = [np.stack((x,y,np.full_like(x,(t+offset)%256)),axis=-1).tobytes() for offset in (0,101)]
+    state = struct.pack('<9f',t/1000,0,1.1,0,0,0,1,.02,-.02)
+    return sha(struct.pack('<I',len(text))+text+b''.join(images)+state)
+
+
 def audit(h,sink,tape,wall,trace,skill_present):
+    need(type(h) is int and 1<=h<=20 and N%h==0 and type(wall) is int and 0<wall<LIMIT,
+         'bad control interval or clock')
+    need(set(trace)=={'blocks','grants','camera'},'incomplete preflight trace')
     blocks = trace['blocks']
     n = N//h
     need(len(blocks)==n and len(sink.samples)==N and len(tape)==N*28 and tape==b''.join(sink.samples),
          'incomplete or mismatched synthetic delivery')
     need(sink.captured==[(t,k) for t in range(0,N,h) for k in runtime.sim.VIEWS], 'missing or redundant sample')
-    need(len({b['packet'] for b in blocks})==n,'stale synthetic packet')
+    need(all(len(row)==28 for row in sink.samples),'short synthetic write')
     grants = []
     for j,b in enumerate(blocks):
         t = j*h
+        need(set(b)=={'at','selected','applied','writer','packet','upper_ns','skill_ns'} and
+             all(type(b[k]) is int for k in ('at','upper_ns','skill_ns')) and b['packet']==expected_packet(t),
+             'incorrect synthetic input or dispatch fields')
         need(b['at']==t and b['selected']==b['applied']==sha(tape[t*28:(t+h)*28]),'proposal changed in transport')
         need(b['writer'] in ('direct','skill') and b['upper_ns']>0 and b['skill_ns']>=0 and
              (b['writer']=='skill')==(b['skill_ns']>0),'writer or waiting time mismatch')
@@ -67,16 +83,18 @@ def audit(h,sink,tape,wall,trace,skill_present):
             need(skill_present,'unexpected skill command')
             grants.append(dict(start=t,limit=t+h,end=t+h,reason='completed',returned=True,
                                remaining=N-t-h,physical_can_act=t+h<N))
-    need(trace['grants']==grants,'missing return or incorrect remaining budget')
+    need(canonical(trace['grants'])==canonical(grants),'missing return or incorrect remaining budget')
     g = len(grants)
     cam = trace['camera']
-    need(cam==dict(requests=2*(n+g),captures=2*n,hits=2*g,ns=cam['ns']) and cam['ns']>0,'bad frame accounting')
+    need(all(type(v) is int for v in cam.values()) and cam==dict(requests=2*(n+g),captures=2*n,hits=2*g,ns=cam['ns']) and cam['ns']>0,'bad frame accounting')
     upper = sum(b['upper_ns'] for b in blocks)
     skill = sum(b['skill_ns'] for b in blocks)
     need(upper+skill+cam['ns']<wall<LIMIT,'overlapping or late clocks')
     switches = sum(a['writer']=='skill' and b['writer']=='direct' for a,b in zip(blocks,blocks[1:]))
     remaining = sum(g['physical_can_act'] for g in grants)
-    grip = np.frombuffer(tape,'<f4').reshape(N,7)[:,6]
+    actions = np.frombuffer(tape,'<f4').reshape(N,7)
+    need(np.isfinite(actions).all() and np.abs(actions).max()<=1,'invalid delivered commands')
+    grip = actions[:,6]
     return dict(schema='rua-adapter-preflight-v1',synthetic=True,physical_trials=0,certified=False,
                 chunk=h,blocks=n,commands=N,upper_writes=n-g,skill_writes=g,returns=g,
                 remaining_after_return=remaining,terminal_returns=g-remaining,next_direct=switches,
@@ -97,6 +115,7 @@ def run(upper,skill,h,require_hybrid=False):
         paths['skill'] = skill
     need(all(path.is_file() and path.suffix=='.py' for path in paths.values()), 'expected local .py files')
     pins = {k:source(path) for k,path in paths.items()}
+    need(runtime.sim.VIEWS==('agentview','robot0_eye_in_hand'),'unexpected camera order')
     start = perf_counter_ns()
     with ExitStack() as stack:
         peers = {k:stack.enter_context(runtime.peer(path,pins[k],h)) for k,path in paths.items()}

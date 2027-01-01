@@ -47,6 +47,15 @@ These are requests on four work surfaces, **not** room counts or extra training 
 
 `1 ≤ H ≤ 20` 且整除 280。技能只在受委托的块上收到输入，和上层共享这一拍的观测，不另拍图。每块结束自动归还写权限。每题用新进程。自测前先读[策略实例与运行依赖](../experiments/shared/codex-403-atlas-paired-hybrid-host/README.md)。这是一套单臂连续动作协议，不直接接收全身关节目标。**仅运行可信适配器**：子进程不是恶意提交的安全沙箱。
 
+### 登记前可选：先检查接口 / Optional adapter preflight
+
+```sh
+python -B -I scripts/vla_diag_rua_preflight.py --demo --require-hybrid --text
+python -B -I scripts/vla_diag_rua_preflight.py --upper brain.py --skill motor.py --chunk 20 --require-hybrid --text
+```
+
+需 NumPy。第一行是数值哨兵，预期 4 次交还，2 次下一块直写，1 次再次委托，1 次已无预算。第二行**会运行你给的可信代码**，请使用不访问硬件、正式服务或一次性预算的测试版本。仅直控时去掉 `--skill motor.py --require-hybrid`。合成双相机和本体经过正式工作进程与权限窗，接收端只核字节、不接机器人。不能生成分数、证明实时性或替代物理回放。[解释各字段、负控与限制](../experiments/shared/codex-423-rua-adapter-preflight/README.md)。
+
 ## 3. 登记、执行、复算 / Freeze, run, score
 
 ```sh
