@@ -41,3 +41,20 @@ python -B -I -S experiments/shared/codex-467-rua-handover-effect/test467.py
 ## 复用到自有控制器 / Bring your own pair
 
 在受信端按同一请求、同一复位、同一预算分别实测两条合法后续，核前缀、每次实写与独立回放。不要根据未实际执行的选项预测救回。`scripts/vla_diag_rua_handover_effect.py` 的 `differences(raw_k, raw_alt, trace_k, trace_alt)` 接收两份逐拍实写的 280 × 7 小端 float32 字节带和 403 格式记录，分别核完整实写、每块摘要，分离字节差、数值差（正负零不算改令）和三类通道。再调用 `response(trace_k, trace_alt, rows_k, rows_alt, delta, target=2)`。`target` 为物理顺序下的对象索引，不是语言侧编号；本组前两个是参照物，第三个是被推物。`rows` 每拍有三个对象的相对 XYZ 微米和倾角毫度，再接触碰、指垫、支撑、名义四个掩码。`response` 仅适用于上述 20 拍分块、160 拍决策、280 拍的确定性比较；不直接混入 464 的 8 拍协议。胜负与可救分母仍须配具体任务的独立裁判。
+
+## handover-score
+
+统一入口只读，不接受在线模型端点。以下均在仓库根目录执行。
+
+```sh
+# 公开示例，重建清单并核验原始记录，不需要作者缓存或显卡
+python -B -I -S scripts/vla_diag_rua.py example handover --text
+# 新控制器，仅在实际评测方保存原始实写的受信机器上运行
+python -B -I -S scripts/vla_diag_rua.py handover-score --plan plans.json --pin PLAN_SHA256 --evidence triples.json --seal EVIDENCE_SHA256 --store /absolute/private/403-ledger --text --out new-card.json
+```
+
+第二条中替换路径和两个外置摘要。仅适用 403 原生 `pairs` 下的 `400-*` 参照推移，不是 `lift`、八拍 OFT 或带执行过滤器的通用导入器。要求同一组起点的两侧都在，K/L/A 三个独立登记的策略有相同的技能代码摘要，配置与实际底层权重一致性需由评测方另核。每个开始的前 160 拍由同一技能写，之后 K 继续委托 40 拍再直控；L 从 161 拍就转直控；A 当场选择并执行其中一支。上层可选动作必须事先确定。若同一支重选不能复现整条实写和动态，例如策略是随机的，这套严格配对分解不适用。
+
+- `plans.json` 是 `{"K": PLAN_K, "L": PLAN_L, "A": PLAN_A}`，每个值是完整的 403 计划对象而非路径。按这三个键组成的整体规范 JSON 在实测前由评测方外置承诺 `--pin`。`triples.json` 同样是三键对象，各值为对应的原生 `evidence`，整体另封 `--seal`；读取时不可在文件里自填摘要。摘要是按键排序、ASCII 转义、逗号和冒号无空白、无末尾换行的 JSON 的 SHA-256。
+- `--store` 是现有仓库外的评测方私有根目录，包含原始每个物理键的 `issued.spent`、`input.bddl`、`measured.json`、`trace.json`、`applied.bin` 和 `replay.spent`。只读本机文件，不要上传。新接口不发票，不重新执行，拒绝缺失、封条不符、错位、换动作或选支不一致。`--out` 不覆盖已有文件。
+- 新报告标 `submitted`，不带示例模型身份、不沿用示例成绩。`early_direct` 来自实测写者，不能证明某模型推理或调用工具的过程。`alternative` 是 K 对 L，`live` 是 K 对 A；`opportunities`、`vulnerable` 分别按 K 败 L 胜、K 胜 L 败计算，不用所有失败当作可救。报告只输出摘要、时刻与计数，不输出动作或图片。工具验证材料的一致性，不认证提交者或进程。
