@@ -40,5 +40,42 @@ class Controls(unittest.TestCase):
                 self.assertRaises(ValueError,probe.routes,self.root,self.root/'transformers')
 
 
+    def test_appended_not_prepended(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            vendor = root/'setuptools/_vendor'
+            vendor.mkdir(parents=True)
+            mods = {'setuptools':SimpleNamespace(__file__=str(root/'setuptools/__init__.py'))}
+            initial = ('p',)
+            def check(*args):
+                return probe.check_tail(initial,args,mods,root,root)
+            self.assertEqual(check('p'),[])
+            self.assertEqual(check('p',str(vendor)),['setuptools_vendor'])
+            self.assertRaises(ValueError,check,str(vendor),'p')
+            self.assertRaises(ValueError,check,'p',str(vendor),str(vendor))
+            mods.clear()
+            self.assertRaises(ValueError,check,'p',str(vendor))
+
+    def test_temporary_injection(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            extra = home/'tmp1'
+            extra.mkdir()
+            key = 'torch.distributed.nn.jit.instantiator'
+            name = '_remote_module_non_scriptable'
+            script = extra/(name+'.py')
+            script.write_bytes(b'x'*2355)
+            mods = {key:SimpleNamespace(__file__=home/'torch/distributed/nn/jit/instantiator.py',
+                                       INSTANTIATED_TEMPLATE_DIR_PATH=str(extra)),name:SimpleNamespace(__file__=script)}
+            args = ((),[str(extra)],mods,home,home)
+            self.assertRaisesRegex(ValueError,'JIT source',probe.check_tail,*args)
+            with patch.object(probe,'DERIVED',probe.hashlib.sha256(script.read_bytes()).hexdigest()):
+                self.assertEqual(probe.check_tail(*args),['torch_template'])
+                (extra/'second.py').touch()
+                self.assertRaises(ValueError,probe.check_tail,*args)
+
+
 if __name__=='__main__':
     unittest.main()

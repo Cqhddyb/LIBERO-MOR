@@ -95,6 +95,37 @@ def images(api,utils,core):
     return result
 
 
+DERIVED = '8205b16956fb264841ecd8644784a0d157f87df79b17c16825dc1163433ce5d8'
+
+
+def check_tail(initial,paths,modules,layer,home):
+    """No front insertion or overlays. Only known, byte-verified package side effects may append."""
+    need(tuple(paths[:len(initial)])==tuple(initial),'changed search order')
+    kinds = []
+    for entry in paths[len(initial):]:
+        path = Path(entry)
+        need(path.resolve(strict=True)==path and path.is_dir(),'invalid search tail')
+        if path==layer/'setuptools/_vendor':
+            need(any(name in modules and Path(modules[name].__file__)==layer/name/'__init__.py'
+                     for name in ('setuptools','pkg_resources')),'unattributed vendor path')
+            kinds.append('setuptools_vendor')
+        elif path.parent==home:
+            key = 'torch.distributed.nn.jit.instantiator'
+            need(key in modules and Path(modules[key].__file__)==layer/'torch/distributed/nn/jit/instantiator.py'
+                 and modules[key].INSTANTIATED_TEMPLATE_DIR_PATH==entry,'unattributed JIT path')
+            name = '_remote_module_non_scriptable'
+            target = path/(name+'.py')
+            need(list(path.iterdir())==[target] and target.is_file() and not target.is_symlink()
+                 and target.stat().st_nlink==1 and target.stat().st_size==2355 and
+                 hashlib.sha256(target.read_bytes()).hexdigest()==DERIVED and name in modules and
+                 Path(modules[name].__file__)==target,'unexpected JIT source')
+            kinds.append('torch_template')
+        else:
+            raise ValueError('unrecognized search tail')
+    need(len(kinds)==len(set(kinds)),'duplicate search tail')
+    return kinds
+
+
 def probe(root):
     need(sys.platform=='linux' and sys.version_info[:3]==(3,10,22) and sys.flags.isolated and sys.flags.no_site
          and sys.flags.dont_write_bytecode and sys.flags.ignore_environment,'isolated CPython required')
@@ -147,13 +178,18 @@ def probe(root):
     constants = [platform.ROBOT_PLATFORM,platform.NUM_ACTIONS_CHUNK,platform.ACTION_DIM,platform.PROPRIO_DIM,
                  platform.ACTION_PROPRIO_NORMALIZATION_TYPE.value]
     need(constants==['LIBERO',8,7,8,'bounds_q99'] and transformers.__version__==versions['fork'],'platform/fork')
-    need(not torch.cuda.is_initialized() and tuple(sys.path)==search,'runtime changed')
+    need(not torch.cuda.is_initialized(),'CUDA initialized during native imports')
+    extra = check_tail(search,sys.path,sys.modules,layer,home)
+    del sys.path[len(search):]
+    routes(repo,fork)
+    need(tuple(sys.path)==search and all(metadata.version(k)==v['version']
+         for k,v in versions['dependencies'].items()),'resolution changed after imports')
     need(sys.modules['tensorflow'].__file__=='/stub/tensorflow.py' and
          not transformers.utils.is_tf_available(),'unexpected TF execution')
     selected = ('torch','torchvision','tokenizers','timm','diffusers','huggingface-hub','numpy','pillow')
     return dict(python='3.10.22',versions={k:metadata.version(k) for k in selected},fork=transformers.__version__,
                 verified_distributions=62,checked_modules=n,platform=constants,synthetic_pil=image_hashes,
-                cutoff_calls=cutoff.call_count,cuda_initialized=False,checkpoint_loaded=False,issued=0)
+                derived_search_tail=extra,cutoff_calls=cutoff.call_count,cuda_initialized=False,checkpoint_loaded=False,issued=0)
 
 
 if __name__=='__main__':
