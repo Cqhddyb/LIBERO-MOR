@@ -1,0 +1,20 @@
+{
+  "host_python": [
+    3,
+    10,
+    6
+  ],
+  "installed": {
+    "bytes": 6838777815,
+    "files": 21712,
+    "identity": "865b36a4786ed5181622d4847b50b1121b67cbc69564ede940a35ab94aa1411a"
+  },
+  "issued": 0,
+  "receipt": "2424ebb55159d4e0a894b679ae5faad1b1315646e7f55d569ae3b7d14167dc7e",
+  "sources": {
+    "openvla-oft": 85,
+    "transformers-openvla-oft": 1669
+  },
+  "tests": 6,
+  "upstream_executed": false
+}

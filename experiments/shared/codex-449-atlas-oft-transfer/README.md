@@ -94,3 +94,16 @@ python -B -I -S "$D/binary449.py" /path/to/exact-wheelhouse /path/to/cpython-3.1
 ```
 
 [Binary receipt](binary.json) · [Verifier](binary449.py). A standard-library check distinct from the metadata resolver. Both the wheel bytes and the SHA-256 and length of **each** `RECORD` member are required (the record itself is bound by the archive). A vendored metadata file remains ordinary package data. Only the 13 identical empty, non-executable `nvidia/__init__.py` entries share a destination. Interpreter links are validated but never materialized. No package installation, `.pth` processing or policy inference occurs. The Linux tree has 21,712 unique files; the combined sorted path → size, digest and executable-bit identity is `865b36a4786ed5181622d4847b50b1121b67cbc69564ede940a35ab94aa1411a`. To check a previously staged private Linux tree, add `--installed /path/to/runtime` (regular owner-read or owner-read-execute files only). A matching inventory is **not** a native import test.
+
+### Linux: separate staging from execution
+
+The [stager](stage449.py) is standard library only. Use the system interpreter in CPU-only mode, not the downloaded one. Use private absolute paths on a trusted local filesystem. The inputs are `assets/wheels/`, the single archive under `assets/python/`, and the verified source exports at `assets/source/oft` and `assets/source/fork/transformers`. Supply an owner-only (0700) destination parent, with neither `runtime/` nor `runtime.index.json` present. Never use an active environment as the target.
+
+```bash
+umask 077
+export CUDA_VISIBLE_DEVICES=''
+/usr/bin/python3 -B -I -S "$D/test_stage449.py"
+/usr/bin/python3 -B -I -S "$D/stage449.py" "$ASSETS" "$PRIVATE_PARENT"
+```
+
+The stager uses exclusive file creation relative to directory descriptors without following symlinks. It compares the source inventories, archive receipts, path index and an independent readback. If interrupted, quarantine that output: **do not launch it or install over it**. The resulting index belongs outside Git and must match the fixed aggregate, not a self-supplied digest. Staging does not import vendor code, use the checkpoint, request a device or allocate an evaluation key.
