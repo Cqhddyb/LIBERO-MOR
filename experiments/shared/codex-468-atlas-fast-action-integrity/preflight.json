@@ -1,0 +1,93 @@
+{
+  "adapter": "21a17ceaa2b36f10feea1152e1c480a995913fe81e8f4b1d92cda23064bfb81a",
+  "authorized": false,
+  "calibration": "0c08732f1353db90159b8b4c2461e75c032007a5ef8f90fa19ca5c36dcd47023",
+  "changed": {
+    "front": [
+      "front"
+    ],
+    "language": [
+      "prefix"
+    ],
+    "position": [
+      "prefix",
+      "state"
+    ],
+    "wrist": [
+      "wrist"
+    ]
+  },
+  "image_masks": [
+    true,
+    true,
+    true
+  ],
+  "image_slots": 3,
+  "inputs": 5,
+  "models_loaded": 0,
+  "normalization": "historical z-score + extra delta",
+  "output_pairs": 6,
+  "outputs": {
+    "empty": {
+      "coefficients": 0,
+      "nonzero_grip_ticks": 10,
+      "status": "coefficient_count",
+      "ticks_clipped": 0
+    },
+    "large": {
+      "coefficients": 70,
+      "nonzero_grip_ticks": 10,
+      "status": "decoded",
+      "ticks_clipped": 10
+    },
+    "moderate": {
+      "coefficients": 70,
+      "nonzero_grip_ticks": 10,
+      "status": "decoded",
+      "ticks_clipped": 0
+    },
+    "no_header": {
+      "coefficients": null,
+      "nonzero_grip_ticks": 10,
+      "status": "missing_header",
+      "ticks_clipped": 0
+    },
+    "short": {
+      "coefficients": 1,
+      "nonzero_grip_ticks": 10,
+      "status": "coefficient_count",
+      "ticks_clipped": 0
+    },
+    "zero": {
+      "coefficients": 70,
+      "nonzero_grip_ticks": 10,
+      "status": "decoded",
+      "ticks_clipped": 0
+    }
+  },
+  "packages": {
+    "flax": "0.10.2",
+    "jax": "0.5.3",
+    "numpy": "1.26.4",
+    "orbax-checkpoint": "0.11.13",
+    "pillow": "11.2.1",
+    "scipy": "1.15.3",
+    "sentencepiece": "0.2.0",
+    "tokenizers": "0.21.1",
+    "transformers": "4.53.2"
+  },
+  "physical_trials": 0,
+  "placeholder_zero": true,
+  "policy_requests": 0,
+  "prefix_lengths": {
+    "base": 47,
+    "front": 47,
+    "language": 47,
+    "position": 47,
+    "wrist": 47
+  },
+  "schema": "atlas-fast-preflight-1",
+  "score": null,
+  "sdk_files": 68,
+  "sources": "7e9bceeba4d17c0323356aba795937a2906a0fc18d8a39ea185bc96e02aec27c"
+}

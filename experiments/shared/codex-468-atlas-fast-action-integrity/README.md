@@ -68,3 +68,17 @@ python -B -I -S experiments/shared/codex-468-atlas-fast-action-integrity/entry46
 ```
 
 [预览](entry.json)规范摘要 `be630abc9d8e3c3cd87b5ba658233a8b5e16fb051a913b0b1369baca2be66e12`。12 个先导在 410 内，不另加。六个历史模型空间共有 2,460 个候选身份，**不是 2,460 个已完成样本**。私有评测方可加 `--claims /absolute/blocked.json`，传单一 JSON 数组，含既有、已发、失败和未知键（SHA-256 小写十六进制）。本机另核既有 OFT 的 148 个占位，检查新请求、重置、物理重置与回放键在登记库中不冲突。公开脚本不含私有历史，不能验证外部存储是否完整。计数和预览不能替代服务预占、逐次输入核准、模型门禁、实时资源准入或物理执行。`authorized=false`、`gate_passed=false`、`score=null`。
+
+## 完整 OpenPI 变换核查（无模型）
+
+[程序](preflight468.py)用[固定介质及包版本](preflight_files.json)导入 OpenPI，按历史适配器的 **z-score + extra delta** 组合输入输出。不是切换到默认分位数，也不是加载模型。仅需[源清单](sources.json)中的 OpenPI、PaliGemma 词表、FAST 五个文件和一份归一化参数；不需要任务集、检查点参数或 GPU。审查固定源和依赖、核对清单后，在可信隔离离线环境、仓库根目录执行：
+
+```sh
+# norm-only-root 只放 assets/physical-intelligence/libero/norm_stats.json
+CUDA_VISIBLE_DEVICES='' JAX_PLATFORMS=cpu JAX_ENABLE_X64=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  python -B -I experiments/shared/codex-468-atlas-fast-action-integrity/preflight468.py \
+  --source /absolute/openpi --norm-only-root /absolute/norm \
+  --pal /absolute/paligemma_tokenizer.model --codec /absolute/codec
+```
+
+[结果](preflight.json)：5 份人工输入均有 47 个有效前缀词元。前视、腕视只改变相应图像；换文本只改变词元前缀；移动本体 X 同时改变连续状态和前缀。占位的第三路全零、对应掩码为真，这是该配置的约定。对六组人工输出，未加观察的变换与带观察的变换在各自一次解码后相同；再用 JSON 中的均值与标准差、float32 状态往返及只对前六通道的回加逐位复核。三种回退都得到十拍非零夹爪，和有效全零归一化输出一样；大幅值控制十拍均发生裁剪。这里不含策略采样，不估计任一事件在真实模型上的发生率。
