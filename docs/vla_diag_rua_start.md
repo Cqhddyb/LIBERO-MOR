@@ -113,6 +113,8 @@ python -B -I scripts/vla_diag_rua_native_window.py --upper brain.py --direct-wid
 
 **异长提举实测**用[独立 `freeze / preflight / run / score` 入口](../experiments/shared/codex-450-rua-mixed-transport/README.md)。例如上层一次发 10 拍、技能发 12 拍，先委托 144 拍、直写 20 拍再委托：最终只执行技能提案的前 8 拍，剩余 4 拍不计分。按实际物理偏移而非调用次数定位交还、带载接手和十拍内失持；复用原资格与永久库，不能借换块长重测旧键。
 
+[三路精度对照](../experiments/shared/codex-450-rua-mixed-transport/README.md)用 `python -B -I -S experiments/shared/codex-450-rua-mixed-transport/read450.py` 核对。看到高分先查[原技能示教是否与评测题重叠](../experiments/shared/codex-451-rua-demonstration-scope/README.md)：`python -B -I -S scripts/vla_diag_rua_lift_scope.py example`。两个命令都只读，前者不测试新控制器，后者不推断模型预训练数据。
+
 **把原生 VLA 接成技能时**，先核对前视和腕视的行序、本体类型及夹爪约定。[转换示例与已录原生数据检验](../experiments/shared/codex-448-rua-native-interop/README.md)只适用于 Atlas RUA 顶行在前、原生 LIBERO 线格式底行在前这两种约定。若输入已是原生方向，不要再翻一次。
 
 ### 先测等待期间的控制权 / Test the live clock without a robot
