@@ -62,6 +62,15 @@ python -B -I scripts/vla_diag_rua_preflight.py --upper brain.py --skill motor.py
 
 需 NumPy。第一行是数值哨兵，预期 4 次交还，2 次下一块直写，1 次再次委托，1 次已无预算。第二行**会运行你给的可信代码**，请使用不访问硬件、正式服务或一次性预算的测试版本。仅直控时去掉 `--skill motor.py --require-hybrid`。合成双相机和本体经过正式工作进程与权限窗，接收端只核字节、不接机器人。不能生成分数、证明实时性或替代物理回放。[解释各字段、负控与限制](../experiments/shared/codex-423-rua-adapter-preflight/README.md)。
 
+### 先测等待期间的控制权 / Test the live clock without a robot
+
+```sh
+python -B -I scripts/vla_diag_rua_stream_clock.py --demo
+python -B -I scripts/vla_diag_rua_stream_clock.py --upper brain-test.py --skill motor-test.py --chunk 20
+```
+
+只用可信人工测试适配器。与上一项锁步检查不同，这里每 50 ms 接收一条命令，工作端未准备好时按上拍夹爪保持，**仍扣一拍**。对照 `holds`、`while_pending`、`next_tick`、`truncated`，检查交还后是谁先实际写入。只接无设备字节接收器，不是物理评分。[时间线、核验和停止条件](../experiments/shared/codex-428-rua-stream-clock/README.md)。
+
 ## 3. 登记、执行、复算 / Freeze, run, score
 
 ```sh
