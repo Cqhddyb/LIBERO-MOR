@@ -12,6 +12,8 @@ python -B -I -S scripts/vla_diag_rua.py example live --text
 
 `example live` 只读复算[8B 在环接管](../experiments/shared/codex-413-rua-live-takeover/README.md)。32 局各有一次真实受限进度判断；正常严格 16/16，受阻严格 15/16，**可救的 15 条救回 15 条**，正常改坏 0/16。288 次技能交还后只有 32 次下一块由上层写入，其中 16 次是提前接管。位置读数本身就足以分开两种情况，不是视觉理解证明。`live` 不能用来 `freeze` 或 `run`；它是锁步现场数据的离线审计，也不是部署实时成绩。
 
+**为什么还要测正常时会不会误接管？** [同一批决策点的传感器对照](../experiments/shared/codex-415-rua-live-sensor-controls/README.md)中，三图遮灰仍判对 32/32；图像不变但换成另一条件的读数，32/32 都跟随了错误数字。缺读数时一律重推：按实测后续查表，能救回 15/15，也会改坏 16/16。这里新增的是 96 次模型判断，不是新执行的机器人轨迹。
+
 ## 1. 选择问题 / Choose one panel
 
 | 面板 | 同一复位下改变什么？ | 可评测规模 | 示例组 |
