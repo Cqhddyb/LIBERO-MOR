@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**回答来不及执行，还是执行了也没完成？** `python -B -I -S scripts/vla_diag_rua.py example release-deadline --text`。[带载交还时限对照和自己的计时/实收核查](../experiments/shared/codex-472-rua-release-deadline/README.md)在两支上扣除相同往返时间：近支撑时 16 对均无法下发，高位时 16 对都改变了物理过程，但没有一对改变严格成败。两类都不能记作选择错误。这是固定后缀干预，不是在线速度榜。
+
 **交还之后，目标物什么时候才有反应？** [逐拍看换权、改令与任务效果](../experiments/shared/codex-467-rua-handover-effect/README.md)。在既有 8B 在环实验中，执行端半增益时 160 次技能交还全部正常，16 个可救机会却都没有提前接管。单看交还率会漏掉这一点。运行 `python -B -I -S scripts/vla_diag_rua.py example handover --text` 查看完整诊断；已有本地三支执行记录可用 [handover-score](../experiments/shared/codex-467-rua-handover-effect/README.md#handover-score)。
 
 **只看终态，会错过哪一步？** `python -B -I -S scripts/vla_diag_rua.py example lift --text`。任意合格 `lift` 提交通过原 `score` 入口自动附带[目标夹持、悬停、降回与归位过程卡](../experiments/shared/codex-471-rua-lift-progress/README.md)，分开显示全体成功率和逐关条件通过率。省略 `--text` 取得 `progress.rows`；原 `--out` 报告不变。

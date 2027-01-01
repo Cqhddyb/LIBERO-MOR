@@ -423,6 +423,14 @@ def release_text(card):
     return '\n'.join(lines)
 
 
+def release_deadline_reader():
+    path = str(SHARED/'codex-472-rua-release-deadline')
+    if path not in sys.path:
+        sys.path.insert(0,path)
+    import reader472
+    return reader472
+
+
 def block_time_reader():
     need(not sys.flags.no_site, 'block-time uses NumPy: run with -B -I, not -S')
     path = str(SHARED/'codex-470-rua-block-time-fidelity')
@@ -433,6 +441,8 @@ def block_time_reader():
 
 
 def text_card(card):
+    if card['panel']=='release-deadline':
+        return release_deadline_reader().text_card(card)
     if card['panel']=='block-time':
         return block_time_reader().text_card(card)
     if card['panel']=='origin':
@@ -523,7 +533,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time','release-deadline'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -574,6 +584,13 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='release-deadline':
+        need(a.pairs_zip is None,'release-deadline uses registered 443 controls only')
+        answer = release_deadline_reader().example()
+        need(digest(answer)=='9125c342b9867a56ee0857cfef3d724269eea7c066153e3396af916efedd0ebf',
+             'release deadline summary differs from the release')
+        if a.out:
+            save(a.out,answer)
     elif a.cmd=='example' and a.panel=='block-time':
         need(a.pairs_zip is None,'block-time uses the registered 438 lift records only')
         reader = block_time_reader()
