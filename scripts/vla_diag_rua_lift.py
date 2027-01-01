@@ -16,7 +16,7 @@ from vla_diag_pair_host import pairs, sha
 
 VERSION = 'atlas-lift-return-osc-v1'
 PILOT = '7b4853e916b3e13fd1a5ef2d9c800255ead30b1c30871cb9cdb05f2400163dda'
-REST = None  # No admission until the complete qualification batch has been independently verified.
+REST = '44b0dd73db9f1fb2596939d8bd20692c748fd798a84b4c4b0b3f7144ea34cbf5'
 
 
 def catalog():
