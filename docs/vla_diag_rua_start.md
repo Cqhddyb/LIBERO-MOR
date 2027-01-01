@@ -51,6 +51,13 @@ python -B -I -S experiments/shared/codex-439-rua-loaded-handback/handback439.py 
 
 第二行只读已封工程对照。先看 `returned → next_direct → loaded_takeovers`：两条含技能路径合计 120 次交还，8 次下一拍直控，实际带载 0 次。此时“交还后掉物率”没有分母，不能填成 0%。不要用交还次数代替任务成功，也不要把本面板合并到旧表。
 
+**接手后还要看多久？** [已知带载对照](../experiments/shared/codex-441-rua-grip-fallback/README.md)中，两路的第一拍都保持夹持，但误开夹爪组在接手后的第 3 或第 5 拍才失持。[半秒诊断卡](../experiments/shared/codex-442-rua-load-window/README.md)把延迟失持、正常回到支撑、再委托、预算不足与没有机会分开。已有上面宿主的批次，直接用第二条：
+
+```sh
+python -B -I -S scripts/vla_diag_rua_load_window.py --example
+python -B -I -S scripts/vla_diag_rua_load_window.py --batch new.json PIN PRIVATE/batch-PIN/evidence.json SEAL --out windows.json
+```
+
 ## 2. 接策略 / Implement the policy
 
 用同一套 `Policy` 文件。没有参数的构造函数、`reset(self)`、`predict(self, obs)`。一次直接给出一个动作块或将该块交给技能。只需直控时不指定 `--skill`。Do not import the simulator or read the evaluator's files. Only the current instruction, two camera frames and three proprioception fields are visible.
