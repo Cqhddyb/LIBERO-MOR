@@ -424,6 +424,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'answer-credit': ('codex-474-rua-answer-credit', 'lookup474',
+                      '5f0128d8e94cb1c3ed641d0dc159329b0877db804c97b9c0fa328dc0539c6957'),
     'release-deadline': ('codex-472-rua-release-deadline', 'reader472',
                          '9125c342b9867a56ee0857cfef3d724269eea7c066153e3396af916efedd0ebf'),
     'expiring-authority': ('codex-473-rua-expiring-authority', 'reader473',

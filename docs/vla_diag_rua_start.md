@@ -1,5 +1,7 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**总分一样，上层到底帮了忙还是添了乱？** `python -B -I -S scripts/vla_diag_rua.py example answer-credit --text`。[2B、8B 贡献卡与第三方答卷入口](../experiments/shared/codex-474-rua-answer-credit/README.md)。在停表且后备保持上一拍夹爪的对照中，8B 和沉默都通过 32/64 个问法格，实际却一边救回 32 格，另一边损害 32 格。64 格来自 16 条指令的重复测量，不是 64 次新增执行。查表没有精确对应的物理证据时不补分。
+
 **成功是谁的贡献？** `python -B -I -S scripts/vla_diag_rua.py example expiring-authority --text`。[让上层保持沉默，再逐题比较](../experiments/shared/codex-473-rua-expiring-authority/README.md)。固定示教继续执行时，原往返下 32/32 个决策点对应的任务都严格通过，但上层 0/32 赶上授权窗口。分别列出可接管、实际改令、物理变化、相对沉默救回或损害。另见[两套答卷和真实时钟](../experiments/shared/codex-474-rua-answer-credit/README.md)。
 
 **回答来不及执行，还是执行了也没完成？** `python -B -I -S scripts/vla_diag_rua.py example release-deadline --text`。[带载交还时限对照和自己的计时/实收核查](../experiments/shared/codex-472-rua-release-deadline/README.md)在两支上扣除相同往返时间：近支撑时 16 对均无法下发，高位时 16 对都改变了物理过程，但没有一对改变严格成败。两类都不能记作选择错误。这是固定后缀干预，不是在线速度榜。
