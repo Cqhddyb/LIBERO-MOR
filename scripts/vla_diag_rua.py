@@ -420,7 +420,18 @@ def release_text(card):
     return '\n'.join(lines)
 
 
+def block_time_reader():
+    need(not sys.flags.no_site, 'block-time uses NumPy: run with -B -I, not -S')
+    path = str(SHARED/'codex-470-rua-block-time-fidelity')
+    if path not in sys.path:
+        sys.path.insert(0,path)
+    import reader470
+    return reader470
+
+
 def text_card(card):
+    if card['panel']=='block-time':
+        return block_time_reader().text_card(card)
     if card['panel']=='origin':
         import vla_diag_rua_action_origin as origin
         return origin.text_card(card)
@@ -504,7 +515,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin'),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time'),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -555,6 +566,14 @@ def main(argv=None):
         answer = live_example(a.pairs_zip,a.out)
     elif a.cmd=='example' and a.panel=='sensors':
         answer = sensor_example(a.pairs_zip,a.out)
+    elif a.cmd=='example' and a.panel=='block-time':
+        need(a.pairs_zip is None,'block-time uses the registered 438 lift records only')
+        reader = block_time_reader()
+        answer = reader.example()
+        need(digest(answer)=='04e3f54495361466c56dacd1aa68f33cb20e49ee3a29bd81e9b3d5142b60ec0b',
+             'block-time regrade differs from the release')
+        if a.out:
+            save(a.out,answer)
     elif a.cmd=='example' and a.panel=='fidelity':
         need(a.pairs_zip is None,'fidelity uses the native 236 catalog, not the 402 pairs zip')
         answer,evidence = fidelity_reader().example()
