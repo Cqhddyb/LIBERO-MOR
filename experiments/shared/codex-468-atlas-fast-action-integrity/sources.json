@@ -1,0 +1,120 @@
+{
+  "checkpoint": "gs://openpi-assets/checkpoints/pi0_fast_libero",
+  "fast": {
+    "processing_action_tokenizer.py": "6f021ca1f4c1b194ab6fa399d80baf3d642eadb17efb8f73301e4ac401522c20",
+    "processor_config.json": "f40cfbb1020858fe1d48c0f946b0c1315a90d6e84aa82710036f24f4c167706a",
+    "special_tokens_map.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "tokenizer.json": "6507dd709287fd018882120c0071787f1f62bad9f180f1e8c5235bda1b71fa78",
+    "tokenizer_config.json": "b4030e2a13a0dea22e99d54c086fb320c71e66ad034ac4eba4301a0a27d5e5cd"
+  },
+  "fast_repo": "physical-intelligence/fast",
+  "fast_revision": "ec4d7aa71691cac0b8bed6942be45684db2110f4",
+  "objects": [
+    {
+      "crc32c": "3f9qzw==",
+      "generation": "1748456809464792",
+      "md5": "L2Ad9ZXQvpnr6JwAYQpbfw==",
+      "path": "assets/physical-intelligence/libero/norm_stats.json",
+      "sha256": "4ece6c43f425c3769b85819a7a4bb025d214dc263a13a6dbeb02cd36dc2cee5e",
+      "size": 1964
+    },
+    {
+      "crc32c": "t97Gow==",
+      "generation": "1748456821095292",
+      "md5": "48957HqpaUyA4zX3wes0pQ==",
+      "path": "params/_METADATA",
+      "sha256": "862056bfecfe1164b1248c102654e12cb2f8404f37923fcda578e8e93864ed5f",
+      "size": 14869
+    },
+    {
+      "crc32c": "qvD4wg==",
+      "generation": "1748456806579040",
+      "md5": "eV1UF2QEHlahCIRXwamTWg==",
+      "path": "params/_sharding",
+      "size": 9765
+    },
+    {
+      "crc32c": "SGdLxw==",
+      "generation": "1748456806999109",
+      "md5": "AmaCDIsCmqBkEJbVTwZ3mg==",
+      "path": "params/d/f70eac857b610a2c116400cfedfa588c",
+      "size": 2332
+    },
+    {
+      "crc32c": "SGdLxw==",
+      "generation": "1748456808226816",
+      "md5": "o0I5BBbTYVLSrr2TI5XuBA==",
+      "path": "params/manifest.ocdbt",
+      "sha256": "ad3c9e229aa130f854f99ac07e4277f28f5c9d9cd585ad6b75e9e6aa8e1a7e85",
+      "size": 118
+    },
+    {
+      "crc32c": "YhboYQ==",
+      "generation": "1748456861813252",
+      "md5": "eC9Br9g6MSLR8hSHCZ9AbQ==",
+      "path": "params/ocdbt.process_0/d/9276759a8aafcfc5545bb4649225697b",
+      "size": 1920413692
+    },
+    {
+      "crc32c": "HsURXQ==",
+      "generation": "1748456841631632",
+      "md5": "fTvhtO3OGIaKE8CH2bD3XQ==",
+      "path": "params/ocdbt.process_0/d/a46b8c37d2c760bfd69712581a5eeee5",
+      "size": 1120148884
+    },
+    {
+      "crc32c": "k+7koQ==",
+      "generation": "1748456880843297",
+      "md5": "6KI8OaA6yNhkspKANpLSgA==",
+      "path": "params/ocdbt.process_0/d/a93187d9f18cfd87b5f56f11aabe9926",
+      "size": 2729929080
+    },
+    {
+      "crc32c": "SGdLxw==",
+      "generation": "1748456806675670",
+      "md5": "a5h1sI5a53tFF3yrVar/jQ==",
+      "path": "params/ocdbt.process_0/d/d3c89481ee40e6f0a836ae8379ab0b57",
+      "size": 217
+    },
+    {
+      "crc32c": "4tED4w==",
+      "generation": "1748456807780836",
+      "md5": "ctmf25c3vHns4bhyh/NfqQ==",
+      "path": "params/ocdbt.process_0/d/d8f1ef73f8da406e533a023c732403ec",
+      "size": 5350
+    },
+    {
+      "crc32c": "jkojfg==",
+      "generation": "1748456883656224",
+      "md5": "YhQaeSnPeY3RvH9sLgyHXA==",
+      "path": "params/ocdbt.process_0/d/db082b3905a209cab65911b2f7414c02",
+      "size": 2588606522
+    },
+    {
+      "crc32c": "50hdLA==",
+      "generation": "1748456813092323",
+      "md5": "fzo/uXVKflhC6H1t4uj0SA==",
+      "path": "params/ocdbt.process_0/d/e63ea29c26c5e1fd6a659ec8df021d03",
+      "size": 250288589
+    },
+    {
+      "crc32c": "OcuFpw==",
+      "generation": "1748456872255973",
+      "md5": "ugbuPBtjAps6dTiIWLsR4Q==",
+      "path": "params/ocdbt.process_0/d/f4ccb793199c3534ef87a39ccc7fee3a",
+      "size": 2240288264
+    },
+    {
+      "crc32c": "SGdLxw==",
+      "generation": "1748456808089140",
+      "md5": "xRwyWPiNn1gST06MuB9eug==",
+      "path": "params/ocdbt.process_0/manifest.ocdbt",
+      "sha256": "d71812c52635f26414e3b02a78c637d291da4613e679315839483b54dfbe21ea",
+      "size": 321
+    }
+  ],
+  "openpi": "215abfb217dbac7d5f1273282331b9b1866c0479",
+  "openpi_python": "81dcada62feb737a37faf3d5ef13c3bf2733c6a1250e70a6139aa051ea53e106",
+  "paligemma": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+  "schema": "atlas-fast-sources-1"
+}
