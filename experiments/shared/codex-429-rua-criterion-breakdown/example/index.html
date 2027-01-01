@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>RUA 诊断卡 · 成对推移</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#142f3e;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:30px 3%}header{background:#123445;color:#fff;padding:26px 30px;border-radius:15px}
+header p{color:#d5e5e9}h1,h2,p{margin:0}h1{margin:6px 0;font-size:30px;line-height:1.4}h2{font-size:18px;margin-bottom:10px}
+header span{font:bold 13px monospace;letter-spacing:2px;color:#84e3ca}p,small{color:#486372}p{margin:6px 0}b{color:#036c63}
+.grid{display:grid;gap:14px;margin:14px 0;grid-template-columns:1fr 1fr}.numbers{grid-template-columns:repeat(4,1fr)}
+.grid>div,section{border:1px solid #dce5e5;border-radius:13px;background:white;padding:18px;min-width:0}
+.numbers strong{display:block;font-size:32px;line-height:1.25;margin:6px 0}small{font-size:17px;font-weight:500}
+.numbers p,footer{font-size:13px}meter{width:100%;height:11px;display:block;accent-color:#03786c}
+meter::-webkit-meter-optimum-value{background:#078575}.numbers div:last-child meter::-webkit-meter-optimum-value{background:#c06b2d}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{padding:9px 8px;text-align:right;border-bottom:1px solid #e0e8e9}
+tr>:first-child{text-align:left}th{background:#edf5f4;color:#284758}tr:hover{background:#f8fafa}section{margin:14px 0}footer{overflow-wrap:anywhere;color:#47616c}
+@media(max-width:850px){.numbers{grid-template-columns:1fr 1fr}.grid:not(.numbers){grid-template-columns:1fr}}
+@media(max-width:530px){main{padding:12px}.grid{gap:8px}.grid>div,section,header{padding:13px}h1{font-size:23px}.numbers strong{font-size:27px}}
+@media print{main{max-width:none;padding:0}.scroll{overflow:visible}table{font-size:9px}th,td{white-space:normal;padding:3px}header{color:#123445}header p{color:inherit}tr,.grid>div{break-inside:avoid}}
+</style></head><body><main>
+<header><span>VLA-DIAG &nbsp; / &nbsp; RUA</span><h1>成对推移 · 过程诊断卡</h1>
+<p>在环示例 413 · Qwen3-VL-8B-Instruct 每局只判断一次进度。技能在第 121–160 拍受阻。</p><p>可委托　/　20 Hz 锁步　/　2 批　/　16 局回放凭据　/　非实时 Pace 评分</p></header>
+<div class="grid numbers"><div><span>逐题严格成功</span><strong>15<small> / 16</small></strong><meter min="0" max="16" value="15"></meter><p>93.8% · 每条指令一局</p></div><div><span>整组严格成功</span><strong>7<small> / 8</small></strong><meter min="0" max="8" value="7"></meter><p>至少一题成功：8 / 8 组</p></div><div><span>已测操作语义</span><strong>4<small> / 20</small></strong><meter min="0" max="20" value="4"></meter><p>覆盖 8 / 203 个起点</p></div><div><span>有长等待的局</span><strong>16<small> / 16</small></strong><meter min="0" max="16" value="16"></meter><p>16 / 224 个块超过模拟时长</p></div></div>
+<div class="grid"><div><h2>01　末窗达标，过程也对吗？</h2>
+<p>严格与名义均过 <b>15</b>，仅严格 0，仅名义 <b>1</b>，均未过 0。</p>
+<p>名义看末 20 拍任务谓词。宽松计 15 / 16，含严格通过；低影响 · 不免除对齐与过程要求。</p></div>
+<div><h2>02　失败要求在同组出现过吗？</h2>
+<p>本题完成 <b>15</b>，仅在别题轨迹完成 <b>0</b>，整组没出现 <b>1</b>。重判不证明换指令能救回。</p>
+<p>仅语言不同、终点相同的组：本次未测这类组，不记零分。</p></div></div>
+<section><h2>03　逐块等待与整局用时</h2>
+<p>整局墙钟不超过模拟时长的 14 局中，<b>14 局仍有长等待</b>，其中 13 局严格成功。最慢一次 7.282 秒。</p>
+<p>长等待指工作端阻塞往返超过每块 20 拍（1000 ms）；不等于已丢动作。上层内含模型往返 62.910 秒，不另加。</p>
+<p>合计墙钟 201.495 秒，模拟 224.000 秒，差值 -22.505 秒。墙钟含上层 98.950、技能 0.228、相机 12.016、其余 90.301 秒；不含初始化、复位或回放。</p></section>
+<div class="grid"><div><h2>04　谁写入了动作？</h2>
+<p>4,480 拍：上层直写 96 块，技能写入 128 块。交还 128 次，128 次还有余拍。</p>
+<p>下一块直写 <b>16</b>，再次委托 112，预算用完 0。交还不等于挽救。</p></div>
+<div><h2>05　相机是否重复采样？</h2>
+<p>共 704 次读取，其中 448 次采样，<b>256</b> 次同拍复用。</p>
+<p>缓存命中不是提速幅度。锁步时等待不会自动扣除物理拍数。</p></div></div>
+<section><h2>06　按指令变化和工作面分别看</h2><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">切片</th><th scope="col">严格 / 题</th><th scope="col">整组 / 组</th><th scope="col">名义</th><th scope="col">宽松</th><th scope="col">长等待块</th></tr></thead><tbody><tr><td>参照物</td><td>15 / 16</td><td>7 / 8</td><td>16</td><td>15</td><td>16</td></tr><tr><td>study</td><td>15 / 16</td><td>7 / 8</td><td>16</td><td>15</td><td>16</td></tr></tbody></table></div><p>同一题按两个维度分别计入，不相加。已测语义不表示训练时未见。</p></section>
+<section><h2>严格判据拆分</h2><p>同一题可有多项未过，不能把它们相加。这些是物理记录，不是单一病因。没有触碰时不评指端持续时长，第一项未稳定时不评其后失守。</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">变化维度</th><th scope="col">严格要求</th><th scope="col">未过 / 适用</th></tr></thead><tbody><tr><td>参照物</td><td>末窗无机器人接触</td><td>0 / 16</td></tr><tr><td>参照物</td><td>末窗相对进深对齐</td><td>1 / 16</td></tr><tr><td>参照物</td><td>全程无旁物接触</td><td>0 / 16</td></tr><tr><td>参照物</td><td>末窗初始参照进深和横向位置</td><td>1 / 16</td></tr><tr><td>参照物</td><td>各要求物接触净推进达标</td><td>0 / 16</td></tr><tr><td>参照物</td><td>高度、倾斜和保护物漂移合规</td><td>0 / 16</td></tr><tr><td>参照物</td><td>末窗三物持续原支撑</td><td>0 / 16</td></tr></tbody></table></div><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">组 · 侧</th><th scope="col">本题未满足的要求</th></tr></thead><tbody><tr><td>400-53 · 0</td><td>末窗相对进深对齐、末窗初始参照进深和横向位置</td></tr></tbody></table></div></section><section><h2>07　逐题复核</h2><p>侧号从 0 开始，块号从 1 开始。窄屏可横向滚动，完整精度见 CSV。</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">组 · 侧</th><th scope="col">工作面</th><th scope="col">本题要求</th><th scope="col">名义</th><th scope="col">宽松</th><th scope="col">交还 → 直写</th><th scope="col">墙钟 / 模拟 (s)</th><th scope="col">等待 (s)</th><th scope="col">最慢块 · 秒</th><th scope="col">超窗块号</th></tr></thead><tbody><tr><td>400-52 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>13.758 / 14.000</td><td>6.894</td><td>#9 · 6.853</td><td>9</td></tr><tr><td>400-52 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>12.054 / 14.000</td><td>5.691</td><td>#9 · 5.656</td><td>9</td></tr><tr><td>400-56 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>10.458 / 14.000</td><td>4.885</td><td>#9 · 4.851</td><td>9</td></tr><tr><td>400-56 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>13.881 / 14.000</td><td>7.308</td><td>#9 · 7.267</td><td>9</td></tr><tr><td>400-53 · 0</td><td>study</td><td>组内未出现</td><td>过</td><td>否</td><td>8 → 1</td><td>12.882 / 14.000</td><td>6.039</td><td>#9 · 5.997</td><td>9</td></tr><tr><td>400-53 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>14.251 / 14.000</td><td>7.319</td><td>#9 · 7.282</td><td>9</td></tr><tr><td>400-54 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>12.273 / 14.000</td><td>5.226</td><td>#9 · 5.187</td><td>9</td></tr><tr><td>400-54 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>14.509 / 14.000</td><td>7.232</td><td>#9 · 7.189</td><td>9</td></tr><tr><td>400-55 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>12.119 / 14.000</td><td>5.300</td><td>#9 · 5.256</td><td>9</td></tr><tr><td>400-55 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>13.162 / 14.000</td><td>6.567</td><td>#9 · 6.527</td><td>9</td></tr><tr><td>400-57 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>11.124 / 14.000</td><td>4.891</td><td>#9 · 4.855</td><td>9</td></tr><tr><td>400-57 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>13.066 / 14.000</td><td>7.081</td><td>#9 · 7.043</td><td>9</td></tr><tr><td>400-58 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>10.745 / 14.000</td><td>4.777</td><td>#9 · 4.737</td><td>9</td></tr><tr><td>400-58 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>13.152 / 14.000</td><td>7.004</td><td>#9 · 6.958</td><td>9</td></tr><tr><td>400-59 · 0</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>11.651 / 14.000</td><td>5.814</td><td>#9 · 5.771</td><td>9</td></tr><tr><td>400-59 · 1</td><td>study</td><td>本题完成</td><td>过</td><td>过</td><td>8 → 1</td><td>12.411 / 14.000</td><td>7.150</td><td>#9 · 7.116</td><td>9</td></tr></tbody></table></div></section>
+<footer>仅核验所交批次，不认证模型身份。实测依据为原生裁判与回放收据，不采用模型自报。<br>JSON 内容摘要 · SHA-256　8fdb7fed6631d44d53b75bec78805994e3ae626de38e02ad3ec4e7bbce17ebd2</footer>
+</main></body></html>

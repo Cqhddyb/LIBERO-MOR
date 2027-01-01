@@ -12,6 +12,7 @@ import vla_diag_atlas_process_coverage as atlas
 import vla_diag_rua as rua
 import vla_diag_rua_block_wait as waits
 import vla_diag_rua_cross_judge as cross
+import vla_diag_rua_criteria as process
 from vla_diag_pair_host import SHARED, canonical, digest, need, read
 
 WAIT_CARD = '3024c8d5e4cf6f4299d58ec66d89147d0dfb2fd748ec803ac084f029361ac4cf'
@@ -25,7 +26,7 @@ def read_batch(plan, pin, evidence, seal):
     return read(Path(plan)), pin, doc, seal
 
 
-def example(archive=None):
+def example(archive=None,*,explain=False):
     """The live binding is private to the shipped example, never inferred from a submitted wait."""
     sys.path.insert(0, str(waits.LIVE))
     import live413
@@ -42,7 +43,7 @@ def example(archive=None):
     need(digest(live413.summarize(original)) == rua.LIVE_REPORT, 'source 413 has changed')
     ref = read(SHARED/'codex-424-rua-block-wait/card.json')
     need(digest(ref) == WAIT_CARD, 'source 424 has changed')
-    return assemble(data[0],batches,(calls,ref['panels']['stall']))
+    return assemble(data[0],batches,(calls,ref['panels']['stall']),explain=explain)
 
 
 def counts(rows):
@@ -69,7 +70,7 @@ def classify(r, grade, completed, mode, batch, trace, timing):
                 ticks=timing['sim_ns']//waits.TICK,**timing)
 
 
-def assemble(cat, batches, live=None):
+def assemble(cat, batches, live=None, *, explain=False):
     need(batches,'no submissions')
     panel = rua.route(*batches[0][:2])
     actor = batches[0][0]['actor']
@@ -77,6 +78,7 @@ def assemble(cat, batches, live=None):
     mode = 'inclusive' if contact else 'low_impact'
     published = atlas.expand(panel,cat)
     index = {r['request']:r for r in published}
+    resets = {s['id']:s['screen']['start'] for s in cat['starts']}
     combined, blocks, rows, sources = [], [], [], []
     used, transport, check = set(), Counter(), Counter()
     calls = live[0] if live else [None]*len(batches)
@@ -97,12 +99,16 @@ def assemble(cat, batches, live=None):
         c = base['outcomes']
         check.update(strict=c['strict'],relaxed=c[mode],all_in_group=c['all_in_group'][0],groups=c['all_in_group'][1])
         native = result['rows'] if contact else result['report']['rows']
-        for t, row, trace in zip(timed['rows'],native,ev['traces'],strict=True):
+        records = ev['records'] if contact else ev['ledger']['records']
+        for t, row, trace, rec in zip(timed['rows'],native,ev['traces'],records,strict=True):
             item = index[t['request']]
             axis = 'contacts' if contact else item['axis']
             completed = rejudged['groups'][axis][item['start']]
             grade = row['grade'] if contact else row['assigned']
-            rows.append(classify(item,grade,completed,mode,i,trace,t))
+            detail = classify(item,grade,completed,mode,i,trace,t)
+            if explain:
+                detail['criteria'] = process.criteria(item,resets[item['start']],rec,grade)
+            rows.append(detail)
     axes = cross.combine(combined)['axes']
     time = waits.combine(blocks)
     if live:
@@ -125,12 +131,15 @@ def assemble(cat, batches, live=None):
     def split(key):
         return {name:counts([r for r in rows if r[key]==name]) for name in sorted({r[key] for r in rows})}
     kind = 'live413_stall' if live else 'transport_fixture' if actor['upper']==rua.PROBE else 'submitted'
-    return dict(schema='atlas-rua-report-v1',panel=panel,actor=digest(actor),source=kind,batches=sources,
+    card = dict(schema='atlas-rua-report-v1',panel=panel,actor=digest(actor),source=kind,batches=sources,
                 catalog=digest(cat),clock='lockstep',certified=False,pace_score=None,new_executions=0,
                 hybrid=actor['skill'] is not None,chunk=actor['chunk'],relaxed_rule=mode,
                 available=atlas.coverage(published),submitted=measured,summary=summary,goal=goals,
                 strict_vs_nominal=matrix,by_axis=split('axis'),by_surface=split('surface'),transport=dict(transport),
                 timing=time['totals'],rows=rows)
+    if explain:
+        card.update(schema='atlas-rua-report-v2',criterion_breakdown=process.summarize(rows))
+    return card
 
 
 def request_csv(card):
@@ -139,12 +148,18 @@ def request_csv(card):
         data = {k:v for k,v in row.items() if k not in ('model','arbitrary_allocation_bounds','over_blocks')}
         data.update(over_blocks=';'.join(map(str,row['over_blocks'])),
                     measured_model_ns=row['model']['inside_upper_ns'] if row['model'] else None)
+        if 'criteria' in row:
+            flags = data.pop('criteria')
+            data['failed_checks'] = ';'.join(process.failures(flags))
+            data['not_applicable'] = ';'.join(sorted(k for k,v in flags.items() if v is None))
         return data
     rows = list(map(flatten,card['rows']))
     fields = ('group,side,batch,axis,surface,meaning,nominal20,relaxed,completed,goal,returned,actionable,'
               'redelegated,exhausted,reads,hits,ticks,request,strict,wall_ns,sim_ns,wait_ns,camera_ns,other_ns,'
               'upper_ns,skill_ns,block_span_ns,blocks,over_count,first_over,peak_block,peak_wait_ns,excess_ns,'
               'switches,over_at_switch,over_when_delegated,over_at_other_direct,over_blocks,measured_model_ns')
+    if 'criterion_breakdown' in card:
+        fields += ',failed_checks,not_applicable'
     need(all(set(row)==set(fields.split(',')) for row in rows),'unexpected CSV fields')
     writer = csv.DictWriter(out,fieldnames=fields.split(','),lineterminator='\n')
     writer.writeheader()
@@ -156,6 +171,22 @@ def table(head, rows):
     titles = ''.join('<th scope="col">'+escape(h)+'</th>' for h in head)
     body = ''.join('<tr>'+''.join('<td>'+escape(str(v))+'</td>' for v in line)+'</tr>' for line in rows)
     return f'<div class="scroll" tabindex="0"><table><thead><tr>{titles}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def explain_html(card):
+    if 'criterion_breakdown' not in card:
+        return ''
+    by = []
+    for axis,summary in card['criterion_breakdown'].items():
+        for k,v in summary['by_criterion'].items():
+            count = f"{v['failed']} / {v['applicable']}" if v['applicable'] else '不适用'
+            by.append((LABEL[axis],process.LABELS[k],count))
+    legend = table(['变化维度','严格要求','未过 / 适用'],by)
+    issues = [(f"{r['group']} · {r['side']}",'、'.join(process.LABELS[k] for k in process.failures(r['criteria'])))
+              for r in card['rows'] if not r['strict']]
+    detail = table(['组 · 侧','本题未满足的要求'],issues) if issues else '<p>全部测得的指令均严格通过。</p>'
+    return ('<section><h2>严格判据拆分</h2><p>同一题可有多项未过，不能把它们相加。这些是物理记录，不是单一病因。'
+            '没有触碰时不评指端持续时长，第一项未稳定时不评其后失守。</p>'+legend+detail+'</section>')
 
 
 def html(card):
@@ -232,7 +263,7 @@ tr>:first-child{{text-align:left}}th{{background:#edf5f4;color:#284758}}tr:hover
 <p>共 {tr['reads']:,} 次读取，其中 {tr['captures']:,} 次采样，<b>{tr['hits']:,}</b> 次同拍复用。</p>
 <p>缓存命中不是提速幅度。锁步时等待不会自动扣除物理拍数。</p></div></div>
 <section><h2>06　按指令变化和工作面分别看</h2>{cut}<p>同一题按两个维度分别计入，不相加。已测语义不表示训练时未见。</p></section>
-<section><h2>07　逐题复核</h2><p>侧号从 0 开始，块号从 1 开始。窄屏可横向滚动，完整精度见 CSV。</p>{by_request}</section>
+{explain_html(card)}<section><h2>07　逐题复核</h2><p>侧号从 0 开始，块号从 1 开始。窄屏可横向滚动，完整精度见 CSV。</p>{by_request}</section>
 <footer>仅核验所交批次，不认证模型身份。实测依据为原生裁判与回放收据，不采用模型自报。<br>JSON 内容摘要 · SHA-256　{digest(card)}</footer>
 </main></body></html>'''
 
@@ -260,16 +291,17 @@ def main():
     kind.add_argument('--example',action='store_true')
     kind.add_argument('--batch',action='append',nargs=4,metavar=('PLAN','PIN','EVIDENCE','SEAL'))
     cli.add_argument('--pairs-zip',type=Path)
+    cli.add_argument('--explain',action='store_true',help='include overlapping strict criteria and applicability')
     output = cli.add_mutually_exclusive_group(required=True)
     output.add_argument('--out',type=Path)
     output.add_argument('--verify',type=Path)
     args = cli.parse_args()
     if args.example:
-        card = example(args.pairs_zip)
+        card = example(args.pairs_zip,explain=args.explain)
     else:
         batches = [read_batch(*pack) for pack in args.batch]
         cat = rua.catalog(rua.route(*batches[0][:2]),args.pairs_zip)
-        card = assemble(cat,batches)
+        card = assemble(cat,batches,explain=args.explain)
     publish(card,args.out or args.verify,args.verify is not None)
     print('Verified' if args.verify else 'Created',card['panel'],card['source'],canonical(card['summary']))
     print('Card SHA-256:',digest(card))
