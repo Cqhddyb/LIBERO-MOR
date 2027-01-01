@@ -1,0 +1,27 @@
+{
+  "checked_files": 12,
+  "classes": {
+    "OpenVLAConfig": "configuration_prismatic.py",
+    "OpenVLAForActionPrediction": "modeling_prismatic.py",
+    "PrismaticProcessor": "processing_prismatic.py"
+  },
+  "cpu_imports": "14b33265ba9394e89272d82a564a75a66cc2274fd8208d4e8aa8e3d131fba99c",
+  "cuda_initialized": false,
+  "image_shape": [
+    1,
+    12,
+    224,
+    224
+  ],
+  "issued": 0,
+  "model_instantiated": false,
+  "normalized_state_dims": 8,
+  "stats_key": "libero_object_no_noops",
+  "tensor_sha256": "19e3fa27c3aca7fd0d840ba4164978c1fd66e991d4bfd2f307816f2937d9a056",
+  "token_sha256": "83b54afc9411d898bbd24ab7f676ccd826ec18827cf360148b97059cfa192e17",
+  "token_shape": [
+    1,
+    17
+  ],
+  "tokenizer": "LlamaTokenizerFast"
+}
