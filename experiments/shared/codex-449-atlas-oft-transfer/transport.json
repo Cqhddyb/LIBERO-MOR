@@ -1,0 +1,16 @@
+{
+  "actual_model_calls": 0,
+  "blocks_each": 70,
+  "commands_each": 560,
+  "matched": {
+    "packets": "cb22f24289399ca89d3e36380e51f27b2dae895022e0e3eeb4f76a226db443d1",
+    "tape": "ea17bae08e540b04d81ddadd2914a0e19f5322778dbc138b8317e84c10c39a8d"
+  },
+  "roles": [
+    "direct",
+    "delegated"
+  ],
+  "score": null,
+  "simulated_ticks": 0,
+  "synthetic": true
+}
