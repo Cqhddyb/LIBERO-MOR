@@ -68,3 +68,21 @@ For another controller, a trusted organizer with access to the original RGB pack
 ```sh
 python -B -I -S scripts/vla_diag_rua.py camera-age-score --ledger ledger.json --actor ACTOR --seal SEAL --text --out checked.json
 ```
+
+## When is a correct choice impossible from the supplied observation?
+
+[Post-hoc limits](bounds.json) · [Two counters and closed physical evidence](bound481.py). The question is whether the **same input** sometimes requires **opposite actions**. For each group of identical visible inputs, count strict successes of continuing and patching separately. Keep the larger count and sum over groups. This is the best an arbitrary deterministic, memoryless lookup could do **on these exact examples**, knowing all outcomes at table construction. It is not a policy score or a generalization estimate. A group is conflicting if it contains both a continue-only and a patch-only win. A double failure cannot be repaired with better observation; a double success does not require different decisions.
+
+| Input profile | Distinct fresh → old | Conflicting groups, fresh → old | Maximum strict hits, fresh → old |
+|---|---:|---:|---:|
+| Question and instruction only | 8 → 8 | 8 → 8 | 16 → 16 |
+| Text and two front images | 32 → 16 | 0 → 16 | 32 → 16 |
+| Text and current wrist | 32 → 32 | 0 → 0 | 32 → 32 |
+| Text and all three images, as sent to 2B | 32 → 32 | 0 → 0 | 32 → 32 |
+| Mean absolute RGB difference and calibration cut, as seen by the tool | 32 → 3 | 0 → 3 | 32 → 16 |
+
+Each row refers to the same 32 decisions **per wording**. The separate counts agree across wordings; do not add them. The stale front-only packet is identical for two different amounts of lost movement, requiring opposite choices. There is no better front-only decision on this sample. The model also received a current wrist image: its packets did **not** collapse this way. Distinct pixels do not establish whether a decoder can use the difference or if preprocessing preserves it. Do not apply the front-only limit to that model, to a controller with memory or additional telemetry, or to a larger action menu.
+
+```sh
+python -B -I -S experiments/shared/codex-481-rua-camera-age/bound481.py --expect 2206b8414cc326b3c83b0225e7a103c42efcb4f7a2537831a9f5ed3d3cb33901
+```
