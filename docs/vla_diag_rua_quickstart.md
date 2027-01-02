@@ -1,5 +1,7 @@
 # RUA evaluation: Atlas and the RoboRSIBench/ASPIRE interface
 
+**换个目标，代理会换侧吗？** [双候选角色审计](../experiments/shared/codex-502-rua-role-pair-kit/README.md)用 `role-pair-audit` 接收自己的账本，区分点名保护、只在图中出现、资料不全和当过目标。`python -B -I -S scripts/vla_diag_rua.py example role-transfer --text` 复核[一次未完成的在环实验](../experiments/shared/codex-501-rua-bystander-transfer/README.md)，分列选槽、独立回放与未知结局。
+
 **第一次接入连续动作策略？** [从一条命令开始 / Direct & Hybrid quickstart](vla_diag_rua_start.md)：`python -B -I -S scripts/vla_diag_rua.py example --text`。同一个适配器可跑成对推移和四联接触。只做工具选择、不能直接写连续动作的代理请继续读本页。
 
 **[上层回答真的改变本局后续了吗？](../experiments/shared/codex-413-rua-live-takeover/README.md)** `python -B -I -S scripts/vla_diag_rua.py example live --text` 从公开记录复算。8B 收到本局观测后，32 次进度判断都对，受阻 16 局仍有一局物理失败。模型往返已计入本局上层等待，仿真是锁步，不是实时部署。以下离线菜单对照不能替代在环结果。

@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'role-transfer': ('codex-501-rua-bystander-transfer', 'observed501',
+                      '0cde49a119182d67e52cfac13d1178bd2f49a574f6c7c201599e6a13b0a97b04'),
     'revocation': ('codex-499-rua-drawer-revocation', 'read499',
                    'e397c7b46a6693d8e9380dee89e6f957224fea9a72f62fbe092187212beac856'),
     'carry-interface': ('codex-493-rua-carry-interface-factorial', 'read493',
@@ -585,6 +587,8 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    import vla_diag_rua_role_pairs as roles
+    roles.configure(commands.add_parser('role-pair-audit',help='audit two same-image choices by training role'))
     revoke = commands.add_parser('revocation-audit',help='trace skill writes after cancellation at the receiver')
     revoke.add_argument('window',type=Path)
     revoke.add_argument('--sha256',required=True)
@@ -654,6 +658,8 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='role-pair-audit':
+        return roles.run(a)
     if a.cmd=='revocation-audit':
         from vla_diag_rua_revocation import read_window
         print(canonical(read_window(a.window,a.sha256)))
