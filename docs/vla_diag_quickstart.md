@@ -12,6 +12,8 @@ For **the same task and start under displacement, timing pressure or both**, [re
 
 To **compare completion, coverage, retention and time** on verified native placement logs, [recount the 1,494-request matched panel](../experiments/shared/codex-278-atlas-outcome-coverage/README.md). Use `--goals` to inspect each concrete goal and surface. The two archived policies each finish 22 of 30 single-object goals at least once, but 10 and zero respectively have a finish on every tested surface. This is a separate clean Atlas comparison, not Core or live Pace.
 
+**Would that motion pass a different instruction?** Run `python -B -I -S experiments/shared/codex-482-atlas-instruction-specificity/archive482.py` or [score your own complete placement quartets](../experiments/shared/codex-482-atlas-instruction-specificity/README.md). Keep the original success rate. Check two-way object and destination changes separately, and distinguish wrong placements from contacts or no sustained placement.
+
 **Do repeated grasps add new goals?** [Recount closure and contact before first confirmation](../experiments/shared/codex-348-atlas-repeat-paths/README.md) on complete single-placement logs. A gripper closure is not a grip, and an action after initial confirmation cannot explain the earlier arrival. Compare strict and low-impact outcomes, equal draws per surface and the cost of each observed path.
 
 **Was the robot brushing a bystander or still touching the basket?** [Separate terminal finger contact from whole-episode motion](../experiments/shared/codex-348-atlas-repeat-paths/contact.md). The same native submission can report strict, receiver-only and low-impact outcomes, paired threshold checks and the measured cost of each covered goal.
