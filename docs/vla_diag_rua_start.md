@@ -4,6 +4,8 @@
 
 **切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
 
+**能救没救、越补越坏，还是来不及了？** `python -B -I -S scripts/vla_diag_rua.py example recovery-clock --text`。[逐拍完整对照、`clock-score` 与自有任务计分](../experiments/shared/codex-484-rua-recovery-clock/README.md)。固定 100 ms 时，新图工具过 21/32；11 次失败分成 4 次漏补、4 次误补和 3 次已无可行选择。150 ms 时仍有 5 拍能改令，却已经救不回任何重度丢失。这里查的是固定技能的模拟时间窗，非模型在线测速。下方 483 的 `patch-score` 保留原缺档拒判。
+
 **回复还在授权窗内，补偿一定有用吗？** `python -B -I -S scripts/vla_diag_rua.py example partial-patch --text`。[实写、复算和第三方 `patch-score`](../experiments/shared/codex-483-rua-useful-takeover/README.md)。总是补偿时，等 1 拍救回 16 条、改坏 16 条；等 4 或 7 拍仍然改了动作，但严格结果都没变。三档总分都是 16/32。原 2B 实测往返则全过期，不能把后备动作得分算给上层。
 
 **切换控制权时，当前图真的来自当前拍吗？** `python -B -I -S scripts/vla_diag_rua.py example camera-age --text`。[相机读取示例、来源检查和外部答卷](../experiments/shared/codex-481-rua-camera-age/README.md)。故意让前视回退 21 拍、保留当前腕视，独立 RGB 工具查表严格通过从 24/32 降为 16/32；2B 的两种问法各保持 16/32，却分别从不补偿和总是补偿。错拍应在宿主侧拒绝，不能靠模型分数不变来验收缓存。这里没有新增物理或在线成绩。
