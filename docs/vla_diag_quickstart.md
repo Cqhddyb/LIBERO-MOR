@@ -8,6 +8,8 @@ This is a **local self-check**, not a leaderboard submission. It uses the frozen
 
 **Does a policy still succeed when you change the request?** Run `python -B -I scripts/vla_diag_request_transfer.py --out "$MY_COMPLETED_CORE_DIR" --text`. [Compare 80 matched starts](../experiments/shared/codex-486-core-request-transfer/README.md) and distinguish completing the old request, missing the new target, and reaching the new goal but losing it. These are changed goals, not paraphrases.
 
+**Did two policies really start in the same state?** Before claiming a physically matched comparison, run `python -B -I scripts/vla_diag_core_handovers.py --out "$RUN_A" "$RUN_B" --text --require-match`. [The exact handover audit](../experiments/shared/codex-504-core-handover-classes/README.md) separates matches, differences and NC. Identical task IDs alone are insufficient.
+
 **Was a disturbance actually delivered, and how soon was the object grasped again?** Run `python -B -I scripts/vla_diag_recovery_clock.py --out "$MY_COMPLETED_CORE_DIR" --text`. [Read the recovery clock](../experiments/shared/codex-503-core-recovery-clock/README.md) for confirmed drops, matched control steps, incomplete follow-up and final success. Supply multiple directories after `--out` for a shared panel; identical task numbers alone do not establish identical physical starts.
 
 **Does the same initial slot work across several conditions?** Run `python -B -I scripts/vla_diag_core_overlap.py --out "$MY_COMPLETED_CORE_DIR" --text` after a complete self-check. [The worked examples](../experiments/shared/codex-344-core-overlap/README.md) show a task where every pair of conditions has a successful slot in common, but all three never do. These are separate runs, not simultaneous disturbances.
