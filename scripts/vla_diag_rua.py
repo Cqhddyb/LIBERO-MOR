@@ -589,6 +589,8 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    import vla_diag_rua_move_budget as moves
+    moves.configure(commands.add_parser('move-budget',help='audit 39 live pose-tool pairs, worker time and truncated MOVEs'))
     import vla_diag_rua_camera_origin as cameras
     cameras.configure(commands.add_parser('camera-origin-audit',help='check capture identity across parallel episodes'))
     import vla_diag_rua_role_pairs as roles
@@ -662,6 +664,8 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='move-budget':
+        return moves.run(a)
     if a.cmd=='camera-origin-audit':
         return cameras.run(a)
     if a.cmd=='role-pair-audit':
