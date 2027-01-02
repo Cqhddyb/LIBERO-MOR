@@ -477,6 +477,9 @@ def block_time_reader():
 
 
 def text_card(card):
+    if card['panel']=='path-judge':
+        import vla_diag_rua_path_judge as motion_judge
+        return motion_judge.text_card(card)
     if card['panel']=='request-judge':
         import vla_diag_rua_request_judge as judge
         return judge.text_card(card)
@@ -590,6 +593,8 @@ def main(argv=None):
     kit = commands.add_parser('judge-export',help='write the evaluator-only request-judge fixtures; no policy inputs')
     kit.add_argument('--out',type=Path,required=True)
     judge_score = commands.add_parser('judge-score',help='check a full offline physical-judge answer file; not a policy score')
+    for x in (kit,judge_score):
+        x.add_argument('--motion',action='store_true',help='use recorded 520-step paths instead of the static judge fixtures')
     for x in (tool,fc,age,patch,clock,sup,judge_score):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
@@ -597,7 +602,7 @@ def main(argv=None):
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time','request-judge',*SCHEDULES),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time','request-judge','path-judge',*SCHEDULES),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -628,13 +633,17 @@ def main(argv=None):
         return matched.run(a)
     if a.cmd=='carry-export':
         answer = carry.export(carry.catalog(),a.group,a.out)
-    elif a.cmd in ('judge-export','judge-score') or (a.cmd=='example' and a.panel=='request-judge'):
-        import vla_diag_rua_request_judge as judge
+    elif a.cmd in ('judge-export','judge-score') or (a.cmd=='example' and a.panel in ('request-judge','path-judge')):
+        motion = a.panel=='path-judge' if a.cmd=='example' else a.motion
+        if motion:
+            import vla_diag_rua_path_judge as judge
+        else:
+            import vla_diag_rua_request_judge as judge
         if a.cmd=='judge-export':
             answer = judge.export(a.out)
         else:
             if a.cmd=='example':
-                need(a.pairs_zip is None,'request-judge uses fixed evaluator controls')
+                need(a.pairs_zip is None,a.panel+' uses fixed evaluator controls')
                 answer = judge.example()
             else:
                 answer = judge.score(judge.read(a.ledger),a.actor,a.seal)
