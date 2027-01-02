@@ -4,6 +4,8 @@
 
 [Overview](#overview) · [VLA-Diag Core Suite & Diagnostic Card](#vla-diag-core-suite-and-automated-diagnostic-card) · [Cross-Model & Pace Results](#cross-model-diagnostic-cards-and-stage-7-pace-results) · [Known-Fault Calibration](#known-fault-blind-calibration) · [Stage 8 Intervention Audit](#stage-8-13-arm-intervention-and-clean-retention-audit) · [CPU-Only Claim Verification](#cpu-only-claim-and-reproducibility-verification) · [Installation](#installation) · [LIBERO-MOR v1 (13,400 Episodes)](#libero-mor-v1-multimodal-robustness-protocol-13400-episodes) · [Custom Policies](#adding-a-custom-policy) · [Repository Structure](#repository-structure)
 
+**Read the results:** [Ten native policies and the separate RUA evaluations](experiments/shared/codex-500-public-evidence-map/README.md) · [Core capabilities](experiments/shared/codex-024-b3/ten_policy/table1_multidim_capabilities.md) · [Paired 20 Hz results](experiments/shared/codex-024-b3/ten_policy/table2_stage7_pace_closed_loop.md). The eight-policy tables below are the original snapshot.
+
 **Test your own model:** [VLA-Diag Core self-check](docs/vla_diag_quickstart.md) - run the CPU example, implement one adapter, then verify a physical smoke run and read the diagnostic card.
 
 **Test a continuous Direct or Hybrid policy:** [RUA quickstart](docs/vla_diag_rua_start.md) - start with `python -B -I -S scripts/vla_diag_rua.py example --text`. Use the same adapter to test paired pushes or counted touches, then audit both clocks and who actually wrote each action. `python -B -I -S scripts/vla_diag_rua.py example live --text` verifies a [measured 8B supervisor](experiments/shared/codex-413-rua-live-takeover/README.md) without running a model.
@@ -50,7 +52,7 @@ This repository provides two complementary, version-locked evaluation layers bui
 
 | Release Layer | Specification Manifest | Scope & Scale | Primary Purpose |
 | --- | --- | --- | --- |
-| **VLA-Diag (`v2.0`)** | [`manifest_vla_diag_core_v1.json`](experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json)<br>(`dfc176704701...`) | **20** unsealed independent source tasks across 4 suites (**560** core episodes/model) + **Stage 7 20 Hz `Pace`** (**156** four-track closed-loop episodes/model) + **52-subject blind fault calibration** + **13-arm Stage 8 intervention audit** | Mechanistic capability attribution (`C1–C5`), automated per-model **Diagnostic Cards**, real-time physical cadence evaluation, auditable physics verification with 100% pure-CPU replay, and intervention boundary auditing |
+| **VLA-Diag (`v2.0`)** | [`manifest_vla_diag_core_v1.json`](experiments/shared/vla-diag-four-suite-core-probes/manifest_vla_diag_core_v1.json)<br>(`dfc176704701...`) | **20** unsealed independent source tasks across 4 suites (**560** core episodes/model) + **Stage 7 20 Hz `Pace`** (**156** four-track closed-loop episodes/model) + **52-subject blind fault calibration** + **13-arm Stage 8 intervention audit** | Behavioral probes (`C1–C5`), automated **Diagnostic Cards**, 20 Hz budgeted execution, CPU replay checks on applicable Core episodes and a separate intervention audit |
 | **LIBERO-MOR (`v1.0`, Frozen)** | [`benchmark_manifest.json`](benchmark_manifest.json)<br>(`2b1caa800b6f...`) | **40** original tasks × **22** perturbations × **3** severities × **5** seeds (**13,200** perturbed + **200** paired clean = **13,400** unique episodes/model) | Broadband multimodal perturbation stress-testing across vision, language, proprioception, action execution, and environment dynamics |
 
 **Strict Evidence & Holdout Boundaries:**
@@ -71,7 +73,7 @@ white-listed observations over socketpair IPC; zero MuJoCo imports in policy wor
 Task-Structure-Matched Active Interventions (C1–C5) + Stage 7 20 Hz Pace Engine
         ↓
 Contact-Hygiene Scoring (strict, relaxed, strict20/followed, other_run3)
-+ 100% Pure-CPU Subprocess Trajectory Replay (CUDA_VISIBLE_DEVICES="")
++ CPU terminal-state replay for applicable Core episodes (CUDA_VISIBLE_DEVICES="")
         ↓
 Automated Diagnostic Card Generator (JSON + Tables + Figures + Task-Clustered CIs)
 ```
@@ -99,7 +101,11 @@ Rather than applying uniform noise blindly to incompatible scenes, VLA-Diag sele
 
 ## Cross-Model Diagnostic Cards and Stage 7 `Pace` Results
 
-All 8 representative policies passed **Gate 0.3** reset determinism (`max_abs_diff = 0.0`) and non-consumed modality `NC` verification on `NVIDIA GeForce RTX 4090 (24 GB)` local IPC workers, and **100% of applicable core rollouts (`4,135 / 4,135` episodes)** passed independent pure-CPU subprocess physics replay with exact terminal-state agreement ([`multimodel_audit_manifest.json`](experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json)).
+**Ten-policy release.** The [paired results and coverage table](experiments/shared/codex-500-public-evidence-map/README.md) includes TBD-VLA and MolmoAct2-LIBERO. The ten policies have **5,255 applicable Core outcomes** (345 `NC` slots) and **1,560 Stage 7 outcomes** (39 conditions × 4 tracks × 10). The audit records exact CPU terminal-state agreement for applicable Core episodes. The two added policies also have 312 verified Pace replays; the same coverage is not established for the original eight Pace runs. See [replication and hardware limits](experiments/shared/codex-024-b3/README.md).
+
+### Historical eight-policy snapshot
+
+The original 8 policies passed **Gate 0.3** reset determinism (`max_abs_diff = 0.0`) and non-consumed modality `NC` verification. The reported platform was local RTX 4090; render/inference device co-location was not independently verified. In this cohort, **100% of applicable core rollouts (`4,135 / 4,135` episodes)** passed independent pure-CPU subprocess physics replay with exact terminal-state agreement ([`multimodel_audit_manifest.json`](experiments/shared/vla-diag-multimodel-and-pace/multimodel_audit_manifest.json)).
 
 ![VLA-Diag Diagnostic Cards Overview](experiments/shared/vla-diag-multimodel-and-pace/diagnostic_cards_overview.svg)
 
@@ -137,11 +143,11 @@ Under **Track C (`Pace-Budgeted 20 Hz`)**, MuJoCo advances `ceil(τ_infer / 50 m
 | **SmolVLA** | 39 | `25.6%` | `30.8%` | `35.9%` | `35.9%` | `+10.3` | `0.36` | `268.6 / 274.5 / 294.9` | `100.0% / 100.0%` | `376.8` | `33.7%` | `559.9` |
 | **INTACT-zero** | 39 | **`51.3%`** | `46.2%` | `56.4%` | **`51.3%`** | **`+0.0`** | `0.02` | `8.9 / 11.8 / 24.1` | `0.0% / 0.0%` | `183.5` | `0.0%` | `152.4` |
 
-> **Key Diagnostic Separations:**
+> **Observations in the original eight-policy cohort (not architecture effects):**
 > 1. **Flow Matching vs. Autoregressive Tokenization under 20 Hz Cadence:** `π0.5` and `pi0-fast` tie on Stage 7 `Lockstep SR` (`74.4%`) and `C3 Recovery` (`66.2%`), and sit within `3 pp` on `Clean s=0` (`76.0%` vs. `79.0%`). Under 20 Hz real-time progression, `π0.5` (`P95 = 112.2 ms`) retains **`71.8% (-2.6 pp)`**, whereas `pi0-fast` (`P95 = 4,579.8 ms` from variable-length discrete token decoding) drops to **`25.6% (-48.7 pp)`**.
-> 2. **Single-View Sensory Blind Spot:** `CogACT-Libero` achieves the highest `Clean s=0` (`81.0%`) and `C2 Language` (`63.7%`), yet collapses to `0.0% (0/40)` under localized external-camera target occlusion (`C4a_exo_target_occl`) due to single-view dependence; dual-view `INTACT-zero` leads `C4` (`52.5%`) with zero pace drop (`P50 = 8.9 ms`, `0.0%` queue starvation) while scoring `3.8%` on `C3` online recovery.
+> 2. **Single-View Sensory Blind Spot:** `CogACT-Libero` achieves the highest `Clean s=0` (`81.0%`) and `C2 Language` (`63.7%`), yet collapses to `0.0% (0/40)` under localized external-camera target occlusion (`C4a_exo_target_occl`) with its single-view input; dual-view `INTACT-zero` leads `C4` (`52.5%`) with zero pace drop (`P50 = 8.9 ms`, `0.0%` queue starvation) while scoring `3.8%` on `C3` online recovery.
 > 3. **Step-by-Step Replanning without Lookahead Buffer:** `UniVLA` (`H = 1`, `P50 = 129.7 ms > 50 ms`) incurs `66.7%` queue starvation and drops from `35.9%` to `2.6% (-33.3 pp)` despite zero `>250 ms` inference spikes.
-> *(Note: No live RUA agent is evaluated in Table 2; [`codex-022`](experiments/shared/2026-12-18-codex-022-rua-interface.md) validates the structured 6-DoF/chunk RUA bridge interface with `formal_n = 0`.)*
+> **Separate RUA evaluations.** [The pose agent](experiments/shared/codex-024-rua/README.md) ran two tracks on the 39 conditions. [An in-loop 8B supervisor](experiments/shared/codex-413-rua-live-takeover/README.md) made one decision per episode on a different takeover panel. Neither is a row in the native-policy table. [Receiver-side tests](experiments/shared/codex-499-rua-drawer-revocation/README.md) evaluate the interface, not the model.
 
 ![Stage 7 Physical Cadence Trade-off](experiments/shared/vla-diag-multimodel-and-pace/figure5_stage7_pace_tradeoff.svg)
 
@@ -170,13 +176,14 @@ Stage 8 stress-tests whether diagnostic findings translate into targeted policy 
 
 - **Joint Dual-Gate Boundary (`0 / 13` Pass):** Zero of the 13 arms simultaneously pass both unseen diagnostic repair and the 4-suite clean-retention gate (`≥ 146/185 = 78.9%` and `≤ 5.0 pp` drop vs. `R0_ctrl`).
 - **Selective Stage Repair on Unseen Tasks (`Core-48`):** On-manifold bootstrap `onmanifold_drop_12p5` raises unseen `E1` approach-handover strict completion from `17/48` (`Base_smol`) / `25/48` (`R0_ctrl`) to **`32/48`** (`strict20 = 39/39`) and cuts `E4-static` collateral contact (`other_run3`) from `17/48` down to **`2/48` (`-88%`)**; scripted drop recovery `R3_drop_recov` doubles `E4-static` re-grasp/strict completion (`13/48 → 30/48` re-grasp, `9/48 → 19/48` strict).
-- **Clean-Retention vs. Plasticity Trade-Off:** Freezing the VLM and fine-tuning only the `99.85M` Flow Matching Action Expert (`C4_joint_expert_12p5`) passes clean retention (`147/185 = 79.46%`, `-3.24 pp` vs. `R0_ctrl`), whereas full-parameter fine-tuning exposes either off-manifold velocity-field conflict (scripted `oracle` trajectories) or `dev 0–2` initial-prefix shift when `t = 0..36` prefix frames are omitted (`onmanifold_*`). Stage 8B (`37`-frame prefix anchoring) remains gated on same-provenance cache preflight ([`preflight_2026-12-22.json`](experiments/shared/stage8b-prefix-complete/preflight_2026-12-22.json)); no Stage 8B or Stage 9 claim is made.
+- **Clean-Retention vs. Plasticity Trade-Off:** Freezing the VLM and fine-tuning only the `99.85M` Flow Matching Action Expert (`C4_joint_expert_12p5`) passes clean retention (`147/185 = 79.46%`, `-3.24 pp` vs. `R0_ctrl`). The observed drops under other training recipes do not isolate a data or architecture cause.
+- **Separate Stage 8B follow-up:** The [four prefix-anchored arms](experiments/shared/stage8b-prefix-complete/README.md) completed training. All four missed the necessary clean criterion across 740 clean evaluations. Only 896 of 1,024 diagnostic slots were evaluated; 128 remain withheld. The formal gate is `null`, not a four-arm extension of the 13-arm result. No Stage 9 result is claimed.
 
 ---
 
 ## CPU-Only Claim and Reproducibility Verification
 
-All VLA-Diag tables, figures, manifest SHA-256 digests, holdout-seal checks, blind-calibration commitments, and Stage 8 provenance hashes can be independently audited and packaged **on CPU without a simulator or model checkpoints**:
+The checks below cover the archived manuscript claims. They do not reproduce raw physics or certify later development panels. For the ten-policy release and the separate RUA checks, see [the public evidence map](experiments/shared/codex-500-public-evidence-map/README.md).
 
 ```bash
 # 1. Verify all machine-backed paper claims (P0-1 through P0-9) against committed artifacts
