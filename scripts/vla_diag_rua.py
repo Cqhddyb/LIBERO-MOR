@@ -435,6 +435,10 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'carry-interface': ('codex-493-rua-carry-interface-factorial', 'read493',
+                        '8653e24293b470ae4fd86fb0dae92f50d38bcbf1f41efa48ebd197cffc8c6881'),
+    'delegation-headroom': ('codex-494-rua-delegation-headroom', 'read494',
+                            'a44edb05a12b7a6014da811e767ef4b48b6083cea7b407ca7b5ef13a539415f5'),
     'carry-wire': ('codex-493-rua-carry-interface-factorial', 'wire493',
                    '7a61eaa2e8dd36c479385a160cbbdc46ca6ced184f6f51bac2efbd666fcac4f8'),
     'return-sampling': ('codex-491-rua-return-sampling', 'reader491',
@@ -461,8 +465,12 @@ SCHEDULES = {
 
 
 def schedule_reader(panel):
-    from importlib import import_module
     folder,name,_ = SCHEDULES[panel]
+    return local_reader(folder,name)
+
+
+def local_reader(folder,name):
+    from importlib import import_module
     path = SHARED/folder
     if str(path) not in sys.path:
         sys.path.insert(0,str(path))
@@ -489,6 +497,8 @@ def text_card(card):
         return judge.text_card(card)
     if card.get('panel')=='carry' and card.get('qualification_not_policy'):
         return carry.example_text(card)
+    if card['panel']=='handoff-audit':
+        return local_reader(SCHEDULES['delegation-headroom'][0],'portable494').text_card(card)
     if card['panel'] in SCHEDULES:
         return schedule_reader(card['panel']).text_card(card)
     if card['panel']=='block-time':
@@ -596,6 +606,9 @@ def main(argv=None):
     patch = commands.add_parser('patch-score',help='compare remaining authority on original fresh carry packets')
     clock = commands.add_parser('clock-score',help='attribute every fresh carry answer on the complete timing panel')
     sup = commands.add_parser('supervisor-score',help='compare two wordings, losses, camera ages and reply times')
+    audit = commands.add_parser('handoff-audit',help='compare two external handoff interfaces on measured branch pairs')
+    audit.add_argument('--ledger',type=Path,required=True)
+    audit.add_argument('--seal',required=True)
     kit = commands.add_parser('judge-export',help='write the evaluator-only request-judge fixtures; no policy inputs')
     kit.add_argument('--out',type=Path,required=True)
     judge_score = commands.add_parser('judge-score',help='check a full offline physical-judge answer file; not a policy score')
@@ -618,11 +631,11 @@ def main(argv=None):
     for x in (f,r):
         x.add_argument('--upper',type=Path,required=True)
         x.add_argument('--skill',type=Path)
-    for x in (f,r,s,ho,org):
+    for x in (f,r,s,ho,org,audit):
         x.add_argument('--plan',type=Path,required=True)
-    for x in (r,s,ho,org):
+    for x in (r,s,ho,org,audit):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho,org,age,patch,clock,sup,judge_score):
+    for x in (s,ex,tool,fc,ho,org,age,patch,clock,sup,judge_score,audit):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -639,7 +652,12 @@ def main(argv=None):
             import vla_diag_rua_switch_window as switch_window
             return switch_window.run(a)
         return matched.run(a)
-    if a.cmd=='carry-export':
+    if a.cmd=='handoff-audit':
+        reader = local_reader(SCHEDULES['delegation-headroom'][0],'portable494')
+        answer = reader.external(a.plan,a.pin,a.ledger,a.seal)
+        if a.out:
+            save(a.out,answer)
+    elif a.cmd=='carry-export':
         answer = carry.export(carry.catalog(),a.group,a.out)
     elif a.cmd in ('judge-export','judge-score') or (a.cmd=='example' and a.panel in ('request-judge','path-judge')):
         motion = a.panel=='path-judge' if a.cmd=='example' else a.motion

@@ -24,12 +24,16 @@ A change to the delegated action interface can change the **problem seen at hand
 
 The nominal zone check instead accepts both options at every site (64/64 branches per interface). It misses **all** the distinctions above. Each alternative adapter changed projected object progress at all 32 sites, but none moved an observation across 65 mm. Every unsuccessful branch had a corridor violation; none of the branches lost the raised object. These controls do not show that the adapters are transparent or that two models would give the same answer on changed imagery. Do not generalize the lack of choice flips beyond these disturbances and this skill.
 
+**Check your own interface:** [portable ledger, synthetic example and CLI](portable.md). [Round-trip](roundtrip494.py) all nine measured adapter/grade comparisons through that ledger without reissuing any actions.
+
 ## Reproduce
 
 From the repository root use Python 3.10+ standard library, no simulator or private data:
 
 ```sh
-python -B -I -S experiments/shared/codex-494-rua-delegation-headroom/read494.py
+python -B -I -S scripts/vla_diag_rua.py example carry-interface --text
+python -B -I -S scripts/vla_diag_rua.py example delegation-headroom --text
+python -B -I -S experiments/shared/codex-494-rua-delegation-headroom/roundtrip494.py
 ```
 
 [Registration](../2027-01-02-codex-494-rua-delegation-headroom.md) · [Action commitments](plan.json) · [Physical projection](evidence.json.gz) · [Per-site grades and transition matrices](summary.json) · [Independent set recount](audit494.py). The public reader checks commitments, branch identities, motion and replay receipts, agreement between two path judges and an independent opportunity recount. It does not re-simulate or recover private action streams.

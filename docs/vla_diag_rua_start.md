@@ -10,6 +10,8 @@
 
 **先核对小脑发出的动作和执行端实收的动作。** `python -B -I -S scripts/vla_diag_rua.py wire-check sent.bin received.bin --first 125 --stop 195 --width 10 --require-native` 对两个独立采集的 `[T,7]` 小端 float32 文件逐位检查。把窗口换成自己的完整块。`example carry-wire --text` 展示[16 份原始示教上的接口负控](../experiments/shared/codex-493-rua-carry-interface-factorial/README.md)：即使十拍合计基本不变，块内也有 454 个 XY 标量变号。属于内存传输对照，不是物理掉分。
 
+**换接口后，上层还有同样的补救机会吗？** 用 `example carry-interface --text` 核对[未受阻技能](../experiments/shared/codex-493-rua-carry-interface-factorial/README.md)，再用 `example delegation-headroom --text` 看[受阻后的动作选择](../experiments/shared/codex-494-rua-delegation-headroom/README.md)。每种接口下，名义末窗接受所有分支；过程裁判则要求轻丢继续、重丢补偿。恒选任一动作都是 16/32，同题两种扰动都成功却是 0/16。三种接口改动都改变了交还时的进度，但没有改变可行选择。这是固定技能的物理对照，不是上层得分。用 [`handoff-audit` 核对自己的两种接口](../experiments/shared/codex-494-rua-delegation-headroom/portable.md)，先把未执行的分支和真正的失败区分开。
+
 **切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
 
 **同样 50%，为什么接管行为完全相反？** `python -B -I -S scripts/vla_diag_rua.py example carry-supervisors --text`。两个真实上层对同一进度的两种互补问法都答真，于是一种问法下从不补偿，另一种下救回 16 次也误伤 16 次。两种丢拍量、两种说法同时过关的指令均为 0/16。按各自的实测往返则都错过了写入窗口。这是离线查表，不是在线成功率。[原观测的 `supervisor-score`](../experiments/shared/codex-485-rua-carry-supervisors/README.md#which-input-do-you-have) · [在你自己的任务上比较两个上层，只需两个 Python 文件](../experiments/shared/codex-485-rua-carry-supervisors/portable.md)。
