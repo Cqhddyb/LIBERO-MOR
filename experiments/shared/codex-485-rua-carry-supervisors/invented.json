@@ -1,0 +1,153 @@
+{
+  "actors": [
+    "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0",
+    "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c"
+  ],
+  "grant_ticks": 2,
+  "loss_ticks": [
+    1,
+    3
+  ],
+  "period_ns": 50000000,
+  "requests": {
+    "9a8ae87ff5f3b027c05ed2c49ca4902fbb466ae54f4c20f44ecf5042a3ea8e27": {
+      "1": {
+        "fresh": {
+          "at_least": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "35b4c067920334d9244aae31d4480acfc0710c08efd8c18475f7fb289e7d673a",
+              "value": true,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "35b4c067920334d9244aae31d4480acfc0710c08efd8c18475f7fb289e7d673a",
+              "value": true,
+              "wait_ns": 50000000
+            }
+          },
+          "less_than": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "16069ff6c9480cc56fc545ae10ab196e64798580e4880e3962d2da29765e66f3",
+              "value": false,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "16069ff6c9480cc56fc545ae10ab196e64798580e4880e3962d2da29765e66f3",
+              "value": false,
+              "wait_ns": 50000000
+            }
+          }
+        },
+        "old": {
+          "at_least": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "f357b265a599f3fa4b51dc97e0a62f7eb386c530e7d1f9da167e96cfdc043747",
+              "value": false,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "f357b265a599f3fa4b51dc97e0a62f7eb386c530e7d1f9da167e96cfdc043747",
+              "value": true,
+              "wait_ns": 50000000
+            }
+          },
+          "less_than": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "3cb7400f4baa8159c870e2e672e9ea022a2b8cc33fbe23b69d460454a6347870",
+              "value": true,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "3cb7400f4baa8159c870e2e672e9ea022a2b8cc33fbe23b69d460454a6347870",
+              "value": false,
+              "wait_ns": 50000000
+            }
+          }
+        },
+        "point": "c8bf01f0baeb779c18b9567f1002ed5919c39e0f90778fa70f57c2d674d12176",
+        "strict": [
+          false,
+          false,
+          true
+        ]
+      },
+      "3": {
+        "fresh": {
+          "at_least": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "f5b12ab1349bcf3bf324064d083d386e5b91949fe02b3b6d6658225176babc47",
+              "value": false,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "f5b12ab1349bcf3bf324064d083d386e5b91949fe02b3b6d6658225176babc47",
+              "value": true,
+              "wait_ns": 50000000
+            }
+          },
+          "less_than": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "c7c0cc104480f97274c19da4475fb6d7db346bd97a7c693263b75892d91dd50a",
+              "value": true,
+              "wait_ns": 50000001
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "c7c0cc104480f97274c19da4475fb6d7db346bd97a7c693263b75892d91dd50a",
+              "value": false,
+              "wait_ns": 50000000
+            }
+          }
+        },
+        "old": {
+          "at_least": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "09cc1f90a3b8ec764a501754c633bf7d1c67c7573fd43136a2205e3e3ad52b54",
+              "value": false,
+              "wait_ns": 50000000
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "09cc1f90a3b8ec764a501754c633bf7d1c67c7573fd43136a2205e3e3ad52b54",
+              "value": true,
+              "wait_ns": 50000000
+            }
+          },
+          "less_than": {
+            "cc46e7a341d7f330577e64379c76e0368276b3bb046acb7546d35a660055022c": {
+              "ns": 10000000,
+              "packet": "e1255d5ac83d47b286d2882a957701abe447b79b4669090cabcd562b25bfdd4f",
+              "value": true,
+              "wait_ns": 50000001
+            },
+            "d0d781af50945711c43065591d1c5d21f2da162b323e94f92ac1d9e1f61bf4a0": {
+              "ns": 10000000,
+              "packet": "e1255d5ac83d47b286d2882a957701abe447b79b4669090cabcd562b25bfdd4f",
+              "value": false,
+              "wait_ns": 50000000
+            }
+          }
+        },
+        "point": "d1873f10779d65ce345c95e17ecc24c2cfb9a1c8bb0cc3fe21b5cb22b780d7a8",
+        "strict": [
+          true,
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "version": "paired-handbacks-v1"
+}
