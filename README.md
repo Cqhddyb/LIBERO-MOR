@@ -10,6 +10,8 @@
 
 **Export process-only contrasts:** [Portable quartet kit](experiments/shared/codex-440-atlas-process-quartet-kit/README.md) - export 31 qualified starts (124 requests), then rejudge counted touches and height-specific lifts without a simulator. The idle controls pass the nominal endpoint, not the requested process.
 
+**Test a return-to-start instruction:** [Drawer stroke kit](experiments/shared/codex-498-atlas-drawer-excursion/README.md) - export six matched 4/8 cm pairs. All six idle controls satisfy the final return window; none satisfies either motion request. Rejudge your own complete host logs with no simulator.
+
 **Compare process robustness:** [Atlas matched card](experiments/shared/codex-109-atlas-matched-process-card/README.md) - verify seven native perturbations against the same clean requests, or score your own verified events. Set-valued instructions are reported separately.
 
 **Check cross-workspace coverage:** [Atlas four-workspace card](experiments/shared/codex-110-atlas-four-workspaces/README.md) - distinguish 80 scene-specific requests from 30 repeated goals and check which goals hold across workspaces.

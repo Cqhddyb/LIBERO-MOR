@@ -2,6 +2,8 @@
 
 **第一次接入？** [登记自己的连续动作策略](../experiments/shared/codex-477-rua-carry-entry/README.md#submit-once) · [对比自己的两条控制路径](../experiments/shared/codex-479-rua-matched-delivery/README.md) · [只会选工具的上层代理](vla_diag_rua_quickstart.md)。下面的 `example` 都在仓库根目录运行，只读公开证据，不发仿真、不调用模型。
 
+**终点相同，怎么验证小脑执行了指定行程？** `python -B -I -S scripts/vla_diag_drawer_kit.py example --text`。[抽屉往返包](../experiments/shared/codex-498-atlas-drawer-excursion/README.md)提供四个工作面上的 6 对 4/8 cm 请求。先登记 Direct 或 Hybrid，逐拍交回可信宿主的实测信号，分别核对停留、撤手、复原后失守、旁物和双向达标。示范不是代理成绩，这个离线入口也不认证控制权。
+
 **先验收物理裁判，再跑新代理。** `python -B -I -S scripts/vla_diag_rua.py example request-judge --text`。在[最新要求与交还标签自测](../experiments/shared/codex-488-rua-request-judge/README.md)中，只认原任务的裁判和正确裁判都接受 80/400，前者却各错收、漏收 40 个。用 `judge-export` 导出、`judge-score` 核对自己的裁判，检查改令、最后写入者、自报完成与末十拍边界。仅限评测器使用；不是策略输入，也不是模型成绩。
 
 **裁判是不是报早了？** `python -B -I -S scripts/vla_diag_rua.py example path-judge --text`。[14 条机械臂轨迹的逐拍裁判自测](../experiments/shared/codex-490-rua-path-judge/README.md)里，只看当帧的终局判断全部正确，却把 10 条成功都提前了 450 ms。另有一条白杯入炉和关门分别发生过，但从未同时成立。用 `judge-export --motion` 与 `judge-score --motion` 核对自己的严格、宽松和旁杯持续偏转信号；不改变原模型分数。
