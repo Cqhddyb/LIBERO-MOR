@@ -588,8 +588,10 @@ def main(argv=None):
     import vla_diag_rua_matched_delivery as matched
     comparison = commands.add_parser('compare',help='read-only paired lift or carry delivery and outcome checks')
     matched.configure(comparison)
-    comparison.add_argument('--switch-window',action='store_true',
-                            help='check paired ten-tick windows when either side switches to Direct')
+    view = comparison.add_mutually_exclusive_group()
+    view.add_argument('--cost',action='store_true',help='separate camera, upper, skill and other lockstep time')
+    view.add_argument('--switch-window',action='store_true',
+                      help='check paired ten-tick windows when either side switches to Direct')
     export = commands.add_parser('carry-export',help='write a new evaluator-only carry quartet directory')
     export.add_argument('group')
     export.add_argument('out',type=Path)
@@ -648,6 +650,9 @@ def main(argv=None):
     if a.cmd=='wire-check':
         return wire_check.run(a)
     if a.cmd=='compare':
+        if a.cost:
+            import vla_diag_rua_paired_cost as paired_cost
+            return paired_cost.run(a)
         if a.switch_window:
             import vla_diag_rua_switch_window as switch_window
             return switch_window.run(a)
