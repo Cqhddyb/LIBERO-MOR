@@ -133,10 +133,68 @@ def score(plan,pin,records):
                 note='Event audit only. Ten-tick boundaries are a sampling grid, not proof of actual grants.')
 
 
+def pack10(codes):
+    """Lossless three-bit local observations, earliest tick first, not an authenticated envelope."""
+    require(type(codes) is str and len(codes)==WIDTH and set(codes)<=set('01234567'),'ten observed events required')
+    return sum(int(c) << (3*i) for i,c in enumerate(codes)).to_bytes(4,'little')
+
+
+def unpack10(packet):
+    require(type(packet) is bytes and len(packet)==4 and packet[3]<64,'wrong packet size or reserved bits')
+    bits = int.from_bytes(packet,'little')
+    return ''.join(str((bits >> (i*3)) & 7) for i in range(WIDTH))
+
+
+def durations(columns):
+    """Measure full contiguous spans across block boundaries; do not restart on hand-back."""
+    bins = ('one','two','three_to_nine','ten_or_more')
+    stat = {k:{b:dict(runs=0,missed=0,on_time=0,delayed=0,first_seen_at_end=0) for b in bins} for k in SIGNALS}
+    length = 0
+    for seq in columns:
+        require(len(seq)==END-CUT,'wrong suffix')
+        raw = [pack10(seq[t:t+WIDTH]) for t in range(0,len(seq),WIDTH)]
+        back = ''.join(map(unpack10,raw))
+        require(back==seq,'event transport error')
+        length += 4*len(raw)
+        for name,values in zip(SIGNALS,zip(*(flags(c) for c in back)),strict=True):
+            start = None
+            for t,current in enumerate((*values,False),CUT+1):
+                if current and start is None:
+                    start = t
+                if not current and start is not None:
+                    n = t-start
+                    bucket = stat[name][bins[0 if n==1 else 1 if n==2 else 2 if n<10 else 3]]
+                    hit = start + (-start)%WIDTH
+                    bucket['runs'] += 1
+                    bucket['missed' if hit>=t else 'on_time' if hit==start else 'delayed'] += 1
+                    bucket['first_seen_at_end'] += hit==END and hit<t
+                    start = None
+    return dict(eligible=len(columns),payload_bytes=length,signals=stat if columns else None)
+
+
+def extended(plan,pin,records):
+    result = score(plan,pin,records)
+    bank = {r['arm']:r for r in records}
+    groups = {order:[bank[c[order]]['events'][c['targets'][i]] for c in plan['cases']]
+              for i,order in enumerate(paired.ORDERS)}
+    groups['all'] = groups['sentence'] + groups['reverse']
+    extra = {}
+    for name,cols in groups.items():
+        sub = durations([col[CUT:] for col in cols if col[CUT-WIDTH:CUT]=='3'*WIDTH])
+        old = result['by_order'][name]
+        require(sub['eligible']==old['eligible'] and sub['payload_bytes']==old['blocks']*4,'wrong coverage')
+        for key,counts in (sub['signals'] or {}).items():
+            require(sum(v['runs'] for v in counts.values())==old[key]['runs'] and
+                    sum(v['missed'] for v in counts.values())==old[key]['sampled']['10']['missed_runs'],
+                    'durations crossed a boundary incorrectly')
+        extra[name] = sub
+    return dict(result,duration_by_order=extra)
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path)
     parser.add_argument('--pin',required=True)
     a = parser.parse_args()
-    result = score(paired.read(a.folder/'plan.json'),a.pin,paired.read(a.folder/'returns.json'))
+    result = extended(paired.read(a.folder/'plan.json'),a.pin,paired.read(a.folder/'returns.json'))
     print(paired.encode(result).decode())

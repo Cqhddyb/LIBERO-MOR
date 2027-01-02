@@ -6,6 +6,8 @@
 
 **裁判是不是报早了？** `python -B -I -S scripts/vla_diag_rua.py example path-judge --text`。[14 条机械臂轨迹的逐拍裁判自测](../experiments/shared/codex-490-rua-path-judge/README.md)里，只看当帧的终局判断全部正确，却把 10 条成功都提前了 450 ms。另有一条白杯入炉和关门分别发生过，但从未同时成立。用 `judge-export --motion` 与 `judge-score --motion` 核对自己的严格、宽松和旁杯持续偏转信号；不改变原模型分数。
 
+**每次都按时交还，块内证据会丢吗？** `python -B -I -S scripts/vla_diag_rua.py example return-sampling --text`。在[22 条已有 MolmoAct2 双技能执行](../experiments/shared/codex-491-rua-return-sampling/README.md)里，只读每十拍的末拍会漏掉 77 段首物局部失效中的 38 段，其中 30 段仅一两拍。可以保留原委托节奏，裁判端逐拍采集，交还时按物件用 4 字节打包这十拍的三位局部事件。该字段不发给策略。
+
 **切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
 
 **同样 50%，为什么接管行为完全相反？** `python -B -I -S scripts/vla_diag_rua.py example carry-supervisors --text`。两个真实上层对同一进度的两种互补问法都答真，于是一种问法下从不补偿，另一种下救回 16 次也误伤 16 次。两种丢拍量、两种说法同时过关的指令均为 0/16。按各自的实测往返则都错过了写入窗口。这是离线查表，不是在线成功率。[原观测的 `supervisor-score`](../experiments/shared/codex-485-rua-carry-supervisors/README.md#which-input-do-you-have) · [在你自己的任务上比较两个上层，只需两个 Python 文件](../experiments/shared/codex-485-rua-carry-supervisors/portable.md)。

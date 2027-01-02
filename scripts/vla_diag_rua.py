@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'return-sampling': ('codex-491-rua-return-sampling', 'reader491',
+                        '6a99a97906931852ac83fdd07615c90b9ca3bdb61f14db00fc829e288f446899'),
     'carry-supervisors': ('codex-485-rua-carry-supervisors', 'read485',
                           'b2b49408c9cc175abbe605b6922deae14651a482b7a545168bce5d95150a1603'),
     'recovery-clock': ('codex-484-rua-recovery-clock', 'read484',
