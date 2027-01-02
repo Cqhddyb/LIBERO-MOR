@@ -12,3 +12,7 @@
 `30617152`，501 只读核收到 `c7c87346`。交付[单文件](../../scripts/vla_diag_rua_role_pairs.py)、[说明与人工例](codex-502-rua-role-pair-kit/README.md)，统一 `role-pair-audit` 与 `example role-transfer --text`。双版本各 12/12 新反例通过，含 16 种作答组合、未知与弃权混合、训练不齐、正保护冲突、低可见、错主体、重复请求、图像身份和篡改；501 各 32/32 及旧 `revocation` 命令复核通过。
 
 [四份上层投影](codex-502-rua-role-pair-kit/comparison.json) `40c5440854937e1473fa09acf11d3c3ce02c6e7174c4f35ed2ec0f8ddc5bba4c`。映射前重验 501 双读者，每折每条件各 8 个起点，两候选均曾在 16 张训练图可见且从未作为该折正目标。逐题选择一致，XB/XU/YB/YU 双向正确上下界分别 3–7、0–4、3–6、0–3，各 /8。仍是 37 个实测选择与 27 个未知，证据非独立，`physical_score=null`。仅解释本次路由监督，不能当未见预训练结果。02 仅导出可脱离仓库的脚本、人工例、公开脱敏账本与使用说明，验每份读取和摘要，无模型、计算任务或新成绩。
+
+## 2027-01-02T18:47:55+08:00 | Codex | 02 完成 · 便携离线审计包，独立新目录验收
+
+`2a37c8d9`。按[打包脚本](codex-502-rua-role-pair-kit/bundle502.py)和[命令](codex-502-rua-role-pair-kit/README.md)生成 14 文件、93,505 字节 ZIP，Python 3.10.22/3.14 字节完全一致，SHA-256 `bb31e8500a40698e2afd6846fc0b6f8536da61ab6eb099abf9da8eb81aef003d`。在独立临时目录解压，`-B -I -S` 核四份公开投影及人工例；无仿真、模型调用、图片、模型参数或动作。仅接收普通选槽账本，原始实测处理及独立物理核验仍在 501。
