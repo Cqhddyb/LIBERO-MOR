@@ -1,6 +1,6 @@
 # 478 · Does a change of control authority change the carry?
 
-This is a planned paired instrument check with **one** fitted controller, not a comparison between two foundation models. A different placement of the same items calls for a different motion. The controller uses only the first front RGB and a fixed instruction grammar. The upper and skill receive the same allowed sensor channels, but do not use privileged poses, wrist pixels or proprioception to select the head.
+This is a paired instrument check with **one** fitted controller, not a comparison between two foundation models. A different placement of the same items calls for a different motion. The controller uses only the first front RGB and a fixed instruction grammar. The upper and skill receive the same allowed sensor channels, but do not use privileged poses, wrist pixels or proprioception to select the head.
 
 | Inventory (plus popcorn) | Development surfaces | Evaluation surface |
 |---|---|---|
@@ -21,3 +21,21 @@ python -B -I experiments/shared/codex-478-rua-crossed-carry/test478.py
 ```
 
 Expected training plan digest: `61d58170eed02130cd87c6664d9b61829577bceac12e55c02decf0d91163d830`. These checks use synthetic inputs and public commitments, not new simulation or policy trials. Consult the [append-only registration](../2027-01-02-codex-478-rua-crossed-carry.md) for execution status.
+
+## Recount the paired delivery test
+
+Run these checks at repository root with Python 3.10+ and the standard library. They load **receipts**, not model weights or movies. They never execute a policy or repeat physics. Keep the independent summary digest from the registration.
+
+```sh
+python -B -I -S experiments/shared/codex-478-rua-crossed-carry/read478.py --through pilot --expect 533c3743179d7f5f58de552cf8c7850f85e796d4d6db72ea76295bc47602933a --text
+```
+
+[read478.py](read478.py) rebuilds the phase order, fit commitments, both plans and their proofs. It calls the two process judges and cross-checks with the [public matched-delivery comparator](../codex-479-rua-matched-delivery/README.md). Remove `--text` for JSON by start. `layout_correct` refers to a single visual slot choice per start, not four independent classifications. `completed` compares the executed path with all four goals: entries are in A toward, A away, B toward, B away order. An integer gives the unique strict goal satisfied, starting at 0. A null means none. A different goal does **not** earn credit on the requested task.
+
+Use the [public participant entry](../codex-477-rua-carry-entry/README.md) to test a new policy. For an interface check, keep the controller, initial state, control horizon and inputs fixed and change the delegation path only. Preserve each plan, pin, evidence file and seal separately. Compare them with `scripts/vla_diag_rua.py compare` rather than subtracting two independently averaged success rates. Matching delivery does not imply the policy solves the task. An unmatched pair calls for diagnosis, not deletion.
+
+### Pilot: Direct first
+
+All eight comparisons at starts 4 and 11 have a different writer but identical observation packets, delivered blocks, object states, contact records and grades. Of 112 Hybrid grants ending, only eight led to Direct writes, none holding the target. The additional 224 RGB requests were cache hits, not extra renders. The visual router picked the intended slot at both starts. A terminal-only check accepts 6/8 requests per route although none met the three-tick bilateral grasp criterion. Strict and tolerant success were 0/8 each. A transfer during this clock interval is **not evidence of a loaded hand-back**.
+
+A supervisor exited after closing Direct and before issuing any Hybrid work. The original Direct records were preserved. All 41 Hybrid identifiers were independently verified unused and only that route was issued under a separate permit. See [registration](../2027-01-02-codex-478-rua-crossed-carry.md) and [pilot summary](pilot.summary.json).
