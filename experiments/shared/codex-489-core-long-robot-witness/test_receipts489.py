@@ -27,6 +27,20 @@ class TestReceipts(unittest.TestCase):
             self.assertTrue(s['strict'] and s['follow20'] and not s['old'])
             self.assertIsNone(s['bystander_tilt_without_finger'])
 
+    def test_transfer_and_censoring(self):
+        paths = self.data['oven5-dev'] + self.data['oven5-test']
+        self.assertEqual([r['slot'] for r in paths],list(range(5)))
+        self.assertEqual(len({r['handover'] for r in paths}), 5)
+        for r in paths:
+            s = contrast(r)
+            self.assertEqual(s['same_steps'],35)
+            self.assertTrue(s['strict'] and s['relaxed'] and not s['old'])
+            self.assertIsNone(s['follow20'])
+            self.assertFalse(s['bystander_tilt_without_finger'])
+            self.assertTrue(r['result']['detail']['inside_before_close'])
+            self.assertTrue(r['result']['detail']['loaded_then_subgoal_upright'])
+        self.assertEqual(sum(len(b) for b in self.data.values()),14)
+
     def test_partial(self):
         s = contrast(self.data['oven2-dev'][0])
         self.assertEqual((s['first_steps'],s['second_steps'],s['same_steps']), (46,35,0))
