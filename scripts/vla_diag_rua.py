@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'camera-age': ('codex-481-rua-camera-age', 'score481',
+                   '828ac382ce2746e689ff76035908f011e46a789c04b992d1668139b202153b21'),
     'crossed-carry': ('codex-478-rua-crossed-carry', 'read478',
                       '1e3e86ef0235d09cf4a2271cda6602c5df068f52e7cda9ed82f4f395c99e7dda'),
     'carry-compensation': ('codex-476-rua-carry-compensation', 'score476',
@@ -572,7 +574,8 @@ def main(argv=None):
     fc = commands.add_parser('forecast-score',help='audit 128 independent offline handback answers')
     ho = commands.add_parser('handover-score',help='compare three measured 400 reference-push branches; read-only')
     org = commands.add_parser('origin-score',help='audit action versus routing fallbacks in a 464 session; NumPy')
-    for x in (tool,fc):
+    age = commands.add_parser('camera-age-score',help='compare fresh and stale front images on full offline ledgers')
+    for x in (tool,fc,age):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
         x.add_argument('--seal',required=True)
@@ -593,7 +596,7 @@ def main(argv=None):
         x.add_argument('--plan',type=Path,required=True)
     for x in (r,s,ho,org):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho,org):
+    for x in (s,ex,tool,fc,ho,org,age):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -662,6 +665,10 @@ def main(argv=None):
         answer,evidence = fidelity_reader().example()
         if a.out:
             save(a.out,evidence)
+    elif a.cmd=='camera-age-score':
+        answer = schedule_reader('camera-age').external(read(a.ledger),a.actor,a.seal)
+        if a.out:
+            save(a.out,answer)
     elif a.cmd=='forecast-score':
         answer = forecast(a.pairs_zip,a.out,ledger=a.ledger,actor=a.actor,seal=a.seal)
     elif a.cmd=='example' and a.panel=='forecast':

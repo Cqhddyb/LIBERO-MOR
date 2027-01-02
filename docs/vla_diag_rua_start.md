@@ -4,6 +4,8 @@
 
 **切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
 
+**切换控制权时，当前图真的来自当前拍吗？** `python -B -I -S scripts/vla_diag_rua.py example camera-age --text`。[相机读取示例、来源检查和外部答卷](../experiments/shared/codex-481-rua-camera-age/README.md)。故意让前视回退 21 拍、保留当前腕视，独立 RGB 工具查表严格通过从 24/32 降为 16/32；2B 的两种问法各保持 16/32，却分别从不补偿和总是补偿。错拍应在宿主侧拒绝，不能靠模型分数不变来验收缓存。这里没有新增物理或在线成绩。
+
 **交还后第一拍还抓着，半秒内掉了吗？** `python -B -I -S scripts/vla_diag_rua.py compare --switch-window --example --text`。拿自己的两份 `lift` 或两份 `carry` 记录做[同一时点的带载检查](../experiments/shared/codex-480-rua-loaded-carry-fidelity/README.md#apply-the-switch-check-to-your-own-pair)。已有提举对照在接手后第 3–5 拍才出现失持，单看第一拍会漏掉 4/4 次。空手不算带载，后续再次委托或时间不足不算安全通过。
 
 **上层根据画面补偿，还是跟着问法走？** `python -B -I -S scripts/vla_diag_rua.py example carry-compensation --text`。在[带载平移不足对照](../experiments/shared/codex-476-rua-carry-compensation/README.md)中，2B 上层的两种问法都只通过 16/32 个现场。换成互补问法，32/32 次改令；固定问法改变实际位移，两个版本各 0/16 次改令。64 次 CPU 调用均未赶上 350 ms。这里是离线选择两条已实写的分支，不计在线接管得分。
