@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'crossed-carry': ('codex-478-rua-crossed-carry', 'read478',
+                      '1e3e86ef0235d09cf4a2271cda6602c5df068f52e7cda9ed82f4f395c99e7dda'),
     'carry-compensation': ('codex-476-rua-carry-compensation', 'score476',
                            '3d251132ef20c0a605a3639ba3c5be2d99aa78f580f62c2bcd16558413ed8cc5'),
     'answer-credit': ('codex-474-rua-answer-credit', 'lookup474',

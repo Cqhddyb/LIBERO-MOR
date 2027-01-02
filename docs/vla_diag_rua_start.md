@@ -1,5 +1,9 @@
 # RUA：用自己的策略跑一次完整对照 / Direct & Hybrid quickstart
 
+**第一次接入？** [登记自己的连续动作策略](../experiments/shared/codex-477-rua-carry-entry/README.md#submit-once) · [对比自己的两条控制路径](../experiments/shared/codex-479-rua-matched-delivery/README.md) · [只会选工具的上层代理](vla_diag_rua_quickstart.md)。下面的 `example` 都在仓库根目录运行，只读公开证据，不发仿真、不调用模型。
+
+**切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
+
 **上层根据画面补偿，还是跟着问法走？** `python -B -I -S scripts/vla_diag_rua.py example carry-compensation --text`。在[带载平移不足对照](../experiments/shared/codex-476-rua-carry-compensation/README.md)中，2B 上层的两种问法都只通过 16/32 个现场。换成互补问法，32/32 次改令；固定问法改变实际位移，两个版本各 0/16 次改令。64 次 CPU 调用均未赶上 350 ms。这里是离线选择两条已实写的分支，不计在线接管得分。
 
 **换了写入方，动作也变了吗？** `python -B -I -S scripts/vla_diag_rua.py compare --example --text`。拿自己的两份 `lift` 或两份 `carry` 记录做[交付对照](../experiments/shared/codex-479-rua-matched-delivery/README.md)，分开检查观测、六轴、夹爪、接触和结果第一次不同的位置。示例中同样在第 150 拍后改为开夹爪，空手组两路都没完成，带载组则从 4/4 降至 0/4。两组起点不同，不能把它当成只改变负载的实验。

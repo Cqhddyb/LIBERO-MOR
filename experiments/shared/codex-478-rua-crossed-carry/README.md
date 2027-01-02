@@ -22,6 +22,28 @@ python -B -I experiments/shared/codex-478-rua-crossed-carry/test478.py
 
 Expected training plan digest: `61d58170eed02130cd87c6664d9b61829577bceac12e55c02decf0d91163d830`. These checks use synthetic inputs and public commitments, not new simulation or policy trials. Consult the [append-only registration](../2027-01-02-codex-478-rua-crossed-carry.md) for execution status.
 
+## Final paired results
+
+```sh
+python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text
+python -B -I -S experiments/shared/codex-478-rua-crossed-carry/read478.py --through rest --expect 73ea4d6bcf14912183a09f8237cb6b8cb41974148fe023aef9f972b0f8d39781 --text
+```
+
+The [full summary](rest.summary.json) includes the pilot **once**. Starts 5 and 10 ran Hybrid first. Across both orders all 16 matched pairs used different writers for the first 14 blocks, yet all 448 pairs of input packets, seven-channel blocks, state and contact commitments matched. The physical runs total 32 and each has an independent replay. There are 16 paired requests, four layouts, eight named goals and one fitted controller.
+
+| Counts or total seconds over 16 runs | Direct | Hybrid |
+|---|---:|---:|
+| RGB requests / captures / cache hits | 896 / 896 / 0 | 1,344 / 896 / 448 |
+| Expirations / switches to Direct / loaded switches | 0 / 0 / 0 | 224 / 16 / 0 |
+| Simulated seconds | 224 | 224 |
+| Control wall seconds | 104.458 | 103.418 |
+| Time inside policy calls (included in wall) | 0.871 | 1.262 |
+| Camera time (included in wall) | 21.630 | 22.146 |
+| Separate verification replay time | 81.552 | 79.530 |
+| Nominal final region / strict / tolerant | 12 / 0 / 0 | 12 / 0 / 0 |
+
+**What failed?** The controller chose the right layout in 4/4 cases. Neither path sustained a bilateral grasp on the requested object for three ticks in any trial. Because nothing was held at takeover, loss after a loaded switch is **not applicable**, not 0%. A nominal pass requires only the final region condition over 20 ticks. It is not proof that the intermediate carry happened. This comparison does not isolate a training effect, certify an architecture, measure a free-running deadline or establish a speed advantage. It cannot be used as a leaderboard score for a new foundation model.
+
 ## Recount the paired delivery test
 
 Run these checks at repository root with Python 3.10+ and the standard library. They load **receipts**, not model weights or movies. They never execute a policy or repeat physics. Keep the independent summary digest from the registration.

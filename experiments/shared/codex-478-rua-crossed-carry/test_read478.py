@@ -27,6 +27,14 @@ class Recount(unittest.TestCase):
         reader.accounting(s)
         self.assertIn('8 paired requests',reader.text_card({'summary':s}))
 
+    def test_empty_loaded_opportunities(self):
+        s = summary([self.checked])
+        arm = s['outcomes']['hybrid']
+        arm.update(loaded_takeovers=0,not_loaded_next=0)
+        self.assertIn('n/a (no loaded switches)',reader.text_card({'summary':s}))
+        arm.update(loaded_takeovers=2,not_loaded_next=1)
+        self.assertIn('on next tick: 1/2',reader.text_card({'summary':s}))
+
     def test_refuse_seal_and_wrong_parent(self):
         proof = deepcopy(self.checked[0])
         proof['seals']['direct'] = proof['seals']['hybrid']

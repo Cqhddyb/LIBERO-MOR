@@ -71,17 +71,23 @@ def recount(through, expected):
                 seal=expected,by_start=starts,summary=summary)
 
 
+def example():
+    return recount('rest','73ea4d6bcf14912183a09f8237cb6b8cb41974148fe023aef9f972b0f8d39781')
+
+
 def text_card(card):
     s = card['summary']
     n = s['matched_requests']
     a = s['outcomes']['hybrid']
     e = a['episodes']
+    loaded = a['loaded_takeovers']
+    loss = f"{a['not_loaded_next']}/{loaded}" if loaded else 'n/a (no loaded switches)'
     lines = [f"One fitted controller | {s['starts']} starts, {n} paired requests, {2*n} runs + {2*n} replays.",
              f"Different writers, identical observations, commands, physics and grades: {n}/{n}.",
-             f"Correct layout {s['correct_layout']}/{s['starts']}; strict {e['strict']}/{n}, "
+             f"Correct layout {s['correct_layout']}/{s['starts']}; grasped {e['grasped']}/{n}, strict {e['strict']}/{n}, "
              f"tolerant {e['tolerant']}/{n}, nominal {e['nominal20']}/{n}; all four {a['all_four']}/{a['quartets']}.",
-             f"Hybrid: {a['returned']} grant returns; {a['next_direct']} switches, {a['loaded_takeovers']} loaded, "
-             f"{a['not_loaded_next']} lost on next tick."]
+             f"Hybrid: {a['returned']} grant returns; {a['next_direct']} switches, {loaded} loaded. "
+             f"No longer loaded on next tick: {loss}."]
     for name in ROUTES:
         t = s['transport'][name]
         lines.append(f"{name}: RGB requests/renders/reuses {t['reads']}/{t['captures']}/{t['hits']}; "
