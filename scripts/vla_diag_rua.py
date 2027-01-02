@@ -453,6 +453,8 @@ SCHEDULES = {
                        'e946439f0d3b5d8e58f238345f1d29dd6ae3d71492aff9757d429fb7a9a6f133'),
     'partial-patch': ('codex-483-rua-useful-takeover', 'read483',
                       '17790005ddea352b636031d72604eb9083f1674da885d233a10bd4eccd94b5d9'),
+    'camera-origin': ('codex-505-rua-camera-origin', 'score505',
+                      '1fc47227cfd7b62e667007e1f6a08c53b7940057b14f1dcf4d95a97f15663200'),
     'camera-age': ('codex-481-rua-camera-age', 'score481',
                    '828ac382ce2746e689ff76035908f011e46a789c04b992d1668139b202153b21'),
     'crossed-carry': ('codex-478-rua-crossed-carry', 'read478',
@@ -587,6 +589,8 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    import vla_diag_rua_camera_origin as cameras
+    cameras.configure(commands.add_parser('camera-origin-audit',help='check capture identity across parallel episodes'))
     import vla_diag_rua_role_pairs as roles
     roles.configure(commands.add_parser('role-pair-audit',help='audit two same-image choices by training role'))
     revoke = commands.add_parser('revocation-audit',help='trace skill writes after cancellation at the receiver')
@@ -658,6 +662,8 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='camera-origin-audit':
+        return cameras.run(a)
     if a.cmd=='role-pair-audit':
         return roles.run(a)
     if a.cmd=='revocation-audit':

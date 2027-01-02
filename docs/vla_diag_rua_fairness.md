@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Can a valid-looking frame come from another episode?** The [multi-session camera check](../experiments/shared/codex-505-rua-camera-origin/README.md) tests acquisition identity, not just the capture tick and pixel hash. It rejects 32 equal-content substitutions that content checks alone cannot distinguish. Run `python -B -I -S scripts/vla_diag_rua.py example camera-origin --text` for the offline controlled substitutions, or use `camera-origin-audit` on your own records.
+
 **Does the old skill still write after cancellation?** [Receiver-side revocation check](../experiments/shared/codex-499-rua-drawer-revocation/README.md) compares holds with the same number of obsolete commands. All 60 scripted trials acknowledged the hand-back on time. In the 8→4 cm changes, 20 stale writes exceeded the new maximum *before* direct control resumed in all six cases. Shorter leaks did not change strict success. Report protocol compliance and task success separately.
 
 **Need to tell a missed delegation from a weak skill?** Use [three real executions per request](../experiments/shared/codex-375-rua-visual-triad-card/README.md). The [96-episode example](../experiments/shared/codex-374-rua-visual-triad/README.md) separates changed writers, changed commands, corrected selection, task rescue and loss. Both actors pay their actual costs in all three arms. It uses one front frame **per episode** and a fixed feedback return, not the per-tick camera protocol below.

@@ -1,0 +1,16 @@
+{
+  "deliveries": [
+    {
+      "id": "brain",
+      "sha256": "c726b82effb79894d1e6d868f55f6a03287f80f0d566887b32e89a9a1f8798b7",
+      "source": "front-A"
+    },
+    {
+      "id": "motor",
+      "sha256": "c726b82effb79894d1e6d868f55f6a03287f80f0d566887b32e89a9a1f8798b7",
+      "source": "front-A"
+    }
+  ],
+  "registry_sha256": "89309108db1742958b5642eabf765663f2d05d9e18b034f7ad4087d7b4430ab9",
+  "schema": "rua-camera-origin-v1"
+}

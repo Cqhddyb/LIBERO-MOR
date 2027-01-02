@@ -1,0 +1,31 @@
+{
+  "captures": [
+    {
+      "camera": "front",
+      "id": "front-A",
+      "session": "A",
+      "sha256": "c726b82effb79894d1e6d868f55f6a03287f80f0d566887b32e89a9a1f8798b7",
+      "tick": 12
+    },
+    {
+      "camera": "front",
+      "id": "front-B",
+      "session": "B",
+      "sha256": "c726b82effb79894d1e6d868f55f6a03287f80f0d566887b32e89a9a1f8798b7",
+      "tick": 12
+    }
+  ],
+  "requests": [
+    {
+      "expected": "front-A",
+      "id": "brain",
+      "packet": "one"
+    },
+    {
+      "expected": "front-A",
+      "id": "motor",
+      "packet": "one"
+    }
+  ],
+  "schema": "rua-camera-origin-v1"
+}
