@@ -243,6 +243,12 @@ python -B -I experiments/shared/codex-433-rua-loaded-admission/load433.py --new 
 python -B -I -S scripts/vla_diag_rua_parallel_clock.py --verify experiments/shared/codex-435-rua-parallel-clock/parallel.json f540d5afd32740edf217d9fba7d25df5107a535e9aace23d2d3677a3a8b360ad
 ```
 
+**并发时的上层等待都是推理吗？** [上层服务排队自检](../experiments/shared/codex-497-rua-service-contention/README.md)把 3 路独立准入改为共用一个槽位。在第 5 次调用人为让第一路多占 180 ms，另两路各有 3 拍在排队时到期。共享配置全程的 19 个上层保持拍中，9 拍是等满槽、4 拍同步、6 拍是人为等待，没有一拍落在工作器调用内。并发比较须对齐服务容量；**不退还这些拍，也不把它们算成模型计算**。这是短时人工装置，不是多模型实测。
+
+```sh
+python -B -I -S scripts/vla_diag_rua_service_queue.py --verify experiments/shared/codex-497-rua-service-contention/receipt.json 09f26a036bd0ddd0d64007b76aa3cfa71e639e8b13035b695fbfb27d5ff940a6 --text
+```
+
 ## 3. 登记、执行、复算 / Freeze, run, score
 
 **先选时钟，再登记。** 下面原生 `contacts`、`pairs` 和 `lift` 都是锁步。若要在等待时持续推进 20 Hz 机械臂仿真，用[接触四联独立入口](../experiments/shared/codex-436-rua-clocked-contact/README.md)，不要再执行下面相同策略和题目的锁步命令。两入口使用相同的永久键，不得借换时钟重发。持续时钟示例第四条首图不符，无整组成绩；只能复核前三条传输和第四条拒绝，不可给第 4 节的锁步报告器当作完整批次。
