@@ -556,7 +556,10 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
     import vla_diag_rua_matched_delivery as matched
-    matched.configure(commands.add_parser('compare',help='read-only paired lift or carry delivery and outcome checks'))
+    comparison = commands.add_parser('compare',help='read-only paired lift or carry delivery and outcome checks')
+    matched.configure(comparison)
+    comparison.add_argument('--switch-window',action='store_true',
+                            help='check paired ten-tick windows when either side switches to Direct')
     export = commands.add_parser('carry-export',help='write a new evaluator-only carry quartet directory')
     export.add_argument('group')
     export.add_argument('out',type=Path)
@@ -601,6 +604,9 @@ def main(argv=None):
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
     if a.cmd=='compare':
+        if a.switch_window:
+            import vla_diag_rua_switch_window as switch_window
+            return switch_window.run(a)
         return matched.run(a)
     if a.cmd=='carry-export':
         answer = carry.export(carry.catalog(),a.group,a.out)
