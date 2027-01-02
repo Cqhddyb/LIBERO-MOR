@@ -78,7 +78,7 @@ class TestProof(unittest.TestCase):
 
     @unittest.skipIf(sys.flags.no_site,'numeric path check')
     def test_synthetic_programs(self):
-        import oven1, oven2, oven3, oven4, plates1
+        import oven1, oven2, oven3, oven4, oven5, plates1
         from motion489 import Arm,np
         from types import SimpleNamespace as NS
         from robot489 import valid
@@ -93,7 +93,7 @@ class TestProof(unittest.TestCase):
             def pos(self,name): return np.zeros(3)
             def tcp(self): return self.aim, self.rot
             def rim(self,*args): return np.array([0.,-.06,.08]),self.rot
-        for module in (oven1,oven2,oven3,oven4,plates1):
+        for module in (oven1,oven2,oven3,oven4,oven5,plates1):
             valid(np.stack(list(module.program(Fake()))))
 
 
