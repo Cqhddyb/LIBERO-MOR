@@ -2,6 +2,8 @@
 
 This is a **host test**, not a robot or model score. Three processes control three artificial MuJoCo sliders on independent 20 Hz clocks. A slot is permission to enter an upper-worker service, **not** a GPU. Each lane has its own upper and skill IPC worker. The test changes the number of admission slots, not the action representation or a policy. See the [registration](../2027-01-02-codex-497-rua-service-contention.md) and the [base three-clock fixture](../codex-435-rua-parallel-clock/README.md).
 
+**Already have your own controller logs?** [Audit your queue and receiver traces](portable.md) with the same CLI used for Direct and Hybrid policies. No simulator or task assets are needed.
+
 ## What does the test charge?
 
 The clocks keep advancing during observation, queueing and calls. Every miss holds position with the previous gripper command, costs one tick and cannot extend the episode. The baseline fixture delays one camera, one upper callback and one skill callback at startup. The **new** challenge is on each lane's fifth upper invocation. The first lane acquires before a three-way barrier, then holds the slot for at least 180 ms before IPC. The other two request a slot only after the barrier. In the first run each has its own slot; in the second all share one. The barrier itself is never counted as waiting for a slot.

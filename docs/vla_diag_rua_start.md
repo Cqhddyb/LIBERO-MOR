@@ -249,6 +249,8 @@ python -B -I -S scripts/vla_diag_rua_parallel_clock.py --verify experiments/shar
 python -B -I -S scripts/vla_diag_rua_service_queue.py --verify experiments/shared/codex-497-rua-service-contention/receipt.json 09f26a036bd0ddd0d64007b76aa3cfa71e639e8b13035b695fbfb27d5ff940a6 --text
 ```
 
+**接自己的服务器日志**：`python -B -I -S scripts/vla_diag_rua.py queue-audit --example 1 --export one-slot --text` 生成可替换的[准入计划和接收端时刻表](../experiments/shared/codex-497-rua-service-contention/portable.md)。用同一单调时钟记录上层各次调用、槽位和每个截止点的真实写入状态。如果还在排队但有缓存动作可用，单列为 `written.queue_busy`，不算保持。时钟不可比、存在未知投递或其他未记录的租户时不能据此认证公平。
+
 ## 3. 登记、执行、复算 / Freeze, run, score
 
 **先选时钟，再登记。** 下面原生 `contacts`、`pairs` 和 `lift` 都是锁步。若要在等待时持续推进 20 Hz 机械臂仿真，用[接触四联独立入口](../experiments/shared/codex-436-rua-clocked-contact/README.md)，不要再执行下面相同策略和题目的锁步命令。两入口使用相同的永久键，不得借换时钟重发。持续时钟示例第四条首图不符，无整组成绩；只能复核前三条传输和第四条拒绝，不可给第 4 节的锁步报告器当作完整批次。

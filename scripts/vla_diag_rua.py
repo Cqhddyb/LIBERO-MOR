@@ -583,6 +583,8 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    import vla_diag_rua_queue_audit as service_queue
+    service_queue.configure(commands.add_parser('queue-audit',help='audit concurrent service and receiver deadlines'))
     import vla_diag_rua_wire_check as wire_check
     wire_check.configure(commands.add_parser('wire-check',help='compare two captured OSC7 streams byte for byte'))
     import vla_diag_rua_matched_delivery as matched
@@ -647,6 +649,8 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='queue-audit':
+        return service_queue.run(a)
     if a.cmd=='wire-check':
         return wire_check.run(a)
     if a.cmd=='compare':
