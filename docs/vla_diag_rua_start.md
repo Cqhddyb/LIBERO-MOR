@@ -2,6 +2,8 @@
 
 **第一次接入？** [登记自己的连续动作策略](../experiments/shared/codex-477-rua-carry-entry/README.md#submit-once) · [对比自己的两条控制路径](../experiments/shared/codex-479-rua-matched-delivery/README.md) · [只会选工具的上层代理](vla_diag_rua_quickstart.md)。下面的 `example` 都在仓库根目录运行，只读公开证据，不发仿真、不调用模型。
 
+**已经收到交还确认，为什么还在推？** `python -B -I -S scripts/vla_diag_rua.py example revocation --text`。[撤权后旧动作检查](../experiments/shared/codex-499-rua-drawer-revocation/README.md)里，8→4 cm 改令同在第 148 拍接管，清空后等待 6/6，继续旧动作 0/6；反方向连立即接管也未通过。用 `revocation-audit window.json --sha256 SAVED_FILE_SHA256` 核自己的接收端，不从确认时间或末态推断队列已清空。
+
 **终点相同，怎么验证小脑执行了指定行程？** `python -B -I -S scripts/vla_diag_drawer_kit.py example --text`。[抽屉往返包](../experiments/shared/codex-498-atlas-drawer-excursion/README.md)提供四个工作面上的 6 对 4/8 cm 请求。先登记 Direct 或 Hybrid，逐拍交回可信宿主的实测信号，分别核对停留、撤手、复原后失守、旁物和双向达标。示范不是代理成绩，这个离线入口也不认证控制权。
 
 **先验收物理裁判，再跑新代理。** `python -B -I -S scripts/vla_diag_rua.py example request-judge --text`。在[最新要求与交还标签自测](../experiments/shared/codex-488-rua-request-judge/README.md)中，只认原任务的裁判和正确裁判都接受 80/400，前者却各错收、漏收 40 个。用 `judge-export` 导出、`judge-score` 核对自己的裁判，检查改令、最后写入者、自报完成与末十拍边界。仅限评测器使用；不是策略输入，也不是模型成绩。

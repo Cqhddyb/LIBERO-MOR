@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'revocation': ('codex-499-rua-drawer-revocation', 'read499',
+                   'e397c7b46a6693d8e9380dee89e6f957224fea9a72f62fbe092187212beac856'),
     'carry-interface': ('codex-493-rua-carry-interface-factorial', 'read493',
                         '8653e24293b470ae4fd86fb0dae92f50d38bcbf1f41efa48ebd197cffc8c6881'),
     'delegation-headroom': ('codex-494-rua-delegation-headroom', 'read494',
@@ -583,6 +585,9 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    revoke = commands.add_parser('revocation-audit',help='trace skill writes after cancellation at the receiver')
+    revoke.add_argument('window',type=Path)
+    revoke.add_argument('--sha256',required=True)
     import vla_diag_rua_queue_audit as service_queue
     service_queue.configure(commands.add_parser('queue-audit',help='audit concurrent service and receiver deadlines'))
     import vla_diag_rua_wire_check as wire_check
@@ -649,6 +654,10 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='revocation-audit':
+        from vla_diag_rua_revocation import read_window
+        print(canonical(read_window(a.window,a.sha256)))
+        return
     if a.cmd=='queue-audit':
         return service_queue.run(a)
     if a.cmd=='wire-check':
