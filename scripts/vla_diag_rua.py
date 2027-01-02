@@ -477,6 +477,9 @@ def block_time_reader():
 
 
 def text_card(card):
+    if card['panel']=='request-judge':
+        import vla_diag_rua_request_judge as judge
+        return judge.text_card(card)
     if card.get('panel')=='carry' and card.get('qualification_not_policy'):
         return carry.example_text(card)
     if card['panel'] in SCHEDULES:
@@ -584,14 +587,17 @@ def main(argv=None):
     patch = commands.add_parser('patch-score',help='compare remaining authority on original fresh carry packets')
     clock = commands.add_parser('clock-score',help='attribute every fresh carry answer on the complete timing panel')
     sup = commands.add_parser('supervisor-score',help='compare two wordings, losses, camera ages and reply times')
-    for x in (tool,fc,age,patch,clock,sup):
+    kit = commands.add_parser('judge-export',help='write the evaluator-only request-judge fixtures; no policy inputs')
+    kit.add_argument('--out',type=Path,required=True)
+    judge_score = commands.add_parser('judge-score',help='check a full offline physical-judge answer file; not a policy score')
+    for x in (tool,fc,age,patch,clock,sup,judge_score):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
         x.add_argument('--seal',required=True)
     for x in (show,ex,f,r,s,fc,ho):
         x.add_argument('--pairs-zip',type=Path,help='optional verified 402 cache for pair-based panels')
     show.add_argument('panel',choices=CLI_HOSTS,nargs='?',default='contacts')
-    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time',*SCHEDULES),nargs='?',default='contacts')
+    ex.add_argument('panel',choices=(*CLI_HOSTS,'live','sensors','gain','claims','release','tool','recovery','forecast','fidelity','handover','origin','block-time','request-judge',*SCHEDULES),nargs='?',default='contacts')
     f.add_argument('panel',choices=CLI_HOSTS)
     scope = f.add_mutually_exclusive_group(required=True)
     scope.add_argument('--group',action='append',help='complete group ID (repeatable)')
@@ -605,7 +611,7 @@ def main(argv=None):
         x.add_argument('--plan',type=Path,required=True)
     for x in (r,s,ho,org):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho,org,age,patch,clock,sup):
+    for x in (s,ex,tool,fc,ho,org,age,patch,clock,sup,judge_score):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -622,6 +628,18 @@ def main(argv=None):
         return matched.run(a)
     if a.cmd=='carry-export':
         answer = carry.export(carry.catalog(),a.group,a.out)
+    elif a.cmd in ('judge-export','judge-score') or (a.cmd=='example' and a.panel=='request-judge'):
+        import vla_diag_rua_request_judge as judge
+        if a.cmd=='judge-export':
+            answer = judge.export(a.out)
+        else:
+            if a.cmd=='example':
+                need(a.pairs_zip is None,'request-judge uses fixed evaluator controls')
+                answer = judge.example()
+            else:
+                answer = judge.score(judge.read(a.ledger),a.actor,a.seal)
+            if a.out:
+                save(a.out,answer)
     elif a.cmd=='example' and a.panel=='carry':
         need(a.pairs_zip is None,'carry does not take a pair archive')
         answer = carry.example()

@@ -2,6 +2,8 @@
 
 **第一次接入？** [登记自己的连续动作策略](../experiments/shared/codex-477-rua-carry-entry/README.md#submit-once) · [对比自己的两条控制路径](../experiments/shared/codex-479-rua-matched-delivery/README.md) · [只会选工具的上层代理](vla_diag_rua_quickstart.md)。下面的 `example` 都在仓库根目录运行，只读公开证据，不发仿真、不调用模型。
 
+**先验收物理裁判，再跑新代理。** `python -B -I -S scripts/vla_diag_rua.py example request-judge --text`。在[最新要求与交还标签自测](../experiments/shared/codex-488-rua-request-judge/README.md)中，只认原任务的裁判和正确裁判都接受 80/400，前者却各错收、漏收 40 个。用 `judge-export` 导出、`judge-score` 核对自己的裁判，检查改令、最后写入者、自报完成与末十拍边界。仅限评测器使用；不是策略输入，也不是模型成绩。
+
 **切到 Hybrid，先看接口有没有改掉策略行为。** `python -B -I -S scripts/vla_diag_rua.py example crossed-carry --text`。[同一控制器的 16 对实测](../experiments/shared/codex-478-rua-crossed-carry/README.md)里，Hybrid 多请求 448 张图，但都复用同拍缓存。两路的观测和实写动作均一致。四个起点都选对了物品布局，16 题却没有一题形成稳定夹持。只看原生区域末窗会接受其中 12 题。224 次交还中只有 16 次真的转为直写，没有带载机会，不能用这组数据证明带载接手安全。
 
 **同样 50%，为什么接管行为完全相反？** `python -B -I -S scripts/vla_diag_rua.py example carry-supervisors --text`。两个真实上层对同一进度的两种互补问法都答真，于是一种问法下从不补偿，另一种下救回 16 次也误伤 16 次。两种丢拍量、两种说法同时过关的指令均为 0/16。按各自的实测往返则都错过了写入窗口。这是离线查表，不是在线成功率。[原观测的 `supervisor-score`](../experiments/shared/codex-485-rua-carry-supervisors/README.md#which-input-do-you-have) · [在你自己的任务上比较两个上层，只需两个 Python 文件](../experiments/shared/codex-485-rua-carry-supervisors/portable.md)。
