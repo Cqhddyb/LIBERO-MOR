@@ -1,0 +1,16 @@
+{
+  "schema": "core-settling-status-v1",
+  "authorization": "0d4494b6",
+  "state": "closed_incomplete",
+  "runs": [
+    {"jit": "on", "state": "confirmed", "receipt": "28977dddb1f53667744dde8ddfaaee3ea540f6afe361e1f0b121dbe4b391900c"},
+    {"jit": "off", "state": "issued_without_receipt", "receipt": null},
+    {"jit": "off", "state": "not_issued", "receipt": null},
+    {"jit": "on", "state": "not_issued", "receipt": null}
+  ],
+  "stopped_at": "host_health_guard_unknown_phase",
+  "comparison": null,
+  "matches_historical_reference": null,
+  "policy_trials": 0,
+  "retry_allowed": false
+}

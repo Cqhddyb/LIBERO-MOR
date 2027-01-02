@@ -1,5 +1,7 @@
 # Hybrid control: compare like with like
 
+**Did the hosts start from the same state?** The [two real tool-agent tracks](../experiments/shared/codex-506-core-reset-witness/README.md) agreed at all 39 conditions, but only seven native **Core** runs matched them at every condition; three matched none. There are 24 distinct starts. [Check the first reset without a model](../experiments/shared/codex-507-core-settling-trace/README.md) before blaming either actor. This does not establish native Pace parity or equal control permissions.
+
 **Can a valid-looking frame come from another episode?** The [multi-session camera check](../experiments/shared/codex-505-rua-camera-origin/README.md) tests acquisition identity, not just the capture tick and pixel hash. It rejects 32 equal-content substitutions that content checks alone cannot distinguish. Run `python -B -I -S scripts/vla_diag_rua.py example camera-origin --text` for the offline controlled substitutions, or use `camera-origin-audit` on your own records.
 
 **Does the old skill still write after cancellation?** [Receiver-side revocation check](../experiments/shared/codex-499-rua-drawer-revocation/README.md) compares holds with the same number of obsolete commands. All 60 scripted trials acknowledged the hand-back on time. In the 8→4 cm changes, 20 stale writes exceeded the new maximum *before* direct control resumed in all six cases. Shorter leaks did not change strict success. Report protocol compliance and task success separately.
