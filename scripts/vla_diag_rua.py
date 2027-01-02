@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'partial-patch': ('codex-483-rua-useful-takeover', 'read483',
+                      '17790005ddea352b636031d72604eb9083f1674da885d233a10bd4eccd94b5d9'),
     'camera-age': ('codex-481-rua-camera-age', 'score481',
                    '828ac382ce2746e689ff76035908f011e46a789c04b992d1668139b202153b21'),
     'crossed-carry': ('codex-478-rua-crossed-carry', 'read478',
@@ -575,7 +577,8 @@ def main(argv=None):
     ho = commands.add_parser('handover-score',help='compare three measured 400 reference-push branches; read-only')
     org = commands.add_parser('origin-score',help='audit action versus routing fallbacks in a 464 session; NumPy')
     age = commands.add_parser('camera-age-score',help='compare fresh and stale front images on full offline ledgers')
-    for x in (tool,fc,age):
+    patch = commands.add_parser('patch-score',help='compare remaining authority on original fresh carry packets')
+    for x in (tool,fc,age,patch):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
         x.add_argument('--seal',required=True)
@@ -596,7 +599,7 @@ def main(argv=None):
         x.add_argument('--plan',type=Path,required=True)
     for x in (r,s,ho,org):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho,org,age):
+    for x in (s,ex,tool,fc,ho,org,age,patch):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -665,8 +668,9 @@ def main(argv=None):
         answer,evidence = fidelity_reader().example()
         if a.out:
             save(a.out,evidence)
-    elif a.cmd=='camera-age-score':
-        answer = schedule_reader('camera-age').external(read(a.ledger),a.actor,a.seal)
+    elif a.cmd in ('camera-age-score','patch-score'):
+        panel = 'camera-age' if a.cmd=='camera-age-score' else 'partial-patch'
+        answer = schedule_reader(panel).external(read(a.ledger),a.actor,a.seal)
         if a.out:
             save(a.out,answer)
     elif a.cmd=='forecast-score':
