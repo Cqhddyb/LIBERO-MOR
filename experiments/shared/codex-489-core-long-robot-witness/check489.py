@@ -11,6 +11,7 @@ PINS = {
     'oven1-dev':'5390e603993432ebddd32bb303dd78e7136743c6ad62d40068e7575f09d093f6',
     'oven3-dev':'0862e524c120ae3ced1eb3426c2026d0dde9a29e10f5b5fde921bc5d7a91a216',
     'oven4-dev':'f306526b8837f86ec18ec36910cb045de63ed743d87d0d12faad004f7844eed8',
+    'oven5-dev':'afec8b176ffcca949db4da51eef80351f15f1b7cd6b3a63bfcd3e18287ec8975',
 }
 
 
