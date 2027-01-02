@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'carry-supervisors': ('codex-485-rua-carry-supervisors', 'read485',
+                          'b2b49408c9cc175abbe605b6922deae14651a482b7a545168bce5d95150a1603'),
     'recovery-clock': ('codex-484-rua-recovery-clock', 'read484',
                        'e946439f0d3b5d8e58f238345f1d29dd6ae3d71492aff9757d429fb7a9a6f133'),
     'partial-patch': ('codex-483-rua-useful-takeover', 'read483',
@@ -581,7 +583,8 @@ def main(argv=None):
     age = commands.add_parser('camera-age-score',help='compare fresh and stale front images on full offline ledgers')
     patch = commands.add_parser('patch-score',help='compare remaining authority on original fresh carry packets')
     clock = commands.add_parser('clock-score',help='attribute every fresh carry answer on the complete timing panel')
-    for x in (tool,fc,age,patch,clock):
+    sup = commands.add_parser('supervisor-score',help='compare two wordings, losses, camera ages and reply times')
+    for x in (tool,fc,age,patch,clock,sup):
         x.add_argument('--ledger',type=Path,required=True)
         x.add_argument('--actor',required=True)
         x.add_argument('--seal',required=True)
@@ -602,7 +605,7 @@ def main(argv=None):
         x.add_argument('--plan',type=Path,required=True)
     for x in (r,s,ho,org):
         x.add_argument('--pin',required=True)
-    for x in (s,ex,tool,fc,ho,org,age,patch,clock):
+    for x in (s,ex,tool,fc,ho,org,age,patch,clock,sup):
         x.add_argument('--text',action='store_true',help='readable summary instead of JSON')
         x.add_argument('--out',type=Path,help='also write full native report; will not overwrite')
     r.add_argument('--store',type=Path,required=True)
@@ -671,8 +674,9 @@ def main(argv=None):
         answer,evidence = fidelity_reader().example()
         if a.out:
             save(a.out,evidence)
-    elif a.cmd in ('camera-age-score','patch-score','clock-score'):
-        panel = {'camera-age-score':'camera-age', 'patch-score':'partial-patch', 'clock-score':'recovery-clock'}[a.cmd]
+    elif a.cmd in ('camera-age-score','patch-score','clock-score','supervisor-score'):
+        panel = {'camera-age-score':'camera-age', 'patch-score':'partial-patch', 'clock-score':'recovery-clock',
+                 'supervisor-score':'carry-supervisors'}[a.cmd]
         answer = schedule_reader(panel).external(read(a.ledger),a.actor,a.seal)
         if a.out:
             save(a.out,answer)

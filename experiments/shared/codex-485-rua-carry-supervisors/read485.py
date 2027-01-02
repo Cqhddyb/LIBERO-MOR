@@ -138,10 +138,10 @@ def external(ledger, actor, seal):
 
 
 def text_card(doc):
-    lines = ['4 starts, 16 requests, 32 hand-backs, 128 identical packets per actor. Offline; NOT an online score.',
+    lines = ['4 starts, 16 requests, 32 hand-backs, 128 matched packets per actor. Offline; NOT an online score.',
              'At least / less than are separate questions. All four = both wordings x both losses per request.',
              'A = Qwen3-VL-2B-Instruct. B = '+('Qwen3-VL-8B-Instruct.' if 'release' in doc else 'external submission.'),
-             'Actor view | immediate strict /32 (rescued, harmed /16) | flips /32 | all four /16 at 0, 50, 100 ms, measured']
+             'Actor view | immediate strict /32 (rescued, harmed /16) | wording flips /32 | all four /16 at 0, 50, 100 ms, measured']
     for tag, side in [('A','control'),('B','candidate')]:
         obj = doc[side]
         for v in ARMS:
@@ -150,6 +150,13 @@ def text_card(doc):
             cells = ' / '.join(f"{x['hits']:2d} (+{x['rescue']}, -{x['harm']})" for x in marks)
             joint = ', '.join(str(r['strict'][d]['all_four']) for d in ('0','1','2','observed'))
             lines.append(f"{tag}    {v:5} | {cells} | {r['wording_flips']:2d} | {joint}")
+        for v in ARMS:
+            pos, neg = [obj['immediate'][name][v] for name in WORDS.values()]
+            yes = 32 - pos['patches'] + neg['patches']
+            open_calls = sum(m['observed_wait']['has_authority'] for m in obj['views'][v]['model'].values())
+            lines.append(f"{tag} {v}: true {yes}/64; changed action across losses (at least / less than) "
+                         f"{pos['action_changed_across_doses']}/16 / {neg['action_changed_across_doses']}/16; "
+                         f"measured writable {open_calls}/64.")
         times_ = obj['clocks']['roundtrip']
         cov = ', '.join(str(times_['within_ms'][str(b)]) for b in (50,100,350))
         lines.append(f"{tag} round trip p50/p95 {times_['p50_ns']/1e6:.1f}/{times_['p95_ns']/1e6:.1f} ms; "

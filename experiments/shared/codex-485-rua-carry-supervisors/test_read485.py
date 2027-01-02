@@ -62,6 +62,13 @@ class Reader(unittest.TestCase):
         self.assertIsNone(self.report['online_score'])
         self.assertIs(self.report['certified'],False)
 
+    def test_interpretation(self):
+        text = r.text_card(self.report)
+        self.assertIn('A fresh: true 64/64',text)
+        self.assertIn('B fresh: true 32/64',text)
+        self.assertIn('16/16 / 16/16; measured writable 64/64',text)
+        self.assertIn('NOT an online score',text)
+
     def test_one_late_one_inverted(self):
         answers = deepcopy(self.entries)
         answers['fresh'][1,True]['wait_ns'] = 350_000_001

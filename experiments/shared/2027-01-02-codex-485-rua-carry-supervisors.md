@@ -37,3 +37,7 @@
 - Python 3.10 和 3.14 各 15/15，原题头独立重建、集合逐时点复算、两个已有账本入口和[可移植的双上层比较](codex-485-rua-carry-supervisors/portable.md)逐格一致。通用投影承诺 `352e616b4a77033d1f3473886fa81813b19e3fb06159922399f0f2aaa753f052`，通用重读 `e4df4d79bdba7edd3eae6d28cc842059102d74c2ced4f7775bd37fcdd745c9a3`。人工例单列，不计成绩。仅剩原标准命令接线与说明回归，无进一步真实试次许可。
 
 ## 2027-01-02T12:33:23+08:00 | Codex | 04 标准命令 `485-read-only-cli` · `ed250ed5`。只把上一步 [报告](codex-485-rua-carry-supervisors/report.json) `b2b49408c9cc175abbe605b6922deae14651a482b7a545168bce5d95150a1603` 及新上层原 481 双臂账本复算接入现有 `scripts/vla_diag_rua.py example carry-supervisors` 与 `supervisor-score`；文本中显式显示布尔真答数、换问法和换丢拍量的动作变化、按实测时延仍可写入次数。更新使用指南和负控。两版 Python 对照原 JSON、文本、通用示例和人工外部账本、错摘要与拒绝覆盖，回归既有相机和节拍卡、414 入口。不改 01–03 输入、评判、成绩或签发，不发服务、不读私有回答、不跑物理或设备。
+
+## 2027-01-02T12:37:11+08:00 | Codex | 04 验收完成 · `069580ff`。已接入 [RUA 主入口](../../scripts/vla_diag_rua.py) 与[接入指南](../../docs/vla_diag_rua_start.md)。`example carry-supervisors --text` 直接显示同分下的相反决策、换问法与换剂量、真实往返和实测可写数，JSON 与 03 逐项一致。`supervisor-score` 沿用两份原登记顺序及独立封口。新任务可用[两文件版](codex-485-rua-carry-supervisors/portable.md)，不限于原 32 个现场。
+
+- 3.10/3.14 各 16/16；414 原入口 3.10 为 9/9。首次本机 CLI 比对错误地以 LF 要求 Windows 标准输出，两版均在文本处失败。实查都是 16 个 CRLF 对 16 个 LF，全部其余字节相同。只将临时检查器的期望改为平台原生换行，两版示例 JSON、文本、通用人工例、原相机和节拍读者、人工外部答卷 `0f776726ba419f46e854f927e096792b7248532a9d8962d3b93fd30f97df5413` 与错摘要/拒绝覆盖复验通过。没有改动结果或重新发题。至此 485 完结，未授权任何后续服务、问包、仿真、GPU 或解封。
