@@ -16,6 +16,8 @@ To **compare completion, coverage, retention and time** on verified native place
 
 **Would that motion pass a different instruction?** Run `python -B -I -S experiments/shared/codex-482-atlas-instruction-specificity/archive482.py` or [score your own complete placement quartets](../experiments/shared/codex-482-atlas-instruction-specificity/README.md). Keep the original success rate. Check two-way object and destination changes separately, and distinguish wrong placements from contacts or no sustained placement.
 
+**Can it grasp A when asked and leave A alone when asked for B?** [Use the same object in two roles](../experiments/shared/codex-495-atlas-object-roles/README.md) with those same placement logs. Two policies each gripped the requested object on 25/80 coffee-table requests. Also checking that same object on the opposite request leaves 4/80 and 22/80. See short contacts, movement without direct contact, and both directions separately. These are process checks, not replacements for strict success.
+
 **Do repeated grasps add new goals?** [Recount closure and contact before first confirmation](../experiments/shared/codex-348-atlas-repeat-paths/README.md) on complete single-placement logs. A gripper closure is not a grip, and an action after initial confirmation cannot explain the earlier arrival. Compare strict and low-impact outcomes, equal draws per surface and the cost of each observed path.
 
 **Was the robot brushing a bystander or still touching the basket?** [Separate terminal finger contact from whole-episode motion](../experiments/shared/codex-348-atlas-repeat-paths/contact.md). The same native submission can report strict, receiver-only and low-impact outcomes, paired threshold checks and the measured cost of each covered goal.
