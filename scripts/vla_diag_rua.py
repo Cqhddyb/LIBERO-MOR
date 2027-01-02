@@ -435,6 +435,8 @@ def release_text(card):
 
 
 SCHEDULES = {
+    'carry-wire': ('codex-493-rua-carry-interface-factorial', 'wire493',
+                   '7a61eaa2e8dd36c479385a160cbbdc46ca6ced184f6f51bac2efbd666fcac4f8'),
     'return-sampling': ('codex-491-rua-return-sampling', 'reader491',
                         '6a99a97906931852ac83fdd07615c90b9ca3bdb61f14db00fc829e288f446899'),
     'carry-supervisors': ('codex-485-rua-carry-supervisors', 'read485',
@@ -571,6 +573,8 @@ def text_card(card):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_subparsers(dest='cmd',required=True)
+    import vla_diag_rua_wire_check as wire_check
+    wire_check.configure(commands.add_parser('wire-check',help='compare two captured OSC7 streams byte for byte'))
     import vla_diag_rua_matched_delivery as matched
     comparison = commands.add_parser('compare',help='read-only paired lift or carry delivery and outcome checks')
     matched.configure(comparison)
@@ -628,6 +632,8 @@ def main(argv=None):
         x.add_argument('--evidence',type=Path,required=True)
         x.add_argument('--seal',required=True)
     a = p.parse_args(argv)
+    if a.cmd=='wire-check':
+        return wire_check.run(a)
     if a.cmd=='compare':
         if a.switch_window:
             import vla_diag_rua_switch_window as switch_window
